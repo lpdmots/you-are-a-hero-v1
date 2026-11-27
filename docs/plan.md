@@ -5696,7 +5696,11 @@ pour les deux recommandations, construis-les ») et construites dans un
 second commit local, sans migration, rien poussé : la phrase qui reçoit une
 deuxième destination prend « ou au » avant sa ponctuation (F05.2,
 F05-AC66) ; les lignes de « Ses choix » nomment leurs destinations par le
-titre seul (F03.1).
+titre seul (F03.1). **En ligne le 27 novembre 2026 à sa demande** (« Mets en
+ligne »), sans migration, avec les commits de l'autre conversation sur les
+classes, qu'il a accepté de pousser ensemble : types, lint, unitaires,
+477 essais contre la base locale et la compilation complète passés, code
+poussé jusqu'à `2e0e3a1`, déploiement réussi, le site répond.
 
 ### Fiche de l'histoire à imprimer (F02.1, 18 novembre 2026)
 
