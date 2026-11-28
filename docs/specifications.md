@@ -14686,6 +14686,11 @@ concentrée sur un domaine ; coût) :
 - **Un nom pour toutes les autres langues :** « Once Upon a Classroom »,
   avec l'assemblage anglais du logo (`identite/logo/README.md`) ; Playwrite
   FR Trad reste la cursive de l'identité dans toutes les langues (F16.4).
+  Confirmé par le porteur le 28 novembre 2026, après son doute sur
+  « Classroom » (« Once Upon a Class » étant pris) : on garde le nom. « Class »
+  se lirait aussi « un cours », « classroom » est le mot des enseignants pour
+  leur classe ; alternatives écartées : « Once Upon Our Class », « Our Class
+  Story », « Storyclass », « Class Tales ».
 - **Mots des adresses traduits** pour les pages publiques et pour l'adresse
   d'entrée des élèves imprimée sur l'affiche (par exemple `/classe`,
   `/class`, `/klasse`, `/clase`, `/classe`). Une fois connecté, une page
