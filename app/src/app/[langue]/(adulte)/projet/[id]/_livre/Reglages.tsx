@@ -2,6 +2,7 @@
 
 import { ouvrirOffreDuPass } from "@/composants/OffreDuPass";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Bulle } from "@/composants/Bulle";
@@ -9,10 +10,11 @@ import { adresseImage } from "@/composants/copie/Blocs";
 import { EditeurLeger } from "@/composants/EditeurLeger";
 import { useEnregistrement } from "@/composants/Enregistrement";
 import { Icone } from "@/composants/Icone";
-import { deposer, reduire, REFUS_IMPORT } from "@/composants/importer";
+import { deposer, reduire, useTextesDesImages } from "@/composants/importer";
 import { MARGE_MINIMALE, MARGES_DE_DEPART, zoneDeTexte, type Marges, type ReglagesDuLivre } from "@/domaine/mise-en-page";
 import { colonnesDesNoms, nomsTries, texteSimple, type FormePage, type PagesDuLivre } from "@/domaine/pages";
-import { pluriel } from "@/domaine/texte";
+import { formaterNombre } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
 import { listerImages } from "../../actions-images";
 import { reglerJeu } from "../../actions-preparation";
 import { PetiteDoublePage, type SourceApercu } from "./Apercu";
@@ -26,19 +28,12 @@ import { ChampTexte } from "@/composants/dictee/ChampDictable";
  * droite, comme les réglages d'un bloc dans la scène (étape 6, 15 octobre 2026).
  */
 
+/** Une page de début ou de fin ; son nom se lit dans `livre.pages` */
 type CleDePage = "titre" | "auteurs" | "commentLire" | "feuille" | "fin";
-const NOM_DE_PAGE: Record<CleDePage, string> = {
-  titre: "Page de titre",
-  auteurs: "Page des auteurs",
-  commentLire: "Comment lire ce livre",
-  feuille: "Feuille d’aventure",
-  fin: "Page de fin",
-};
 /** Le nom que la composition donne à chaque page de présentation (`data-page`) */
 const PAGE_COMPOSEE: Record<CleDePage, string> = { titre: "titre", auteurs: "auteurs", commentLire: "comment-lire", feuille: "feuille", fin: "fin" };
 /** Les pages qui portent un texte à écrire : elles s'ouvrent en grand */
 const PAGES_A_ECRIRE: CleDePage[] = ["commentLire", "fin"];
-const EXEMPLE = "Plus il avançait, plus la brume s’épaississait autour de lui. La lanterne clignotait toujours.";
 
 export function VoletReglages({
   projet, titre, reglages: recus, pages: recues, des, feuille, prenoms, aDesEnigmes, regles, parties, ordre, apercu, onVoirApercu,
@@ -64,6 +59,9 @@ export function VoletReglages({
   apercu: SourceApercu;
   onVoirApercu: () => void;
 }) {
+  const t = useTranslations("livre");
+  const tr = useTranslations("livre.reglages");
+  const EXEMPLE = tr("exemple");
   const [r, setR] = useState(recus);
   const [pages, setPages] = useState(recues);
   const [ouverte, setOuverte] = useState<CleDePage | null>(null);
@@ -112,7 +110,7 @@ export function VoletReglages({
         <PetiteDoublePage
           source={apercu}
           folio={apercu.charge?.apercu.presentation[PAGE_COMPOSEE[cle]] ?? null}
-          legende={`${NOM_DE_PAGE[cle]}, page ${apercu.charge?.apercu.presentation[PAGE_COMPOSEE[cle]] ?? ""}`}
+          legende={tr("legendePage", { nom: t(`pages.${cle}`), folio: String(apercu.charge?.apercu.presentation[PAGE_COMPOSEE[cle]] ?? "") })}
         />
       }
     />
@@ -122,49 +120,42 @@ export function VoletReglages({
     <div className="reglages">
       <div className="reglages__sections">
         <section className="reglages__section" aria-labelledby="texte-pages-t">
-          <h2 id="texte-pages-t">Texte et pages</h2>
+          <h2 id="texte-pages-t">{tr("texteEtPages")}</h2>
           <div className="reglages__colonnes">
             <div className="reglages__colonne">
-              <Groupe titre="Police">
-                <div className="cartes-reglage" role="radiogroup" aria-label="Police">
+              <Groupe titre={tr("police")}>
+                <div className="cartes-reglage" role="radiogroup" aria-label={tr("police")}>
                   {(["vollkorn", "andika"] as const).map((p) => (
-                    <CarteChoix key={p} nom="police" choisie={r.police === p} onChoisir={() => regler({ ...r, police: p })} etiquette={p === "vollkorn" ? "Vollkorn" : "Andika"} note={p === "vollkorn" ? "par défaut" : "premiers lecteurs"}>
+                    <CarteChoix key={p} nom="police" choisie={r.police === p} onChoisir={() => regler({ ...r, police: p })} etiquette={p === "vollkorn" ? "Vollkorn" : "Andika"} note={p === "vollkorn" ? tr("parDefaut") : tr("premiersLecteurs")}>
                       <span className={`carte-reglage__exemple carte-reglage__exemple--${p}`}>{EXEMPLE}</span>
                     </CarteChoix>
                   ))}
                 </div>
               </Groupe>
-              <Groupe titre="Taille du texte">
-                <div className="bascule" role="group" aria-label="Taille du texte">
-                  {(["petite", "moyenne", "grande"] as const).map((t) => (
-                    <button key={t} type="button" aria-pressed={r.taille === t} onClick={() => regler({ ...r, taille: t })}>
-                      {t === "petite" ? "Petite" : t === "moyenne" ? "Moyenne" : "Grande"}
+              <Groupe titre={tr("taille")}>
+                <div className="bascule" role="group" aria-label={tr("taille")}>
+                  {(["petite", "moyenne", "grande"] as const).map((x) => (
+                    <button key={x} type="button" aria-pressed={r.taille === x} onClick={() => regler({ ...r, taille: x })}>
+                      {tr(x)}
                     </button>
                   ))}
                 </div>
               </Groupe>
-              <Groupe titre="Alignement du récit">
-                <div className="cartes-reglage" role="radiogroup" aria-label="Alignement du récit">
-                  <CarteChoix nom="alignement" choisie={r.alignement === "justifie"} onChoisir={() => regler({ ...r, alignement: "justifie" })} etiquette="Justifié, avec césure" note="par défaut">
+              <Groupe titre={tr("alignement")}>
+                <div className="cartes-reglage" role="radiogroup" aria-label={tr("alignement")}>
+                  <CarteChoix nom="alignement" choisie={r.alignement === "justifie"} onChoisir={() => regler({ ...r, alignement: "justifie" })} etiquette={tr("justifie")} note={tr("parDefaut")}>
                     <span className="carte-reglage__exemple carte-reglage__exemple--justifie">{EXEMPLE}</span>
                   </CarteChoix>
-                  <CarteChoix nom="alignement" choisie={r.alignement === "gauche"} onChoisir={() => regler({ ...r, alignement: "gauche" })} etiquette="Aligné à gauche, sans césure">
+                  <CarteChoix nom="alignement" choisie={r.alignement === "gauche"} onChoisir={() => regler({ ...r, alignement: "gauche" })} etiquette={tr("gauche")}>
                     <span className="carte-reglage__exemple">{EXEMPLE}</span>
                   </CarteChoix>
                 </div>
               </Groupe>
             </div>
             <div className="reglages__colonne">
-              <Groupe
-                titre="Bas des pages du récit"
-                bulle={
-                  projet.aChoix
-                    ? "Un numéro de page se confondrait avec un numéro de passage : par défaut, rien. Les dés remplacent le lancer : ouvrir le livre au hasard donne une face."
-                    : "Le numéro de page est imprimé côté extérieur, sur les pages du récit seulement."
-                }
-              >
-                <div className="cx-seg" role="radiogroup" aria-label="Bas des pages du récit">
-                  {([["rien", "Rien"], ["numero", "Numéro de page"], ...(projet.aChoix && des ? [["des", des === 2 ? "Deux dés" : "Un dé"]] : [])] as [ReglagesDuLivre["basDePage"], string][]).map(([v, nom]) => (
+              <Groupe titre={tr("basDePage")} bulle={projet.aChoix ? tr("basDePageChoix") : tr("basDePageClassique")}>
+                <div className="cx-seg" role="radiogroup" aria-label={tr("basDePage")}>
+                  {([["rien", tr("rien")], ["numero", tr("numeroDePage")], ...(projet.aChoix && des ? [["des", des === 2 ? tr("deuxDes") : tr("unDe")]] : [])] as [ReglagesDuLivre["basDePage"], string][]).map(([v, nom]) => (
                     <label key={v}>
                       <input type="radio" name="bas-de-page" checked={r.basDePage === v} onChange={() => regler({ ...r, basDePage: v })} />
                       <span>{nom}</span>
@@ -172,24 +163,24 @@ export function VoletReglages({
                   ))}
                 </div>
               </Groupe>
-              <Groupe titre="Titres et nouvelles pages">
+              <Groupe titre={tr("titres")}>
                 <div className="reglages__inters">
                   <Inter oui={r.titresDePartie} onChange={(v) => regler({ ...r, titresDePartie: v })}>
-                    Imprimer les titres de partie
+                    {tr("titresDePartie")}
                   </Inter>
                   <Inter oui={r.partieNouvellePage} onChange={(v) => regler({ ...r, partieNouvellePage: v })}>
-                    Chaque partie commence sur une nouvelle page
+                    {tr("partieNouvellePage")}
                   </Inter>
                   {projet.aChoix ? null : (
                     <>
                       <Inter oui={r.titresDeChapitre} onChange={(v) => regler({ ...r, titresDeChapitre: v })}>
-                        Imprimer les titres de chapitre
+                        {tr("titresDeChapitre")}
                       </Inter>
                       <Inter oui={r.chapitreNouvellePage} onChange={(v) => regler({ ...r, chapitreNouvellePage: v })}>
-                        Chaque chapitre commence sur une nouvelle page
+                        {tr("chapitreNouvellePage")}
                       </Inter>
                       <Inter oui={r.filetsEntreScenes} onChange={(v) => regler({ ...r, filetsEntreScenes: v })}>
-                        Séparer les scènes par un filet
+                        {tr("filets")}
                       </Inter>
                     </>
                   )}
@@ -203,7 +194,7 @@ export function VoletReglages({
         {parties ? <OrdreDesPassages projetId={projet.id} parties={parties} ordre={ordre} /> : null}
 
         <section className="reglages__section" aria-labelledby="pages-t">
-          <h2 id="pages-t">Pages de début et de fin</h2>
+          <h2 id="pages-t">{tr("pagesDebutFin")}</h2>
           <ul className="pages-du-livre">
             {listePages.map((cle) => (
               <LigneDePage
@@ -225,7 +216,7 @@ export function VoletReglages({
       </div>
 
       {/* La colonne de droite est réservée : le panneau d'une page y remplace le livre en petit, rien ne se déplace */}
-      <aside className="reglages__cote" aria-label="Le livre en petit">
+      <aside className="reglages__cote" aria-label={tr("livreEnPetit")}>
         {ouverte && !PAGES_A_ECRIRE.includes(ouverte) ? (
           panneau(ouverte)
         ) : (
@@ -233,16 +224,16 @@ export function VoletReglages({
             <PetiteDoublePage
               source={apercu}
               folio={apercu.charge ? apercu.charge.apercu.premierePageDuRecit || 1 : null}
-              legende={apercu.charge ? `Début du récit · ${apercu.charge.apercu.pages} pages en tout` : ""}
+              legende={apercu.charge ? tr("debutDuRecit", { pages: apercu.charge.apercu.pages }) : ""}
             />
             <button type="button" className="btn btn--petit" onClick={onVoirApercu}>
               <Icone nom="livre" />
-              Voir l’aperçu
+              {tr("voirApercu")}
             </button>
           </section>
         )}
         <p className="reglages__etat" role="status">
-          {enreg.erreur ?? (enreg.enCours ? "Enregistrement…" : enreg.enregistre ? "Enregistré" : "")}
+          {enreg.erreur ?? (enreg.enCours ? t("enregistrement") : enreg.enregistre ? t("enregistre") : "")}
         </p>
       </aside>
       {ouverte && PAGES_A_ECRIRE.includes(ouverte) ? <GrandeFenetre onFermer={() => setOuverte(null)}>{panneau(ouverte, true)}</GrandeFenetre> : null}
@@ -258,6 +249,7 @@ export type PartieDuLivre = { id: string; titre: string; avecPrecedente: boolean
  * « Réordonner les passages » ou « Garder cet ordre », et le doute quand le livre a changé.
  */
 function OrdreDesPassages({ projetId, parties, ordre }: { projetId: string; parties: PartieDuLivre[]; ordre: EtatDeLOrdre | null }) {
+  const to = useTranslations("livre.ordre");
   const [enCours, setEnCours] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const groupes: { partie: PartieDuLivre; rang: number }[][] = [];
@@ -272,25 +264,24 @@ function OrdreDesPassages({ projetId, parties, ordre }: { projetId: string; part
     setEnCours(null);
     if (!r.ok) setErreur(r.erreur);
   };
-  const numeros = (n: [number, number] | null) => (!n ? "hors du livre" : n[0] === n[1] ? `n° ${n[0]}` : `n° ${n[0]} à ${n[1]}`);
+  const t = useTranslations("livre");
+  const numeros = (n: [number, number] | null) => (!n ? to("horsDuLivre") : n[0] === n[1] ? t("numero", { n: String(n[0]) }) : to("numeros", { de: String(n[0]), a: String(n[1]) }));
   const interrupteur = (partie: PartieDuLivre, rang: number) => (
     <label className="inter melange__inter">
       <input type="checkbox" role="switch" checked={partie.avecPrecedente} disabled={enCours !== null} onChange={(e) => void reunir(partie, e.target.checked)} />
       <span className="inter__piste" aria-hidden="true" />
-      <span>
-        Mélanger les parties {rang - 1} et {rang}
-      </span>
+      <span>{to("melanger", { avant: rang - 1, partie: rang })}</span>
     </label>
   );
   return (
     <section className="reglages__section" aria-labelledby="ordre-t">
       <h2 id="ordre-t" className="reglages__titre-section">
-        Ordre des passages
-        <Bulle question="Pourquoi mélanger des parties ensemble ?">
-          <span>Quand des parties sont très courtes, leurs passages se cachent mieux mélangés ensemble. Les numéros changent, les renvois suivent.</span>
+        {to("titre")}
+        <Bulle question={to("question")}>
+          <span>{to("reponse")}</span>
         </Bulle>
       </h2>
-      <p className="reglages__phrase">Les passages sont mélangés dans chaque partie : la suite d’un choix n’est pas à côté de lui.</p>
+      <p className="reglages__phrase">{to("phrase")}</p>
       <div className="melange">
         {groupes.map((groupe, gi) => {
           const bornes = groupe.flatMap((x) => x.partie.numeros ?? []);
@@ -302,14 +293,12 @@ function OrdreDesPassages({ projetId, parties, ordre }: { projetId: string; part
                   <div key={partie.id} className="melange__partie-bloc">
                     {j > 0 ? interrupteur(partie, rang) : null}
                     <p className="melange__partie">
-                      <b>Partie {rang}</b> · {partie.titre} · <span className="melange__numeros">{numeros(partie.numeros)}</span>
+                      <b>{to("partie", { rang })}</b> · {partie.titre} · <span className="melange__numeros">{numeros(partie.numeros)}</span>
                     </p>
                   </div>
                 ))}
                 {groupe.length > 1 && bornes.length ? (
-                  <p className="melange__ensemble">
-                    n° {Math.min(...bornes)} à {Math.max(...bornes)}, mélangés ensemble
-                  </p>
+                  <p className="melange__ensemble">{to("melangesEnsemble", { de: String(Math.min(...bornes)), a: String(Math.max(...bornes)) })}</p>
                 ) : null}
               </div>
             </div>
@@ -332,6 +321,8 @@ function OrdreDesPassages({ projetId, parties, ordre }: { projetId: string; part
  * (F11-AC81). Le doute se dit ici, avec ses deux réponses (F11-AC86).
  */
 function MoinsDeBlanc({ projetId, ordre }: { projetId: string; ordre: EtatDeLOrdre | null }) {
+  const t = useTranslations("livre");
+  const to = useTranslations("livre.ordre");
   const routeur = useRouter();
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -348,7 +339,7 @@ function MoinsDeBlanc({ projetId, ordre }: { projetId: string; ordre: EtatDeLOrd
     try {
       r = (await (await fetch(`/livre/${projetId}/reordonner`, { method: "POST" })).json()) as Reordonne;
     } catch {
-      r = { ok: false, erreur: "L’ordre n’a pas pu être changé. Réessayez dans un instant." };
+      r = { ok: false, erreur: to("rate") };
     }
     if (!r.ok && r.rien) {
       // Aucun ordre ne fait mieux : c'est une réponse, l'ordre actuel est gardé (révision de novembre 2026)
@@ -382,13 +373,9 @@ function MoinsDeBlanc({ projetId, ordre }: { projetId: string; ordre: EtatDeLOrd
     <div className={`blanc${ordre?.doute ? " blanc--doute" : ""}`} id="moins-de-blanc">
       <h3 className="reglages__titre">
         {ordre?.doute ? <Icone nom="alerte" /> : null}
-        {ordre?.doute ? "Le livre a changé." : "Moins de blanc"}
+        {ordre?.doute ? to("livreAChange") : to("moinsDeBlanc")}
       </h3>
-      <p className="reglages__phrase">
-        {ordre?.doute
-          ? "Des passages ont changé de page depuis que l’ordre a été décidé. Gardez-le, ou réordonnez à nouveau."
-          : "Les passages de chaque partie sont rangés pour laisser moins de blanc au bas des pages."}
-      </p>
+      <p className="reglages__phrase">{ordre?.doute ? to("doute") : to("blanc")}</p>
       {rien ? (
         <p className="blanc__rien" role="status">
           {rien}
@@ -396,42 +383,42 @@ function MoinsDeBlanc({ projetId, ordre }: { projetId: string; ordre: EtatDeLOrd
       ) : fait && !ordre?.doute ? (
         <p className="blanc__fait" role="status">
           <Icone nom="coche" />
-          Passages réordonnés{fait.gain ? ` : environ ${fait.gain} mm de blanc en moins` : ""}.
+          {fait.gain ? to("reordonnesGain", { mm: String(fait.gain) }) : to("reordonnes")}
         </p>
       ) : decision === "garde" && !ordre?.doute ? (
         <p className="blanc__fait" role="status">
           <Icone nom="coche" />
-          Ordre gardé.
+          {to("garde")}
         </p>
       ) : null}
       {avertir ? (
-        <div className="blanc__avertir" role="group" aria-label="Réordonner à nouveau ?">
-          <p>Vos déplacements de passages seront abandonnés ; les réglages et les images sont gardés.</p>
+        <div className="blanc__avertir" role="group" aria-label={to("aNouveauQuestion")}>
+          <p>{to("abandon")}</p>
           <p className="blanc__cmd">
             <button type="button" className="btn btn--primaire" disabled={enCours} onClick={() => void reordonner()}>
-              Réordonner quand même
+              {to("quandMeme")}
             </button>
             <button type="button" className="lien" onClick={() => setAvertir(false)}>
-              Annuler
+              {t("annuler")}
             </button>
           </p>
         </div>
       ) : (
         <>
-          <p className="blanc__encadre">Les numéros changent, les renvois suivent.</p>
+          <p className="blanc__encadre">{to("renvois")}</p>
           <p className="blanc__cmd">
             {/* Plein seulement quand une réponse est attendue : sinon « La mise en page me convient » est le bouton principal */}
             <button type="button" className={`btn${ordre?.doute ? " btn--primaire" : ""}`} disabled={enCours} aria-busy={enCours || undefined} onClick={demander}>
-              {enCours ? "Calcul…" : decision === "reordonne" ? "Réordonner à nouveau" : "Réordonner les passages"}
+              {enCours ? to("calcul") : decision === "reordonne" ? to("aNouveau") : to("reordonner")}
             </button>
             {(decision === null && !rien) || ordre?.doute ? (
               <button type="button" className="btn" disabled={enCours} onClick={() => void garder()}>
-                Garder cet ordre
+                {to("garder")}
               </button>
             ) : null}
             {fait && !ordre?.doute ? (
               <button type="button" className="lien" disabled={enCours} onClick={() => void annuler()}>
-                Annuler
+                {t("annuler")}
               </button>
             ) : null}
           </p>
@@ -450,12 +437,13 @@ const presenter = (p: PagesDuLivre, cle: CleDePage, oui: boolean): PagesDuLivre 
   cle === "auteurs" ? { ...p, auteurs: { ...p.auteurs, presente: oui } } : cle === "commentLire" ? { ...p, commentLire: { ...p.commentLire, presente: oui } } : cle === "fin" ? { ...p, fin: { ...p.fin, presente: oui } } : p;
 
 function Groupe({ titre, bulle, children }: { titre: string; bulle?: string; children: ReactNode }) {
+  const tr = useTranslations("livre.reglages");
   return (
     <div className="reglages__groupe">
       <h3 className="reglages__titre">
         {titre}
         {bulle ? (
-          <Bulle question={`${titre} : à quoi sert ce réglage ?`}>
+          <Bulle question={tr("aQuoiSert", { titre })}>
             <span>{bulle}</span>
           </Bulle>
         ) : null}
@@ -488,26 +476,30 @@ function Inter({ oui, onChange, children }: { oui: boolean; onChange: (oui: bool
   );
 }
 
-const COTES: { cle: keyof Marges; nom: string }[] = [
-  { cle: "haut", nom: "Haut" },
-  { cle: "bas", nom: "Bas" },
-  { cle: "exterieur", nom: "Extérieur" },
-  { cle: "interieur", nom: "Intérieur, côté reliure" },
+/** Les quatre marges ; leur nom se lit dans `livre.reglages.cotes` (« Intérieur, côté reliure » dans les champs) */
+const COTES: { cle: keyof Marges; nom: "haut" | "bas" | "exterieur" | "interieurLong" }[] = [
+  { cle: "haut", nom: "haut" },
+  { cle: "bas", nom: "bas" },
+  { cle: "exterieur", nom: "exterieur" },
+  { cle: "interieur", nom: "interieurLong" },
 ];
-const enMm = (n: number) => String(n).replace(".", ",");
-const COURT: Record<keyof Marges, string> = { haut: "Haut", bas: "Bas", exterieur: "Extérieur", interieur: "Intérieur" };
+/** « 15,5 » en français, « 15.5 » en anglais : une marge au dixième, sans séparateur de milliers */
+const enMm = (langue: Langue, n: number) => formaterNombre(langue, n, { useGrouping: false, maximumFractionDigits: 1 });
 
 /** Les marges, repliées sur une ligne : on y touche rarement (étape 6, 15 octobre 2026). */
 function ReglageDesMarges({ marges, onChange }: { marges: Marges; onChange: (m: Marges) => void }) {
+  const t = useTranslations("livre");
+  const tr = useTranslations("livre.reglages");
+  const langue = useLocale();
   const [ouvertes, setOuvertes] = useState(false);
-  const [saisies, setSaisies] = useState<Record<keyof Marges, string>>(() => Object.fromEntries(COTES.map((c) => [c.cle, enMm(marges[c.cle])])) as Record<keyof Marges, string>);
+  const [saisies, setSaisies] = useState<Record<keyof Marges, string>>(() => Object.fromEntries(COTES.map((c) => [c.cle, enMm(langue, marges[c.cle])])) as Record<keyof Marges, string>);
   const [refus, setRefus] = useState<Partial<Record<keyof Marges, string>>>({});
   const [cote, setCote] = useState<keyof Marges | null>(null);
   const valider = (cle: keyof Marges) => {
     const n = Number.parseFloat(saisies[cle].replace(",", "."));
     if (!Number.isFinite(n) || n < MARGE_MINIMALE || n > 40) {
-      setRefus((r) => ({ ...r, [cle]: n < MARGE_MINIMALE ? `${saisies[cle] || "0"} mm refusé : ${MARGE_MINIMALE} mm au moins.` : `${saisies[cle]} mm refusé : 40 mm au plus.` }));
-      setSaisies((s) => ({ ...s, [cle]: enMm(marges[cle]) }));
+      setRefus((r) => ({ ...r, [cle]: n < MARGE_MINIMALE ? tr("margeTropPetite", { saisie: saisies[cle] || "0", min: MARGE_MINIMALE }) : tr("margeTropGrande", { saisie: saisies[cle], max: 40 }) }));
+      setSaisies((s) => ({ ...s, [cle]: enMm(langue, marges[cle]) }));
       return;
     }
     setRefus((r) => ({ ...r, [cle]: undefined }));
@@ -517,15 +509,15 @@ function ReglageDesMarges({ marges, onChange }: { marges: Marges; onChange: (m: 
   return (
     <div className="reglages__groupe">
       <h3 className="reglages__titre">
-        Marges
-        <Bulle question="Pourquoi changer les marges ?">
-          <span>Pour votre imprimeur, ou votre goût. La marge intérieure, du côté de la reliure, alterne entre pages de gauche et de droite. Sous 10 mm, un texte risquerait d’être rogné.</span>
+        {tr("marges")}
+        <Bulle question={tr("margesQuestion")}>
+          <span>{tr("margesReponse")}</span>
         </Bulle>
       </h3>
       <p className="marges__ligne">
-        <span className="marges__valeurs">{COTES.map((c) => `${COURT[c.cle]} ${enMm(marges[c.cle])}`).join(" · ")} mm</span>
+        <span className="marges__valeurs">{COTES.map((c) => `${tr(`cotes.${c.cle}`)} ${enMm(langue, marges[c.cle])}`).join(" · ")} mm</span>
         <button type="button" className="lien" aria-expanded={ouvertes} onClick={() => setOuvertes(!ouvertes)}>
-          {ouvertes ? "Replier" : "Modifier"}
+          {ouvertes ? tr("replier") : t("modifier")}
         </button>
       </p>
       {ouvertes ? (
@@ -533,7 +525,7 @@ function ReglageDesMarges({ marges, onChange }: { marges: Marges; onChange: (m: 
         <div className="marges__champs">
           {COTES.map((c) => (
             <label key={c.cle} className="champ">
-              <span>{c.nom}</span>
+              <span>{tr(`cotes.${c.nom}`)}</span>
               <span className="marges__champ">
                 <input
                   className="pchamp"
@@ -563,12 +555,12 @@ function ReglageDesMarges({ marges, onChange }: { marges: Marges; onChange: (m: 
               className="lien"
               disabled={deDepart}
               onClick={() => {
-                setSaisies(Object.fromEntries(COTES.map((c) => [c.cle, enMm(MARGES_DE_DEPART[c.cle])])) as Record<keyof Marges, string>);
+                setSaisies(Object.fromEntries(COTES.map((c) => [c.cle, enMm(langue, MARGES_DE_DEPART[c.cle])])) as Record<keyof Marges, string>);
                 setRefus({});
                 onChange({ ...MARGES_DE_DEPART });
               }}
             >
-              Valeurs de départ
+              {tr("valeursDeDepart")}
             </button>
           </p>
         </div>
@@ -620,21 +612,23 @@ function LigneDePage({
   onOuvrir: () => void;
   onPresente: (oui: boolean) => void;
 }) {
+  const t = useTranslations("livre");
+  const tr = useTranslations("livre.reglages");
   const page = pages[cle];
   const forme: FormePage = page.forme;
   const presente = cle === "titre" || cle === "feuille" ? true : (page as { presente: boolean }).presente;
   const resume =
     forme === "image"
-      ? page.imageId ? "Image pleine page" : "Image pleine page, à choisir"
+      ? page.imageId ? tr("imagePleinePage") : tr("imageAChoisir")
       : cle === "titre"
-        ? "Toujours présente"
+        ? tr("toujoursPresente")
         : cle === "auteurs"
-          ? `${nomsUtiles(pages.auteurs.noms).length ? `${nomsUtiles(pages.auteurs.noms).length} prénom${pluriel(nomsUtiles(pages.auteurs.noms).length)}` : "Aucun prénom"} · ${pages.auteurs.place === "debut" ? "au début" : "à la fin"}`
+          ? `${tr("prenoms", { n: nomsUtiles(pages.auteurs.noms).length })} · ${pages.auteurs.place === "debut" ? tr("auDebut") : tr("aLaFin")}`
           : cle === "feuille"
-            ? `${feuille?.length ?? 0} section${pluriel(feuille?.length ?? 0)}, dans le livre et en ligne`
+            ? tr("sections", { n: feuille?.length ?? 0 })
             : cle === "commentLire"
-              ? "Proposée par défaut"
-              : texteSimple(pages.fin.texte).trim() ? "Un texte court" : "Facultative";
+              ? tr("proposeeParDefaut")
+              : texteSimple(pages.fin.texte).trim() ? tr("texteCourt") : tr("facultative");
   // Une page des auteurs sans prénom attend : elle s'imprimerait vide
   const attend = presente && cle === "auteurs" && !nomsUtiles(pages.auteurs.noms).length;
   return (
@@ -652,7 +646,7 @@ function LigneDePage({
         )}
       </span>
       <span className="page-du-livre__texte">
-        <b>{NOM_DE_PAGE[cle]}</b>
+        <b>{t(`pages.${cle}`)}</b>
         <small className={attend ? "page-du-livre__attend" : undefined}>
           {attend ? <Icone nom="alerte" /> : null}
           {resume}
@@ -662,13 +656,13 @@ function LigneDePage({
         <span className="page-du-livre__inter page-du-livre__inter--vide" aria-hidden="true" />
       ) : (
         <label className="inter page-du-livre__inter">
-          <input type="checkbox" role="switch" checked={presente} onChange={(e) => onPresente(e.target.checked)} aria-label={`${NOM_DE_PAGE[cle]} dans le livre`} />
+          <input type="checkbox" role="switch" checked={presente} onChange={(e) => onPresente(e.target.checked)} aria-label={tr("dansLeLivreAria", { nom: t(`pages.${cle}`) })} />
           <span className="inter__piste" aria-hidden="true" />
-          <span aria-hidden="true">Dans le livre</span>
+          <span aria-hidden="true">{t("dansLeLivre")}</span>
         </label>
       )}
       <button type="button" className="btn btn--petit" aria-expanded={ouverte} onClick={onOuvrir}>
-        Modifier
+        {t("modifier")}
       </button>
     </li>
   );
@@ -695,6 +689,8 @@ function PanneauDePage({
   /** La petite double page autour de cette page, qui suit la saisie */
   doublePage: ReactNode;
 }) {
+  const t = useTranslations("livre");
+  const tr = useTranslations("livre.reglages");
   const page = pages[cle];
   const changer = <K extends CleDePage>(k: K, valeurs: Partial<PagesDuLivre[K]>) => onChange({ ...pages, [k]: { ...pages[k], ...valeurs } });
   const tete = useRef<HTMLElement>(null);
@@ -708,7 +704,7 @@ function PanneauDePage({
   return (
     <section
       className={`cx cx--page${large ? " cx--large" : ""}`}
-      aria-label={NOM_DE_PAGE[cle]}
+      aria-label={t(`pages.${cle}`)}
       tabIndex={-1}
       ref={tete}
       onKeyDown={(e) => {
@@ -719,13 +715,13 @@ function PanneauDePage({
     >
       <header className="cx__tete">
         <Icone nom="livre" />
-        <h3>{NOM_DE_PAGE[cle]}</h3>
+        <h3>{t(`pages.${cle}`)}</h3>
         {large ? (
           <button type="button" className="btn btn--petit" onClick={onFermer}>
-            Fermer
+            {t("fermer")}
           </button>
         ) : (
-          <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label="Fermer le panneau">
+          <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label={tr("fermerPanneau")}>
             <Icone nom="fermer" />
           </button>
         )}
@@ -734,12 +730,12 @@ function PanneauDePage({
         <div className="cx__double">{doublePage}</div>
         <div className="cx__reste">
           <fieldset className="cx-issues">
-            <legend>Forme de la page</legend>
-            <div className="cx-seg" role="radiogroup" aria-label="Forme de la page">
+            <legend>{tr("forme")}</legend>
+            <div className="cx-seg" role="radiogroup" aria-label={tr("forme")}>
               {(["modele", "image"] as const).map((f) => (
                 <label key={f}>
                   <input type="radio" name={`forme-${cle}`} checked={page.forme === f} onChange={() => changer(cle, { forme: f } as Partial<PagesDuLivre[typeof cle]>)} />
-                  <span>{f === "modele" ? "Modèle" : "Image pleine page"}</span>
+                  <span>{f === "modele" ? tr("modele") : tr("imagePleinePage")}</span>
                 </label>
               ))}
             </div>
@@ -751,25 +747,22 @@ function PanneauDePage({
               {cle === "titre" && projet.couverture && page.imageId !== projet.couverture ? (
                 <p className="cx__cmd">
                   <button type="button" className="lien" onClick={() => changer(cle, { imageId: projet.couverture } as Partial<PagesDuLivre[typeof cle]>)}>
-                    Reprendre la couverture
+                    {tr("reprendreCouverture")}
                   </button>
                 </p>
               ) : null}
               <ChoisirImageDePage projetId={projet.id} choisie={page.imageId} onChoisir={(id) => changer(cle, { imageId: id } as Partial<PagesDuLivre[typeof cle]>)} />
               <p className="cx-aide page-dimension">
-                Dimension utile : {Math.round(zone.largeur)} × {Math.round(zone.hauteur)} mm
-                <Bulle question="Comment dessiner la page à la bonne taille ?">
-                  <span>
-                    À 300 points par pouce : {Math.round((zone.largeur / 25.4) * 300).toLocaleString("fr-FR")} × {Math.round((zone.hauteur / 25.4) * 300).toLocaleString("fr-FR")} points. Une page
-                    dessinée bord à bord est réduite pour tenir dans les marges.
-                  </span>
+                {tr("dimension", { l: Math.round(zone.largeur), h: Math.round(zone.hauteur) })}
+                <Bulle question={tr("tailleQuestion")}>
+                  <span>{tr("tailleReponse", { l: Math.round((zone.largeur / 25.4) * 300), h: Math.round((zone.hauteur / 25.4) * 300) })}</span>
                 </Bulle>
               </p>
               {cle === "feuille" && feuille ? (
                 <p className="cx-aide">
-                  En ligne, le lecteur garde la feuille de la préparation.
-                  <Bulle question="L’image et la feuille en ligne doivent-elles s’accorder ?">
-                    <span>Oui : dessinez les mêmes sections ({feuille.join(", ")}). L’application ne le vérifie pas.</span>
+                  {tr("feuilleEnLigne")}
+                  <Bulle question={tr("feuilleQuestion")}>
+                    <span>{tr("feuilleReponse", { sections: feuille.join(", ") })}</span>
                   </Bulle>
                 </p>
               ) : null}
@@ -778,46 +771,46 @@ function PanneauDePage({
             <>
               <div className="champ page-champ--fixe">
                 <span className="page-champ__tete">
-                  Titre
-                  <Bulle question="Où changer le titre ?">
-                    <span>C’est le titre du projet : il se change par le menu ⋯ à droite de son nom, en haut de la page.</span>
+                  {tr("titre")}
+                  <Bulle question={tr("titreQuestion")}>
+                    <span>{tr("titreReponse")}</span>
                   </Bulle>
                 </span>
                 <b className="page-titre">{titre}</b>
               </div>
-              <Champ libelle="Sous-titre" valeur={pages.titre.sousTitre} invite="Facultatif" onChange={(v) => changer("titre", { sousTitre: v })} />
-              <Champ libelle={projet.deClasse ? "Ligne de la classe" : "Auteur"} valeur={pages.titre.ligne} onChange={(v) => changer("titre", { ligne: v })} />
-              <Champ libelle="Année" valeur={pages.titre.annee} onChange={(v) => changer("titre", { annee: v })} />
+              <Champ libelle={tr("sousTitre")} valeur={pages.titre.sousTitre} invite={tr("facultatif")} onChange={(v) => changer("titre", { sousTitre: v })} />
+              <Champ libelle={projet.deClasse ? tr("ligneClasse") : tr("auteur")} valeur={pages.titre.ligne} onChange={(v) => changer("titre", { ligne: v })} />
+              <Champ libelle={tr("annee")} valeur={pages.titre.annee} onChange={(v) => changer("titre", { annee: v })} />
               <div className="page-illustration">
-                <p className="cx-titre">Illustration, facultative</p>
+                <p className="cx-titre">{tr("illustration")}</p>
                 <ChoisirImageDePage projetId={projet.id} choisie={pages.titre.illustration} onChoisir={(id) => changer("titre", { illustration: id })} retirable />
               </div>
             </>
           ) : cle === "auteurs" ? (
             <>
-              <Champ libelle="Phrase d’introduction" valeur={pages.auteurs.introduction} onChange={(v) => changer("auteurs", { introduction: v })} />
+              <Champ libelle={tr("introduction")} valeur={pages.auteurs.introduction} onChange={(v) => changer("auteurs", { introduction: v })} />
               <label className="champ">
                 <span>
-                  Prénoms, un par ligne
-                  <small className="page-champ__note"> · imprimés par ordre alphabétique, sur {colonnesDesNoms(pages.auteurs.noms.length)} colonne{pluriel(colonnesDesNoms(pages.auteurs.noms.length))}</small>
+                  {tr("prenomsParLigne")}
+                  <small className="page-champ__note"> · {tr("colonnes", { n: colonnesDesNoms(pages.auteurs.noms.length) })}</small>
                 </span>
                 <textarea className="pchamp" rows={8} value={pages.auteurs.noms.join("\n")} onChange={(e) => changer("auteurs", { noms: e.target.value.split("\n") })} />
               </label>
               {projet.deClasse && prenoms.length && nomsTries(prenoms).join("|") !== nomsTries(pages.auteurs.noms).join("|") ? (
                 <p className="cx-aide">
                   <button type="button" className="lien" onClick={() => changer("auteurs", { noms: [...prenoms] })}>
-                    Reprendre les prénoms de la classe
+                    {tr("prenomsDeLaClasse")}
                   </button>
                 </p>
               ) : null}
-              <Champ libelle="Dernière ligne" valeur={pages.auteurs.conclusion} invite="Facultative" onChange={(v) => changer("auteurs", { conclusion: v })} />
+              <Champ libelle={tr("derniereLigne")} valeur={pages.auteurs.conclusion} invite={tr("facultative")} onChange={(v) => changer("auteurs", { conclusion: v })} />
               <fieldset className="cx-issues">
-                <legend>Place dans le livre</legend>
-                <div className="cx-seg" role="radiogroup" aria-label="Place dans le livre">
+                <legend>{tr("place")}</legend>
+                <div className="cx-seg" role="radiogroup" aria-label={tr("place")}>
                   {(["debut", "fin"] as const).map((pl) => (
                     <label key={pl}>
                       <input type="radio" name="place-auteurs" checked={pages.auteurs.place === pl} onChange={() => changer("auteurs", { place: pl })} />
-                      <span>{pl === "debut" ? "Au début" : "À la fin"}</span>
+                      <span>{pl === "debut" ? tr("debut") : tr("fin")}</span>
                     </label>
                   ))}
                 </div>
@@ -825,7 +818,7 @@ function PanneauDePage({
             </>
           ) : cle === "commentLire" ? (
             <>
-              <EditeurLeger libelle="Texte de « Comment lire ce livre »" valeur={pages.commentLire.texte} onChange={(t) => changer("commentLire", { texte: t })} />
+              <EditeurLeger libelle={tr("texteCommentLire")} valeur={pages.commentLire.texte} onChange={(x) => changer("commentLire", { texte: x })} />
               <label className="inter">
                 <input
                   type="checkbox"
@@ -834,20 +827,23 @@ function PanneauDePage({
                   onChange={(e) => changer("commentLire", { enigmes: e.target.checked })}
                 />
                 <span className="inter__piste" aria-hidden="true" />
-                <span>Expliquer les énigmes</span>
+                <span>{tr("enigmes")}</span>
               </label>
               <ReglesDuJeu projetId={projet.id} depart={regles} desImprimes={desImprimes} />
             </>
           ) : cle === "feuille" ? (
             <p className="cx-aide">
-              Ses sections ({feuille?.join(", ")}) se règlent dans la{" "}
-              <Link className="lien" href={`/projet/${projet.id}/preparation`}>
-                Préparation
-              </Link>
-              .
+              {tr.rich("sectionsFeuille", {
+                sections: feuille?.join(", ") ?? "",
+                lien: (m) => (
+                  <Link className="lien" href={`/projet/${projet.id}/preparation`}>
+                    {m}
+                  </Link>
+                ),
+              })}
             </p>
           ) : (
-            <EditeurLeger libelle="Texte de la page de fin" valeur={pages.fin.texte} invite="Un texte court" onChange={(t) => changer("fin", { texte: t })} />
+            <EditeurLeger libelle={tr("texteFin")} valeur={pages.fin.texte} invite={tr("texteCourt")} onChange={(x) => changer("fin", { texte: x })} />
           )}
         </div>
       </div>
@@ -869,6 +865,8 @@ function Champ({ libelle, valeur, invite, onChange }: { libelle: string; valeur:
 
 /** Choisir une image du projet, ou en importer une (F10) : la même fiche que dans la scène. */
 function ChoisirImageDePage({ projetId, choisie, onChoisir, retirable }: { projetId: string; choisie: string | null; onChoisir: (id: string | null) => void; retirable?: boolean }) {
+  const tr = useTranslations("livre.reglages");
+  const textesImport = useTextesDesImages();
   const [images, setImages] = useState<string[] | null>(null);
   const [attente, setAttente] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -885,7 +883,7 @@ function ChoisirImageDePage({ projetId, choisie, onChoisir, retirable }: { proje
     setAttente(true);
     setErreur(null);
     const reduite = await reduire(choisi, true);
-    const fait = reduite ? await deposer(projetId, reduite) : ({ ok: false, erreur: REFUS_IMPORT } as const);
+    const fait = reduite ? await deposer(projetId, reduite, textesImport) : ({ ok: false, erreur: textesImport.refus } as const);
     if (reduite) URL.revokeObjectURL(reduite.apercu);
     setAttente(false);
     if (fichier.current) fichier.current.value = "";
@@ -898,14 +896,14 @@ function ChoisirImageDePage({ projetId, choisie, onChoisir, retirable }: { proje
       <p className="cx__cmd">
         <button type="button" className="btn btn--petit" disabled={attente} aria-busy={attente || undefined} onClick={() => fichier.current?.click()}>
           <Icone nom="importer" />
-          {attente ? "Import en cours…" : "Importer une image"}
+          {attente ? tr("importEnCours") : tr("importer")}
         </button>
         {retirable && choisie ? (
           <button type="button" className="lien" onClick={() => onChoisir(null)}>
-            Retirer l’illustration
+            {tr("retirerIllustration")}
           </button>
         ) : null}
-        <input ref={fichier} className="vh" type="file" tabIndex={-1} aria-label="Fichier de l’image" accept="image/jpeg,image/png,image/webp" onChange={(e) => void importer(e.target.files?.[0])} />
+        <input ref={fichier} className="vh" type="file" tabIndex={-1} aria-label={tr("fichier")} accept="image/jpeg,image/png,image/webp" onChange={(e) => void importer(e.target.files?.[0])} />
       </p>
       {erreur ? (
         <p className="erreur" role="alert">
@@ -913,10 +911,10 @@ function ChoisirImageDePage({ projetId, choisie, onChoisir, retirable }: { proje
         </p>
       ) : null}
       {images?.length ? (
-        <ul className="cx-vignettes" aria-label="Images du projet">
+        <ul className="cx-vignettes" aria-label={tr("imagesDuProjet")}>
           {images.map((id, i) => (
             <li key={id}>
-              <button type="button" aria-pressed={choisie === id} onClick={() => onChoisir(id)} aria-label={`Image ${i + 1} du projet`}>
+              <button type="button" aria-pressed={choisie === id} onClick={() => onChoisir(id)} aria-label={tr("imageN", { n: i + 1 })}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- servie par l'application, qui vérifie qui peut la voir */}
                 <img src={adresseImage(id)} alt="" loading="lazy" />
               </button>
@@ -924,7 +922,7 @@ function ChoisirImageDePage({ projetId, choisie, onChoisir, retirable }: { proje
           ))}
         </ul>
       ) : images ? (
-        <p className="cx-aide">Aucune image dans le projet pour l’instant.</p>
+        <p className="cx-aide">{tr("aucuneImage")}</p>
       ) : null}
     </div>
   );
@@ -936,17 +934,16 @@ function ChoisirImageDePage({ projetId, choisie, onChoisir, retirable }: { proje
  * porteur le 25 octobre 2026). Un paragraphe par ligne.
  */
 function ReglesDuJeu({ projetId, depart, desImprimes }: { projetId: string; depart: string; desImprimes: boolean }) {
+  const t = useTranslations("livre");
+  const tr = useTranslations("livre.reglages");
   const [texte, setTexte] = useState(depart);
   const e = useEnregistrement();
   return (
     <div className="champ page-regles">
       <span className="page-champ__tete">
-        <label htmlFor="page-regles">Règles du jeu</label>
-        <Bulle question="Où ces règles s’impriment-elles ?">
-          <span>
-            À la suite de ce texte{desImprimes ? ", avant la phrase des dés" : ""}. Ce sont les mêmes que dans la Préparation : les changer ici les change
-            là-bas. Un paragraphe par ligne.
-          </span>
+        <label htmlFor="page-regles">{tr("regles")}</label>
+        <Bulle question={tr("reglesQuestion")}>
+          <span>{desImprimes ? tr("reglesReponseDes") : tr("reglesReponse")}</span>
         </Bulle>
       </span>
       <ChampTexte
@@ -955,7 +952,7 @@ function ReglesDuJeu({ projetId, depart, desImprimes }: { projetId: string; depa
         rows={6}
         maxLength={6000}
         value={texte}
-        placeholder="Comment noter, quand lancer le dé… Facultatives."
+        placeholder={tr("reglesExemple")}
         onChange={(ev) => {
           setTexte(ev.target.value);
           e.prevoir(() => reglerJeu(projetId, { regles: ev.target.value }));
@@ -963,7 +960,7 @@ function ReglesDuJeu({ projetId, depart, desImprimes }: { projetId: string; depa
         onBlur={() => void e.partir()}
       />
       <small className="page-champ__note" role="status">
-        {e.enCours ? "Enregistrement…" : e.erreur ? e.erreur : e.enregistre ? "Enregistré" : ""}
+        {e.enCours ? t("enregistrement") : e.erreur ? e.erreur : e.enregistre ? t("enregistre") : ""}
       </small>
     </div>
   );

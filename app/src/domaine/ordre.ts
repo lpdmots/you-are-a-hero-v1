@@ -7,6 +7,7 @@
  */
 
 import { groupesDeMelange, numeroter, ouvertureDe, type PlanNumerote, type SceneNumerotee } from "./numeros";
+import type { Catalogue } from "@/langues/messages/fr";
 
 export type Deplacement = { sorte: "monter" } | { sorte: "descendre" } | { sorte: "apres"; numero: number };
 
@@ -70,7 +71,8 @@ export function numerosDuGroupe(plan: PlanNumerote, sceneId: string): { min: num
 
 export type Resultat =
   | { ok: true; rangs: Record<string, number>; avant: number; apres: number }
-  | { ok: false; refus: string };
+  /** `refus` en français ; `cle` et `valeurs` pour le dire dans la langue de l'écran (`livre.immobile`, F16) */
+  | { ok: false; refus: string; cle: keyof Catalogue["livre"]["immobile"]; valeurs?: Record<string, number> };
 
 /**
  * Le déplacement d'un passage : les nouveaux rangs gardés de son groupe, et son numéro avant et
@@ -78,31 +80,31 @@ export type Resultat =
  */
 export function deplacer(plan: PlanNumerote, sceneId: string, d: Deplacement): Resultat {
   const immobile = immobileDe(plan, sceneId);
-  if (immobile) return { ok: false, refus: POURQUOI_IMMOBILE[immobile] };
+  if (immobile) return { ok: false, refus: POURQUOI_IMMOBILE[immobile], cle: immobile };
   const g = groupeDe(plan, sceneId);
-  if (!g) return { ok: false, refus: "Ce passage n’est pas dans le livre." };
+  if (!g) return { ok: false, refus: "Ce passage n’est pas dans le livre.", cle: "horsDuLivre" };
   const { de } = numeroter(plan);
   const avant = de.get(sceneId)!;
   const autres = g.mobiles.filter((id) => id !== sceneId);
   const ici = g.mobiles.indexOf(sceneId);
   let rang: number;
   if (d.sorte === "monter") {
-    if (ici <= 0) return { ok: false, refus: "Il est déjà le premier qui se déplace dans sa partie." };
+    if (ici <= 0) return { ok: false, refus: "Il est déjà le premier qui se déplace dans sa partie.", cle: "premier" };
     rang = ici - 1;
   } else if (d.sorte === "descendre") {
-    if (ici >= g.mobiles.length - 1) return { ok: false, refus: "Il est déjà le dernier de sa partie." };
+    if (ici >= g.mobiles.length - 1) return { ok: false, refus: "Il est déjà le dernier de sa partie.", cle: "dernier" };
     rang = ici + 1;
   } else {
     const n = d.numero;
     if (!Number.isInteger(n) || n < g.numeros.min || n > g.numeros.max) {
-      return { ok: false, refus: `Choisissez un numéro de sa partie, du ${g.numeros.min} au ${g.numeros.max}.` };
+      return { ok: false, refus: `Choisissez un numéro de sa partie, du ${g.numeros.min} au ${g.numeros.max}.`, cle: "bornes", valeurs: g.numeros };
     }
-    if (n === avant) return { ok: false, refus: "C’est son propre numéro." };
+    if (n === avant) return { ok: false, refus: "C’est son propre numéro.", cle: "sonNumero" };
     // Il se place après tous les passages mobiles numérotés jusqu'à n
     rang = autres.filter((id) => de.get(id)! <= n).length;
   }
   const suite = [...autres.slice(0, rang), sceneId, ...autres.slice(rang)];
-  if (suite.every((id, i) => id === g.mobiles[i])) return { ok: false, refus: "Il est déjà à cette place." };
+  if (suite.every((id, i) => id === g.mobiles[i])) return { ok: false, refus: "Il est déjà à cette place.", cle: "dejaLa" };
   const rangs: Record<string, number> = {};
   let r = g.base;
   if (g.tete) rangs[g.tete] = r++;

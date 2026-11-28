@@ -1,6 +1,7 @@
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { enseignantCourant } from "@/serveur/adulte";
 import { demanderDesIdees } from "@/serveur/idees-de-choix";
+import { messageDeReconnexion } from "@/serveur/ia/demander";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * « ✦ Idées de choix », depuis l'en-tête de la copie (F13.3). Une adresse plutôt qu'une action
@@ -13,7 +14,7 @@ export async function POST(requete: Request): Promise<Response> {
   const origine = requete.headers.get("origin");
   if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
-  if (!e) return Response.json({ ok: false, message: "Connectez-vous de nouveau." }, { status: 401 });
+  if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: { scene?: unknown; orientation?: unknown; dejaMontrees?: unknown };
   try {
     corps = await requete.json();
@@ -27,6 +28,6 @@ export async function POST(requete: Request): Promise<Response> {
     });
   } catch (erreur) {
     console.error("Idées de choix", erreur);
-    return Response.json({ ok: false, message: MESSAGES_IA.pasDeReponse }, { status: 500 });
+    return Response.json({ ok: false, message: traducteur(e.langue, "metier")("ia.pasDeReponse") }, { status: 500 });
   }
 }

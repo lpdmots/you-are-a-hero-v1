@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Icone } from "./Icone";
 
@@ -13,6 +14,7 @@ export function Panneau({
   onFermer: () => void;
   children: ReactNode;
 }) {
+  const t = useTranslations("composants");
   const id = useId();
   const ref = useRef<HTMLElement>(null);
 
@@ -36,7 +38,7 @@ export function Panneau({
       <div className="voile" onClick={onFermer} />
       <aside className="panneau" aria-labelledby={id} ref={ref}>
         <div className="panneau__tete">
-          <button type="button" className="btn btn--discret panneau__fermer" onClick={onFermer} aria-label="Fermer">
+          <button type="button" className="btn btn--discret panneau__fermer" onClick={onFermer} aria-label={t("fermer")}>
             <Icone nom="fermer" />
           </button>
           <h2 id={id}>{titre}</h2>
@@ -51,20 +53,21 @@ export function Panneau({
 
 /** Pied ordinaire d'un panneau : « Enregistrement… », « Enregistré » après un changement, puis « Fermer ». */
 export function PiedFermer({ enregistre, enCours, onFermer }: { enregistre: boolean; enCours?: boolean; onFermer: () => void }) {
+  const t = useTranslations("composants");
   return (
     <>
       {enCours ? (
         <p className="enregistre enregistre--attente" role="status">
-          Enregistrement…
+          {t("enregistrement")}
         </p>
       ) : enregistre ? (
         <p className="enregistre" role="status">
           <Icone nom="coche" />
-          Enregistré
+          {t("enregistre")}
         </p>
       ) : null}
       <button type="button" className="btn btn--grand" onClick={onFermer}>
-        Fermer
+        {t("fermer")}
       </button>
     </>
   );

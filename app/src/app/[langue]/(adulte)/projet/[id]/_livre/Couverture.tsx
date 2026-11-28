@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { useAidesIa } from "@/composants/AidesIa";
@@ -7,13 +8,15 @@ import { Bulle } from "@/composants/Bulle";
 import { ChampQuiGrandit } from "@/composants/ChampQuiGrandit";
 import { Icone } from "@/composants/Icone";
 import { demanderAuxImages } from "@/composants/imagesCreees";
-import { deposer, reduire, REFUS_IMPORT } from "@/composants/importer";
+import { deposer, reduire, useTextesDesImages } from "@/composants/importer";
 import { useMessage } from "@/composants/Messages";
 import {
-  NOMS_DES_TEXTES, SORTES_DE_TEXTE, TEXTE_DE_COUVERTURE_MAX, couverturePeuDefinie, faceAvantDe, pppDeLaCouverture, texteDeLaCase, textesDemandes,
+  SORTES_DE_TEXTE, TEXTE_DE_COUVERTURE_MAX, couverturePeuDefinie, faceAvantDe, pppDeLaCouverture, texteDeLaCase, textesDemandes,
   type CasesDeCouverture, type SorteDeTexte, type UsageDeLaCouverture,
 } from "@/domaine/couverture";
 import { DESCRIPTION_IMAGE_MAX, IDEE_MAX } from "@/domaine/illustration";
+import { formaterListe } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
 import type { CouvertureDuProjet } from "@/serveur/images-creees";
 import { lireLaCouverture, noterLaCouverture, noterLesCases, poserUneCouverture, promptDeCouverture, suivreLaDemande } from "../../actions-images-creees";
 
@@ -25,6 +28,9 @@ import { lireLaCouverture, noterLaCouverture, noterLesCases, poserUneCouverture,
  * face avant dans le navigateur (F11-AC116). « Copier le prompt » marche sans IA.
  */
 export function BlocCouverture({ projetId, titre, initiale }: { projetId: string; titre: string; initiale: CouvertureDuProjet }) {
+  const t = useTranslations("partage.couverture");
+  const textesDesImages = useTextesDesImages();
+  const langue = useLocale() as Langue;
   const dire = useMessage();
   const routeur = useRouter();
   const { proposer: ia } = useAidesIa();
@@ -65,11 +71,11 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
       void suivreLaDemande(suivie).then(async (d) => {
         if (!d || d.etat === "en_route") return;
         setSuivie(null);
-        if (d.etat === "echec") return setErreur(d.message ?? "La couverture n’a pas pu être créée. Rien n’a changé.");
+        if (d.etat === "echec") return setErreur(d.message ?? t("echec"));
         await relire();
         routeur.refresh();
         if (d.message) return dire({ texte: d.message });
-        dire({ texte: "Couverture posée.", annuler: () => void remettre(avant) });
+        dire({ texte: t("posee"), annuler: () => void remettre(avant) });
       });
     }, 2500);
     return () => clearInterval(minuterie);
@@ -99,7 +105,7 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
     setErreur(null);
     setAttente("description");
     await enregistrer();
-    const r = await demanderAuxImages<{ ok: true; description: string } | { ok: false; message: string }>({ demande: "couverture", projet: projetId });
+    const r = await demanderAuxImages<{ ok: true; description: string } | { ok: false; message: string }>({ demande: "couverture", projet: projetId }, false, textesDesImages);
     setAttente("");
     if (!r.ok) return setErreur(r.message);
     const avant = description;
@@ -110,7 +116,7 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
     notes.current.description = r.description;
     void relire();
     dire({
-      texte: avantDecrit ? "Description remplacée." : "Description proposée : l’idée de départ reste gardée.",
+      texte: avantDecrit ? t("descriptionRemplacee") : t("descriptionProposee"),
       annuler: () => {
         setDescription(avant);
         setDecrit(avantDecrit);
@@ -131,9 +137,9 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
       await navigator.clipboard.writeText(r.prompt);
       setCopie(true);
       setTimeout(() => setCopie(false), 1800);
-      dire({ texte: "Prompt copié : collez-le dans votre outil d’images." });
+      dire({ texte: t("promptCopie") });
     } catch {
-      setErreur("Le prompt n’a pas pu être copié. Réessayez.");
+      setErreur(t("promptPasCopie"));
     }
   };
 
@@ -142,7 +148,7 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
     setUsage(pour);
     setAttente("envoi");
     await enregistrer();
-    const r = await demanderAuxImages<{ ok: true; demande: string } | { ok: false; message: string }>({ demande: "creer-couverture", projet: projetId, usage: pour }, true);
+    const r = await demanderAuxImages<{ ok: true; demande: string } | { ok: false; message: string }>({ demande: "creer-couverture", projet: projetId, usage: pour }, true, textesDesImages);
     setAttente("");
     if (!r.ok) return setErreur(r.message);
     setSuivie(r.demande);
@@ -154,15 +160,15 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
     const avant = c.image?.id ?? null;
     try {
       const reduite = await reduire(choisi, false, faceAvantDe);
-      if (!reduite) return setErreur(REFUS_IMPORT);
+      if (!reduite) return setErreur(textesDesImages.refus);
       URL.revokeObjectURL(reduite.apercu);
-      const depot = await deposer(projetId, reduite);
+      const depot = await deposer(projetId, reduite, textesDesImages);
       if (!depot.ok) return setErreur(depot.erreur);
       const pose = await poserUneCouverture(projetId, depot.id);
       if (!pose.ok) return setErreur(pose.erreur);
       await relire();
       routeur.refresh();
-      dire({ texte: "Couverture importée.", annuler: () => void remettre(avant) });
+      dire({ texte: t("importee"), annuler: () => void remettre(avant) });
     } finally {
       setAttente("");
       if (fichier.current) fichier.current.value = "";
@@ -172,7 +178,7 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
   const retirer = async () => {
     const avant = c.image?.id ?? null;
     await remettre(null);
-    dire({ texte: "Couverture retirée : la bibliothèque montrera la page de titre.", annuler: () => void remettre(avant) });
+    dire({ texte: t("retiree"), annuler: () => void remettre(avant) });
   };
 
   const changerCase = (sorte: SorteDeTexte, maj: Partial<CasesDeCouverture[SorteDeTexte]>) => setCases((x) => ({ ...x, [sorte]: { ...x[sorte], ...maj } }));
@@ -189,24 +195,22 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
     <aside className="couverture" aria-labelledby="couverture-t">
       <h2 id="couverture-t" className="couverture__titre">
         <Icone nom="image" />
-        La couverture
-        <Bulle question="À quoi sert la couverture ?">
-          <span>
-            C’est la face avant du livre : la bibliothèque la montre, et vous l’envoyez à l’imprimeur à côté du PDF définitif, qui ne la contient pas. L’imprimeur compose lui-même le dos et la quatrième de couverture.
-          </span>
+        {t("titre")}
+        <Bulle question={t("question")}>
+          <span>{t("reponse")}</span>
         </Bulle>
       </h2>
 
       <div className="couverture__objet">
         {enRoute ? (
-          <span className="couverture__livre couverture__livre--attente" role="status" aria-label="L’IA dessine la couverture">
+          <span className="couverture__livre couverture__livre--attente" role="status" aria-label={t("dessine")}>
             <Icone nom="ia" />
           </span>
         ) : image ? (
-          <a className="couverture__livre" href={`/images/${image.id}`} target="_blank" rel="noreferrer" title="Voir en grand">
+          <a className="couverture__livre" href={`/images/${image.id}`} target="_blank" rel="noreferrer" title={t("voirEnGrand")}>
             {/* Une image du projet, servie par l'application : pas d'optimisation de Next */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/images/${image.id}?v=1`} alt="La couverture du livre" />
+            <img src={`/images/${image.id}?v=1`} alt={t("image")} />
           </a>
         ) : (
           <span className="couverture__livre couverture__livre--vide" aria-hidden="true">
@@ -216,52 +220,52 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
         <div className="couverture__etat">
           {enRoute ? (
             <p className="cx-aide" role="status">
-              L’IA dessine… {usage === "imprimer" ? "Une à deux minutes." : "Une demi-minute environ."}
+              {usage === "imprimer" ? t("attenteImprimer") : t("attenteSite")}
               <br />
-              Vous pouvez continuer : elle se posera d’elle-même.
+              {t("continuer")}
             </p>
           ) : image ? (
             <>
-              <a className="btn btn--petit" href={`/images/${image.id}`} download={`Couverture - ${titre}.jpg`}>
+              <a className="btn btn--petit" href={`/images/${image.id}`} download={t("fichier", { titre })}>
                 <Icone nom="telecharger" />
-                Télécharger
+                {t("telecharger")}
               </a>
               {floue ? (
                 <p className="couverture__floue">
                   <Icone nom="alerte" />
                   <span>
-                    Trop floue pour l’imprimeur.
-                    <Bulle question="Pourquoi trop floue ?">
-                      <span>Imprimée en A5, elle n’aurait que {pppDeLaCouverture(image.largeur)} points par pouce : il en faut au moins 200 pour qu’elle reste nette sur papier.</span>
+                    {t("floue")}
+                    <Bulle question={t("floueQuestion")}>
+                      <span>{t("floueReponse", { ppp: pppDeLaCouverture(image.largeur) })}</span>
                     </Bulle>
                   </span>
                 </p>
               ) : (
                 <p className="couverture__nette">
                   <Icone nom="coche" />
-                  Assez fine pour l’imprimeur.
+                  {t("nette")}
                 </p>
               )}
               {floue && ia && decrite ? (
                 <button type="button" className="lien couverture__recreer" disabled={occupe} onClick={() => void creer("imprimer")}>
-                  La recréer pour imprimer
+                  {t("recreer")}
                 </button>
               ) : null}
               <span className="couverture__gestes">
                 <button type="button" className="lien cx-discret" disabled={occupe} onClick={() => fichier.current?.click()}>
-                  Importer une autre
+                  {t("importerUneAutre")}
                 </button>
                 <button type="button" className="lien cx-discret" disabled={occupe} onClick={() => void retirer()}>
-                  Retirer
+                  {t("retirer")}
                 </button>
               </span>
             </>
           ) : (
             <>
-              <p className="cx-aide">Sans couverture, la bibliothèque montre la page de titre.</p>
+              <p className="cx-aide">{t("sansCouverture")}</p>
               <button type="button" className="lien couverture__importer" disabled={occupe} aria-busy={attente === "import" || undefined} onClick={() => fichier.current?.click()}>
                 <Icone nom="importer" />
-                {attente === "import" ? "Import…" : "Importer la mienne"}
+                {attente === "import" ? t("import") : t("importerLaMienne")}
               </button>
             </>
           )}
@@ -271,7 +275,7 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
 
       <div className="ci__champ couverture__champ">
         <p className="ci__libelle">
-          <label htmlFor={`${id}-ce`}>Ce que montre la couverture</label>
+          <label htmlFor={`${id}-ce`}>{t("ceQueMontre")}</label>
           {ia ? (
             <button
               type="button"
@@ -279,8 +283,8 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
               disabled={occupe}
               aria-busy={attente === "description" || undefined}
               onClick={() => void proposerDescription()}
-              aria-label={decrit ? "Proposer une autre description avec l’IA" : "Proposer la description avec l’IA"}
-              title={decrit ? "Proposer une autre description" : "Proposer la description"}
+              aria-label={decrit ? t("autreDescriptionIa") : t("descriptionIa")}
+              title={decrit ? t("autreDescription") : t("description")}
             >
               <Icone nom="ia" />
             </button>
@@ -294,12 +298,12 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
             maxLength={decrit ? DESCRIPTION_IMAGE_MAX : IDEE_MAX}
             value={attente === "description" ? "" : decrit ? description : idee}
             readOnly={attente === "description"}
-            placeholder={attente === "description" ? "" : "Un lieu, un moment, un objet"}
+            placeholder={attente === "description" ? "" : t("exemple")}
             onChange={(e) => (decrit ? setDescription(e.target.value) : setIdee(e.target.value))}
             onBlur={() => void enregistrer().then(() => relire())}
           />
           {attente === "description" ? (
-            <span className="ci__points" role="status" aria-label="L’IA décrit la couverture">
+            <span className="ci__points" role="status" aria-label={t("decrit")}>
               <i />
               <i />
               <i />
@@ -310,8 +314,8 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
             className="ci__copier"
             disabled={occupe || !decrite}
             onClick={() => void copier()}
-            aria-label="Copier le prompt, pour un autre outil d’images"
-            title={decrite ? "Copier le prompt" : "Décrivez d’abord ce que montre la couverture"}
+            aria-label={t("copierLePromptAutre")}
+            title={decrite ? t("copierLePrompt") : t("decrireDAbord")}
           >
             <Icone nom={copie ? "coche" : "copier"} />
           </button>
@@ -326,15 +330,15 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
               void noterLaCouverture(projetId, { description: "" }).then(() => (notes.current.description = ""));
             }}
           >
-            Revenir à l’idée de départ
+            {t("revenir")}
           </button>
         ) : null}
-        {demandes.length ? <span className="cx-aide">Dites où placer le texte : en haut, sur le ciel…</span> : null}
-        {c.portraits.length ? <span className="cx-aide">Avec les portraits de {enMots(c.portraits)}.</span> : null}
+        {demandes.length ? <span className="cx-aide">{t("ouPlacer")}</span> : null}
+        {c.portraits.length ? <span className="cx-aide">{t("portraits", { noms: formaterListe(langue, c.portraits) })}</span> : null}
       </div>
 
       <fieldset className="couverture__textes">
-        <legend className="ci__libelle">Écrire sur la couverture</legend>
+        <legend className="ci__libelle">{t("ecrireSur")}</legend>
         {sortes.map((sorte) => {
           const texte = texteDeLaCase(cases, c.proposes, sorte);
           const modifie = cases[sorte].texte !== null && cases[sorte].texte !== c.proposes[sorte] && sorte !== "autre";
@@ -348,7 +352,7 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
                   onChange={(e) => changerCase(sorte, { coche: e.target.checked })}
                   onBlur={() => void enregistrer()}
                 />
-                <span>{NOMS_DES_TEXTES[sorte]}</span>
+                <span>{t(`textes.${sorte}`)}</span>
                 {!cases[sorte].coche && texte ? <span className="couverture__apercu">{texte}</span> : null}
               </label>
               {cases[sorte].coche ? (
@@ -357,8 +361,8 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
                     className="pchamp"
                     value={texte}
                     maxLength={TEXTE_DE_COUVERTURE_MAX}
-                    aria-label={`${NOMS_DES_TEXTES[sorte]}, tel qu’il sera écrit`}
-                    placeholder={sorte === "autre" ? "« Un livre dont vous êtes le héros »" : undefined}
+                    aria-label={t("telQuEcrit", { nom: t(`textes.${sorte}`) })}
+                    placeholder={sorte === "autre" ? t("exempleAutre") : undefined}
                     onChange={(e) => changerCase(sorte, { texte: e.target.value })}
                     onBlur={() => void enregistrer()}
                   />
@@ -366,8 +370,8 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
                     <button
                       type="button"
                       className="cx-rond"
-                      aria-label="Reprendre le texte de la page de titre"
-                      title="Reprendre le texte de la page de titre"
+                      aria-label={t("reprendre")}
+                      title={t("reprendre")}
                       onClick={() => {
                         changerCase(sorte, { texte: null });
                         setTimeout(() => void enregistrer(), 0);
@@ -385,19 +389,19 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
 
       {ia ? (
         <div className="couverture__creer">
-          <div className="bascule couverture__usage" role="group" aria-label="La couverture, pour quel usage ?">
+          <div className="bascule couverture__usage" role="group" aria-label={t("usage")}>
             {(["imprimer", "site"] as const).map((u) => (
               <button key={u} type="button" aria-pressed={usage === u} disabled={occupe} onClick={() => setUsage(u)}>
-                {u === "imprimer" ? "Pour imprimer" : "Pour le site"}
+                {u === "imprimer" ? t("pourImprimer") : t("pourLeSite")}
               </button>
             ))}
           </div>
-          <span className="cx-aide">{usage === "imprimer" ? "Assez fine pour l’imprimeur." : "Trop floue pour l’imprimer, environ dix fois moins d’étoiles."}</span>
+          <span className="cx-aide">{usage === "imprimer" ? t("nette") : t("aideSite")}</span>
           <button type="button" className="btn btn--ia" disabled={occupe || !decrite} onClick={() => void creer()}>
             <Icone nom="ia" />
-            {enRoute ? "Création en cours…" : image ? "Créer une autre couverture" : "Créer la couverture"}
+            {enRoute ? t("creation") : image ? t("creerUneAutre") : t("creer")}
           </button>
-          {!decrite ? <span className="cx-aide">Décrivez d’abord ce que montre la couverture, ou faites-la proposer (✦).</span> : null}
+          {!decrite ? <span className="cx-aide">{t("decrireOuProposer")}</span> : null}
         </div>
       ) : null}
 
@@ -407,13 +411,7 @@ export function BlocCouverture({ projetId, titre, initiale }: { projetId: string
         </p>
       ) : null}
 
-      <p className="couverture__imprimeur cx-aide">
-        Chez l’imprimeur, préparez aussi le <b>texte du dos du livre</b>, la quatrième de couverture.
-      </p>
+      <p className="couverture__imprimeur cx-aide">{t.rich("imprimeur", { b: (m) => <b>{m}</b> })}</p>
     </aside>
   );
 }
-
-/** « Maël », « Maël et la lanterne », « Maël, Lou et la lanterne ». */
-const enMots = (noms: readonly string[]): string =>
-  noms.length < 2 ? (noms[0] ?? "") : `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}`;

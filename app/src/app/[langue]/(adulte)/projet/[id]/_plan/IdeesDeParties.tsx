@@ -1,28 +1,34 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { ChampQuiGrandit } from "@/composants/ChampQuiGrandit";
 import { Icone } from "@/composants/Icone";
 import { MentionImageALAjout, useImagesALAjout } from "@/composants/ImagesALAjout";
 import { useMessage } from "@/composants/Messages";
 import { Panneau } from "@/composants/Panneau";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { ORIENTATION_MAX } from "@/domaine/preparation";
-import { pluriel } from "@/domaine/texte";
+import { formaterListe } from "@/langues/formats";
 import type { ReponsePlan } from "@/serveur/plan-ia";
 import { ajouterDesParties, supprimer } from "../../actions-recit";
 import { appelerUneAide } from "@/composants/PlusDEtoiles";
 
-/** Demande une aide du plan par son adresse (F13.5) ; une panne se dit comme un refus. */
-export async function demanderAuPlan(corps: {
-  sorte: "parties" | "chapitres" | "resume"; projet?: string; partie?: string; chapitre?: string; orientation?: string; dejaMontres?: string[];
-}): Promise<ReponsePlan> {
+/**
+ * Demande une aide du plan par son adresse (F13.5) ; une panne se dit comme un refus, par `pasDeReponse`
+ * (`metier.ia.pasDeReponse`, dans la langue de l'écran).
+ */
+export async function demanderAuPlan(
+  corps: {
+    sorte: "parties" | "chapitres" | "resume"; projet?: string; partie?: string; chapitre?: string; orientation?: string; dejaMontres?: string[];
+  },
+  pasDeReponse: string,
+): Promise<ReponsePlan> {
   try {
     const r = await appelerUneAide("/ia/plan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
-    if (!r.ok && r.status !== 401 && r.status !== 500) return { ok: false, message: MESSAGES_IA.pasDeReponse };
+    if (!r.ok && r.status !== 401 && r.status !== 500) return { ok: false, message: pasDeReponse };
     return (await r.json()) as ReponsePlan;
   } catch {
-    return { ok: false, message: MESSAGES_IA.pasDeReponse };
+    return { ok: false, message: pasDeReponse };
   }
 }
 
@@ -47,8 +53,6 @@ type Etat = {
 };
 const DEPART: Etat = { montrees: [], reserve: [], vues: [], orientationDemandee: "", demande: false, erreur: null, premiere: true, reste: null };
 
-export const libelleDAjoutParties = (n: number): string => (n === 0 ? "Ajouter" : `Ajouter ${n} partie${pluriel(n)}`);
-
 /**
  * Les idées de parties (F13.5), tenues par la page : refermer le panneau ne perd pas ce qu'une
  * demande a rendu, et le rouvrir montre les mêmes ensembles, sans nouvel appel. Dix ensembles en
@@ -57,6 +61,7 @@ export const libelleDAjoutParties = (n: number): string => (n === 0 ? "Ajouter" 
  */
 export function useIdeesDeParties(projetId: string, orientation: string, avantDeDemander?: () => Promise<void>) {
   const [etat, setEtat] = useState<Etat>(DEPART);
+  const tm = useTranslations("metier");
   const tenu = useRef(etat);
   const orientationTenue = useRef(orientation);
   useEffect(() => {
@@ -69,8 +74,8 @@ export function useIdeesDeParties(projetId: string, orientation: string, avantDe
     setEtat((e) => ({ ...e, demande: true, erreur: null }));
     await avantDeDemander?.();
     const o = orientationTenue.current;
-    const r = await demanderAuPlan({ sorte: "parties", projet: projetId, orientation: o, dejaMontres: tenu.current.vues });
-    if (!r.ok || r.sorte !== "parties") return setEtat((e) => ({ ...e, demande: false, erreur: r.ok ? MESSAGES_IA.pasDeReponse : r.message }));
+    const r = await demanderAuPlan({ sorte: "parties", projet: projetId, orientation: o, dejaMontres: tenu.current.vues }, tm("ia.pasDeReponse"));
+    if (!r.ok || r.sorte !== "parties") return setEtat((e) => ({ ...e, demande: false, erreur: r.ok ? tm("ia.pasDeReponse") : r.message }));
     const recus: EnsembleIdee[] = r.ensembles.map((x) => ({ id: crypto.randomUUID(), ...x, cochee: false }));
     const page = recus.slice(0, ENSEMBLES_PAR_PAGE);
     setEtat((e) => ({
@@ -120,6 +125,9 @@ export type IdeesDeParties = ReturnType<typeof useIdeesDeParties>;
  * qui est ajouté ; « Annuler » met les parties à la corbeille et remet les ensembles, cochés.
  */
 export function useAjouterDesParties(projetId: string, idees: IdeesDeParties, apres: (premiere: string) => void) {
+  const t = useTranslations("plan.idees");
+  const tc = useTranslations("plan.commun");
+  const langue = useLocale();
   const dire = useMessage();
   const imagesALAjout = useImagesALAjout();
   const [ajout, setAjout] = useState(false);
@@ -136,9 +144,9 @@ export function useAjouterDesParties(projetId: string, idees: IdeesDeParties, ap
     apres(fait.parties[0]);
     // Une image par partie, créée d'office d'après le résumé de son premier chapitre (F10.1)
     imagesALAjout("partie", fait.parties);
-    const noms = choisis.map((x) => `« ${x.partie} »`);
+    const noms = choisis.map((x) => tc("guillemets", { titre: x.partie }));
     dire({
-      texte: `${choisis.length > 1 ? `${choisis.length} parties ajoutées` : "1 partie ajoutée"} à la fin du plan : ${noms.length > 1 ? `${noms.slice(0, -1).join(", ")} et ${noms.at(-1)}` : noms[0]}.`,
+      texte: t("ajoutees", { n: choisis.length, noms: formaterListe(langue, noms) }),
       annuler: () => {
         void (async () => {
           for (const id of fait.parties) await supprimer("partie", id);
@@ -154,27 +162,28 @@ export function useAjouterDesParties(projetId: string, idees: IdeesDeParties, ap
 /** Un ensemble : la case, le titre de la partie, son premier chapitre et le résumé, tout modifiable sur place. */
 function LigneEnsemble({ ensemble: x, idees }: { ensemble: EnsembleIdee; idees: IdeesDeParties }) {
   const id = useId();
+  const t = useTranslations("plan.idees");
   return (
     <li className={`ix-idee ipx${x.cochee ? " est-cochee" : ""}`}>
-      <input id={`${id}-case`} className="ix-idee__case" type="checkbox" checked={x.cochee} onChange={(e) => idees.cocher(x.id, e.target.checked)} aria-label={`Garder la partie « ${x.partie} »`} />
+      <input id={`${id}-case`} className="ix-idee__case" type="checkbox" checked={x.cochee} onChange={(e) => idees.cocher(x.id, e.target.checked)} aria-label={t("garder", { titre: x.partie })} />
       <div className="ix-idee__corps">
         <input
           className="ix-libelle"
           type="text"
           maxLength={120}
           value={x.partie}
-          aria-label="Titre de la partie"
+          aria-label={t("titrePartie")}
           onChange={(e) => idees.modifier(x.id, { partie: e.target.value })}
         />
         <p className="ix-dest__tete ipx__chap">
-          <span className="ix-dest__sorte">Premier chapitre</span>
+          <span className="ix-dest__sorte">{t("premierChapitre")}</span>
         </p>
         <input
           className="ix-titre"
           type="text"
           maxLength={120}
           value={x.chapitre}
-          aria-label="Titre du premier chapitre"
+          aria-label={t("titrePremier")}
           onChange={(e) => idees.modifier(x.id, { chapitre: e.target.value })}
         />
         <ChampQuiGrandit
@@ -182,7 +191,7 @@ function LigneEnsemble({ ensemble: x, idees }: { ensemble: EnsembleIdee; idees: 
           rows={1}
           maxLength={4000}
           value={x.resume}
-          aria-label="Résumé du premier chapitre"
+          aria-label={t("resumePremier")}
           onChange={(e) => idees.modifier(x.id, { resume: e.target.value })}
         />
       </div>
@@ -210,6 +219,8 @@ export function PanneauIdeesDeParties({
   depuisLEtape?: boolean;
 }) {
   const { etat } = idees;
+  const t = useTranslations("plan.idees");
+  const tc = useTranslations("plan.commun");
   const idOrienter = useId();
   const [orienter, setOrienter] = useState(false);
   const orienterOuvert = !projection && (orienter || orientation.trim() !== "" || (etat.premiere && !etat.demande));
@@ -236,7 +247,7 @@ export function PanneauIdeesDeParties({
       titre={
         <span className="ipx__titre">
           <Icone nom="ia" />
-          Idées de parties
+          {t("titre")}
         </span>
       }
       onFermer={onFermer}
@@ -249,10 +260,10 @@ export function PanneauIdeesDeParties({
               className="btn btn--primaire btn--grand ipx__ajouter"
               disabled={ajout || pretes.length === 0 || pretes.length !== cochees.length}
               aria-busy={ajout || undefined}
-              title={cochees.length === 0 ? "Cochez les parties à ajouter" : pretes.length !== cochees.length ? "Une partie cochée n’a pas de titre, ou son chapitre non plus" : undefined}
+              title={cochees.length === 0 ? t("cochez") : pretes.length !== cochees.length ? t("incomplete") : undefined}
               onClick={() => onAjouter(pretes)}
             >
-              {libelleDAjoutParties(cochees.length)}
+              {cochees.length === 0 ? t("ajouter") : t("ajouterParties", { n: cochees.length })}
             </button>
           </>
         ) : undefined
@@ -260,18 +271,18 @@ export function PanneauIdeesDeParties({
     >
       <div className="ix ipx" aria-busy={etat.demande || undefined}>
         <div className="ix__tete">
-          {etat.montrees.length ? <p className="ix__aide">Cochez celles à ajouter ; un clic sur un texte le retouche. Elles vont à la fin du plan.</p> : <p className="ix__aide">Chaque idée : une partie, son premier chapitre et son résumé.</p>}
+          {etat.montrees.length ? <p className="ix__aide">{t("aideListe")}</p> : <p className="ix__aide">{t("aideVide")}</p>}
           {orienterOuvert || projection ? null : (
             <button type="button" className="lien cx-discret" onClick={() => setOrienter(true)}>
-              Orienter l’IA
+              {tc("orienter")}
             </button>
           )}
         </div>
         {orienterOuvert ? (
           <div className="ix__orienter">
             <label htmlFor={idOrienter}>
-              Orienter l’IA{" "}
-              <span className="ix__facultatif">{depuisLEtape ? "facultatif · le même que pour les questions et les idées" : "facultatif"}</span>
+              {tc("orienter")}{" "}
+              <span className="ix__facultatif">{depuisLEtape ? t("facultatifEtape") : tc("facultatif")}</span>
             </label>
             <ChampQuiGrandit
               id={idOrienter}
@@ -280,13 +291,13 @@ export function PanneauIdeesDeParties({
               maxLength={ORIENTATION_MAX}
               data-focus=""
               value={orientation}
-              placeholder="Par exemple : un passage sous la mer, une fin au village"
+              placeholder={t("exemple")}
               onChange={(e) => onOrienter(e.target.value)}
             />
           </div>
         ) : null}
         {etat.montrees.length ? (
-          <ul className="ix__liste" aria-label="Parties proposées" ref={liste}>
+          <ul className="ix__liste" aria-label={t("proposees")} ref={liste}>
             {etat.montrees.map((x) => (
               <LigneEnsemble key={x.id} ensemble={x} idees={idees} />
             ))}
@@ -295,7 +306,7 @@ export function PanneauIdeesDeParties({
         {etat.demande ? (
           <p className="ix__attente" role="status">
             <Icone nom="ia" />
-            {etat.premiere ? "L’IA cherche des parties pour ce plan…" : "L’IA cherche d’autres parties…"}
+            {etat.premiere ? t("cherche") : t("chercheAutres")}
           </p>
         ) : etat.erreur ? (
           <p className="ix__erreur" role="alert">
@@ -307,7 +318,7 @@ export function PanneauIdeesDeParties({
         {etat.demande ? null : (
           <button type="button" className="btn btn--ia ix__autres" onClick={() => void (premiere ? idees.demander() : idees.autres())}>
             <Icone nom="ia" />
-            {premiere ? "Proposer des parties" : nouvelles ? "Nouvelles idées" : "D’autres idées"}
+            {premiere ? t("proposer") : nouvelles ? t("nouvelles") : tc("autresIdees")}
           </button>
         )}
       </div>

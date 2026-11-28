@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { lireReglagesIa, type ReglagesIa } from "@/domaine/aides-ia";
 import { langueOuSource, type Langue } from "@/langues/langues";
+import { estPapier, type Papier } from "@/domaine/papier";
 import { clientAdulte, clientService } from "./supabase";
 
 export type Enseignant = {
@@ -20,6 +21,8 @@ export type Enseignant = {
   createur: boolean;
   /** Sa langue (F16.1) : ses écrans et ses courriels */
   langue: Langue;
+  /** Son papier (F16-AC17) ; null tant qu'il ne l'a pas choisi, le navigateur le propose alors */
+  papier: Papier | null;
   supabase: SupabaseClient;
 };
 
@@ -31,7 +34,7 @@ export const enseignantCourant = cache(async (): Promise<Enseignant | null> => {
   if (error || !claims?.sub || claims.role !== "authenticated" || claims.is_anonymous) return null;
   const { data: ligne } = await supabase
     .from("enseignants")
-    .select("id, nom_affiche, dernier_projet_id, aides_masquees, reglages_ia, etoiles, createur, vu_le, langue")
+    .select("id, nom_affiche, dernier_projet_id, aides_masquees, reglages_ia, etoiles, createur, vu_le, langue, papier")
     .eq("id", claims.sub)
     .maybeSingle();
   if (!ligne) return null;
@@ -49,6 +52,7 @@ export const enseignantCourant = cache(async (): Promise<Enseignant | null> => {
     etoiles: ligne.createur ? null : ligne.etoiles,
     createur: ligne.createur === true,
     langue: langueOuSource(ligne.langue),
+    papier: estPapier(ligne.papier) ? ligne.papier : null,
     supabase,
   };
 });

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { AidesIa } from "@/composants/AidesIa";
 import { Messages } from "@/composants/Messages";
-import { estRubrique, NOM_RUBRIQUE } from "@/domaine/preparation";
+import { estRubrique } from "@/domaine/preparation";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { projetDe } from "@/serveur/lectures";
 import { planDe, preparationDe } from "@/serveur/recit";
@@ -12,7 +13,8 @@ type Props = { params: Promise<{ projet: string; etape: string }>; searchParams:
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { etape } = await params;
-  return { title: estRubrique(etape) ? `Préparation projetée — ${NOM_RUBRIQUE[etape]}` : "Préparation projetée" };
+  const t = await getTranslations("preparation");
+  return { title: estRubrique(etape) ? t("projection.titreEtape", { etape: t(`etapes.${etape}`) }) : t("projection.titre") };
 }
 
 /**

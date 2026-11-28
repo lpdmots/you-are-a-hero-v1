@@ -9,6 +9,7 @@ import { apercuDuLivre, VERSION_DE_LA_MESURE, type Apercu } from "./apercu";
 import { contenuDuLivre, livreDuContenu, type ContenuDuLivre } from "./contenu";
 import { composerLInstantane } from "./livre";
 import { cheminDeLApercu, SEAU } from "./pdf";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * L'ordre des passages (F11.5, F11.6) : « Réordonner les passages » sur les hauteurs de la
@@ -37,11 +38,12 @@ export type Reordonne = { ok: true; annuler: Record<string, number>; decision: s
  * déclaration « La mise en page me convient » est demandée (F11.6).
  */
 export async function reordonnerLeLivre(e: Enseignant, projetId: string): Promise<Reordonne> {
+  const t = traducteur(e.langue, "livre");
   const contenu = await contenuDuLivre(e, projetId);
-  if (!contenu || !contenu.aChoix) return { ok: false, erreur: "Seul un récit à choix numérote ses passages." };
-  if (!contenu.plan.parties.length) return { ok: false, erreur: "Le livre n’a pas encore de passages." };
+  if (!contenu || !contenu.aChoix) return { ok: false, erreur: t("erreurs.seulRecitAChoix") };
+  if (!contenu.plan.parties.length) return { ok: false, erreur: t("erreurs.sansPassages") };
   const apercu = await apercuDuLivre(e, projetId);
-  if (!apercu?.hauteurUtile) return { ok: false, erreur: "Le livre n’a pas pu être mesuré. Réessayez dans un instant." };
+  if (!apercu?.hauteurUtile) return { ok: false, erreur: t("erreurs.nonMesure") };
   const { ordre, liens } = ordreDuContenu(contenu);
   const ligne = hauteurDeLigne(contenu.reglages) * 1.36;
   const modele: Modele = { hauteur: apercu.hauteurUtile, ligne, premiere: apercu.premierePageDuRecit || 1, mesures: mesuresDuModele(apercu.mesures, ligne), liens };
@@ -58,11 +60,11 @@ export async function reordonnerLeLivre(e: Enseignant, projetId: string): Promis
   const avant = apercu.blancTotal;
   const apres = compose.rapport.blancTotal;
   if (apres >= avant - 1 && compose.rapport.pages >= apercu.pages) {
-    return { ok: false, rien: true, erreur: "Aucun autre ordre ne laisse moins de blanc : l’ordre actuel est gardé tel quel." };
+    return { ok: false, rien: true, erreur: t("erreurs.aucunAutreOrdre") };
   }
   const { data: projet } = await e.supabase.from("projets").select("ordre_decision").eq("id", projetId).maybeSingle();
   const place = await e.supabase.rpc("placer_passages", { p_projet: projetId, p_rangs: rangs });
-  if (place.error) return { ok: false, erreur: "L’ordre n’a pas pu être changé." };
+  if (place.error) return { ok: false, erreur: t("erreurs.ordreNonChange") };
   await e.supabase
     .from("projets")
     .update({ ordre_decision: "reordonne", ordre_pages: null, ordre_agence_le: new Date().toISOString(), mise_en_page_convient_le: null })

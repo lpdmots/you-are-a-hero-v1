@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAttente } from "@/composants/Attente";
@@ -13,9 +14,9 @@ import { useMessage } from "@/composants/Messages";
 import { formerIdentifiant, identifiantConvient, identifiantPourClasse } from "@/domaine/acces";
 import { libelleAnnee } from "@/domaine/annee";
 import { trier } from "@/domaine/eleves";
-import { libelleRecit } from "@/domaine/projets";
-import { NOMS_DES_AGES } from "@/domaine/aides-ia";
-import { pluriel } from "@/domaine/texte";
+import type { AgeDesLecteurs } from "@/domaine/aides-ia";
+import { formaterDate } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
 import type { Classe } from "@/serveur/lectures";
 import { AideClasses } from "../AideClasses";
 import { horairesEnTexte } from "../MesClasses";
@@ -37,8 +38,8 @@ type Ouvert =
   | { sorte: "supprimer-passee" }
   | null;
 
-const dateLongue = (iso: string): string =>
-  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(iso));
+// « 6 octobre 2026 », à l'heure de Paris
+const dateLongue = (langue: Langue, iso: string): string => formaterDate(langue, new Date(iso), { day: "numeric", month: "long", year: "numeric" });
 
 /** Une classe : ses élèves à gauche, ses trois fiches à droite (F01.1, F06.4). */
 export function PageClasse({
@@ -46,6 +47,10 @@ export function PageClasse({
 }: {
   classe: Classe; adresse: string; aideMasquee: boolean; ancienne: Ancienne | null; message: string | null;
 }) {
+  const t = useTranslations("classes");
+  const tc = useTranslations("classes.classe");
+  const tm = useTranslations("metier");
+  const langue = useLocale();
   const routeur = useRouter();
   const dire = useMessage();
   const { attente, lancer } = useAttente();
@@ -71,7 +76,7 @@ export function PageClasse({
   if (aide) {
     return (
       <div className="page">
-        <h1 className="vh">Mes classes</h1>
+        <h1 className="vh">{t("titre")}</h1>
         {/* Rouverte par « Aide » : elle a déjà été vue */}
         <AideClasses dejaVue masquee={aideMasquee} onCommencer={() => setAide(false)} />
       </div>
@@ -108,13 +113,13 @@ export function PageClasse({
       setOuvert(null);
       routeur.refresh();
       dire({
-        texte: `${prenom} n’est plus dans la classe.`,
+        texte: tc("retire", { prenom }),
         annuler: () =>
           lancer("annuler", async () => {
             const a = await annulerRetrait(classe.id, inscriptionId);
             if (!a.ok) return echec(a.erreur);
             routeur.refresh();
-            dire({ texte: `${prenom} est de retour dans la classe.` });
+            dire({ texte: tc("deRetour", { prenom }) });
           }),
       });
     });
@@ -128,14 +133,14 @@ export function PageClasse({
       setCodes(null);
       setMotDePasse(null);
       routeur.refresh();
-      dire({ texte: `L’année de ${nomClasse} ${anneeClasse} est terminée. La classe est sous « Années passées ».` });
+      dire({ texte: tc("terminee", { nom: nomClasse, annee: anneeClasse }) });
     });
   const rouvrir = () =>
     lancer("rouvrir", async () => {
       const r = await rouvrirClasse(classe.id);
       if (!r.ok) return echec(r.erreur);
       routeur.refresh();
-      dire({ texte: `${classe.nom} ${annee} est rouverte : mêmes informations de classe, mêmes codes.` });
+      dire({ texte: tc("rouverte", { nom: classe.nom, annee }) });
     });
   const demanderMotDePasse = () =>
     lancer("proposer", async () => {
@@ -147,7 +152,7 @@ export function PageClasse({
       if (!r.ok) return echec(r.erreur);
       setOuvert(null);
       setMotDePasse(null);
-      dire({ texte: "Le mot de passe de la classe est changé." });
+      dire({ texte: tc("motDePasseChange") });
     });
   const ouvrirRenommer = () => {
     setNom(classe.nom);
@@ -173,7 +178,7 @@ export function PageClasse({
       if (!r.ok) return r.champ === "identifiant" ? setErreurIdentifiant(r.erreur) : setErreur(r.erreur);
       setOuvert(null);
       routeur.refresh();
-      if (r.identifiant) dire({ texte: `L’identifiant de la classe est maintenant « ${r.identifiant} ». Pensez à réimprimer l’affiche.` });
+      if (r.identifiant) dire({ texte: tc("nouvelIdentifiant", { identifiant: r.identifiant }) });
     });
   };
   const supprimer = () =>
@@ -198,26 +203,26 @@ export function PageClasse({
       <nav className="fil">
         <Link href="/classes">
           <Icone nom="fleche-g" />
-          Retour à Mes classes
+          {tc("retour")}
         </Link>
       </nav>
       <header className={styles.entete}>
         <h1>{classe.nom}</h1>
         <div className="page-tete__cmd">
-          <button type="button" className="aide-bouton" onClick={() => setAide(true)} title="Que fait-on ici ?">
+          <button type="button" className="aide-bouton" onClick={() => setAide(true)} title={t("aideQuestion")}>
             <Icone nom="aide" />
-            Aide
+            {t("aideBouton")}
           </button>
           {enCours ? (
-            <Menu libelle="Autres commandes de la classe">
+            <Menu libelle={tc("autresCommandes")}>
               {(fermer) => (
                 <>
                   <button type="button" onClick={() => { fermer(); ouvrirRenommer(); }}>
-                    Renommer la classe
+                    {tc("renommer")}
                   </button>
                   {!n && !classe.projets.length ? (
                     <button type="button" onClick={() => { fermer(); supprimer(); }}>
-                      Supprimer la classe
+                      {tc("supprimer")}
                     </button>
                   ) : null}
                 </>
@@ -227,7 +232,7 @@ export function PageClasse({
         </div>
         <p className={styles.enteteSous}>
           {annee}
-          {n ? ` · ${n} élève${pluriel(n)}` : ""}
+          {n ? ` · ${t("nEleves", { n })}` : ""}
         </p>
       </header>
 
@@ -235,68 +240,60 @@ export function PageClasse({
         <div className={`note note--ok ${styles.bande}`}>
           <Icone nom="coche" />
           <div>
-            <p>
-              <b>Année terminée le {dateLongue(classe.termineeLe)}.</b> Les élèves n’écrivent plus&nbsp;; ils gardent «&nbsp;Lire&nbsp;». Rien
-              n’est supprimé.
-            </p>
+            <p>{tc.rich("anneeTerminee", { date: dateLongue(langue, classe.termineeLe), b: (m) => <b>{m}</b> })}</p>
           </div>
           <span className={styles.bandeCmd}>
             <button type="button" className="btn" disabled={attente === "rouvrir"} aria-busy={attente === "rouvrir" || undefined} onClick={rouvrir}>
-              Rouvrir la classe
+              {tc("rouvrir")}
             </button>
             {/* Seule une classe passée se supprime avec ses élèves (F14-AC27) */}
             <button type="button" className="btn btn--danger" onClick={() => setOuvert({ sorte: "supprimer-passee" })}>
-              Supprimer la classe
+              {tc("supprimer")}
             </button>
           </span>
         </div>
       ) : proposition ? (
         <div className={`alerte ${styles.proposition}`}>
           <Icone nom="horloge" />
-          <span>
-            <b>
-              {proposition.nom} {proposition.annee}
-            </b>{" "}
-            est encore en cours. Son année est finie ?
-          </span>
+          <span>{tc.rich("encoreEnCours", { nom: proposition.nom, annee: proposition.annee, b: (m) => <b>{m}</b> })}</span>
           <button type="button" className="btn" onClick={() => setOuvert({ sorte: "terminer", ...proposition })}>
-            Terminer son année
+            {tc("terminerSon")}
           </button>
           <button type="button" className="btn btn--discret" onClick={() => setProposition(null)}>
-            Plus tard
+            {tc("plusTard")}
           </button>
         </div>
       ) : null}
 
       {n ? (
         <p className={styles.sommaire}>
-          Aller à : <a href="#fiche-acces">Connexion</a>
-          {enCours ? <a href="#fiche-horaires">Horaires</a> : null}
-          <a href="#fiche-projets">Projets</a>
+          {tc("allerA")} <a href="#fiche-acces">{tc("connexion")}</a>
+          {enCours ? <a href="#fiche-horaires">{tc("horaires")}</a> : null}
+          <a href="#fiche-projets">{tc("projets")}</a>
         </p>
       ) : null}
 
       <div className={styles.grille}>
         <section className={styles.liste} aria-labelledby="titre-eleves">
           <header className={styles.listeTete}>
-            <h2 id="titre-eleves">Élèves</h2>
+            <h2 id="titre-eleves">{tc("eleves")}</h2>
             {n ? (
               <div className={styles.listeCmd}>
                 <button type="button" className="btn btn--discret" aria-pressed={!!codes} disabled={attente === "codes"} aria-busy={attente === "codes" || undefined} onClick={basculerCodes}>
                   <Icone nom="oeil" />
                   <span className={styles.basculeCodes}>
-                    <span aria-hidden={codes ? true : undefined}>Afficher les codes</span>
-                    <span aria-hidden={codes ? undefined : true}>Masquer les codes</span>
+                    <span aria-hidden={codes ? true : undefined}>{tc("afficherCodes")}</span>
+                    <span aria-hidden={codes ? undefined : true}>{tc("masquerCodes")}</span>
                   </span>
                 </button>
                 <Link className="btn" href={`/classes/${classe.id}/imprimer`}>
                   <Icone nom="imprimer" />
-                  Imprimer les étiquettes
+                  {tc("imprimerEtiquettes")}
                 </Link>
                 {enCours ? (
                   <Link className="btn" href={`/classes/${classe.id}/inscrire`}>
                     <Icone nom="plus" />
-                    Inscrire des élèves
+                    {tc("inscrire")}
                   </Link>
                 ) : null}
               </div>
@@ -336,50 +333,50 @@ export function PageClasse({
               <div className={styles.places} aria-hidden="true">
                 <PlacesVides nombre={7} />
               </div>
-              <p>Aucun élève pour l’instant.</p>
+              <p>{tc("aucunEleve")}</p>
               {enCours ? (
                 <>
                   <Link className="btn btn--primaire btn--grand" href={`/classes/${classe.id}/inscrire`}>
                     <Icone nom="plus" />
-                    Inscrire des élèves
+                    {tc("inscrire")}
                   </Link>
-                  <p className={styles.listeAide}>Écrivez ou collez leurs prénoms : chacun reçoit son code.</p>
+                  <p className={styles.listeAide}>{tc("aucunEleveAide")}</p>
                 </>
               ) : null}
             </div>
           )}
         </section>
 
-        <aside className={styles.cote} aria-label="Réglages de la classe">
+        <aside className={styles.cote} aria-label={tc("reglages")}>
           {/* Une classe passée garde « Lire » : ses informations se relisent et s'impriment, sans se changer */}
           <section className={`carnet-fiche ${styles.fiche}`} aria-labelledby="fiche-acces">
             <header>
-              <h2 id="fiche-acces">Pour ouvrir la classe sur un ordinateur</h2>
+              <h2 id="fiche-acces">{tc("acces")}</h2>
             </header>
             <div className="carnet-fiche__corps">
               <p className={styles.ficheAide}>
                 {enCours
-                  ? "Une fois par ordinateur. Ensuite, chaque élève clique sur son prénom et tape son code."
-                  : "Les élèves l’ouvrent encore pour « Lire », à l’école ou chez eux, avec leur code."}
+                  ? tc("accesAide")
+                  : tc("accesAidePassee")}
               </p>
               <dl className={styles.acces}>
                 <div>
-                  <dt>Adresse</dt>
+                  <dt>{tc("adresse")}</dt>
                   <dd>{adresse}</dd>
                 </div>
                 <div>
-                  <dt>Identifiant</dt>
+                  <dt>{tc("identifiant")}</dt>
                   <dd>{classe.identifiant}</dd>
                 </div>
                 <div>
-                  <dt>Mot de passe</dt>
+                  <dt>{tc("motDePasse")}</dt>
                   <dd>
                     <span aria-hidden={motDePasse ? undefined : true}>{motDePasse ?? "••••••••••"}</span>
                     <button
                       type="button"
                       className={styles.oeil}
                       aria-pressed={!!motDePasse}
-                      aria-label={`${motDePasse ? "Masquer" : "Afficher"} le mot de passe`}
+                      aria-label={motDePasse ? tc("masquerMotDePasse") : tc("afficherMotDePasse")}
                       disabled={attente === "voir"}
                       aria-busy={attente === "voir" || undefined}
                       onClick={basculerMotDePasse}
@@ -392,11 +389,11 @@ export function PageClasse({
               <div className={styles.ficheCmd}>
                 <Link className="btn" href={`/classes/${classe.id}/imprimer?quoi=affiche`}>
                   <Icone nom="imprimer" />
-                  Imprimer l’affiche
+                  {tc("imprimerAffiche")}
                 </Link>
                 {enCours ? (
                   <button type="button" className="lien" disabled={attente === "proposer"} aria-busy={attente === "proposer" || undefined} onClick={demanderMotDePasse}>
-                    Changer le mot de passe
+                    {tc("changerMotDePasse")}
                   </button>
                 ) : null}
               </div>
@@ -406,20 +403,20 @@ export function PageClasse({
           {enCours ? (
             <section className={`carnet-fiche ${styles.fiche}`} aria-labelledby="fiche-horaires">
               <header>
-                <h2 id="fiche-horaires">Horaires</h2>
+                <h2 id="fiche-horaires">{tc("horaires")}</h2>
               </header>
               <div className="carnet-fiche__corps">
                 <ul className={`${styles.horaires} ${classe.horairesLimites ? styles.horairesRegles : ""}`}>
-                  {horairesEnTexte(classe).map((t) => (
-                    <li key={t}>{t}</li>
+                  {horairesEnTexte(classe, langue, t("sansLimite")).map((h) => (
+                    <li key={h}>{h}</li>
                   ))}
                 </ul>
                 <p className={styles.ficheAide}>
-                  {classe.horairesLimites ? "Hors de ces horaires, les élèves ne peuvent ni lire ni écrire." : "Les élèves travaillent quand ils veulent."}
+                  {classe.horairesLimites ? tc("horairesLimites") : tc("horairesLibres")}
                 </p>
                 <div className={styles.ficheCmd}>
                   <button type="button" className="btn" onClick={() => setOuvert({ sorte: "horaires", allumer: !classe.horairesLimites })}>
-                    {classe.horairesLimites ? "Changer les horaires" : "Limiter les horaires"}
+                    {classe.horairesLimites ? tc("changerHoraires") : tc("limiterHoraires")}
                   </button>
                 </div>
               </div>
@@ -430,7 +427,7 @@ export function PageClasse({
 
           <section className={`carnet-fiche ${styles.fiche}`} aria-labelledby="fiche-projets">
             <header>
-              <h2 id="fiche-projets">Projets de la classe</h2>
+              <h2 id="fiche-projets">{tc("projetsDeLaClasse")}</h2>
             </header>
             <div className="carnet-fiche__corps">
               {classe.projets.length ? (
@@ -438,25 +435,25 @@ export function PageClasse({
                   {classe.projets.map((p) => (
                     <li key={p.id}>
                       <Link href={`/projet/${p.id}`}>{p.titre}</Link>
-                      <span>{libelleRecit(p.recit)}</span>
+                      <span>{tm(`recit.${p.recit}`)}</span>
                     </li>
                   ))}
                 </ul>
               ) : (
-                <p className={styles.ficheAide}>Aucun projet. La classe se choisit à la création d’un projet, ou plus tard, dans le projet.</p>
+                <p className={styles.ficheAide}>{tc("aucunProjet")}</p>
               )}
             </div>
           </section>
 
           {enCours ? (
             <p className={styles.finLien}>
-              L’année est finie ?{" "}
+              {tc("anneeFinie")}{" "}
               <button
                 type="button"
                 className="lien"
                 onClick={() => setOuvert({ sorte: "terminer", id: classe.id, nom: classe.nom, annee, projets: classe.projets.length })}
               >
-                Terminer l’année
+                {tc("terminer")}
               </button>
             </p>
           ) : null}
@@ -479,74 +476,69 @@ export function PageClasse({
 
       {ouvert?.sorte === "supprimer-passee" ? (
         <Dialogue
-          titre={<>Supprimer <span className={styles.insecable}>{classe.nom} {annee}</span> ?</>}
+          titre={tc.rich("supprimerTitre", { nom: classe.nom, annee, insecable: (m) => <span className={styles.insecable}>{m}</span> })}
           onFermer={() => setOuvert(null)}
           boutons={
             <button type="button" className="btn btn--danger" disabled={attente === "supprimer-passee"} aria-busy={attente === "supprimer-passee" || undefined} onClick={supprimerPassee}>
-              Supprimer la classe
+              {tc("supprimer")}
             </button>
           }
         >
           <ul className="dialogue__faits">
-            <li>Les profils de ses élèves, leurs codes et leurs inscriptions sont effacés, sans retour.</li>
-            <li>Leurs textes restent dans les projets, signés de leur prénom&nbsp;; les livres ne changent pas.</li>
+            <li>{tc("supprimerProfils")}</li>
+            <li>{tc("supprimerTextes")}</li>
           </ul>
         </Dialogue>
       ) : null}
       {ouvert?.sorte === "terminer" ? (
         <Dialogue
-          titre={<>Terminer l’année de <span className={styles.insecable}>{ouvert.nom} {ouvert.annee}</span> ?</>}
+          titre={tc.rich("terminerTitre", { nom: ouvert.nom, annee: ouvert.annee, insecable: (m) => <span className={styles.insecable}>{m}</span> })}
           onFermer={() => setOuvert(null)}
           boutons={
             <button type="button" className="btn btn--primaire" disabled={attente === "terminer"} aria-busy={attente === "terminer" || undefined} onClick={() => terminer(ouvert.id, ouvert.nom, ouvert.annee)}>
-              Terminer l’année
+              {tc("terminer")}
             </button>
           }
         >
           <ul className="dialogue__faits">
-            <li>Les élèves ne pourront plus écrire&nbsp;; ils garderont « Lire », chez eux aussi, jusqu’à ce que vous supprimiez la classe.</li>
-            <li>
-              Rien n’est supprimé
-              {ouvert.projets ? ` : vous gardez ${ouvert.projets > 1 ? `ses ${ouvert.projets} projets` : "son projet"}, les textes et les livres` : ""}.
-            </li>
-            <li>Vous pourrez rouvrir la classe.</li>
+            <li>{tc("terminerEcrire")}</li>
+            <li>{tc("terminerRien", { projets: ouvert.projets })}</li>
+            <li>{tc("terminerRouvrir")}</li>
           </ul>
         </Dialogue>
       ) : null}
 
       {ouvert?.sorte === "motDePasse" ? (
         <Dialogue
-          titre="Changer le mot de passe de la classe ?"
+          titre={tc("motDePasseTitre")}
           onFermer={() => setOuvert(null)}
           boutons={
             <button type="button" className="btn btn--primaire" disabled={attente === "motDePasse"} aria-busy={attente === "motDePasse" || undefined} onClick={() => confirmerMotDePasse(ouvert.neuf)}>
-              Changer le mot de passe
+              {tc("changerMotDePasse")}
             </button>
           }
         >
-          <p className={styles.motDePasseNeuf}>
-            Nouveau mot de passe : <b>{ouvert.neuf}</b>
-          </p>
+          <p className={styles.motDePasseNeuf}>{tc.rich("nouveauMotDePasse", { motDePasse: ouvert.neuf, b: (m) => <b>{m}</b> })}</p>
           <ul className="dialogue__faits">
-            <li>Il faudra le nouveau pour ouvrir la classe sur un ordinateur.</li>
-            <li>Les codes des élèves ne changent pas.</li>
-            <li>L’affiche est à réimprimer, et les étiquettes qui portent le mot de passe.</li>
+            <li>{tc("motDePasseOrdinateur")}</li>
+            <li>{tc("motDePasseCodes")}</li>
+            <li>{tc("motDePasseAffiche")}</li>
           </ul>
         </Dialogue>
       ) : null}
 
       {ouvert?.sorte === "renommer" ? (
         <Dialogue
-          titre="Renommer la classe"
+          titre={tc("renommer")}
           onFermer={() => setOuvert(null)}
           boutons={
             <button type="button" className="btn btn--primaire" disabled={attente === "renommer"} aria-busy={attente === "renommer" || undefined} onClick={renommer}>
-              Enregistrer
+              {tc("enregistrer")}
             </button>
           }
         >
           <label className="champ champ--plein">
-            <span>Nom de la classe</span>
+            <span>{tc("nom")}</span>
             <input type="text" value={nom} maxLength={60} onChange={(e) => ecrireNom(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") renommer(); }} />
           </label>
           {erreur ? (
@@ -556,7 +548,7 @@ export function PageClasse({
             </p>
           ) : null}
           <label className={`champ champ--plein ${styles.champSuivant}`}>
-            <span>Identifiant</span>
+            <span>{tc("identifiant")}</span>
             <input
               className={styles.champIdentifiant}
               type="text"
@@ -578,12 +570,12 @@ export function PageClasse({
           ) : null}
           <p className={styles.ficheAide}>
             {identifiant === classe.identifiant ? (
-              "L’identifiant de la classe ne change pas."
+              tc("identifiantGarde")
             ) : (
               <>
-                L’affiche sera à réimprimer, et les étiquettes qui portent l’identifiant.{" "}
+                {tc("identifiantAReimprimer")}{" "}
                 <button type="button" className="lien" onClick={() => { setIdentifiantEcrit(true); setErreurIdentifiant(null); setIdentifiant(classe.identifiant); }}>
-                  Garder « {classe.identifiant} »
+                  {tc("garder", { identifiant: classe.identifiant })}
                 </button>
               </>
             )}
@@ -599,7 +591,16 @@ export function PageClasse({
  * trouvent ceux de la bibliothèque de leur âge ; allumée par défaut, elle s'éteint d'un geste. Une
  * classe terminée garde « Lire » : le réglage vaut pour elle aussi.
  */
+// Les âges de la bibliothèque, sous leurs clés du catalogue
+const CLES_DES_AGES: Record<Exclude<AgeDesLecteurs, "adultes">, "de6a8" | "de8a10" | "de10a12" | "de12a15"> = {
+  "6-8": "de6a8",
+  "8-10": "de8a10",
+  "10-12": "de10a12",
+  "12-15": "de12a15",
+};
+
 function BibliothequeDansLire({ classe }: { classe: Classe }) {
+  const t = useTranslations("classes.lire");
   const dire = useMessage();
   const routeur = useRouter();
   const [oui, setOui] = useState(classe.bibliothequeDansLire);
@@ -615,20 +616,22 @@ function BibliothequeDansLire({ classe }: { classe: Classe }) {
   return (
     <section className={`carnet-fiche ${styles.fiche}`} aria-labelledby="fiche-lire">
       <header>
-        <h2 id="fiche-lire">Lire</h2>
+        <h2 id="fiche-lire">{t("titre")}</h2>
       </header>
       <div className="carnet-fiche__corps">
         <label className="inter">
-          <input type="checkbox" role="switch" checked={oui} onChange={(e) => void basculer(e.target.checked)} aria-label="La bibliothèque dans « Lire »" />
+          <input type="checkbox" role="switch" checked={oui} onChange={(e) => void basculer(e.target.checked)} aria-label={t("bibliotheque")} />
           <span className="inter__piste" aria-hidden="true" />
-          <span>La bibliothèque dans « Lire »</span>
+          <span>{t("bibliotheque")}</span>
         </label>
         <p className={styles.ficheAide}>
           {oui
             ? classe.ageDeLaBibliotheque === "adultes"
-              ? "Votre dernier projet s’adresse à des adultes : la bibliothèque n’a rien pour vos élèves."
-              : `Après vos livres, vos élèves trouvent ceux de la bibliothèque du site pour les ${NOMS_DES_AGES[classe.ageDeLaBibliotheque]}${classe.projetDeLAge ? `, l’âge de « ${classe.projetDeLAge} »` : ""}. « Lire » reste ouvert après la fin de l’année.`
-            : "Vos élèves ne trouvent que vos livres."}
+              ? t("adultes")
+              : classe.projetDeLAge
+                ? t("ageDuProjet", { age: t(`ages.${CLES_DES_AGES[classe.ageDeLaBibliotheque]}`), titre: classe.projetDeLAge })
+                : t("age", { age: t(`ages.${CLES_DES_AGES[classe.ageDeLaBibliotheque]}`) })
+            : t("sansBibliotheque")}
         </p>
       </div>
     </section>

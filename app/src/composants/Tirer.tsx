@@ -4,6 +4,7 @@ import {
   KeyboardSensor, PointerSensor, TouchSensor, useSensor, useSensors, type Announcements, type ScreenReaderInstructions,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
+import { useTranslations } from "next-intl";
 import type { ButtonHTMLAttributes, Ref } from "react";
 import { Icone } from "./Icone";
 
@@ -39,12 +40,31 @@ export function annonces(nom: (id: string | number) => string): Announcements {
   };
 }
 
+/**
+ * Les mêmes, dans la langue de l'écran (F16) : `consignes` pour `screenReaderInstructions`, `annonces(nom)`
+ * pour `announcements`. `CONSIGNES_CLAVIER` et `annonces`, en français, restent pour les écrans qui ne lisent
+ * pas encore le catalogue.
+ */
+export function useAnnoncesDuTirer(): { consignes: ScreenReaderInstructions; annonces: (nom: (id: string | number) => string) => Announcements } {
+  const t = useTranslations("composants.tirer");
+  return {
+    consignes: { draggable: t("consignes") },
+    annonces: (nom) => ({
+      onDragStart: ({ active }) => t("saisi", { nom: nom(active.id) }),
+      onDragOver: ({ active, over }) => (over ? t("auDessus", { nom: nom(active.id), cible: nom(over.id) }) : t("auDessusDeRien", { nom: nom(active.id) })),
+      onDragEnd: ({ active, over }) => (over ? t("pose", { nom: nom(active.id) }) : t("remis", { nom: nom(active.id) })),
+      onDragCancel: ({ active }) => t("annule", { nom: nom(active.id) }),
+    }),
+  };
+}
+
 /** Repère de prise : six petits points, discrets mais présents, qui disent que la carte se déplace. */
 export function Prise({
   nom, ref, ...reste
 }: { nom: string; ref?: Ref<HTMLButtonElement> } & ButtonHTMLAttributes<HTMLButtonElement>) {
+  const t = useTranslations("composants.tirer");
   return (
-    <button type="button" className="prise" title="Tirer pour déplacer" {...reste} ref={ref} aria-label={`Déplacer ${nom}`} aria-roledescription="élément à déplacer">
+    <button type="button" className="prise" title={t("titre")} {...reste} ref={ref} aria-label={t("deplacer", { nom })} aria-roledescription={t("role")}>
       <Icone nom="prise" />
     </button>
   );

@@ -113,6 +113,16 @@ export const videoDe = (t: VideoDeLAide) => `/tutos/${prefixe(t)}${t.cle}.mp4`;
 export const sousTitresDe = (t: VideoDeLAide) => `/tutos/${prefixe(t)}${t.cle}.vtt`;
 export const afficheDe = (t: VideoDeLAide) => `/tutos/${prefixe(t)}${t.cle}.webp`;
 
+/**
+ * La clé du titre d'un tuto ou d'une vidéo hors série dans les textes des écrans (`colonne.tutos.titres`) :
+ * sa clé en camelCase (« acces-eleves » → « accesEleves »). Le titre français de ce fichier reste celui des
+ * pages publiques et des données structurées.
+ */
+export const cleDuTitre = (t: Pick<VideoDeLAide, "cle">): string => t.cle.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
+
+/** Les minutes et les secondes d'une vidéo, pour l'écrire dans la langue de l'écran (« 1 min 22 ») */
+export const dureeEnParts = (t: VideoDeLAide): { minutes: number; secondes: number } => ({ minutes: Math.floor(t.secondes / 60), secondes: t.secondes % 60 });
+
 /** « 1 min 22 » */
 export const dureeLisible = (t: VideoDeLAide): string => {
   const m = Math.floor(t.secondes / 60);

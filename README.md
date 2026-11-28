@@ -24,8 +24,14 @@ langue du compte, adresses traduites, `hreflang` et choix de la langue au pied
 derrière l'interrupteur `LANGUES_OUVERTES`, glossaire, formats `Intl`, messages
 de la base traduits, migration `langues` en base locale seulement, rien
 poussé ; ses huit précisions confirmées en bloc par le porteur le même jour,
-[plan](docs/plan.md#langues-f16-28-novembre-2026)) ; les autres lots attendent
-son instruction.
+[plan](docs/plan.md#langues-f16-28-novembre-2026)) ; **lot 2 « Écrans de
+l'adulte traduits » autorisé et construit en local le même jour** (environ
+3 400 textes dans les quatre langues, un fichier par écran et par langue, le
+français identique au caractère près, « Langue et papier » dans « Mon compte »,
+migration `format_du_papier` en base locale seulement, relecture indépendante
+par langue sur captures, 7, 6,5, 7 et 7 sur 10, points corrigés ; huit
+précisions à lui faire confirmer, rien poussé) ; les autres lots attendent son
+instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

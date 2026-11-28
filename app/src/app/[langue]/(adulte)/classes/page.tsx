@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import { anneesOffertes } from "@/domaine/annee";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { mesClasses } from "@/serveur/lectures";
 import { MesClasses } from "./MesClasses";
 
-export const metadata: Metadata = { title: "Mes classes" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("classes"))("titre") };
+}
 
 export default async function PageMesClasses({ searchParams }: { searchParams: Promise<{ nouvelle?: string; message?: string }> }) {
   const enseignant = await exigerEnseignant();
-  const [{ nouvelle, message }, classes, magasin] = await Promise.all([searchParams, mesClasses(enseignant), cookies()]);
+  const [{ nouvelle, message }, classes, magasin, t] = await Promise.all([searchParams, mesClasses(enseignant), cookies(), getTranslations("classes")]);
   return (
     <MesClasses
       classes={classes}
@@ -17,7 +20,7 @@ export default async function PageMesClasses({ searchParams }: { searchParams: P
       aideMasquee={enseignant.aidesMasquees.includes("classes")}
       aideVue={magasin.get("aide-classes")?.value === "vue"}
       nouvelle={nouvelle === "1"}
-      message={message === "supprimee" ? "La classe est supprimée." : null}
+      message={message === "supprimee" ? t("messages.supprimee") : null}
     />
   );
 }

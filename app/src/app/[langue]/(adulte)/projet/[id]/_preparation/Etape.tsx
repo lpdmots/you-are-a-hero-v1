@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { useAidesIa } from "@/composants/AidesIa";
 import { BoutonDouble } from "@/composants/BoutonDouble";
@@ -11,14 +12,13 @@ import { ImageRepere } from "@/composants/ImageRepere";
 import { AttenteDImage } from "@/composants/ImagesALAjout";
 import { Menu } from "@/composants/Menu";
 import { useMessage } from "@/composants/Messages";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import {
-  AUTRES_PERSONNAGES, guidage, ongletDuHeros, ORIENTATION_MAX, questionDesAutres, titreQuestions, titreSynthese, type EtatPiste, type Piste, type Preparation,
+  AUTRES_PERSONNAGES, guidage, ongletDuHeros, ORIENTATION_MAX, questionDesAutres, type EtatPiste, type Piste, type Preparation,
   type Question, type Rubrique, type RubriqueTexte,
 } from "@/domaine/preparation";
 import type { Organisation, Recit } from "@/domaine/projets";
 import { DESCRIPTION_PARTIE_MAX, type Partie, type Plan } from "@/domaine/recit";
-import { pluriel, sansCoupureFautive } from "@/domaine/texte";
+import { sansCoupureFautive } from "@/domaine/texte";
 import { ajouterPiste, ajouterQuestion, changerPiste, ecrireRubrique, orienterLIa, supprimerPiste, supprimerQuestion } from "../../actions-preparation";
 import { creerPartie, reglerPartie } from "../../actions-recit";
 import { PanneauIdeesDeParties, useAjouterDesParties, useIdeesDeParties } from "../_plan/IdeesDeParties";
@@ -26,8 +26,6 @@ import { premierHeros, reglerPersonnage } from "../../actions-personnages";
 import { CarteDuHeros, CartesDesPersonnages, OngletsDesPersonnages, SupprimerHeros } from "./Personnages";
 import { demanderALaPreparation, useReserveIa } from "./reserve";
 
-/** Sans idée retenue ni texte, « Rédiger » ne demande rien (le serveur dit la même chose). */
-const RIEN_A_REDIGER = "Retenez d’abord une idée, ou écrivez quelques mots : l’IA rédige d’après eux.";
 import styles from "./preparation.module.css";
 
 export type ProjetDuCarnet = {
@@ -60,14 +58,16 @@ export function EtapeHistoire({
   adresseOnglet?: (onglet: string) => string;
 }) {
   const { proposer } = useAidesIa();
+  const t = useTranslations("preparation.etape");
+  const tg = useTranslations("preparation.guidage");
   const e = useEnregistrement();
   // L'étape Personnages : un onglet par héros, chacun ses questions, ses idées et son texte retenu
   const personnages = etape === "personnages";
   const herosDuProjet = preparation.personnagesDeLHistoire.filter((p) => p.heros);
   const autres = personnages && onglet === AUTRES_PERSONNAGES;
   const herosOuvert = personnages && !autres ? (herosDuProjet.find((h) => h.id === onglet) ?? herosDuProjet[0] ?? null) : null;
-  const ongletHeros = personnages ? ongletDuHeros(preparation, herosOuvert?.id ?? null, projet.organisation, projet.recit) : null;
-  const base = guidage(etape, projet.organisation, projet.recit);
+  const ongletHeros = personnages ? ongletDuHeros(preparation, herosOuvert?.id ?? null, projet.organisation, projet.recit, tg) : null;
+  const base = guidage(etape, projet.organisation, projet.recit, tg);
   const guide = ongletHeros ? { ...base, question: ongletHeros.question, relances: ongletHeros.relances } : base;
   const questions = ongletHeros?.questions ?? preparation.questions.filter((q) => q.etape === etape);
   const idees = ongletHeros?.idees ?? preparation.pistes.filter((p) => p.rubrique === etape);
@@ -150,7 +150,7 @@ export function EtapeHistoire({
             }}
           >
             <Icone nom="ia" />
-            {enAttenteDOrienter === "questions" ? "Proposer une question" : "Proposer une idée"}
+            {enAttenteDOrienter === "questions" ? t("proposerQuestion") : t("proposerIdee")}
           </button>
         ) : null
       }
@@ -173,7 +173,7 @@ export function EtapeHistoire({
     return (
       <div className={`${styles.etape}${projection ? ` ${styles.etape_projetee}` : ""}`}>
         {onglets}
-        <Question question={questionDesAutres(projet.organisation)} />
+        <Question question={questionDesAutres(projet.organisation, tg)} />
         <div className={styles.autres}>
           <CartesDesPersonnages
             projetId={projet.id}
@@ -206,17 +206,17 @@ export function EtapeHistoire({
               <p className={styles.orienterLien}>
                 <button type="button" className="lien" onClick={() => setOrienterOuvert(true)}>
                   <Icone nom="ia" />
-                  Orienter l’IA
+                  {t("orienter")}
                 </button>
               </p>
             )
           ) : null}
 
           <Questions
-            titre={titreQuestions(projet.organisation)}
+            titre={projet.organisation === "classe" ? t("questionsClasse") : t("questionsSeul")}
             relances={guide.relances}
             questions={questions}
-            onAjouter={async (t) => ajouterQuestion(projet.id, etape, t, "main", await idDuHeros())}
+            onAjouter={async (texte) => ajouterQuestion(projet.id, etape, texte, "main", await idDuHeros())}
             onIa={() => demander("questions")}
             orienter={enAttenteDOrienter === "questions" ? orienter : null}
             attente={reserveQ.attente}
@@ -228,8 +228,8 @@ export function EtapeHistoire({
             etape={etape}
             deClasse={projet.organisation === "classe"}
             idees={idees}
-            onNoter={async (t) => {
-              const fait = await ajouterPiste(projet.id, etape, t, "main", await idDuHeros());
+            onNoter={async (texte) => {
+              const fait = await ajouterPiste(projet.id, etape, texte, "main", await idDuHeros());
               if (fait.ok) changee();
               return fait;
             }}
@@ -283,7 +283,7 @@ export function EtapeHistoire({
                   personnages
                     ? async () => {
                         const id = await idDuHeros();
-                        return id ? reglerPersonnage(id, { description: v }) : { ok: false, erreur: "Cela n’a pas pu être enregistré. Réessayez." };
+                        return id ? reglerPersonnage(id, { description: v }) : { ok: false, erreur: t("nonEnregistre") };
                       }
                     : () => ecrireRubrique(projet.id, etape, v),
                   700,
@@ -303,6 +303,7 @@ export function EtapeHistoire({
  * qu'on y trouve, écrits directement comme « Nous retenons ». La même que dans ses réglages.
  */
 function DescriptionDeLaPartie({ partie }: { partie: Partie }) {
+  const t = useTranslations("preparation.etape");
   const e = useEnregistrement();
   const [description, setDescription] = useState(partie.description ?? "");
   return (
@@ -310,8 +311,8 @@ function DescriptionDeLaPartie({ partie }: { partie: Partie }) {
       className={styles.partie__description}
       rows={1}
       maxLength={DESCRIPTION_PARTIE_MAX}
-      aria-label={`Description de la partie ${partie.titre}`}
-      placeholder="L’endroit, l’ambiance…"
+      aria-label={t("descriptionPartie", { titre: partie.titre })}
+      placeholder={t("descriptionExemple")}
       value={description}
       onChange={(ev) => {
         const v = ev.target.value.replace(/\s*\n\s*/g, " ");
@@ -325,13 +326,14 @@ function DescriptionDeLaPartie({ partie }: { partie: Partie }) {
 
 /** La question de l'étape, en grand, et son exemple replié : rien d'autre à lire (F02-AC18). */
 export function Question({ question, exemple, action }: { question: string; exemple?: string; action?: ReactNode }) {
+  const t = useTranslations("preparation.etape");
   return (
     <header className={`${styles.tete}${action ? ` ${styles.tete_avecAction}` : ""}`}>
       {action ? <span className={styles.tete__action}>{action}</span> : null}
       <h2 className={styles.question}>{sansCoupureFautive(question)}</h2>
       {exemple ? (
         <details className={styles.exemple}>
-          <summary>Voir un exemple</summary>
+          <summary>{t("voirExemple")}</summary>
           <p>{exemple}</p>
         </details>
       ) : null}
@@ -340,6 +342,7 @@ export function Question({ question, exemple, action }: { question: string; exem
 }
 
 function Orienter({ valeur, focus, onChange, proposer }: { valeur: string; focus: boolean; onChange: (v: string) => void; proposer: ReactNode }) {
+  const t = useTranslations("preparation.etape");
   const id = useId();
   // Ouvert par un ✦, avant la première demande : le curseur dans le champ, le champ sous les yeux
   useEffect(() => {
@@ -351,7 +354,7 @@ function Orienter({ valeur, focus, onChange, proposer }: { valeur: string; focus
   return (
     <div className={styles.orienter}>
       <label htmlFor={id}>
-        Orienter l’IA <span className={styles.facultatif}>facultatif</span>
+        {t("orienter")} <span className={styles.facultatif}>{t("facultatif")}</span>
       </label>
       <ChampQuiGrandit
         id={id}
@@ -359,7 +362,7 @@ function Orienter({ valeur, focus, onChange, proposer }: { valeur: string; focus
         rows={1}
         maxLength={ORIENTATION_MAX}
         value={valeur}
-        placeholder="Par exemple : une enquête drôle, sans magie"
+        placeholder={t("orienterExemple")}
         onChange={(ev) => onChange(ev.target.value)}
       />
       {proposer}
@@ -378,6 +381,7 @@ function Ajout({
   /** Le champ se referme après l'ajout, au lieu d'attendre le suivant */
   uneSeule?: boolean;
 }) {
+  const t = useTranslations("preparation.etape");
   const [texte, setTexte] = useState("");
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -386,7 +390,7 @@ function Ajout({
     setEnCours(true);
     const fait = await onAjouter(texte);
     setEnCours(false);
-    if (!fait.ok) return setErreur(fait.erreur ?? "Cela n’a pas pu être enregistré. Réessayez.");
+    if (!fait.ok) return setErreur(fait.erreur ?? t("nonEnregistre"));
     setErreur(null);
     setTexte("");
     if (uneSeule) onFermer();
@@ -417,7 +421,7 @@ function Ajout({
         }}
       />
       <button type="submit" className="btn btn--petit" disabled={!texte.trim() || enCours} aria-busy={enCours || undefined}>
-        Ajouter
+        {t("ajouter")}
       </button>
       {erreur ? (
         <p className="erreur" role="alert">
@@ -459,6 +463,7 @@ function Questions({
   erreur: string | null;
   reste: string | null;
 }) {
+  const t = useTranslations("preparation.etape");
   const [ajout, setAjout] = useState(false);
   const id = useId();
   return (
@@ -476,17 +481,17 @@ function Questions({
               {sansCoupureFautive(q.texte)}
               {q.origine === "ia" ? <MarqueIa /> : null}
             </span>
-            <button type="button" className={styles.retirer} aria-label={`Supprimer la question « ${q.texte} »`} title="Supprimer" onClick={() => void supprimerQuestion(q.id)}>
+            <button type="button" className={styles.retirer} aria-label={t("supprimerQuestion", { texte: q.texte })} title={t("supprimer")} onClick={() => void supprimerQuestion(q.id)}>
               <Icone nom="fermer" />
             </button>
           </li>
         ))}
       </ul>
-      {ajout ? <Ajout libelle="Nouvelle question" exemple="Une question à poser" onAjouter={onAjouter} onFermer={() => setAjout(false)} /> : null}
-      <NoteIa attente={attente} erreur={erreur} reste={reste} cherche="L’IA cherche des questions…" />
+      {ajout ? <Ajout libelle={t("nouvelleQuestion")} exemple={t("questionExemple")} onAjouter={onAjouter} onFermer={() => setAjout(false)} /> : null}
+      <NoteIa attente={attente} erreur={erreur} reste={reste} cherche={t("chercheQuestions")} />
       {orienter}
       <p className={styles.gestes}>
-        <BoutonDouble libelle="Ajouter une question" nomIa="Demander une question à l’IA" onMain={() => setAjout(true)} onIa={onIa} attente={attente} />
+        <BoutonDouble libelle={t("ajouterQuestion")} nomIa={t("demanderQuestion")} onMain={() => setAjout(true)} onIa={onIa} attente={attente} />
       </p>
     </section>
   );
@@ -495,10 +500,11 @@ function Questions({
 /** ✦ après une question ou une idée de l'IA ; aides éteintes, aucun ✦ ne s'affiche (F13, cadre commun). */
 function MarqueIa() {
   const { proposer } = useAidesIa();
+  const t = useTranslations("preparation.etape");
   return proposer ? (
-    <span className={styles.marqueIa} title="Proposée par l’IA">
+    <span className={styles.marqueIa} title={t("proposeeParLIa")}>
       <Icone nom="ia" />
-      <span className="vh"> (proposée par l’IA)</span>
+      <span className="vh">{t("proposeeParLIaVh")}</span>
     </span>
   ) : null;
 }
@@ -518,13 +524,14 @@ function Idees({
   erreur: string | null;
   reste: string | null;
 }) {
+  const t = useTranslations("preparation.etape");
   const [ajout, setAjout] = useState(false);
   const id = useId();
   const vivantes = idees.filter((i) => i.etat !== "ecartee");
   const ecartees = idees.filter((i) => i.etat === "ecartee");
   return (
     <section className={styles.bloc} aria-labelledby={id}>
-      <h3 id={id}>Idées</h3>
+      <h3 id={id}>{t("idees")}</h3>
       {vivantes.length ? (
         <ul className={styles.idees}>
           {vivantes.map((i) => (
@@ -533,8 +540,8 @@ function Idees({
                 type="button"
                 className={styles.retenir}
                 aria-pressed={i.etat === "retenue"}
-                aria-label={i.etat === "retenue" ? `Ne plus retenir « ${i.texte} »` : `Retenir « ${i.texte} »`}
-                title={i.etat === "retenue" ? "Retenue : cliquer pour la remettre à discuter" : "Retenir"}
+                aria-label={i.etat === "retenue" ? t("nePlusRetenir", { texte: i.texte }) : t("retenirIdee", { texte: i.texte })}
+                title={i.etat === "retenue" ? t("retenueTitre") : t("retenir")}
                 onClick={() => onEtat(i.id, i.etat === "retenue" ? "discuter" : "retenue")}
               >
                 <Icone nom="coche" />
@@ -543,12 +550,12 @@ function Idees({
                 {i.texte}
                 {i.origine === "ia" ? <MarqueIa /> : null}
               </span>
-              <span className="vh">{i.etat === "retenue" ? "retenue" : "à discuter"}</span>
+              <span className="vh">{i.etat === "retenue" ? t("retenue") : t("aDiscuter")}</span>
               <span className={styles.idee__gestes}>
-                <button type="button" className={styles.geste} aria-label={`Écarter « ${i.texte} »`} title="La garder de côté, hors de la liste" onClick={() => onEtat(i.id, "ecartee")}>
-                  Écarter
+                <button type="button" className={styles.geste} aria-label={t("ecarterIdee", { texte: i.texte })} title={t("ecarterTitre")} onClick={() => onEtat(i.id, "ecartee")}>
+                  {t("ecarter")}
                 </button>
-                <button type="button" className={styles.retirer} aria-label={`Supprimer l’idée « ${i.texte} »`} title="Supprimer" onClick={() => onSupprimer(i.id)}>
+                <button type="button" className={styles.retirer} aria-label={t("supprimerIdee", { texte: i.texte })} title={t("supprimer")} onClick={() => onSupprimer(i.id)}>
                   <Icone nom="fermer" />
                 </button>
               </span>
@@ -558,19 +565,19 @@ function Idees({
       ) : (
         <p className={styles.vide}>
           {deClasse
-            ? etape === "etapes" ? "Les grands moments proposés par la classe." : "Notez les idées de la classe, puis faites le tri."
-            : "Notez vos idées, puis faites le tri."}
+            ? etape === "etapes" ? t("ideesVideEtapes") : t("ideesVideClasse")
+            : t("ideesVideSeul")}
         </p>
       )}
-      {ajout ? <Ajout libelle="Nouvelle idée" exemple="Une idée à noter" onAjouter={onNoter} onFermer={() => setAjout(false)} /> : null}
-      <NoteIa attente={attente} erreur={erreur} reste={reste} cherche="L’IA cherche une idée…" />
+      {ajout ? <Ajout libelle={t("nouvelleIdee")} exemple={t("ideeExemple")} onAjouter={onNoter} onFermer={() => setAjout(false)} /> : null}
+      <NoteIa attente={attente} erreur={erreur} reste={reste} cherche={t("chercheIdee")} />
       {orienter}
       <p className={styles.gestes}>
-        <BoutonDouble libelle="Noter une idée" nomIa="Demander une idée à l’IA" onMain={() => setAjout(true)} onIa={onIa} attente={attente} />
+        <BoutonDouble libelle={t("noterIdee")} nomIa={t("demanderIdee")} onMain={() => setAjout(true)} onIa={onIa} attente={attente} />
       </p>
       {ecartees.length ? (
         <details className={styles.ecartees}>
-          <summary>Idées écartées · {ecartees.length}</summary>
+          <summary>{t("ecartees", { n: ecartees.length })}</summary>
           <ul className={styles.idees}>
             {ecartees.map((i) => (
               <li key={i.id} className={styles.ecartee}>
@@ -579,10 +586,10 @@ function Idees({
                   {i.origine === "ia" ? <MarqueIa /> : null}
                 </span>
                 <span className={styles.idee__gestes}>
-                  <button type="button" className={styles.geste} aria-label={`Remettre « ${i.texte} » à discuter`} onClick={() => onEtat(i.id, "discuter")}>
-                    Remettre
+                  <button type="button" className={styles.geste} aria-label={t("remettreIdee", { texte: i.texte })} onClick={() => onEtat(i.id, "discuter")}>
+                    {t("remettre")}
                   </button>
-                  <button type="button" className={styles.retirer} aria-label={`Supprimer l’idée « ${i.texte} »`} title="Supprimer" onClick={() => onSupprimer(i.id)}>
+                  <button type="button" className={styles.retirer} aria-label={t("supprimerIdee", { texte: i.texte })} title={t("supprimer")} onClick={() => onSupprimer(i.id)}>
                     <Icone nom="fermer" />
                   </button>
                 </span>
@@ -614,6 +621,9 @@ function TexteRetenu({
   onChange: (v: string) => void;
 }) {
   const { proposer } = useAidesIa();
+  const t = useTranslations("preparation.etape");
+  const tm = useTranslations("metier");
+  const tc = useTranslations("composants");
   const dire = useMessage();
   const [propose, setPropose] = useState<string | null>(null);
   const [attente, setAttente] = useState(false);
@@ -627,18 +637,19 @@ function TexteRetenu({
   const reprendre = () => {
     const avant = valeur;
     onChange([valeur.trimEnd(), ...aReprendre].filter(Boolean).join("\n"));
-    dire({ texte: aReprendre.length > 1 ? `${aReprendre.length} idées reprises dans le texte.` : "1 idée reprise dans le texte.", annuler: () => onChange(avant) });
+    dire({ texte: t("reprises", { n: aReprendre.length }), annuler: () => onChange(avant) });
   };
   const rediger = async () => {
     // Rien à rédiger : l'IA ne part pas, et la raison se lit
-    if (!peutRediger) return setErreur(RIEN_A_REDIGER);
+    // Sans idée retenue ni texte, « Rédiger » ne demande rien (le serveur dit la même chose)
+    if (!peutRediger) return setErreur(t("rienARediger"));
     setAttente(true);
     setErreur(null);
     await e.partir();
-    const r = await demanderALaPreparation(projet.id, etape, "retenons", heros);
+    const r = await demanderALaPreparation(projet.id, etape, "retenons", heros, tm("ia.pasDeReponse"));
     setAttente(false);
     if (!r.ok) return setErreur(r.message);
-    if (r.sorte !== "retenons") return setErreur(MESSAGES_IA.pasDeReponse);
+    if (r.sorte !== "retenons") return setErreur(tm("ia.pasDeReponse"));
     setPropose(r.texte);
   };
   const utiliser = () => {
@@ -647,13 +658,13 @@ function TexteRetenu({
     onChange(propose);
     void e.partir();
     setPropose(null);
-    dire({ texte: "Le texte retenu est remplacé.", annuler: () => onChange(avant) });
+    dire({ texte: t("texteRemplace"), annuler: () => onChange(avant) });
   };
 
   return (
     <section className={styles.retenu} aria-labelledby="retenons">
       <h3 id="retenons">
-        <label htmlFor="texte-retenu">{titreSynthese(projet.organisation)}</label>
+        <label htmlFor="texte-retenu">{projet.organisation === "classe" ? t("retenonsClasse") : t("retenonsSeul")}</label>
       </h3>
       <ChampQuiGrandit
         id="texte-retenu"
@@ -662,23 +673,23 @@ function TexteRetenu({
         rows={3}
         maxLength={6000}
         value={valeur}
-        placeholder={projet.organisation === "classe" ? "Nos repères pour écrire." : "Mes repères pour écrire."}
+        placeholder={projet.organisation === "classe" ? t("reperesClasse") : t("reperesSeul")}
         onChange={(ev) => onChange(ev.target.value)}
         onBlur={() => void e.partir()}
       />
       <p className={styles.etat} role="status">
-        {e.enCours ? "Enregistrement…" : e.erreur ? e.erreur : e.enregistre ? "Enregistré" : ""}
+        {e.enCours ? tc("enregistrement") : e.erreur ? e.erreur : e.enregistre ? tc("enregistre") : ""}
       </p>
       <p className={styles.gestes}>
         {proposer ? (
           <button type="button" className="btn btn--ia" onClick={() => void rediger()} disabled={attente} aria-busy={attente || undefined}>
             <Icone nom="ia" />
-            Rédiger d’après les idées
+            {t("rediger")}
           </button>
         ) : null}
         {aReprendre.length ? (
           <button type="button" className={`lien ${styles.reprendre}`} onClick={reprendre}>
-            Reprendre les idées retenues
+            {t("reprendre")}
           </button>
         ) : null}
       </p>
@@ -693,16 +704,16 @@ function TexteRetenu({
             <div ref={cadre} className={`ia-propose ia-propose--consigne ${styles.propose}`} role="group" aria-labelledby="texte-propose-t">
               <p className="ia-propose__tete" id="texte-propose-t">
                 <Icone nom="ia" />
-                Texte proposé · modifiable
+                {t("propose")}
               </p>
-              <ChampQuiGrandit className={`pchamp ${styles.propose__champ}`} rows={4} maxLength={6000} value={propose} aria-label="Texte proposé" onChange={(ev) => setPropose(ev.target.value)} />
+              <ChampQuiGrandit className={`pchamp ${styles.propose__champ}`} rows={4} maxLength={6000} value={propose} aria-label={t("proposeLibelle")} onChange={(ev) => setPropose(ev.target.value)} />
               <span className="ia-propose__gestes">
                 <button type="button" className="btn btn--petit" disabled={!propose.trim()} onClick={utiliser}>
                   <Icone nom="coche" />
-                  Utiliser ce texte
+                  {t("utiliser")}
                 </button>
                 <button type="button" className="btn btn--petit btn--discret" onClick={() => setPropose(null)}>
-                  Laisser
+                  {t("laisser")}
                 </button>
               </span>
             </div>
@@ -730,6 +741,7 @@ function PartiesRetenues({
   onOrienter: (v: string) => void;
   avantDeDemander: () => Promise<void>;
 }) {
+  const t = useTranslations("preparation.etape");
   const dire = useMessage();
   const [ajout, setAjout] = useState(false);
   const [panneau, setPanneau] = useState(false);
@@ -749,7 +761,7 @@ function PartiesRetenues({
   useEffect(montrerPartie, [plan]);
   return (
     <section className={styles.retenu} aria-labelledby="retenons">
-      <h3 id="retenons">{titreSynthese(projet.organisation)}</h3>
+      <h3 id="retenons">{projet.organisation === "classe" ? t("retenonsClasse") : t("retenonsSeul")}</h3>
       {plan.parties.length ? (
         <ol className={styles.parties}>
           {plan.parties.map((p, i) => (
@@ -760,20 +772,20 @@ function PartiesRetenues({
                   <AttenteDImage id={p.id} />
                 </span>
                 <span className={styles.partie__texte}>
-                  <span className={styles.partie__rang}>Partie {i + 1}</span>
+                  <span className={styles.partie__rang}>{t("partie", { n: i + 1 })}</span>
                   <b>{p.titre}</b>
-                  <span className={styles.partie__compte}>{p.chapitres.length} chapitre{pluriel(p.chapitres.length)}</span>
+                  <span className={styles.partie__compte}>{t("chapitres", { n: p.chapitres.length })}</span>
                 </span>
               </Link>
               {gestes ? (
-                <Menu libelle={`Autres commandes de la partie ${p.titre}`} discret>
+                <Menu libelle={t("commandesPartie", { titre: p.titre })} discret>
                   {(fermer) => (
                     <>
                       <button type="button" onClick={() => { fermer(); gestes.regler(p); }}>
-                        Réglages
+                        {t("reglages")}
                       </button>
                       <button type="button" onClick={() => { fermer(); gestes.supprimer(p); }}>
-                        Supprimer
+                        {t("supprimer")}
                       </button>
                     </>
                   )}
@@ -784,26 +796,26 @@ function PartiesRetenues({
           ))}
         </ol>
       ) : (
-        <p className={styles.vide}>Une partie par grand moment de l’histoire, avec un premier chapitre créé à l’ajout.</p>
+        <p className={styles.vide}>{t("partiesVide")}</p>
       )}
       {ajout ? (
         <Ajout
-          libelle="Titre de la nouvelle partie"
-          exemple="Le départ, la rencontre…"
+          libelle={t("titrePartie")}
+          exemple={t("partieExemple")}
           uneSeule
           onFermer={() => setAjout(false)}
-          onAjouter={async (t) => {
-            const fait = await creerPartie(projet.id, t);
+          onAjouter={async (titre) => {
+            const fait = await creerPartie(projet.id, titre);
             if (!fait.ok) dire({ texte: fait.erreur });
             return fait.ok ? { ok: true } : { ok: false, erreur: fait.erreur };
           }}
         />
       ) : null}
       <p className={styles.gestes}>
-        <BoutonDouble libelle="Ajouter une partie" nomIa="Demander des idées de parties à l’IA" onMain={() => setAjout(true)} onIa={() => setPanneau(true)} />
+        <BoutonDouble libelle={t("ajouterPartie")} nomIa={t("demanderParties")} onMain={() => setAjout(true)} onIa={() => setPanneau(true)} />
         {plan.parties.length ? (
           <Link className={`lien ${styles.versPlan}`} href={`/projet/${projet.id}/plan`}>
-            Ouvrir Parties et chapitres
+            {t("ouvrirPlan")}
           </Link>
         ) : null}
       </p>

@@ -5,8 +5,10 @@ import { listePropre } from "@/domaine/verification";
 import { estStyle, STYLE_AUTRE_MAX } from "@/domaine/illustration";
 import { estAge } from "@/domaine/aides-ia";
 import { revalidatePath } from "next/cache";
+import { getLocale, getTranslations } from "next-intl/server";
 import { revaliderPartout } from "@/langues/revalider";
-import { chapitresDe, couleurNouvelle, departDe, DESCRIPTION_PARTIE_MAX, nomScene, TITRE_CHAPITRE, TITRE_PARTIE, COULEURS, type Profil } from "@/domaine/recit";
+import { chapitresDe, couleurNouvelle, departDe, DESCRIPTION_PARTIE_MAX, nomSceneDans, COULEURS, type Profil } from "@/domaine/recit";
+import { langueOuSource } from "@/langues/langues";
 import { estVisuel, tirerVisuel } from "@/domaine/visuels";
 import { exigerEnseignant, type Enseignant } from "@/serveur/adulte";
 import { elevesDeLaClasse, estUuid, planDe } from "@/serveur/recit";
@@ -22,13 +24,15 @@ import { phraseDeLaBase } from "@/serveur/base-traduite";
 type Echec = { ok: false; erreur: string; limite?: Limite };
 type Fait<T = object> = ({ ok: true } & T) | Echec;
 const echec = (erreur: string): Echec => ({ ok: false, erreur });
+/** Les refus de ces actions, dans la langue de la page qui les demande (F16, lot 2) */
+const textes = () => getTranslations("plan.actions");
 const propre = (texte: unknown, max: number): string => String(texte ?? "").trim().replace(/\s+/g, " ").slice(0, max);
 const texteLong = (texte: unknown, max: number): string => String(texte ?? "").replace(/\r\n/g, "\n").trim().slice(0, max);
 
 // La base écrit ses refus en français pour la personne (codes P0001 à P0003) ; les autres ne se montrent pas.
 const refus = async (erreur: { code?: string; message: string } | null, parDefaut: string): Promise<Echec> => {
   const limite = erreur?.code ? CODES_DES_LIMITES[erreur.code] : undefined;
-  if (limite) return { ok: false, erreur: limite === "scenes" ? "La scène n’a pas été ajoutée : le livre gratuit est complet." : "L’image n’a pas été posée : le livre gratuit est complet.", limite };
+  if (limite) return { ok: false, erreur: (await textes())(limite === "scenes" ? "livreComplet" : "imageLivreComplet"), limite };
   return echec(erreur?.code && /^P000\d$/.test(erreur.code) ? await phraseDeLaBase(erreur.message) : parDefaut);
 };
 
@@ -50,12 +54,13 @@ async function projetDeLElement(e: Enseignant, sorte: Sorte, id: string): Promis
 /** Une partie se crée à la fin du plan, avec son premier chapitre vide (F03-AC10). */
 export async function creerPartie(projetId: string, titre?: string): Promise<Fait<{ partieId: string; chapitreId: string }>> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId)) return echec("Projet inconnu.");
+  const t = await textes();
+  if (!estUuid(projetId)) return echec(t("projetInconnu"));
   // Depuis la préparation, la partie retenue arrive avec son titre (F02-AC08)
-  const titrePartie = titre === undefined ? TITRE_PARTIE : propre(titre, 120);
-  if (!titrePartie) return echec("Donnez un titre à la partie.");
+  const titrePartie = titre === undefined ? t("titrePartie") : propre(titre, 120);
+  if (!titrePartie) return echec(t("titrePartieVide"));
   const plan = await planDe(e, projetId);
-  const [faite] = await creerDesParties(e, projetId, plan, [{ partie: titrePartie, chapitre: TITRE_CHAPITRE, resume: "" }]);
+  const [faite] = await creerDesParties(e, projetId, plan, [{ partie: titrePartie, chapitre: t("titreChapitre"), resume: "" }]);
   if (!faite.ok) return faite;
   rafraichir(projetId);
   return faite;
@@ -71,6 +76,7 @@ async function creerDesParties(
   plan: Awaited<ReturnType<typeof planDe>>,
   ensembles: { partie: string; chapitre: string; resume: string }[],
 ): Promise<Fait<{ partieId: string; chapitreId: string }>[]> {
+  const t = await textes();
   const visuels = plan.parties.map((p) => p.visuelDefaut);
   const couleurs = chapitresDe(plan).map((c) => c.couleur);
   const faites: Fait<{ partieId: string; chapitreId: string }>[] = [];
@@ -84,13 +90,13 @@ async function creerDesParties(
     });
     const ligne = (Array.isArray(data) ? data[0] : data) as { partie_id: string; chapitre_id: string } | null;
     if (error || !ligne) {
-      faites.push(await refus(error, "La partie n’a pas pu être ajoutée. Réessayez."));
+      faites.push(await refus(error, t("partieNonAjoutee")));
       break;
     }
     if (x.resume) {
       const { error: erreurResume } = await e.supabase.from("chapitres").update({ resume: x.resume }).eq("id", ligne.chapitre_id);
       if (erreurResume) {
-        faites.push({ ok: true, partieId: ligne.partie_id, chapitreId: ligne.chapitre_id }, echec("La partie n’a pas pu être ajoutée. Réessayez."));
+        faites.push({ ok: true, partieId: ligne.partie_id, chapitreId: ligne.chapitre_id }, echec(t("partieNonAjoutee")));
         break;
       }
     }
@@ -111,9 +117,10 @@ export async function ajouterDesParties(
   ensembles: { partie: string; chapitre: string; resume: string }[],
 ): Promise<Fait<{ parties: string[] }>> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId) || !Array.isArray(ensembles) || ensembles.length === 0 || ensembles.length > 10) return echec("Rien à ajouter.");
+  const t = await textes();
+  if (!estUuid(projetId) || !Array.isArray(ensembles) || ensembles.length === 0 || ensembles.length > 10) return echec(t("rienAAjouter"));
   const propres = ensembles.map((x) => ({ partie: propre(x?.partie, 120), chapitre: propre(x?.chapitre, 120), resume: texteLong(x?.resume, 4000) }));
-  if (propres.some((x) => !x.partie || !x.chapitre)) return echec("Chaque partie cochée demande un titre, et son premier chapitre aussi.");
+  if (propres.some((x) => !x.partie || !x.chapitre)) return echec(t("partiesIncompletes"));
   const plan = await planDe(e, projetId);
   const faites = await creerDesParties(e, projetId, plan, propres);
   const ratee = faites.find((f) => !f.ok);
@@ -132,19 +139,20 @@ export async function ajouterDesParties(
  */
 export async function creerChapitre(partieId: string, propose?: { titre: string; resume: string }): Promise<Fait<{ id: string }>> {
   const e = await exigerEnseignant();
+  const t = await textes();
   const projetId = await projetDeLElement(e, "partie", partieId);
-  if (!projetId) return echec("Partie inconnue.");
-  const titre = propose ? propre(propose.titre, 120) : TITRE_CHAPITRE;
-  if (!titre) return echec("Donnez un titre au chapitre.");
+  if (!projetId) return echec(t("partieInconnue"));
+  const titre = propose ? propre(propose.titre, 120) : t("titreChapitre");
+  if (!titre) return echec(t("titreChapitreVide"));
   const plan = await planDe(e, projetId);
   const partie = plan.parties.find((p) => p.id === partieId);
-  if (!partie) return echec("Partie inconnue.");
+  if (!partie) return echec(t("partieInconnue"));
   // Le visuel par défaut évite ceux de la partie et de ses autres chapitres (F10.1)
   const visuel = tirerVisuel(`c:${partieId}:${partie.chapitres.length}:${plan.corbeille.length}`, [partie.visuelDefaut, ...partie.chapitres.map((c) => c.visuelDefaut)]);
   const { data, error } = await e.supabase.rpc("creer_chapitre", {
     p_partie: partieId, p_titre: titre, p_couleur: couleurNouvelle(chapitresDe(plan).map((c) => c.couleur)), p_visuel: visuel,
   });
-  if (error || !data) return refus(error, "Le chapitre n’a pas pu être ajouté. Réessayez.");
+  if (error || !data) return refus(error, t("chapitreNonAjoute"));
   const resume = propose ? texteLong(propose.resume, 4000) : "";
   if (resume) await e.supabase.from("chapitres").update({ resume }).eq("id", data as string);
   rafraichir(projetId);
@@ -154,11 +162,12 @@ export async function creerChapitre(partieId: string, propose?: { titre: string;
 /** « Ajouter une scène » : une scène vide, à la fin du chapitre, munie de sa référence (F03-AC16). */
 export async function creerScene(chapitreId: string): Promise<Fait<{ id: string; reference: number }>> {
   const e = await exigerEnseignant();
+  const t = await textes();
   const projetId = await projetDeLElement(e, "chapitre", chapitreId);
-  if (!projetId) return echec("Chapitre inconnu.");
+  if (!projetId) return echec(t("chapitreInconnu"));
   const { data, error } = await e.supabase.rpc("creer_scene", { p_chapitre: chapitreId });
   const ligne = (Array.isArray(data) ? data[0] : data) as { scene_id: string; reference: number } | null;
-  if (error || !ligne) return refus(error, "La scène n’a pas pu être ajoutée. Réessayez.");
+  if (error || !ligne) return refus(error, t("sceneNonAjoutee"));
   rafraichir(projetId);
   return { ok: true, id: ligne.scene_id, reference: ligne.reference };
 }
@@ -166,18 +175,19 @@ export async function creerScene(chapitreId: string): Promise<Fait<{ id: string;
 /** Réglages d'une partie : son titre (F03.1). */
 export async function reglerPartie(partieId: string, valeurs: { titre?: string; description?: string }): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(partieId)) return echec("Partie inconnue.");
+  const t = await textes();
+  if (!estUuid(partieId)) return echec(t("partieInconnue"));
   const maj: Record<string, string> = {};
   if (valeurs.titre !== undefined) {
     const titre = propre(valeurs.titre, 120);
-    if (!titre) return echec("Donnez un titre à la partie.");
+    if (!titre) return echec(t("titrePartieVide"));
     maj.titre = titre;
   }
   // L'endroit et l'ambiance de la partie, en quelques mots (F02.1) : une ligne, comme un titre long
   if (valeurs.description !== undefined) maj.description = propre(valeurs.description, DESCRIPTION_PARTIE_MAX);
   if (!Object.keys(maj).length) return { ok: true };
   const { data, error } = await e.supabase.from("parties").update(maj).eq("id", partieId).select("projet_id");
-  if (error || !data?.length) return echec(maj.titre !== undefined ? "Le titre n’a pas pu être enregistré." : "La description n’a pas pu être enregistrée.");
+  if (error || !data?.length) return echec(t(maj.titre !== undefined ? "titreNonEnregistre" : "descriptionNonEnregistree"));
   rafraichir(data[0].projet_id);
   return { ok: true };
 }
@@ -185,21 +195,22 @@ export async function reglerPartie(partieId: string, valeurs: { titre?: string; 
 /** Réglages d'un chapitre : titre, couleur, résumé (F03.1, F02-AC14). */
 export async function reglerChapitre(chapitreId: string, valeurs: { titre?: string; couleur?: number; resume?: string }): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(chapitreId)) return echec("Chapitre inconnu.");
+  const t = await textes();
+  if (!estUuid(chapitreId)) return echec(t("chapitreInconnu"));
   const maj: Record<string, unknown> = {};
   if (valeurs.titre !== undefined) {
     const titre = propre(valeurs.titre, 120);
-    if (!titre) return echec("Donnez un titre au chapitre.");
+    if (!titre) return echec(t("titreChapitreVide"));
     maj.titre = titre;
   }
   if (valeurs.couleur !== undefined) {
-    if (!Number.isInteger(valeurs.couleur) || valeurs.couleur < 0 || valeurs.couleur >= COULEURS.length) return echec("Couleur inconnue.");
+    if (!Number.isInteger(valeurs.couleur) || valeurs.couleur < 0 || valeurs.couleur >= COULEURS.length) return echec(t("couleurInconnue"));
     maj.couleur = valeurs.couleur;
   }
   if (valeurs.resume !== undefined) maj.resume = texteLong(valeurs.resume, 4000);
   if (Object.keys(maj).length === 0) return { ok: true };
   const { data, error } = await e.supabase.from("chapitres").update(maj).eq("id", chapitreId).select("projet_id");
-  if (error || !data?.length) return echec("Ce réglage n’a pas pu être enregistré.");
+  if (error || !data?.length) return echec(t("reglageNonEnregistre"));
   rafraichir(data[0].projet_id);
   return { ok: true };
 }
@@ -207,7 +218,8 @@ export async function reglerChapitre(chapitreId: string, valeurs: { titre?: stri
 /** Titre et consigne d'une scène (F03.1, F07.1) : tous deux facultatifs. */
 export async function reglerScene(sceneId: string, valeurs: { titre?: string; consigne?: string; verification?: string[] }): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(sceneId)) return echec("Scène inconnue.");
+  const t = await textes();
+  if (!estUuid(sceneId)) return echec(t("sceneInconnue"));
   const maj: Record<string, unknown> = {};
   if (valeurs.titre !== undefined) maj.titre = propre(valeurs.titre, 120) || null;
   if (valeurs.consigne !== undefined) maj.consigne = texteLong(valeurs.consigne, 4000);
@@ -215,7 +227,7 @@ export async function reglerScene(sceneId: string, valeurs: { titre?: string; co
   if (Array.isArray(valeurs.verification)) maj.verification = listePropre(valeurs.verification);
   if (Object.keys(maj).length === 0) return { ok: true };
   const { data, error } = await e.supabase.from("scenes").update(maj).eq("id", sceneId).select("projet_id");
-  if (error || !data?.length) return echec("Cela n’a pas pu être enregistré.");
+  if (error || !data?.length) return echec(t("nonEnregistre"));
   rafraichir(data[0].projet_id);
   return { ok: true };
 }
@@ -226,7 +238,7 @@ export async function placerPartie(partieId: string, position: number): Promise<
 }
 
 export async function placerChapitre(chapitreId: string, partieId: string, position: number): Promise<Fait> {
-  if (!estUuid(partieId)) return echec("Partie inconnue.");
+  if (!estUuid(partieId)) return echec((await textes())("partieInconnue"));
   return placer("chapitre", chapitreId, (e) => e.supabase.rpc("placer_chapitre", { p_chapitre: chapitreId, p_partie: partieId, p_position: position }), position);
 }
 
@@ -238,11 +250,12 @@ async function placer(
   sorte: Sorte, id: string, appel: (e: Enseignant) => PromiseLike<{ error: { code?: string; message: string } | null }>, position: number,
 ): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!Number.isInteger(position) || position < 0 || position > 10000) return echec("Position inconnue.");
+  const t = await textes();
+  if (!Number.isInteger(position) || position < 0 || position > 10000) return echec(t("positionInconnue"));
   const projetId = await projetDeLElement(e, sorte, id);
-  if (!projetId) return echec("Élément inconnu.");
+  if (!projetId) return echec(t("elementInconnu"));
   const { error } = await appel(e);
-  if (error) return refus(error, "Le déplacement n’a pas pu être enregistré.");
+  if (error) return refus(error, t("deplacementNonEnregistre"));
   rafraichir(projetId);
   return { ok: true };
 }
@@ -250,11 +263,12 @@ async function placer(
 /** « Supprimer » : l'élément va dans la corbeille du projet (F03-AC22). */
 export async function supprimer(sorte: Sorte, id: string): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estSorte(sorte)) return echec("Élément inconnu.");
+  const t = await textes();
+  if (!estSorte(sorte)) return echec(t("elementInconnu"));
   const projetId = await projetDeLElement(e, sorte, id);
-  if (!projetId) return echec("Élément inconnu.");
+  if (!projetId) return echec(t("elementInconnu"));
   const { error } = await e.supabase.rpc("supprimer_element", { p_sorte: sorte, p_id: id });
-  if (error) return refus(error, "La suppression n’a pas pu être faite. Réessayez.");
+  if (error) return refus(error, t("suppressionNonFaite"));
   rafraichir(projetId);
   return { ok: true };
 }
@@ -262,11 +276,12 @@ export async function supprimer(sorte: Sorte, id: string): Promise<Fait> {
 /** « Restaurer » : l'élément revient à sa place, avec ses élèves et ses liens (F03-AC27). */
 export async function restaurer(sorte: Sorte, id: string): Promise<Fait<{ eleves: number }>> {
   const e = await exigerEnseignant();
-  if (!estSorte(sorte)) return echec("Élément inconnu.");
+  const t = await textes();
+  if (!estSorte(sorte)) return echec(t("elementInconnu"));
   const projetId = await projetDeLElement(e, sorte, id);
-  if (!projetId) return echec("Élément inconnu.");
+  if (!projetId) return echec(t("elementInconnu"));
   const { error } = await e.supabase.rpc("restaurer_element", { p_sorte: sorte, p_id: id });
-  if (error) return refus(error, "La restauration n’a pas pu être faite. Réessayez.");
+  if (error) return refus(error, t("restaurationNonFaite"));
   rafraichir(projetId);
   // Les élèves qui retrouvent l'élément : ceux qui y sont attribués et encore inscrits
   let eleves = 0;
@@ -283,11 +298,12 @@ export async function restaurer(sorte: Sorte, id: string): Promise<Fait<{ eleves
 /** « Supprimer pour de bon » un élément de la corbeille, avec ce qu'il contient : sans retour (F14-AC28). */
 export async function supprimerPourDeBon(sorte: Sorte, id: string): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estSorte(sorte)) return echec("Élément inconnu.");
+  const t = await textes();
+  if (!estSorte(sorte)) return echec(t("elementInconnu"));
   const projetId = await projetDeLElement(e, sorte, id);
-  if (!projetId) return echec("Élément inconnu.");
+  if (!projetId) return echec(t("elementInconnu"));
   const { error } = await e.supabase.rpc("supprimer_pour_de_bon", { p_sorte: sorte, p_id: id });
-  if (error) return refus(error, "La suppression n’a pas pu être faite. Réessayez.");
+  if (error) return refus(error, t("suppressionNonFaite"));
   rafraichir(projetId);
   return { ok: true };
 }
@@ -295,9 +311,10 @@ export async function supprimerPourDeBon(sorte: Sorte, id: string): Promise<Fait
 /** « Vider la corbeille » : tout ce qu'elle contient, sans retour (F14-AC28). */
 export async function viderLaCorbeille(projetId: string): Promise<Fait<{ nombre: number }>> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId)) return echec("Projet inconnu.");
+  const t = await textes();
+  if (!estUuid(projetId)) return echec(t("projetInconnu"));
   const { data, error } = await e.supabase.rpc("vider_la_corbeille", { p_projet: projetId });
-  if (error) return refus(error, "La corbeille n’a pas pu être vidée. Réessayez.");
+  if (error) return refus(error, t("corbeilleNonVidee"));
   rafraichir(projetId);
   return { ok: true, nombre: Number(data ?? 0) };
 }
@@ -308,20 +325,22 @@ export async function viderLaCorbeille(projetId: string): Promise<Fait<{ nombre:
  */
 export async function designerDepart(projetId: string, sceneId: string | null): Promise<Fait<{ ancien: { id: string; nom: string } | null }>> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId) || (sceneId !== null && !estUuid(sceneId))) return echec("Scène inconnue.");
+  const t = await textes();
+  if (!estUuid(projetId) || (sceneId !== null && !estUuid(sceneId))) return echec(t("sceneInconnue"));
   const ancien = departDe(await planDe(e, projetId));
   const { data, error } = await e.supabase.from("projets").update({ depart_scene_id: sceneId }).eq("id", projetId).select("id");
-  if (error || !data?.length) return refus(error, "Le départ n’a pas pu être changé.");
+  if (error || !data?.length) return refus(error, t("departNonChange"));
   rafraichir(projetId);
-  return { ok: true, ancien: ancien ? { id: ancien.id, nom: nomScene(ancien) } : null };
+  return { ok: true, ancien: ancien ? { id: ancien.id, nom: nomSceneDans(langueOuSource(await getLocale()), ancien) } : null };
 }
 
 /** « Fin de l'histoire » : le repère se pose et se retire, plusieurs fins coexistent (F03-AC06). */
 export async function marquerFin(sceneId: string, fin: boolean): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(sceneId)) return echec("Scène inconnue.");
+  const t = await textes();
+  if (!estUuid(sceneId)) return echec(t("sceneInconnue"));
   const { data, error } = await e.supabase.from("scenes").update({ fin: fin === true }).eq("id", sceneId).select("projet_id");
-  if (error || !data?.length) return echec("Le repère de fin n’a pas pu être changé.");
+  if (error || !data?.length) return echec(t("finNonChangee"));
   rafraichir(data[0].projet_id);
   return { ok: true };
 }
@@ -334,9 +353,10 @@ export async function marquerFin(sceneId: string, fin: boolean): Promise<Fait> {
  */
 export async function exclureDuLivre(sorte: "chapitre" | "scene", id: string, exclu: boolean, garderLaPlace = false): Promise<Fait<{ numero?: number; aLaSuite?: boolean }>> {
   const e = await exigerEnseignant();
-  if ((sorte !== "chapitre" && sorte !== "scene") || !estUuid(id)) return echec("Élément inconnu.");
+  const t = await textes();
+  if ((sorte !== "chapitre" && sorte !== "scene") || !estUuid(id)) return echec(t("elementInconnu"));
   const { data, error } = await e.supabase.from(TABLE[sorte]).update({ hors_livre: exclu === true }).eq("id", id).select("projet_id");
-  if (error || !data?.length) return echec("Cela n’a pas pu être enregistré.");
+  if (error || !data?.length) return echec(t("nonEnregistre"));
   const projetId = data[0].projet_id as string;
   let numero: number | undefined;
   let aLaSuite = false;
@@ -368,13 +388,14 @@ export async function exclureDuLivre(sorte: "chapitre" | "scene", id: string, ex
  */
 export async function confierScene(sceneId: string, a: string | null): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(sceneId) || (a !== null && a !== "moi" && !estUuid(a))) return echec("Scène inconnue.");
+  const t = await textes();
+  if (!estUuid(sceneId) || (a !== null && a !== "moi" && !estUuid(a))) return echec(t("sceneInconnue"));
   const { data, error } = await e.supabase
     .from("scenes")
     .update({ prise_par_enseignant: a === "moi", prise_par_eleve: a === null || a === "moi" ? null : a })
     .eq("id", sceneId)
     .select("projet_id");
-  if (error || !data?.length) return refus(error, "Cela n’a pas pu être enregistré.");
+  if (error || !data?.length) return refus(error, t("nonEnregistre"));
   rafraichir(data[0].projet_id);
   return { ok: true };
 }
@@ -382,13 +403,14 @@ export async function confierScene(sceneId: string, a: string | null): Promise<F
 /** « Attribuer des élèves » : un élève coché lit et écrit dans ce chapitre, tout de suite (F06-AC18). */
 export async function attribuerChapitre(chapitreId: string, eleves: { eleve: string; profil: Profil }[]): Promise<Fait> {
   const e = await exigerEnseignant();
+  const t = await textes();
   const projetId = await projetDeLElement(e, "chapitre", chapitreId);
-  if (!projetId) return echec("Chapitre inconnu.");
+  if (!projetId) return echec(t("chapitreInconnu"));
   if (!Array.isArray(eleves) || eleves.some((x) => !estUuid(x?.eleve) || (x.profil !== "propositions" && x.profil !== "organisation"))) {
-    return echec("Cette liste d’élèves n’a pas pu être lue.");
+    return echec(t("listeIllisible"));
   }
   const { error } = await e.supabase.rpc("attribuer_chapitre", { p_chapitre: chapitreId, p_eleves: eleves.map((x) => ({ eleve: x.eleve, profil: x.profil })) });
-  if (error) return refus(error, "Les élèves n’ont pas pu être attribués. Réessayez.");
+  if (error) return refus(error, t("elevesNonAttribues"));
   rafraichir(projetId);
   return { ok: true };
 }
@@ -405,18 +427,19 @@ export async function reglerProjet(
   },
 ): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId)) return echec("Projet inconnu.");
+  const t = await textes();
+  if (!estUuid(projetId)) return echec(t("projetInconnu"));
   const maj: Record<string, unknown> = {};
   if (valeurs.titre !== undefined) {
     const titre = propre(valeurs.titre, 120);
-    if (!titre) return echec("Donnez un titre à votre histoire.");
+    if (!titre) return echec(t("titreHistoireVide"));
     maj.titre = titre;
   }
   if (valeurs.lectureOuverte !== undefined) maj.lecture_ouverte = valeurs.lectureOuverte === true;
   if (valeurs.miseEnFormeEleves !== undefined) maj.mise_en_forme_eleves = valeurs.miseEnFormeEleves === true;
   // Le style des images et le héros absent (F10.2) : repris par toutes les images créées ensuite
   if (valeurs.styleImages !== undefined) {
-    if (!estStyle(valeurs.styleImages)) return echec("Style inconnu.");
+    if (!estStyle(valeurs.styleImages)) return echec(t("styleInconnu"));
     maj.style_images = valeurs.styleImages;
   }
   if (valeurs.styleAutre !== undefined) maj.style_autre = propre(valeurs.styleAutre, STYLE_AUTRE_MAX);
@@ -425,12 +448,12 @@ export async function reglerProjet(
   if (valeurs.consigneEcriture !== undefined) maj.consigne_ecriture = propre(valeurs.consigneEcriture, 300);
   // « Âge des lecteurs » : le public de toutes les aides (F13-AC29, 21 octobre 2026)
   if (valeurs.ageDesLecteurs !== undefined) {
-    if (!estAge(valeurs.ageDesLecteurs)) return echec("Âge inconnu.");
+    if (!estAge(valeurs.ageDesLecteurs)) return echec(t("ageInconnu"));
     maj.age_des_lecteurs = valeurs.ageDesLecteurs;
   }
   if (Object.keys(maj).length === 0) return { ok: true };
   const { data, error } = await e.supabase.from("projets").update(maj).eq("id", projetId).select("id");
-  if (error || !data?.length) return echec("Ce réglage n’a pas pu être enregistré.");
+  if (error || !data?.length) return echec(t("reglageNonEnregistre"));
   revalidatePath("/", "layout");
   return { ok: true };
 }
@@ -443,23 +466,24 @@ export type ChoixRepere = { image: string } | { visuel: string } | { defaut: tru
  */
 export async function choisirRepere(sorte: "projet" | "partie" | "chapitre", id: string, choix: ChoixRepere): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(id)) return echec("Élément inconnu.");
+  const t = await textes();
+  if (!estUuid(id)) return echec(t("elementInconnu"));
   let maj: Record<string, unknown>;
   if ("image" in choix) {
-    if (!estUuid(choix.image)) return echec("Image inconnue.");
+    if (!estUuid(choix.image)) return echec(t("imageInconnue"));
     maj = { image_id: choix.image };
   } else if ("visuel" in choix) {
-    if (!estVisuel(choix.visuel)) return echec("Visuel inconnu.");
+    if (!estVisuel(choix.visuel)) return echec(t("visuelInconnu"));
     maj = { image_id: null, visuel_choisi: choix.visuel };
   } else {
     maj = { image_id: null, visuel_choisi: null };
   }
   const table = sorte === "projet" ? "projets" : sorte === "partie" ? "parties" : sorte === "chapitre" ? "chapitres" : null;
-  if (!table) return echec("Élément inconnu.");
+  if (!table) return echec(t("elementInconnu"));
   const colonne = sorte === "projet" ? "id" : "projet_id";
   const { data, error } = await e.supabase.from(table).update(maj).eq("id", id).select(colonne);
   // La base refuse une image d'un autre projet : elle ne se réutilise que dans le sien
-  if (error || !data?.length) return echec("L’image n’a pas pu être changée.");
+  if (error || !data?.length) return echec(t("imageNonChangee"));
   revalidatePath("/", "layout");
   return { ok: true };
 }

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Bulle } from "@/composants/Bulle";
 import { Icone } from "@/composants/Icone";
-import { immobileDe, numerosDuGroupe, POURQUOI_IMMOBILE } from "@/domaine/ordre";
+import { immobileDe, numerosDuGroupe } from "@/domaine/ordre";
 import { planNumerote } from "@/domaine/numeros";
 import type { Plan } from "@/domaine/recit";
 import { annulerPlacement, deplacerPassage, reglerNouvellePage } from "../../actions-livre";
@@ -27,6 +28,8 @@ export function CePassage({
   /** Ce qui vient d'être fait, et de quoi le défaire */
   onFait: (f: { texte: string; annuler: () => Promise<{ ok: boolean }> }) => void;
 }) {
+  const t = useTranslations("livre");
+  const tp = useTranslations("livre.passage");
   const scene = plan.parties.flatMap((p) => p.chapitres.flatMap((c) => c.scenes)).find((s) => s.id === sceneId);
   const [nouvellePage, setNouvellePage] = useState(scene?.nouvellePage === true);
   const [cible, setCible] = useState("");
@@ -44,7 +47,7 @@ export function CePassage({
     if (!r.ok) return setErreur(r.erreur);
     setCible("");
     onFait({
-      texte: `Passé du n° ${r.avant} au n° ${r.apres} · les renvois suivent.`,
+      texte: t("deplace", { avant: String(r.avant), apres: String(r.apres) }),
       annuler: () => annulerPlacement(projetId, r.annuler),
     });
   };
@@ -56,9 +59,9 @@ export function CePassage({
       setNouvellePage(!oui);
       return setErreur(r.erreur);
     }
-    const nom = numero ? `Le n° ${numero}` : "La scène";
+    const nom = numero ? tp("leNumero", { n: String(numero) }) : t("livre.laScene");
     onFait({
-      texte: oui ? `${nom} commence sur une nouvelle page.` : `${nom} suit le texte précédent.`,
+      texte: oui ? tp("nouvellePage", { nom }) : tp("suitLeTexte", { nom }),
       annuler: async () => {
         setNouvellePage(!oui);
         return reglerNouvellePage(sceneId, !oui);
@@ -67,23 +70,23 @@ export function CePassage({
   };
 
   return (
-    <section className="ce-passage" aria-label="Ce passage dans le livre">
+    <section className="ce-passage" aria-label={tp("titre")}>
       <p className="ce-passage__ou">
-        {numero ? <b>n° {numero}</b> : <b>Dans le livre</b>}
-        {page ? <span> · page {page}</span> : null}
+        {numero ? <b>{t("numero", { n: String(numero) })}</b> : <b>{t("dansLeLivre")}</b>}
+        {page ? <span> · {tp("page", { page })}</span> : null}
       </p>
       {aChoix ? (
         immobile ? (
-          <p className="ce-passage__garde">{POURQUOI_IMMOBILE[immobile]}</p>
+          <p className="ce-passage__garde">{t(`immobile.${immobile}`)}</p>
         ) : (
-          <div className="ce-passage__cmd" role="group" aria-label="Place du passage">
+          <div className="ce-passage__cmd" role="group" aria-label={tp("place")}>
             <button type="button" className="btn btn--petit" disabled={enCours} onClick={() => void bouger({ sorte: "monter" })}>
               <Icone nom="chevron-haut" />
-              Monter
+              {tp("monter")}
             </button>
             <button type="button" className="btn btn--petit" disabled={enCours} onClick={() => void bouger({ sorte: "descendre" })}>
               <Icone nom="chevron-bas" />
-              Descendre
+              {tp("descendre")}
             </button>
             <form
               className="ce-passage__apres"
@@ -94,17 +97,15 @@ export function CePassage({
               }}
             >
               <label>
-                <span>Placer après le n°</span>
+                <span>{tp("placerApres")}</span>
                 <input className="pchamp" inputMode="numeric" value={cible} onChange={(ev) => setCible(ev.target.value.replace(/\D/g, "").slice(0, 4))} />
               </label>
               <button type="submit" className="btn btn--petit" disabled={enCours || !cible}>
-                Placer
+                {tp("placer")}
               </button>
               {bornes ? (
-                <Bulle question="Où peut-il aller ?">
-                  <span>
-                    Dans sa partie, du n° {bornes.min} au n° {bornes.max}. Les numéros suivants se décalent, les renvois suivent ; aucune destination ne change.
-                  </span>
+                <Bulle question={tp("ouQuestion")}>
+                  <span>{tp("ouReponse", { min: String(bornes.min), max: String(bornes.max) })}</span>
                 </Bulle>
               ) : null}
             </form>
@@ -112,17 +113,19 @@ export function CePassage({
         )
       ) : (
         <p className="ce-passage__garde">
-          L’ordre des scènes se change dans les{" "}
-          <Link className="lien" href={`/projet/${projetId}/plan`}>
-            Parties et chapitres
-          </Link>
-          .
+          {tp.rich("ordreDesScenes", {
+            lien: (m) => (
+              <Link className="lien" href={`/projet/${projetId}/plan`}>
+                {m}
+              </Link>
+            ),
+          })}
         </p>
       )}
       <label className="inter ce-passage__page">
         <input type="checkbox" role="switch" checked={nouvellePage} onChange={(ev) => void basculer(ev.target.checked)} />
         <span className="inter__piste" aria-hidden="true" />
-        <span>Commencer sur une nouvelle page</span>
+        <span>{tp("nouvellePageInter")}</span>
       </label>
       {erreur ? (
         <p className="erreur" role="alert">

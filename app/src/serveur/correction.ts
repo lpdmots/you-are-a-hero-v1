@@ -1,5 +1,6 @@
 import "server-only";
-import { DEGRES, MESSAGES_IA, type Degre } from "@/domaine/aides-ia";
+import { DEGRES, type Degre } from "@/domaine/aides-ia";
+import { traducteur } from "@/langues/serveur";
 import { appliquerCorrection, cibleDe, compterMots, longueurReglable, MEME_LONGUEUR, paragraphesACorriger, type Longueur, type Proposition } from "@/domaine/correction";
 import { nettoyerTexte, type Texte } from "@/domaine/copie";
 import { nomsPropresDeLHistoire } from "@/domaine/personnages";
@@ -47,7 +48,9 @@ export type ReponseCorrection =
   | { ok: false; change: true; message: string }
   | { ok: false; change?: undefined; message: string };
 
-const CHANGE = { ok: false, change: true, message: MESSAGES_IA.texteChange } as const;
+/** Les refus, dans la langue de l'adulte (F16) */
+const textes = (e: Enseignant) => ({ t: traducteur(e.langue, "scene"), tm: traducteur(e.langue, "metier") });
+const change = (e: Enseignant) => ({ ok: false, change: true, message: textes(e).tm("ia.texteChange") }) as const;
 
 /**
  * Demander une correction (F13.1) : au degré choisi pour cette demande, sur toute la scène ou
@@ -57,12 +60,13 @@ const CHANGE = { ok: false, change: true, message: MESSAGES_IA.texteChange } as 
 export async function demanderUneCorrection(
   e: Enseignant, sceneId: string, version: number, degre: Degre, selection: string[] | null, longueur: Longueur = MEME_LONGUEUR,
 ): Promise<ReponseCorrection> {
-  if (!DEGRES.includes(degre)) return { ok: false, message: MESSAGES_IA.pasDeReponse };
+  const { t, tm } = textes(e);
+  if (!DEGRES.includes(degre)) return { ok: false, message: tm("ia.pasDeReponse") };
   const lieu = await lieuDeLaScene(e, sceneId);
-  if (!lieu) return { ok: false, message: "Cette scène n’existe plus." };
-  if (lieu.scene.version !== version) return CHANGE;
+  if (!lieu) return { ok: false, message: t("erreurs.existePlus") };
+  if (lieu.scene.version !== version) return change(e);
   const parts = paragraphesACorriger(lieu.scene.texte, selection);
-  if (!parts.length) return { ok: false, message: selection ? "La sélection ne touche aucun paragraphe de récit." : "Le texte est vide." };
+  if (!parts.length) return { ok: false, message: selection ? t("erreurs.selectionSansRecit") : t("erreurs.texteVide") };
 
   // Aux degrés 4 et 5, la longueur se compte sur ce que le serveur a relu, jamais sur ce que dit la page
   const cible = longueurReglable(degre) ? cibleDe(longueur, compterMots(parts.map((p) => p.texte).join(" "))) : null;
@@ -72,7 +76,7 @@ export async function demanderUneCorrection(
   if (!r.ok) return { ok: false, message: r.message };
   // Pendant la demande, un élève a pu écrire, ou l'adulte lui-même dans une autre fenêtre
   const { data: apres } = await e.supabase.from("scenes").select("version").eq("id", sceneId).maybeSingle();
-  if (apres?.version !== version) return CHANGE;
+  if (apres?.version !== version) return change(e);
   return {
     ok: true, version, texte: lieu.scene.texte, reste: r.reste,
     propositions: parts.map((p, i) => ({ id: p.id, avant: p.texte, apres: r.valeur.paragraphes[i] })),
@@ -84,11 +88,12 @@ export type ReponsePistes = { ok: true; remarque: string; reste: string | null }
 
 /** « Proposer des pistes », sous la remarque de reprise (F13.1, F07.3) : mode classe seulement. */
 export async function demanderDesPistes(e: Enseignant, sceneId: string): Promise<ReponsePistes> {
+  const { t, tm } = textes(e);
   const lieu = await lieuDeLaScene(e, sceneId);
-  if (!lieu) return { ok: false, message: "Cette scène n’existe plus." };
-  if (!lieu.deClasse) return { ok: false, message: MESSAGES_IA.pasDeReponse };
+  if (!lieu) return { ok: false, message: t("erreurs.existePlus") };
+  if (!lieu.deClasse) return { ok: false, message: tm("ia.pasDeReponse") };
   const parts = paragraphesACorriger(lieu.scene.texte);
-  if (!parts.length) return { ok: false, message: "Le texte est vide." };
+  if (!parts.length) return { ok: false, message: t("erreurs.texteVide") };
   const r = await demanderUneAide(e, pistes, { histoire: lieu.histoire, paragraphes: parts.map((p) => p.texte), consigne: lieu.consigne });
   return r.ok ? { ok: true, remarque: remarqueDesPistes(r.valeur), reste: r.reste } : { ok: false, message: r.message };
 }
@@ -103,15 +108,16 @@ export type Remplacement = { ok: true; scene: TexteDeScene } | { ok: false; chan
  * scène, ses choix, ses remises et l'élève qui s'en occupe ne changent pas (F13-AC03, AC04).
  */
 export async function remplacerSiInchange(e: Enseignant, sceneId: string, version: number, brut: unknown): Promise<Remplacement> {
+  const { t } = textes(e);
   const texte = nettoyerTexte(brut);
-  if (!estUuid(sceneId) || !Number.isInteger(version) || !texte) return { ok: false, change: false, message: "Ce texte n’a pas pu être mis dans la scène." };
+  if (!estUuid(sceneId) || !Number.isInteger(version) || !texte) return { ok: false, change: false, message: t("erreurs.pasMis") };
   const { data } = await e.supabase.from("scenes").select("version").eq("id", sceneId).maybeSingle();
-  if (!data) return { ok: false, change: false, message: "Cette scène n’existe plus." };
-  if (data.version !== version) return { ok: false, change: true, message: MESSAGES_IA.texteChange };
+  if (!data) return { ok: false, change: false, message: t("erreurs.existePlus") };
+  if (data.version !== version) return change(e);
   const fait = await enregistrerPourAdulte(e, sceneId, version, texte);
-  if (fait.etat !== "enregistre") return { ok: false, change: true, message: MESSAGES_IA.texteChange };
+  if (fait.etat !== "enregistre") return change(e);
   const scene = await texteDeScene(e, sceneId);
-  return scene ? { ok: true, scene } : { ok: false, change: false, message: "Cette scène n’existe plus." };
+  return scene ? { ok: true, scene } : { ok: false, change: false, message: t("erreurs.existePlus") };
 }
 
 /**
@@ -122,11 +128,11 @@ export async function remplacerSiInchange(e: Enseignant, sceneId: string, versio
  */
 export async function garderUneCorrection(e: Enseignant, sceneId: string, version: number, propositions: unknown, refuses: unknown): Promise<Remplacement> {
   const scene = estUuid(sceneId) ? await texteDeScene(e, sceneId) : null;
-  if (!scene) return { ok: false, change: false, message: "Cette scène n’existe plus." };
-  if (scene.version !== version) return { ok: false, change: true, message: MESSAGES_IA.texteChange };
+  if (!scene) return { ok: false, change: false, message: textes(e).t("erreurs.existePlus") };
+  if (scene.version !== version) return change(e);
   const lues = lirePropositions(propositions);
   const actuels = new Map(paragraphesACorriger(scene.texte).map((p) => [p.id, p.texte]));
-  if (!lues || lues.some((p) => actuels.get(p.id) !== p.avant)) return { ok: false, change: true, message: MESSAGES_IA.texteChange };
+  if (!lues || lues.some((p) => actuels.get(p.id) !== p.avant)) return change(e);
   const refus = Array.isArray(refuses) ? refuses.filter((n): n is number => Number.isInteger(n)) : [];
   return remplacerSiInchange(e, sceneId, version, appliquerCorrection(scene.texte, lues, new Set(refus)));
 }

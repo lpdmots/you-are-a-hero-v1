@@ -1,6 +1,7 @@
 "use server";
 
 import { randomUUID } from "node:crypto";
+import { getTranslations } from "next-intl/server";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { chercherDansLaBibliotheque, prendreDeLaBibliotheque } from "@/serveur/bibliotheque";
 import { cheminImage, cheminVignette, lireImage, POIDS_MAX_IMAGE, POIDS_MAX_VIGNETTE, SEAU } from "@/serveur/images";
@@ -15,27 +16,28 @@ import { clientService } from "@/serveur/supabase";
  */
 
 type Echec = { ok: false; erreur: string };
-const REFUS = "Cette image n’a pas pu être importée. Choisissez un fichier JPEG, PNG ou WebP de moins de 20 Mo.";
-const echec = (erreur = REFUS): Echec => ({ ok: false, erreur });
+type Refus = "refus" | "projetInconnu" | "pasCommence" | "pasPrise";
+/** Un refus, dans la langue de la page (F16, lot 2) */
+const echec = async (refus: Refus = "refus"): Promise<Echec> => ({ ok: false, erreur: (await getTranslations("images.importer"))(refus) });
 
 /** Deux adresses de dépôt, pour l'image gardée et pour sa réduction d'écran. */
 export async function preparerImport(projetId: string): Promise<{ ok: true; id: string; depot: string; depotVignette: string } | Echec> {
   const e = await exigerEnseignant();
-  if (!(await projetDe(e, projetId))) return echec("Projet inconnu.");
+  if (!(await projetDe(e, projetId))) return echec("projetInconnu");
   const id = randomUUID();
   const stockage = clientService().storage.from(SEAU);
   const [image, vignette] = await Promise.all([
     stockage.createSignedUploadUrl(cheminImage(e.id, projetId, id)),
     stockage.createSignedUploadUrl(cheminVignette(e.id, projetId, id)),
   ]);
-  if (image.error || vignette.error || !image.data || !vignette.data) return echec("L’import n’a pas pu commencer. Réessayez.");
+  if (image.error || vignette.error || !image.data || !vignette.data) return echec("pasCommence");
   return { ok: true, id, depot: image.data.signedUrl, depotVignette: vignette.data.signedUrl };
 }
 
 /** Inscrit dans le projet l'image que le navigateur vient de déposer, après l'avoir relue. */
 export async function enregistrerImage(projetId: string, id: string): Promise<{ ok: true; id: string } | Echec> {
   const e = await exigerEnseignant();
-  if (!estUuid(id) || !(await projetDe(e, projetId))) return echec("Projet inconnu.");
+  if (!estUuid(id) || !(await projetDe(e, projetId))) return echec("projetInconnu");
   const chemins = [cheminImage(e.id, projetId, id), cheminVignette(e.id, projetId, id)];
   const stockage = clientService().storage.from(SEAU);
   const jeter = async () => {
@@ -75,5 +77,5 @@ export async function chercherDesImages(terme: string): Promise<{ id: string; mo
 export async function prendreUneImage(projetId: string, id: string): Promise<{ ok: true; id: string } | Echec> {
   const e = await exigerEnseignant();
   const imageId = await prendreDeLaBibliotheque(e, projetId, id);
-  return imageId ? { ok: true, id: imageId } : echec("Cette image n’a pas pu être prise. Réessayez.");
+  return imageId ? { ok: true, id: imageId } : echec("pasPrise");
 }

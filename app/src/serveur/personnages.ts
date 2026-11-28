@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { peutCreerSonImage, promptDeLObjet, promptDuPortrait } from "@/domaine/illustration";
+import { traducteur } from "@/langues/serveur";
 import type { Enseignant } from "./adulte";
 import { carnetDe, histoireDuProjet, type Histoire } from "./ia/aides/contexte";
 import { ficheVisuelle, personnages as aidePersonnages, type PersonnageConnu } from "./ia/aides/images";
@@ -27,8 +28,9 @@ import { clientService } from "./supabase";
 export type SorteDeCarte = "personnage" | "objet";
 export const estSorteDeCarte = (v: unknown): v is SorteDeCarte => v === "personnage" || v === "objet";
 
-const INTROUVABLE = "Cette carte n’existe plus.";
-/** Sans fiche visuelle, l'image de référence ne se crée pas : la page le dit sous le bouton éteint */
+/** Les refus dans la langue de l'adulte (F16, lot 2) */
+const refus = (e: Enseignant) => traducteur(e.langue, "preparation");
+/** Sans fiche visuelle, l'image de référence ne se crée pas : la page le dit sous le bouton éteint (en français ; `preparation.personnages.sansFiche`) */
 export const SANS_FICHE = "Décrivez d’abord son apparence.";
 const histoireDe = (e: Enseignant, p: Projet): Histoire => histoireDuProjet(p);
 
@@ -40,9 +42,9 @@ export type ReponseReperage = { ok: true; personnages: PersonnageConnu[]; reste:
  * reproposée.
  */
 export async function repererLesPersonnages(e: Enseignant, projetId: string): Promise<ReponseReperage> {
-  if (!estUuid(projetId)) return { ok: false, message: "Ce projet n’existe plus." };
+  if (!estUuid(projetId)) return { ok: false, message: refus(e)("erreurs.projetDisparu") };
   const [projet, preparation] = await Promise.all([projetDe(e, projetId), preparationDe(e, projetId)]);
-  if (!projet || !preparation) return { ok: false, message: "Ce projet n’existe plus." };
+  if (!projet || !preparation) return { ok: false, message: refus(e)("erreurs.projetDisparu") };
   const carnet = carnetDe(preparation);
   const idees = preparation.pistes.filter((p) => p.rubrique === "personnages" && p.etat === "retenue").map((p) => p.texte);
   // Jamais de refus faute de texte (F13, 27 octobre 2026) : la Préparation, puis le plan et ses résumés
@@ -50,7 +52,7 @@ export async function repererLesPersonnages(e: Enseignant, projetId: string): Pr
   const connus = preparation.personnagesDeLHistoire.map((p) => ({ nom: p.nom, autresNoms: p.autresNoms, description: p.description, heros: p.heros }));
   const r = await demanderUneAide(e, aidePersonnages, { histoire: histoireDe(e, projet), carnet, idees, connus, plan: planPourLesAides(plan) });
   if (!r.ok) return { ok: false, message: r.message };
-  if (!r.valeur.personnages.length) return { ok: false, message: "L’IA n’a pas trouvé d’autre personnage dans ce que vous retenez." };
+  if (!r.valeur.personnages.length) return { ok: false, message: refus(e)("erreurs.aucunAutre") };
   return { ok: true, personnages: r.valeur.personnages, reste: r.reste };
 }
 
@@ -75,10 +77,10 @@ export type ReponseFiche = { ok: true; fiche: string; reste: string | null } | {
  */
 export async function preciserLaFiche(e: Enseignant, sorte: SorteDeCarte, id: string): Promise<ReponseFiche> {
   const carte = await lireLaCarte(e, sorte, id);
-  if (!carte) return { ok: false, message: INTROUVABLE };
+  if (!carte) return { ok: false, message: refus(e)("erreurs.carteDisparue") };
   // Sans description, la fiche s'imagine d'après le nom, l'univers et la Préparation (F13, 27 octobre 2026)
   const [projet, preparation] = await Promise.all([projetDe(e, carte.projetId), preparationDe(e, carte.projetId)]);
-  if (!projet) return { ok: false, message: INTROUVABLE };
+  if (!projet) return { ok: false, message: refus(e)("erreurs.carteDisparue") };
   const r = await demanderUneAide(e, ficheVisuelle, {
     histoire: histoireDe(e, projet),
     sorte,
@@ -118,10 +120,10 @@ async function effacerLesAnciennes(enseignantId: string, projetId: string): Prom
  */
 export async function promptDeLaReference(e: Enseignant, sorte: SorteDeCarte, id: string): Promise<{ ok: true; projetId: string; prompt: string } | { ok: false; message: string }> {
   const carte = await lireLaCarte(e, sorte, id);
-  if (!carte) return { ok: false, message: INTROUVABLE };
-  if (!peutCreerSonImage(carte)) return { ok: false, message: SANS_FICHE };
+  if (!carte) return { ok: false, message: refus(e)("erreurs.carteDisparue") };
+  if (!peutCreerSonImage(carte)) return { ok: false, message: refus(e)("personnages.sansFiche") };
   const projet = await projetDe(e, carte.projetId);
-  if (!projet) return { ok: false, message: INTROUVABLE };
+  if (!projet) return { ok: false, message: refus(e)("erreurs.carteDisparue") };
   const style = { style: projet.styleImages, autre: projet.styleAutre };
   return { ok: true, projetId: carte.projetId, prompt: sorte === "personnage" ? promptDuPortrait(carte, style) : promptDeLObjet(carte, style) };
 }

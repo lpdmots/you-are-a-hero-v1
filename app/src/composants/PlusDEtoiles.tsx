@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
 import { acheterUneRecharge, offreDeRecharge } from "@/app/[langue]/(adulte)/projet/actions-paiement";
@@ -10,6 +11,12 @@ import { Icone } from "./Icone";
 import styles from "./OffreDuPass.module.css";
 
 const EVENEMENT = "plus-d-etoiles";
+
+/**
+ * Le refus faute d'étoiles, tel que le serveur l'écrit dans la langue de l'adulte, qui est celle de ses pages
+ * (F16-AC07) : `PlusDEtoiles`, posé une fois dans l'espace adulte, le tient à jour. Le français reste reconnu.
+ */
+let refusDesEtoiles: string = MESSAGES_IA.etoiles;
 
 /**
  * L'appel d'une aide depuis le navigateur : `fetch`, et, si l'aide est refusée faute d'étoiles,
@@ -23,7 +30,7 @@ export async function appelerUneAide(adresse: string, init: RequestInit): Promis
     .clone()
     .json()
     .then((j: { ok?: unknown; message?: unknown } | null) => {
-      if (j?.message === MESSAGES_IA.etoiles) window.dispatchEvent(new Event(EVENEMENT));
+      if (j?.message === MESSAGES_IA.etoiles || j?.message === refusDesEtoiles) window.dispatchEvent(new Event(EVENEMENT));
       // Une aide a répondu : l'invitation à la vidéo de l'IA n'a plus lieu d'être (F14-AC70)
       else if (reponse.ok && j?.ok === true) window.dispatchEvent(new Event(AIDE_UTILISEE));
     })
@@ -37,6 +44,13 @@ export async function appelerUneAide(adresse: string, init: RequestInit): Promis
  * s'ouvre, le message de l'aide suffit. Posé une fois dans l'espace adulte.
  */
 export function PlusDEtoiles() {
+  const t = useTranslations("etoiles");
+  const langue = useLocale();
+  const tm = useTranslations("metier");
+  const refus = tm("ia.etoiles");
+  useEffect(() => {
+    refusDesEtoiles = refus;
+  }, [refus]);
   const [offre, setOffre] = useState<{ prix: number; etoiles: number } | null>(null);
   const [enCours, lancer] = useTransition();
   const [erreur, setErreur] = useState<string | null>(null);
@@ -56,13 +70,13 @@ export function PlusDEtoiles() {
     });
   return (
     <Dialogue
-      titre="Vous n’avez plus d’étoiles"
-      fermer="Plus tard"
+      titre={t("recharge.titre")}
+      fermer={t("plusTard")}
       onFermer={() => setOffre(null)}
       boutons={
         <>
           <button type="button" className="btn btn--primaire" onClick={recharger} disabled={enCours} aria-busy={enCours || undefined}>
-            Recharger · {enEuros(offre.prix)}
+            {t("recharge.recharger", { prix: enEuros(offre.prix, langue) })}
           </button>
           {erreur ? (
             <span className={styles.erreur} role="alert">
@@ -70,21 +84,19 @@ export function PlusDEtoiles() {
             </span>
           ) : null}
           <span className={styles.sur}>
-            <Icone nom="cadenas" /> Paiement par Stripe · facture par courriel
+            <Icone nom="cadenas" /> {t("stripe")}
           </span>
         </>
       }
     >
-      <p className={styles.rien}>Aucune aide n’est partie. Tout le reste continue : écrire, faire le PDF, partager.</p>
+      <p className={styles.rien}>{t("recharge.rien")}</p>
       <div className={`${styles.carte} ${styles.recharge}`}>
-        <p className={styles.nom}>Recharge</p>
+        <p className={styles.nom}>{t("recharge.nom")}</p>
         <p className={styles.etoilesRecharge}>
           {offre.etoiles} <span aria-hidden="true">✦</span>
         </p>
-        <p className={styles.pourQuoi}>pour les aides IA de tous vos projets</p>
-        <p className={styles.prix}>
-          <strong>{enEuros(offre.prix)}</strong> une fois
-        </p>
+        <p className={styles.pourQuoi}>{t("recharge.pourQuoi")}</p>
+        <p className={styles.prix}>{t.rich("recharge.prix", { prix: enEuros(offre.prix, langue), strong: (m) => <strong>{m}</strong> })}</p>
       </div>
     </Dialogue>
   );
@@ -96,6 +108,7 @@ export function PlusDEtoiles() {
  * L'adresse porte `recharge=100` ; elle se nettoie aussitôt, sans relire la page.
  */
 export function MerciDeLaRecharge({ solde }: { solde: number | null }) {
+  const t = useTranslations("etoiles");
   const recu = useSearchParams().get("recharge");
   const [vu, setVu] = useState<string | null>(null);
   const [etoiles, setEtoiles] = useState<number | null>(null);
@@ -113,27 +126,23 @@ export function MerciDeLaRecharge({ solde }: { solde: number | null }) {
   const fermer = () => setEtoiles(null);
   return (
     <Dialogue
-      titre="Merci ! Vos étoiles sont arrivées"
+      titre={t("merciRecharge.titre")}
       fermer={null}
       onFermer={fermer}
       boutons={
         <button type="button" className="btn btn--primaire" onClick={fermer}>
-          Continuer
+          {t("merciRecharge.continuer")}
         </button>
       }
     >
       <div className={styles.etoiles}>
         <p>
           <span className={styles.gain}>+{etoiles} ✦</span>
-          {solde !== null ? (
-            <>
-              Votre solde : <strong>{solde} ✦</strong>
-            </>
-          ) : null}
+          {solde !== null ? t.rich("solde", { solde: String(solde), strong: (m) => <strong>{m}</strong> }) : null}
         </p>
-        <p className={styles.usage}>Pour les aides IA de tous vos projets : correction, idées, images.</p>
+        <p className={styles.usage}>{t("merciRecharge.usage")}</p>
       </div>
-      <p className={styles.rien}>La facture vous arrive par courriel.</p>
+      <p className={styles.rien}>{t("facture")}</p>
     </Dialogue>
   );
 }

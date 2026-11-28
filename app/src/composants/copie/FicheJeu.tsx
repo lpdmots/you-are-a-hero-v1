@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Icone } from "@/composants/Icone";
 import { Signes } from "@/composants/Signes";
@@ -70,6 +71,7 @@ const auClavierDeLaListe = (onFermer: () => void) => (e: React.KeyboardEvent) =>
  */
 export function ListeObjets({ jeu, onChoisir, onCreer, onFermer }: { jeu: Jeu; onChoisir: (nom: string) => void; onCreer?: (nom: string) => void; onFermer: () => void }) {
   const { enseignant } = useCopie();
+  const t = useTranslations("blocs.jeu");
   const [demande, setDemande] = useState("");
   const champ = useRef<HTMLInputElement>(null);
   const bouton = useRef<HTMLButtonElement>(null);
@@ -85,13 +87,13 @@ export function ListeObjets({ jeu, onChoisir, onCreer, onFermer }: { jeu: Jeu; o
   const lignes = useRef<HTMLUListElement>(null);
   const liste = useListe(trouves.length, (i) => onChoisir(trouves[i].nom), lignes);
   return (
-    <div className="pop" role="dialog" aria-label="Objets de l’histoire" onKeyDown={auClavierDeLaListe(onFermer)}>
+    <div className="pop" role="dialog" aria-label={t("objets")} onKeyDown={auClavierDeLaListe(onFermer)}>
       {jeu.objets.length === 0 ? (
-        <p className="pop__vide">{onCreer ? "Aucun objet dans la liste pour l’instant." : `${enseignant ?? "Ton enseignant(e)"} n’a pas encore noté d’objet.`}</p>
+        <p className="pop__vide">{onCreer ? t("aucunObjet") : t("aucunObjetEleve", { enseignant: enseignant ?? t("tonEnseignant") })}</p>
       ) : (
         <>
           <label className="vh" htmlFor="pop-objet">
-            Chercher un objet
+            {t("chercherObjet")}
           </label>
           <input
             id="pop-objet"
@@ -100,7 +102,7 @@ export function ListeObjets({ jeu, onChoisir, onCreer, onFermer }: { jeu: Jeu; o
             type="search"
             autoComplete="off"
             value={demande}
-            placeholder="Chercher un objet"
+            placeholder={t("chercherObjet")}
             onChange={(e) => {
               setDemande(e.target.value);
               liste.setSurligne(0);
@@ -108,9 +110,9 @@ export function ListeObjets({ jeu, onChoisir, onCreer, onFermer }: { jeu: Jeu; o
             onKeyDown={liste.auClavier}
           />
           {trouves.length === 0 ? (
-            <p className="pop__vide">Aucun objet ne porte ce nom.</p>
+            <p className="pop__vide">{t("aucunObjetDeCeNom")}</p>
           ) : (
-            <ul className="pop__liste" role="listbox" aria-label="Objets" ref={lignes}>
+            <ul className="pop__liste" role="listbox" aria-label={t("objetsListe")} ref={lignes}>
               {trouves.map((o, i) => (
                 <li key={o.id} role="option" aria-selected={i === liste.choisi}>
                   <button type="button" tabIndex={-1} onClick={() => onChoisir(o.nom)} onMouseEnter={() => liste.setSurligne(i)}>
@@ -127,10 +129,10 @@ export function ListeObjets({ jeu, onChoisir, onCreer, onFermer }: { jeu: Jeu; o
         {onCreer ? (
           <button type="button" ref={bouton} className="pop__plus" onClick={() => onCreer(demande.trim())}>
             <Icone nom="plus" />
-            Créer un nouvel objet
+            {t("creerObjet")}
           </button>
         ) : (
-          <span>Liste tenue par {enseignant ?? "ton enseignant(e)"}</span>
+          <span>{t("listeTenuePar", { enseignant: enseignant ?? t("tonEnseignantDansLaPhrase") })}</span>
         )}
       </p>
     </div>
@@ -143,6 +145,7 @@ export function ListeObjets({ jeu, onChoisir, onCreer, onFermer }: { jeu: Jeu; o
  */
 export function ListePersonnages({ jeu, onChoisir, onFermer }: { jeu: Jeu; onChoisir: (nom: string) => void; onFermer: () => void }) {
   const { enseignant, pourEleve } = useCopie();
+  const t = useTranslations("blocs.jeu");
   const adulte = !pourEleve;
   const [demande, setDemande] = useState("");
   const champ = useRef<HTMLInputElement>(null);
@@ -164,15 +167,15 @@ export function ListePersonnages({ jeu, onChoisir, onFermer }: { jeu: Jeu; onCho
   const lignes = useRef<HTMLUListElement>(null);
   const liste = useListe(trouves.length, (i) => onChoisir(trouves[i].nom), lignes);
   return (
-    <div className="pop" role="dialog" aria-label="Personnages de l’histoire" onKeyDown={auClavierDeLaListe(onFermer)}>
+    <div className="pop" role="dialog" aria-label={t("personnages")} onKeyDown={auClavierDeLaListe(onFermer)}>
       {noms.length === 0 ? (
         <p className="pop__vide" ref={vide} tabIndex={-1}>
-          {adulte ? "Aucun personnage pour l’instant : ils se notent dans la Préparation, étape Personnages." : `${enseignant ?? "Ton enseignant(e)"} n’a pas encore noté de personnage.`}
+          {adulte ? t("aucunPersonnage") : t("aucunPersonnageEleve", { enseignant: enseignant ?? t("tonEnseignant") })}
         </p>
       ) : (
         <>
           <label className="vh" htmlFor="pop-personnage">
-            Chercher un personnage
+            {t("chercherPersonnage")}
           </label>
           <input
             id="pop-personnage"
@@ -181,7 +184,7 @@ export function ListePersonnages({ jeu, onChoisir, onFermer }: { jeu: Jeu; onCho
             type="search"
             autoComplete="off"
             value={demande}
-            placeholder="Chercher un personnage"
+            placeholder={t("chercherPersonnage")}
             onChange={(e) => {
               setDemande(e.target.value);
               liste.setSurligne(0);
@@ -189,9 +192,9 @@ export function ListePersonnages({ jeu, onChoisir, onFermer }: { jeu: Jeu; onCho
             onKeyDown={liste.auClavier}
           />
           {trouves.length === 0 ? (
-            <p className="pop__vide">Aucun personnage ne porte ce nom.</p>
+            <p className="pop__vide">{t("aucunPersonnageDeCeNom")}</p>
           ) : (
-            <ul className="pop__liste" role="listbox" aria-label="Personnages" ref={lignes}>
+            <ul className="pop__liste" role="listbox" aria-label={t("personnagesListe")} ref={lignes}>
               {trouves.map((n, i) => (
                 <li key={n.cle} role="option" aria-selected={i === liste.choisi} className={n.de ? "pop__autre-nom" : undefined}>
                   <button type="button" tabIndex={-1} onClick={() => onChoisir(n.nom)} onMouseEnter={() => liste.setSurligne(i)}>
@@ -224,6 +227,7 @@ export function ListeFormules({
   onAjouter?: () => void;
   onFermer: () => void;
 }) {
+  const t = useTranslations("blocs.jeu");
   const liste = useRef<HTMLUListElement>(null);
   const bouton = useRef<HTMLButtonElement>(null);
   const lignes: Formule[] = [...(pourUneAction ? [] : [{ id: "vide", texte: "", signe: "crayon" as const }]), ...jeu.formules];
@@ -235,18 +239,18 @@ export function ListeFormules({
   useEffect(() => {
     onApercu?.({ texte: vue?.texte ?? "", signe: vue?.signe ?? "crayon" });
   }, [onApercu, vue?.texte, vue?.signe]);
-  const titre = pourUneAction ? "Formules d’action" : "Action de jeu";
+  const titre = pourUneAction ? t("formules") : t("actionDeJeu");
   return (
     <div className="pop" role="dialog" aria-label={titre} onKeyDown={auClavierDeLaListe(onFermer)}>
       {lignes.length === 0 ? (
-        <p className="pop__vide">Aucune formule dans la liste pour l’instant.</p>
+        <p className="pop__vide">{t("aucuneFormule")}</p>
       ) : (
         <ul className="pop__liste" role="listbox" aria-label={titre} tabIndex={0} ref={liste} onKeyDown={auClavier}>
           {lignes.map((f, i) => (
             <li key={f.id} role="option" aria-selected={i === choisi}>
               <button type="button" tabIndex={-1} className="pop__ligne" onClick={() => onChoisir(f.texte, f.signe)} onMouseEnter={() => setSurligne(i)}>
                 <Icone nom={f.signe} />
-                {f.texte ? <span className="pop__formule">{f.texte}</span> : <span className="pop__desc">Paragraphe vide, à écrire</span>}
+                {f.texte ? <span className="pop__formule">{f.texte}</span> : <span className="pop__desc">{t("paragrapheVide")}</span>}
               </button>
             </li>
           ))}
@@ -256,7 +260,7 @@ export function ListeFormules({
         <p className="pop__pied">
           <button type="button" ref={bouton} className="pop__plus" onClick={onAjouter}>
             <Icone nom="plus" />
-            Ajouter une formule à la liste
+            {t("ajouterFormule")}
           </button>
         </p>
       ) : null}
@@ -265,12 +269,13 @@ export function ListeFormules({
 }
 
 function Cadre({ titre, icone, onFermer, children, pied }: { titre: string; icone: "sac" | "crayon"; onFermer: () => void; children: React.ReactNode; pied?: React.ReactNode }) {
+  const t = useTranslations("blocs");
   return (
     <section className="cx" aria-label={titre} onKeyDown={auClavierDeLaListe(onFermer)}>
       <header className="cx__tete">
         <Icone nom={icone} />
         <h3>{titre}</h3>
-        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label="Fermer la fiche">
+        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label={t("fermerLaFiche")}>
           <Icone nom="fermer" />
         </button>
       </header>
@@ -283,6 +288,7 @@ function Cadre({ titre, icone, onFermer, children, pied }: { titre: string; icon
 /** Un nouvel objet, ajouté à la liste sans quitter la scène, puis écrit dans le texte (F04-AC29). */
 export function FicheNouvelObjet({ nom: propose, services, onCree, onFermer }: { nom: string; services: Services; onCree: (nom: string) => void; onFermer: () => void }) {
   const { lieu } = useCopie();
+  const t = useTranslations("blocs.jeu");
   const [nom, setNom] = useState(propose);
   const [description, setDescription] = useState("");
   const [attente, setAttente] = useState(false);
@@ -293,17 +299,17 @@ export function FicheNouvelObjet({ nom: propose, services, onCree, onFermer }: {
     setErreur(null);
     const fait = await services.ajouterObjet(nom, description);
     setAttente(false);
-    if (!fait.ok) return setErreur(fait.erreur ?? "L’objet n’a pas pu être ajouté.");
+    if (!fait.ok) return setErreur(fait.erreur ?? t("objetPasAjoute"));
     onCree(nom.replace(/\s+/g, " ").trim());
   };
   return (
     <Cadre
-      titre="Nouvel objet"
+      titre={t("nouvelObjet")}
       icone="sac"
       onFermer={onFermer}
       pied={
         <Link className="lien" href={`/projet/${lieu.projetId}/preparation`}>
-          Voir la liste dans la préparation
+          {t("voirLaListe")}
         </Link>
       }
     >
@@ -316,16 +322,16 @@ export function FicheNouvelObjet({ nom: propose, services, onCree, onFermer }: {
         }}
       >
         <label className="champ champ--plein">
-          <span>Nom avec son article</span>
-          <input className="pchamp" type="text" maxLength={60} autoFocus value={nom} placeholder="la clé d’argent" onChange={(e) => setNom(e.target.value)} />
+          <span>{t("nomAvecArticle")}</span>
+          <input className="pchamp" type="text" maxLength={60} autoFocus value={nom} placeholder={t("exempleDObjet")} onChange={(e) => setNom(e.target.value)} />
         </label>
         <label className="champ champ--plein">
-          <span>Description, facultative</span>
+          <span>{t("descriptionFacultative")}</span>
           <input className="pchamp" type="text" maxLength={120} value={description} onChange={(e) => setDescription(e.target.value)} />
         </label>
         <p className="cx__cmd">
           <button type="submit" className="btn btn--primaire" disabled={attente || !nom.trim()} aria-busy={attente || undefined}>
-            Créer et écrire dans le texte
+            {t("creerEtEcrire")}
           </button>
         </p>
         {erreur ? (
@@ -345,6 +351,7 @@ export function FicheNouvelleFormule({
   services: Services; onApercu?: (vue: { texte: string; signe: SigneAction }) => void;
   onCree: (texte: string, signe: SigneAction) => void; onFermer: () => void;
 }) {
+  const t = useTranslations("blocs.jeu");
   const [texte, setTexte] = useState("");
   const [signe, setSigne] = useState<SigneAction>("crayon");
   useEffect(() => {
@@ -358,11 +365,11 @@ export function FicheNouvelleFormule({
     setErreur(null);
     const fait = await services.ajouterFormule(texte, signe);
     setAttente(false);
-    if (!fait.ok) return setErreur(fait.erreur ?? "La formule n’a pas pu être ajoutée.");
+    if (!fait.ok) return setErreur(fait.erreur ?? t("formulePasAjoutee"));
     onCree(texte.replace(/\s+/g, " ").trim(), signe);
   };
   return (
-    <Cadre titre="Nouvelle formule" icone="crayon" onFermer={onFermer}>
+    <Cadre titre={t("nouvelleFormule")} icone="crayon" onFermer={onFermer}>
       <form
         className="cx-ajout"
         onSubmit={(e) => {
@@ -372,17 +379,17 @@ export function FicheNouvelleFormule({
         }}
       >
         <label className="champ champ--plein">
-          <span>Formule</span>
-          <input className="pchamp" type="text" maxLength={140} autoFocus value={texte} placeholder="Retire un point de volonté à ton héros." onChange={(e) => setTexte(e.target.value)} />
-          <span className="cx-aide">Une demande au lecteur qui revient souvent. « … » marque ce qu’on complétera à chaque fois.</span>
+          <span>{t("formule")}</span>
+          <input className="pchamp" type="text" maxLength={140} autoFocus value={texte} placeholder={t("exempleDeFormule")} onChange={(e) => setTexte(e.target.value)} />
+          <span className="cx-aide">{t("formuleAide")}</span>
         </label>
         <div className="champ champ--plein">
-          <span>Signe devant la formule</span>
-          <Signes valeur={signe} onChange={setSigne} libelle="Signe devant la formule" />
+          <span>{t("signe")}</span>
+          <Signes valeur={signe} onChange={setSigne} libelle={t("signe")} />
         </div>
         <p className="cx__cmd">
           <button type="submit" className="btn btn--primaire" disabled={attente || !texte.trim()} aria-busy={attente || undefined}>
-            Ajouter et utiliser
+            {t("ajouterEtUtiliser")}
           </button>
         </p>
         {erreur ? (

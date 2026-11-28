@@ -3,7 +3,8 @@
 import { closestCenter, DndContext, type DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
+import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Bulle } from "@/composants/Bulle";
 import { Icone, type NomIcone } from "@/composants/Icone";
 import { Prise, useCapteurs } from "@/composants/Tirer";
@@ -35,6 +36,15 @@ export type Destination = { cible: string | null; creee?: SceneCreee };
 export function nomDeDestination(s: SceneConnue | undefined, pourEleve: boolean): string {
   if (!s) return "";
   return s.titre ?? (pourEleve ? "scène sans titre" : `${referenceScene(s.reference)}, sans titre`);
+}
+
+/** `nomDeDestination` dans la langue de l'écran (F16, lot 2). */
+export function useNomDeDestination(): (s: SceneConnue | undefined, pourEleve: boolean) => string {
+  const t = useTranslations("blocs.destination");
+  return useCallback(
+    (s, pourEleve) => (!s ? "" : (s.titre ?? (pourEleve ? t("sceneSansTitre") : t("sansTitreReference", { reference: referenceScene(s.reference) })))),
+    [t],
+  );
 }
 
 /** Combien de scènes le libellé fait remonter au plus, dont combien d'un autre chapitre. */
@@ -74,6 +84,7 @@ export function ChoisirDestination({
   issueDeDepart?: Issue;
 }) {
   const { livre, droits, lieu } = useCopie();
+  const t = useTranslations("blocs");
   const adulte = droits.role === "adulte";
   const autres = useMemo(() => livre.scenes.filter((s) => s.id !== lieu.sceneId), [livre.scenes, lieu.sceneId]);
   // Sans autre scène à choisir, il ne reste qu'à en créer une
@@ -145,13 +156,13 @@ export function ChoisirDestination({
 
   return (
     <fieldset className="cx-issues">
-      <legend>{seulementExistante ? "Où mène ce lien caché ?" : "Où mène ce choix ?"}</legend>
+      <legend>{seulementExistante ? t("destination.ouMeneLeLien") : t("destination.ouMeneLeChoix")}</legend>
       {seulementExistante || autres.length === 0 ? null : (
-        <div className="cx-seg cx-seg--deux" role="radiogroup" aria-label="Où mène ce choix ?">
+        <div className="cx-seg cx-seg--deux" role="radiogroup" aria-label={t("destination.ouMeneLeChoix")}>
           {(
             [
-              ["existante", "Scène existante"],
-              ["nouvelle", "Nouvelle scène"],
+              ["existante", t("destination.existante")],
+              ["nouvelle", t("destination.nouvelle")],
             ] as [Issue, string][]
           ).map(([valeur, nom]) => (
             <label key={valeur}>
@@ -165,7 +176,7 @@ export function ChoisirDestination({
       {issue === "existante" ? (
         <>
           <label className="vh" htmlFor="cx-demande">
-            Chercher une scène
+            {t("destination.chercher")}
           </label>
           <div className="cx-chercher">
           <input
@@ -175,7 +186,7 @@ export function ChoisirDestination({
             type="search"
             value={demande}
             autoComplete="off"
-            placeholder={adulte ? "Chercher une scène du livre" : "Chercher dans ton chapitre"}
+            placeholder={adulte ? t("destination.chercherLivre") : t("destination.chercherChapitreEleve")}
             onChange={(e) => {
               setDemande(e.target.value);
               setSurligne(0);
@@ -198,10 +209,10 @@ export function ChoisirDestination({
           />
           {/* Les autres chapitres, rangés par parties : pour l'adulte, qui peut seul créer un raccord (F06.1) */}
           {adulte && livre.chapitres.length > 1 ? (
-            <span className={`cx-chapitres${chapitre === lieu.chapitreId ? "" : " est-ailleurs"}`} title="Voir les scènes d’un autre chapitre">
+            <span className={`cx-chapitres${chapitre === lieu.chapitreId ? "" : " est-ailleurs"}`} title={t("destination.autreChapitre")}>
               <Icone nom="cahier" />
               <select
-                aria-label="Chapitre"
+                aria-label={t("destination.chapitre")}
                 value={chapitre}
                 onChange={(e) => {
                   setChapitre(e.target.value);
@@ -214,7 +225,7 @@ export function ChoisirDestination({
                     {livre.chapitres.filter((c) => c.partie === partie).map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.titre}
-                        {c.id === lieu.chapitreId ? " (ce chapitre)" : ""}
+                        {c.id === lieu.chapitreId ? ` ${t("destination.ceChapitreEntre")}` : ""}
                       </option>
                     ))}
                   </optgroup>
@@ -224,27 +235,27 @@ export function ChoisirDestination({
           ) : null}
           </div>
           {resultats.length === 0 ? (
-            <p className="cx-aide">{mots.length ? "Aucune scène trouvée." : chapitre === lieu.chapitreId ? "Aucune autre scène dans ce chapitre." : "Aucune scène dans ce chapitre."}</p>
+            <p className="cx-aide">{mots.length ? t("destination.aucuneTrouvee") : chapitre === lieu.chapitreId ? t("destination.aucuneAutre") : t("destination.aucuneDansLeChapitre")}</p>
           ) : (
-            <ul className="cx-liste" role="listbox" aria-label="Scènes" ref={lignes}>
+            <ul className="cx-liste" role="listbox" aria-label={t("destination.scenes")} ref={lignes}>
               {resultats.slice(0, 40).map((s, i) => (
                 <Fragment key={s.id}>
                 {/* Deux courts repères quand le libellé a fait remonter des scènes, ou qu'un autre chapitre est ouvert */}
-                {mots.length === 0 && i === 0 && proposees.length > 0 ? <li role="presentation" className="cx-liste__groupe">Proposées d’après l’action</li> : null}
+                {mots.length === 0 && i === 0 && proposees.length > 0 ? <li role="presentation" className="cx-liste__groupe">{t("destination.proposees")}</li> : null}
                 {mots.length === 0 && i === proposees.length && (proposees.length > 0 || chapitre !== lieu.chapitreId) ? (
                   <li role="presentation" className="cx-liste__groupe">
-                    {chapitre === lieu.chapitreId ? "Ce chapitre" : livre.chapitres.find((c) => c.id === chapitre)?.titre}
+                    {chapitre === lieu.chapitreId ? t("destination.ceChapitre") : livre.chapitres.find((c) => c.id === chapitre)?.titre}
                   </li>
                 ) : null}
                 <li role="option" aria-selected={s.id === choisie?.id}>
                   <button type="button" tabIndex={-1} className={s.id === choisie?.id ? "est-choisie" : undefined} onClick={() => { setSurligne(i); valider({ cible: s.id }); }} onMouseEnter={() => setSurligne(i)}>
                     <span className="cx-liste__titre">
-                      {s.titre ?? <span className="sans-consigne">{adulte ? `${referenceScene(s.reference)}, sans titre` : "sans titre"}</span>}
-                      {s.id === actuelle ? <small> · destination actuelle</small> : null}
+                      {s.titre ?? <span className="sans-consigne">{adulte ? t("destination.sansTitreReference", { reference: referenceScene(s.reference) }) : t("destination.sansTitre")}</span>}
+                      {s.id === actuelle ? <small> · {t("destination.actuelle")}</small> : null}
                       {extraits[s.id] && mots.length ? <small className="cx-liste__extrait">{extraits[s.id]}</small> : null}
                       {/* Hors du chapitre : une flèche qui sort, et le nom du chapitre */}
                       {s.chapitreId === lieu.chapitreId ? null : (
-                        <small className="cx-liste__ailleurs" title={`Dans un autre chapitre : ${s.chapitre}. Le choix sera un raccord.`}>
+                        <small className="cx-liste__ailleurs" title={t("destination.ailleurs", { titre: s.chapitre })}>
                           <Icone nom="sortie" />
                           {s.chapitre}
                         </small>
@@ -252,7 +263,7 @@ export function ChoisirDestination({
                     </span>
                     <span className="cx-liste__ou">
 
-                      {livre.numeros[s.id] ? <span className="cx-liste__n">n° {livre.numeros[s.id]}</span> : null}
+                      {livre.numeros[s.id] ? <span className="cx-liste__n">{t("numero", { n: String(livre.numeros[s.id]) })}</span> : null}
                     </span>
                   </button>
                 </li>
@@ -264,7 +275,7 @@ export function ChoisirDestination({
       ) : (
         <div className="cx-nouvelle">
           <label className="champ champ--plein">
-            <span>Titre de la nouvelle scène</span>
+            <span>{t("destination.titreNouvelle")}</span>
             <input
               ref={champTitre}
               className="pchamp"
@@ -283,12 +294,12 @@ export function ChoisirDestination({
           {/* Un raccord vers un autre chapitre est l'exception : il ne se montre que demandé (F06.1) */}
           {adulte && livre.chapitres.length > 1 && ailleurs ? (
             <label className="champ champ--plein">
-              <span>Dans le chapitre</span>
+              <span>{t("destination.dansLeChapitre")}</span>
               <select className="pchamp" value={ou} onChange={(e) => setOu(e.target.value)}>
                 {livre.chapitres.map((c) => (
                   <option key={c.id} value={c.id}>
                     {c.titre}
-                    {c.id === lieu.chapitreId ? " (ce chapitre)" : ""}
+                    {c.id === lieu.chapitreId ? ` ${t("destination.ceChapitreEntre")}` : ""}
                   </option>
                 ))}
               </select>
@@ -296,11 +307,11 @@ export function ChoisirDestination({
           ) : null}
           <p className="cx__cmd">
             <button type="button" className="btn btn--primaire" disabled={attente} aria-busy={attente || undefined} onClick={() => void creerLaScene()}>
-              {creer ?? "Créer la scène"}
+              {creer ?? t("destination.creerLaScene")}
             </button>
             {adulte && livre.chapitres.length > 1 && !ailleurs ? (
               <button type="button" className="lien cx-discret" onClick={() => setAilleurs(true)}>
-                Dans un autre chapitre…
+                {t("destination.dansUnAutre")}
               </button>
             ) : null}
           </p>
@@ -314,7 +325,7 @@ export function ChoisirDestination({
       {seulementExistante || sansPlusTard ? null : (
         <p className="cx-autre">
           <button type="button" className="lien cx-discret" onClick={() => valider({ cible: null })}>
-            Décider plus tard
+            {t("destination.plusTard")}
           </button>
         </p>
       )}
@@ -323,6 +334,7 @@ export function ChoisirDestination({
 }
 
 function Cadre({ titre, icone = "choix", onFermer, children, pied }: { titre: string; icone?: NomIcone; onFermer: () => void; children: ReactNode; pied?: ReactNode }) {
+  const t = useTranslations("blocs");
   return (
     <section
       className="cx"
@@ -337,7 +349,7 @@ function Cadre({ titre, icone = "choix", onFermer, children, pied }: { titre: st
       <header className="cx__tete">
         <Icone nom={icone} />
         <h3>{titre}</h3>
-        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label="Fermer la fiche">
+        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label={t("fermerLaFiche")}>
           <Icone nom="fermer" />
         </button>
       </header>
@@ -363,6 +375,7 @@ export function FicheNouveauChoix({
   onFermer: () => void;
 }) {
   const { livre, droits, pourEleve } = useCopie();
+  const t = useTranslations("blocs");
   const idLibelle = useId();
   const [forme, setForme] = useState<"phrase" | "cache">("phrase");
   const [libelle, setLibelle] = useState("");
@@ -382,25 +395,22 @@ export function FicheNouveauChoix({
 
   if (forme === "cache") {
     return (
-      <Cadre titre="Nouveau lien caché" icone="cle" onFermer={onFermer}>
+      <Cadre titre={t("nouveauChoix.titreLienCache")} icone="cle" onFermer={onFermer}>
         <CreerLienCache services={services} onCreer={onCreerLiaison} />
         <p className="cx-autre">
           <button type="button" className="lien cx-discret" onClick={() => setForme("phrase")}>
-            Retour au choix
+            {t("nouveauChoix.retour")}
           </button>
         </p>
       </Cadre>
     );
   }
   return (
-    <Cadre titre="Nouveau choix" onFermer={onFermer}>
+    <Cadre titre={t("nouveauChoix.titre")} onFermer={onFermer}>
       <div className="champ champ--plein">
         <span className="cx-question">
-          <label htmlFor={idLibelle}>Ce que fait le lecteur</label>
-          <Bulle question="Que faut-il écrire ici ?">
-            Une action, de préférence : « Prendre la clé », « Faire demi-tour ». La phrase du choix s’écrit toute seule dans le texte ;{" "}
-            {pourEleve ? "tu pourras" : "vous pourrez"} la personnaliser ensuite.
-          </Bulle>
+          <label htmlFor={idLibelle}>{t("ceQueFaitLeLecteur")}</label>
+          <Bulle question={t("nouveauChoix.question")}>{pourEleve ? t("nouveauChoix.reponseEleve") : t("nouveauChoix.reponse")}</Bulle>
         </span>
         <input
           id={idLibelle}
@@ -409,7 +419,7 @@ export function FicheNouveauChoix({
           type="text"
           maxLength={200}
           value={libelle}
-          placeholder={suite ? "Aucune action : la suite" : `Par exemple : ${LIBELLE_EXEMPLE}`}
+          placeholder={suite ? t("nouveauChoix.aucuneAction") : t("nouveauChoix.exemple", { exemple: t("nouveauChoix.exempleDAction") })}
           onChange={(e) => setLibelle(e.target.value)}
           onKeyDown={(e) => {
             if (e.key !== "Enter") return;
@@ -430,7 +440,7 @@ export function FicheNouveauChoix({
               setVersDestination(true);
             }}
           >
-            Juste la suite →
+            {t("nouveauChoix.justeLaSuite")}
           </button>
         </p>
       )}
@@ -440,7 +450,7 @@ export function FicheNouveauChoix({
           libelle={libelle}
           services={services}
           focus={versDestination}
-          creer={propre ? "Créer le choix et la scène" : "Créer la suite et la scène"}
+          creer={propre ? t("nouveauChoix.creerChoixEtScene") : t("nouveauChoix.creerSuiteEtScene")}
           valider={({ cible, creee }) => onCreer({ type: "choix", id: nouvelId(), auto: true, libelle: propre, construction, cible, children: [{ text: "" }] }, creee)}
         />
       ) : null}
@@ -448,11 +458,9 @@ export function FicheNouveauChoix({
         <p className="cx-autre">
           <button type="button" className="lien cx-discret" onClick={() => setForme("cache")}>
             <Icone nom="cle" />
-            Lien caché (énigme)…
+            {t("nouveauChoix.lienCache")}
           </button>
-          <Bulle question="Qu’est-ce qu’un lien caché ?">
-            Le lecteur trouve lui-même où poursuivre, en résolvant une énigme que vous écrivez dans le texte. Aucune phrase de choix ne s’y ajoute.
-          </Bulle>
+          <Bulle question={t("nouveauChoix.lienCacheQuestion")}>{t("nouveauChoix.lienCacheReponse")}</Bulle>
         </p>
       ) : null}
     </Cadre>
@@ -465,13 +473,15 @@ export function FicheNouveauChoix({
  */
 function CreerLienCache({ services, onCreer }: { services: Services; onCreer: (liaison: Liaison, numero: number | null) => void }) {
   const { livre } = useCopie();
+  const t = useTranslations("blocs");
+  const nommer = useNomDeDestination();
   const [cible, setCible] = useState<string | null>(null);
   const [lu, setLu] = useState<{ pour: string; numero: number | null; total: number } | null>(null);
   const [saisie, setSaisie] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
   const [attente, setAttente] = useState(false);
   const scene = livre.scenes.find((s) => s.id === cible);
-  const nom = nomDeDestination(scene, false);
+  const nom = nommer(scene, false);
   const estDepart = cible !== null && cible === livre.depart;
   const dejaFixe = cible ? livre.fixes[cible] : undefined;
 
@@ -507,20 +517,20 @@ function CreerLienCache({ services, onCreer }: { services: Services; onCreer: (l
   };
   return (
     <div className="cx-numero">
-      <p className="cx-titre">Le numéro que doit donner l’énigme</p>
-      {lu?.pour !== cible && !erreur ? <p role="status">Un instant…</p> : null}
+      <p className="cx-titre">{t("lienCache.titre")}</p>
+      {lu?.pour !== cible && !erreur ? <p role="status">{t("lienCache.instant")}</p> : null}
       {lu?.pour === cible ? (
         <>
           <p>
-            {numero ? `${nom} porte le n° ${numero}.` : `${nom} n’a pas encore de numéro : elle est hors du livre.`}{" "}
-            {estDepart ? "C’est le départ du livre : il porte toujours le n° 1." : dejaFixe ? "Ce numéro est déjà fixé." : numero ? "Il sera fixé : le passage le gardera, même si d’autres changent de place." : ""}
+            {numero ? t("lienCache.porte", { nom, numero: String(numero) }) : t("lienCache.sansNumero", { nom })}{" "}
+            {estDepart ? t("lienCache.depart") : dejaFixe ? t("lienCache.dejaFixe") : numero ? t("lienCache.seraFixe") : ""}
           </p>
           <p className="cx__cmd">
             <button type="button" className="btn btn--primaire" disabled={attente} aria-busy={attente || undefined} onClick={() => void creer(null)}>
-              Créer le lien caché
+              {t("lienCache.creer")}
             </button>
             <button type="button" className="lien" onClick={() => { setCible(null); setErreur(null); setSaisie(""); }}>
-              Changer de scène
+              {t("lienCache.changer")}
             </button>
           </p>
           {estDepart ? null : (
@@ -533,20 +543,18 @@ function CreerLienCache({ services, onCreer }: { services: Services; onCreer: (l
               }}
             >
               <label className="champ">
-                <span>Ou le numéro que donne votre énigme</span>
+                <span>{t("lienCache.autreNumero")}</span>
                 <input className="pchamp" type="text" inputMode="numeric" pattern="[0-9]*" maxLength={4} value={saisie} onChange={(e) => setSaisie(e.target.value.replace(/\D/g, ""))} />
               </label>
               <button type="submit" className="btn" disabled={attente || !Number.isInteger(voulu) || voulu < 1}>
-                Créer avec ce numéro
+                {t("lienCache.creerAvecCeNumero")}
               </button>
             </form>
           )}
           {Number.isInteger(voulu) && voulu > lu.total ? (
             <p className="cx-note cx-note--avert">
               <Icone nom="alerte" />
-              <span>
-                Le livre ne compte que {lu.total} passage{lu.total > 1 ? "s" : ""} pour l’instant : il faudra qu’il atteigne {voulu} passages avant le PDF définitif.
-              </span>
+              <span>{t("lienCache.tropGrand", { total: lu.total, nombre: String(lu.total), voulu: String(voulu) })}</span>
             </p>
           ) : null}
         </>
@@ -590,6 +598,7 @@ function ChampDePhrase({
   bloc, survol, lecture, onEcrire,
 }: { bloc: Choix; survol: string | null; lecture?: boolean; onEcrire: (textes: string[]) => void }) {
   const { livre } = useCopie();
+  const t = useTranslations("blocs.reglages");
   const boite = useRef<HTMLDivElement>(null);
   // Le texte, puis un numéro, puis le texte… : toujours un texte de plus que de numéros
   const { textes, puces } = useMemo(() => {
@@ -633,7 +642,7 @@ function ChampDePhrase({
       className={`cx-phrase${lecture ? " cx-phrase--lue" : ""}`}
       ref={boite}
       role="group"
-      aria-label="La phrase"
+      aria-label={t("laPhrase")}
       lang="fr"
       // Un clic à côté du texte pose le curseur à la fin de la phrase
       onMouseDown={(ev) => {
@@ -649,7 +658,7 @@ function ChampDePhrase({
             data-texte={k}
             className="cx-phrase__texte recit"
             role="textbox"
-            aria-label={textes.length > 1 ? `La phrase, partie ${k + 1} sur ${textes.length}` : "La phrase"}
+            aria-label={textes.length > 1 ? t("laPhrasePartie", { k: k + 1, n: textes.length }) : t("laPhrase")}
             contentEditable={!lecture}
             suppressContentEditableWarning
             spellCheck
@@ -701,9 +710,10 @@ function ChampDePhrase({
 
 function NumeroDePhrase({ renvoi, survole }: { renvoi: { renvoi: string; cible: string | null }; survole: boolean }) {
   const { livre } = useCopie();
+  const t = useTranslations("blocs.reglages");
   const n = renvoi.cible ? livre.numeros[renvoi.cible] : undefined;
   return (
-    <span className={`renvoi-copie${n ? "" : " renvoi-copie--vide"}${survole ? " est-survole" : ""}`} contentEditable={false} aria-label={n ? `numéro ${n}` : "numéro à venir"} role="img">
+    <span className={`renvoi-copie${n ? "" : " renvoi-copie--vide"}${survole ? " est-survole" : ""}`} contentEditable={false} aria-label={n ? t("numeroDeLaPhrase", { n: String(n) }) : t("numeroAVenir")} role="img">
       {n ?? null}
     </span>
   );
@@ -717,6 +727,7 @@ function LigneDeDestination({
   onSurvol: (id: string | null) => void; onChanger: () => void; onRetirer: () => void;
 }) {
   const { livre } = useCopie();
+  const t = useTranslations("blocs");
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: renvoi.id, disabled: !plusieurs });
   return (
     <li
@@ -726,16 +737,16 @@ function LigneDeDestination({
       onMouseEnter={() => onSurvol(renvoi.id)}
       onMouseLeave={() => onSurvol(null)}
     >
-      {plusieurs ? <Prise nom="cette destination" ref={setActivatorNodeRef} {...attributes} {...listeners} /> : null}
-      <span className="cx-dest__n">{renvoi.cible && livre.numeros[renvoi.cible] ? `n° ${livre.numeros[renvoi.cible]}` : "n° …"}</span>
+      {plusieurs ? <Prise nom={t("reglages.cetteDestination")} ref={setActivatorNodeRef} {...attributes} {...listeners} /> : null}
+      <span className="cx-dest__n">{renvoi.cible && livre.numeros[renvoi.cible] ? t("numero", { n: String(livre.numeros[renvoi.cible]) }) : t("numeroAVenir")}</span>
       <span className="cx-dest__nom">{nom}</span>
       <span className="cx-dest__cmd">
         <button type="button" className="btn btn--petit" aria-expanded={ouverte} onClick={onChanger}>
-          {renvoi.cible ? "Changer…" : "Choisir…"}
+          {renvoi.cible ? t("reglages.changer") : t("reglages.choisir")}
         </button>
         {plusieurs ? (
           <button type="button" className="btn btn--petit" onClick={onRetirer}>
-            Retirer
+            {t("reglages.retirer")}
           </button>
         ) : null}
       </span>
@@ -756,6 +767,8 @@ export function FicheReglagesChoix({
   onFermer: () => void;
 }) {
   const { livre, pourEleve } = useCopie();
+  const t = useTranslations("blocs");
+  const nommerLaScene = useNomDeDestination();
   const idLibelle = useId();
   const auto = estAuto(bloc);
   const renvois = renvoisDe(bloc);
@@ -775,12 +788,12 @@ export function FicheReglagesChoix({
     cible === null ? (
       <span className="copie__dest-vide">
         <span className="point-regarder" aria-hidden="true" />
-        Sans destination
+        {t("reglages.sansDestination")}
       </span>
     ) : scene(cible) ? (
-      nomDeDestination(scene(cible), pourEleve)
+      nommerLaScene(scene(cible), pourEleve)
     ) : (
-      `autre chapitre${livre.ailleurs[cible] ? ` · ${livre.ailleurs[cible]}` : ""}`
+      `${t("reglages.autreChapitre")}${livre.ailleurs[cible] ? ` · ${livre.ailleurs[cible]}` : ""}`
     );
   // Effacer l'action fait du choix une suite, en écrire une en fait un choix (F05-AC62) ; une phrase à
   // plusieurs destinations garde la sienne, qui la nomme dans les chemins
@@ -792,7 +805,7 @@ export function FicheReglagesChoix({
   };
   // La flèche ronde : une autre tournure, ou le retour à l'automatique ; rien à faire avec plusieurs
   // destinations, ni sur une suite automatique, qui n'a qu'une forme (F05-AC63)
-  const refaire = auto ? (utiles.length > 1 && !suite ? "Autre tournure" : null) : plusieurs ? null : "Remettre la phrase automatique";
+  const refaire = auto ? (utiles.length > 1 && !suite ? t("reglages.autreTournure") : null) : plusieurs ? null : t("reglages.remettre");
   const deplacer = ({ active, over }: DragEndEvent) => {
     const [de, vers] = [renvois.findIndex((r) => r.id === active.id), renvois.findIndex((r) => r.id === over?.id)];
     if (de === -1 || vers === -1 || de === vers) return;
@@ -801,31 +814,27 @@ export function FicheReglagesChoix({
 
   return (
     <Cadre
-      titre={suite ? "Suite" : "Choix"}
+      titre={suite ? t("reglages.titreSuite") : t("reglages.titreChoix")}
       onFermer={onFermer}
       pied={
         <>
           {gestes.cacher && renvois.length === 1 && renvois[0].cible ? (
             <button type="button" className="lien cx-discret" onClick={gestes.cacher}>
               <Icone nom="cle" />
-              Cacher ce choix (énigme)
+              {t("reglages.cacher")}
             </button>
           ) : null}
           <button type="button" className="btn btn--danger btn--petit cx__suppr" onClick={gestes.supprimer}>
             <Icone nom="corbeille" />
-            {suite ? "Supprimer cette suite" : "Supprimer ce choix"}
+            {suite ? t("reglages.supprimerSuite") : t("reglages.supprimerChoix")}
           </button>
         </>
       }
     >
       <div className="champ champ--plein">
         <span className="cx-question">
-          <label htmlFor={idLibelle}>Ce que fait le lecteur</label>
-          {auto ? null : (
-            <Bulle question="À quoi sert ce libellé ?">
-              La phrase est modifiée : elle ne le reprend plus. Il sert à nommer ce choix dans les chemins et dans la recherche.
-            </Bulle>
-          )}
+          <label htmlFor={idLibelle}>{t("ceQueFaitLeLecteur")}</label>
+          {auto ? null : <Bulle question={t("reglages.libelleQuestion")}>{t("reglages.libelleReponse")}</Bulle>}
         </span>
         <input
           id={idLibelle}
@@ -834,7 +843,7 @@ export function FicheReglagesChoix({
           type="text"
           maxLength={200}
           value={libelle}
-          placeholder={plusieurs ? undefined : "Aucune action : la suite"}
+          placeholder={plusieurs ? undefined : t("reglages.aucuneAction")}
           onChange={(e) => setLibelle(e.target.value)}
           onBlur={validerLibelle}
           onKeyDown={(e) => {
@@ -860,14 +869,14 @@ export function FicheReglagesChoix({
         }}
       >
         <p className="cx-titre cx-entete">
-          {plusieurs ? "Destinations" : "Destination"}
+          {plusieurs ? t("reglages.destinations") : t("reglages.destination")}
           {/* Une suite mène à une scène : qui veut deux destinations écrit d'abord une action (F05-AC64) */}
           {suite ? null : (
             <button
               type="button"
               className="cx-rond"
-              aria-label="Ajouter une destination"
-              title="Ajouter une destination"
+              aria-label={t("reglages.ajouterDestination")}
+              title={t("reglages.ajouterDestination")}
               aria-expanded={change === "nouvelle"}
               onClick={() => setChange(change === "nouvelle" ? null : "nouvelle")}
             >
@@ -903,7 +912,7 @@ export function FicheReglagesChoix({
             services={services}
             focus
             actuelle={change === "nouvelle" ? undefined : renvois.find((r) => r.id === change)?.cible}
-            creer={change === "nouvelle" ? "Créer la scène et l’ajouter" : "Créer la scène et y mener"}
+            creer={change === "nouvelle" ? t("reglages.creerEtAjouter") : t("reglages.creerEtMener")}
             valider={(destination) => {
               if (change === "nouvelle") gestes.ajouterDestination(destination);
               else if (auto) gestes.regler({ cible: destination.cible });
@@ -917,14 +926,11 @@ export function FicheReglagesChoix({
       <div className="cx-forme">
         <p className="cx-titre cx-entete">
           <span className="cx-question">
-            La phrase
-            <Bulle question="Comment s’écrit la phrase ?">
-              Elle s’écrit toute seule, d’après ce que fait le lecteur et la façon d’annoncer un numéro choisie pour le livre.{" "}
-              {pourEleve ? "Tu peux" : "Vous pouvez"} la modifier ici : elle ne suivra plus la formule du livre. La flèche ronde la remet en automatique.
-            </Bulle>
-            {auto ? null : <span className="cx-etat">modifiée</span>}
+            {t("reglages.laPhrase")}
+            <Bulle question={t("reglages.phraseQuestion")}>{pourEleve ? t("reglages.phraseReponseEleve") : t("reglages.phraseReponse")}</Bulle>
+            {auto ? null : <span className="cx-etat">{t("reglages.modifiee")}</span>}
           </span>
-          <button type="button" className="cx-rond" disabled={!refaire} aria-label={refaire ?? "Phrase automatique"} title={refaire ?? (plusieurs ? "Avec plusieurs destinations, la phrase s’écrit à la main" : undefined)} onClick={gestes.automatiser}>
+          <button type="button" className="cx-rond" disabled={!refaire} aria-label={refaire ?? t("reglages.phraseAutomatique")} title={refaire ?? (plusieurs ? t("reglages.aLaMain") : undefined)} onClick={gestes.automatiser}>
             <Icone nom="refaire" />
           </button>
         </p>

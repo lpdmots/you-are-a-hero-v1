@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { Icone } from "@/composants/Icone";
 import { libelleAnnee } from "@/domaine/annee";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { classeDe, elevesAyantEcrit, mesClasses, profilsConnus } from "@/serveur/lectures";
 import { Inscrire } from "./Inscrire";
 
-export const metadata: Metadata = { title: "Inscrire des élèves" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("classes.inscrire"))("titre") };
+}
 
 /** Inscription en lot : élèves déjà connus, nouveaux élèves, vérifier (F01.1). */
 export default async function PageInscrire({ params }: { params: Promise<{ id: string }> }) {
@@ -17,19 +20,20 @@ export default async function PageInscrire({ params }: { params: Promise<{ id: s
   // Une classe dont l'année est terminée ne reçoit pas d'élève (F01-AC26)
   if (!classe.enCours) redirect(`/classes/${classe.id}`);
   const toutes = await mesClasses(enseignant);
-  const connus = profilsConnus(classe, toutes, await elevesAyantEcrit(enseignant, [...new Set(toutes.flatMap((c) => c.retires.map((x) => x.id)))]));
+  const t = await getTranslations("classes.inscrire");
+  const connus = profilsConnus(classe, toutes, await elevesAyantEcrit(enseignant, [...new Set(toutes.flatMap((c) => c.retires.map((x) => x.id)))]), (nomClasse) => t("retireDe", { nomClasse }));
   return (
     <div className="page">
       <nav className="fil">
         <Link href={`/classes/${classe.id}`}>
           <Icone nom="fleche-g" />
-          Retour à {classe.nom}
+          {t("retour", { nom: classe.nom })}
         </Link>
       </nav>
       <div className="colonne">
         <header className="entete">
           <div>
-            <h1>Inscrire des élèves</h1>
+            <h1>{t("titre")}</h1>
             <p>
               {classe.nom} · {libelleAnnee(classe.anneeDebut)}
             </p>

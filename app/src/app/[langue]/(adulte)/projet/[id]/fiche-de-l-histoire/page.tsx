@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formaterDate } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { ficheDuProjet } from "@/serveur/fiche-histoire";
 import { projetDe } from "@/serveur/lectures";
 import { ColonneDuProjet } from "../_commun/EnteteProjet";
 import { FicheDeLHistoire } from "./FicheDeLHistoire";
 
-export const metadata: Metadata = { title: "Fiche de l’histoire" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("preparation.fiche"))("titre") };
+}
 
 /** « 18 novembre 2026 », à l'heure de Paris : sur la feuille, la version que l'élève a en main. */
-const aujourdhui = () => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }).format(new Date());
+const aujourdhui = (langue: Langue) => formaterDate(langue, new Date(), { day: "numeric", month: "long", year: "numeric" });
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -25,7 +30,7 @@ export default async function Page({ params }: Props) {
   return (
     <div className="page">
       <ColonneDuProjet enseignant={enseignant} projet={projet} actif="preparation" />
-      <FicheDeLHistoire projetId={projet.id} fiche={lue.fiche} masquees={lue.masquees} retour={`/projet/${projet.id}/preparation`} aJourDu={aujourdhui()} />
+      <FicheDeLHistoire projetId={projet.id} fiche={lue.fiche} masquees={lue.masquees} retour={`/projet/${projet.id}/preparation`} aJourDu={aujourdhui(await getLocale())} />
     </div>
   );
 }

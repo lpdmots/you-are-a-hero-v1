@@ -1,5 +1,6 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import { revaliderPartout } from "@/langues/revalider";
 import { DESCRIPTION_MAX, FICHE_MAX, ligne, lireAutresNoms, NOM_MAX, paragraphes } from "@/domaine/personnages";
 import { HEROS_SANS_NOM } from "@/domaine/preparation";
@@ -16,7 +17,6 @@ import { estUuid } from "@/serveur/recit";
 type Echec = { ok: false; erreur: string };
 type Fait<T = object> = ({ ok: true } & T) | Echec;
 const echec = (erreur: string): Echec => ({ ok: false, erreur });
-const NON_ENREGISTRE = "Cela n’a pas pu être enregistré. Réessayez.";
 const rafraichir = (projetId: string) => {
   revaliderPartout(`/projet/${projetId}`, "layout");
   revaliderPartout(`/atelier/${projetId}`, "layout");
@@ -42,16 +42,17 @@ function valeursDe(c: CarteSaisie): { nom: string; autres_noms: string[]; heros:
  */
 export async function ajouterDesPersonnages(projetId: string, cartes: CarteSaisie[]): Promise<Fait<{ ids: string[] }>> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId) || !Array.isArray(cartes) || !cartes.length || cartes.length > 20) return echec("Projet inconnu.");
+  const t = await getTranslations("preparation.erreurs");
+  if (!estUuid(projetId) || !Array.isArray(cartes) || !cartes.length || cartes.length > 20) return echec(t("projet"));
   const valeurs = cartes.map(valeursDe);
-  if (valeurs.some((v) => !v)) return echec("Donnez un nom à chaque personnage.");
+  if (valeurs.some((v) => !v)) return echec(t("nomAChaque"));
   const { data: derniere } = await e.supabase.from("personnages").select("rang").eq("projet_id", projetId).order("rang", { ascending: false }).limit(1);
   const depart = ((derniere?.[0]?.rang as number | undefined) ?? -1) + 1;
   const { data, error } = await e.supabase
     .from("personnages")
     .insert(valeurs.map((v, i) => ({ ...v!, rang: depart + i, projet_id: projetId, enseignant_id: e.id })))
     .select("id, rang");
-  if (error || !data?.length) return echec(NON_ENREGISTRE);
+  if (error || !data?.length) return echec(t("nonEnregistre"));
   rafraichir(projetId);
   return { ok: true, ids: [...data].sort((a, b) => (a.rang as number) - (b.rang as number)).map((d) => d.id as string) };
 }
@@ -62,7 +63,8 @@ export async function ajouterDesPersonnages(projetId: string, cartes: CarteSaisi
  */
 export async function premierHeros(projetId: string): Promise<Fait<{ id: string }>> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId)) return echec("Projet inconnu.");
+  const t = await getTranslations("preparation.erreurs");
+  if (!estUuid(projetId)) return echec(t("projet"));
   const { data: deja } = await e.supabase.from("personnages").select("id").eq("projet_id", projetId).eq("heros", true).order("rang").order("cree_le").limit(1);
   if (deja?.length) return { ok: true, id: deja[0].id as string };
   // Le texte retenu commun et les idées de l'étape, écrits avant toute carte, vont à ce héros,
@@ -83,11 +85,12 @@ export async function premierHeros(projetId: string): Promise<Fait<{ id: string 
 /** Le nom, les autres noms, la marque « héros », la description ou la fiche visuelle d'une carte. */
 export async function reglerPersonnage(personnageId: string, valeurs: Partial<CarteSaisie>): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(personnageId)) return echec("Personnage inconnu.");
+  const t = await getTranslations("preparation.erreurs");
+  if (!estUuid(personnageId)) return echec(t("personnage"));
   const maj: Record<string, unknown> = {};
   if (valeurs.nom !== undefined) {
     const nom = ligne(valeurs.nom, NOM_MAX);
-    if (!nom) return echec("Donnez un nom au personnage.");
+    if (!nom) return echec(t("nomDuPersonnage"));
     maj.nom = nom;
   }
   if (valeurs.autresNoms !== undefined) maj.autres_noms = lireAutresNoms(valeurs.autresNoms, typeof maj.nom === "string" ? maj.nom : "");
@@ -96,7 +99,7 @@ export async function reglerPersonnage(personnageId: string, valeurs: Partial<Ca
   if (valeurs.fiche !== undefined) maj.fiche = paragraphes(valeurs.fiche, FICHE_MAX);
   if (!Object.keys(maj).length) return { ok: true };
   const { data, error } = await e.supabase.from("personnages").update(maj).eq("id", personnageId).select("projet_id");
-  if (error || !data?.length) return echec(NON_ENREGISTRE);
+  if (error || !data?.length) return echec(t("nonEnregistre"));
   rafraichir(data[0].projet_id as string);
   return { ok: true };
 }
@@ -111,7 +114,8 @@ export type CarteSupprimee = CarteSaisie & { id: string; rang: number; portraitI
  */
 export async function supprimerDesPersonnages(projetId: string, ids: string[]): Promise<Fait<{ cartes: CarteSupprimee[] }>> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId) || !Array.isArray(ids) || !ids.length || ids.some((i) => !estUuid(i))) return echec("Personnage inconnu.");
+  const t = await getTranslations("preparation.erreurs");
+  if (!estUuid(projetId) || !Array.isArray(ids) || !ids.length || ids.some((i) => !estUuid(i))) return echec(t("personnage"));
   // Les questions et les idées d'un héros partent avec lui : elles reviennent avec « Annuler »
   const [questions, pistes] = await Promise.all([
     e.supabase.from("questions").select("*").in("personnage_id", ids),
@@ -123,7 +127,7 @@ export async function supprimerDesPersonnages(projetId: string, ids: string[]): 
     .eq("projet_id", projetId)
     .in("id", ids)
     .select("id, nom, autres_noms, heros, description, fiche, rang, portrait_id");
-  if (error || !data?.length) return echec(NON_ENREGISTRE);
+  if (error || !data?.length) return echec(t("nonEnregistre"));
   rafraichir(projetId);
   return {
     ok: true,
@@ -141,16 +145,17 @@ export async function supprimerDesPersonnages(projetId: string, ids: string[]): 
 /** « Annuler » une suppression : les cartes reviennent à leur rang, avec leur portrait. */
 export async function remettreDesPersonnages(projetId: string, cartes: CarteSupprimee[]): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId) || !Array.isArray(cartes) || !cartes.length || cartes.length > 20) return echec("Projet inconnu.");
+  const t = await getTranslations("preparation.erreurs");
+  if (!estUuid(projetId) || !Array.isArray(cartes) || !cartes.length || cartes.length > 20) return echec(t("projet"));
   const lignes = cartes.map((c) => {
     const v = valeursDe(c);
     return v
       ? { ...v, ...(estUuid(c.id) ? { id: c.id } : {}), rang: Number.isInteger(c.rang) ? c.rang : 0, portrait_id: estUuid(c.portraitId) ? c.portraitId : null, projet_id: projetId, enseignant_id: e.id }
       : null;
   });
-  if (lignes.some((l) => !l)) return echec(NON_ENREGISTRE);
+  if (lignes.some((l) => !l)) return echec(t("nonEnregistre"));
   const { error } = await e.supabase.from("personnages").insert(lignes.flatMap((l) => (l ? [l] : [])));
-  if (error) return echec(NON_ENREGISTRE);
+  if (error) return echec(t("nonEnregistre"));
   // Ses questions et ses idées reviennent telles quelles, dans le même projet (la base le vérifie)
   const pieces = (table: "questions" | "pistes") =>
     cartes.flatMap((c) => (Array.isArray(c.pieces?.[table]) ? c.pieces[table] : [])).map((p) => ({ ...p, projet_id: projetId, enseignant_id: e.id }));
@@ -165,9 +170,10 @@ export async function remettreDesPersonnages(projetId: string, cartes: CarteSupp
 /** La fiche visuelle d'un objet de l'histoire (F10.2), reprise mot pour mot dans ses images. */
 export async function reglerFicheDeLObjet(objetId: string, fiche: string): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(objetId)) return echec("Objet inconnu.");
+  const t = await getTranslations("preparation.erreurs");
+  if (!estUuid(objetId)) return echec(t("objet"));
   const { data, error } = await e.supabase.from("objets").update({ fiche: paragraphes(fiche, FICHE_MAX) }).eq("id", objetId).select("projet_id");
-  if (error || !data?.length) return echec(NON_ENREGISTRE);
+  if (error || !data?.length) return echec(t("nonEnregistre"));
   rafraichir(data[0].projet_id as string);
   return { ok: true };
 }
@@ -180,16 +186,17 @@ export async function reglerFicheDeLObjet(objetId: string, fiche: string): Promi
  */
 export async function poserLaReference(sorte: SorteDeCarte, id: string, imageId: string | null, propositions: string[] = []): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(id) || (imageId !== null && !estUuid(imageId))) return echec("Image inconnue.");
+  const t = await getTranslations("preparation.erreurs");
+  if (!estUuid(id) || (imageId !== null && !estUuid(imageId))) return echec(t("image"));
   const table = sorte === "personnage" ? "personnages" : sorte === "objet" ? "objets" : null;
-  if (!table) return echec("Image inconnue.");
+  if (!table) return echec(t("image"));
   const { data, error } = await e.supabase
     .from(table)
     .update(sorte === "personnage" ? { portrait_id: imageId } : { image_id: imageId })
     .eq("id", id)
     .select("projet_id");
   // La base refuse une image d'un autre projet
-  if (error || !data?.length) return echec("L’image n’a pas pu être gardée.");
+  if (error || !data?.length) return echec(t("imageNonGardee"));
   const projetId = data[0].projet_id as string;
   await jeterLesPropositions(e, projetId, Array.isArray(propositions) ? propositions : []).catch(() => undefined);
   rafraichir(projetId);
@@ -199,7 +206,8 @@ export async function poserLaReference(sorte: SorteDeCarte, id: string, imageId:
 /** « Laisser » des images créées : elles sont effacées sans rien changer à la carte. */
 export async function laisserLesPropositions(projetId: string, propositions: string[]): Promise<Fait> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId) || !Array.isArray(propositions)) return echec("Projet inconnu.");
+  const t = await getTranslations("preparation.erreurs");
+  if (!estUuid(projetId) || !Array.isArray(propositions)) return echec(t("projet"));
   await jeterLesPropositions(e, projetId, propositions).catch(() => undefined);
   return { ok: true };
 }

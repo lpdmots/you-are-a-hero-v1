@@ -1,0 +1,58 @@
+import type { Catalogue } from "../fr";
+
+export const entree: Catalogue["entree"] = {
+  connexion: {
+    titre: "Accedi",
+    supprime: "Il tuo account è stato eliminato, con tutto ciò che conteneva.",
+    versInscription: "Per creare un account, vai al",
+    versEleves: "Se sei un alunno o un’alunna, vai al",
+  },
+  inscription: {
+    titre: "Crea un account",
+    versConnexion: "Se hai già un account, vai al",
+  },
+  oubli: {
+    titre: "Password dimenticata",
+    perime: "Questo link non è più valido. Chiedine uno nuovo e aprilo su questo computer.",
+    aide: "Scrivi il tuo indirizzo email: riceverai un link per scegliere una nuova password.",
+    versConnexion: "Per tornare all’accesso, vai al",
+  },
+  nouveau: {
+    titre: "Nuova password",
+    aide: "Almeno otto caratteri. La vecchia non funzionerà più.",
+  },
+  formulaire: {
+    adresse: "Indirizzo email",
+    motDePasse: "Password",
+    oubli: "Password dimenticata?",
+    entrer: "Entra",
+    ou: "oppure",
+    google: "Continua con Google",
+    refusEchec: "L’accesso non è riuscito. Riprova.",
+    refusLien: "Questo link non è più valido. Se l’hai già aperto, accedi con la tua password.",
+    renvoye: "È appena partita una nuova email.",
+    renvoyer: "Invia di nuovo l’email",
+    motDePasseNeuf: "Password, almeno otto caratteri",
+    creer: "Crea il mio account",
+    conditions: "Creando un account, accetti le <conditions>condizioni d’uso</conditions> e l’<confidentialite>informativa sulla privacy</confidentialite>.",
+    envoye: "È appena partita un’email verso <strong>{adresse}</strong>. Apri il suo link per entrare.",
+    rienRecu: "Non hai ricevuto niente? Guarda nella cartella spam, poi:",
+    oubliEnvoye: "Se questo indirizzo ha un account, è appena partita un’email. Apri il suo link su questo computer.",
+    recevoir: "Ricevi il link",
+    nouveauMotDePasse: "Nuova password",
+    enregistrer: "Salva questa password",
+  },
+  erreurs: {
+    ecrireTout: "Scrivi il tuo indirizzo email e la tua password.",
+    tropDEssais: "Troppi tentativi. Aspetta qualche minuto.",
+    nonConfirmee: "Il tuo indirizzo non è ancora confermato: apri il link dell’email ricevuta.",
+    mauvais: "L’indirizzo o la password non sono corretti.",
+    adresse: "Scrivi il tuo indirizzo email.",
+    huit: "Scegli una password di almeno otto caratteri.",
+    refuse: "Questa password non è stata accettata. Provane un’altra.",
+    pasCree: "Non è stato possibile creare l’account. Riprova.",
+    dejaParti: "È appena partita un’email. Aspetta un minuto.",
+    lienPerime: "Questo link non è più valido. Chiedine uno nuovo.",
+    different: "Scegli una password diversa da quella vecchia.",
+  },
+};

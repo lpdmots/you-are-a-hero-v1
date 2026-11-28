@@ -1,7 +1,8 @@
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { estRubrique } from "@/domaine/preparation";
 import { enseignantCourant } from "@/serveur/adulte";
 import { demanderPourLEtape, estSorteAidePreparation } from "@/serveur/preparation-ia";
+import { messageDeReconnexion } from "@/serveur/ia/demander";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * Les aides d'une étape de la Préparation (F13.4) : questions, idées, « Rédiger d'après les
@@ -14,7 +15,7 @@ export async function POST(requete: Request): Promise<Response> {
   const origine = requete.headers.get("origin");
   if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
-  if (!e) return Response.json({ ok: false, message: "Connectez-vous de nouveau." }, { status: 401 });
+  if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: { projet?: unknown; etape?: unknown; sorte?: unknown; heros?: unknown };
   try {
     corps = await requete.json();
@@ -29,6 +30,6 @@ export async function POST(requete: Request): Promise<Response> {
     return Response.json(await demanderPourLEtape(e, corps.projet, corps.etape, corps.sorte, heros), { headers: { "Cache-Control": "no-store" } });
   } catch (erreur) {
     console.error("Préparation", erreur);
-    return Response.json({ ok: false, message: MESSAGES_IA.pasDeReponse }, { status: 500 });
+    return Response.json({ ok: false, message: traducteur(e.langue, "metier")("ia.pasDeReponse") }, { status: 500 });
   }
 }

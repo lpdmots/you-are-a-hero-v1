@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { poser } from "@/composants/flottant";
 import { Icone, type NomIcone } from "@/composants/Icone";
@@ -13,6 +14,8 @@ export type Commande = { cle: string; nom: string; aide: string; icone: NomIcone
  * prennent le curseur au texte : ce qu'on insère va là où il était.
  */
 export function MenuInserer({ commandes }: { commandes: Commande[] }) {
+  const t = useTranslations("copie.outils");
+  const langue = useLocale();
   const [ouvert, setOuvert] = useState(false);
   const [choisie, setChoisie] = useState(0);
   const bouton = useRef<HTMLButtonElement>(null);
@@ -71,18 +74,18 @@ export function MenuInserer({ commandes }: { commandes: Commande[] }) {
         }}
       >
         <Icone nom="plus" />
-        Insérer
+        {t("inserer")}
         <Icone nom="chevron-bas" className="outil__chevron" />
       </button>
       {ouvert ? (
-        <div className="slash slash--inserer flottant" role="menu" aria-label="Insérer" ref={liste}>
+        <div className="slash slash--inserer flottant" role="menu" aria-label={t("inserer")} ref={liste}>
           {commandes.map((c, i) => (
             <button
               key={c.cle}
               type="button"
               role="menuitem"
               // Le nom, puis ce qu'il fait : « Image, dans le texte, ou sur la ligne », et non « ImageDans le texte »
-              aria-label={`${c.nom}, ${c.aide.charAt(0).toLocaleLowerCase("fr")}${c.aide.slice(1)}`}
+              aria-label={`${c.nom}, ${langue === "de" ? c.aide : `${c.aide.charAt(0).toLocaleLowerCase(langue)}${c.aide.slice(1)}`}`}
               className={i === choisie ? "est-choisie" : undefined}
               onMouseDown={(ev) => ev.preventDefault()}
               onMouseEnter={() => setChoisie(i)}
@@ -95,9 +98,7 @@ export function MenuInserer({ commandes }: { commandes: Commande[] }) {
               </span>
             </button>
           ))}
-          <p className="slash__astuce">
-            ou tapez <kbd>/</kbd> dans le texte
-          </p>
+          <p className="slash__astuce">{t.rich("astuce", { kbd: (m) => <kbd>{m}</kbd> })}</p>
         </div>
       ) : null}
     </>

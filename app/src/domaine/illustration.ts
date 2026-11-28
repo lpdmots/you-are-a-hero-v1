@@ -137,6 +137,8 @@ export type Cadrage = (typeof CADRAGES)[number];
 export const estCadrage = (v: unknown): v is Cadrage => typeof v === "string" && (CADRAGES as readonly string[]).includes(v);
 
 export const NOMS_DES_CADRAGES: Record<Cadrage, string> = { "pleine-page": "Pleine page", "3:2": "3:2", "16:9": "16:9", carre: "Carré" };
+/** La clé du nom de chaque cadrage dans le catalogue des écrans (`images.cadrages`, F16, lot 2). */
+export const CLES_DES_CADRAGES = { "pleine-page": "pleinePage", "3:2": "troisDeux", "16:9": "seizeNeuf", carre: "carre" } as const satisfies Record<Cadrage, string>;
 
 /** Ce que le prompt dit du cadrage. */
 export const CADRAGES_EN_MOTS: Record<Cadrage, string> = {
@@ -299,6 +301,16 @@ export function raisonDuReperage(element: { resume: string } | { chapitres: { re
   if (!element) return null;
   if ("resume" in element) return element.resume.trim() ? null : "Écrivez d’abord le résumé du chapitre.";
   return element.chapitres.some((c) => c.resume.trim()) ? null : "Écrivez d’abord le résumé d’un de ses chapitres.";
+}
+
+/**
+ * La même raison, en clé du catalogue des écrans (`images.reperage`, F16, lot 2) : l'écran l'écrit dans sa
+ * langue (`reperage.<clé>`). Rien quand l'image peut se créer.
+ */
+export function cleDeLaRaisonDuReperage(element: { resume: string } | { chapitres: { resume: string }[] } | null | undefined): "resumeDuChapitre" | "resumeDUnChapitre" | null {
+  if (!element) return null;
+  if ("resume" in element) return element.resume.trim() ? null : "resumeDuChapitre";
+  return element.chapitres.some((c) => c.resume.trim()) ? null : "resumeDUnChapitre";
 }
 
 /**

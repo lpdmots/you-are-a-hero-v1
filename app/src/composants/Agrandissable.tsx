@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Icone } from "./Icone";
@@ -16,6 +17,7 @@ export function Agrandissable({
   fichier?: string;
   className?: string; children: ReactNode;
 }) {
+  const t = useTranslations("composants");
   const [ouverte, setOuverte] = useState(false);
   useEffect(() => {
     if (!ouverte) return;
@@ -30,7 +32,7 @@ export function Agrandissable({
   }, [ouverte]);
   return (
     <>
-      <button type="button" className={`agrandir${className ? ` ${className}` : ""}`} onClick={() => setOuverte(true)} aria-label={`Voir ${nom} en grand`} title="Voir en grand">
+      <button type="button" className={`agrandir${className ? ` ${className}` : ""}`} onClick={() => setOuverte(true)} aria-label={t("agrandir.voir", { nom })} title={t("agrandir.voirTitre")}>
         {children}
       </button>
       {/* Hors de la page, dans le corps : un clic dans l'image agrandie ne coche pas l'étiquette qui l'ouvre */}
@@ -39,10 +41,10 @@ export function Agrandissable({
           {/* eslint-disable-next-line @next/next/no-img-element -- image servie par l'application */}
           <img src={src} alt={nom} />
           {/* Toute image agrandie se télécharge : le petit signe en haut à droite, à côté de la croix */}
-          <a className="agrandie__telecharger" href={src} download={fichier ?? "Image.jpg"} onClick={(ev) => ev.stopPropagation()} aria-label="Télécharger l’image" title="Télécharger">
+          <a className="agrandie__telecharger" href={src} download={fichier ?? t("agrandir.fichier")} onClick={(ev) => ev.stopPropagation()} aria-label={t("agrandir.telecharger")} title={t("agrandir.telechargerTitre")}>
             <Icone nom="telecharger" />
           </a>
-          <button type="button" className="agrandie__fermer" aria-label="Fermer" onClick={() => setOuverte(false)}>
+          <button type="button" className="agrandie__fermer" aria-label={t("fermer")} onClick={() => setOuverte(false)}>
             <Icone nom="fermer" />
           </button>
         </div>,

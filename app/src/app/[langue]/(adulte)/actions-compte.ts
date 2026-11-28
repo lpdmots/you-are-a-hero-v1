@@ -3,6 +3,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { aUnMotDePasse } from "@/serveur/compte";
 import { adresseDuSite, env } from "@/serveur/env";
@@ -10,6 +11,7 @@ import { clientService } from "@/serveur/supabase";
 import { supprimerLeCompte } from "@/serveur/suppression";
 import { lireReglagesIa, type ReglagesIa } from "@/domaine/aides-ia";
 import { estLangue } from "@/langues/langues";
+import { estPapier } from "@/domaine/papier";
 import { enseignantCourant, exigerEnseignant } from "@/serveur/adulte";
 
 /** Le solde d'étoiles du moment, relu à l'ouverture du menu du nom (F14-AC07) ; null pour le porteur. */
@@ -40,6 +42,19 @@ export async function choisirLaLangue(langue: string): Promise<{ ok: boolean }> 
   const { error } = await enseignant.supabase.from("enseignants").update({ langue }).eq("id", enseignant.id);
   if (error) return { ok: false };
   await enseignant.supabase.auth.refreshSession();
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
+
+/**
+ * Le format du papier (F16-AC17), choisi dans « Mon compte » : les feuilles que l'application imprime pour la
+ * classe ; le PDF du livre garde le sien.
+ */
+export async function choisirLePapier(papier: string): Promise<{ ok: boolean }> {
+  const enseignant = await exigerEnseignant();
+  if (!estPapier(papier)) return { ok: false };
+  const { error } = await enseignant.supabase.from("enseignants").update({ papier }).eq("id", enseignant.id);
+  if (error) return { ok: false };
   revalidatePath("/", "layout");
   return { ok: true };
 }
@@ -75,15 +90,16 @@ export async function reglerAidesIa(reglages: Partial<ReglagesIa>): Promise<void
  */
 export async function supprimerMonCompte(adresse: string): Promise<{ ok: false; erreur: string } | void> {
   const enseignant = await exigerEnseignant();
-  if (enseignant.createur) return { ok: false, erreur: "Le compte du porteur ne se supprime pas d’ici." };
+  const t = await getTranslations("compte.erreurs");
+  if (enseignant.createur) return { ok: false, erreur: t("porteur") };
   if (!enseignant.courriel || adresse.trim().toLowerCase() !== enseignant.courriel.toLowerCase()) {
-    return { ok: false, erreur: "Ce n’est pas l’adresse du compte : rien n’est supprimé." };
+    return { ok: false, erreur: t("pasLAdresse") };
   }
   try {
     await supprimerLeCompte(enseignant.id);
   } catch (erreur) {
     console.error(erreur);
-    return { ok: false, erreur: "Le compte n’a pas pu être supprimé. Réessayez, ou écrivez au créateur." };
+    return { ok: false, erreur: t("suppressionRatee") };
   }
   await enseignant.supabase.auth.signOut({ scope: "local" });
   redirect("/entree?compte=supprime");
@@ -98,15 +114,16 @@ export type Reponse = { ok: true } | { ok: false; erreur: string };
  */
 export async function changerAdresse(nouvelle: string): Promise<Reponse> {
   const enseignant = await exigerEnseignant();
+  const t = await getTranslations("compte.erreurs");
   const adresse = nouvelle.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse)) return { ok: false, erreur: "Écrivez une adresse électronique." };
-  if (adresse.toLowerCase() === (enseignant.courriel ?? "").toLowerCase()) return { ok: false, erreur: "C’est déjà votre adresse." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse)) return { ok: false, erreur: t("adresseAEcrire") };
+  if (adresse.toLowerCase() === (enseignant.courriel ?? "").toLowerCase()) return { ok: false, erreur: t("dejaVotreAdresse") };
   const site = adresseDuSite((await headers()).get("host"));
   const { error } = await enseignant.supabase.auth.updateUser({ email: adresse }, { emailRedirectTo: `${site}/entree/confirmer/adresse` });
   if (!error) return { ok: true };
-  if (error.status === 429) return { ok: false, erreur: "Trop de demandes. Attendez quelques minutes." };
-  if (error.code === "email_exists") return { ok: false, erreur: "Cette adresse a déjà un compte." };
-  return { ok: false, erreur: "Le lien n’a pas pu partir. Réessayez." };
+  if (error.status === 429) return { ok: false, erreur: t("tropDeDemandes") };
+  if (error.code === "email_exists") return { ok: false, erreur: t("adresseDejaPrise") };
+  return { ok: false, erreur: t("lienParti") };
 }
 
 /**
@@ -115,13 +132,14 @@ export async function changerAdresse(nouvelle: string): Promise<Reponse> {
  */
 export async function changerMotDePasse(actuel: string, nouveau: string): Promise<Reponse> {
   const enseignant = await exigerEnseignant();
-  if (nouveau.length < 8) return { ok: false, erreur: "Choisissez un mot de passe d’au moins huit caractères." };
+  const t = await getTranslations("compte.erreurs");
+  if (nouveau.length < 8) return { ok: false, erreur: t("huitCaracteres") };
   const { data } = await enseignant.supabase.auth.getUser();
   if (aUnMotDePasse(data.user)) {
-    if (!actuel) return { ok: false, erreur: "Écrivez votre mot de passe actuel." };
+    if (!actuel) return { ok: false, erreur: t("actuelAEcrire") };
     const verification = createClient(env.supabaseUrl, env.clePubliable, { auth: { persistSession: false, autoRefreshToken: false } });
     const { error } = await verification.auth.signInWithPassword({ email: enseignant.courriel ?? "", password: actuel });
-    if (error) return { ok: false, erreur: error.status === 429 ? "Trop d’essais. Attendez quelques minutes." : "Ce n’est pas votre mot de passe actuel." };
+    if (error) return { ok: false, erreur: error.status === 429 ? t("tropDEssais") : t("pasLeMotDePasse") };
     await verification.auth.signOut({ scope: "local" });
   }
   const { error } = await enseignant.supabase.auth.updateUser({ password: nouveau });
@@ -129,8 +147,8 @@ export async function changerMotDePasse(actuel: string, nouveau: string): Promis
     if (!aUnMotDePasse(data.user)) await clientService().auth.admin.updateUserById(enseignant.id, { app_metadata: { mot_de_passe: true } });
     return { ok: true };
   }
-  if (error.code === "same_password") return { ok: false, erreur: "C’est déjà votre mot de passe." };
-  if (error.code === "weak_password") return { ok: false, erreur: "Ce mot de passe n’a pas été accepté. Essayez-en un autre." };
-  if (error.code === "reauthentication_needed") return { ok: false, erreur: "Déconnectez-vous, puis reconnectez-vous avant de changer de mot de passe." };
-  return { ok: false, erreur: "Le mot de passe n’a pas pu changer. Réessayez." };
+  if (error.code === "same_password") return { ok: false, erreur: t("dejaVotreMotDePasse") };
+  if (error.code === "weak_password") return { ok: false, erreur: t("refuse") };
+  if (error.code === "reauthentication_needed") return { ok: false, erreur: t("reconnexion") };
+  return { ok: false, erreur: t("pasChange") };
 }

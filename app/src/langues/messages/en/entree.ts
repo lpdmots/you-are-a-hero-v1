@@ -1,0 +1,58 @@
+import type { Catalogue } from "../fr";
+
+export const entree: Catalogue["entree"] = {
+  connexion: {
+    titre: "Sign in",
+    supprime: "Your account has been deleted, along with everything in it.",
+    versInscription: "To create an account, turn to",
+    versEleves: "If you are a pupil, turn to",
+  },
+  inscription: {
+    titre: "Create an account",
+    versConnexion: "If you already have an account, turn to",
+  },
+  oubli: {
+    titre: "Forgotten password",
+    perime: "This link is no longer valid. Ask for a new one, and open it on this computer.",
+    aide: "Enter your email address: you will receive a link to choose a new password.",
+    versConnexion: "To go back to signing in, turn to",
+  },
+  nouveau: {
+    titre: "New password",
+    aide: "At least eight characters. The old one will stop working.",
+  },
+  formulaire: {
+    adresse: "Email address",
+    motDePasse: "Password",
+    oubli: "Forgotten your password?",
+    entrer: "Sign in",
+    ou: "or",
+    google: "Continue with Google",
+    refusEchec: "Signing in didn’t work. Try again.",
+    refusLien: "This link is no longer valid. If you have already opened it, sign in with your password.",
+    renvoye: "A new email is on its way.",
+    renvoyer: "Resend the email",
+    motDePasseNeuf: "Password, at least eight characters",
+    creer: "Create my account",
+    conditions: "By creating an account, you accept the <conditions>terms of use</conditions> and the <confidentialite>privacy policy</confidentialite>.",
+    envoye: "An email is on its way to <strong>{adresse}</strong>. Open its link to sign in.",
+    rienRecu: "Nothing received? Check your spam folder, then:",
+    oubliEnvoye: "If this address has an account, an email is on its way. Open its link on this computer.",
+    recevoir: "Send me the link",
+    nouveauMotDePasse: "New password",
+    enregistrer: "Save this password",
+  },
+  erreurs: {
+    ecrireTout: "Enter your email address and your password.",
+    tropDEssais: "Too many attempts. Wait a few minutes.",
+    nonConfirmee: "Your address isn’t confirmed yet: open the link in the email you received.",
+    mauvais: "The email address or the password is incorrect.",
+    adresse: "Enter your email address.",
+    huit: "Choose a password of at least eight characters.",
+    refuse: "This password wasn’t accepted. Try another one.",
+    pasCree: "The account couldn’t be created. Try again.",
+    dejaParti: "An email has just been sent. Wait a minute.",
+    lienPerime: "This link is no longer valid. Ask for a new one.",
+    different: "Choose a password that is different from the old one.",
+  },
+};

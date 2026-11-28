@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { Bulle } from "@/composants/Bulle";
@@ -8,6 +9,7 @@ import type { Apercu as DonneesApercu } from "@/serveur/livre/apercu";
 import type { BlocPlace } from "@/serveur/livre/dans-la-page";
 import { candidats, mesuresDuModele, type PassageOrdonne } from "@/domaine/agencement";
 import { abonnerAuMode, garderLeMode, modeGarde, type ModeApercu } from "./modeApercu";
+import { heureEnMots, jourCourt } from "@/langues/formats";
 
 /**
  * L'aperçu du livre (F11.2) : les pages que le Chromium du serveur a composées, affichées telles
@@ -23,6 +25,13 @@ const duJour = (etat: string): string => {
   return etat.replace(`état du ${aujourdhui}, `, "état de ");
 };
 
+/** « 13 novembre, 17 h 50 » : la date d'un PDF, dans la langue de l'écran quand on connaît son heure. */
+export function useDateDuPdf(): (pdf: { etat: string; etatDu?: string }) => string {
+  const t = useTranslations("livre");
+  const langue = useLocale();
+  return (pdf) => (pdf.etatDu ? t("date", { jour: jourCourt(langue, pdf.etatDu), heure: heureEnMots(langue, pdf.etatDu) }) : pdf.etat.replace(/^état du /, ""));
+}
+
 const LARGEUR_MM = 148;
 const HAUTEUR_MM = 210;
 
@@ -35,6 +44,7 @@ export type SourceApercu = { charge: Charge | null; calcul: boolean; erreur: str
  * pendant une saisie, après un court répit, pour ne pas composer à chaque mot.
  */
 export function useApercu(projetId: string, empreinte: string, actif: boolean, onCalcule?: () => void): SourceApercu {
+  const t = useTranslations("livre.apercu");
   const [charge, setCharge] = useState<Charge | null>(null);
   const [calcul, setCalcul] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -62,11 +72,11 @@ export function useApercu(projetId: string, empreinte: string, actif: boolean, o
       });
       onCalcule?.();
     } catch {
-      if (n === demande.current) setErreur("L’aperçu n’a pas pu être calculé.");
+      if (n === demande.current) setErreur(t("rate"));
     } finally {
       if (n === demande.current) setCalcul(false);
     }
-    // onCalcule est relu à chaque appel : il n'entre pas dans les dépendances
+    // onCalcule est relu à chaque appel, et les textes ne changent pas : ils n'entrent pas dans les dépendances
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projetId]);
 
@@ -116,6 +126,15 @@ export function Apercu({
   };
 }) {
   const { charge, calcul, erreur, calculer } = source;
+  const t = useTranslations("livre");
+  const ta = useTranslations("livre.apercu");
+  const langue = useLocale();
+  // « état de 17 h 50 » le jour même, « état du 13 novembre, 17 h 50 » sinon ; un aperçu gardé d'avant les langues n'a que son texte français
+  const etatMontre = (a: DonneesApercu): string => {
+    if (!a.etatDu) return duJour(a.etat);
+    const heure = heureEnMots(langue, a.etatDu);
+    return jourCourt(langue, a.etatDu) === jourCourt(langue, new Date()) ? ta("etatDe", { heure }) : ta("etatDu", { jour: jourCourt(langue, a.etatDu), heure });
+  };
   // Le serveur rend la présentation par défaut ; le navigateur reprend ensuite celle qu'on avait choisie
   const mode = useSyncExternalStore(abonnerAuMode, () => modeGarde(modeParDefaut), () => modeParDefaut);
   const conteneur = useRef<HTMLDivElement>(null);
@@ -160,49 +179,51 @@ export function Apercu({
   const [place, setPlace] = useState<string | null>(null);
 
   return (
-    <section className={`apercu apercu--${mode}${calcul && charge ? " apercu--calcul" : ""}`} aria-label="Aperçu du livre">
+    <section className={`apercu apercu--${mode}${calcul && charge ? " apercu--calcul" : ""}`} aria-label={ta("titre")}>
       {consigne}
       <div className="apercu__barre">
         {barre}
         {peuRemplies ? (
-          <span className="parcours parcours--pages" role="group" aria-label="Pages peu remplies">
+          <span className="parcours parcours--pages" role="group" aria-label={ta("peuRemplies")}>
             <span className="parcours__nom">
               <Icone nom="livre" />
-              Pages peu remplies{" "}
-              <span className="parcours__compte">{!apercu ? "" : !blancs.length ? "aucune" : rangVise !== null ? `${rangVise + 1} / ${blancs.length} · page ${blancs[rangVise].page}` : blancs.length}</span>
+              {ta("peuRemplies")}{" "}
+              <span className="parcours__compte">
+                {!apercu ? "" : !blancs.length ? ta("aucune") : rangVise !== null ? ta("visee", { rang: rangVise + 1, total: blancs.length, page: blancs[rangVise].page }) : blancs.length}
+              </span>
             </span>
-            <button type="button" className="parcours__b" aria-label="Page peu remplie précédente" disabled={!blancs.length} onClick={() => viser(-1)}>
+            <button type="button" className="parcours__b" aria-label={ta("precedente")} disabled={!blancs.length} onClick={() => viser(-1)}>
               <Icone nom="chevron-haut" />
             </button>
-            <button type="button" className="parcours__b" aria-label="Page peu remplie suivante" disabled={!blancs.length} onClick={() => viser(1)}>
+            <button type="button" className="parcours__b" aria-label={ta("suivante")} disabled={!blancs.length} onClick={() => viser(1)}>
               <Icone nom="chevron-bas" />
             </button>
-            <Bulle question="Qu’est-ce qu’une page peu remplie ?">
-              <span>Une page du récit dont plus d’un quart reste blanc. Pour la combler, déplacez un passage ; ce n’est pas un défaut.</span>
+            <Bulle question={ta("peuRemplieQuestion")}>
+              <span>{ta("peuRemplieReponse")}</span>
             </Bulle>
           </span>
         ) : null}
         <span className="apercu__etat" role="status">
-          {calcul ? "Mise à jour…" : erreur ? erreur : apercu ? `${apercu.passages} passage${apercu.passages > 1 ? "s" : ""} · ${apercu.pages} pages · ${duJour(apercu.etat)}` : ""}
+          {calcul ? ta("miseAJour") : erreur ? erreur : apercu ? ta("etat", { n: apercu.passages, pages: apercu.pages, etat: etatMontre(apercu) }) : ""}
           {erreur && !calcul ? (
             <button type="button" className="lien" onClick={() => void calculer()}>
-              Réessayer
+              {t("reessayer")}
             </button>
           ) : null}
         </span>
-        <span className="segments" role="group" aria-label="Présentation de l’aperçu">
+        <span className="segments" role="group" aria-label={ta("presentation")}>
           <button type="button" aria-pressed={mode === "agrandie"} onClick={() => choisirMode("agrandie")}>
-            Page agrandie
+            {ta("agrandie")}
           </button>
           <button type="button" aria-pressed={mode === "double"} onClick={() => choisirMode("double")}>
-            Double page
+            {ta("double")}
           </button>
         </span>
         {blancVise && suggerer && suggestion ? (
-          <section className="suggestion" aria-label={`Page ${blancVise.page}, ${blancVise.mm} mm de blanc`}>
+          <section className="suggestion" aria-label={ta("suggestion", { page: blancVise.page, mm: blancVise.mm })}>
             <p className="suggestion__tete">
-              <b>Page {blancVise.page}</b> · {blancVise.mm} mm de blanc
-              {suggestion.candidats.length ? ` · ${suggestion.candidats.length} passage${suggestion.candidats.length > 1 ? "s peuvent" : " peut"} le combler` : ""}
+              {ta.rich("suggestionTete", { page: blancVise.page, mm: blancVise.mm, b: (m) => <b>{m}</b> })}
+              {suggestion.candidats.length ? ` · ${ta("candidats", { n: suggestion.candidats.length })}` : ""}
             </p>
             {suggestion.candidats.length ? (
               <ul className="suggestion__liste">
@@ -211,9 +232,7 @@ export function Apercu({
                     <span className="suggestion__numero">{c.numero}</span>
                     <span className="suggestion__texte">
                       <b>{suggerer.titres[c.sceneId] || nommer(c.sceneId)}</b>
-                      <small>
-                        {c.h} mm · reste {c.reste} mm
-                      </small>
+                      <small>{ta("mesure", { h: c.h, reste: c.reste })}</small>
                     </span>
                     <button
                       type="button"
@@ -228,19 +247,17 @@ export function Apercu({
                         setPlace(null);
                       }}
                     >
-                      Placer ici
+                      {ta("placerIci")}
                     </button>
                   </li>
                 ))}
               </ul>
             ) : (
               <p className="suggestion__aucun">
-                {suggestion.raison === "dedans"
-                  ? `Ce blanc est dans le ${nommer(blancVise.apres ?? "").split(" · ")[0]} : aucun passage ne peut s’y glisser. Réduisez son image, ou laissez-le.`
-                  : "Aucun passage plus loin dans sa partie ne tient dans ce blanc."}
+                {suggestion.raison === "dedans" ? ta("dedans", { nom: nommer(blancVise.apres ?? "").split(" · ")[0] }) : ta("aucun")}
                 {blancVise.apres ? (
                   <button type="button" className="lien" onClick={() => onPassage(blancVise.apres!)}>
-                    Ouvrir le {nommer(blancVise.apres).split(" · ")[0]}
+                    {ta("ouvrirLe", { nom: nommer(blancVise.apres).split(" · ")[0] })}
                   </button>
                 ) : null}
               </p>
@@ -250,7 +267,7 @@ export function Apercu({
       </div>
       {bandeau}
       <div className="apercu__pages" ref={conteneur}>
-        {!charge ? <p className="apercu__attente">{erreur ?? "Le livre est mis en pages sur le serveur…"}</p> : null}
+        {!charge ? <p className="apercu__attente">{erreur ?? ta("serveur")}</p> : null}
         {charge
           ? etalees.map((etalee) => (
               <div className="apercu__etalee" key={etalee.join("-")}>
@@ -307,6 +324,7 @@ function PageDuLivre({
   onRenvoi: (cible: string, depuis: string) => void;
   nommer: (sceneId: string) => string;
 }) {
+  const ta = useTranslations("livre.apercu");
   const [visible, setVisible] = useState(false);
   const [survol, setSurvol] = useState(false);
   const { boite, toile } = useToile<HTMLDivElement>(doc, rang, visible);
@@ -356,27 +374,27 @@ function PageDuLivre({
       onMouseMove={(ev) => setSurvol(Boolean(sous(ev)))}
       onMouseLeave={() => setSurvol(false)}
     >
-      <canvas ref={toile} aria-label={`Page ${folio}`} role="img" />
+      <canvas ref={toile} aria-label={ta("page", { page: folio })} role="img" />
       {cadre ? <span className="apercu__choisie" style={{ left: pc(cadre.x, LARGEUR_MM), top: pc(cadre.y, HAUTEUR_MM), width: pc(cadre.l, LARGEUR_MM), height: pc(cadre.h, HAUTEUR_MM) }} /> : null}
       {/* Pour le clavier et les lecteurs d'écran : chaque passage de la page s'ouvre aussi par un bouton */}
       <span className="vh">
         {[...new Set(blocs.filter((b) => !b.cible).map((b) => b.scene))].map((s) => (
           <button key={s} type="button" onClick={() => onPassage(s)}>
-            Ouvrir {nommer(s)}
+            {ta("ouvrir", { nom: nommer(s) })}
           </button>
         ))}
         {blocs.filter((b) => b.cible).map((b, i) => (
           <button key={`${b.cible}-${i}`} type="button" onClick={() => onRenvoi(b.cible!, b.scene)}>
-            Depuis {nommer(b.scene).split(" · ")[0]}, aller au {nommer(b.cible!).split(" · ")[0]}
+            {ta("depuis", { de: nommer(b.scene).split(" · ")[0], vers: nommer(b.cible!).split(" · ")[0] })}
           </button>
         ))}
       </span>
       {blanc ? (
         <span className="apercu__blanc" style={{ left: pc(blanc.x, LARGEUR_MM), top: pc(blanc.y, HAUTEUR_MM), width: pc(blanc.l, LARGEUR_MM), height: pc(blanc.h, HAUTEUR_MM) }}>
-          <span>{blanc.mm} mm de blanc</span>
+          <span>{ta("mmDeBlanc", { mm: blanc.mm })}</span>
         </span>
       ) : null}
-      <span className="apercu__folio">p. {folio}</span>
+      <span className="apercu__folio">{ta("folio", { page: folio })}</span>
     </div>
   );
 }
@@ -416,6 +434,7 @@ function useToile<B extends HTMLElement>(doc: PDFDocumentProxy, rang: number, vi
  */
 export function PetiteDoublePage({ source, folio, legende }: { source: SourceApercu; folio: number | null; legende: string }) {
   const { charge, calcul, erreur } = source;
+  const ta = useTranslations("livre.apercu");
   const apercu = charge?.apercu ?? null;
   const etalee = apercu && folio ? (folio % 2 === 0 ? [folio, folio + 1] : [folio - 1, folio]).map((f) => (f >= 1 && f <= apercu.pages ? f : 0)) : null;
   return (
@@ -428,17 +447,18 @@ export function PetiteDoublePage({ source, folio, legende }: { source: SourceApe
           : [0, 1].map((i) => <span key={i} className="petite-double__page petite-double__page--attente" />)}
       </div>
       <figcaption className="petite-double__legende" role="status">
-        {calcul ? "Mise à jour…" : erreur ? erreur : !charge ? "Mise en pages sur le serveur…" : folio ? legende : "Page absente du livre"}
+        {calcul ? ta("miseAJour") : erreur ? erreur : !charge ? ta("serveurCourt") : folio ? legende : ta("absente")}
       </figcaption>
     </figure>
   );
 }
 
 function PetitePage({ doc, rang, folio }: { doc: PDFDocumentProxy; rang: number; folio: number }) {
+  const ta = useTranslations("livre.apercu");
   const { boite, toile } = useToile<HTMLSpanElement>(doc, rang, true);
   return (
     <span ref={boite} className="petite-double__page">
-      <canvas ref={toile} role="img" aria-label={`Page ${folio}`} />
+      <canvas ref={toile} role="img" aria-label={ta("page", { page: folio })} />
     </span>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAidesIa } from "@/composants/AidesIa";
 import type { AutreTexte } from "@/composants/copie/Copie";
@@ -7,7 +8,6 @@ import { Dialogue } from "@/composants/Dialogue";
 import { Icone } from "@/composants/Icone";
 import { Menu } from "@/composants/Menu";
 import { useMessage } from "@/composants/Messages";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { compterMots } from "@/domaine/correction";
 import { sansRien } from "@/domaine/copie";
 import type { ReponseEcriture } from "@/serveur/aides-de-la-scene";
@@ -26,7 +26,6 @@ import { appelerUneAide } from "@/composants/PlusDEtoiles";
 
 const DEFAUT = 150;
 const BORNES = { min: 30, max: 1500 };
-const PAS_ENREGISTRE = "Vos dernières corrections ne sont pas encore enregistrées : réessayez dans un instant.";
 
 type Revue = { version: number; paragraphes: string[]; mots: number; reste: string | null };
 type Phase = null | { sorte: "prevenir" } | { sorte: "demande" } | { sorte: "change" } | ({ sorte: "revue" } & Revue);
@@ -43,6 +42,9 @@ export function useEcriture({
   relire: () => Promise<void>;
   onRemplace: (suite: TexteDeScene) => void;
 }) {
+  const t = useTranslations("scene.ecriture");
+  const ts = useTranslations("scene");
+  const tm = useTranslations("metier");
   const aides = useAidesIa();
   const dire = useMessage();
   const [mots, setMots] = useState(DEFAUT);
@@ -56,7 +58,7 @@ export function useEcriture({
     setPhase({ sorte: "demande" });
     if (!(await avantDePartir())) {
       setPhase(null);
-      return dire({ texte: PAS_ENREGISTRE });
+      return dire({ texte: ts("pasEnregistre") });
     }
     const depuis = version();
     let r: ReponseEcriture;
@@ -66,9 +68,9 @@ export function useEcriture({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ scene: sceneId, version: depuis, mots }),
       });
-      r = reponse.status === 401 ? { ok: false, message: "Connectez-vous de nouveau." } : ((await reponse.json()) as ReponseEcriture);
+      r = reponse.status === 401 ? { ok: false, message: tm("ia.reconnecter") } : ((await reponse.json()) as ReponseEcriture);
     } catch {
-      r = { ok: false, message: MESSAGES_IA.pasDeReponse };
+      r = { ok: false, message: tm("ia.pasDeReponse") };
     }
     if (!r.ok) {
       if (r.change) return setPhase({ sorte: "change" });
@@ -91,15 +93,15 @@ export function useEcriture({
     onRemplace(fait.scene);
     const apres = fait.scene.version;
     dire({
-      texte: fait.eleveRetire ? "Le texte est dans la scène. Vous vous en occupez maintenant." : "Le texte est dans la scène.",
+      texte: fait.eleveRetire ? t("aVous") : t("dansLaScene"),
       annuler: () =>
         void (async () => {
-          if (!(await avantDePartir())) return dire({ texte: "Le texte a changé entre-temps : rien n’a été annulé." });
+          if (!(await avantDePartir())) return dire({ texte: ts("changeEntreTemps") });
           const defait = await annulerLEcriture(sceneId, apres, fait.avant.length ? fait.avant : [{ type: "p", id: crypto.randomUUID(), children: [{ text: "" }] }], fait.eleveRetire);
           if (!defait.ok) return dire({ texte: defait.message });
           onRemplace(defait.scene);
           // « Le reste » : les choix, les actions de jeu, les images que la scène portait déjà
-          dire({ texte: sansRien(fait.avant) ? "La scène est de nouveau vide." : "Le texte écrit est retiré ; le reste de la scène est inchangé." });
+          dire({ texte: sansRien(fait.avant) ? t("vide") : t("retire") });
         })(),
     });
   };
@@ -113,27 +115,27 @@ export function useEcriture({
       <button
         type="button"
         className="outil outil--texte outil--ia"
-        title="Demander à l’IA d’écrire la scène, d’après sa consigne s’il y en a une"
+        title={t("demander")}
         disabled={demande}
         aria-busy={demande}
         onClick={() => void ecrire()}
       >
         <Icone nom="ia" />
-        {demande ? "Écriture…" : "Écrire"}
+        {demande ? t("enCours") : t("ecrire")}
       </button>
       <Menu
         fixe
-        libelle={`Longueur : environ ${mots} mots`}
+        libelle={t("longueur", { mots: String(mots) })}
         bouton={
           <span>
-            ≈ {mots} mots
+            {ts("environMots", { mots: String(mots) })}
             <Icone nom="chevron-bas" />
           </span>
         }
       >
         {(fermer) => (
           <label className="corriger__mots corriger__mots--seul">
-            Environ
+            {t("environ")}
             <input
               type="number"
               inputMode="numeric"
@@ -141,7 +143,7 @@ export function useEcriture({
               max={BORNES.max}
               step={10}
               value={saisie}
-              aria-label="Nombre de mots approximatif"
+              aria-label={ts("nombreDeMots")}
               onChange={(ev) => {
                 setSaisie(ev.target.value);
                 const n = Number(ev.target.value);
@@ -154,7 +156,7 @@ export function useEcriture({
                 }
               }}
             />
-            mots
+            {t("motsUnite")}
           </label>
         )}
       </Menu>
@@ -165,7 +167,7 @@ export function useEcriture({
     phase?.sorte === "change" ? (
       <div className="note note--attend" role="status">
         <Icone nom="horloge" />
-        <p>Le texte a changé depuis la demande. Redemander ?</p>
+        <p>{tm("ia.texteChange")}</p>
         <span className="note__cmd">
           <button
             type="button"
@@ -179,10 +181,10 @@ export function useEcriture({
             }
           >
             <Icone nom="ia" />
-            Redemander
+            {ts("redemander")}
           </button>
           <button type="button" className="lien" onClick={() => setPhase(null)}>
-            Laisser
+            {ts("laisser")}
           </button>
         </span>
       </div>
@@ -191,18 +193,18 @@ export function useEcriture({
   const prevenir =
     phase?.sorte === "prevenir" && eleve ? (
       <Dialogue
-        titre={`${eleve} s’occupe de cette scène`}
+        titre={t("sOccupe", { eleve })}
         onFermer={() => setPhase(null)}
         boutons={
           <button type="button" className="btn btn--primaire" onClick={() => void ecrire(true)}>
             <Icone nom="ia" />
-            Écrire quand même
+            {t("quandMeme")}
           </button>
         }
       >
         <ul className="dialogue__faits">
-          <li>Si vous gardez le texte écrit par l’IA, la scène vous sera attribuée.</li>
-          <li>{eleve} ne l’écrira plus.</li>
+          <li>{t("attribuee")}</li>
+          <li>{t("nEcriraPlus", { eleve })}</li>
         </ul>
       </Dialogue>
     ) : null;
@@ -214,11 +216,11 @@ export function useEcriture({
       barre: (
         <span className="copie__lecture corr-tete">
           <Icone nom="ia" />
-          Texte proposé · environ {revue.mots} mots
+          {t("propose", { mots: String(revue.mots) })}
         </span>
       ),
       corps: (
-        <div className="copie__texte copie__texte--lu corr-ecrit" aria-label="Texte proposé, modifiable">
+        <div className="copie__texte copie__texte--lu corr-ecrit" aria-label={t("modifiable")}>
           {revue.paragraphes.map((p, i) => (
             <Champ
               key={i}
@@ -232,17 +234,17 @@ export function useEcriture({
       pied: (
         <>
           <p className="corr-compte">
-            {ecrits} mots.
-            <span> La proposition se modifie sur place.{eleve ? ` En la gardant, vous vous occupez de la scène à la place de ${eleve}.` : ""}</span>
+            {t("ecrits", { mots: String(ecrits) })}
+            <span> {ts("seModifie")}{eleve ? ` ${t("aLaPlace", { eleve })}` : ""}</span>
             {revue.reste ? <span className="corr-reste"> {revue.reste}</span> : null}
           </p>
           <span className="corr-cmd">
             <button type="button" className="btn" disabled={occupe} onClick={() => setPhase(null)}>
-              Laisser
+              {ts("laisser")}
             </button>
             <button type="button" className="btn btn--primaire" disabled={occupe || revue.paragraphes.every((p) => !p.trim())} onClick={() => void mettre(revue)}>
               <Icone nom="coche" />
-              Mettre ce texte dans la scène
+              {ts("mettreDansLaScene")}
             </button>
           </span>
         </>

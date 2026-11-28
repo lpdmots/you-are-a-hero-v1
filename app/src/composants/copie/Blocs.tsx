@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { PlateElement, useSelected, type PlateElementProps } from "platejs/react";
 import { Fragment, type ReactNode } from "react";
 import { Icone } from "@/composants/Icone";
@@ -20,16 +21,18 @@ import { LIBELLE_EXEMPLE, nomDeDestination } from "./FicheChoix";
 
 /** Le numéro que montre un renvoi, ou un vide visible comme tel (F05-AC17). */
 function Numero({ cible, livre }: { cible: string | null; livre: Livre }) {
+  const t = useTranslations("copie.blocs");
   const n = cible ? livre.numeros[cible] : undefined;
   return n ? (
     <span className="renvoi-copie">{n}</span>
   ) : (
-    <span className="renvoi-copie renvoi-copie--vide" role="img" aria-label="numéro à venir" />
+    <span className="renvoi-copie renvoi-copie--vide" role="img" aria-label={t("numeroAVenir")} />
   );
 }
 
 /** Le repère de destination, hors du récit et jamais imprimé : « S018 Clairière », ou le lieu seul pour un élève (F05-AC42). */
 function Destinations({ bloc, livre, pourEleve }: { bloc: Choix; livre: Livre; pourEleve: boolean }) {
+  const t = useTranslations("copie.blocs");
   return (
     <span className="copie__dest" contentEditable={false}>
       {renvoisDe(bloc).map((r) => {
@@ -39,12 +42,12 @@ function Destinations({ bloc, livre, pourEleve }: { bloc: Choix; livre: Livre; p
             {r.cible === null ? (
               <span className="copie__dest-vide">
                 <span className="point-regarder" aria-hidden="true" />
-                Sans destination
+                {t("sansDestination")}
               </span>
             ) : (
               <>
                 <Icone nom="fleche" />
-                {scene ? nomDeDestination(scene, pourEleve) : `autre chapitre${livre.ailleurs[r.cible] ? ` · ${livre.ailleurs[r.cible]}` : ""}`}
+                {scene ? nomDeDestination(scene, pourEleve) : livre.ailleurs[r.cible] ? t("autreChapitreNomme", { nomChapitre: livre.ailleurs[r.cible] }) : t("autreChapitre")}
               </>
             )}
           </span>
@@ -71,6 +74,7 @@ export function Phrase({ bloc, livre, formule }: { bloc: Choix; livre: Livre; fo
  * n'est saisi. Elle n'est pas dans le texte : rien d'elle ne s'enregistre.
  */
 function ChoixEnAttente({ remplace }: { remplace: boolean }) {
+  const t = useTranslations("copie.blocs");
   const { livre, apercu } = useCopie();
   if (!apercu) return null;
   const MARQUE = "\u0001";
@@ -86,7 +90,7 @@ function ChoixEnAttente({ remplace }: { remplace: boolean }) {
         <span className="renvoi-copie renvoi-copie--attendu">…</span>
         {apres}
       </span>
-      <span className="choix-attendu__mot">Nouveau choix</span>
+      <span className="choix-attendu__mot">{t("nouveauChoix")}</span>
     </span>
   );
 }
@@ -97,13 +101,14 @@ function ChoixEnAttente({ remplace }: { remplace: boolean }) {
  * elle n'est pas dans le texte.
  */
 function ActionEnAttente({ remplace }: { remplace: boolean }) {
+  const t = useTranslations("copie");
   const { formuleVue } = useCopie();
   return (
     <span className={`action-attendue${formuleVue.texte ? "" : " action-attendue--vide"}${remplace ? " action-attendue--remplace" : ""}`} contentEditable={false} aria-hidden="true">
-      <span className="action-attendue__mot">Nouvelle action de jeu</span>
+      <span className="action-attendue__mot">{t("blocs.nouvelleAction")}</span>
       <span className="action-jeu__cadre">
         <Icone nom={formuleVue.signe} />
-        <span className="action-jeu__texte">{formuleVue.texte || "Ce que le lecteur fait sur sa feuille d’aventure"}</span>
+        <span className="action-jeu__texte">{formuleVue.texte || t("commandes.actionAide")}</span>
       </span>
     </span>
   );
@@ -161,14 +166,15 @@ export const lettresLues = (l: Lettres | ImageLigne | { text: string }, i: numbe
  * premier bloc, ou entre deux blocs fermés (F06.1).
  */
 function Plus({ bloc }: { bloc: string }) {
+  const t = useTranslations("copie.blocs");
   const c = useCopie();
   return (
     <button
       type="button"
       className="plus-avant"
       contentEditable={false}
-      title="Écrire au-dessus"
-      aria-label="Écrire un paragraphe au-dessus"
+      title={t("ecrireAuDessus")}
+      aria-label={t("paragrapheAuDessus")}
       onMouseDown={(ev) => ev.preventDefault()}
       onClick={(ev) => {
         // Le clic ne remonte pas à l'éditeur, qui reposerait sa sélection sur le bloc fermé
@@ -182,7 +188,10 @@ function Plus({ bloc }: { bloc: string }) {
 }
 
 /** « Préparé par M. Dupont », ou « ton enseignant(e) » tant qu'aucun nom n'est affiché (F01-AC13). */
-const preparePar = (enseignant: string | null): string => `Préparé par ${enseignant ?? "ton enseignant(e)"}`;
+function usePreparePar(): (enseignant: string | null) => string {
+  const t = useTranslations("copie.blocs");
+  return (enseignant) => (enseignant ? t("preparePar", { nom: enseignant }) : t("prepareParEnseignant"));
+}
 
 /**
  * Paragraphe de récit. Protégé par l'enseignant, il garde pour lui son crochet et son
@@ -190,6 +199,8 @@ const preparePar = (enseignant: string | null): string => `Préparé par ${ensei
  * comme un tout, autour duquel il écrit (F06-AC50, AC51).
  */
 export function Paragraphe(props: PlateElementProps) {
+  const t = useTranslations("copie.blocs");
+  const preparePar = usePreparePar();
   const bloc = props.element as unknown as ParagrapheDeRecit;
   const { c, attributs, pose, attente } = useBloc(bloc.id);
   const selectionne = useSelected();
@@ -204,7 +215,7 @@ export function Paragraphe(props: PlateElementProps) {
   if (!estReserve(bloc, c.droits)) {
     return (
       <PlateElement {...props} as="p" className={`est-protege${pose}`} attributes={{ ...props.attributes, ...attributs }}>
-        <span className="marge marge--crochet" contentEditable={false} title="Paragraphe protégé : les élèves écrivent autour">
+        <span className="marge marge--crochet" contentEditable={false} title={t("paragrapheProtege")}>
           <Icone nom="cadenas" />
         </span>
         {props.children}
@@ -242,6 +253,8 @@ export function Paragraphe(props: PlateElementProps) {
  * c'est un bloc préparé, pris comme un tout (F04-AC25).
  */
 export function ActionDeJeu(props: PlateElementProps) {
+  const t = useTranslations("copie.blocs");
+  const preparePar = usePreparePar();
   const bloc = props.element as unknown as Action;
   const { c, attributs, pose, attente } = useBloc(bloc.id);
   const selectionne = useSelected();
@@ -256,9 +269,9 @@ export function ActionDeJeu(props: PlateElementProps) {
         attributes={{ ...props.attributes, ...attributs, "data-ferme": "" } as never}
       >
         <Plus bloc={bloc.id} />
-        <span className="marge" contentEditable={false} title={bloc.protege ? preparePar(c.enseignant) : "Action de jeu préparée : tu écris autour"}>
+        <span className="marge" contentEditable={false} title={bloc.protege ? preparePar(c.enseignant) : t("actionPreparee")}>
           <Icone nom="cadenas" />
-          <span className="vh">{bloc.protege ? preparePar(c.enseignant) : "Action de jeu préparée : tu écris autour"}</span>
+          <span className="vh">{bloc.protege ? preparePar(c.enseignant) : t("actionPreparee")}</span>
         </span>
         <span className="action-jeu__cadre" contentEditable={false}>
           <Icone nom={signeDe(bloc)} />
@@ -289,20 +302,20 @@ export function ActionDeJeu(props: PlateElementProps) {
         <button
           type="button"
           className="prise prise--bloc"
-          title="Tirer pour déplacer"
-          aria-label="Déplacer cette action de jeu"
-          aria-roledescription="élément à déplacer"
+          title={t("tirer")}
+          aria-label={t("deplacerAction")}
+          aria-roledescription={t("aDeplacer")}
           onPointerDown={(ev) => c.commencerATirer(bloc.id, ev)}
         >
           <Icone nom="prise" />
         </button>
       </span>
       <span className="action-jeu__legende" contentEditable={false}>
-        Action de jeu
+        {t("actionDeJeu")}
         {bloc.protege ? (
           <span className="action-jeu__protegee">
             <Icone nom="cadenas" />
-            protégée
+            {t("protegee")}
           </span>
         ) : null}
       </span>
@@ -317,11 +330,11 @@ export function ActionDeJeu(props: PlateElementProps) {
           {/* Le signe devant l'action : le crayon par défaut, un autre d'un clic */}
           <Signes valeur={signeDe(bloc)} gardeLeCurseur onChange={(signe) => c.reglerSigne(bloc.id, signe)} />
           <button type="button" className="btn btn--petit" aria-expanded={ouvert} onMouseDown={(ev) => ev.preventDefault()} onClick={(ev) => { ev.stopPropagation(); c.ouvrirFormules(bloc.id); }}>
-            Formules…
+            {t("formules")}
           </button>
           <button type="button" className="btn btn--petit" onMouseDown={(ev) => ev.preventDefault()} onClick={(ev) => { ev.stopPropagation(); c.supprimerBloc(bloc.id); }}>
             <Icone nom="corbeille" />
-            Supprimer
+            {t("supprimer")}
           </button>
         </span>
       ) : null}
@@ -335,6 +348,7 @@ export function ActionDeJeu(props: PlateElementProps) {
  * par son repère ; pour un élève, quel que soit son profil, c'est un bloc préparé (F10-AC28).
  */
 export function ImageEnBloc(props: PlateElementProps) {
+  const t = useTranslations("copie.blocs");
   const bloc = props.element as unknown as ImageBloc;
   const { c, attributs, pose, attente } = useBloc(bloc.id);
   const selectionne = useSelected();
@@ -357,9 +371,9 @@ export function ImageEnBloc(props: PlateElementProps) {
           <button
             type="button"
             className="prise prise--bloc"
-            title="Tirer pour déplacer"
-            aria-label="Déplacer cette image"
-            aria-roledescription="élément à déplacer"
+            title={t("tirer")}
+            aria-label={t("deplacerImage")}
+            aria-roledescription={t("aDeplacer")}
             onPointerDown={(ev) => c.commencerATirer(bloc.id, ev)}
           >
             <Icone nom="prise" />
@@ -370,11 +384,11 @@ export function ImageEnBloc(props: PlateElementProps) {
         className="image-bloc__corps"
         contentEditable={false}
         role={reserve ? undefined : "button"}
-        aria-label={reserve ? undefined : "Régler cette image"}
+        aria-label={reserve ? undefined : t("reglerImage")}
         onClick={reserve ? undefined : () => c.ouvrirImage(bloc.id)}
       >
         <Figure bloc={bloc} />
-        {bloc.page ? <span className="repere image-bloc__page">pleine page dans le livre</span> : null}
+        {bloc.page ? <span className="repere image-bloc__page">{t("pleinePage")}</span> : null}
       </span>
       {props.children}
       {attente}
@@ -384,13 +398,14 @@ export function ImageEnBloc(props: PlateElementProps) {
 
 /** Image sur la ligne : un élément d'un seul bloc, à la hauteur du texte ; l'adulte l'active pour dire ce qu'elle montre. */
 export function ImageSurLaLigne(props: PlateElementProps) {
+  const t = useTranslations("copie.blocs");
   const c = useCopie();
   const image = props.element as unknown as ImageLigne;
   const selectionne = useSelected();
   const adulte = c.droits.role === "adulte";
   return (
     <PlateElement {...props} as="span" className={`symbole-en-ligne${selectionne ? " est-choisi" : ""}`} attributes={{ ...props.attributes, contentEditable: false }}>
-      <span role={adulte ? "button" : undefined} aria-label={adulte ? `Régler l’image ${image.alt ?? "sur la ligne"}` : undefined} onClick={adulte ? () => c.ouvrirSymbole(image.id) : undefined}>
+      <span role={adulte ? "button" : undefined} aria-label={adulte ? ((image.alt ?? null) !== null ? t("reglerSymbole", { alt: image.alt ?? "" }) : t("reglerSymboleSansNom")) : undefined} onClick={adulte ? () => c.ouvrirSymbole(image.id) : undefined}>
         <Symbole image={image.image} alt={image.alt} />
       </span>
       {props.children}
@@ -400,6 +415,7 @@ export function ImageSurLaLigne(props: PlateElementProps) {
 
 /** Note de l'enseignant : un paragraphe à part, sur papier grisé, que l'adulte seul lit (F05.2). */
 export function NoteDeLEnseignant(props: PlateElementProps) {
+  const t = useTranslations("copie.blocs");
   const bloc = props.element as unknown as Note;
   const { c, attributs, pose, attente } = useBloc(bloc.id);
   const tire = c.tire?.bloc === bloc.id;
@@ -409,16 +425,16 @@ export function NoteDeLEnseignant(props: PlateElementProps) {
         <button
           type="button"
           className="prise prise--bloc"
-          title="Tirer pour déplacer"
-          aria-label="Déplacer cette note"
-          aria-roledescription="élément à déplacer"
+          title={t("tirer")}
+          aria-label={t("deplacerNote")}
+          aria-roledescription={t("aDeplacer")}
           onPointerDown={(ev) => c.commencerATirer(bloc.id, ev)}
         >
           <Icone nom="prise" />
         </button>
       </span>
       <span className="note-prof__legende" contentEditable={false}>
-        Note · pour vous seul, jamais imprimée
+        {t("note")}
       </span>
       <span className="note-prof__texte">{props.children}</span>
       {attente}
@@ -431,6 +447,7 @@ export function NoteDeLEnseignant(props: PlateElementProps) {
  * régler dans le panneau, où sa phrase s'écrit ; elle se lit ici telle que le livre l'imprimera.
  */
 export function PhraseDeChoix(props: PlateElementProps) {
+  const t = useTranslations("copie.blocs");
   const bloc = props.element as unknown as Choix;
   const { c, attributs, pose, attente } = useBloc(bloc.id);
   const selectionne = useSelected();
@@ -447,17 +464,17 @@ export function PhraseDeChoix(props: PlateElementProps) {
       <Plus bloc={bloc.id} />
       <span className="marge" contentEditable={false}>
         {reserve ? (
-          <span title="Choix préparé : tu écris autour">
+          <span title={t("choixPrepare")}>
             <Icone nom="cadenas" />
-            <span className="vh">Choix préparé : tu écris autour</span>
+            <span className="vh">{t("choixPrepare")}</span>
           </span>
         ) : (
           <button
             type="button"
             className="prise prise--bloc"
-            title="Tirer pour déplacer"
-            aria-label="Déplacer cette phrase de choix"
-            aria-roledescription="élément à déplacer"
+            title={t("tirer")}
+            aria-label={t("deplacerChoix")}
+            aria-roledescription={t("aDeplacer")}
             onPointerDown={(ev) => c.commencerATirer(bloc.id, ev)}
           >
             <Icone nom="prise" />
@@ -468,7 +485,7 @@ export function PhraseDeChoix(props: PlateElementProps) {
         className="phrase-choix__corps"
         contentEditable={false}
         role={reserve ? undefined : "button"}
-        aria-label={reserve ? undefined : "Régler ce choix"}
+        aria-label={reserve ? undefined : t("reglerChoix")}
         onClick={reserve ? undefined : () => c.ouvrir(bloc.id)}
       >
         <Phrase bloc={bloc} livre={c.livre} formule={c.livre.formule} />
@@ -499,18 +516,13 @@ export function RenvoiEnLigne(props: PlateElementProps) {
  * titre ni référence (F05-AC37).
  */
 export function RepereDeLiaison({ liaison, livre, pourEleve }: { liaison: Liaison; livre: Livre; pourEleve: boolean }) {
+  const t = useTranslations("copie.blocs");
   const numero = liaison.cible ? livre.numeros[liaison.cible] : undefined;
   if (pourEleve) {
     return (
       <span className="lien-cache__mots">
         <Icone nom="cle" />
-        {numero ? (
-          <>
-            Ton énigme doit conduire au numéro <b className="lien-cache__n">{numero}</b>
-          </>
-        ) : (
-          "Ton énigme doit conduire à un passage qui n’a pas encore de numéro."
-        )}
+        {numero ? t.rich("enigme", { numero: String(numero), b: (m) => <b className="lien-cache__n">{m}</b> }) : t("enigmeSansNumero")}
       </span>
     );
   }
@@ -518,18 +530,18 @@ export function RepereDeLiaison({ liaison, livre, pourEleve }: { liaison: Liaiso
   return (
     <span className="lien-cache__mots">
       <Icone nom="cle" />
-      <b>Lien caché</b>
+      <b>{t("lienCache")}</b>
       {scene ? (
         <span>
           <Icone nom="fleche" />
           {nomDeDestination(scene, false)}
         </span>
       ) : (
-        <span className="copie__dest-vide">{liaison.cible ? "scène supprimée" : "Sans destination"}</span>
+        <span className="copie__dest-vide">{liaison.cible ? t("sceneSupprimee") : t("sansDestination")}</span>
       )}
       {numero ? (
         <span className="repere">
-          {liaison.cible === livre.depart ? "n° 1 · départ du livre" : liaison.cible && livre.fixes[liaison.cible] ? `n° ${numero} fixé` : `n° ${numero}, non fixé`}
+          {liaison.cible === livre.depart ? t("numeroDepart") : liaison.cible && livre.fixes[liaison.cible] ? t("numeroFixe", { numero: String(numero) }) : t("numeroNonFixe", { numero: String(numero) })}
         </span>
       ) : null}
     </span>
@@ -548,11 +560,12 @@ export function TexteLu({
   paragraphe?: (bloc: ParagrapheDeRecit) => ReactNode | null;
   className?: string;
 }) {
+  const t = useTranslations("copie.blocs");
   return (
     <div className={`copie__texte copie__texte--lu${className ? ` ${className}` : ""}`} aria-label={libelle} lang="fr">
       {/* Un texte qui n'a que des choix se lit avec ses choix : « vide » s'entend ici de rien du tout */}
       {sansRien(texte) ? (
-        <p className="copie__vide">Ce texte est vide.</p>
+        <p className="copie__vide">{t("texteVide")}</p>
       ) : (
         texte.map((bloc) =>
           bloc.type === "liaison" ? (
@@ -572,7 +585,7 @@ export function TexteLu({
             </div>
           ) : bloc.type === "note" ? (
             <div key={bloc.id} className="note-prof">
-              <span className="note-prof__legende">Note · pour vous seul, jamais imprimée</span>
+              <span className="note-prof__legende">{t("note")}</span>
               <span className="note-prof__texte">{bloc.children.map(lettresLues)}</span>
             </div>
           ) : bloc.type === "choix" ? (

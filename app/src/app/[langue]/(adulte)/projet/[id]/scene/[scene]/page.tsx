@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { nomScene, scenesDe } from "@/domaine/recit";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { ColonneDuProjet } from "../../_commun/EnteteProjet";
@@ -30,7 +31,7 @@ async function lire({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const lu = await lire(props);
-  return { title: lu ? `${nomScene(lu.scene)} — ${lu.projet.titre}` : "Scène" };
+  return { title: lu ? `${nomScene(lu.scene)} — ${lu.projet.titre}` : (await getTranslations("scene"))("titrePage") };
 }
 
 /** La page d'une scène : son titre, sa consigne, ses repères et son texte (F04, F08). */

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useId, useState, useTransition, type FormEvent } from "react";
 import { changerAdresse, changerMotDePasse } from "@/app/[langue]/(adulte)/actions-compte";
@@ -12,6 +13,7 @@ import styles from "./compte.module.css";
  * modification à la fois.
  */
 export function Connexion({ courriel, motDePasse, adresseEnAttente }: { courriel: string | null; motDePasse: boolean; adresseEnAttente: string | null }) {
+  const t = useTranslations("compte.connexion");
   const id = useId();
   const routeur = useRouter();
   const [ouvert, setOuvert] = useState<"adresse" | "mot-de-passe" | null>(null);
@@ -52,14 +54,14 @@ export function Connexion({ courriel, motDePasse, adresseEnAttente }: { courriel
 
   return (
     <section className={styles.bloc} aria-labelledby={`${id}-connexion`}>
-      <h2 id={`${id}-connexion`}>Connexion</h2>
+      <h2 id={`${id}-connexion`}>{t("titre")}</h2>
       <div className={styles.lignes}>
         <div className={styles.ligne}>
-          <span className={styles.nomReglage}>Adresse électronique</span>
+          <span className={styles.nomReglage}>{t("adresse")}</span>
           {ouvert === "adresse" ? (
             <form className={styles.formulaire} onSubmit={envoyerAdresse}>
               <label className={styles.champLegende}>
-                <span>Nouvelle adresse</span>
+                <span>{t("nouvelleAdresse")}</span>
                 <input className="pchamp" name="adresse" type="email" autoComplete="email" required autoFocus />
               </label>
               {erreur ? (
@@ -69,23 +71,22 @@ export function Connexion({ courriel, motDePasse, adresseEnAttente }: { courriel
               ) : null}
               <div className={styles.boutons}>
                 <button type="submit" className="btn btn--primaire" disabled={envoi} aria-busy={envoi || undefined}>
-                  Envoyer le lien
+                  {t("envoyerLeLien")}
                 </button>
                 <button type="button" className="lien" onClick={() => ouvrir(null)}>
-                  Annuler
+                  {t("annuler")}
                 </button>
               </div>
             </form>
           ) : (
             <div className={styles.commande}>
               <span className={styles.valeur}>{courriel}</span>
-              <button type="button" className="btn btn--petit" onClick={() => ouvrir("adresse")} aria-label="Changer d’adresse">
-                Changer
+              <button type="button" className="btn btn--petit" onClick={() => ouvrir("adresse")} aria-label={t("changerAdresse")}>
+                {t("changer")}
               </button>
               {enAttente ? (
                 <p className={styles.attenteAdresse} role="status">
-                  Un lien de confirmation est parti vers {enAttente}. Ouvrez-le. Si un courriel arrive aussi à votre adresse actuelle,
-                  ouvrez également son lien. D’ici là, vous entrez avec votre adresse actuelle.
+                  {t("attente", { adresse: enAttente })}
                 </p>
               ) : null}
             </div>
@@ -93,24 +94,24 @@ export function Connexion({ courriel, motDePasse, adresseEnAttente }: { courriel
         </div>
 
         <div className={styles.ligne}>
-          <span className={styles.nomReglage}>Mot de passe</span>
+          <span className={styles.nomReglage}>{t("motDePasse")}</span>
           {ouvert === "mot-de-passe" ? (
             <form className={styles.formulaire} onSubmit={envoyerMotDePasse}>
               {motDePasse ? (
                 <label className={styles.champLegende}>
-                  <span>Mot de passe actuel</span>
+                  <span>{t("actuel")}</span>
                   <input className="pchamp" name="actuel" type="password" autoComplete="current-password" required autoFocus />
                 </label>
               ) : null}
               <label className={styles.champLegende}>
-                <span>{motDePasse ? "Nouveau mot de passe" : "Mot de passe"}</span>
+                <span>{motDePasse ? t("nouveau") : t("motDePasse")}</span>
                 <input
                   className="pchamp"
                   name="nouveau"
                   type="password"
                   autoComplete="new-password"
                   minLength={8}
-                  placeholder="Huit caractères au moins"
+                  placeholder={t("huit")}
                   required
                   autoFocus={!motDePasse}
                 />
@@ -122,28 +123,28 @@ export function Connexion({ courriel, motDePasse, adresseEnAttente }: { courriel
               ) : null}
               <div className={styles.boutons}>
                 <button type="submit" className="btn btn--primaire" disabled={envoi} aria-busy={envoi || undefined}>
-                  Enregistrer
+                  {t("enregistrer")}
                 </button>
                 <button type="button" className="lien" onClick={() => ouvrir(null)}>
-                  Annuler
+                  {t("annuler")}
                 </button>
               </div>
             </form>
           ) : (
             <div className={styles.commande}>
-              <span className={styles.valeur}>{motDePasse ? "••••••••" : "Aucun : vous entrez avec Google"}</span>
+              <span className={styles.valeur}>{motDePasse ? "••••••••" : t("aucun")}</span>
               <button
                 type="button"
                 className="btn btn--petit"
                 onClick={() => ouvrir("mot-de-passe")}
-                aria-label={motDePasse ? "Changer de mot de passe" : "Choisir un mot de passe"}
+                aria-label={motDePasse ? t("changerMotDePasse") : t("choisirMotDePasse")}
               >
-                {motDePasse ? "Changer" : "Choisir un mot de passe"}
+                {motDePasse ? t("changer") : t("choisirMotDePasse")}
               </button>
               {change ? (
                 <span className={`${styles.etat} ${styles.fait}`} role="status">
                   <Icone nom="coche" />
-                  Mot de passe enregistré
+                  {t("enregistreMotDePasse")}
                 </span>
               ) : null}
             </div>

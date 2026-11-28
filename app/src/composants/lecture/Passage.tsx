@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { createContext, useContext, useState, type ReactNode } from "react";
 import { Icone } from "@/composants/Icone";
 import type { ObjetANoter } from "@/domaine/inventaire";
@@ -43,7 +44,8 @@ export function Mots({ mots }: { mots: MotLu[] }) {
 
 /** Ce qu'un renvoi sans suite lisible dit à la place de son numéro (F09-AC17). */
 function Manque({ cible, pourEleve }: { cible: CibleLue; pourEleve: boolean }) {
-  const mot = pourEleve ? "pas encore de suite" : cible.sorte === "supprimee" ? "scène supprimée" : "à relier";
+  const t = useTranslations("lecture.passage");
+  const mot = pourEleve ? t("pasEncoreDeSuite") : cible.sorte === "supprimee" ? t("sceneSupprimee") : t("aRelier");
   return (
     <span className="lu-manque">
       <Icone nom="horloge" />
@@ -52,12 +54,15 @@ function Manque({ cible, pourEleve }: { cible: CibleLue; pourEleve: boolean }) {
   );
 }
 
-const DejaLu = () => (
-  <span className="lu-deja">
-    <Icone nom="coche" />
-    déjà lu
-  </span>
-);
+function DejaLu() {
+  const t = useTranslations("lecture.passage");
+  return (
+    <span className="lu-deja">
+      <Icone nom="coche" />
+      {t("dejaLu")}
+    </span>
+  );
+}
 
 type Renvoi = Extract<MorceauDeChoix, { renvoi: string }>;
 const activable = (c: CibleLue) => c.sorte === "passage" || c.sorte === "ailleurs";
@@ -71,6 +76,7 @@ function PhraseDeChoix({
 }: {
   bloc: Extract<BlocLu, { type: "choix" }>; deja: ReadonlySet<string>; pourEleve: boolean; onSuivre: (renvoi: Renvoi) => void;
 }) {
+  const t = useTranslations("lecture.passage");
   const seul = seulRenvoi(bloc);
   const morceau = (m: MorceauDeChoix, i: number, dedans: boolean) => {
     if ("texte" in m) return <span key={i}>{m.texte}</span>;
@@ -78,9 +84,9 @@ function PhraseDeChoix({
     if (!activable(m.cible)) return <Manque key={i} cible={m.cible} pourEleve={pourEleve} />;
     if (dedans) return <b key={i}>{m.numero}</b>;
     return (
-      <button key={i} type="button" className="lu-numero" onClick={() => onSuivre(m)} aria-label={`Aller au ${m.numero}`}>
+      <button key={i} type="button" className="lu-numero" onClick={() => onSuivre(m)} aria-label={t("allerAu", { numero: m.numero })}>
         {m.numero}
-        {deja.has(m.renvoi) ? <span className="vh"> (déjà lu)</span> : null}
+        {deja.has(m.renvoi) ? <span className="vh"> {t("dejaLuEntre")}</span> : null}
       </button>
     );
   };
@@ -112,6 +118,7 @@ function PhraseDeChoix({
  * seul lit le numéro (F09-AC19).
  */
 function Enigme({ passage, pourEleve, onSuivre, passer }: { passage: PassageLu; pourEleve: boolean; onSuivre: (e: EnigmeLue) => void; passer: boolean }) {
+  const t = useTranslations("lecture.passage");
   const [saisie, setSaisie] = useState("");
   const [faux, setFaux] = useState(false);
   // En ligne, l'énigme ne se passe pas : l'issue d'un échec relève de l'auteur (F12.1)
@@ -128,11 +135,11 @@ function Enigme({ passage, pourEleve, onSuivre, passer }: { passage: PassageLu; 
     >
       <p className="lu-enigme__titre">
         <Icone nom="cle" />
-        Énigme
+        {t("enigme")}
       </p>
       <div className="lu-enigme__saisie">
         <label className="vh" htmlFor={`enigme-${passage.id}`}>
-          Numéro trouvé
+          {t("numeroTrouve")}
         </label>
         <input
           id={`enigme-${passage.id}`}
@@ -140,7 +147,7 @@ function Enigme({ passage, pourEleve, onSuivre, passer }: { passage: PassageLu; 
           type="text"
           inputMode="numeric"
           autoComplete="off"
-          placeholder="Numéro trouvé"
+          placeholder={t("numeroTrouve")}
           maxLength={4}
           value={saisie}
           aria-invalid={faux || undefined}
@@ -151,22 +158,22 @@ function Enigme({ passage, pourEleve, onSuivre, passer }: { passage: PassageLu; 
           }}
         />
         <button type="submit" className="btn btn--primaire" disabled={!saisie}>
-          Y aller
+          {t("yAller")}
           <Icone nom="fleche" />
         </button>
       </div>
       {faux ? (
         <p className="lu-enigme__faux" id={`enigme-${passage.id}-faux`} role="alert">
-          Ce n’est pas ce numéro.
+          {t("pasCeNumero")}
         </p>
       ) : null}
       {prevue ? (
         activable(prevue.cible) ? (
           <p className="lu-enigme__passer">
             <button type="button" className="lien" onClick={() => onSuivre(prevue)}>
-              Passer l’énigme
+              {t("passer")}
             </button>
-            {!pourEleve && prevue.numero ? <span className="lu-enigme__numero">n° {prevue.numero}</span> : null}
+            {!pourEleve && prevue.numero ? <span className="lu-enigme__numero">{t("numero", { numero: String(prevue.numero) })}</span> : null}
           </p>
         ) : (
           <p className="lu-enigme__passer">
@@ -201,6 +208,8 @@ export function Passage({
    */
   inventaire?: { contient: (nom: string) => boolean; basculer: (nom: string) => void };
 }) {
+  const t = useTranslations("lecture.passage");
+  const feuilleTitre = feuilleOuverte ? t("rangerLaFeuille") : t("ouvrirLaFeuille");
   // Les blocs dans l'ordre de la scène : le récit par morceaux, et chaque suite de phrases de choix
   // à sa place, comme dans le livre composé (27 octobre 2026, demande du porteur)
   type ChoixLu = Extract<BlocLu, { type: "choix" }>;
@@ -216,7 +225,7 @@ export function Passage({
   return (
     <>
       {suites.map((suite) => suite.choix ? (
-        <ul key={suite.blocs[0].id} className="lu-choix-liste recit" aria-label="Choix">
+        <ul key={suite.blocs[0].id} className="lu-choix-liste recit" aria-label={t("choix")}>
           {suite.blocs.map((b) => (
             <PhraseDeChoix key={b.id} bloc={b} deja={deja} pourEleve={pourEleve} onSuivre={onSuivre} />
           ))}
@@ -234,7 +243,7 @@ export function Passage({
               return (
                 <div key={b.id} className="lu-action-bloc">
                   {onAction ? (
-                    <button type="button" className="lu-action lu-action--feuille" title={feuilleOuverte ? "Ranger ma feuille d’aventure" : "Ouvrir ma feuille d’aventure"} aria-expanded={feuilleOuverte ?? false} aria-controls="feuille-aventure" onClick={() => onAction(b.signe)}>
+                    <button type="button" className="lu-action lu-action--feuille" title={feuilleTitre} aria-expanded={feuilleOuverte ?? false} aria-controls="feuille-aventure" onClick={() => onAction(b.signe)}>
                       <Icone nom={b.signe} />
                       <span>
                         <Mots mots={b.mots} />
@@ -253,7 +262,7 @@ export function Passage({
               );
             if (b.type === "action")
               return onAction ? (
-                <button key={b.id} type="button" className="lu-action lu-action--feuille" title={feuilleOuverte ? "Ranger ma feuille d’aventure" : "Ouvrir ma feuille d’aventure"} aria-expanded={feuilleOuverte ?? false} aria-controls="feuille-aventure" onClick={() => onAction(b.signe)}>
+                <button key={b.id} type="button" className="lu-action lu-action--feuille" title={feuilleTitre} aria-expanded={feuilleOuverte ?? false} aria-controls="feuille-aventure" onClick={() => onAction(b.signe)}>
                   <Icone nom={b.signe} />
                   <span>
                     <Mots mots={b.mots} />
@@ -289,14 +298,15 @@ export function Passage({
  * Rien n'est vérifié : le lecteur décide (F04-AC18).
  */
 function ObjetsDeLAction({ objets, inventaire }: { objets: ObjetANoter[]; inventaire: { contient: (nom: string) => boolean; basculer: (nom: string) => void } }) {
+  const t = useTranslations("lecture.passage");
   return (
     <div className="lu-objets">
       {objets.map((o) => {
         const present = inventaire.contient(o.nom);
         const fait = o.geste === "noter" ? present : !present;
         const nom = o.geste === "noter"
-          ? present ? `${o.nom} est noté dans ton inventaire. Le rayer` : `Noter ${o.nom} dans ton inventaire`
-          : present ? `Rayer ${o.nom} de ton inventaire` : `${o.nom} est rayé de ton inventaire. Le remettre`;
+          ? present ? t("noteLeRayer", { nom: o.nom }) : t("noter", { nom: o.nom })
+          : present ? t("rayer", { nom: o.nom }) : t("rayeLeRemettre", { nom: o.nom });
         return (
           <button key={o.nom} type="button" className={`lu-objet${fait ? " lu-objet--fait" : ""}${o.geste === "rayer" ? " lu-objet--rayer" : ""}`} aria-label={nom} title={nom} onClick={() => inventaire.basculer(o.nom)}>
             <span aria-hidden="true" className="lu-objet__signe">{fait ? "✓" : o.geste === "noter" ? "+" : "−"}</span>

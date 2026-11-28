@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { estOnglet } from "@/domaine/projets";
 import { estVisuel, tirerVisuel } from "@/domaine/visuels";
 import { exigerEnseignant } from "@/serveur/adulte";
@@ -24,11 +25,12 @@ export type CreationProjet = {
  */
 export async function creerProjet(demande: CreationProjet): Promise<{ erreur: string } | { id: string }> {
   const enseignant = await exigerEnseignant();
+  const t = await getTranslations("projets.erreurs");
   const titre = demande.titre.trim().replace(/\s+/g, " ");
-  if (!titre) return { erreur: "Donnez un titre à votre histoire." };
-  if (titre.length > 120) return { erreur: "Ce titre est trop long." };
+  if (!titre) return { erreur: t("titreVide") };
+  if (titre.length > 120) return { erreur: t("titreLong") };
   if (!["classe", "personnel"].includes(demande.organisation) || !["choix", "classique"].includes(demande.recit)) {
-    return { erreur: "Répondez d’abord aux deux premières questions." };
+    return { erreur: t("deuxQuestions") };
   }
   const id = randomUUID();
   const { data, error } = await enseignant.supabase
@@ -45,7 +47,7 @@ export async function creerProjet(demande: CreationProjet): Promise<{ erreur: st
     })
     .select("id")
     .single();
-  if (error || !data) return { erreur: "Le projet n’a pas pu être créé. Réessayez." };
+  if (error || !data) return { erreur: t("pasCree") };
   await enseignant.supabase.from("enseignants").update({ dernier_projet_id: data.id }).eq("id", enseignant.id);
   await mesurer({ evenement: "projet_cree", organisation: demande.organisation }, enseignant.id, enseignant.createur);
   revalidatePath("/", "layout");
@@ -67,7 +69,7 @@ export async function choisirClasseDuProjet(projetId: string, classeId: string):
     .select("id");
   // La base dit pourquoi : des chapitres sont déjà attribués (F01-AC24)
   if (error?.code === "P0001") return { erreur: await phraseDeLaBase(error.message) };
-  if (error || !data?.length) return { erreur: "La classe n’a pas pu être choisie." };
+  if (error || !data?.length) return { erreur: (await getTranslations("projets.erreurs"))("classePasChoisie") };
   revalidatePath("/", "layout");
   return {};
 }
@@ -100,15 +102,16 @@ const memeTitre = (a: string, b: string): boolean => {
  */
 export async function supprimerProjet(projetId: string, titre: string): Promise<{ ok: false; erreur: string } | void> {
   const enseignant = await exigerEnseignant();
+  const t = await getTranslations("projets.erreurs");
   // Lu avec les droits de l'adulte : le projet d'un autre n'existe pas pour lui
   const { data: projet } = await enseignant.supabase.from("projets").select("id, titre").eq("id", projetId).maybeSingle();
-  if (!projet) return { ok: false, erreur: "Ce projet n’existe plus." };
-  if (!memeTitre(titre, projet.titre as string)) return { ok: false, erreur: "Ce n’est pas le titre du projet : rien n’est supprimé." };
+  if (!projet) return { ok: false, erreur: t("nExistePlus") };
+  if (!memeTitre(titre, projet.titre as string)) return { ok: false, erreur: t("pasLeTitre") };
   try {
     await supprimerLeProjet(enseignant.id, projetId);
   } catch (erreur) {
     console.error(erreur);
-    return { ok: false, erreur: "Le projet n’a pas pu être supprimé. Réessayez, ou écrivez au créateur." };
+    return { ok: false, erreur: t("pasSupprime") };
   }
   revalidatePath("/", "layout");
   redirect("/projets?projet=supprime");

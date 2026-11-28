@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { BoutonEnvoi, envoyerParEntree } from "@/composants/Attente";
 import { Icone } from "@/composants/Icone";
@@ -19,11 +20,8 @@ function Erreur({ texte }: { texte?: string }) {
   ) : null;
 }
 
-const REFUS: Record<string, string> = {
-  echec: "La connexion n’a pas abouti. Réessayez.",
-  // Un lien de confirmation déjà ouvert, ou trop ancien (F14-AC01)
-  lien: "Ce lien n’est plus valable. Si vous l’avez déjà ouvert, entrez avec votre mot de passe.",
-};
+// « lien » : un lien de confirmation déjà ouvert, ou trop ancien (F14-AC01)
+const REFUS: Record<string, "refusEchec" | "refusLien"> = { echec: "refusEchec", lien: "refusLien" };
 
 /** Le « G » de Google, tel que Google demande de le montrer sur un bouton de connexion. */
 function SigneGoogle() {
@@ -39,61 +37,64 @@ function SigneGoogle() {
 
 /** « Renvoyer le courriel » de confirmation, à l'adresse déjà écrite. */
 function Renvoyer({ adresse }: { adresse: string }) {
+  const t = useTranslations("entree.formulaire");
   const [etat, action] = useActionState(renvoyerConfirmation, depart);
-  if (etat.fait) return <p role="status">Un nouveau courriel vient de partir.</p>;
+  if (etat.fait) return <p role="status">{t("renvoye")}</p>;
   return (
     <form action={action} className={styles.renvoi}>
       <input type="hidden" name="email" value={adresse} />
       {etat.erreur ? <span role="alert">{etat.erreur}</span> : null}
-      <BoutonEnvoi className="btn btn--petit">Renvoyer le courriel</BoutonEnvoi>
+      <BoutonEnvoi className="btn btn--petit">{t("renvoyer")}</BoutonEnvoi>
     </form>
   );
 }
 
 /** Le bouton de Google, en tête de l'entrée comme de l'inscription. */
 function ContinuerAvecGoogle({ refus }: { refus?: string }) {
+  const t = useTranslations("entree.formulaire");
   const pret = usePret();
   return (
     <form action={entrerAvecGoogle}>
-      <Erreur texte={refus ? (REFUS[refus] ?? REFUS.echec) : undefined} />
+      <Erreur texte={refus ? t(REFUS[refus] ?? REFUS.echec) : undefined} />
       <BoutonEnvoi className={`btn btn--grand btn--large ${styles.google}`} disabled={!pret}>
         <SigneGoogle />
-        Continuer avec Google
+        {t("google")}
       </BoutonEnvoi>
     </form>
   );
 }
 
 export function FormulaireEntree({ refus }: { refus?: string }) {
+  const t = useTranslations("entree.formulaire");
   const [etat, action, enCours] = useActionState(seConnecter, depart);
   const pret = usePret();
   return (
     <>
     <form action={action}>
       <label className="champ champ--plein">
-        <span>Adresse électronique</span>
+        <span>{t("adresse")}</span>
         <input type="email" id="email" name="email" autoComplete="username" defaultValue={etat.adresse} onKeyDown={envoyerParEntree} required />
       </label>
       {/* « Mot de passe oublié ? » à sa place habituelle, sur la ligne du nom du champ ; les choix du
           passage mènent aux autres entrées */}
       <div className={styles.motDePasse}>
         <label className="champ champ--plein">
-          <span>Mot de passe</span>
+          <span>{t("motDePasse")}</span>
           <input type="password" id="password" name="password" autoComplete="current-password" onKeyDown={envoyerParEntree} required />
         </label>
         <Link href="/entree/oubli" className={styles.oubli}>
-          Mot de passe oublié ?
+          {t("oubli")}
         </Link>
       </div>
       <Erreur texte={etat.erreur} />
       <button type="submit" className="btn btn--primaire btn--grand btn--large" disabled={enCours || !pret} aria-busy={enCours || undefined}>
-        Entrer
+        {t("entrer")}
         <Icone nom="fleche" />
       </button>
     </form>
     {etat.nonConfirmee && etat.adresse ? <Renvoyer adresse={etat.adresse} /> : null}
     <p className={styles.ou}>
-      <span>ou</span>
+      <span>{t("ou")}</span>
     </p>
     <ContinuerAvecGoogle refus={etat.erreur ? undefined : refus} />
     </>
@@ -102,10 +103,13 @@ export function FormulaireEntree({ refus }: { refus?: string }) {
 
 /** Phrase des conditions, sous les deux façons de créer un compte, sans case à cocher (F14-AC03). */
 export function PhraseDesConditions() {
+  const t = useTranslations("entree.formulaire");
   return (
     <p className={styles.conditions}>
-      En créant un compte, vous acceptez les <Link href="/conditions">conditions d’utilisation</Link> et la{" "}
-      <Link href="/confidentialite">politique de confidentialité</Link>.
+      {t.rich("conditions", {
+        conditions: (m) => <Link href="/conditions">{m}</Link>,
+        confidentialite: (m) => <Link href="/confidentialite">{m}</Link>,
+      })}
     </p>
   );
 }
@@ -116,15 +120,16 @@ export function PhraseDesConditions() {
  * compte ou non.
  */
 export function FormulaireInscription() {
+  const t = useTranslations("entree.formulaire");
   const [etat, action, enCours] = useActionState(sInscrire, depart);
   const pret = usePret();
   if (etat.fait) {
     return (
       <>
         <p role="status" className={styles.envoye}>
-          Un courriel vient de partir vers <strong>{etat.adresse}</strong>. Ouvrez son lien pour entrer.
+          {t.rich("envoye", { adresse: etat.adresse ?? "", strong: (m) => <strong>{m}</strong> })}
         </p>
-        <p className={styles.conditions}>Rien reçu ? Regardez dans les indésirables, puis :</p>
+        <p className={styles.conditions}>{t("rienRecu")}</p>
         <Renvoyer adresse={etat.adresse ?? ""} />
       </>
     );
@@ -133,20 +138,20 @@ export function FormulaireInscription() {
     <>
       <ContinuerAvecGoogle />
       <p className={styles.ou}>
-        <span>ou</span>
+        <span>{t("ou")}</span>
       </p>
       <form action={action}>
         <label className="champ champ--plein">
-          <span>Adresse électronique</span>
+          <span>{t("adresse")}</span>
           <input type="email" id="email" name="email" autoComplete="email" defaultValue={etat.adresse} onKeyDown={envoyerParEntree} required />
         </label>
         <label className="champ champ--plein">
-          <span>Mot de passe, huit caractères au moins</span>
+          <span>{t("motDePasseNeuf")}</span>
           <input type="password" id="password" name="password" autoComplete="new-password" minLength={8} onKeyDown={envoyerParEntree} required />
         </label>
         <Erreur texte={etat.erreur} />
         <button type="submit" className="btn btn--primaire btn--grand btn--large" disabled={enCours || !pret} aria-busy={enCours || undefined}>
-          Créer mon compte
+          {t("creer")}
         </button>
       </form>
       <PhraseDesConditions />
@@ -155,41 +160,37 @@ export function FormulaireInscription() {
 }
 
 export function FormulaireOubli() {
+  const t = useTranslations("entree.formulaire");
   const [etat, action, enCours] = useActionState(demanderNouveauMotDePasse, depart);
   const pret = usePret();
-  if (etat.fait) {
-    return (
-      <p role="status">
-        Si cette adresse a un compte, un courriel vient de partir. Ouvrez son lien sur cet ordinateur.
-      </p>
-    );
-  }
+  if (etat.fait) return <p role="status">{t("oubliEnvoye")}</p>;
   return (
     <form action={action}>
       <label className="champ champ--plein">
-        <span>Adresse électronique</span>
+        <span>{t("adresse")}</span>
         <input type="email" id="email" name="email" autoComplete="username" onKeyDown={envoyerParEntree} required />
       </label>
       <Erreur texte={etat.erreur} />
       <button type="submit" className="btn btn--primaire btn--grand btn--large" disabled={enCours || !pret} aria-busy={enCours || undefined}>
-        Recevoir le lien
+        {t("recevoir")}
       </button>
     </form>
   );
 }
 
 export function FormulaireNouveauMotDePasse() {
+  const t = useTranslations("entree.formulaire");
   const [etat, action, enCours] = useActionState(choisirMotDePasse, depart);
   const pret = usePret();
   return (
     <form action={action}>
       <label className="champ champ--plein">
-        <span>Nouveau mot de passe</span>
+        <span>{t("nouveauMotDePasse")}</span>
         <input type="password" id="password" name="password" autoComplete="new-password" minLength={8} onKeyDown={envoyerParEntree} required />
       </label>
       <Erreur texte={etat.erreur} />
       <button type="submit" className="btn btn--primaire btn--grand btn--large" disabled={enCours || !pret} aria-busy={enCours || undefined}>
-        Enregistrer ce mot de passe
+        {t("enregistrer")}
       </button>
     </form>
   );

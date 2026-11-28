@@ -2,6 +2,7 @@
 
 import { BoldPlugin, ItalicPlugin, UnderlinePlugin } from "@platejs/basic-nodes/react";
 import { ParagraphPlugin, Plate, PlateContent, usePlateEditor } from "platejs/react";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import type { Lettres } from "@/domaine/copie";
 import type { TexteLeger } from "@/domaine/pages";
@@ -13,10 +14,11 @@ import type { TexteLeger } from "@/domaine/pages";
 
 type Noeud = { type: "p"; children: Lettres[] };
 type Marque = "bold" | "italic" | "underline";
-const MARQUES: { cle: Marque; nom: string; signe: string; touche: string }[] = [
-  { cle: "bold", nom: "Gras", signe: "G", touche: "b" },
-  { cle: "italic", nom: "Italique", signe: "I", touche: "i" },
-  { cle: "underline", nom: "Souligné", signe: "S", touche: "u" },
+// Le nom et la lettre de chaque bouton viennent du catalogue (`composants.miseEnForme`) ; le raccourci est le même partout
+const MARQUES: { cle: Marque; nom: "gras" | "italique" | "souligne"; signe: "signeGras" | "signeItalique" | "signeSouligne"; touche: string }[] = [
+  { cle: "bold", nom: "gras", signe: "signeGras", touche: "b" },
+  { cle: "italic", nom: "italique", signe: "signeItalique", touche: "i" },
+  { cle: "underline", nom: "souligne", signe: "signeSouligne", touche: "u" },
 ];
 
 const enNoeuds = (t: TexteLeger): Noeud[] => (t.length ? t : [[{ text: "" }]]).map((p) => ({ type: "p", children: p.length ? p : [{ text: "" }] }));
@@ -24,6 +26,7 @@ const enTexte = (noeuds: Noeud[]): TexteLeger =>
   noeuds.map((n) => n.children.map((l) => ({ text: l.text, ...(l.bold ? { bold: true as const } : {}), ...(l.italic ? { italic: true as const } : {}), ...(l.underline ? { underline: true as const } : {}) })));
 
 export function EditeurLeger({ valeur, onChange, libelle, invite }: { valeur: TexteLeger; onChange: (t: TexteLeger) => void; libelle: string; invite?: string }) {
+  const t = useTranslations("composants.miseEnForme");
   const [initial] = useState(() => enNoeuds(valeur));
   const editor = usePlateEditor({
     plugins: [ParagraphPlugin, BoldPlugin, ItalicPlugin, UnderlinePlugin],
@@ -32,21 +35,21 @@ export function EditeurLeger({ valeur, onChange, libelle, invite }: { valeur: Te
   return (
     <div className="editeur-leger">
       <Plate editor={editor} onValueChange={({ value }) => onChange(enTexte(value as unknown as Noeud[]))}>
-        <div className="editeur-leger__outils" role="toolbar" aria-label={`Mise en forme : ${libelle}`}>
+        <div className="editeur-leger__outils" role="toolbar" aria-label={t("outils", { libelle })}>
           {MARQUES.map((m) => (
             <button
               key={m.cle}
               type="button"
               className="outil"
-              title={`${m.nom} (Ctrl+${m.touche.toUpperCase()})`}
-              aria-label={m.nom}
+              title={t("raccourci", { nom: t(m.nom), touche: m.touche.toUpperCase() })}
+              aria-label={t(m.nom)}
               onMouseDown={(ev) => {
                 ev.preventDefault();
                 editor.tf.toggleMark(m.cle);
               }}
             >
               <b className={`editeur-leger__signe editeur-leger__signe--${m.cle}`} aria-hidden="true">
-                {m.signe}
+                {t(m.signe)}
               </b>
             </button>
           ))}

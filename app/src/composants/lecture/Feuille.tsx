@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState, type RefObject } from "react";
 import { Icone } from "@/composants/Icone";
 import { ajouterALaListe, lignesEcrites, rayerDeLaListe } from "@/domaine/inventaire";
@@ -15,8 +16,9 @@ import type { Feuille as FeuilleDuLivre } from "@/domaine/preparation";
 const POINTS: Record<number, number[]> = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
 
 export function Face({ valeur }: { valeur: number | null }) {
+  const t = useTranslations("lecture.feuille");
   return (
-    <span className="de-face" role="img" aria-label={valeur ? `Face ${valeur}` : "Dé pas encore lancé"}>
+    <span className="de-face" role="img" aria-label={valeur ? t("face", { n: valeur }) : t("pasLance")}>
       {Array.from({ length: 9 }, (_, i) => (
         <span key={i} className={valeur && POINTS[valeur]?.includes(i) ? "de-face__point" : undefined} />
       ))}
@@ -24,19 +26,22 @@ export function Face({ valeur }: { valeur: number | null }) {
   );
 }
 
-/** « Volonté 4 », « Inventaire 2 » : les valeurs de la feuille, dans son ordre. */
-export function valeursDeLaFeuille(feuille: FeuilleDuLivre, etat: EtatFeuille): string[] {
+/**
+ * « Volonté 4 », « Inventaire 2 » : les valeurs de la feuille, dans son ordre ; `noms`, ce que dit l'écran
+ * d'un compteur ou d'une liste sans nom.
+ */
+export function valeursDeLaFeuille(feuille: FeuilleDuLivre, etat: EtatFeuille, noms: { compteur: string; liste: string }): string[] {
   return feuille.sections.flatMap((s) => {
-    if (s.type === "compteurs") return s.compteurs.map((c) => `${c.nom || "Compteur"} ${etat.compteurs[`${s.id}/${c.id}`] ?? c.depart}`);
-    if (s.type === "liste") return [`${s.titre || "Liste"} ${(etat.listes[s.id] ?? []).filter((l) => l.trim()).length}`];
+    if (s.type === "compteurs") return s.compteurs.map((c) => `${c.nom || noms.compteur} ${etat.compteurs[`${s.id}/${c.id}`] ?? c.depart}`);
+    if (s.type === "liste") return [`${s.titre || noms.liste} ${(etat.listes[s.id] ?? []).filter((l) => l.trim()).length}`];
     return [];
   });
 }
 
-/** « Volonté 4 » : les compteurs seuls, sur le bouton qui ouvre la feuille ; rien sans compteur. */
-export function resumeCompteurs(feuille: FeuilleDuLivre, etat: EtatFeuille): string {
+/** « Volonté 4 » : les compteurs seuls, sur le bouton qui ouvre la feuille ; rien sans compteur. `compteur` : le nom d'un compteur sans nom. */
+export function resumeCompteurs(feuille: FeuilleDuLivre, etat: EtatFeuille, compteur: string): string {
   return feuille.sections
-    .flatMap((s) => (s.type === "compteurs" ? s.compteurs.map((c) => `${c.nom || "Compteur"} ${etat.compteurs[`${s.id}/${c.id}`] ?? c.depart}`) : []))
+    .flatMap((s) => (s.type === "compteurs" ? s.compteurs.map((c) => `${c.nom || compteur} ${etat.compteurs[`${s.id}/${c.id}`] ?? c.depart}`) : []))
     .join(" · ");
 }
 
@@ -55,6 +60,7 @@ export function BarreDeLaFeuille({
   des: number[] | null;
   onDes: (des: number[]) => void;
 }) {
+  const t = useTranslations("lecture");
   // Chaque lancer rejoue l'arrivée du résultat, même quand la face ne change pas
   const [lancers, setLancers] = useState(0);
   const nombre = feuille.des;
@@ -62,10 +68,10 @@ export function BarreDeLaFeuille({
     <>
       <button type="button" className="btn barre-feuille__ouvrir" aria-expanded={ouverte} aria-controls="feuille-aventure" onClick={onFeuille}>
         <Icone nom="feuille" />
-        Ma feuille
+        {t("commun.maFeuille")}
       </button>
       <span className="barre-feuille__valeurs">
-        {valeursDeLaFeuille(feuille, etat)
+        {valeursDeLaFeuille(feuille, etat, { compteur: t("feuille.compteur"), liste: t("feuille.liste") })
           .slice(0, 2)
           .map((v) => (
             <span key={v}>{v}</span>
@@ -77,8 +83,16 @@ export function BarreDeLaFeuille({
         <button
           type="button"
           className={`btn barre-feuille__lancer${des ? " barre-feuille__lancer--lance" : ""}`}
-          aria-label={des ? `${des.length === 2 ? `${des[0]} et ${des[1]} : ${des[0] + des[1]}` : `Tu as fait ${des[0]}`}. Relancer` : nombre === 2 ? "Lancer les dés" : "Lancer le dé"}
-          title={nombre === 2 ? "Lancer les dés" : "Lancer le dé"}
+          aria-label={
+            des
+              ? des.length === 2
+                ? t("feuille.relancerDeux", { a: des[0], b: des[1], total: des[0] + des[1] })
+                : t("feuille.relancerUn", { a: des[0] })
+              : nombre === 2
+                ? t("feuille.lancerLesDes")
+                : t("feuille.lancerLeDe")
+          }
+          title={nombre === 2 ? t("feuille.lancerLesDes") : t("feuille.lancerLeDe")}
           onClick={() => {
             setLancers((n) => n + 1);
             onDes(lancer(nombre));
@@ -144,6 +158,7 @@ export function Feuille({
   onDes: (des: number[]) => void;
   regles: string;
 }) {
+  const t = useTranslations("lecture");
   return (
     <div className="feuille-aventure recit">
       {feuille.sections.map((s) => (
@@ -157,27 +172,27 @@ export function Feuille({
                 return (
                   <div key={c.id} className="fa-compteur">
                     <span className="fa-compteur__nom">
-                      {c.nom || "Compteur"}
-                      <small>au départ : {c.depart}</small>
+                      {c.nom || t("feuille.compteur")}
+                      <small>{t("feuille.auDepart", { n: c.depart })}</small>
                     </span>
-                    <button type="button" className="fa-rond" aria-label={`Retirer un point : ${c.nom}`} disabled={valeur === 0} onClick={() => regler(-1)}>
+                    <button type="button" className="fa-rond" aria-label={t("feuille.retirerUnPoint", { nom: c.nom })} disabled={valeur === 0} onClick={() => regler(-1)}>
                       −
                     </button>
                     <span className="fa-compteur__valeur" aria-live="polite">
                       {valeur}
                     </span>
-                    <button type="button" className="fa-rond" aria-label={`Ajouter un point : ${c.nom}`} onClick={() => regler(1)}>
+                    <button type="button" className="fa-rond" aria-label={t("feuille.ajouterUnPoint", { nom: c.nom })} onClick={() => regler(1)}>
                       +
                     </button>
                   </div>
                 );
               })
             : null}
-          {s.type === "liste" ? <ListeEnBadges titre={s.titre || "Liste"} lignes={etat.listes[s.id]} onChange={(lignes) => onChange({ ...etat, listes: { ...etat.listes, [s.id]: lignes } })} /> : null}
+          {s.type === "liste" ? <ListeEnBadges titre={s.titre || t("feuille.liste")} lignes={etat.listes[s.id]} onChange={(lignes) => onChange({ ...etat, listes: { ...etat.listes, [s.id]: lignes } })} /> : null}
           {s.type === "notes" ? (
             <textarea
               className="fa-notes"
-              aria-label={s.titre || "Notes"}
+              aria-label={s.titre || t("feuille.notes")}
               rows={4}
               maxLength={2000}
               value={etat.notes[s.id] ?? ""}
@@ -187,28 +202,28 @@ export function Feuille({
         </section>
       ))}
       {feuille.des ? (
-        <section className="fa-section" id="feuille-de" aria-label="Dé">
-          <h3 className="fa-section__titre">{feuille.des === 2 ? "Dés" : "Dé"}</h3>
+        <section className="fa-section" id="feuille-de" aria-label={t("feuille.de")}>
+          <h3 className="fa-section__titre">{feuille.des === 2 ? t("feuille.des") : t("feuille.de")}</h3>
           <div className="fa-de">
             {(des ?? Array.from({ length: feuille.des }, () => null)).map((v, i) => (
               <Face key={i} valeur={v} />
             ))}
             <button type="button" className="btn btn--petit" onClick={() => onDes(lancer(feuille.des as 1 | 2))}>
               <Icone nom="de" />
-              {feuille.des === 2 ? "Lancer les dés" : "Lancer le dé"}
+              {feuille.des === 2 ? t("feuille.lancerLesDes") : t("feuille.lancerLeDe")}
             </button>
           </div>
           <p className="fa-de__resultat" aria-live="polite">
-            {!des ? "Le dé n’a pas encore été lancé." : des.length === 2 ? `${des[0]} et ${des[1]} : ${des[0] + des[1]} en tout` : `Tu as fait ${des[0]}`}
+            {!des ? t("feuille.pasEncoreLance") : des.length === 2 ? t("feuille.enTout", { a: des[0], b: des[1], total: des[0] + des[1] }) : t("feuille.tuAsFait", { a: des[0] })}
           </p>
-          <p className="fa-de__aide">Le dé ne décide de rien : lis la règle dans le passage, puis choisis toi-même.</p>
+          <p className="fa-de__aide">{t("feuille.aide")}</p>
         </section>
       ) : null}
       {regles.trim() ? (
         <details className="fa-regles">
           <summary>
             <Icone nom="aide" />
-            Règles du jeu
+            {t("commun.reglesDuJeu")}
           </summary>
           <div className="recit">
             {regles.split(/\n+/).map((l, i) => (
@@ -227,6 +242,7 @@ export function Feuille({
  * au bout pour en écrire un. Le livre imprimé garde ses lignes à remplir.
  */
 function ListeEnBadges({ titre, lignes, onChange }: { titre: string; lignes: string[] | undefined; onChange: (lignes: string[]) => void }) {
+  const t = useTranslations("lecture.feuille");
   const [saisie, setSaisie] = useState("");
   const [raye, setRaye] = useState<{ nom: string; rang: number } | null>(null);
   const ecrites = lignesEcrites(lignes);
@@ -246,8 +262,8 @@ function ListeEnBadges({ titre, lignes, onChange }: { titre: string; lignes: str
               <button
                 type="button"
                 className="fa-badge"
-                aria-label={`Rayer ${nom}`}
-                title="Rayer"
+                aria-label={t("rayerNom", { nom })}
+                title={t("rayer")}
                 onClick={() => {
                   setRaye({ nom, rang: ecrites.indexOf(nom) });
                   onChange(rayerDeLaListe(etat(ecrites), "l", nom).listes.l);
@@ -262,7 +278,7 @@ function ListeEnBadges({ titre, lignes, onChange }: { titre: string; lignes: str
       ) : null}
       {raye ? (
         <p className="fa-raye" aria-live="polite">
-          {raye.nom} rayé.{" "}
+          {t("raye", { nom: raye.nom })}{" "}
           <button
             type="button"
             className="lien"
@@ -271,7 +287,7 @@ function ListeEnBadges({ titre, lignes, onChange }: { titre: string; lignes: str
               setRaye(null);
             }}
           >
-            Remettre
+            {t("remettre")}
           </button>
         </p>
       ) : null}
@@ -282,8 +298,8 @@ function ListeEnBadges({ titre, lignes, onChange }: { titre: string; lignes: str
           ajouter();
         }}
       >
-        <input type="text" aria-label={`${titre}, écrire`} placeholder="Écrire…" maxLength={80} value={saisie} enterKeyHint="done" onChange={(ev) => setSaisie(ev.target.value)} />
-        <button type="submit" className="fa-rond" aria-label={`Ajouter à ${titre}`} disabled={!saisie.trim()}>
+        <input type="text" aria-label={t("ecrireDans", { titre })} placeholder={t("ecrire")} maxLength={80} value={saisie} enterKeyHint="done" onChange={(ev) => setSaisie(ev.target.value)} />
+        <button type="submit" className="fa-rond" aria-label={t("ajouterA", { titre })} disabled={!saisie.trim()}>
           +
         </button>
       </form>

@@ -1,7 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { DICTEE, duree, MESSAGES_DICTEE } from "@/domaine/dictee";
+import { DICTEE, duree, type RefusDictee } from "@/domaine/dictee";
 import { Icone } from "../Icone";
 import { useMessage } from "../Messages";
 import { useProjetCourant } from "../ProjetCourant";
@@ -39,6 +40,16 @@ const sAbonner = (f: () => void) => {
 
 type Etat = "repos" | "prepare" | "enregistre" | "transcrit";
 
+/** La clé de chaque refus du serveur dans le catalogue (`composants.dictee.refus`) */
+const CLE_DU_REFUS: Record<RefusDictee, "absente" | "plafond" | "echec" | "rien" | "tropLong"> = {
+  absente: "absente",
+  plafond: "plafond",
+  echec: "echec",
+  rien: "rien",
+  "trop-long": "tropLong",
+};
+type ReponseDictee = { ok: boolean; texte?: string; refus?: string } | null;
+
 /** Le format que le navigateur sait enregistrer : Opus dans WebM (Chrome, Edge, Firefox), sinon AAC dans MP4 (Safari) */
 const formatDuNavigateur = (): string => {
   for (const f of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"]) if (MediaRecorder.isTypeSupported(f)) return f;
@@ -51,7 +62,15 @@ const formatDuNavigateur = (): string => {
  */
 export function useDictee({ inserer, avantDeCommencer }: { inserer: (texte: string) => void; avantDeCommencer?: () => string | null }) {
   const dire = useMessage();
+  const t = useTranslations("composants.dictee.refus");
+  const tm = useTranslations("metier");
   const { projet } = useProjetCourant();
+  // Le serveur dit son refus par un code, que l'écran écrit dans sa langue ; sans session, il faut se reconnecter
+  const motDuRefus = useCallback(
+    (r: Response, json: ReponseDictee): string =>
+      r.status === 401 ? tm("ia.reconnecter") : json?.refus && Object.hasOwn(CLE_DU_REFUS, json.refus) ? t(CLE_DU_REFUS[json.refus as RefusDictee]) : t("echec"),
+    [t, tm],
+  );
   const [moi] = useState(() => Symbol("dictee"));
   const [etat, setEtat] = useState<Etat>("repos");
   const [secondes, setSecondes] = useState(0);
@@ -83,17 +102,17 @@ export function useDictee({ inserer, avantDeCommencer }: { inserer: (texte: stri
         corps.append("audio", audio, "dictee");
         if (projet?.id) corps.append("projet", projet.id);
         const r = await fetch("/dictee", { method: "POST", body: corps });
-        const json = (await r.json().catch(() => null)) as { ok: boolean; texte?: string; message?: string } | null;
+        const json = (await r.json().catch(() => null)) as ReponseDictee;
         if (json?.ok && json.texte) insererTenu.current(json.texte);
-        else dire({ texte: json?.message ?? MESSAGES_DICTEE.echec });
+        else dire({ texte: motDuRefus(r, json) });
       } catch {
-        dire({ texte: MESSAGES_DICTEE.echec });
+        dire({ texte: t("echec") });
       } finally {
         setEtat("repos");
         if (enCours === moi) prendre(null);
       }
     },
-    [dire, moi, projet?.id],
+    [dire, moi, motDuRefus, projet?.id, t],
   );
 
   const arreter = useCallback(() => {
@@ -108,7 +127,7 @@ export function useDictee({ inserer, avantDeCommencer }: { inserer: (texte: stri
 
   const commencer = useCallback(async () => {
     if (typeof window === "undefined" || !navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
-      dire({ texte: MESSAGES_DICTEE.sansMicro });
+      dire({ texte: t("sansMicro") });
       return;
     }
     const refus = avantDeCommencer?.();
@@ -122,15 +141,18 @@ export function useDictee({ inserer, avantDeCommencer }: { inserer: (texte: stri
     annulee.current = false;
     // La dictée est-elle possible (installée, mois non épuisé) ? On le sait pendant que le navigateur ouvre le micro
     const possible = fetch("/dictee", { cache: "no-store" })
-      .then((r) => r.json() as Promise<{ ok: boolean; message?: string }>)
-      .catch(() => ({ ok: false, message: MESSAGES_DICTEE.echec }));
+      .then(async (r) => {
+        const json = (await r.json().catch(() => null)) as ReponseDictee;
+        return json?.ok ? { ok: true, message: "" } : { ok: false, message: motDuRefus(r, json) };
+      })
+      .catch(() => ({ ok: false, message: t("echec") }));
     let micro: MediaStream;
     try {
       micro = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
     } catch (e) {
       setEtat("repos");
       prendre(null);
-      dire({ texte: e instanceof DOMException && e.name === "NotFoundError" ? MESSAGES_DICTEE.sansMicro : MESSAGES_DICTEE.micro });
+      dire({ texte: e instanceof DOMException && e.name === "NotFoundError" ? t("sansMicro") : t("micro") });
       return;
     }
     flux.current = micro;
@@ -138,7 +160,7 @@ export function useDictee({ inserer, avantDeCommencer }: { inserer: (texte: stri
     if (!verdict.ok) {
       liberer();
       setEtat("repos");
-      dire({ texte: verdict.message ?? MESSAGES_DICTEE.echec });
+      dire({ texte: verdict.message });
       return;
     }
     const format = formatDuNavigateur();
@@ -167,7 +189,7 @@ export function useDictee({ inserer, avantDeCommencer }: { inserer: (texte: stri
       setSecondes(s);
       if (s >= DICTEE.secondesMax) arreter();
     }, 250);
-  }, [arreter, avantDeCommencer, dire, envoyer, liberer, moi]);
+  }, [arreter, avantDeCommencer, dire, envoyer, liberer, moi, motDuRefus, t]);
 
   // Échap annule l'enregistrement, avant toute autre fermeture de la page
   useEffect(() => {
@@ -213,15 +235,16 @@ export function BoutonDictee({
   variante?: "champ" | "outil";
 }) {
   const { etat, secondes, occupe, basculer } = dictee;
+  const t = useTranslations("composants.dictee");
   const enregistre = etat === "enregistre";
   const attend = etat === "prepare" || etat === "transcrit";
-  const titre = enregistre ? "Arrêter la dictée (Échap pour annuler)" : etat === "transcrit" ? "Transcription en cours" : "Dicter";
+  const titre = enregistre ? t("arreter") : etat === "transcrit" ? t("transcription") : t("dicter");
   return (
     <button
       type="button"
       className={`${variante === "outil" ? "outil outil--texte dictee-outil" : "dictee"}${enregistre ? " est-enregistre" : ""}${attend ? " est-attente" : ""}`}
       // Le nom ne change pas : « enfoncé » dit l'enregistrement en cours, le titre comment l'arrêter
-      aria-label="Dicter"
+      aria-label={t("dicter")}
       title={titre}
       aria-pressed={enregistre}
       aria-busy={attend || undefined}
@@ -231,7 +254,7 @@ export function BoutonDictee({
       data-dictee
     >
       <Icone nom={enregistre ? "arreter" : "micro"} />
-      {enregistre ? <span className="dictee__temps">{duree(secondes)}</span> : variante === "outil" ? (etat === "transcrit" ? "Transcription…" : "Dicter") : null}
+      {enregistre ? <span className="dictee__temps">{duree(secondes)}</span> : variante === "outil" ? (etat === "transcrit" ? t("transcriptionCourte") : t("dicter")) : null}
     </button>
   );
 }

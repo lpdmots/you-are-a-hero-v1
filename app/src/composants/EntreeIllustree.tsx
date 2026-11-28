@@ -12,11 +12,12 @@ import styles from "./EntreeIllustree.module.css";
  * les autres pages qui prennent cette forme (erreur, paiement), le dragon ne paraissant pas aux
  * moments d'incident (design.md, « Fantaisie et mascotte »).
  */
+// Le texte de chaque illustration est dans le catalogue (`composants.entree`) ; la classe au travail, décorative, n'en a pas
 const ILLUSTRATIONS = {
-  enseignant: { src: "/entree/entree-enseignant.webp", alt: "Le dragon de la classe ouvre un livre géant comme une porte, sur un paysage de conte" },
-  inscription: { src: "/entree/inscription.webp", alt: "Le dragon, ravi, devant un livre neuf aux pages blanches ; la souris en grignote un coin" },
-  eleves: { src: "/entree/entree-eleves.webp", alt: "Le dragon attend sur le banc, sous les porte-manteaux de la classe ; la souris sort d'un cartable" },
-  classe: { src: "/accueil/classe-au-travail.webp", alt: "" },
+  enseignant: { src: "/entree/entree-enseignant.webp", alt: "enseignant" },
+  inscription: { src: "/entree/inscription.webp", alt: "inscription" },
+  eleves: { src: "/entree/entree-eleves.webp", alt: "eleves" },
+  classe: { src: "/accueil/classe-au-travail.webp", alt: null },
 } as const;
 
 export type Renvoi = { phrase: string; vers: number; href: string };
@@ -52,6 +53,7 @@ export function EntreeIllustree({
 }) {
   const image = ILLUSTRATIONS[illustration];
   const t = useTranslations("commun");
+  const tc = useTranslations("composants.entree");
   return (
     <div className={styles.table}>
       <header className={styles.tete}>
@@ -68,7 +70,7 @@ export function EntreeIllustree({
       <main className={styles.scene}>
         <div className={styles.livre}>
           <figure className={`${styles.gauche} ${styles[illustration]}`}>
-            <Image src={image.src} alt={image.alt} fill priority sizes="(max-width: 980px) 100vw, 420px" />
+            <Image src={image.src} alt={image.alt ? tc(image.alt) : ""} fill priority sizes="(max-width: 980px) 100vw, 420px" />
           </figure>
           <section className={styles.droite} aria-labelledby="titre-entree">
             {numero ? <p className={styles.numero}>{numero}</p> : null}

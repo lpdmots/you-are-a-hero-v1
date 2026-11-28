@@ -1,7 +1,9 @@
-import { DEGRES, MESSAGES_IA, type Degre } from "@/domaine/aides-ia";
+import { DEGRES, type Degre } from "@/domaine/aides-ia";
 import { lireLongueur } from "@/domaine/correction";
 import { enseignantCourant } from "@/serveur/adulte";
 import { demanderUneCorrection } from "@/serveur/correction";
+import { messageDeReconnexion } from "@/serveur/ia/demander";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * Demander une correction (F13.1). Une adresse plutôt qu'une action serveur : Next.js passe
@@ -17,7 +19,7 @@ export async function POST(requete: Request): Promise<Response> {
   const origine = requete.headers.get("origin");
   if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
-  if (!e) return Response.json({ ok: false, message: "Connectez-vous de nouveau." }, { status: 401 });
+  if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: { scene?: unknown; version?: unknown; degre?: unknown; selection?: unknown; longueur?: unknown };
   try {
     corps = await requete.json();
@@ -32,6 +34,6 @@ export async function POST(requete: Request): Promise<Response> {
     return Response.json(r, { headers: { "Cache-Control": "no-store" } });
   } catch (erreur) {
     console.error("Correction", erreur);
-    return Response.json({ ok: false, message: MESSAGES_IA.pasDeReponse }, { status: 500 });
+    return Response.json({ ok: false, message: traducteur(e.langue, "metier")("ia.pasDeReponse") }, { status: 500 });
   }
 }

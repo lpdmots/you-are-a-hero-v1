@@ -1,4 +1,25 @@
 import type { Catalogue } from "./fr";
+import { metier } from "./en/metier";
+import { composants } from "./en/composants";
+import { compte } from "./en/compte";
+import { colonne } from "./en/colonne";
+import { etoiles } from "./en/etoiles";
+import { entree } from "./en/entree";
+import { projets } from "./en/projets";
+import { projet } from "./en/projet";
+import { copie } from "./en/copie";
+import { blocs } from "./en/blocs";
+import { images } from "./en/images";
+import { chemins } from "./en/chemins";
+import { scene } from "./en/scene";
+import { livre } from "./en/livre";
+import { partage } from "./en/partage";
+import { lecture } from "./en/lecture";
+import { plan } from "./en/plan";
+import { preparation } from "./en/preparation";
+import { suivi } from "./en/suivi";
+import { fiches } from "./en/fiches";
+import { classes } from "./en/classes";
 
 /** Les textes de l'outil en anglais britannique (F16.3), traduits par Claude d'après `fr.ts`. */
 export const en: Catalogue = {
@@ -64,7 +85,7 @@ export const en: Catalogue = {
     ordre_pas_etabli: "The order of the book hasn’t been set yet.",
     projet_modes_fixes: "A project’s organisation and type of story can’t be changed.",
     reference_et_auteur_fixes: "A scene’s reference and its author can’t be changed.",
-    depart_numero_un: "The start of the book is always section 1.",
+    depart_numero_un: "The opening scene is always section 1.",
     personne_sur_la_scene: "Nobody is working on this scene: it is ‘In progress’, ‘Approved’ or ‘Ready’.",
     rangs_illisibles: "Unreadable positions.",
     restaurer_la_partie: "Restore this chapter’s part first.",
@@ -89,4 +110,26 @@ export const en: Catalogue = {
     numero_entre_1_et_9999: "Write a number between 1 and 9999.",
     element_inconnu: "Unknown item.",
   },
+  // Les écrans de l'adulte (lot 2 du plan, 28 novembre 2026), un fichier par espace dans ./en/
+  metier,
+  composants,
+  compte,
+  colonne,
+  etoiles,
+  entree,
+  projets,
+  projet,
+  copie,
+  blocs,
+  images,
+  chemins,
+  scene,
+  livre,
+  partage,
+  lecture,
+  plan,
+  preparation,
+  suivi,
+  fiches,
+  classes,
 };

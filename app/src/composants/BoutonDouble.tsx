@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Icone } from "./Icone";
 import { useAidesIa } from "./AidesIa";
 
@@ -23,6 +24,7 @@ export function BoutonDouble({
   primaire?: boolean;
 }) {
   const { proposer } = useAidesIa();
+  const t = useTranslations("composants");
   return (
     <span className={`double${proposer ? "" : " double--seul"}${primaire ? " double--primaire" : ""}`}>
       <button type="button" className="double__main" data-ouvre-ajout="" onClick={onMain} disabled={desactive}>
@@ -37,7 +39,7 @@ export function BoutonDouble({
           disabled={desactive || attente}
           aria-busy={attente || undefined}
           aria-label={nomIa}
-          title="Demander à l’IA"
+          title={t("demanderIa")}
         >
           <Icone nom="ia" />
         </button>

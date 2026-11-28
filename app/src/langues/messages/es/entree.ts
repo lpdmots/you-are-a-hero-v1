@@ -1,0 +1,58 @@
+import type { Catalogue } from "../fr";
+
+export const entree: Catalogue["entree"] = {
+  connexion: {
+    titre: "Iniciar sesión",
+    supprime: "Tu cuenta se ha eliminado, con todo lo que contenía.",
+    versInscription: "Para crear una cuenta, ve al",
+    versEleves: "Si eres alumno o alumna, ve al",
+  },
+  inscription: {
+    titre: "Crear una cuenta",
+    versConnexion: "Si ya tienes una cuenta, ve al",
+  },
+  oubli: {
+    titre: "Contraseña olvidada",
+    perime: "Este enlace ya no es válido. Pide uno nuevo y ábrelo en este ordenador.",
+    aide: "Escribe tu correo electrónico: recibirás un enlace para elegir una contraseña nueva.",
+    versConnexion: "Para volver al inicio de sesión, ve al",
+  },
+  nouveau: {
+    titre: "Nueva contraseña",
+    aide: "Ocho caracteres como mínimo. La antigua dejará de funcionar.",
+  },
+  formulaire: {
+    adresse: "Correo electrónico",
+    motDePasse: "Contraseña",
+    oubli: "¿Has olvidado tu contraseña?",
+    entrer: "Entrar",
+    ou: "o",
+    google: "Continuar con Google",
+    refusEchec: "No se ha podido iniciar sesión. Inténtalo de nuevo.",
+    refusLien: "Este enlace ya no es válido. Si ya lo has abierto, entra con tu contraseña.",
+    renvoye: "Acaba de salir un correo nuevo.",
+    renvoyer: "Reenviar el correo",
+    motDePasseNeuf: "Contraseña, ocho caracteres como mínimo",
+    creer: "Crear mi cuenta",
+    conditions: "Al crear una cuenta, aceptas las <conditions>condiciones de uso</conditions> y la <confidentialite>política de privacidad</confidentialite>.",
+    envoye: "Acaba de salir un correo hacia <strong>{adresse}</strong>. Abre su enlace para entrar.",
+    rienRecu: "¿No te ha llegado nada? Mira en la carpeta de spam y luego:",
+    oubliEnvoye: "Si esta dirección tiene una cuenta, acaba de salir un correo. Abre su enlace en este ordenador.",
+    recevoir: "Recibir el enlace",
+    nouveauMotDePasse: "Nueva contraseña",
+    enregistrer: "Guardar esta contraseña",
+  },
+  erreurs: {
+    ecrireTout: "Escribe tu correo electrónico y tu contraseña.",
+    tropDEssais: "Demasiados intentos. Espera unos minutos.",
+    nonConfirmee: "Tu dirección aún no está confirmada: abre el enlace del correo que has recibido.",
+    mauvais: "El correo electrónico o la contraseña no son correctos.",
+    adresse: "Escribe tu correo electrónico.",
+    huit: "Elige una contraseña de al menos ocho caracteres.",
+    refuse: "Esta contraseña no se ha aceptado. Prueba con otra.",
+    pasCree: "No se ha podido crear la cuenta. Inténtalo de nuevo.",
+    dejaParti: "Acaba de salir un correo. Espera un minuto.",
+    lienPerime: "Este enlace ya no es válido. Pide uno nuevo.",
+    different: "Elige una contraseña distinta de la antigua.",
+  },
+};

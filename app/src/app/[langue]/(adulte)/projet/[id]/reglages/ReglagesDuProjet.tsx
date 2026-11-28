@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useId, useState, useTransition } from "react";
 import { Agrandissable } from "@/composants/Agrandissable";
 import { Bulle } from "@/composants/Bulle";
@@ -10,11 +11,10 @@ import { Icone } from "@/composants/Icone";
 import { DansLaTete } from "@/composants/DansLaTete";
 import { ImageRepere } from "@/composants/ImageRepere";
 import { LivreGratuit } from "@/composants/OffreDuPass";
-import { AGES, NOMS_DES_AGES, type AgeDesLecteurs } from "@/domaine/aides-ia";
+import { AGES, type AgeDesLecteurs } from "@/domaine/aides-ia";
 import type { Limites, Offre } from "@/domaine/offre";
-import { exempleDuStyle, nomDeFichier, nomDuStyle, STYLE_AUTRE_MAX, STYLE_PAR_DEFAUT, STYLES, type Style } from "@/domaine/illustration";
+import { exempleDuStyle, nomDeFichier, STYLE_AUTRE_MAX, STYLE_PAR_DEFAUT, STYLES, type Style } from "@/domaine/illustration";
 import { adresseRepereEnGrand } from "@/domaine/visuels";
-import { pluriel } from "@/domaine/texte";
 import { ClasseDuProjet, type ClasseOfferte } from "../[onglet]/ClasseDuProjet";
 import { choisirRepere, reglerProjet } from "../../actions-recit";
 import { supprimerProjet } from "../../../projets/actions";
@@ -52,7 +52,12 @@ export function ReglagesDuProjet({
   /** Le projet a son pass : la suppression dit qu'il part avec lui (F14-AC42) */
   avecPass?: boolean;
 }) {
+  const t = useTranslations("projets.reglages");
+  const tp = useTranslations("projets");
+  const ti = useTranslations("images.choisir");
   const id = useId();
+  // Le nom d'un style ; « Autre » attend sa description
+  const nomDuStyle = (s: Style): string => (s === "autre" ? t("autreADecrire") : t(`styles.${s}`));
   // Ce qui s'ouvre par-dessus la page : le choix d'une image, de la classe, la suppression
   const [ouvert, setOuvert] = useState<"image" | "supprimer" | "classe" | null>(null);
   // « Supprimer le projet » : le titre retapé, puis la suppression (F14-AC42)
@@ -82,7 +87,7 @@ export function ReglagesDuProjet({
   };
 
   const choisirImage = async (choix: ChoixImage): Promise<string | null> => {
-    if ("locale" in choix) return "Cette image n’a pas pu être importée.";
+    if ("locale" in choix) return t("importRate");
     const fait = await choisirRepere("projet", projet.id, choix);
     return fait.ok ? null : fait.erreur;
   };
@@ -93,12 +98,12 @@ export function ReglagesDuProjet({
       <DansLaTete>
         {enCours ? (
           <p className="enregistre enregistre--attente" role="status">
-            Enregistrement…
+            {t("enregistrement")}
           </p>
         ) : enregistre ? (
           <p className="enregistre" role="status">
             <Icone nom="coche" />
-            Enregistré
+            {t("enregistre")}
           </p>
         ) : null}
       </DansLaTete>
@@ -106,10 +111,10 @@ export function ReglagesDuProjet({
         {/* Le projet lui-même : ses deux choix de départ, son titre et son image, puis son pass quand la vente est ouverte.
             Les deux choix se lisaient sous le titre, dans l'en-tête du projet (F06.5, 8 novembre 2026) */}
         <section className="reglages-projet__feuille" aria-labelledby={`${id}-projet`}>
-          <h2 id={`${id}-projet`}>Le projet</h2>
+          <h2 id={`${id}-projet`}>{t("projet")}</h2>
           <p className="reg-mode">{projet.mode}</p>
           <h3>
-            <label htmlFor="projet-titre">Titre</label>
+            <label htmlFor="projet-titre">{t("titreDuProjet")}</label>
           </h3>
           <input
             className="pchamp"
@@ -130,19 +135,19 @@ export function ReglagesDuProjet({
               {erreur}
             </p>
           ) : null}
-          <h3>Image</h3>
+          <h3>{t("image")}</h3>
           <div className="reg-image">
-            <Agrandissable className="reg-image__vue" src={adresseRepereEnGrand(projet, projet.id)} nom={`l’image de « ${projet.titre} »`} fichier={nomDeFichier("Image de", projet.titre)}>
+            <Agrandissable className="reg-image__vue" src={adresseRepereEnGrand(projet, projet.id)} nom={t("imageDe", { titre: projet.titre })} fichier={nomDeFichier(t("fichierImage"), projet.titre)}>
               <ImageRepere repere={projet} graine={projet.id} />
             </Agrandissable>
             <span className="reg-image__gestes">
               <button type="button" className="btn btn--petit" onClick={() => setOuvert("image")}>
-                Choisir une image
+                {t("choisirImage")}
               </button>
               {projet.imageId ? (
-                <a className="lien cx-discret" href={`/images/${projet.imageId}`} download={nomDeFichier("Image de", projet.titre)}>
+                <a className="lien cx-discret" href={`/images/${projet.imageId}`} download={nomDeFichier(t("fichierImage"), projet.titre)}>
                   <Icone nom="telecharger" />
-                  Télécharger
+                  {t("telecharger")}
                 </a>
               ) : null}
             </span>
@@ -151,20 +156,20 @@ export function ReglagesDuProjet({
         {/* La classe du projet, choisie ou changée tant qu'aucun chapitre n'est attribué (F01-AC24, F06-AC102) */}
         {classe ? (
           <section className="reglages-projet__feuille" aria-labelledby={`${id}-classe`}>
-            <h2 id={`${id}-classe`}>Classe</h2>
+            <h2 id={`${id}-classe`}>{t("classe")}</h2>
             <span className="reg-classe">
               <span>
                 {classe.actuelle
-                  ? `${classe.actuelle.nom} · ${classe.actuelle.eleves ? `${classe.actuelle.eleves} élève${pluriel(classe.actuelle.eleves)}` : "aucun élève inscrit"}`
-                  : "Sans classe"}
+                  ? `${classe.actuelle.nom} · ${tp("elevesInscrits", { n: classe.actuelle.eleves })}`
+                  : tp("sansClasse")}
               </span>
               {classe.attribue ? null : (
                 <button type="button" className="btn btn--petit" onClick={() => setOuvert("classe")}>
-                  {classe.actuelle ? "Changer de classe" : "Choisir une classe"}
+                  {classe.actuelle ? t("changerClasse") : t("choisirClasse")}
                 </button>
               )}
             </span>
-            {classe.attribue ? <p className="reg-note">Un chapitre est attribué : la classe ne change plus.</p> : null}
+            {classe.attribue ? <p className="reg-note">{t("classeFigee")}</p> : null}
           </section>
         ) : null}
         {/* Le livre gratuit et son pass, quand « Livre payant » est allumé (F14) */}
@@ -173,28 +178,22 @@ export function ReglagesDuProjet({
         {/* Les élèves : ce qu'ils lisent et leur mise en forme ; l'explication dans un « i » (21 octobre 2026) */}
         {projet.deClasse ? (
           <section className="reglages-projet__feuille" aria-labelledby={`${id}-eleves`}>
-            <h2 id={`${id}-eleves`}>Les élèves</h2>
+            <h2 id={`${id}-eleves`}>{t("eleves")}</h2>
             <span className="reg-ligne">
               <label className="inter">
                 <input type="checkbox" role="switch" checked={projet.lectureOuverte} disabled={enCours} onChange={(e) => void regler({ lectureOuverte: e.target.checked })} />
                 <span className="inter__piste" aria-hidden="true" />
-                <span>Les élèves lisent toute l’histoire</span>
+                <span>{t("lectureOuverte")}</span>
               </label>
-              <Bulle question="Que lisent les élèves ?">
-                Allumé, chaque élève lit les scènes de tous les chapitres, et n’écrit que dans les siens. Éteint, tant que le livre n’est
-                pas terminé, il ne lit que les scènes de ses chapitres, pour garder la surprise.
-              </Bulle>
+              <Bulle question={t("lectureQuestion")}>{t("lectureReponse")}</Bulle>
             </span>
             <span className="reg-ligne">
               <label className="inter">
                 <input type="checkbox" role="switch" checked={projet.miseEnFormeEleves} disabled={enCours} onChange={(e) => void regler({ miseEnFormeEleves: e.target.checked })} />
                 <span className="inter__piste" aria-hidden="true" />
-                <span>Les élèves mettent en gras, en italique, soulignent</span>
+                <span>{t("miseEnForme")}</span>
               </label>
-              <Bulle question="Et si on l’éteint ?">
-                Les élèves n’ont plus les trois boutons dans leurs scènes. Ce qui est déjà mis en forme le reste ; vous pouvez le retirer
-                vous-même.
-              </Bulle>
+              <Bulle question={t("miseEnFormeQuestion")}>{t("miseEnFormeReponse")}</Bulle>
             </span>
           </section>
         ) : null}
@@ -202,15 +201,12 @@ export function ReglagesDuProjet({
         {/* Pour l'IA : le public des aides et la façon d'écrire du livre (F13-AC28, AC29) */}
         {proposer ? (
           <section className="reglages-projet__feuille" aria-labelledby={`${id}-ia`}>
-            <h2 id={`${id}-ia`}>Pour l’IA</h2>
+            <h2 id={`${id}-ia`}>{t("ia")}</h2>
             <span className="reg-ligne">
               <span className="reg-nom" id="projet-age">
-                Âge des lecteurs
+                {t("age")}
               </span>
-              <Bulle question="À quoi sert l’âge ?">
-                L’IA écrit et corrige pour des lecteurs de cet âge.
-                {projet.deClasse ? " C’est aussi l’âge des élèves qui écrivent." : ""}
-              </Bulle>
+              <Bulle question={t("ageQuestion")}>{t(projet.deClasse ? "ageReponseClasse" : "ageReponse")}</Bulle>
             </span>
             <div className="bascule" role="group" aria-labelledby="projet-age">
               {AGES.map((a) => (
@@ -218,33 +214,31 @@ export function ReglagesDuProjet({
                   key={a}
                   type="button"
                   aria-pressed={age === a}
-                  aria-label={NOMS_DES_AGES[a]}
+                  aria-label={a === "adultes" ? t("adultes") : t("ages", { de: a.split("-")[0], a: a.split("-")[1] })}
                   disabled={enCours}
                   onClick={() => {
                     setAge(a);
                     void regler({ ageDesLecteurs: a });
                   }}
                 >
-                  {a === "adultes" ? "Adultes" : a.replace("-", "–")}
+                  {a === "adultes" ? t("adultes") : a.replace("-", "–")}
                 </button>
               ))}
             </div>
             <span className="reg-ligne reg-ligne--espace">
               <label className="reg-nom" htmlFor="projet-ecriture">
-                Notre façon d’écrire
+                {t("ecriture")}
               </label>
-              <Bulle question="À quoi sert cette ligne ?">
-                Les aides qui écrivent ou réécrivent la suivent, avant tout le reste. Par exemple : « vous, au présent, phrases courtes ».
-              </Bulle>
+              <Bulle question={t("ecritureQuestion")}>{t("ecritureReponse")}</Bulle>
             </span>
             <input
               className="pchamp"
               id="projet-ecriture"
               type="text"
-              aria-label="Pour l’IA, notre façon d’écrire"
+              aria-label={t("ecritureChamp")}
               maxLength={300}
               value={ecriture}
-              placeholder="vous, au présent, phrases courtes"
+              placeholder={t("ecritureExemple")}
               onChange={(e) => {
                 setEcriture(e.target.value);
                 setEnregistre(false);
@@ -258,15 +252,12 @@ export function ReglagesDuProjet({
 
         {/* Les images créées : le style, replié sur celui choisi, et le héros (F10.2) */}
         <section className="reglages-projet__feuille" aria-labelledby={`${id}-images`}>
-          <h2 id={`${id}-images`}>Images</h2>
+          <h2 id={`${id}-images`}>{t("images")}</h2>
           <span className="reg-ligne">
             <span className="reg-nom" id="projet-style">
-              Style des images
+              {t("style")}
             </span>
-            <Bulle question="Que règle le style ?">
-              Toutes les images que l’IA crée dans ce projet le reprennent. Pour « Autre », décrivez une technique, jamais le nom d’un
-              artiste.
-            </Bulle>
+            <Bulle question={t("styleQuestion")}>{t("styleReponse")}</Bulle>
           </span>
           {stylesOuverts ? (
             <div className="styles-images" role="radiogroup" aria-labelledby="projet-style">
@@ -295,13 +286,13 @@ export function ReglagesDuProjet({
                   </span>
                   {s !== "autre" ? (
                     // Voir l'exemple en grand, sans choisir le style : un bouton dans l'étiquette ne la coche pas
-                    <Agrandissable className="style-image__loupe" src={exempleDuStyle(s, true)} nom={`l’exemple du style ${nomDuStyle(s)}`}>
+                    <Agrandissable className="style-image__loupe" src={exempleDuStyle(s, true)} nom={t("exempleDuStyle", { nom: nomDuStyle(s) })}>
                       <Icone nom="loupe" />
                     </Agrandissable>
                   ) : null}
                   <span className="style-image__nom">
-                    {s === "autre" ? "Autre, à décrire" : nomDuStyle(s)}
-                    {s === STYLE_PAR_DEFAUT ? <span className="style-image__defaut"> · par défaut</span> : null}
+                    {nomDuStyle(s)}
+                    {s === STYLE_PAR_DEFAUT ? <span className="style-image__defaut"> {t("parDefaut")}</span> : null}
                   </span>
                 </label>
               ))}
@@ -317,9 +308,9 @@ export function ReglagesDuProjet({
                 )}
               </span>
               <span className="reg-image__gestes">
-                <span className="reg-style__nom">{style === "autre" ? "Autre, à décrire" : nomDuStyle(style)}</span>
-                <button type="button" className="btn btn--petit" onClick={() => setStylesOuverts(true)} aria-label="Changer le style des images">
-                  Changer
+                <span className="reg-style__nom">{nomDuStyle(style)}</span>
+                <button type="button" className="btn btn--petit" onClick={() => setStylesOuverts(true)} aria-label={t("changerStyle")}>
+                  {t("changer")}
                 </button>
               </span>
             </div>
@@ -327,11 +318,11 @@ export function ReglagesDuProjet({
           {style === "autre" ? (
             <ChampTexte
               className="pchamp reg-style-autre"
-              aria-label="Le style, décrit par sa technique"
+              aria-label={t("styleAutre")}
               rows={2}
               maxLength={STYLE_AUTRE_MAX}
               value={styleAutre}
-              placeholder="Par exemple : linogravure en deux couleurs, traits épais"
+              placeholder={t("styleAutreExemple")}
               onChange={(e) => {
                 setStyleAutre(e.target.value);
                 setEnregistre(false);
@@ -345,12 +336,9 @@ export function ReglagesDuProjet({
             <label className="inter">
               <input type="checkbox" role="switch" checked={projet.herosAbsent} disabled={enCours} onChange={(e) => void regler({ herosAbsent: e.target.checked })} />
               <span className="inter__piste" aria-hidden="true" />
-              <span>Héros absent des images</span>
+              <span>{t("herosAbsent")}</span>
             </label>
-            <Bulle question="Pourquoi le laisser absent ?">
-              Seules ses mains peuvent paraître : il ne change pas d’une image à l’autre, et chaque lecteur peut s’y voir. Éteint, le héros
-              est dessiné d’après sa carte et son portrait, dans la Préparation.
-            </Bulle>
+            <Bulle question={t("herosQuestion")}>{t("herosReponse")}</Bulle>
           </span>
         </section>
 
@@ -365,13 +353,13 @@ export function ReglagesDuProjet({
               setOuvert("supprimer");
             }}
           >
-            Supprimer le projet
+            {t("supprimer")}
           </button>
         </p>
       </div>
       {ouvert === "supprimer" ? (
         <Dialogue
-          titre="Supprimer ce projet ?"
+          titre={t("supprimerTitre")}
           onFermer={() => setOuvert(null)}
           boutons={
             <button
@@ -386,18 +374,18 @@ export function ReglagesDuProjet({
                 })
               }
             >
-              Supprimer le projet
+              {t("supprimer")}
             </button>
           }
         >
           <ul className="dialogue__faits">
-            <li>« {projet.titre} » est effacé aussitôt, sans retour : ses scènes, ses images et ses PDF.</li>
-            <li>Son lien de lecture, s’il est partagé, ne mène plus à rien.</li>
-            {avecPass ? <li>Son pass du livre disparaît avec lui.</li> : null}
-            {projet.deClasse ? <li>La classe et ses élèves restent, dans « Mes classes ».</li> : null}
+            <li>{t("supprimerEfface", { titre: projet.titre })}</li>
+            <li>{t("supprimerLien")}</li>
+            {avecPass ? <li>{t("supprimerPass")}</li> : null}
+            {projet.deClasse ? <li>{t("supprimerClasse")}</li> : null}
           </ul>
           <label className="champ champ--plein">
-            <span>Pour confirmer, écrivez le titre du projet</span>
+            <span>{t("supprimerConfirmer")}</span>
             <input type="text" value={titreRetape} autoComplete="off" onChange={(e) => setTitreRetape(e.target.value)} />
           </label>
           {erreurSuppression ? (
@@ -417,7 +405,7 @@ export function ReglagesDuProjet({
         />
       ) : null}
       {ouvert === "image" ? (
-        <ChoisirImage projetId={projet.id} actuel={projet} pour="du projet" creer={{ sorte: "projet", id: projet.id }} onChoisir={choisirImage} onFermer={() => setOuvert(null)} />
+        <ChoisirImage projetId={projet.id} actuel={projet} pour={ti("pourLeProjet")} creer={{ sorte: "projet", id: projet.id }} onChoisir={choisirImage} onFermer={() => setOuvert(null)} />
       ) : null}
     </>
   );

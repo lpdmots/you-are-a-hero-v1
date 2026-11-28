@@ -6238,8 +6238,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lot 1 autorisé le même jour, pour lui seul, et construit en local (plus bas) ; les autres attendent
-  son instruction.**
+  lots 1 et 2 autorisés le même jour, chacun pour lui seul, et construits en local (plus bas) ; les
+  autres attendent son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
   chez un fournisseur (Stripe Managed Payments, Paddle, SES, Search Console,
@@ -6334,6 +6334,79 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    migration. *Dépend de 1. Preuve :* le test des textes complets passe ; la
    relecture indépendante par langue (un agent qui joue un enseignant du
    pays) lit les écrans rendus et ses points sont corrigés.
+   **Construit en local le 28 novembre 2026** (autorisé le même jour pour ce
+   lot seul, « Oui, lance le lot 2 »), un commit, rien poussé ni appliqué à la
+   vraie base :
+   - *Écrans :* les écrans de l'adulte, leurs messages d'erreur et libellés
+     d'accessibilité, leurs pluriels et leurs dates (ICU, `Intl`), et ce que les
+     élèves partagent avec lui (copie, « Chemins », lecteur), soit environ
+     3 400 textes français, chacun dans les quatre langues. Un fichier par espace
+     et par langue (`src/langues/messages/<langue>/<espace>.ts`, 22 espaces) ;
+     l'espace `metier` (états, onglets, sortes de projet et de récit,
+     catégories, degrés, refus de l'IA) est le français du domaine, mot pour mot
+     (test). Le serveur rend ses refus dans la langue de l'adulte
+     (`traducteur`, `src/langues/serveur.ts`) ; les pages de l'application
+     emportent leurs textes (`TextesDesEcrans`), le lecteur public les siens
+     seulement, les pages publiques ceux des composants communs et des tutos.
+   - *« Mon compte » :* « Langue et papier » : la langue (F16-AC02) et le format
+     du papier, A4 ou Letter, proposé d'après le navigateur tant que l'adulte
+     n'a rien choisi (F16-AC17, réglage seulement ; son usage à l'impression
+     vient aux lots 3 et 9).
+   - *Migration `format_du_papier`* (base locale seulement), contre le « sans
+     migration » prévu : `enseignants.papier`, `a4` ou `letter`, vide tant que
+     rien n'est choisi. Le ranger dans les réglages des fiches, en JSON, l'aurait
+     évitée, mais le papier sert aussi à l'affiche, aux étiquettes et aux
+     ressources.
+   - *Preuve :* le français identique au caractère près — chaque texte retiré
+     du code se retrouve tel quel dans le catalogue français (contrôle par
+     script), et chaque texte français mis en forme par `next-intl` rend son
+     texte écrit (test) ; `npm run verifier` et `npm run test:base` verts ;
+     F16-AC36, AC37, AC38 étendus aux 22 espaces. Relecture indépendante par
+     langue sur 54 captures du serveur local
+     (`npx playwright test --config playwright.local.config.ts langues-ecrans`,
+     un compte et un projet semés dans la langue du pays) : un enseignant de
+     Leeds, de Munich, de Madrid et de Bologne, 7, 6,5, 7 et 7 sur 10 ; tous
+     leurs points corrigés, sauf ceux qui tiennent au livre ou aux lots
+     suivants. Parcours Playwright non lancés, selon sa règle : la suite
+     complète est recommandée avant une mise en ligne.
+   - **Précisions prises en construisant, à faire confirmer par le porteur**
+     (trois au plus par échange) :
+     1. *Migration `format_du_papier`*, ci-dessus.
+     2. *Administration et `/essai-ia` en français :* le créateur seul les ouvre.
+     3. *Restés en français, pour leurs lots :* ce qui appartient au livre
+        (phrases de choix et renvois dans la copie, « Le héros » posé dans la
+        base, notes de marge du PDF de travail : « À finir », « Cette scène est
+        une impasse », « VERSION DE TRAVAIL ») — les quatre relecteurs voudraient
+        ces notes, qui ne s'adressent qu'à l'adulte, dans la langue de l'écran :
+        à trancher au lot 4 ; l'adresse `/classe` et l'identifiant proposé d'une
+        classe (lot 3) ; la dictée envoyée en français (lot 5) ; ce qui part chez
+        Stripe (lot 7) ; les vidéos (lot 10).
+     4. *Prix au format du pays* hors du français (« €5 », « 5 € »), avancé du
+        lot 7 ; le français garde « 5 € ».
+     5. *Mots retenus après relecture* (glossaire accordé) : en anglais « Not
+        started », « Praise », « AI tools », « opening scene », « Game
+        instructions » ; en allemand « Druckfertig », « Arbeitsblätter », « Noch
+        leer », « Anfangsszene » ; en espagnol « Por retocar », « Sellos »,
+        « Frases de acción » ; en italien « Approvata », « Da approvare »,
+        « Frasi d’azione » ; « section », « Abschnitt », « sección »,
+        « paragrafo » gardés pour le passage numéroté.
+     6. *Petits gestes propres à chaque langue :* les lettres des boutons de
+        mise en forme (B/I/U, F/K/U, N/K/S, G/C/S, raccourcis inchangés) ; les
+        commandes du « / » se cherchent aussi par leur nom traduit ; les heures
+        « 08:30 » hors du français.
+     7. *Fautes du français existant, gardées au caractère près* (aucune
+        corrigée, la règle étant le français identique ; à lui de dire s'il les
+        veut corrigées) : « 3 scènes ajoutés » (bloc de scènes) ; « 1 scène
+        proposés » ; « La partie disparaît… On ne pourra plus le restaurer » ;
+        « « La forêt » (partie) est supprimée. Vous le retrouvez » ; « Ses 1
+        scène sera hors du livre » ; « Les 1 éléments de la corbeille » ; « vers
+        La scène » ; « Ouvrir le ce passage » ; « Ils ne le verront plus dans
+        « Lire ». La bibliothèque non plus. », ambigu.
+     8. *Tests de langue :* les variables lues par l'analyseur ICU (une branche
+        d'un seul mot n'est pas une variable ; une traduction peut se passer
+        d'une variable qui ne fait que choisir une forme, comme le tutoiement ;
+        l'élision française `{dePrenom}` a pour sœur `{prenom}`) ; l'allemand
+        compose ses mots (« Klassenprojekt » garde « Klasse »).
 3. **La classe et les élèves.** Langue et fuseau de la classe proposés
    d'après le navigateur (F16-AC23, AC24), écrans des élèves, affiche,
    étiquettes et cursive du pays (F16-AC16), mots de passe par langue

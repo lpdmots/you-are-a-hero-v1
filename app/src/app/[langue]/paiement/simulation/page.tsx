@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { langueOuSource } from "@/langues/langues";
 import { notFound } from "next/navigation";
 import { enEuros } from "@/domaine/offre";
 import { EntreeIllustree } from "@/composants/EntreeIllustree";
 import { RENONCIATION, sessionSimulee } from "@/serveur/stripe";
 import { payerEnSimulation } from "./actions";
 
-export const metadata: Metadata = { title: "Paiement simulé" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("etoiles.simulation"))("titre") };
+}
 
 /**
  * La page de paiement de Stripe, simulée pour les essais (`STRIPE_SIMULE=1`) : ce qu'elle montre
@@ -15,24 +19,25 @@ export default async function Simulation({ searchParams }: { searchParams: Promi
   const { session = "", case: manque, carte } = await searchParams;
   const p = sessionSimulee(session);
   if (!p) notFound();
+  const t = await getTranslations("etoiles.simulation");
   return (
-    <EntreeIllustree titre="Paiement simulé" aide="Essais seulement : aucune carte n'est débitée.">
+    <EntreeIllustree titre={t("titre")} aide={t("aide")}>
       <p>
-        {p["line_items[0][price_data][product_data][name]"]} · <strong>{enEuros(Number(p["line_items[0][price_data][unit_amount]"]))}</strong>
+        {p["line_items[0][price_data][product_data][name]"]} · <strong>{enEuros(Number(p["line_items[0][price_data][unit_amount]"]), langueOuSource(await getLocale()))}</strong>
       </p>
       <form action={payerEnSimulation.bind(null, session)}>
         <label>
           <input type="checkbox" name="renonciation" value="oui" /> {p["custom_text[terms_of_service_acceptance][message]"] ?? RENONCIATION}
         </label>
         <label>
-          <input type="checkbox" name="carte" value="refusee" /> Carte refusée
+          <input type="checkbox" name="carte" value="refusee" /> {t("carteRefusee")}
         </label>
-        {manque ? <p role="alert">Cochez la case pour payer.</p> : null}
-        {carte ? <p role="alert">Votre carte a été refusée.</p> : null}
-        <button type="submit" className="btn btn--primaire">Payer</button>
+        {manque ? <p role="alert">{t("cocher")}</p> : null}
+        {carte ? <p role="alert">{t("refusee")}</p> : null}
+        <button type="submit" className="btn btn--primaire">{t("payer")}</button>
       </form>
       <p>
-        <a href={p.cancel_url}>Retour</a>
+        <a href={p.cancel_url}>{t("retour")}</a>
       </p>
     </EntreeIllustree>
   );

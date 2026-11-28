@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Icone } from "@/composants/Icone";
 import type { Liaison } from "@/domaine/copie";
@@ -21,19 +22,20 @@ export type GestesDeLiaison = {
 };
 
 export function HorsRecit({ liaisons, lecture }: { liaisons: Liaison[]; /** La copie ne s'écrit plus : les liens se lisent, sans réglage */ lecture: boolean }) {
+  const t = useTranslations("copie.liaisons");
   const { livre, pourEleve, droits, fiche, ouvrirLiaison } = useCopie();
   if (liaisons.length === 0) return null;
   const regle = droits.role === "adulte" && !lecture;
   return (
-    <section className="hors-recit" aria-label="Hors du récit">
-      <p className="hors-recit__titre">Hors du récit · jamais imprimé</p>
+    <section className="hors-recit" aria-label={t("horsRecit")}>
+      <p className="hors-recit__titre">{t("horsRecitTitre")}</p>
       {liaisons.map((liaison) => {
         const ouverte = fiche?.sorte === "liaison" && fiche.liaison === liaison.id;
         return regle ? (
           <div key={liaison.id} className={`lien-cache${ouverte ? " est-ouvert" : ""}`}>
             <button type="button" className="lien-cache__corps" aria-expanded={ouverte} onClick={() => ouvrirLiaison(liaison.id)}>
               <RepereDeLiaison liaison={liaison} livre={livre} pourEleve={false} />
-              <span className="lien-cache__regler">Régler ce lien</span>
+              <span className="lien-cache__regler">{t("regler")}</span>
             </button>
           </div>
         ) : (
@@ -48,6 +50,7 @@ export function HorsRecit({ liaisons, lecture }: { liaisons: Liaison[]; /** La c
 
 /** Les réglages d'une liaison cachée : son numéro, « Proposer comme choix », son retrait. */
 export function FicheLiaison({ liaison, services, gestes, onFermer }: { liaison: Liaison; services: Services; gestes: GestesDeLiaison; onFermer: () => void }) {
+  const t = useTranslations("copie.liaisons");
   const { livre } = useCopie();
   const [saisie, setSaisie] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
@@ -73,7 +76,7 @@ export function FicheLiaison({ liaison, services, gestes, onFermer }: { liaison:
   return (
     <section
       className="cx"
-      aria-label={scene ? `Lien caché · ${nom}` : "Lien caché"}
+      aria-label={scene ? t("titreNomme", { nom }) : t("titre")}
       onKeyDown={(e) => {
         if (e.key !== "Escape") return;
         e.preventDefault();
@@ -82,22 +85,22 @@ export function FicheLiaison({ liaison, services, gestes, onFermer }: { liaison:
     >
       <header className="cx__tete">
         <Icone nom="cle" />
-        <h3>Lien caché{scene ? ` · ${nom}` : ""}</h3>
-        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label="Fermer la fiche">
+        <h3>{scene ? t("titreNomme", { nom }) : t("titre")}</h3>
+        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label={t("fermer")}>
           <Icone nom="fermer" />
         </button>
       </header>
       <div className="cx__corps">
-        <p className="cx-aide">Le lecteur trouve lui-même où poursuivre : rien ne s’imprime ici. L’énigme s’écrit dans le texte.</p>
+        <p className="cx-aide">{t("aide")}</p>
         {scene ? (
           <div className="cx-numero">
-            <p className="cx-titre">Le numéro que doit donner l’énigme</p>
+            <p className="cx-titre">{t("numeroTitre")}</p>
             <p>
               {estDepart
-                ? `${nom} est le départ du livre : il porte toujours le n° 1.`
+                ? t("depart", { nom })
                 : numero
-                  ? `${nom} porte le n° ${numero}${fixe ? ", fixé : le passage le garde, même si d’autres changent de place." : ". Il n’est plus fixé : il peut changer."}`
-                  : `${nom} n’a pas de numéro : elle est hors du livre.`}
+                  ? t(fixe ? "fixe" : "nonFixe", { nom, numero: String(numero) })
+                  : t("horsDuLivre", { nom })}
             </p>
             {estDepart ? null : (
               <form
@@ -109,15 +112,15 @@ export function FicheLiaison({ liaison, services, gestes, onFermer }: { liaison:
               >
                 {numero && !fixe ? (
                   <button type="button" className="btn" disabled={attente} onClick={() => void fixer(null)}>
-                    Fixer le n° {numero}
+                    {t("fixerCeluiCi", { numero: String(numero) })}
                   </button>
                 ) : null}
                 <label className="champ">
-                  <span>Un autre numéro</span>
+                  <span>{t("autreNumero")}</span>
                   <input className="pchamp" type="text" inputMode="numeric" pattern="[0-9]*" maxLength={4} value={saisie} onChange={(e) => setSaisie(e.target.value.replace(/\D/g, ""))} />
                 </label>
                 <button type="submit" className="btn" disabled={attente || !Number.isInteger(voulu) || voulu < 1}>
-                  Fixer ce numéro
+                  {t("fixer")}
                 </button>
               </form>
             )}
@@ -130,7 +133,7 @@ export function FicheLiaison({ liaison, services, gestes, onFermer }: { liaison:
         ) : (
           <p className="cx-note cx-note--bloque">
             <Icone nom="bloque" />
-            <span>Ce lien caché mène à une scène supprimée. Retirez-le, ou restaurez la scène depuis la corbeille du projet.</span>
+            <span>{t("supprimee")}</span>
           </p>
         )}
         {scene ? (
@@ -146,9 +149,9 @@ export function FicheLiaison({ liaison, services, gestes, onFermer }: { liaison:
                   gestes.proposer(liaison, liaison.libelle);
                 }}
               >
-                Proposer comme choix
+                {t("proposer")}
               </button>
-              <span className="cx-aide">Une phrase de choix remplace alors le lien caché, à la fin du texte.</span>
+              <span className="cx-aide">{t("proposerAide")}</span>
             </p>
           ) : (
             <form
@@ -161,11 +164,11 @@ export function FicheLiaison({ liaison, services, gestes, onFermer }: { liaison:
               }}
             >
               <label className="champ champ--plein">
-                <span>Ce que fait le lecteur</span>
-                <input className="pchamp" type="text" maxLength={200} value={libelle} autoFocus placeholder="Par exemple : Déchiffrer les symboles" onChange={(e) => setLibelle(e.target.value)} />
+                <span>{t("libelle")}</span>
+                <input className="pchamp" type="text" maxLength={200} value={libelle} autoFocus placeholder={t("exemple")} onChange={(e) => setLibelle(e.target.value)} />
               </label>
               <button type="submit" className="btn" disabled={!libelle.trim()}>
-                Proposer comme choix
+                {t("proposer")}
               </button>
             </form>
           )
@@ -181,7 +184,7 @@ export function FicheLiaison({ liaison, services, gestes, onFermer }: { liaison:
           }}
         >
           <Icone nom="corbeille" />
-          Retirer ce lien caché
+          {t("retirer")}
         </button>
       </footer>
     </section>

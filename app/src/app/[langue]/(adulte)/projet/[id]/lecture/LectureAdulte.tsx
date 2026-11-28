@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icone } from "@/composants/Icone";
 import { LectureClient } from "@/composants/lecture/LectureClient";
 import { TamponScene } from "@/composants/TamponScene";
@@ -25,6 +26,7 @@ export function LectureAdulte({
 }: {
   projetId: string; titre: string; livre: LivreLu; depart: string; reprendre: boolean; provenance: Provenance;
 }) {
+  const t = useTranslations("lecture.essai");
   const bandeau = (p: PassageLu) => (
     <div className="lu-bandeau">
       <span className="lu-bandeau__chapitre">
@@ -34,10 +36,10 @@ export function LectureAdulte({
       <span className="lu-bandeau__scene">
         {p.reference ? <span className="code">{referenceScene(p.reference)}</span> : null} {p.titre ?? ""}
       </span>
-      {p.horsLivre ? <span className="lu-bandeau__hors">Hors du livre</span> : null}
+      {p.horsLivre ? <span className="lu-bandeau__hors">{t("horsDuLivre")}</span> : null}
       {p.etat ? <TamponScene etat={p.etat} vide={p.vide} /> : null}
       <Link className="lien" href={`/projet/${projetId}/scene/${p.id}?de=lecture&lecture=${encodeURIComponent(requeteDeProvenance(provenance))}`}>
-        Ouvrir la scène
+        {t("ouvrirLaScene")}
         <Icone nom="fleche" />
       </Link>
     </div>
@@ -49,9 +51,9 @@ export function LectureAdulte({
       pourEleve={false}
       cle={`lecture-essai:${projetId}`}
       reprendre={reprendre}
-      titre="Lecture d’essai"
+      titre={t("titre")}
       sousTitre={titre}
-      aide={{ question: "Que lit-on ici ?", texte: "Le texte des scènes tel qu’il est écrit aujourd’hui, validé ou non. Lire ne change l’état d’aucune scène." }}
+      aide={{ question: t("aideQuestion"), texte: t("aideTexte") }}
       quitter={adresseDeQuitter(projetId, provenance)}
       bandeau={bandeau}
     />

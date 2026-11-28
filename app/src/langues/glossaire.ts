@@ -111,7 +111,7 @@ export const GLOSSAIRE: readonly Terme[] = [
   },
   {
     nom: "Fiche de rédaction",
-    formes: { fr: ["fiche de rédaction", "fiches de rédaction"], en: ["writing sheet", "writing sheets"], de: ["schreibblatt", "schreibblätter"], es: ["ficha de escritura", "fichas de escritura"], it: ["scheda di scrittura", "schede di scrittura"] },
+    formes: { fr: ["fiche de rédaction", "fiches de rédaction"], en: ["writing sheet", "writing sheets"], de: ["arbeitsblatt", "arbeitsblätter"], es: ["ficha de escritura", "fichas de escritura"], it: ["scheda di scrittura", "schede di scrittura"] },
   },
   {
     nom: "Affiche de la classe",
@@ -123,7 +123,7 @@ export const GLOSSAIRE: readonly Terme[] = [
   },
   {
     nom: "Encouragement",
-    formes: { fr: ["encouragement", "encouragements"], en: ["encouragement", "encouragements"], de: ["lob"], es: ["ánimo", "ánimos"], it: ["incoraggiamento", "incoraggiamenti"] },
+    formes: { fr: ["encouragement", "encouragements"], en: ["praise"], de: ["lob"], es: ["sello", "sellos"], it: ["incoraggiamento", "incoraggiamenti"] },
   },
   {
     nom: "Suivi du travail",
@@ -174,11 +174,11 @@ export const GLOSSAIRE: readonly Terme[] = [
   },
   // Les états de la scène (F07.1), tels que les tampons les écrivent
   { nom: "En cours", formes: { fr: ["en cours"], en: ["in progress"], de: ["in arbeit"], es: ["en curso"], it: ["in corso"] } },
-  { nom: "À valider", formes: { fr: ["à valider"], en: ["to approve"], de: ["zu prüfen"], es: ["por validar"], it: ["da convalidare"] } },
-  { nom: "À reprendre", formes: { fr: ["à reprendre"], en: ["to revise"], de: ["zu überarbeiten"], es: ["por revisar"], it: ["da rivedere"] } },
-  { nom: "Validé", formes: { fr: ["validé", "validée", "validées"], en: ["approved"], de: ["freigegeben"], es: ["validada", "validadas"], it: ["convalidata", "convalidate"] } },
-  { nom: "Prête", formes: { fr: ["prête", "prêtes"], en: ["ready"], de: ["fertig"], es: ["lista", "listas"], it: ["pronta", "pronte"] } },
-  { nom: "Texte vide", formes: { fr: ["texte vide"], en: ["empty text"], de: ["leerer text"], es: ["texto vacío"], it: ["testo vuoto"] } },
+  { nom: "À valider", formes: { fr: ["à valider"], en: ["to approve"], de: ["zu prüfen"], es: ["por validar"], it: ["da approvare"] } },
+  { nom: "À reprendre", formes: { fr: ["à reprendre"], en: ["to revise"], de: ["zu überarbeiten"], es: ["por retocar"], it: ["da rivedere"] } },
+  { nom: "Validé", formes: { fr: ["validé", "validée", "validées"], en: ["approved"], de: ["freigegeben"], es: ["validada", "validadas"], it: ["approvata", "approvate"] } },
+  { nom: "Prête", formes: { fr: ["prête", "prêtes"], en: ["ready"], de: ["druckfertig"], es: ["lista", "listas"], it: ["pronta", "pronte"] } },
+  { nom: "Texte vide", formes: { fr: ["texte vide"], en: ["not started"], de: ["noch leer"], es: ["texto vacío"], it: ["testo vuoto"] } },
   {
     nom: "Étiquette de l'élève",
     formes: { fr: ["étiquette", "étiquettes"], en: ["label", "labels"], de: ["kärtchen"], es: ["etiqueta", "etiquetas"], it: ["etichetta", "etichette"] },

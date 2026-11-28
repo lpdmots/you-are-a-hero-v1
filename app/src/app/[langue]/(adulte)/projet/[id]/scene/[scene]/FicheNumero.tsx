@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Icone } from "@/composants/Icone";
 import { fixerNumero, numeroDeLaScene } from "../../../actions-texte";
@@ -10,6 +11,7 @@ import { fixerNumero, numeroDeLaScene } from "../../../actions-texte";
  * plus de points de vie, rends-toi au 100 »). Une fiche à filet canard, celui de la décision.
  */
 export function FicheNumero({ sceneId, nom, onFixe, onFermer }: { sceneId: string; nom: string; onFixe: (numero: number) => void; onFermer: () => void }) {
+  const t = useTranslations("scene.numero");
   const [lu, setLu] = useState<{ numero: number | null; total: number } | null>(null);
   const [saisie, setSaisie] = useState("");
   const [erreur, setErreur] = useState<string | null>(null);
@@ -50,21 +52,23 @@ export function FicheNumero({ sceneId, nom, onFixe, onFermer }: { sceneId: strin
       <header className="cx__tete">
         <Icone nom="cadenas" />
         <h3 id="fiche-numero-t" tabIndex={-1} ref={titre}>
-          Fixer le numéro de {nom}
+          {t("titre", { nom })}
         </h3>
-        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label="Fermer la fiche">
+        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label={t("fermer")}>
           <Icone nom="fermer" />
         </button>
       </header>
       <div className="cx__corps">
-        {lu === null && !erreur ? <p role="status">Un instant…</p> : null}
+        {lu === null && !erreur ? <p role="status">{t("instant")}</p> : null}
         {lu ? (
           <>
-            <p>{lu.numero ? `Ce passage porte le n° ${lu.numero}.` : "Ce passage n’a pas encore de numéro : il est hors du livre."} Fixé, il le gardera, même si d’autres passages changent de place.</p>
+            <p>
+              {lu.numero ? t("porte", { numero: String(lu.numero) }) : t("sansNumero")} {t("garde")}
+            </p>
             <p className="cx__cmd">
               {lu.numero ? (
                 <button type="button" className="btn btn--primaire" disabled={attente} aria-busy={attente || undefined} onClick={() => void fixer(lu.numero!)}>
-                  Garder ce numéro
+                  {t("garderCe")}
                 </button>
               ) : null}
             </p>
@@ -76,19 +80,17 @@ export function FicheNumero({ sceneId, nom, onFixe, onFermer }: { sceneId: strin
               }}
             >
               <label className="champ">
-                <span>Ou un autre numéro</span>
+                <span>{t("autre")}</span>
                 <input className="pchamp" type="text" inputMode="numeric" pattern="[0-9]*" maxLength={4} value={saisie} onChange={(e) => setSaisie(e.target.value.replace(/\D/g, ""))} />
               </label>
               <button type="submit" className="btn" disabled={attente || !Number.isInteger(voulu) || voulu < 1}>
-                Fixer ce numéro
+                {t("fixer")}
               </button>
             </form>
             {Number.isInteger(voulu) && voulu > lu.total ? (
               <p className="cx-note cx-note--avert">
                 <Icone nom="alerte" />
-                <span>
-                  Le livre ne compte que {lu.total} passage{lu.total > 1 ? "s" : ""} pour l’instant. Le numéro sera fixé ; il faudra que le livre atteigne {voulu} passages avant le PDF définitif.
-                </span>
+                <span>{t("tropGrand", { total: lu.total, voulu: String(voulu) })}</span>
               </p>
             ) : null}
           </>

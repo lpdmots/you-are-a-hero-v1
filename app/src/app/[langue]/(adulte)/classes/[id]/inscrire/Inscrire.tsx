@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { unstable_rethrow, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type ClipboardEvent, type KeyboardEvent } from "react";
 import { Etapes } from "@/composants/Etapes";
@@ -9,7 +10,7 @@ import {
   construireLot, lireLignes, lirePersonne, nomPourEleves, pointsARegler, trier,
   type Eleve, type LigneLot, type Personne, type PointARegler, type ProfilConnu,
 } from "@/domaine/eleves";
-import { majuscule, pluriel } from "@/domaine/texte";
+import { majuscule } from "@/domaine/texte";
 import { inscrireEleves } from "../../actions";
 import styles from "./inscrire.module.css";
 
@@ -24,6 +25,8 @@ let numero = 0;
 const ligne = (prenom = "", nom = ""): Rang => ({ cle: (numero += 1), prenom, nom });
 
 export function Inscrire({ classeId, inscrits, connus }: { classeId: string; inscrits: Eleve[]; connus: ProfilConnu[] }) {
+  const t = useTranslations("classes.inscrire");
+  const tn = useTranslations("classes");
   const routeur = useRouter();
   const avecConnus = connus.length > 0;
   const [etape, setEtape] = useState(avecConnus ? 1 : 2);
@@ -41,7 +44,7 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
     titre.current?.focus();
   }, [etape]);
 
-  const noms = avecConnus ? ["Élèves déjà connus", "Nouveaux élèves", "Vérifier"] : ["Vos élèves", "Vérifier"];
+  const noms = avecConnus ? [t("etapeConnus"), t("etapeNouveaux"), t("etapeVerifier")] : [t("etapeVos"), t("etapeVerifier")];
   const rang = avecConnus ? etape : etape - 1;
   const nb = rangs.filter((r) => r.prenom.trim()).length;
 
@@ -119,7 +122,7 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
       } catch (incident) {
         // L'envoi n'est pas arrivé : la liste préparée reste à l'écran, au lieu de l'écran d'incident
         unstable_rethrow(incident);
-        setErreur("L’envoi n’a pas abouti. Votre liste est gardée : vérifiez la connexion à internet, puis réessayez.");
+        setErreur(t("envoiRate"));
         return;
       }
       if (!r.ok) {
@@ -136,9 +139,9 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
     corps = (
       <>
         <h2 id="lot-t" tabIndex={-1} ref={titre}>
-          Qui retrouvez-vous cette année ?
+          {t("retrouvez")}
         </h2>
-        <p className={styles.aide}>Un élève coché garde son code et ses anciens textes.</p>
+        <p className={styles.aide}>{t("cocheAide")}</p>
         {groupes.map((groupe) => {
           const membres = trier(connus.filter((e) => e.de === groupe));
           const tous = membres.every((e) => coches.has(e.id));
@@ -147,7 +150,7 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
               <header>
                 <h3>{groupe}</h3>
                 <button type="button" className="lien" onClick={() => membres.forEach((e) => basculer(e.id, !tous))}>
-                  {tous ? "Tout décocher" : "Tout cocher"}
+                  {tous ? t("toutDecocher") : t("toutCocher")}
                 </button>
               </header>
               <ul>
@@ -167,11 +170,9 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
           );
         })}
         <footer className={styles.pied}>
-          <p>
-            <b>{coches.size}</b> élève{pluriel(coches.size)} coché{pluriel(coches.size)}
-          </p>
+          <p>{t.rich("coches", { n: coches.size, b: (m) => <b>{m}</b> })}</p>
           <button type="button" className="btn btn--primaire btn--grand" onClick={suite}>
-            Continuer
+            {t("continuer")}
             <Icone nom="fleche" />
           </button>
         </footer>
@@ -181,15 +182,15 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
     corps = (
       <>
         <h2 id="lot-t" tabIndex={-1} ref={titre}>
-          {avecConnus ? "Les nouveaux élèves" : "Vos élèves"}
+          {avecConnus ? t("lesNouveaux") : t("vos")}
         </h2>
-        <p className={styles.aide}>Un élève par ligne. Vous pouvez aussi coller une liste.</p>
+        <p className={styles.aide}>{t("saisieAide")}</p>
         <div className={styles.saisie} role="group" aria-labelledby="lot-t">
           <p className={styles.saisieTete} aria-hidden="true">
             <span />
-            <span>Prénom</span>
+            <span>{t("prenom")}</span>
             <span>
-              Nom <span className="facultatif">facultatif</span>
+              {t("nom")} <span className="facultatif">{t("facultatif")}</span>
             </span>
           </p>
           <ol>
@@ -203,7 +204,7 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
                   id={`eleve-prenom-${i}`}
                   type="text"
                   value={r.prenom}
-                  aria-label={`Prénom, ligne ${i + 1}`}
+                  aria-label={t("prenomLigne", { n: i + 1 })}
                   aria-invalid={oubli === i ? true : undefined}
                   maxLength={40}
                   autoComplete="off"
@@ -216,7 +217,7 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
                   className="pchamp"
                   type="text"
                   value={r.nom}
-                  aria-label={`Nom, ligne ${i + 1}`}
+                  aria-label={t("nomLigne", { n: i + 1 })}
                   maxLength={60}
                   autoComplete="off"
                   spellCheck={false}
@@ -225,7 +226,7 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
                   onKeyDown={(e) => ligneSuivante(i, e)}
                 />
                 {ecrit(r) ? (
-                  <button type="button" className={styles.recapCmd} aria-label={`Effacer la ligne ${i + 1}`} onClick={() => { setOubli(null); setRangs((x) => ranger(x.filter((_, k) => k !== i))); }}>
+                  <button type="button" className={styles.recapCmd} aria-label={t("effacerLigne", { n: i + 1 })} onClick={() => { setOubli(null); setRangs((x) => ranger(x.filter((_, k) => k !== i))); }}>
                     <Icone nom="fermer" />
                   </button>
                 ) : (
@@ -238,20 +239,20 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
         {oubli !== null ? (
           <p className={`erreur ${styles.erreur}`} role="alert">
             <Icone nom="alerte" />
-            <span>Ligne {oubli + 1} : écrivez le prénom.</span>
+            <span>{t("oubli", { n: oubli + 1 })}</span>
           </p>
         ) : null}
         <footer className={styles.pied}>
           <p>
-            <b>{nb}</b> <span>{avecConnus ? (nb > 1 ? "nouveaux élèves" : "nouvel élève") : `élève${pluriel(nb)}`}</span>
+            <b>{nb}</b> <span>{avecConnus ? t("nouveaux", { n: nb }) : t("eleves", { n: nb })}</span>
           </p>
           {avecConnus ? (
             <button type="button" className="btn btn--grand" onClick={retour}>
-              Retour
+              {t("precedent")}
             </button>
           ) : null}
           <button type="button" className="btn btn--primaire btn--grand" disabled={!nb && !coches.size} onClick={suite}>
-            Continuer
+            {t("continuer")}
             <Icone nom="fleche" />
           </button>
         </footer>
@@ -271,18 +272,13 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
         const meme = p.ligne.meme;
         return (
           <li key={p.ligne.cle} className={styles.point}>
-            <p>
-              <b>
-                {p.ligne.prenom} {p.ligne.nom}
-              </b>{" "}
-              était déjà dans {meme.de}. Est-ce le même élève ?
-            </p>
+            <p>{t.rich("dejaDans", { prenom: p.ligne.prenom, nom: p.ligne.nom, de: meme.de, b: (m) => <b>{m}</b> })}</p>
             <div className={styles.rang}>
               <button type="button" className="btn" onClick={() => remplacer(p.rang, { type: "connu", eleve: meme })}>
-                Oui, le même : il garde son code
+                {t("oui")}
               </button>
               <button type="button" className="btn" onClick={() => remplacer(p.rang, { ...p.ligne, meme: null })}>
-                Non, un autre élève
+                {t("non")}
               </button>
             </div>
           </li>
@@ -298,16 +294,13 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
         remplacer(p.rang, ligne.type === "neuf" ? { ...ligne, nom } : { ...ligne, eleve: { ...ligne.eleve, nom }, nomDonne: true });
       return (
         <li key={ligne.type === "neuf" ? ligne.cle : ligne.eleve.id} className={styles.point}>
-          <p>
-            <b>Deux {prenom} dans la classe.</b> Écrivez le nom {neuf ? "du nouveau" : "de l’un des deux"}, ou son initiale : les
-            élèves liront «&nbsp;{lu}&nbsp;» et, par exemple, «&nbsp;{prenom}&nbsp;D.&nbsp;».
-          </p>
+          <p>{t.rich(neuf ? "doubleNeuf" : "doubleConnu", { prenom, lu, b: (m) => <b>{m}</b> })}</p>
           <label className={styles.pointChamp}>
-            {neuf ? `Nom du nouveau ${prenom}` : `Nom de ${prenom}, déjà connu`}
+            {neuf ? t("nomDuNouveau", { prenom }) : t("nomDeConnu", { prenom })}
             <input
               className="pchamp"
               type="text"
-              placeholder="Durand, ou D."
+              placeholder={t("exempleNom")}
               maxLength={60}
               onBlur={(e) => { const v = e.target.value.trim(); if (v) donner(v); }}
               onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }}
@@ -320,13 +313,13 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
     corps = (
       <>
         <h2 id="lot-t" tabIndex={-1} ref={titre}>
-          Vérifiez la liste
+          {t("verifiez")}
         </h2>
         {points.length ? (
           <section className={styles.regler} aria-labelledby="regler-t">
             <h3 id="regler-t" tabIndex={-1} ref={aRegler}>
               <Icone nom="alerte" />
-              À régler avant d’inscrire
+              {t("aRegler")}
             </h3>
             <ul>{points.map(unPoint)}</ul>
           </section>
@@ -335,8 +328,8 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
           {ordre.map(([l, i]) =>
             edition?.rang === i && l.type === "neuf" ? (
               <li key={l.cle} className={styles.recapEdition}>
-                <input className="pchamp" type="text" value={edition.prenom} aria-label="Prénom" maxLength={40} onChange={(e) => setEdition({ ...edition, prenom: e.target.value })} autoFocus />
-                <input className="pchamp" type="text" value={edition.nom} aria-label="Nom, facultatif" placeholder="Nom, facultatif" maxLength={60} onChange={(e) => setEdition({ ...edition, nom: e.target.value })} />
+                <input className="pchamp" type="text" value={edition.prenom} aria-label={t("prenom")} maxLength={40} onChange={(e) => setEdition({ ...edition, prenom: e.target.value })} autoFocus />
+                <input className="pchamp" type="text" value={edition.nom} aria-label={t("nomFacultatif")} placeholder={t("nomFacultatif")} maxLength={60} onChange={(e) => setEdition({ ...edition, nom: e.target.value })} />
                 <button
                   type="button"
                   className="btn btn--petit"
@@ -346,7 +339,7 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
                     setEdition(null);
                   }}
                 >
-                  Valider
+                  {t("valider")}
                 </button>
               </li>
             ) : (
@@ -356,15 +349,15 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
                   <b>{prenomDe(l)}</b>
                   {nomDe(l) ? ` ${nomDe(l)}` : ""}
                 </span>
-                {nc && nn ? <span className={styles.recapQuoi}>{l.type === "connu" ? "garde son code" : "nouveau"}</span> : null}
+                {nc && nn ? <span className={styles.recapQuoi}>{l.type === "connu" ? t("gardeSonCode") : t("nouveau")}</span> : null}
                 {l.type === "neuf" ? (
-                  <button type="button" className={styles.recapCmd} aria-label={`Corriger ${l.prenom}`} onClick={() => setEdition({ rang: i, prenom: l.prenom, nom: l.nom })}>
+                  <button type="button" className={styles.recapCmd} aria-label={t("corriger", { prenom: l.prenom })} onClick={() => setEdition({ rang: i, prenom: l.prenom, nom: l.nom })}>
                     <Icone nom="crayon" />
                   </button>
                 ) : (
                   <span className={styles.recapCmd} aria-hidden="true" />
                 )}
-                <button type="button" className={styles.recapCmd} aria-label={`Retirer ${prenomDe(l)} de la liste`} onClick={() => { setEdition(null); setLignes((x) => x.filter((_, k) => k !== i)); }}>
+                <button type="button" className={styles.recapCmd} aria-label={t("retirerDeLaListe", { prenom: prenomDe(l) })} onClick={() => { setEdition(null); setLignes((x) => x.filter((_, k) => k !== i)); }}>
                   <Icone nom="fermer" />
                 </button>
               </li>
@@ -379,26 +372,24 @@ export function Inscrire({ classeId, inscrits, connus }: { classeId: string; ins
         ) : null}
         <footer className={styles.pied}>
           <p>
-            <b>
-              {n} élève{pluriel(n)}
-            </b>
+            <b>{tn("nEleves", { n })}</b>
             {points.length ? (
               <>
                 {" · "}
                 <button type="button" className="lien" onClick={() => { aRegler.current?.scrollIntoView({ block: "center" }); aRegler.current?.focus(); }}>
-                  {points.length} point{pluriel(points.length)} à régler
-                </button>{" "}
-                avant d’inscrire
+                  {t("points", { n: points.length })}
+                </button>
+                {t("avantDInscrire")}
               </>
             ) : nc && nn ? (
-              ` : ${nc} garde${nc > 1 ? "nt" : ""} leur code, ${nn} nouveau${pluriel(nn, "x")}`
+              t("repartition", { connus: nc, nouveaux: nn })
             ) : null}
           </p>
           <button type="button" className="btn btn--grand" onClick={retour}>
-            Retour
+            {t("precedent")}
           </button>
           <button type="button" className="btn btn--primaire btn--grand" disabled={!!points.length || !n || enCours} aria-busy={enCours || undefined} onClick={inscrire}>
-            Inscrire {n} élève{pluriel(n)}
+            {t("inscrireN", { n })}
           </button>
         </footer>
       </>

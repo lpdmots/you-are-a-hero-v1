@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 /** « autre » : une suite proposée avec le message, par exemple « Choisir un autre départ ». */
@@ -10,6 +11,7 @@ const Contexte = createContext<(m: Message) => void>(() => {});
 export const useMessage = () => useContext(Contexte);
 
 export function Messages({ children }: { children: ReactNode }) {
+  const t = useTranslations("composants");
   const [message, setMessage] = useState<Message | null>(null);
   const minuteur = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -51,7 +53,7 @@ export function Messages({ children }: { children: ReactNode }) {
                   setMessage(null);
                 }}
               >
-                Annuler
+                {t("annuler")}
               </button>
             ) : null}
           </div>

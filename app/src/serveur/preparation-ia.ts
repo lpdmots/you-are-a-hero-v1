@@ -1,6 +1,6 @@
 import "server-only";
 import { carnetDe, histoireDuProjet } from "./ia/aides/contexte";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
+import { traducteur } from "@/langues/serveur";
 import { guidage, HEROS_SANS_NOM, ongletDuHeros, type Rubrique } from "@/domaine/preparation";
 import type { Enseignant } from "./adulte";
 import { idees as aideIdees, questions as aideQuestions, retenons as aideRetenons, type EntreeEtape } from "./ia/aides/preparation";
@@ -26,6 +26,7 @@ export type ReponsePreparation =
   | { ok: true; sorte: "retenons"; texte: string; reste: string | null }
   | { ok: false; message: string };
 
+/** En français ; l'adulte le lit dans sa langue (`preparation.etape.rienARediger`) */
 export const RIEN_A_REDIGER = "Retenez d’abord une idée, ou écrivez quelques mots : l’IA rédige d’après eux.";
 
 /** Ce que l'aide d'une étape reçoit, relu dans la base. Null si le projet n'est pas à l'adulte. */
@@ -70,12 +71,14 @@ export async function entreeDeLEtape(e: Enseignant, projetId: string, etape: Rub
 export async function demanderPourLEtape(
   e: Enseignant, projetId: string, etape: Rubrique, sorte: SorteAidePreparation, herosId: string | null = null,
 ): Promise<ReponsePreparation> {
+  // Les refus dans la langue de l'adulte (F16, lot 2) ; ce qui part vers l'IA reste en français (lot 5)
+  const t = traducteur(e.langue, "preparation");
   const entree = await entreeDeLEtape(e, projetId, etape, herosId);
-  if (!entree) return { ok: false, message: "Ce projet n’existe plus." };
+  if (!entree) return { ok: false, message: t("erreurs.projetDisparu") };
   if (sorte === "retenons") {
     // « Grandes étapes » retient des parties, pas un texte : le lot 6 y apporte ses idées de parties
-    if (etape === "etapes") return { ok: false, message: MESSAGES_IA.pasDeReponse };
-    if (!entree.retenu.trim() && !entree.idees.some((i) => i.etat === "retenue")) return { ok: false, message: RIEN_A_REDIGER };
+    if (etape === "etapes") return { ok: false, message: traducteur(e.langue, "metier")("ia.pasDeReponse") };
+    if (!entree.retenu.trim() && !entree.idees.some((i) => i.etat === "retenue")) return { ok: false, message: t("etape.rienARediger") };
     const r = await demanderUneAide(e, aideRetenons, entree);
     return r.ok ? { ok: true, sorte, texte: r.valeur.texte, reste: r.reste } : { ok: false, message: r.message };
   }

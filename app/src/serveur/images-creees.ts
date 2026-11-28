@@ -1,14 +1,13 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { paragraphesACorriger } from "@/domaine/correction";
 import {
   FORMAT_DE_LA_COUVERTURE, casesPropres, retenusDeLaCouverture, textesDemandes, textesDemandesPropres, textesProposes, type CasesDeCouverture, type SorteDeTexte, type UsageDeLaCouverture,
 } from "@/domaine/couverture";
 import type { Texte } from "@/domaine/copie";
 import {
-  REFERENCES_MAX, candidatsDeLImage, estCadrage, nomDuStyle, promptDeCouverture, promptDeLaScene, promptDuReperage, type Cadrage, type Candidat, type Repere, type Retenu, type StyleDuProjet,
+  REFERENCES_MAX, candidatsDeLImage, estCadrage, promptDeCouverture, promptDeLaScene, promptDuReperage, type Cadrage, type Candidat, type Repere, type Retenu, type StyleDuProjet,
 } from "@/domaine/illustration";
 import { pagesParDefaut, pagesPropres } from "@/domaine/pages";
 import type { Enseignant } from "./adulte";
@@ -22,6 +21,7 @@ import { cheminProposition, deposerLesPropositions, promptDeLaReference, type So
 import { planPourLesAides } from "./plan-ia";
 import { estUuid, planDe, preparationDe } from "./recit";
 import { clientService } from "./supabase";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * Les images créées du lot 8 de l'étape 8 (F10.1, F10.2, F11.4), côté serveur : l'image de
@@ -37,7 +37,10 @@ import { clientService } from "./supabase";
 
 type Echec = { ok: false; message: string };
 const echec = (message: string): Echec => ({ ok: false, message });
-const PERDU = "Cet élément n’existe plus.";
+/** Les textes dans la langue de l'adulte (F16, lot 2) : écrits aussi dans la demande, qu'il relit plus tard */
+const textes = (e: Enseignant) => traducteur(e.langue, "images");
+const pasDImage = (e: Enseignant): string => traducteur(e.langue, "metier")("ia.pasDImage");
+const perdu = (e: Enseignant): Echec => echec(textes(e)("serveur.perdu"));
 
 
 const styleDe = (p: Projet): StyleDuProjet => ({ style: p.styleImages, autre: p.styleAutre });
@@ -51,11 +54,11 @@ type Sujet = { projetId: string; sorte: Repere; cibleId: string; titre: string; 
  * d'après un titre seul, et ne dirait rien du lieu.
  */
 async function sujetDe(e: Enseignant, sorte: Repere, id: string): Promise<Sujet | Echec> {
-  if (!estUuid(id)) return echec(PERDU);
+  if (!estUuid(id)) return perdu(e);
   if (sorte === "chapitre") {
     const { data } = await e.supabase.from("chapitres").select("projet_id, titre, resume").eq("id", id).is("supprime_le", null).maybeSingle();
-    if (!data) return echec(PERDU);
-    if (!String(data.resume ?? "").trim()) return echec("Écrivez d’abord le résumé du chapitre.");
+    if (!data) return perdu(e);
+    if (!String(data.resume ?? "").trim()) return echec(textes(e)("reperage.resumeDuChapitre"));
     return { projetId: data.projet_id as string, sorte, cibleId: id, titre: data.titre as string, resume: data.resume as string };
   }
   if (sorte === "partie") {
@@ -63,21 +66,21 @@ async function sujetDe(e: Enseignant, sorte: Repere, id: string): Promise<Sujet 
       e.supabase.from("parties").select("projet_id, titre").eq("id", id).is("supprime_le", null).maybeSingle(),
       e.supabase.from("chapitres").select("titre, resume").eq("partie_id", id).is("supprime_le", null).order("rang"),
     ]);
-    if (!partie) return echec(PERDU);
+    if (!partie) return perdu(e);
     const resumes = (chapitres ?? []).filter((c) => String(c.resume ?? "").trim()).map((c) => `${c.titre} : ${String(c.resume).trim()}`);
-    if (!resumes.length) return echec("Écrivez d’abord le résumé d’un de ses chapitres.");
+    if (!resumes.length) return echec(textes(e)("reperage.resumeDUnChapitre"));
     return { projetId: partie.projet_id as string, sorte, cibleId: id, titre: partie.titre as string, resume: resumes.join(" ") };
   }
   const [projet, preparation] = await Promise.all([projetDe(e, id), preparationDe(e, id)]);
-  if (!projet || !preparation) return echec(PERDU);
+  if (!projet || !preparation) return perdu(e);
   const resume = [preparation.univers, preparation.enjeu].map((t) => t.trim()).filter(Boolean).join(" ");
-  if (!resume) return echec("Écrivez d’abord l’univers de l’histoire, dans la Préparation.");
+  if (!resume) return echec(textes(e)("reperage.univers"));
   return { projetId: id, sorte, cibleId: id, titre: projet.titre, resume };
 }
 
 async function promptDuSujet(e: Enseignant, sujet: Sujet): Promise<{ projet: Projet; prompt: string } | Echec> {
   const [projet, preparation] = await Promise.all([projetDe(e, sujet.projetId), sujet.sorte === "projet" ? null : preparationDe(e, sujet.projetId)]);
-  if (!projet) return echec(PERDU);
+  if (!projet) return perdu(e);
   return { projet, prompt: promptDuReperage({ ...sujet, univers: preparation?.univers }, styleDe(projet)) };
 }
 
@@ -190,8 +193,8 @@ async function ouvrir(
     })
     .select("id")
     .single();
-  if (error?.code === "23505") return echec(d.cible === "scene" ? "Une image est déjà en route pour cette scène." : "Une image est déjà en route pour cet élément.");
-  if (error || !data) return echec(MESSAGES_IA.pasDImage);
+  if (error?.code === "23505") return echec(textes(e)(d.cible === "scene" ? "serveur.enRouteScene" : "serveur.enRouteElement"));
+  if (error || !data) return echec(pasDImage(e));
   return { id: data.id as string };
 }
 
@@ -203,7 +206,7 @@ async function ouvrir(
 async function poserLeReperage(e: Enseignant, demande: string, sujet: Sujet, images: readonly Uint8Array[]): Promise<void> {
   const imageId = await inscrireLImage(e, sujet.projetId, images[0]);
   if (!imageId) {
-    await ecrire(demande, { etat: "echec", message: MESSAGES_IA.pasDImage });
+    await ecrire(demande, { etat: "echec", message: pasDImage(e) });
     return;
   }
   const { data: d } = await clientService().from("demandes_d_images").select("image_avant, visuel_avant").eq("id", demande).single();
@@ -213,7 +216,7 @@ async function poserLeReperage(e: Enseignant, demande: string, sujet: Sujet, ima
   const autres = images.length > 1 ? await deposerLesPropositions(e.id, sujet.projetId, images.slice(1)) : [];
   await ecrire(demande, {
     etat: autres.length ? "prete" : "posee", propositions: autres, image_posee: imageId,
-    message: inchange ? null : "Vous aviez choisi une autre image entre-temps : celle-ci est parmi les images du projet.",
+    message: inchange ? null : textes(e)("serveur.autreImage"),
   });
 }
 
@@ -227,7 +230,7 @@ export async function demanderLeReperage(e: Enseignant, sorte: Repere, id: strin
   if ("ok" in sujet) return sujet;
   const lu = await promptDuSujet(e, sujet);
   if ("ok" in lu) return lu;
-  if (!e.reglagesIa.proposer) return echec(MESSAGES_IA.pasDImage);
+  if (!e.reglagesIa.proposer) return echec(pasDImage(e));
   const ouverte = await ouvrir(e, { projetId: sujet.projetId, cible: sorte, cibleId: id, dOffice: options.dOffice });
   if ("ok" in ouverte) return ouverte;
   const travail = async () => {
@@ -240,7 +243,7 @@ export async function demanderLeReperage(e: Enseignant, sorte: Repere, id: strin
       await poserLeReperage(e, ouverte.id, sujet, r.images);
     } catch (erreur) {
       console.error("Image de repérage", erreur);
-      await ecrire(ouverte.id, { etat: "echec", message: MESSAGES_IA.pasDImage });
+      await ecrire(ouverte.id, { etat: "echec", message: pasDImage(e) });
     }
   };
   return { ok: true, demande: ouverte.id, travail };
@@ -253,7 +256,7 @@ export async function demanderLeReperage(e: Enseignant, sorte: Repere, id: strin
  * l'adulte en a choisi une autre entre-temps ; la seconde attend dans le panneau de la carte.
  */
 export async function demanderLaReference(e: Enseignant, sorte: SorteDeCarte, id: string): Promise<Lancee> {
-  if (!e.reglagesIa.proposer) return echec(MESSAGES_IA.pasDImage);
+  if (!e.reglagesIa.proposer) return echec(pasDImage(e));
   const lu = await promptDeLaReference(e, sorte, id);
   if (!lu.ok) return echec(lu.message);
   const ouverte = await ouvrir(e, { projetId: lu.projetId, cible: sorte, cibleId: id });
@@ -267,7 +270,7 @@ export async function demanderLaReference(e: Enseignant, sorte: SorteDeCarte, id
       }
       const imageId = await inscrireLImage(e, lu.projetId, r.images[0]);
       if (!imageId) {
-        await ecrire(ouverte.id, { etat: "echec", message: MESSAGES_IA.pasDImage });
+        await ecrire(ouverte.id, { etat: "echec", message: pasDImage(e) });
         return;
       }
       const { data: d } = await clientService().from("demandes_d_images").select("image_avant").eq("id", ouverte.id).single();
@@ -277,11 +280,11 @@ export async function demanderLaReference(e: Enseignant, sorte: SorteDeCarte, id
       const autres = r.images.length > 1 ? await deposerLesPropositions(e.id, lu.projetId, r.images.slice(1)) : [];
       await ecrire(ouverte.id, {
         etat: autres.length ? "prete" : "posee", propositions: autres, image_posee: imageId,
-        message: inchange ? null : "Vous aviez choisi une autre image entre-temps : celle-ci est parmi les images du projet.",
+        message: inchange ? null : textes(e)("serveur.autreImage"),
       });
     } catch (erreur) {
       console.error("Image de référence", erreur);
-      await ecrire(ouverte.id, { etat: "echec", message: MESSAGES_IA.pasDImage });
+      await ecrire(ouverte.id, { etat: "echec", message: pasDImage(e) });
     }
   };
   return { ok: true, demande: ouverte.id, travail };
@@ -442,7 +445,7 @@ export async function ouvrirLImageDeScene(e: Enseignant, sceneId: string): Promi
     demande,
     idee: scene.idee, description: scene.description, candidats: candidatsDeLImage(candidats, projet.herosAbsent), herosAbsent: projet.herosAbsent,
     herosNonDessines: projet.herosAbsent ? candidats.filter((c) => c.sorte === "personnage" && c.heros).map((c) => c.nom) : [],
-    style: nomDuStyle(projet.styleImages),
+    style: textes(e)(`styles.${projet.styleImages}`),
   };
 }
 
@@ -476,8 +479,8 @@ async function preparerLaScene(e: Enseignant, sceneId: string, d: DemandeDeScene
  */
 export async function promptDeLImageDeScene(e: Enseignant, sceneId: string, d: DemandeDeScene): Promise<{ ok: true; prompt: string } | Echec> {
   const prepare = await preparerLaScene(e, sceneId, d);
-  if (!prepare) return echec("Cette scène n’existe plus.");
-  if (!prepare.description) return echec("Décrivez d’abord ce que montre l’image.");
+  if (!prepare) return echec(textes(e)("serveur.sceneDisparue"));
+  if (!prepare.description) return echec(textes(e)("serveur.decrireLImage"));
   return { ok: true, prompt: prepare.prompt };
 }
 
@@ -487,7 +490,7 @@ export async function promptDeLImageDeScene(e: Enseignant, sceneId: string, d: D
  */
 export async function proposerLaDescription(e: Enseignant, sceneId: string, d: DemandeDeScene): Promise<{ ok: true; description: string; reste: string | null } | Echec> {
   const prepare = await preparerLaScene(e, sceneId, d);
-  if (!prepare) return echec("Cette scène n’existe plus.");
+  if (!prepare) return echec(textes(e)("serveur.sceneDisparue"));
   const paragraphes = paragraphesACorriger(prepare.scene.texte).map((p) => p.texte).join("\n").slice(0, 6000);
   // Jamais de refus faute de texte (F13, 27 octobre 2026) : sans texte ni idée, le titre et la consigne de la scène, le chapitre
   const [{ data: chapitre }, { data: scene }] = await Promise.all([
@@ -531,9 +534,9 @@ async function lesReferences(e: Enseignant, projetId: string, ids: readonly stri
  */
 export async function demanderLImageDeScene(e: Enseignant, sceneId: string, d: DemandeDeScene & { apresBloc?: string | null; alt?: string }): Promise<Lancee> {
   const prepare = await preparerLaScene(e, sceneId, d);
-  if (!prepare) return echec("Cette scène n’existe plus.");
-  if (!prepare.description) return echec("Décrivez d’abord ce que montre l’image, ou faites proposer la description.");
-  if (!e.reglagesIa.proposer) return echec(MESSAGES_IA.pasDImage);
+  if (!prepare) return echec(textes(e)("serveur.sceneDisparue"));
+  if (!prepare.description) return echec(textes(e)("serveur.decrireOuProposer"));
+  if (!e.reglagesIa.proposer) return echec(pasDImage(e));
   const apresBloc = typeof d.apresBloc === "string" && /^[\w-]{1,64}$/.test(d.apresBloc) ? d.apresBloc : null;
   const ouverte = await ouvrir(e, {
     projetId: prepare.scene.projetId, cible: "scene", cibleId: sceneId, apresBloc, cadrage: d.cadrage, detouree: d.detouree, alt: d.alt,
@@ -549,10 +552,10 @@ export async function demanderLImageDeScene(e: Enseignant, sceneId: string, d: D
         return;
       }
       const propositions = await deposerLesPropositions(e.id, prepare.scene.projetId, r.images);
-      await ecrire(ouverte.id, propositions.length ? { etat: "prete", propositions } : { etat: "echec", message: MESSAGES_IA.pasDImage });
+      await ecrire(ouverte.id, propositions.length ? { etat: "prete", propositions } : { etat: "echec", message: pasDImage(e) });
     } catch (erreur) {
       console.error("Image de scène", erreur);
-      await ecrire(ouverte.id, { etat: "echec", message: MESSAGES_IA.pasDImage });
+      await ecrire(ouverte.id, { etat: "echec", message: pasDImage(e) });
     }
   };
   return { ok: true, demande: ouverte.id, travail };
@@ -647,15 +650,15 @@ export async function noterLesCasesDeLaCouverture(e: Enseignant, projetId: strin
 /** « Copier le prompt » de la couverture, sans IA : d'après la description, sinon l'idée, avec les textes cochés (F10-AC52, F11-AC112). */
 export async function promptDeLaCouverture(e: Enseignant, projetId: string): Promise<{ ok: true; prompt: string } | Echec> {
   const c = await laCouverture(e, projetId);
-  if (!c) return echec(PERDU);
-  if (!c.description.trim() && !c.idee.trim()) return echec("Décrivez d’abord ce que montre la couverture.");
+  if (!c) return perdu(e);
+  if (!c.description.trim() && !c.idee.trim()) return echec(textes(e)("serveur.decrireLaCouverture"));
   return { ok: true, prompt: (await preparerLaCouverture(e, c)).prompt };
 }
 
 /** « ✦ Proposer la description » de la couverture : d'après l'idée, l'univers et l'enjeu, avec la place des textes cochés. */
 export async function proposerLaCouverture(e: Enseignant, projetId: string): Promise<{ ok: true; description: string; reste: string | null } | Echec> {
   const c = await laCouverture(e, projetId);
-  if (!c) return echec(PERDU);
+  if (!c) return perdu(e);
   // Jamais de refus faute de texte (F13, 27 octobre 2026) : sans idée, l'IA part de toute la
   // Préparation et du plan ; avec rien d'autre que le titre, elle part du titre
   const [preparation, plan] = await Promise.all([preparationDe(e, projetId), planDe(e, projetId)]);
@@ -715,12 +718,12 @@ const DELAI_DE_LA_COUVERTURE_MS = 240_000;
  */
 export async function demanderLaCouverture(e: Enseignant, projetId: string, usage: UsageDeLaCouverture): Promise<Lancee> {
   const c = await laCouverture(e, projetId);
-  if (!c) return echec(PERDU);
-  if (!c.description.trim() && !c.idee.trim()) return echec("Décrivez d’abord ce que montre la couverture, ou faites proposer la description.");
-  if (!e.reglagesIa.proposer) return echec(MESSAGES_IA.pasDImage);
+  if (!c) return perdu(e);
+  if (!c.description.trim() && !c.idee.trim()) return echec(textes(e)("serveur.decrireLaCouvertureOuProposer"));
+  if (!e.reglagesIa.proposer) return echec(pasDImage(e));
   const prepare = await preparerLaCouverture(e, c);
   const ouverte = await ouvrir(e, { projetId, cible: "couverture", cibleId: projetId });
-  if ("ok" in ouverte) return ouverte.message.startsWith("Une image est déjà en route") ? echec("Une couverture est déjà en route.") : ouverte;
+  if ("ok" in ouverte) return ouverte.message === textes(e)("serveur.enRouteElement") ? echec(textes(e)("serveur.couvertureEnRoute")) : ouverte;
   const travail = async () => {
     try {
       const references = await lesReferences(e, projetId, prepare.references);
@@ -735,7 +738,7 @@ export async function demanderLaCouverture(e: Enseignant, projetId: string, usag
       }
       const imageId = await inscrireLaCouverture(e, projetId, r.images[0], prepare.textes);
       if (!imageId) {
-        await ecrire(ouverte.id, { etat: "echec", message: MESSAGES_IA.pasDImage });
+        await ecrire(ouverte.id, { etat: "echec", message: pasDImage(e) });
         return;
       }
       const { data: d } = await clientService().from("demandes_d_images").select("image_avant").eq("id", ouverte.id).single();
@@ -744,11 +747,11 @@ export async function demanderLaCouverture(e: Enseignant, projetId: string, usag
       if (inchange) await e.supabase.from("projets").update({ couverture_id: imageId }).eq("id", projetId);
       await ecrire(ouverte.id, {
         etat: "posee", propositions: [], image_posee: imageId,
-        message: inchange ? null : "Vous aviez posé une autre couverture entre-temps : celle-ci est parmi les images du projet.",
+        message: inchange ? null : textes(e)("serveur.autreCouverture"),
       });
     } catch (erreur) {
       console.error("Couverture", erreur);
-      await ecrire(ouverte.id, { etat: "echec", message: MESSAGES_IA.pasDImage });
+      await ecrire(ouverte.id, { etat: "echec", message: pasDImage(e) });
     }
   };
   return { ok: true, demande: ouverte.id, travail };

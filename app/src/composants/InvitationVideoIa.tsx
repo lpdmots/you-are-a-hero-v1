@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { reglerAide } from "@/app/[langue]/(adulte)/actions-compte";
 import { AIDE_UTILISEE, enEtoiles } from "@/domaine/aides-ia";
-import { afficheDe, CLE_INVITATION_IA, dureeLisible, VIDEO_IA } from "@/domaine/tutos";
+import { afficheDe, CLE_INVITATION_IA, VIDEO_IA } from "@/domaine/tutos";
 import { Icone } from "./Icone";
-import { useLecteur } from "./Tutos";
+import { useLecteur, useTextesDesTutos } from "./Tutos";
 import styles from "./EspaceAdulte.module.css";
 
 /**
@@ -16,24 +17,27 @@ import styles from "./EspaceAdulte.module.css";
  * compte), une fois la vidéo ouverte d'ici puis refermée, ou dès qu'une aide répond.
  */
 export function InvitationVideoIa({ etoiles }: { etoiles: number | null }) {
+  const t = useTranslations("colonne.invitation");
+  const { titre: titreDe, duree: dureeDe } = useTextesDesTutos();
   const [montree, setMontree] = useState(true);
   const nePlusAfficher = () => {
     setMontree(false);
     void reglerAide(CLE_INVITATION_IA, true).catch(() => undefined);
   };
   // Une invitation suivie n'a plus à rester : la vidéo se retrouve dans « Mon compte »
-  const { ouvrir, element } = useLecteur(false, { note: "À revoir dans « Mon compte »", onFermer: nePlusAfficher });
+  const { ouvrir, element } = useLecteur(false, { note: t("note"), onFermer: nePlusAfficher });
   useEffect(() => {
     const partir = () => setMontree(false);
     window.addEventListener(AIDE_UTILISEE, partir);
     return () => window.removeEventListener(AIDE_UTILISEE, partir);
   }, []);
-  const duree = dureeLisible(VIDEO_IA);
+  const duree = dureeDe(VIDEO_IA);
+  const titre = titreDe(VIDEO_IA);
   return (
     <>
       {montree ? (
         <div className={styles.invitationIa}>
-          <button type="button" className={styles.invVoir} onClick={() => ouvrir(VIDEO_IA)} title={`${VIDEO_IA.titre} · vidéo de ${duree}`}>
+          <button type="button" className={styles.invVoir} onClick={() => ouvrir(VIDEO_IA)} title={t("titre", { titre, duree })}>
             <span className={styles.invAffiche} aria-hidden="true">
               <Image src={afficheDe(VIDEO_IA)} alt="" fill sizes="64px" />
               <span className={styles.invRond}>
@@ -45,14 +49,14 @@ export function InvitationVideoIa({ etoiles }: { etoiles: number | null }) {
             {/* Colonne repliée : le signe de l'IA seul, le titre en bulle */}
             <Icone nom="ia" className={styles.invSigne} />
             <span className={styles.invTexte}>
-              <b>{VIDEO_IA.titre}</b>
+              <b>{titre}</b>
               <span>
                 {duree}
-                {etoiles ? ` · ${enEtoiles(etoiles)} pour essayer` : null}
+                {etoiles ? ` ${t("pourEssayer", { etoiles: enEtoiles(etoiles) })}` : null}
               </span>
             </span>
           </button>
-          <button type="button" className={styles.invFermer} onClick={nePlusAfficher} aria-label="Ne plus afficher cette vidéo" title="Ne plus afficher">
+          <button type="button" className={styles.invFermer} onClick={nePlusAfficher} aria-label={t("nePlusAfficherCetteVideo")} title={t("nePlusAfficher")}>
             <Icone nom="fermer" />
           </button>
         </div>

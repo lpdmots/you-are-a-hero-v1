@@ -4,6 +4,7 @@
  * `nettoyerTexte` ne laisse passer que ce qu'il connaît.
  */
 
+import type { useTranslations } from "next-intl";
 import {
   CONSTRUCTIONS, estConstruction, NOMS_DES_SIGNES, phraseDeChoix, SIGNES_ACTION, signeDe, type Construction, type FormuleRenvoi, type SigneAction,
 } from "./preparation";
@@ -89,6 +90,16 @@ export const nomDuChoix = (l: { libelle: string; cache?: boolean }): string => (
 export const leChoix = (l: { libelle: string }): string => (l.libelle.trim() ? `Le choix « ${l.libelle.trim()} »` : "La suite");
 /** Le message d'un choix supprimé, accordé : « Le choix « Traverser » est supprimé. », « La suite est supprimée. » */
 export const supprimeDit = (l: { libelle: string }): string => `${leChoix(l)} est ${l.libelle.trim() ? "supprimé" : "supprimée"}.`;
+/**
+ * Les mêmes noms dans la langue de l'écran (F16, lot 2), d'après un traducteur de l'espace « copie »
+ * (`useTranslations("copie")`) : le français est mot pour mot celui de `nomDuChoix`, `leChoix` et `supprimeDit`.
+ * « Suite », qui est au livre, reste celui du lot 4.
+ */
+type TraduireCopie = ReturnType<typeof useTranslations<"copie">>;
+export const nomDuChoixTraduit = (l: { libelle: string; cache?: boolean }, t: TraduireCopie): string => (l.cache ? t("choix.lienCache") : l.libelle.trim() || SUITE);
+export const leChoixTraduit = (l: { libelle: string }, t: TraduireCopie): string => (l.libelle.trim() ? t("choix.leChoix", { libelle: l.libelle.trim() }) : t("choix.laSuite"));
+export const supprimeDitTraduit = (l: { libelle: string }, t: TraduireCopie): string =>
+  l.libelle.trim() ? t("choix.supprime", { libelle: l.libelle.trim() }) : t("choix.suiteSupprimee");
 export const ALT_MAX = 200;
 export const LEGENDE_MAX = 300;
 export const LIBELLE_MAX = 200;

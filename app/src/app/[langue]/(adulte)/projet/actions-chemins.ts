@@ -1,6 +1,8 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import { revaliderPartout } from "@/langues/revalider";
+import type { Catalogue } from "@/langues/messages/fr";
 import { CODES_DES_LIMITES, type Limite } from "@/domaine/offre";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { ajouterUnBloc, annulerUnBloc, enregistrerReglagesDuBloc } from "@/serveur/bloc-de-scenes";
@@ -22,12 +24,16 @@ import { phraseDeLaBase } from "@/serveur/base-traduite";
 type Echec = { ok: false; erreur: string; limite?: Limite };
 type Fait<T = object> = ({ ok: true } & T) | Echec;
 
-const echec = async (e: EchecDuPlan, parDefaut: string): Promise<Echec> => {
+type Refus = keyof Catalogue["chemins"]["erreurs"];
+
+/** `parDefaut` : le refus à dire, dans la langue de la page, quand la base n'en dit pas un à montrer */
+const echec = async (e: EchecDuPlan, parDefaut: Refus): Promise<Echec> => {
   if (e.dit) return { ok: false, erreur: e.dit };
+  const t = await getTranslations("chemins.erreurs");
   const limite = e.base?.code ? CODES_DES_LIMITES[e.base.code] : undefined;
-  if (limite) return { ok: false, erreur: "La scène n’a pas été ajoutée : le livre gratuit est complet.", limite };
+  if (limite) return { ok: false, erreur: t("livreComplet"), limite };
   // La base écrit ses refus en français pour la personne (codes P0001 à P0003) ; les autres ne se montrent pas
-  return { ok: false, erreur: e.base?.code && /^P000\d$/.test(e.base.code) ? await phraseDeLaBase(e.base.message) : parDefaut };
+  return { ok: false, erreur: e.base?.code && /^P000\d$/.test(e.base.code) ? await phraseDeLaBase(e.base.message) : t(parDefaut) };
 };
 
 const rafraichir = (projetId: string | null) => {
@@ -45,7 +51,7 @@ export async function ajouterSceneDepuisLeSchema(
 ): Promise<Fait<{ scene: { id: string; reference: number; titre: string | null }; choix: ChoixPose }>> {
   const e = await exigerEnseignant();
   const fait = await ajouterSceneApres(e, chapitreId, de, libelle, titre);
-  if (!fait.ok) return echec(fait, "La scène n’a pas pu être ajoutée. Réessayez.");
+  if (!fait.ok) return echec(fait, "sceneNonAjoutee");
   rafraichir(fait.projetId);
   return { ok: true, scene: fait.scenes[0], choix: fait.choix[0] };
 }
@@ -54,7 +60,7 @@ export async function ajouterSceneDepuisLeSchema(
 export async function relierDepuisLeSchema(chapitreId: string, de: string, vers: string, libelle: string): Promise<Fait<{ choix: ChoixPose }>> {
   const e = await exigerEnseignant();
   const fait = await ajouterAuPlan(e, chapitreId, [], [{ de, vers, libelle }]);
-  if (!fait.ok) return echec(fait, "Le choix n’a pas pu être ajouté. Réessayez.");
+  if (!fait.ok) return echec(fait, "choixNonAjoute");
   rafraichir(fait.projetId);
   return { ok: true, choix: fait.choix[0] };
 }
@@ -66,7 +72,7 @@ export async function relierDepuisLeSchema(chapitreId: string, de: string, vers:
 export async function relierChoixDuSchema(sceneId: string, renvoiId: string, vers: string | null): Promise<Fait> {
   const e = await exigerEnseignant();
   const fait = await relierChoix(e, sceneId, renvoiId, vers);
-  if (!fait.ok) return echec(fait, vers ? "Le choix n’a pas pu être relié. Réessayez." : "La liaison n’a pas pu être annulée.");
+  if (!fait.ok) return echec(fait, vers ? "choixNonRelie" : "liaisonNonAnnulee");
   rafraichir(fait.projetId);
   return { ok: true };
 }
@@ -78,7 +84,7 @@ export async function relierChoixDuSchema(sceneId: string, renvoiId: string, ver
 export async function supprimerChoixDuSchema(sceneId: string, renvoiId: string, entiere = false): Promise<Fait<{ bloc: unknown; place: Place }>> {
   const e = await exigerEnseignant();
   const fait = await retirerChoix(e, sceneId, renvoiId, entiere === true);
-  if (!fait.ok) return echec(fait, "Le choix n’a pas pu être supprimé. Réessayez.");
+  if (!fait.ok) return echec(fait, "choixNonSupprime");
   rafraichir(fait.projetId);
   return { ok: true, bloc: fait.bloc, place: fait.place };
 }
@@ -90,7 +96,7 @@ export async function supprimerChoixDuSchema(sceneId: string, renvoiId: string, 
 export async function remettreChoixDuSchema(sceneId: string, bloc: unknown, place?: Partial<Place>, retire?: string): Promise<Fait> {
   const e = await exigerEnseignant();
   const fait = await remettreChoix(e, sceneId, bloc, place ?? {}, typeof retire === "string" ? [retire] : []);
-  if (!fait.ok) return echec(fait, "Le choix n’a pas pu être remis.");
+  if (!fait.ok) return echec(fait, "choixNonRemis");
   rafraichir(fait.projetId);
   return { ok: true };
 }
@@ -101,14 +107,14 @@ export async function remettreChoixDuSchema(sceneId: string, bloc: unknown, plac
 export async function lireChoixDuSchema(sceneId: string, lienId: string): Promise<Fait<{ bloc: Choix | Liaison; formule: FormuleRenvoi; constructions: Construction[] }>> {
   const e = await exigerEnseignant();
   const fait = await lireChoix(e, sceneId, lienId);
-  return fait.ok ? fait : echec(fait, "Ce choix n’a pas pu être ouvert. Réessayez.");
+  return fait.ok ? fait : echec(fait, "choixNonOuvert");
 }
 
 /** La phrase d'un choix, ses destinations ou leur ordre, changés depuis « Chemins » : enregistrés aussitôt, à sa place dans le texte (F03-AC72, AC73). */
 export async function modifierChoixDuSchema(sceneId: string, bloc: unknown): Promise<Fait> {
   const e = await exigerEnseignant();
   const fait = await modifierChoix(e, sceneId, bloc);
-  if (!fait.ok) return echec(fait, "Le choix n’a pas pu être enregistré. Réessayez.");
+  if (!fait.ok) return echec(fait, "choixNonEnregistre");
   rafraichir(fait.projetId);
   return { ok: true };
 }
@@ -122,7 +128,7 @@ export async function cacherChoixDuSchema(sceneId: string, blocId: string, cible
   const fixe = await fixerPourLiaison(cible, null);
   if (!fixe.ok) return fixe;
   const fait = await cacherChoix(e, sceneId, blocId);
-  if (!fait.ok) return echec(fait, "Le choix n’a pas pu être caché. Réessayez.");
+  if (!fait.ok) return echec(fait, "choixNonCache");
   rafraichir(fait.projetId);
   return { ok: true, bloc: fait.bloc, place: fait.place, liaison: fait.liaison.id, numero: fixe.numero };
 }
@@ -131,7 +137,7 @@ export async function cacherChoixDuSchema(sceneId: string, blocId: string, cible
 export async function proposerLiaisonDuSchema(sceneId: string, liaisonId: string, libelle: string): Promise<Fait<{ liaison: unknown; choix: string }>> {
   const e = await exigerEnseignant();
   const fait = await proposerLiaison(e, sceneId, liaisonId, libelle);
-  if (!fait.ok) return echec(fait, "Le lien caché n’a pas pu devenir un choix. Réessayez.");
+  if (!fait.ok) return echec(fait, "lienNonChoix");
   rafraichir(fait.projetId);
   return { ok: true, liaison: fait.liaison, choix: fait.choix.id };
 }
@@ -140,7 +146,7 @@ export async function proposerLiaisonDuSchema(sceneId: string, liaisonId: string
 export async function retirerLiaisonDuSchema(sceneId: string, liaisonId: string): Promise<Fait<{ liaison: unknown }>> {
   const e = await exigerEnseignant();
   const fait = await retirerLiaison(e, sceneId, liaisonId);
-  if (!fait.ok) return echec(fait, "Le lien caché n’a pas pu être retiré. Réessayez.");
+  if (!fait.ok) return echec(fait, "lienNonRetire");
   rafraichir(fait.projetId);
   return { ok: true, liaison: fait.liaison };
 }
@@ -149,7 +155,7 @@ export async function retirerLiaisonDuSchema(sceneId: string, liaisonId: string)
 export async function remettreLiaisonDuSchema(sceneId: string, liaison: unknown, retire?: string): Promise<Fait> {
   const e = await exigerEnseignant();
   const fait = await remettreLiaison(e, sceneId, liaison, typeof retire === "string" ? [retire] : []);
-  if (!fait.ok) return echec(fait, "Le lien caché n’a pas pu être remis.");
+  if (!fait.ok) return echec(fait, "lienNonRemis");
   rafraichir(fait.projetId);
   return { ok: true };
 }
@@ -158,7 +164,7 @@ export async function remettreLiaisonDuSchema(sceneId: string, liaison: unknown,
 export async function annulerAjoutDuSchema(choix: ChoixPose[], scenes: string[]): Promise<Fait> {
   const e = await exigerEnseignant();
   const fait = await annulerAjout(e, choix, scenes);
-  if (!fait.ok) return echec(fait, "L’ajout n’a pas pu être annulé.");
+  if (!fait.ok) return echec(fait, "ajoutNonAnnule");
   rafraichir(fait.projetId);
   return { ok: true };
 }
@@ -173,7 +179,7 @@ export async function ajouterBlocDepuisLeSchema(
 ): Promise<Fait<{ scenes: { cle: string; id: string; reference: number; titre: string | null }[]; choix: ChoixPose[]; consignePrise: string | null }>> {
   const e = await exigerEnseignant();
   const fait = await ajouterUnBloc(e, chapitreId, proposition, { prendreConsigne });
-  if (!fait.ok) return echec(fait, "Le bloc n’a pas pu être ajouté. Réessayez.");
+  if (!fait.ok) return echec(fait, "blocNonAjoute");
   rafraichir(fait.projetId);
   return { ok: true, scenes: fait.scenes, choix: fait.choix, consignePrise: fait.consignePrise };
 }
@@ -182,7 +188,7 @@ export async function ajouterBlocDepuisLeSchema(
 export async function annulerBlocDuSchema(choix: ChoixPose[], scenes: string[], consigne?: { scene: string; texte: string }): Promise<Fait> {
   const e = await exigerEnseignant();
   const fait = await annulerUnBloc(e, choix, scenes, consigne);
-  if (!fait.ok) return echec(fait, "L’ajout n’a pas pu être annulé.");
+  if (!fait.ok) return echec(fait, "ajoutNonAnnule");
   rafraichir(fait.projetId);
   return { ok: true };
 }
@@ -190,5 +196,5 @@ export async function annulerBlocDuSchema(choix: ChoixPose[], scenes: string[], 
 /** Les deux réglages du bloc, gardés avec le compte (F13.7). */
 export async function reglerLeBloc(reglages: unknown): Promise<Fait> {
   const e = await exigerEnseignant();
-  return (await enregistrerReglagesDuBloc(e, reglages)) ? { ok: true } : { ok: false, erreur: "Ce réglage n’a pas pu être enregistré." };
+  return (await enregistrerReglagesDuBloc(e, reglages)) ? { ok: true } : { ok: false, erreur: (await getTranslations("chemins.erreurs"))("reglageNonEnregistre") };
 }

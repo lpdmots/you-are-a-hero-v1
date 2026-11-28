@@ -1,4 +1,6 @@
 import "server-only";
+import { traducteur } from "@/langues/serveur";
+import type { Catalogue } from "@/langues/messages/fr";
 import type { Enseignant } from "./adulte";
 import { assurerOrdre, retoucherDepuisLePlan } from "./copie";
 import { estUuid } from "./recit";
@@ -19,7 +21,9 @@ import { constructionsUtiles, estConstruction, estFormuleRenvoi, type Constructi
 type ErreurDeBase = { code?: string; message: string } | null;
 /** `dit` : ce qu'on répond à la personne ; sinon `base`, l'erreur de la base, que l'action traduit. */
 export type EchecDuPlan = { ok: false; dit?: string; base?: ErreurDeBase };
-const refus = (dit: string): EchecDuPlan => ({ ok: false, dit });
+/** Un refus dit à l'adulte, dans sa langue (F16, lot 2) */
+export type Refus = keyof Catalogue["chemins"]["erreurs"];
+const refus = (e: Enseignant, cle: Refus): EchecDuPlan => ({ ok: false, dit: traducteur(e.langue, "chemins")(`erreurs.${cle}`) });
 
 const propre = (texte: unknown, max: number): string => String(texte ?? "").trim().replace(/\s+/g, " ").slice(0, max);
 
@@ -52,10 +56,10 @@ async function constructionsDuProjet(e: Enseignant, projetId: string): Promise<C
  * scène (une scène, un choix), un lien tiré (un choix), et plus tard un bloc de scènes (F13.7).
  */
 export async function ajouterAuPlan(e: Enseignant, chapitreId: string, scenes: SceneAAjouter[], choix: ChoixAAjouter[]): Promise<AjoutAuPlan | EchecDuPlan> {
-  if (!estUuid(chapitreId)) return refus("Ce chapitre n’existe pas.");
+  if (!estUuid(chapitreId)) return refus(e, "chapitreInexistant");
   const { data: chapitre } = await e.supabase.from("chapitres").select("projet_id").eq("id", chapitreId).maybeSingle();
   const projetId = chapitre?.projet_id as string | undefined;
-  if (!projetId) return refus("Ce chapitre n’existe pas.");
+  if (!projetId) return refus(e, "chapitreInexistant");
   // Un libellé vide est une suite, choix sans action : « Rends-toi au 12. » (F05.2, F03-AC77)
   const libelles = choix.map((c) => propre(c.libelle, LIBELLE_MAX));
   const utiles = await constructionsDuProjet(e, projetId);
@@ -114,8 +118,8 @@ export async function retirerChoix(
 ): Promise<{ ok: true; projetId: string; bloc: Choix; place: Place } | EchecDuPlan> {
   const lu = estUuid(renvoiId) ? await texteDuPlan(e, sceneId) : null;
   const bloc = lu ? (phraseDuRenvoi(lu.texte, renvoiId) ?? lu.texte.filter(estChoix).find((b) => b.id === renvoiId)) : undefined;
-  if (!lu || !bloc) return refus("Ce choix n’est plus dans la scène.");
-  if (!entiere && !estAuto(bloc) && bloc.children.filter(estRenvoi).length > 1) return refus("Cette phrase mène à plusieurs scènes : ouvrez ce choix pour la modifier.");
+  if (!lu || !bloc) return refus(e, "choixHorsScene");
+  if (!entiere && !estAuto(bloc) && bloc.children.filter(estRenvoi).length > 1) return refus(e, "plusieursScenes");
   const fait = await retoucherDepuisLePlan(e, sceneId, { retire: [bloc.id] });
   if (!fait.ok) return { ok: false, base: fait.erreur };
   return { ok: true, projetId: lu.projetId, bloc, place: voisinsDe(lu.texte, bloc.id) };
@@ -131,7 +135,7 @@ export async function lireChoix(
 ): Promise<{ ok: true; bloc: Choix | Liaison; formule: FormuleRenvoi; constructions: Construction[] } | EchecDuPlan> {
   const lu = estUuid(lienId) ? await texteDuPlan(e, sceneId) : null;
   const bloc = lu ? (phraseDuRenvoi(lu.texte, lienId) ?? lu.texte.find((b): b is Choix | Liaison => (estChoix(b) || estLiaison(b)) && b.id === lienId)) : undefined;
-  return lu && bloc ? { ok: true, bloc, ...(await ecritureDesChoix(e, lu.projetId)) } : refus("Ce choix n’est plus dans la scène.");
+  return lu && bloc ? { ok: true, bloc, ...(await ecritureDesChoix(e, lu.projetId)) } : refus(e, "choixHorsScene");
 }
 
 /**
@@ -142,7 +146,7 @@ export async function lireChoix(
 export async function modifierChoix(e: Enseignant, sceneId: string, bloc: unknown): Promise<{ ok: true; projetId: string } | EchecDuPlan> {
   const [phrase] = (nettoyerTexte([bloc]) ?? []).filter(estChoix);
   const lu = phrase ? await texteDuPlan(e, sceneId) : null;
-  if (!phrase || !lu) return refus("Ce choix n’est plus dans la scène.");
+  if (!phrase || !lu) return refus(e, "choixHorsScene");
   const fait = await retoucherDepuisLePlan(e, sceneId, { pose: [{ bloc: phrase, apres: null, avant: null, present: true }] });
   return fait.ok ? { ok: true, projetId: lu.projetId } : { ok: false, base: fait.erreur };
 }
@@ -156,9 +160,9 @@ export async function cacherChoix(
 ): Promise<{ ok: true; projetId: string; bloc: Choix; place: Place; liaison: Liaison } | EchecDuPlan> {
   const lu = estUuid(blocId) ? await texteDuPlan(e, sceneId) : null;
   const bloc = lu?.texte.filter(estChoix).find((b) => b.id === blocId);
-  if (!lu || !bloc) return refus("Ce choix n’est plus dans la scène.");
+  if (!lu || !bloc) return refus(e, "choixHorsScene");
   const liaison = liaisonDuChoix(bloc);
-  if (!liaison) return refus("Seul un choix qui mène à une seule scène peut être caché.");
+  if (!liaison) return refus(e, "seulUnChoix");
   const fait = await retoucherDepuisLePlan(e, sceneId, { retire: [bloc.id], ajoute: [liaison] });
   if (!fait.ok) return { ok: false, base: fait.erreur };
   return { ok: true, projetId: lu.projetId, bloc, place: voisinsDe(lu.texte, bloc.id), liaison };
@@ -179,9 +183,9 @@ export async function proposerLiaison(
   e: Enseignant, sceneId: string, liaisonId: string, libelle: string,
 ): Promise<{ ok: true; projetId: string; liaison: Liaison; choix: ChoixAuto } | EchecDuPlan> {
   const lu = await liaisonDuPlan(e, sceneId, liaisonId);
-  if (!lu) return refus("Ce lien caché n’est plus dans la scène.");
+  if (!lu) return refus(e, "lienHorsScene");
   const dit = propre(libelle, LIBELLE_MAX);
-  if (!dit) return refus("Écrivez ce que fait le lecteur.");
+  if (!dit) return refus(e, "ecrireLecteur");
   const choix = choixDeLaLiaison(lu.liaison, dit, await constructionsDuProjet(e, lu.projetId));
   const fait = await retoucherDepuisLePlan(e, sceneId, { retire: [lu.liaison.id], ajoute: [choix] });
   return fait.ok ? { ok: true, projetId: lu.projetId, liaison: lu.liaison, choix } : { ok: false, base: fait.erreur };
@@ -190,7 +194,7 @@ export async function proposerLiaison(
 /** « Retirer ce lien caché » depuis « Chemins ». Rend le lien, pour « Annuler ». */
 export async function retirerLiaison(e: Enseignant, sceneId: string, liaisonId: string): Promise<{ ok: true; projetId: string; liaison: Liaison } | EchecDuPlan> {
   const lu = await liaisonDuPlan(e, sceneId, liaisonId);
-  if (!lu) return refus("Ce lien caché n’est plus dans la scène.");
+  if (!lu) return refus(e, "lienHorsScene");
   const fait = await retoucherDepuisLePlan(e, sceneId, { retire: [lu.liaison.id] });
   return fait.ok ? { ok: true, projetId: lu.projetId, liaison: lu.liaison } : { ok: false, base: fait.erreur };
 }
@@ -199,7 +203,7 @@ export async function retirerLiaison(e: Enseignant, sceneId: string, liaisonId: 
 export async function remettreLiaison(e: Enseignant, sceneId: string, liaison: unknown, retire: string[] = []): Promise<{ ok: true; projetId: string } | EchecDuPlan> {
   const [lien] = (nettoyerTexte([liaison]) ?? []).filter(estLiaison);
   const lu = lien ? await texteDuPlan(e, sceneId) : null;
-  if (!lien || !lu) return refus("Ce lien caché n’a pas pu être remis.");
+  if (!lien || !lu) return refus(e, "lienCeNonRemis");
   const fait = await retoucherDepuisLePlan(e, sceneId, { retire, ajoute: [lien] });
   return fait.ok ? { ok: true, projetId: lu.projetId } : { ok: false, base: fait.erreur };
 }
@@ -210,9 +214,9 @@ export async function remettreLiaison(e: Enseignant, sceneId: string, liaison: u
  * n'est pas arrêté (F08-AC44). Sans destination donnée, c'est « Annuler » : il redevient sans destination.
  */
 export async function relierChoix(e: Enseignant, sceneId: string, renvoiId: string, cible: string | null): Promise<{ ok: true; projetId: string } | EchecDuPlan> {
-  if (!estUuid(sceneId) || !estUuid(renvoiId) || (cible !== null && !estUuid(cible))) return refus("Ce choix n’est plus dans la scène.");
+  if (!estUuid(sceneId) || !estUuid(renvoiId) || (cible !== null && !estUuid(cible))) return refus(e, "choixHorsScene");
   const { data } = await e.supabase.from("scenes").select("projet_id").eq("id", sceneId).is("supprime_le", null).maybeSingle();
-  if (!data) return refus("Cette scène n’existe plus.");
+  if (!data) return refus(e, "sceneDisparue");
   const { error } = await e.supabase.rpc("relier_depuis_le_plan", { p_scene: sceneId, p_renvoi: renvoiId, p_cible: cible });
   if (error) return { ok: false, base: error };
   // Un premier renvoi vient d'être posé : l'ordre du livre s'établit, comme pour un choix écrit dans la scène (F05-AC34)
@@ -229,9 +233,9 @@ export async function remettreChoix(
   e: Enseignant, sceneId: string, bloc: unknown, place: Partial<Place> = {}, retire: string[] = [],
 ): Promise<{ ok: true; projetId: string } | EchecDuPlan> {
   const phrase = (nettoyerTexte([bloc]) ?? []).filter(estChoix);
-  if (!estUuid(sceneId) || phrase.length !== 1) return refus("Ce choix n’a pas pu être remis.");
+  if (!estUuid(sceneId) || phrase.length !== 1) return refus(e, "choixCeNonRemis");
   const lu = await texteDuPlan(e, sceneId);
-  if (!lu) return refus("Cette scène n’existe plus.");
+  if (!lu) return refus(e, "sceneDisparue");
   const voisin = (v: unknown): string | null => (typeof v === "string" && estUuid(v) ? v : null);
   const fait = await retoucherDepuisLePlan(e, sceneId, { retire, pose: [{ bloc: phrase[0], apres: voisin(place.apres), avant: voisin(place.avant) }] });
   return fait.ok ? { ok: true, projetId: lu.projetId } : { ok: false, base: fait.erreur };
@@ -242,7 +246,7 @@ export async function remettreChoix(
  * scènes créées avec eux rejoignent la corbeille du projet, comme toute scène annulée.
  */
 export async function annulerAjout(e: Enseignant, choix: { de: string; id: string }[], scenes: string[]): Promise<{ ok: true; projetId: string | null } | EchecDuPlan> {
-  if (![...choix.flatMap((c) => [c.de, c.id]), ...scenes].every(estUuid)) return refus("Cet ajout n’a pas pu être annulé.");
+  if (![...choix.flatMap((c) => [c.de, c.id]), ...scenes].every(estUuid)) return refus(e, "ajoutCeNonAnnule");
   let projetId: string | null = null;
   for (const de of new Set(choix.map((c) => c.de))) {
     // Une scène créée par l'ajout part à la corbeille avec ses choix : rien à en retirer

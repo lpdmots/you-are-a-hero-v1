@@ -1,7 +1,8 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
-import { elementPropre, listePropre, TITRE_ADULTE, TITRE_ELEVE, VERIFICATION } from "@/domaine/verification";
+import { elementPropre, listePropre, VERIFICATION } from "@/domaine/verification";
 import { ChampQuiGrandit } from "../ChampQuiGrandit";
 import { Icone } from "../Icone";
 
@@ -19,7 +20,7 @@ type Ligne = { cle: number; texte: string };
  * (une proposition retenue remonte la liste par sa clé).
  */
 export function ListeAModifier({
-  depart, cochees = [], qui, onChange, titre = TITRE_ADULTE, etiquette = "Élément de la liste", cases = true,
+  depart, cochees = [], qui, onChange, titre, etiquette, cases = true,
 }: {
   depart: string[];
   cochees?: string[];
@@ -31,6 +32,8 @@ export function ListeAModifier({
   titre?: string;
   etiquette?: string;
 }) {
+  // Les mots de la liste, mot pour mot `TITRE_ADULTE` et `TITRE_ELEVE` en français
+  const t = useTranslations("composants.verification");
   const suivante = useRef(depart.length);
   const [lignes, setLignes] = useState<Ligne[]>(() => depart.map((texte, cle) => ({ cle, texte })));
   // L'élément où le curseur doit aller une fois la liste redessinée
@@ -64,7 +67,7 @@ export function ListeAModifier({
 
   return (
     <div className="verif">
-      <p className="verif__titre">{titre}</p>
+      <p className="verif__titre">{titre ?? t("titreAdulte")}</p>
       {lignes.length ? (
         <ul className="verif__liste">
           {lignes.map((l) => {
@@ -72,9 +75,9 @@ export function ListeAModifier({
             return (
               <li key={l.cle}>
                 {cases ? (
-                  <span className={`verif__case${cochee ? " est-cochee" : ""}`} title={cochee ? `Coché${qui ? ` par ${qui}` : ""}` : "Pas encore coché"}>
+                  <span className={`verif__case${cochee ? " est-cochee" : ""}`} title={cochee ? (qui ? t("cochePar", { qui }) : t("coche")) : t("pasEncore")}>
                     {cochee ? <Icone nom="coche" /> : null}
-                    <span className="vh">{cochee ? "Coché" : "Pas encore coché"}</span>
+                    <span className="vh">{cochee ? t("coche") : t("pasEncore")}</span>
                   </span>
                 ) : null}
                 {/* Un élément long passe à la ligne ; Entrée en ajoute un autre, au lieu d'une ligne de plus */}
@@ -83,10 +86,10 @@ export function ListeAModifier({
                   dictee={false}
                   rows={1}
                   className="verif__champ"
-                  aria-label={etiquette}
+                  aria-label={etiquette ?? t("element")}
                   value={l.texte}
                   maxLength={VERIFICATION.longueurMax}
-                  placeholder="Nouvel élément"
+                  placeholder={t("nouvel")}
                   onChange={(e) => changer(lignes.map((x) => (x.cle === l.cle ? { ...x, texte: e.target.value.replace(/\s*\n\s*/g, " ") } : x)))}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {
@@ -98,7 +101,7 @@ export function ListeAModifier({
                     }
                   }}
                 />
-                <button type="button" className="verif__retirer" aria-label={`Retirer « ${l.texte || "élément vide"} »`} title="Retirer" onClick={() => retirer(l.cle)}>
+                <button type="button" className="verif__retirer" aria-label={t("retirer", { texte: l.texte || t("elementVide") })} title={t("retirerTitre")} onClick={() => retirer(l.cle)}>
                   <Icone nom="fermer" />
                 </button>
               </li>
@@ -106,12 +109,12 @@ export function ListeAModifier({
           })}
         </ul>
       ) : (
-        <p className="verif__vide">Aucun élément pour l’instant.</p>
+        <p className="verif__vide">{t("aucun")}</p>
       )}
       {plein ? null : (
         <button type="button" className="verif__ajouter" onClick={() => ajouter()}>
           <Icone nom="plus" />
-          Ajouter un élément
+          {t("ajouter")}
         </button>
       )}
     </div>
@@ -130,9 +133,10 @@ export function ListeACocher({
   modifiable: boolean;
   onCocher: (element: string, coche: boolean) => void;
 }) {
+  const t = useTranslations("composants.verification");
   return (
     <fieldset className="verif verif--eleve" disabled={!modifiable}>
-      <legend className="verif__titre">{TITRE_ELEVE}</legend>
+      <legend className="verif__titre">{t("titreEleve")}</legend>
       <ul className="verif__liste">
         {elements.map((e) => (
           <li key={e}>

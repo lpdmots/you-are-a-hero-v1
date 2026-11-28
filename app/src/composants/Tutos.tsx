@@ -1,11 +1,31 @@
 "use client";
 
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Icone } from "@/composants/Icone";
-import { afficheDe, dureeLisible, numeroDe, sousTitresDe, tutoSuivant, videoDe, type HorsSerie, type Tuto, type VideoDeLAide } from "@/domaine/tutos";
+import { afficheDe, cleDuTitre, dureeEnParts, numeroDe, sousTitresDe, tutoSuivant, videoDe, type HorsSerie, type Tuto, type VideoDeLAide } from "@/domaine/tutos";
+import { NOMS_DES_LANGUES } from "@/langues/langues";
 import s from "./Tutos.module.css";
+
+type Traduire = (cle: string, valeurs?: Record<string, string | number>) => string;
+
+/**
+ * Les textes des tutos dans la langue de l'écran (F16) : le titre d'un tuto, sa durée (« 1 min 22 »), et
+ * les mots du lecteur. Les vidéos elles-mêmes restent en français jusqu'à leur lot.
+ */
+export function useTextesDesTutos() {
+  // Les pages publiques emportent aussi ces textes (`ESPACES_DU_NAVIGATEUR`) : les tutos y sont dans leur langue
+  const t = useTranslations("colonne.tutos") as unknown as Traduire;
+  const titre = (v: VideoDeLAide): string => t(`titres.${cleDuTitre(v)}`);
+  const duree = (v: VideoDeLAide): string => {
+    const { minutes, secondes } = dureeEnParts(v);
+    if (!minutes) return t("dureeSecondes", { s: String(secondes) });
+    return secondes ? t("dureeMinutes", { m: minutes, s: String(secondes).padStart(2, "0") }) : t("dureeMinutesRondes", { m: minutes });
+  };
+  return { t, titre, duree };
+}
 
 /**
  * Les tutos vidéo (F14, « Tutos vidéo ») : une fenêtre qui joue le tuto choisi, servi par le site, et
@@ -16,12 +36,13 @@ import s from "./Tutos.module.css";
  * hors série (« Gagner du temps avec l'IA », F14-AC68), sans numéro ni suite.
  */
 export function useLecteur(avecSuite: boolean, options: { note?: string; onFermer?: () => void } = {}) {
+  const { t, titre } = useTextesDesTutos();
   const fenetre = useRef<HTMLDialogElement>(null);
   const lecteur = useRef<HTMLVideoElement>(null);
   const [courant, setCourant] = useState<VideoDeLAide | null>(null);
-  const ouvrir = (t: VideoDeLAide) => {
+  const ouvrir = (v: VideoDeLAide) => {
     // La vidéo change de source avant d'être lancée, dans le clic lui-même
-    flushSync(() => setCourant(t));
+    flushSync(() => setCourant(v));
     const f = fenetre.current;
     if (f && !f.open) f.showModal();
     lecteur.current?.load();
@@ -33,7 +54,7 @@ export function useLecteur(avecSuite: boolean, options: { note?: string; onFerme
     <dialog
       ref={fenetre}
       className={s.fenetre}
-      aria-label={courant ? `${numero ? "Tuto" : "Vidéo"} : ${courant.titre}` : "Tuto"}
+      aria-label={courant ? t(numero ? "fenetreTuto" : "fenetreVideo", { titre: titre(courant) }) : t("tuto")}
       onClose={() => {
         lecteur.current?.pause();
         options.onFermer?.();
@@ -49,21 +70,21 @@ export function useLecteur(avecSuite: boolean, options: { note?: string; onFerme
       {courant ? (
         <video key={courant.cle} ref={lecteur} controls playsInline preload="none" poster={afficheDe(courant)}>
           <source src={videoDe(courant)} type="video/mp4" />
-          <track kind="subtitles" src={sousTitresDe(courant)} srcLang="fr" label="Français" />
+          <track kind="subtitles" src={sousTitresDe(courant)} srcLang="fr" label={NOMS_DES_LANGUES.fr} />
         </video>
       ) : null}
       <div className={s.barre}>
         <p className={s.nom}>
-          {courant ? (numero ? `${numero} · ${courant.titre}` : courant.titre) : null}
+          {courant ? (numero ? `${numero} · ${titre(courant)}` : titre(courant)) : null}
           {options.note ? <span className={s.note}>{options.note}</span> : null}
         </p>
         {suivant ? (
           <button type="button" className={s.suite} onClick={() => ouvrir(suivant)}>
-            Tuto suivant : {suivant.titre}
+            {t("suivant", { titre: titre(suivant) })}
           </button>
         ) : null}
         <form method="dialog">
-          <button className={s.fermer}>Fermer</button>
+          <button className={s.fermer}>{t("fermer")}</button>
         </form>
       </div>
     </dialog>
@@ -88,6 +109,8 @@ export function TutosParTemps({
   horsSerie?: { video: HorsSerie; phrase: string } | null;
 }) {
   const { ouvrir, element } = useLecteur(true);
+  const { t, titre, duree } = useTextesDesTutos();
+  const tm = useTranslations("metier");
   return (
     <>
       <div className={s.temps}>
@@ -95,20 +118,20 @@ export function TutosParTemps({
           <section key={g.cle} className={s.unTemps} aria-labelledby={`tutos-${g.cle}`}>
             <h3 id={`tutos-${g.cle}`}>{g.titre}</h3>
             <ul className={s.cartes}>
-              {g.tutos.map((t) => (
-                <li key={t.cle}>
-                  <button type="button" className={s.carte} onClick={() => ouvrir(t)}>
+              {g.tutos.map((v) => (
+                <li key={v.cle}>
+                  <button type="button" className={s.carte} onClick={() => ouvrir(v)}>
                     <span className={s.affiche}>
-                      <Image src={afficheDe(t)} alt="" fill sizes="(max-width: 700px) 46vw, 220px" />
+                      <Image src={afficheDe(v)} alt="" fill sizes="(max-width: 700px) 46vw, 220px" />
                       <Lecture className={s.rond} />
                     </span>
                     <span className={s.titre}>
-                      <span className={s.num}>{numeroDe(t)}</span>
-                      {t.titre}
+                      <span className={s.num}>{numeroDe(v)}</span>
+                      {titre(v)}
                     </span>
                     <span className={s.meta}>
-                      {dureeLisible(t)}
-                      {t.aChoix ? <span className={s.etiquette}>Récit à choix</span> : null}
+                      {duree(v)}
+                      {v.aChoix ? <span className={s.etiquette}>{tm("recit.choix")}</span> : null}
                     </span>
                   </button>
                 </li>
@@ -119,7 +142,7 @@ export function TutosParTemps({
         {horsSerie ? (
           <section id="video-ia" className={`${s.unTemps} ${s.horsSerie}`} aria-labelledby="tutos-ia">
             <h3 id="tutos-ia">
-              <Icone nom="ia" /> Avec l’IA
+              <Icone nom="ia" /> {t("avecIa")}
             </h3>
             <div className={s.cartes}>
               <button type="button" className={s.carte} onClick={() => ouvrir(horsSerie.video)}>
@@ -127,8 +150,8 @@ export function TutosParTemps({
                   <Image src={afficheDe(horsSerie.video)} alt="" fill sizes="(max-width: 700px) 46vw, 220px" />
                   <Lecture className={s.rond} />
                 </span>
-                <span className={s.titre}>{horsSerie.video.titre}</span>
-                <span className={`${s.meta} ${s.metaSeule}`}>{dureeLisible(horsSerie.video)}</span>
+                <span className={s.titre}>{titre(horsSerie.video)}</span>
+                <span className={`${s.meta} ${s.metaSeule}`}>{duree(horsSerie.video)}</span>
               </button>
               <p className={s.phrase}>{horsSerie.phrase}</p>
             </div>
@@ -143,21 +166,22 @@ export function TutosParTemps({
 /** En tête d'un écran d'aide : le tuto de son étape, en petite vignette (F14-AC65) */
 export function VignettesDeTuto({ tutos }: { tutos: VideoDeLAide[] }) {
   const { ouvrir, element } = useLecteur(false);
+  const { t, titre, duree } = useTextesDesTutos();
   if (!tutos.length) return null;
   return (
     <>
       <ul className={s.vignettes}>
-        {tutos.map((t) => (
-          <li key={t.cle}>
-            <button type="button" className={s.vignette} onClick={() => ouvrir(t)}>
+        {tutos.map((v) => (
+          <li key={v.cle}>
+            <button type="button" className={s.vignette} onClick={() => ouvrir(v)}>
               <span className={s.petiteAffiche}>
-                <Image src={afficheDe(t)} alt="" fill sizes="112px" />
+                <Image src={afficheDe(v)} alt="" fill sizes="112px" />
                 <Lecture className={s.petitRond} />
               </span>
               <span className={s.vignetteTexte}>
-                <b>{t.titre}</b>
+                <b>{titre(v)}</b>
                 <span>
-                  {"horsSerie" in t ? "Vidéo" : "Tuto"} · {dureeLisible(t)}
+                  {"horsSerie" in v ? t("video") : t("tuto")} · {duree(v)}
                 </span>
               </span>
             </button>
@@ -176,18 +200,19 @@ export function VignettesDeTuto({ tutos }: { tutos: VideoDeLAide[] }) {
  */
 export function BoutonTuto({ tuto, forme = "bouton", className }: { tuto: VideoDeLAide | undefined; forme?: "bouton" | "lien"; className?: string }) {
   const { ouvrir, element } = useLecteur(false);
+  const { t, titre, duree } = useTextesDesTutos();
   if (!tuto) return null;
   return (
     <>
       {forme === "lien" ? (
         <button type="button" className={className ? `${s.lien} ${className}` : s.lien} onClick={() => ouvrir(tuto)}>
           <Icone nom="tuto" />
-          {"horsSerie" in tuto ? "Voir en vidéo" : "Voir le tuto"} · {dureeLisible(tuto)}
+          {"horsSerie" in tuto ? t("voirEnVideo") : t("voirLeTuto")} · {duree(tuto)}
         </button>
       ) : (
-        <button type="button" className="aide-bouton" title={`Le tuto : ${tuto.titre}, ${dureeLisible(tuto)}`} onClick={() => ouvrir(tuto)}>
+        <button type="button" className="aide-bouton" title={t("leTuto", { titre: titre(tuto), duree: duree(tuto) })} onClick={() => ouvrir(tuto)}>
           <Icone nom="tuto" />
-          Tuto
+          {t("tuto")}
         </button>
       )}
       {element}

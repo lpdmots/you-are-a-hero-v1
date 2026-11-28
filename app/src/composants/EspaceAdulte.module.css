@@ -58,6 +58,12 @@
   width: 32px;
   height: 32px;
 }
+/* « Once Upon a Classroom », plus long d'un tiers que « Il était une classe » : sur une ligne, à la largeur
+   du nom français (mesurée dans la cursive du site : 239 px contre 160 au corps de la colonne). Le trait
+   épaissi suit le corps, en em. Le nom français ne change pas. */
+.colonne .logo[data-long] {
+  font-size: 0.73rem;
+}
 
 /* Le projet en cours : sa vignette, son titre en entier, sa classe, puis ses onglets */
 .projet {

@@ -4,6 +4,7 @@ import { createElement, type ComponentProps } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
+import { TYPE, parse } from "@formatjs/icu-messageformat-parser";
 import { aiguiller, cheminDansLaLangue, lireLAdresse, siteDesLangues, soeursDeLaPage, ADRESSES_PUBLIQUES } from "@/langues/adresses";
 import { CODES_LUS_A_PART, codeDuMessage, messageDeLaBase } from "@/langues/base";
 import { CATALOGUES } from "@/langues/catalogues";
@@ -41,14 +42,77 @@ function textesManquants(source: Arbre, traduction: Arbre): string[] {
   return [...manquants, ...enTrop];
 }
 
-/** Les variables ICU d'un texte (`{n}`, `{prenom}`), qui doivent être les mêmes dans chaque langue. */
-const variables = (texte: string) => [...texte.matchAll(/\{(\w+)[},]/g)].map((m) => m[1]).sort();
+/**
+ * Un texte lu par l'analyseur ICU, comme `next-intl` le lit : ses variables (`{n}`, `{prenom}`, celles d'un
+ * pluriel ou d'un choix), et ses mots seuls, branches des pluriels comprises, sans les noms des variables.
+ * Une branche d'un seul mot (`one {scene}`) n'est pas une variable ; une variable nommée `{chapitre}` n'est
+ * pas un mot du texte.
+ */
+type Element = ReturnType<typeof parse>[number];
+/** Une variable montrée (sa valeur s'écrit dans le texte), ou qui ne fait que choisir une forme (`select`, pluriel sans `#`) */
+type Variables = Map<string, "montree" | "selecteur">;
+const noter = (variables: Variables, nom: string, sorte: "montree" | "selecteur") => variables.set(nom, variables.get(nom) === "montree" ? "montree" : sorte);
+function parcourir(elements: Element[], variables: Variables, mots: string[]): void {
+  for (const e of elements) {
+    if (e.type === TYPE.literal) mots.push(e.value);
+    else if (e.type === TYPE.pound) mots.push("#");
+    else if (e.type === TYPE.tag) parcourir(e.children, variables, mots);
+    else if (e.type === TYPE.argument || e.type === TYPE.number || e.type === TYPE.date || e.type === TYPE.time) {
+      noter(variables, e.value, "montree");
+      mots.push(" ");
+    } else if (e.type === TYPE.select || e.type === TYPE.plural) {
+      const montree = e.type === TYPE.plural && Object.values(e.options).some((o) => JSON.stringify(o.value).includes(`"type":${TYPE.pound}`));
+      noter(variables, e.value, montree ? "montree" : "selecteur");
+      for (const option of Object.values(e.options)) {
+        mots.push(" ");
+        parcourir(option.value, variables, mots);
+      }
+    }
+  }
+}
+function lireIcu(texte: string): { variables: Variables; mots: string } {
+  const variables: Variables = new Map();
+  const mots: string[] = [];
+  parcourir(parse(texte), variables, mots);
+  return { variables, mots: mots.join("") };
+}
+/**
+ * Ce qui manque ou déborde dans les variables d'une traduction (F16-AC37) : chaque valeur que le français
+ * montre l'est aussi, et aucune variable inconnue du français n'apparaît. Une traduction peut se passer d'une
+ * variable qui ne fait que choisir une forme (le tutoiement, un pronom selon le nombre), et l'élision française
+ * (`{dePrenom}` : « de Bilal », « d’Inès ») a pour sœur le nom seul (`{prenom}`), que l'écran passe aussi.
+ */
+function ecartDeVariables(source: string, traduction: string): string | null {
+  const a = lireIcu(source).variables;
+  const b = lireIcu(traduction).variables;
+  const soeur = (nom: string) => (/^de[A-Z]/.test(nom) ? nom[2].toLowerCase() + nom.slice(3) : nom);
+  const connues = new Set([...a.keys(), ...[...a.keys()].map(soeur)]);
+  const manquantes = [...a].filter(([nom, sorte]) => sorte === "montree" && !b.has(nom) && !b.has(soeur(nom))).map(([nom]) => nom);
+  const inconnues = [...b.keys()].filter((nom) => !connues.has(nom));
+  return manquantes.length || inconnues.length ? `manque ${manquantes.join() || "—"}, inconnue ${inconnues.join() || "—"}` : null;
+}
+/** Les mots d'un texte, sans les noms de ses variables */
+const motsDe = (texte: string) => lireIcu(texte).mots;
 
 describe("F16-AC37 — Textes complets", () => {
   it.each(AUTRES)("chaque texte du français existe en %s, non vide, avec les mêmes variables", (langue) => {
     expect(textesManquants(fr, CATALOGUES[langue] as Arbre)).toEqual([]);
     const source = aPlat(fr);
-    for (const [cle, texte] of aPlat(CATALOGUES[langue] as Arbre)) expect(variables(texte), `${langue} ${cle}`).toEqual(variables(source.get(cle)!));
+    const ecarts = [...aPlat(CATALOGUES[langue] as Arbre)].flatMap(([cle, texte]) => {
+      const ecart = ecartDeVariables(source.get(cle)!, texte);
+      return ecart ? [`${cle} : ${ecart}`] : [];
+    });
+    expect(ecarts).toEqual([]);
+  });
+
+  it("une variable montrée qui manque, ou une variable inconnue du français, se voit ; une branche d'un seul mot n'est pas une variable", () => {
+    expect(ecartDeVariables("Bonjour {nom}", "Hello")).toBe("manque nom, inconnue —");
+    expect(ecartDeVariables("Bonjour", "Hello {nom}")).toBe("manque —, inconnue nom");
+    expect(ecartDeVariables("{n, plural, one {# scène} other {# scènes}}", "{n, plural, one {# scene} other {# scenes}}")).toBeNull();
+    expect(ecartDeVariables("{n, plural, one {scène} other {scènes}}", "{n, plural, one {scene} other {scenes}}")).toBeNull();
+    // Le tutoiement français se choisit ; l'anglais n'en a pas besoin. L'élision a pour sœur le nom seul.
+    expect(ecartDeVariables("{qui, select, adulte {vos scènes} other {tes scènes}}", "your scenes")).toBeNull();
+    expect(ecartDeVariables("Le code {dePrenom}", "{prenom}’s code")).toBeNull();
   });
 
   it("étant donné un texte ajouté en français sans ses quatre traductions, alors la vérification échoue", () => {
@@ -62,7 +126,7 @@ describe("F16-AC37 — Textes complets", () => {
 
 describe("F16-AC38 — Aucun français oublié", () => {
   it.each(AUTRES)("aucun texte du catalogue en %s ne contient de mot français repère", (langue) => {
-    const trouves = [...aPlat(CATALOGUES[langue] as Arbre)].flatMap(([cle, texte]) => motsFrancaisTrouves(texte).map((m) => `${cle} : ${m}`));
+    const trouves = [...aPlat(CATALOGUES[langue] as Arbre)].flatMap(([cle, texte]) => motsFrancaisTrouves(motsDe(texte)).map((m) => `${cle} : ${m}`));
     expect(trouves).toEqual([]);
   });
 
@@ -118,7 +182,7 @@ describe("F16-AC36 — Glossaire", () => {
   });
 
   it.each(LANGUES)("aucun texte du catalogue en %s n'emploie un mot que le glossaire refuse", (langue) => {
-    const trouves = [...aPlat(CATALOGUES[langue] as Arbre)].flatMap(([cle, texte]) => motsRefuses(langue, texte).map((m) => `${cle} : ${m}`));
+    const trouves = [...aPlat(CATALOGUES[langue] as Arbre)].flatMap(([cle, texte]) => motsRefuses(langue, motsDe(texte)).map((m) => `${cle} : ${m}`));
     expect(trouves).toEqual([]);
   });
 
@@ -127,8 +191,11 @@ describe("F16-AC36 — Glossaire", () => {
     const ecarts: string[] = [];
     for (const [cle, texte] of aPlat(CATALOGUES[langue] as Arbre)) {
       for (const terme of GLOSSAIRE.filter((t) => t.strict)) {
-        if (!terme.formes.fr.some((f) => contientLeMot(sansTermesPlusLongs(source.get(cle)!, terme.nom), f))) continue;
-        if (!terme.formes[langue].some((f) => contientLeMot(texte, f))) ecarts.push(`${cle} : ${terme.nom}`);
+        if (!terme.formes.fr.some((f) => contientLeMot(sansTermesPlusLongs(motsDe(source.get(cle)!), terme.nom), f))) continue;
+        // L'allemand compose ses mots : « Klassenprojekt » garde « Klasse » et « Projekt »
+        const mots = motsDe(texte);
+        const garde = langue === "de" ? terme.formes.de.some((f) => mots.toLowerCase().includes(f)) : terme.formes[langue].some((f) => contientLeMot(mots, f));
+        if (!garde) ecarts.push(`${cle} : ${terme.nom}`);
       }
     }
     expect(ecarts).toEqual([]);

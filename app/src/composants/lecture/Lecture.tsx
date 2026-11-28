@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { Bulle } from "@/composants/Bulle";
 import { Icone } from "@/composants/Icone";
@@ -38,9 +39,12 @@ const teinte = (rang: number): CSSProperties => {
   return { "--dos": c.dos, "--bandeau": c.bandeau, "--teinte": c.teinte } as CSSProperties;
 };
 
-/** Le nom d'un passage dans le parcours : son numéro et son titre, sans référence pour l'élève (F09.1). */
-export const nomDuPassage = (p: PassageLu, pourEleve: boolean): string =>
-  [p.numero ? String(p.numero) : null, !pourEleve && p.reference ? referenceScene(p.reference) : null, p.titre ?? (pourEleve ? "Passage" : null)].filter(Boolean).join(" · ");
+/**
+ * Le nom d'un passage dans le parcours : son numéro et son titre, sans référence pour l'élève (F09.1) ;
+ * `passage`, le mot dit à l'élève quand le passage n'a pas de titre.
+ */
+export const nomDuPassage = (p: PassageLu, pourEleve: boolean, passage: string): string =>
+  [p.numero ? String(p.numero) : null, !pourEleve && p.reference ? referenceScene(p.reference) : null, p.titre ?? (pourEleve ? passage : null)].filter(Boolean).join(" · ");
 
 /** La largeur où les commandes passent à droite de la page : la page (580 à 680 points), un écart, la colonne. */
 const LARGEUR_COTE = 580 + 28 + 288;
@@ -86,6 +90,8 @@ export default function Lecture({
   /** Au-dessus du passage : ce que la lecture d'essai en dit à l'adulte */
   bandeau?: (p: PassageLu) => ReactNode;
 }) {
+  const t = useTranslations("lecture");
+  const tm = useTranslations("metier");
   const neuve = (): Garde => ({ debut: depart, parcours: commencer(depart), deja: [], feuille: feuilleDeDepart(livre.feuille), des: null });
   const [g, setG] = useState<Garde>(() => (reprendre && lireGarde(cle)) || neuve());
   const [parcoursOuvert, setParcoursOuvert] = useState(false);
@@ -157,13 +163,15 @@ export default function Lecture({
   const recommencer = () => {
     const avant = g;
     setG((x) => ({ ...x, parcours: commencer(x.debut), feuille: feuilleDeDepart(livre.feuille), des: null }));
-    if (avant.parcours.etapes.length > 1) dire({ texte: "La lecture reprend au début.", annuler: () => setG(avant) });
+    if (avant.parcours.etapes.length > 1) dire({ texte: t("commun.repriseAuDebut"), annuler: () => setG(avant) });
   };
   const precedent = () => setG((x) => ({ ...x, parcours: revenir(x.parcours, x.parcours.position - 1) }));
   const issue = passage ? issueDe(passage, livre.aChoix) : null;
   const suivant = passage && !livre.aChoix ? suivantDansLOrdre(livre, passage.id) : null;
-  const nom = (etape: string) => (etape === SORTIE ? "Suite à découvrir" : livre.passages[etape] ? nomDuPassage(livre.passages[etape], pourEleve) : "Passage");
+  const nom = (etape: string) =>
+    etape === SORTIE ? t("commun.suiteADecouvrir") : livre.passages[etape] ? nomDuPassage(livre.passages[etape], pourEleve, t("commun.passage")) : t("commun.passage");
 
+  const resume = livre.feuille ? resumeCompteurs(livre.feuille, g.feuille, t("feuille.compteur")) : "";
   const feuille = livre.feuille ? (
     <Feuille
       feuille={livre.feuille}
@@ -196,7 +204,7 @@ export default function Lecture({
         }}
       >
         <Icone nom="fermer" />
-        Quitter
+        {t("commun.quitter")}
       </Link>
     </div>
   );
@@ -206,12 +214,12 @@ export default function Lecture({
     <div className="lecture__parcours">
       <button type="button" className="lecture__parcours-b" aria-expanded={parcoursOuvert} onClick={() => setParcoursOuvert((o) => !o)}>
         <Icone nom="chemins" />
-        Parcours · {g.parcours.etapes.length} passage{g.parcours.etapes.length > 1 ? "s" : ""}
+        {t("lecture.compte", { n: g.parcours.etapes.length })}
         <Icone nom={parcoursOuvert ? "chevron-haut" : "chevron-bas"} />
       </button>
       {parcoursOuvert ? (
         <div className="lecture__liste">
-          <ol className="lecture__etapes" aria-label="Parcours">
+          <ol className="lecture__etapes" aria-label={t("commun.parcours")}>
             {g.parcours.etapes.map((e, i) => (
               <li key={`${i}-${e}`}>
                 <button
@@ -237,7 +245,7 @@ export default function Lecture({
               }}
             >
               <Icone nom="refaire" />
-              Recommencer au début
+              {t("commun.recommencerAuDebut")}
             </button>
           ) : null}
         </div>
@@ -257,8 +265,8 @@ export default function Lecture({
           onClick={() => (ouvertSur === "feuille" ? setOuvertSur(null) : ouvrirFeuille())}
         >
           <Icone nom="feuille" />
-          Ma feuille
-          {resumeCompteurs(livre.feuille, g.feuille) ? <span className="lecture__feuille-resume">· {resumeCompteurs(livre.feuille, g.feuille)}</span> : null}
+          {t("commun.maFeuille")}
+          {resume ? <span className="lecture__feuille-resume">· {resume}</span> : null}
         </button>
       ) : null}
       {/* Les règles du jeu à portée de main, hors de la feuille aussi : on les referme sans quitter le passage (F04-AC24) */}
@@ -271,19 +279,19 @@ export default function Lecture({
           onClick={() => (ouvertSur === "regles" ? setOuvertSur(null) : ouvrirFeuille(false, true))}
         >
           <Icone nom="cahier" />
-          Règles du jeu
+          {t("commun.reglesDuJeu")}
         </button>
       ) : null}
     </div>
   );
 
   const feuilleOuvrable = feuille ? (
-    <aside ref={aside} id="feuille-aventure" className={`lecture__feuille${feuilleOuverte ? " est-ouverte" : ""}`} aria-label="Feuille d’aventure">
+    <aside ref={aside} id="feuille-aventure" className={`lecture__feuille${feuilleOuverte ? " est-ouverte" : ""}`} aria-label={t("commun.feuilleDAventure")}>
       <header>
-        <h2 className="recit">Feuille d’aventure</h2>
+        <h2 className="recit">{t("commun.feuilleDAventure")}</h2>
         <button type="button" className="lien lecture__ranger" onClick={() => setOuvertSur(null)}>
           <Icone nom="fermer" />
-          Ranger
+          {t("commun.ranger")}
         </button>
       </header>
       {feuille}
@@ -307,17 +315,17 @@ export default function Lecture({
         </div>
 
         <div className="lecture__colonne">
-          <div ref={haut} tabIndex={-1} className="lecture__ancre" aria-label={passage ? nomDuPassage(passage, pourEleve) : "Suite à découvrir"} />
+          <div ref={haut} tabIndex={-1} className="lecture__ancre" aria-label={passage ? nomDuPassage(passage, pourEleve, t("commun.passage")) : t("commun.suiteADecouvrir")} />
           {!cote && passage && bandeau ? bandeau(passage) : null}
           <article className="lu-page">
             {passage ? (
               <>
                 {passage.numero ? (
-                  <p className="lu-numero-passage" aria-label={`Passage ${passage.numero}`}>
+                  <p className="lu-numero-passage" aria-label={t("commun.numeroDuPassage", { numero: String(passage.numero) })}>
                     {passage.numero}
                   </p>
                 ) : null}
-                {issue === "vide" ? <p className="lu-issue">Cette scène n’a pas encore de texte.</p> : null}
+                {issue === "vide" ? <p className="lu-issue">{t("lecture.sansTexte")}</p> : null}
                 <Passage
                   passage={passage}
                   deja={deja}
@@ -336,7 +344,7 @@ export default function Lecture({
                 {issue === "rien" ? (
                   <p className="lu-issue">
                     <Icone nom="alerte" />
-                    Cette scène n’a ni choix ni fin.
+                    {tm("defauts.niChoixNiFin")}
                   </p>
                 ) : null}
                 {issue === "fin" ? (
@@ -344,14 +352,14 @@ export default function Lecture({
                     <p className="lu-fin__marque">{livre.marqueFin}</p>
                     <button type="button" className="btn" onClick={recommencer}>
                       <Icone nom="refaire" />
-                      Recommencer
+                      {t("commun.recommencer")}
                     </button>
                   </div>
                 ) : null}
                 {suivant ? (
                   <p className="lu-suite">
                     <button type="button" className="btn" onClick={() => aller(suivant)}>
-                      Scène suivante
+                      {t("lecture.sceneSuivante")}
                       <Icone nom="fleche" />
                     </button>
                   </p>
@@ -359,10 +367,10 @@ export default function Lecture({
               </>
             ) : (
               <div className="lu-sortie">
-                <p>La suite se trouve dans un chapitre que tu découvriras plus tard.</p>
+                <p>{t("lecture.sortie")}</p>
                 <button type="button" className="btn" onClick={precedent}>
                   <Icone nom="fleche-g" />
-                  Revenir au passage précédent
+                  {t("commun.precedent")}
                 </button>
               </div>
             )}
@@ -371,7 +379,7 @@ export default function Lecture({
             <p className="lecture__precedent">
               <button type="button" className="lien" onClick={precedent}>
                 <Icone nom="fleche-g" />
-                Revenir au passage précédent
+                {t("commun.precedent")}
               </button>
             </p>
           ) : null}

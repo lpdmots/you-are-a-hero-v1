@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
 import { reglerAidesIa } from "@/app/[langue]/(adulte)/actions-compte";
@@ -7,6 +8,7 @@ import { enRoute } from "@/app/[langue]/(adulte)/projet/actions-images-creees";
 import { useAidesIa } from "./AidesIa";
 import { Icone } from "./Icone";
 import { demanderAuxImages } from "./imagesCreees";
+import { useTextesDesImages } from "./importer";
 
 /**
  * Les images en route (F10.1, reprise du 18 octobre 2026) : une image demandée pour le projet, une
@@ -72,20 +74,22 @@ export function SuiviDesImages({ projetId }: { projetId: string }) {
 /** Lance les images d'office à l'ajout, si le réglage le veut : la réponse revient aussitôt. */
 export function useImagesALAjout(): (sorte: "partie" | "chapitre", ids: string[]) => void {
   const reglages = useAidesIa();
+  const textes = useTextesDesImages();
   return (sorte, ids) => {
     if (!reglages.proposer || !reglages.imageALAjout || !ids.length) return;
     suivreDesImages(ids);
-    void demanderAuxImages<{ ok: boolean }>({ demande: "a-l-ajout", sorte, ids }, true);
+    void demanderAuxImages<{ ok: boolean }>({ demande: "a-l-ajout", sorte, ids }, true, textes);
   };
 }
 
 /** Le petit signe d'attente sur l'image d'une carte : les étincelles qui luisent. */
 export function AttenteDImage({ id }: { id: string }) {
+  const t = useTranslations("images.alAjout");
   if (!useImageEnAttente(id)) return null;
   return (
-    <span className="attente-image" role="status" title="L’IA crée son image…">
+    <span className="attente-image" role="status" title={t("enAttente")}>
       <Icone nom="ia" />
-      <span className="vh">L’IA crée son image…</span>
+      <span className="vh">{t("enAttente")}</span>
     </span>
   );
 }
@@ -98,6 +102,7 @@ export function AttenteDImage({ id }: { id: string }) {
  */
 export function MentionImageALAjout({ className }: { className?: string }) {
   const reglages = useAidesIa();
+  const t = useTranslations("images.alAjout");
   const routeur = useRouter();
   const [allume, setAllume] = useState(reglages.imageALAjout);
   const [montree] = useState(reglages.imageALAjout);
@@ -116,7 +121,7 @@ export function MentionImageALAjout({ className }: { className?: string }) {
         <input type="checkbox" role="switch" checked={allume} onChange={(e) => changer(e.target.checked)} />
         <span className="inter__piste" aria-hidden="true" />
         <Icone nom="ia" />
-        <span>Image créée à l’ajout</span>
+        <span>{t("reglage")}</span>
       </label>
     </p>
   );

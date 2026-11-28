@@ -183,11 +183,15 @@ export function surAucuneFeuille(plan: Plan, choisies: ReadonlySet<string>, regl
     .filter((s) => choisies.has(s.id) && horsFiche(s) === null && !s.priseParEleve && !reglage.propositions?.has(s.id));
 }
 
+/** Le nombre de scènes et de feuilles à tirer : les écrans le mettent en mots dans leur langue (F16). */
+export function compteDesFeuilles(lesFeuilles: Feuille[]): { scenes: number; feuilles: number } {
+  return { scenes: lesFeuilles.reduce((n, f) => n + f.chapitres.reduce((m, c) => m + c.scenes.length, 0), 0), feuilles: lesFeuilles.length };
+}
+
 /** « 4 scènes sur 3 feuilles · Alice », « 4 scènes en 3 parties à découper », « Aucune feuille ». */
 export function decompte(lesFeuilles: Feuille[], aLaSuite: boolean, eleve: ElevePlan | null): string {
-  const scenes = lesFeuilles.reduce((n, f) => n + f.chapitres.reduce((m, c) => m + c.scenes.length, 0), 0);
+  const { scenes, feuilles: n } = compteDesFeuilles(lesFeuilles);
   if (scenes === 0) return "Aucune feuille";
-  const n = lesFeuilles.length;
   const combien = `${scenes} scène${scenes > 1 ? "s" : ""}`;
   const ou = aLaSuite && n > 1 ? `en ${n} parties à découper` : `sur ${n} feuille${n > 1 ? "s" : ""}`;
   return `${combien} ${ou}${eleve ? ` · ${eleve.prenom}` : ""}`;

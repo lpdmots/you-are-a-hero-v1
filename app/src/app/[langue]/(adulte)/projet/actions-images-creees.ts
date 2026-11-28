@@ -1,5 +1,6 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import { DESCRIPTION_IMAGE_MAX, IDEE_MAX } from "@/domaine/illustration";
 import { paragraphes } from "@/domaine/personnages";
 import { exigerEnseignant } from "@/serveur/adulte";
@@ -17,7 +18,8 @@ import { estUuid } from "@/serveur/recit";
 
 type Echec = { ok: false; erreur: string };
 const echec = (erreur: string): Echec => ({ ok: false, erreur });
-const NON_ENREGISTRE = "Cela n’a pas pu être enregistré. Réessayez.";
+/** Les refus, dans la langue de la page (F16, lot 2) */
+const refus = async (cle: "pasEnregistre" | "choisirUnCadrage" | "couverturePasPosee"): Promise<Echec> => echec((await getTranslations("images.serveur"))(cle));
 
 export async function ouvrirLImage(sceneId: string): Promise<OuvertureDeLImage | null> {
   return ouvrirLImageDeScene(await exigerEnseignant(), sceneId);
@@ -28,19 +30,19 @@ export type NoteDImage = { idee?: string; description?: string };
 /** L'idée (« Ce que montre l'image ») et la description d'une image de scène, gardées avec elle. */
 export async function noterLImage(sceneId: string, note: NoteDImage): Promise<{ ok: true } | Echec> {
   const e = await exigerEnseignant();
-  if (!estUuid(sceneId)) return echec(NON_ENREGISTRE);
+  if (!estUuid(sceneId)) return refus("pasEnregistre");
   const maj: Record<string, string> = {};
   if (typeof note?.idee === "string") maj.idee_image = paragraphes(note.idee, IDEE_MAX);
   if (typeof note?.description === "string") maj.description_image = paragraphes(note.description, DESCRIPTION_IMAGE_MAX);
   if (!Object.keys(maj).length) return { ok: true };
   const { data, error } = await e.supabase.from("scenes").update(maj).eq("id", sceneId).select("id");
-  return error || !data?.length ? echec(NON_ENREGISTRE) : { ok: true };
+  return error || !data?.length ? await refus("pasEnregistre") : { ok: true };
 }
 
 /** « Copier le prompt » d'une image de scène, sans IA (F10-AC07). */
 export async function promptDeLImage(sceneId: string, demande: DemandeDeScene): Promise<{ ok: true; prompt: string } | Echec> {
   const d = lireDemandeDeScene(demande ?? {});
-  if (!d) return echec("Choisissez un cadrage.");
+  if (!d) return refus("choisirUnCadrage");
   const r = await promptDeLImageDeScene(await exigerEnseignant(), sceneId, d);
   return r.ok ? r : echec(r.message);
 }
@@ -48,13 +50,13 @@ export async function promptDeLImage(sceneId: string, demande: DemandeDeScene): 
 /** L'idée et la description de l'illustration de couverture (F11.4), gardées avec le projet. */
 export async function noterLaCouverture(projetId: string, note: NoteDImage): Promise<{ ok: true } | Echec> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId)) return echec(NON_ENREGISTRE);
+  if (!estUuid(projetId)) return refus("pasEnregistre");
   const maj: Record<string, string> = {};
   if (typeof note?.idee === "string") maj.idee_couverture = paragraphes(note.idee, IDEE_MAX);
   if (typeof note?.description === "string") maj.description_couverture = paragraphes(note.description, DESCRIPTION_IMAGE_MAX);
   if (!Object.keys(maj).length) return { ok: true };
   const { data, error } = await e.supabase.from("projets").update(maj).eq("id", projetId).select("id");
-  return error || !data?.length ? echec(NON_ENREGISTRE) : { ok: true };
+  return error || !data?.length ? await refus("pasEnregistre") : { ok: true };
 }
 
 /** Le bloc « La couverture » (F11.4, 26 octobre 2026) relu après une demande ou un import. */
@@ -64,12 +66,12 @@ export async function lireLaCouverture(projetId: string): Promise<CouvertureDuPr
 
 /** Les cases de « Écrire sur la couverture » (F11-AC112), gardées avec le projet. */
 export async function noterLesCases(projetId: string, cases: unknown): Promise<{ ok: true } | Echec> {
-  return (await noterLesCasesDeLaCouverture(await exigerEnseignant(), projetId, cases)) ? { ok: true } : echec(NON_ENREGISTRE);
+  return (await noterLesCasesDeLaCouverture(await exigerEnseignant(), projetId, cases)) ? { ok: true } : await refus("pasEnregistre");
 }
 
 /** Poser une couverture importée, remettre la précédente (« Annuler »), ou la retirer. */
 export async function poserUneCouverture(projetId: string, imageId: string | null): Promise<{ ok: true } | Echec> {
-  return (await poserLaCouverture(await exigerEnseignant(), projetId, imageId)) ? { ok: true } : echec("La couverture n’a pas pu être posée. Réessayez.");
+  return (await poserLaCouverture(await exigerEnseignant(), projetId, imageId)) ? { ok: true } : await refus("couverturePasPosee");
 }
 
 /** « Copier le prompt » de la couverture, sans IA (F11.4). */

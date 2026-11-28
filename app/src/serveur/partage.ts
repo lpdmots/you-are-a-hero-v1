@@ -5,6 +5,8 @@ import { estUuid } from "./recit";
 import { empreinteDeLaVersion, empreinteDeLecture } from "./livre/contenu";
 import { instantaneDuLivre, type Instantane } from "./livre/livre";
 import { conditionsDuLivre, type RaisonDeRefus } from "@/domaine/livre";
+import type { Catalogue } from "@/langues/messages/fr";
+import { traducteur } from "@/langues/serveur";
 import { codeDepuis, nomsPropres, NOMS_COMME_LE_LIVRE, versionDuLivre, type NomsDuPartage, type VersionPartagee } from "@/domaine/partage";
 
 /**
@@ -92,8 +94,17 @@ export async function livreAPartager(e: Enseignant, projetId: string): Promise<{
   return { instantane, raisons: conditions.partage.raisons, aChoix };
 }
 
-const SANS_RAPPEL: Refus = { ok: false, erreur: "Confirmez d’abord le rappel avant de partager." };
-const INTROUVABLE: Refus = { ok: false, erreur: "Ce projet est introuvable." };
+/** Un refus dit dans la langue de l'adulte (F16, lot 2) ; servi aussi à `publication.ts`. */
+export type CleDeRefus = keyof Catalogue["partage"]["erreurs"];
+/** Les raisons d'un refus dans la langue de l'adulte (F16) ; le français est celui du domaine */
+export const raisonsEnMots = (e: Enseignant, raisons: RaisonDeRefus[]): RaisonDeRefus[] => {
+  const t = traducteur(e.langue, "livre");
+  return raisons.map((r) => ({ ...r, texte: r.morceaux.map((m) => t(`raisons.${m.cle}`, { n: m.n ?? 0 })).join(t("raisons.joindre")) }));
+};
+
+export const refus = (e: Enseignant, cle: CleDeRefus, raisons?: RaisonDeRefus[]): Refus => ({
+  ok: false, erreur: traducteur(e.langue, "partage")(`erreurs.${cle}`), ...(raisons ? { raisons: raisonsEnMots(e, raisons) } : {}),
+});
 
 /**
  * Ouvrir un canal (F12.1, F12.3). Sans version lisible, le livre est figé à cet instant, si la
@@ -101,15 +112,15 @@ const INTROUVABLE: Refus = { ok: false, erreur: "Ce projet est introuvable." };
  * nouvel instantané (F12-AC20). Le rappel est demandé à chaque ouverture.
  */
 export async function ouvrirCanal(e: Enseignant, projetId: string, canal: Canal, rappel: boolean): Promise<Fait> {
-  if (!estUuid(projetId) || (canal !== "lien" && canal !== "classes")) return INTROUVABLE;
-  if (rappel !== true) return SANS_RAPPEL;
+  if (!estUuid(projetId) || (canal !== "lien" && canal !== "classes")) return refus(e, "introuvable");
+  if (rappel !== true) return refus(e, "sansRappel");
   // Le lien pour les familles s'ouvre même sans classe (F15-AC22) ; les comptes des élèves en demandent une
-  if (canal === "classes" && !(await aDesClassesEnCours(e))) return { ok: false, erreur: "Aucune classe en cours ne peut lire ce livre." };
+  if (canal === "classes" && !(await aDesClassesEnCours(e))) return refus(e, "aucuneClasse");
   const actuel = await partageDuProjet(e, projetId);
   const colonne = canal === "lien" ? "par_lien" : "aux_classes";
   if (actuel?.version) {
     const { error } = await e.supabase.from("partages").update({ [colonne]: true, modifie_le: new Date().toISOString() }).eq("projet_id", projetId);
-    return error ? { ok: false, erreur: "Le partage n’a pas pu être enregistré." } : { ok: true };
+    return error ? refus(e, "pasEnregistre") : { ok: true };
   }
   return figer(e, projetId, actuel, { [colonne]: true });
 }
@@ -119,24 +130,24 @@ export async function ouvrirCanal(e: Enseignant, projetId: string, canal: Canal,
  * remplacé sous le même lien, pour les deux canaux ; refusée, la version précédente reste lisible.
  */
 export async function mettreAJourLePartage(e: Enseignant, projetId: string, rappel: boolean): Promise<Fait> {
-  if (!estUuid(projetId)) return INTROUVABLE;
-  if (rappel !== true) return SANS_RAPPEL;
+  if (!estUuid(projetId)) return refus(e, "introuvable");
+  if (rappel !== true) return refus(e, "sansRappel");
   const actuel = await partageDuProjet(e, projetId);
-  if (!actuel?.version) return { ok: false, erreur: "Ce livre n’est pas partagé." };
+  if (!actuel?.version) return refus(e, "pasPartage");
   return figer(e, projetId, actuel, {});
 }
 
 async function figer(e: Enseignant, projetId: string, actuel: PartageLu | null, canaux: Partial<Record<"par_lien" | "aux_classes", boolean>>): Promise<Fait> {
   const livre = await livreAPartager(e, projetId);
-  if (!livre) return INTROUVABLE;
-  if (livre.raisons.length) return { ok: false, erreur: "Le partage n’est pas encore possible.", raisons: livre.raisons };
+  if (!livre) return refus(e, "introuvable");
+  if (livre.raisons.length) return refus(e, "pasEncorePossible", livre.raisons);
   const noms = actuel?.noms ?? NOMS_COMME_LE_LIVRE;
   const { version, empreinte, empreinteLecture } = versionsDe(livre.instantane, noms);
   const figee = { version, etat_du: livre.instantane.etatDu, empreinte, empreinte_lecture: empreinteLecture, modifie_le: new Date().toISOString(), ...canaux };
   const { error } = actuel
     ? await e.supabase.from("partages").update(figee).eq("projet_id", projetId)
     : await e.supabase.from("partages").insert({ projet_id: projetId, enseignant_id: e.id, code: nouveauCode(), noms: {}, ...figee });
-  return error ? { ok: false, erreur: "Le partage n’a pas pu être enregistré." } : { ok: true };
+  return error ? refus(e, "pasEnregistre") : { ok: true };
 }
 
 /**
@@ -144,7 +155,7 @@ async function figer(e: Enseignant, projetId: string, actuel: PartageLu | null, 
  * figée est effacée, le code reste celui du projet, et un nouveau partage réactive le même lien.
  */
 export async function couperCanal(e: Enseignant, projetId: string, canal: Canal): Promise<Fait> {
-  if (!estUuid(projetId) || (canal !== "lien" && canal !== "classes")) return INTROUVABLE;
+  if (!estUuid(projetId) || (canal !== "lien" && canal !== "classes")) return refus(e, "introuvable");
   const actuel = await partageDuProjet(e, projetId);
   if (!actuel?.version) return { ok: true };
   const parLien = canal === "lien" ? false : actuel.parLien;
@@ -154,17 +165,17 @@ export async function couperCanal(e: Enseignant, projetId: string, canal: Canal)
     par_lien: parLien, aux_classes: auxClasses, modifie_le: new Date().toISOString(),
     ...(retire ? { version: null, etat_du: null, empreinte: null, empreinte_lecture: null } : {}),
   }).eq("projet_id", projetId);
-  return error ? { ok: false, erreur: "Le partage n’a pas pu être enregistré." } : { ok: true };
+  return error ? refus(e, "pasEnregistre") : { ok: true };
 }
 
 /** Changer de lien (F12-AC11) : un nouveau code, sans interrompre le partage ; l'ancien ne mène plus qu'à la page neutre. */
 export async function changerDeLien(e: Enseignant, projetId: string): Promise<{ ok: true; code: string } | Refus> {
-  if (!estUuid(projetId)) return INTROUVABLE;
+  if (!estUuid(projetId)) return refus(e, "introuvable");
   const actuel = await partageDuProjet(e, projetId);
-  if (!actuel?.parLien) return { ok: false, erreur: "Le lien n’est pas ouvert." };
+  if (!actuel?.parLien) return refus(e, "lienPasOuvert");
   const code = nouveauCode();
   const { error } = await e.supabase.from("partages").update({ code, modifie_le: new Date().toISOString() }).eq("projet_id", projetId);
-  return error ? { ok: false, erreur: "Le lien n’a pas pu être changé." } : { ok: true, code };
+  return error ? refus(e, "lienPasChange") : { ok: true, code };
 }
 
 /**
@@ -172,11 +183,11 @@ export async function changerDeLien(e: Enseignant, projetId: string): Promise<{ 
  * réglage changé après le partage vaut pour la prochaine mise à jour, et l'état le dit.
  */
 export async function reglerNoms(e: Enseignant, projetId: string, brut: unknown): Promise<Fait> {
-  if (!estUuid(projetId)) return INTROUVABLE;
+  if (!estUuid(projetId)) return refus(e, "introuvable");
   const noms = nomsPropres(brut);
   const actuel = await partageDuProjet(e, projetId);
   const { error } = actuel
     ? await e.supabase.from("partages").update({ noms }).eq("projet_id", projetId)
     : await e.supabase.from("partages").insert({ projet_id: projetId, enseignant_id: e.id, code: nouveauCode(), noms });
-  return error ? { ok: false, erreur: "Le réglage n’a pas pu être enregistré." } : { ok: true };
+  return error ? refus(e, "reglagePasEnregistre") : { ok: true };
 }

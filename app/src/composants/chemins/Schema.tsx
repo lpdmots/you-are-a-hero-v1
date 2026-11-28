@@ -5,13 +5,14 @@ import {
   applyNodeChanges, BaseEdge, Handle, NodeToolbar, Position, ReactFlow, useReactFlow, useStore,
   type Edge, type EdgeProps, type Node, type NodeChange, type NodeProps, type ReactFlowInstance,
 } from "@xyflow/react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import {
   createContext, useCallback, useContext, useEffect, useEffectEvent, useLayoutEffect, useMemo, useRef, useState,
   type CSSProperties, type PointerEvent, type ReactNode, type RefObject,
 } from "react";
 import { cheminsAvecLeBloc, idPropose, resteAReprendre } from "@/domaine/bloc-de-scenes";
-import { MOT_DE_MARQUE, peutOuvrirUnChoix, type ARegarder, type Chemins, type Marque, type NoeudDeChemin } from "@/domaine/chemins";
+import { peutOuvrirUnChoix, type ARegarder, type Chemins, type Marque, type NoeudDeChemin } from "@/domaine/chemins";
 import { useAidesIa } from "../AidesIa";
 import { replierLaColonnePourUnTemps } from "../EspaceAdulte";
 import { Icone } from "../Icone";
@@ -23,7 +24,7 @@ import {
 import { PanneauDuBloc, useEtatDuBloc } from "./Bloc";
 import { PanneauDeChoix } from "./Choix";
 import { BulleDuGeste, PanneauDeScene, type Construire, type Geste } from "./Construire";
-import { disposer, noteDeLOnglet, texteDeLEtiquette, texteDuLibelle, type Disposition, type Element, type Mesure, type SorteDOnglet } from "./disposer";
+import { disposer, type Disposition, type Element, type Mesure, type MotsDuSchema, type SorteDOnglet } from "./disposer";
 
 /**
  * Le schéma des chemins d'un chapitre (F03.1, « Vue Chemins à reprendre », puis « Chemins en
@@ -124,6 +125,7 @@ const AUCUN_ONGLET = new Set<string>();
  * récit, bornée à trois lignes, et sous elle ce que l'outil en dit quand aucun trait n'en part.
  */
 function Onglets({ scene, onglets, pied }: { scene: string; onglets: OngletDeCarte[]; pied: number }) {
+  const t = useTranslations("chemins.schema");
   const vue = useContext(Vue);
   if (!onglets.length) return null;
   return (
@@ -145,7 +147,7 @@ function Onglets({ scene, onglets, pied }: { scene: string; onglets: OngletDeCar
             data-chemin={o.id}
             data-liens={o.liens.join(" ")}
             style={{ width: o.l, "--lignes": o.lignes } as CSSProperties}
-            title={seTire ? "Tirer jusqu’à une scène pour y relier ce choix" : undefined}
+            title={seTire ? t("relierCeChoix") : undefined}
             onPointerDown={seTire ? (e) => vue.commencerLien(scene, e, o.tirable!) : undefined}
             onMouseEnter={aUnTrait ? () => vue.survolerOnglet(o.liens) : undefined}
             onMouseLeave={aUnTrait ? () => vue.survolerOnglet(null) : undefined}
@@ -185,8 +187,9 @@ function Sorties({ onglets }: { onglets: OngletDeCarte[] }) {
 }
 
 function CarteScene({ id, data, selected }: NodeProps<NoeudScene>) {
+  const t = useTranslations("chemins");
   const vue = useContext(Vue);
-  const titre = data.titre ?? "sans titre";
+  const titre = data.titre ?? t("sansTitre");
   if (data.propose) {
     const cle = data.propose.cle;
     // Une scène que l'IA propose, pas encore ajoutée : en pointillé ; cliquée, sa ligne s'ouvre dans le panneau
@@ -196,7 +199,7 @@ function CarteScene({ id, data, selected }: NodeProps<NoeudScene>) {
           type="button"
           className={classes("carte-chemin carte-chemin--proposee nodrag nopan", vue.ouverteDuBloc === cle && "est-ouverte")}
           data-chemin={id}
-          aria-label={`Scène proposée : ${titre}. Retoucher dans le panneau`}
+          aria-label={t("schema.proposee", { titre })}
           onClick={(e) => {
             e.stopPropagation();
             vue.ouvrirDuBloc(cle);
@@ -206,7 +209,7 @@ function CarteScene({ id, data, selected }: NodeProps<NoeudScene>) {
           <span className={classes("carte-chemin__titre", !data.titre && "carte-chemin__titre--vide")}>{titre}</span>
           <span className={classes("carte-chemin__pied carte-chemin__pied--proposee", data.propose.inventee && "est-imaginee")}>
             <Icone nom="ia" />
-            {data.propose.inventee ? "Imaginée, à vérifier" : "Proposée"}
+            {data.propose.inventee ? t("schema.imaginee") : t("schema.proposeeMot")}
           </span>
           <Onglets scene={id} onglets={data.onglets} pied={data.pied} />
           <Handle type="source" position={Position.Bottom} isConnectable={false} />
@@ -238,36 +241,36 @@ function CarteScene({ id, data, selected }: NodeProps<NoeudScene>) {
       {data.depart ? (
         <p className="carte-chemin__bande carte-chemin__bande--tete carte-chemin__bande--depart">
           <Icone nom="drapeau" />
-          Départ du livre
+          {t("depart")}
         </p>
       ) : rienNyMene ? (
         <p className="carte-chemin__bande carte-chemin__bande--tete carte-chemin__bande--regarder">
           <span className="point-regarder" aria-hidden="true" />
-          {MOT_DE_MARQUE["rien-n-y-mene"]}
+          {t("marques.rienNyMene")}
         </p>
       ) : null}
       <p className={classes("carte-chemin__titre", !data.titre && "carte-chemin__titre--vide")}>{titre}</p>
       <div className="carte-chemin__pied">
         <TamponScene etat={data.etat} vide={data.vide} />
         {/* Qui écrit la scène : on le lit, rien ne s'attribue d'ici (F03-AC66) */}
-        {data.qui ? <span className="carte-chemin__qui">{data.qui}</span> : null}
+        {data.qui ? <span className="carte-chemin__qui">{data.quiVous ? t("vous") : data.qui}</span> : null}
       </div>
       {/* « Ouvrir », à cheval sur le coin haut de la carte survolée ou cliquée : il ne couvre ni le titre ni qui écrit */}
-      <Link className="carte-chemin__ouvrir nodrag nopan" href={data.lien} aria-label={`Ouvrir ${titre}`}>
-        Ouvrir
+      <Link className="carte-chemin__ouvrir nodrag nopan" href={data.lien} aria-label={t("ouvrirNom", { nom: titre })}>
+        {t("ouvrir")}
         <Icone nom="fleche" />
       </Link>
       {data.fin ? (
         <p className={classes("carte-chemin__bande carte-chemin__bande--fin", !data.onglets.length && "carte-chemin__bande--pied")}>
           <Icone nom="fin" />
-          Fin de l’histoire
+          {t("fin")}
         </p>
       ) : null}
       <Onglets scene={id} onglets={data.onglets} pied={data.pied} />
       {sansSuite && !data.onglets.length ? (
         <p className="carte-chemin__bande carte-chemin__bande--pied carte-chemin__bande--regarder">
           <span className="point-regarder" aria-hidden="true" />
-          {MOT_DE_MARQUE["sans-suite"]}
+          {t("marques.sansSuite")}
         </p>
       ) : null}
       <Handle type="source" position={Position.Bottom} isConnectable={false} />
@@ -277,7 +280,7 @@ function CarteScene({ id, data, selected }: NodeProps<NoeudScene>) {
           <b>{titre}</b>
           {selected ? (
             <Link href={data.lien}>
-              Ouvrir
+              {t("ouvrir")}
               <Icone nom="fleche" />
             </Link>
           ) : null}
@@ -292,8 +295,8 @@ function CarteScene({ id, data, selected }: NodeProps<NoeudScene>) {
         type="button"
         className="plus-chemin nodrag nopan"
         data-de={id}
-        aria-label={`Ajouter une suite à « ${titre} »`}
-        title="Ajouter une scène, ou tirer jusqu’à une scène pour relier"
+        aria-label={t("schema.ajouterSuite", { titre })}
+        title={t("schema.ajouterOuRelier")}
         onPointerDown={(e) => {
           e.stopPropagation();
           vue.commencerLien(id, e);
@@ -312,16 +315,17 @@ function CarteScene({ id, data, selected }: NodeProps<NoeudScene>) {
 
 /** L'étiquette d'un chemin venu d'un autre chapitre, au-dessus de la scène où il arrive. */
 function Etiquette({ data }: NodeProps<NoeudEtiquette>) {
+  const t = useTranslations("chemins");
   const vue = useContext(Vue);
   const e = data.element;
   const contenu = (
     <>
       <Icone nom="entree" />
-      <span>{texteDeLEtiquette(e)}</span>
+      <span>{e.sorte === "entree" ? t("depuis", { nomChapitre: e.chapitre }) : ""}</span>
     </>
   );
   const lien = e.sorte === "entree" ? e.lien : undefined;
-  const aide = e.sorte === "entree" && lien ? `Voir les chemins de « ${e.chapitre} », d’où vient ce choix` : undefined;
+  const aide = e.sorte === "entree" && lien ? t("schema.voirCheminsDOu", { nomChapitre: e.chapitre }) : undefined;
   return (
     <div className={classes("etiquette-chemin", `etiquette-chemin--${e.sorte}`, vue.choisie && !vue.voisines.has(e.id) && "est-en-retrait")} data-chemin={e.id}>
       <Handle type="target" position={Position.Top} isConnectable={false} />
@@ -470,6 +474,27 @@ export default function Schema({
   /** Le retour au plan : le compteur d'« À regarder » quitte le cas qu'il désignait */
   onPlan?: () => void;
 }) {
+  const t = useTranslations("chemins");
+  // Les mots que l'outil écrit sur le schéma, dans la langue de l'écran : la disposition les mesure tels qu'ils s'affichent
+  const mots = useMemo<MotsDuSchema>(
+    () => ({
+      libelle: (l) => (l.cache ? t("lienCache") : l.libelle.trim() || t("suite")),
+      etiquette: (e) => (e.sorte === "entree" ? t("depuis", { nomChapitre: e.chapitre }) : ""),
+      note: (sorte, l, titreDe) =>
+        sorte === "retour"
+          ? t("schema.retourA", { titre: titreDe(l.vers!) })
+          : sorte === "ici"
+            ? t("schema.revient")
+            : sorte === "sortie"
+              ? l.ailleurs!.chapitre
+              : sorte === "manque"
+                ? l.manque === "supprimee" ? t("sceneSupprimee") : t("sansDestination")
+                : null,
+      sansTitre: t("sceneSansTitre"),
+      titreVide: t("sansTitre"),
+    }),
+    [t],
+  );
   const cadre = useRef<HTMLDivElement>(null);
   const plan = useRef<HTMLDivElement>(null);
   const espace = useRef<HTMLDivElement>(null);
@@ -527,7 +552,7 @@ export default function Schema({
     const recit = document.fonts.load(`${PHRASE} ${policeDuRecit()}`).catch(() => undefined);
     void Promise.all([document.fonts.ready, recit]).then(() => {
       if (!vivant) return;
-      const d = disposer(vus, regard.marques, mesureur());
+      const d = disposer(vus, regard.marques, mesureur(), mots);
       const parId = new Map(vus.noeuds.map((n) => [n.id, n]));
       const liens = new Map(vus.liens.map((l) => [l.id, l]));
       // Les onglets de chaque carte, tels qu'elle les dessine : sa phrase, et ce que l'outil y ajoute
@@ -536,7 +561,7 @@ export default function Schema({
           const l = liens.get(o.id)!;
           const notes = o.destinations.flatMap((dest) => {
             const ld = liens.get(dest.id)!;
-            const texte = noteDeLOnglet(dest.sorte, ld, (s) => parId.get(s)?.titre ?? "scène sans titre");
+            const texte = mots.note(dest.sorte, ld, (s) => parId.get(s)?.titre ?? mots.sansTitre);
             if (texte === null) return [];
             const ailleurs = dest.sorte === "sortie" ? ld.ailleurs : undefined;
             return [
@@ -544,16 +569,18 @@ export default function Schema({
                 id: dest.id, sorte: dest.sorte, texte, lignes: dest.note, lien: ailleurs?.lien,
                 aide: ailleurs
                   ? ailleurs.lien
-                    ? `Voir les chemins de « ${ailleurs.chapitre} »${ailleurs.nom ? `, où mène ce choix : ${ailleurs.nom}` : ""}`
-                    : `Ce choix mène à un autre chapitre : ${ailleurs.chapitre}`
+                    ? ailleurs.nom
+                      ? t("schema.voirCheminsVers", { nomChapitre: ailleurs.chapitre, nom: ailleurs.nom })
+                      : t("schema.voirChemins", { nomChapitre: ailleurs.chapitre })
+                    : t("schema.autreChapitre", { nomChapitre: ailleurs.chapitre })
                   : dest.sorte === "retour"
-                    ? `Ce choix ramène à « ${parId.get(ld.vers!)?.titre ?? "scène sans titre"} », où le lecteur est déjà passé`
+                    ? t("schema.ramene", { titre: parId.get(ld.vers!)?.titre ?? mots.sansTitre })
                     : undefined,
               },
             ];
           });
           return {
-            id: o.id, liens: o.destinations.map((dest) => dest.id), sorte: o.sorte, l: o.l, lignes: o.lignes, texte: texteDuLibelle(l), cache: l.cache, suite: !l.cache && !l.libelle.trim(), propose: !!l.propose,
+            id: o.id, liens: o.destinations.map((dest) => dest.id), sorte: o.sorte, l: o.l, lignes: o.lignes, texte: mots.libelle(l), cache: l.cache, suite: !l.cache && !l.libelle.trim(), propose: !!l.propose,
             notes, coupe: o.coupe, noteCoupee: o.noteCoupee,
             tirable: l.propose ? null : (o.destinations.find((dest) => liens.get(dest.id)!.manque === "sans")?.id ?? null),
             points: o.destinations.flatMap((dest) => (dest.sorte === "suite" && dest.sortie ? [{ id: dest.id, x: dest.sortie.x - gauche }] : [])),
@@ -570,7 +597,7 @@ export default function Schema({
         const pied = d.onglets.get(e.id)?.[0]?.h ?? 0;
         // Une scène proposée ne se choisit pas comme les autres : elle ouvre sa ligne dans le panneau du bloc
         if (n.propose) return { ...commun, type: "scene" as const, selectable: false, focusable: false, data: { ...n, marques: [], onglets, pied } };
-        return { ...commun, type: "scene" as const, selected: e.id === choisie, data: { ...n, marques: e.marques, onglets, pied }, ariaLabel: n.titre ?? "Scène sans titre" };
+        return { ...commun, type: "scene" as const, selected: e.id === choisie, data: { ...n, marques: e.marques, onglets, pied }, ariaLabel: n.titre ?? t("sceneSansTitreMaj") };
       });
       // Le schéma était déjà dessiné : il se redispose sans que l'écran bouge. On retient où est
       // chaque carte, et la carte de référence restera au même point du cadre (F03-AC54).
@@ -595,7 +622,7 @@ export default function Schema({
     return () => {
       vivant = false;
     };
-  }, [vus, regard]);
+  }, [vus, regard, mots, t]);
 
   const traits = useMemo<Trait[]>(() => {
     const parId = new Map(vus.liens.map((l) => [l.id, l]));
@@ -1205,10 +1232,8 @@ export default function Schema({
                   proOptions={{ hideAttribution: false }}
                   attributionPosition="bottom-left"
                   ariaLabelConfig={{
-                    "node.a11yDescription.default": construire
-                      ? "Entrée ou Espace : ouvrir le titre, la consigne et les choix de cette scène. Échap : revenir au plan."
-                      : "Entrée ou Espace : montrer les chemins de cette scène. Échap : ne plus les montrer.",
-                    "node.a11yDescription.keyboardDisabled": "Entrée ou Espace : montrer les chemins de cette scène. Échap : ne plus les montrer.",
+                    "node.a11yDescription.default": construire ? t("schema.clavierConstruire") : t("schema.clavierLire"),
+                    "node.a11yDescription.keyboardDisabled": t("schema.clavierLire"),
                   }}
                 >
                   <GarderEnPlace figeRef={fige} cadreRef={cadre} />
@@ -1217,20 +1242,20 @@ export default function Schema({
                     {/* La mini-carte, au plan, dès que le schéma dépasse du cadre : où l'on est, et un clic pour s'y rendre. Pas
                         au travail ni dans un cadre étroit : elle couvrirait les cartes voisines de la scène ouverte */}
                     {disposition && !travail && taille.l >= MINI_CARTE_DES && (l * zoom + MARGE > taille.l || h * zoom + MARGE > taille.h) ? <MiniCarte disposition={disposition} regard={regard} noeuds={chemins.noeuds} /> : null}
-                    <div className="chemins__taille" role="group" aria-label="Taille du schéma">
+                    <div className="chemins__taille" role="group" aria-label={t("schema.taille")}>
                       {zoom < lisible - 0.045 ? (
                         <button type="button" className="btn btn--petit" onClick={() => changer(lisible)}>
-                          Taille lisible
+                          {t("schema.tailleLisible")}
                         </button>
                       ) : (
                         <button type="button" className="btn btn--petit" onClick={toutVoir}>
-                          Tout voir
+                          {t("schema.toutVoir")}
                         </button>
                       )}
-                      <button type="button" className="btn btn--petit" aria-label="Réduire" disabled={zoom <= ZOOM.min} onClick={() => changer(zoom - ZOOM.pas)}>
+                      <button type="button" className="btn btn--petit" aria-label={t("schema.reduire")} disabled={zoom <= ZOOM.min} onClick={() => changer(zoom - ZOOM.pas)}>
                         −
                       </button>
-                      <button type="button" className="btn btn--petit" aria-label="Agrandir" disabled={zoom >= ZOOM.max} onClick={() => changer(zoom + ZOOM.pas)}>
+                      <button type="button" className="btn btn--petit" aria-label={t("schema.agrandir")} disabled={zoom >= ZOOM.max} onClick={() => changer(zoom + ZOOM.pas)}>
                         +
                       </button>
                     </div>
@@ -1240,16 +1265,16 @@ export default function Schema({
             </div>
           ) : vus.noeuds.length === 0 ? (
             // Un chapitre encore vide, le bloc ouvert : sa proposition se dessinera ici (F13.7)
-            <p className="chemins__attente chemins__attente--bloc">La proposition de l’IA se dessinera ici.</p>
+            <p className="chemins__attente chemins__attente--bloc">{t("schema.attenteBloc")}</p>
           ) : (
-            <p className="chemins__attente">Les chemins se dessinent…</p>
+            <p className="chemins__attente">{t("attente")}</p>
           )}
           {/* Le bloc de scènes (F13.7), en vue dès l'état « plan », en haut à droite du cadre : on clique ensuite la scène
               d'où continuer. En état « travail », le panneau de la scène porte le même bouton. */}
           {services && !travail && vus.noeuds.length ? (
             <button type="button" className="btn btn--petit btn--ia chemins__ia" onClick={() => ouvrirLeBloc(null)}>
               <Icone nom="ia" />
-              Construire avec l’IA
+              {t("construireIa")}
             </button>
           ) : null}
         </div>
@@ -1346,6 +1371,7 @@ const lireRepliee = (): boolean => {
  * d'un clic, en un petit bouton qui la rouvre.
  */
 function MiniCarte({ disposition, regard, noeuds }: { disposition: Disposition; regard: ARegarder; noeuds: NoeudDeChemin[] }) {
+  const t = useTranslations("chemins.schema");
   const flux = useReactFlow();
   const [x, y, zoom] = useStore((etat) => etat.transform);
   const largeur = useStore((etat) => etat.width);
@@ -1363,7 +1389,7 @@ function MiniCarte({ disposition, regard, noeuds }: { disposition: Disposition; 
     return (
       <button type="button" className="chemins__carte-ouvrir" onClick={() => plier(false)}>
         <Icone nom="chemins" />
-        Mini-carte
+        {t("miniCarte")}
       </button>
     );
   }
@@ -1382,12 +1408,12 @@ function MiniCarte({ disposition, regard, noeuds }: { disposition: Disposition; 
   const y2 = borne(vu.y + vu.h, disposition.hauteur);
   return (
     <div className="chemins__carte">
-      <button type="button" className="chemins__carte-replier" aria-label="Replier la mini-carte" title="Replier la mini-carte" onClick={() => plier(true)}>
+      <button type="button" className="chemins__carte-replier" aria-label={t("replier")} title={t("replier")} onClick={() => plier(true)}>
         <Icone nom="fermer" />
       </button>
       <svg
         role="img"
-        aria-label="Mini-carte du chapitre : cliquer pour s’y rendre"
+        aria-label={t("miniCarteAide")}
         width={Math.ceil(disposition.largeur * echelle)}
         height={Math.ceil(disposition.hauteur * echelle)}
         viewBox={`0 0 ${disposition.largeur} ${disposition.hauteur}`}

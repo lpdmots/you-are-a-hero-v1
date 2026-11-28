@@ -7,6 +7,7 @@ import { LIBELLE_MAX } from "@/domaine/copie";
 import { paragraphesACorriger } from "@/domaine/correction";
 import { chapitresDe, referenceScene } from "@/domaine/recit";
 import { listePropre } from "@/domaine/verification";
+import { traducteur } from "@/langues/serveur";
 import type { Enseignant } from "./adulte";
 import { ajouterAuPlan, annulerAjout, type EchecDuPlan } from "./chemins";
 import { texteDeScene } from "./copie";
@@ -84,10 +85,11 @@ export async function demanderUnBloc(
   options: { origine: unknown; demande: unknown; reponses?: unknown; precision?: unknown; actuelle?: unknown },
 ): Promise<ReponseBloc> {
   const origine = typeof options.origine === "string" ? options.origine : null;
+  const t = traducteur(e.langue, "chemins");
   const demande = long(options.demande, BLOC.demande);
-  if (!demande) return { ok: false, message: "Décrivez ce que vous voulez construire." };
+  if (!demande) return { ok: false, message: t("erreurs.decrivez") };
   const lu = await lireLeChapitre(e, chapitreId, origine);
-  if (!lu) return { ok: false, message: origine ? "Cette scène n’est plus dans le chapitre." : "Ce chapitre n’existe plus." };
+  if (!lu) return { ok: false, message: origine ? t("erreurs.sceneHorsChapitre") : t("erreurs.chapitreDisparu") };
   if (lu.projet.recit !== "choix") return { ok: false, message: PAS_DE_CHOIX };
 
   const chemins = cheminsDuPlan(lu.plan, chapitreId, lu.projet.id);
@@ -198,11 +200,12 @@ export async function ajouterUnBloc(
 ): Promise<BlocAjoute | EchecDuPlan> {
   const o = brut && typeof brut === "object" ? (brut as Record<string, unknown>) : {};
   const origine = typeof o.origine === "string" ? o.origine : null;
+  const t = traducteur(e.langue, "chemins");
   const lu = await lireLeChapitre(e, chapitreId, origine);
-  if (!lu) return { ok: false, dit: origine ? "Cette scène n’est plus dans le chapitre." : "Ce chapitre n’existe plus." };
+  if (!lu) return { ok: false, dit: origine ? t("erreurs.sceneHorsChapitre") : t("erreurs.chapitreDisparu") };
   const p = lireLaProposition(brut, { origine, scenes: new Set(lu.chapitre.scenes.map((s) => s.id)) });
-  if (!p || (!p.scenes.length && !p.choix.length)) return { ok: false, dit: "Ce bloc est vide : il n’y a rien à ajouter." };
-  if (p.scenes.some((s) => !s.titre)) return { ok: false, dit: "Donnez un titre à chaque nouvelle scène." };
+  if (!p || (!p.scenes.length && !p.choix.length)) return { ok: false, dit: t("erreurs.blocVide") };
+  if (p.scenes.some((s) => !s.titre)) return { ok: false, dit: t("erreurs.titreAChaque") };
 
   const fait = await ajouterAuPlan(
     e, chapitreId,

@@ -3,6 +3,8 @@
  * d'autres plages pouvant s'ajouter. Ils se lisent à l'heure de la classe, qui suit
  * seule l'heure d'été et l'heure d'hiver (F06-AC80).
  */
+import { formaterDate } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
 import { majuscule } from "./texte";
 
 export type Plage = { jours: number[]; de: string; a: string }; // jours : 1 = lundi … 7 = dimanche ; heures « HH:MM »
@@ -27,6 +29,32 @@ export function lireHeure(saisie: string): string | null {
 export function ecrireHeure(heure: string): string {
   const [h, min] = heure.split(":").map(Number);
   return min ? `${h} h ${String(min).padStart(2, "0")}` : `${h} h`;
+}
+
+/**
+ * L'heure telle qu'on l'écrit dans la langue de l'écran (F16, lot 2) : « 8 h 30 » en français, comme
+ * `ecrireHeure` ; « 08:30 » ailleurs, que `lireHeure` relit aussi.
+ */
+export function ecrireHeureEn(langue: Langue, heure: string): string {
+  if (langue === "fr") return ecrireHeure(heure);
+  const [h, min] = heure.split(":").map(Number);
+  return `${String(h).padStart(2, "0")}:${String(min || 0).padStart(2, "0")}`;
+}
+
+/**
+ * Les jours en abrégé, lundi d'abord, dans la langue de l'écran : `JOURS_COURTS` en français, ceux
+ * d'`Intl` ailleurs (« Mon », « Mo. », « lun », « lun »). Le 5 octobre 2026 est un lundi.
+ */
+export function joursCourts(langue: Langue): readonly string[] {
+  if (langue === "fr") return JOURS_COURTS;
+  return Array.from({ length: 7 }, (_, k) => formaterDate(langue, `2026-10-${String(5 + k).padStart(2, "0")}`, { weekday: "short" }));
+}
+
+/** `textePlage` dans la langue de l'écran ; le français reste « Lun., mar., jeu., ven. · 8 h 30 – 16 h 30 ». */
+export function textePlageEn(langue: Langue, p: Plage): string {
+  if (langue === "fr") return textePlage(p);
+  const jours = joursCourts(langue);
+  return `${majuscule([...p.jours].sort((x, y) => x - y).map((j) => jours[j - 1]).join(", "))} · ${ecrireHeureEn(langue, p.de)} – ${ecrireHeureEn(langue, p.a)}`;
 }
 
 const minutes = (heure: string): number => {

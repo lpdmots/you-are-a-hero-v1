@@ -22,6 +22,24 @@ export const NOM_RUBRIQUE: Record<Rubrique, string> = {
 export type Guidage = { question: string; relances: string[]; exemple: string };
 
 /**
+ * Un texte de `preparation.guidage` dans la langue de l'écran (F16, lot 2), que l'écran passe : le domaine
+ * reste sans catalogue, et sans elle les fonctions rendent le français d'origine (le serveur et les prompts
+ * de l'IA s'en servent). Écrit en méthode, pour qu'un `t` de next-intl, aux clés vérifiées, s'y passe tel quel.
+ */
+export type TraduireGuidage = { traduire(cle: string, valeurs?: Record<string, string | number>): string }["traduire"];
+
+/** Les relances de chaque étape, dans le catalogue (`r1`, `r2`…), la relance des héros à part. */
+const NOMBRE_DE_RELANCES: Record<Rubrique | "etapesClassique", number> = { univers: 3, personnages: 3, enjeu: 2, etapes: 3, etapesClassique: 3 };
+
+function guidageTraduit(t: TraduireGuidage, rubrique: Rubrique, organisation: Organisation, recit: Recit): Guidage {
+  const cle = rubrique === "etapes" && recit === "classique" ? "etapesClassique" : rubrique;
+  const relances = Array.from({ length: NOMBRE_DE_RELANCES[cle] }, (_, i) => t(`${cle}.r${i + 1}`));
+  // Le lecteur ne choisit son héros que dans un récit à choix (F10.2, relance du 18 octobre 2026)
+  if (rubrique === "personnages" && recit === "choix") relances.push(t("relanceDesHeros"));
+  return { question: t(organisation === "personnel" ? `${cle}.questionPerso` : `${cle}.question`), relances, exemple: t(`${cle}.exemple`) };
+}
+
+/**
  * Ajoutée le 18 octobre 2026 (F02, F10.2) : plusieurs héros possibles, sans dire comment le livre
  * les emploie (au choix du lecteur, en groupe, tour à tour…), révisé le même jour.
  */
@@ -60,7 +78,8 @@ const ETAPES_CLASSIQUE: Guidage = {
 /** En projet personnel, le carnet s'adresse à l'auteur : « votre histoire », « votre héros ». */
 const pourLAuteur = (texte: string): string => texte.replace(/\bnotre\b/g, "votre").replace(/\bNotre\b/g, "Votre");
 
-export function guidage(rubrique: Rubrique, organisation: Organisation, recit: Recit): Guidage {
+export function guidage(rubrique: Rubrique, organisation: Organisation, recit: Recit, t?: TraduireGuidage): Guidage {
+  if (t) return guidageTraduit(t, rubrique, organisation, recit);
   let base = rubrique === "etapes" && recit === "classique" ? ETAPES_CLASSIQUE : CLASSE[rubrique];
   // Le lecteur ne choisit son héros que dans un récit à choix (F10.2, relance du 18 octobre 2026)
   if (rubrique === "personnages" && recit === "classique") base = { ...base, relances: base.relances.filter((r) => r !== RELANCE_DES_HEROS) };
@@ -130,10 +149,14 @@ export const QUESTIONS_FACULTATIVES: Record<"choix" | "jeu", (recit: Recit) => s
 };
 
 /** La question en grand d'une étape, quelle qu'elle soit. */
-export const questionDeLEtape = (etape: EtapePreparation, organisation: Organisation, recit: Recit): string =>
+export const questionDeLEtape = (etape: EtapePreparation, organisation: Organisation, recit: Recit, t?: TraduireGuidage): string =>
   estEtapeDeLHistoire(etape)
-    ? guidage(etape, organisation, recit).question
-    : organisation === "personnel" ? pourLAuteur(QUESTIONS_FACULTATIVES[etape](recit)) : QUESTIONS_FACULTATIVES[etape](recit);
+    ? guidage(etape, organisation, recit, t).question
+    : t
+      ? etape === "choix"
+        ? t(organisation === "personnel" ? "choix.questionPerso" : "choix.question")
+        : t(recit === "choix" ? "jeu.choix" : "jeu.classique")
+      : organisation === "personnel" ? pourLAuteur(QUESTIONS_FACULTATIVES[etape](recit)) : QUESTIONS_FACULTATIVES[etape](recit);
 
 export const ORIENTATION_MAX = 600;
 /** Les orientations gardées, relues sans confiance : une par étape de l'histoire, courte. */
@@ -228,10 +251,10 @@ export function nouvelleSection(type: TypeSection, id: string): Section {
   return { id, type, titre: "Notes" };
 }
 
-/** « Volonté 5, Temps 12 · Inventaire » : ce que la feuille contient, en une ligne. */
-export const resumeFeuille = (f: Feuille): string =>
+/** « Volonté 5, Temps 12 · Inventaire » : ce que la feuille contient, en une ligne ; `sansNom`, un compteur sans nom. */
+export const resumeFeuille = (f: Feuille, sansNom = "Compteur"): string =>
   f.sections
-    .map((s) => (s.type === "compteurs" ? s.compteurs.map((c) => `${c.nom || "Compteur"} ${c.depart}`).join(", ") : s.titre))
+    .map((s) => (s.type === "compteurs" ? s.compteurs.map((c) => `${c.nom || sansNom} ${c.depart}`).join(", ") : s.titre))
     .filter(Boolean)
     .join(" · ");
 
@@ -327,32 +350,38 @@ export function ongletDuHeros(
   herosId: string | null,
   organisation: Organisation,
   recit: Recit,
+  /** Les textes dans la langue de l'écran ; sans elle, le français (le serveur et les prompts) */
+  t?: TraduireGuidage,
 ): { heros: Personnage | null; premier: boolean; question: string; relances: string[]; questions: Question[]; idees: Piste[] } {
   const tous = preparation.personnagesDeLHistoire.filter((p) => p.heros);
   const heros = tous.find((p) => p.id === herosId) ?? null;
   const premier = !heros || heros.id === tous[0]?.id;
-  const guide = guidage("personnages", organisation, recit);
+  const guide = guidage("personnages", organisation, recit, t);
+  const relanceDesHeros = t ? t("relanceDesHeros") : RELANCE_DES_HEROS;
   const aLui = (id: string | null | undefined) => (heros && id === heros.id) || (premier && !id);
   const nomme = heros && heros.nom.trim() !== HEROS_SANS_NOM ? heros.nom.trim() : null;
   // Une ligne, pour ne pas faire défiler (porteur, 18 octobre 2026) ; le prénom dit lequel
-  const question = nomme ? `Qui est ${nomme} ?` : "Qui est notre héros ?";
+  const question = nomme ? (t ? t("heros.qui", { nom: nomme }) : `Qui est ${nomme} ?`) : t ? t("personnages.question") : "Qui est notre héros ?";
   // Les relances nomment le héros : le prénom ne dit pas si c'est une fille ou un garçon
-  const relances = nomme && recit === "choix"
-    ? [`Que veut ${nomme}, et pourquoi ?`, `Quelle force et quelle faiblesse a ${nomme} ?`, `Qui aide ${nomme}, et qui lui barre la route ?`, RELANCE_DES_HEROS]
-    : nomme
-      ? [`Que veut ${nomme}, et pourquoi ?`, `Quelle force et quelle faiblesse a ${nomme} ?`, `Qui aide ${nomme}, et qui lui barre la route ?`]
-      : guide.relances;
+  const nommees = nomme
+    ? t
+      ? [t("heros.veut", { nom: nomme }), t("heros.force", { nom: nomme }), t("heros.aide", { nom: nomme })]
+      : [`Que veut ${nomme}, et pourquoi ?`, `Quelle force et quelle faiblesse a ${nomme} ?`, `Qui aide ${nomme}, et qui lui barre la route ?`]
+    : [];
+  const relances = nomme && recit === "choix" ? [...nommees, relanceDesHeros] : nomme ? nommees : guide.relances;
   return {
     heros,
     premier,
-    question: organisation === "personnel" && !nomme ? "Qui est votre héros ?" : question,
-    relances: premier ? relances : relances.filter((r) => r !== RELANCE_DES_HEROS),
+    question: organisation === "personnel" && !nomme ? (t ? t("personnages.questionPerso") : "Qui est votre héros ?") : question,
+    relances: premier ? relances : relances.filter((r) => r !== relanceDesHeros),
     questions: preparation.questions.filter((q) => q.etape === "personnages" && aLui(q.personnageId)),
     idees: preparation.pistes.filter((p) => p.rubrique === "personnages" && aLui(p.personnageId)),
   };
 }
 
 /** La question de l'onglet des autres personnages. */
-export const questionDesAutres = (organisation: Organisation): string =>
-  // Traits d'union insécables : « croise-t-on » ne se coupe pas
-  organisation === "classe" ? "Qui d’autre croise\u2011t\u2011on dans notre histoire ?" : "Qui d’autre croise\u2011t\u2011on dans votre histoire ?";
+export const questionDesAutres = (organisation: Organisation, t?: TraduireGuidage): string =>
+  t
+    ? t(organisation === "classe" ? "autres.classe" : "autres.personnel")
+    : // Traits d'union insécables : « croise-t-on » ne se coupe pas
+      organisation === "classe" ? "Qui d’autre croise\u2011t\u2011on dans notre histoire ?" : "Qui d’autre croise\u2011t\u2011on dans votre histoire ?";

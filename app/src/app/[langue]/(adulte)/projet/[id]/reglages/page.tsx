@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { libelleAnnee } from "@/domaine/annee";
-import { libelleOrganisation, libelleRecit } from "@/domaine/projets";
 import { chapitresDe } from "@/domaine/recit";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { mesClasses, projetDe } from "@/serveur/lectures";
@@ -14,8 +14,8 @@ type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const projet = await projetDe(await exigerEnseignant(), id);
-  return { title: projet ? `Réglages du projet — ${projet.titre}` : "Réglages du projet" };
+  const [projet, t] = await Promise.all([projetDe(await exigerEnseignant(), id), getTranslations("projets.reglages")]);
+  return { title: projet ? t("titreDe", { titre: projet.titre }) : t("titre") };
 }
 
 /** « Réglages du projet », une page de la colonne de navigation (F06.5, 8 novembre 2026 ; d'abord un panneau). */
@@ -25,6 +25,7 @@ export default async function Page({ params }: Props) {
   const projet = await projetDe(enseignant, id);
   if (!projet) notFound();
   const deClasse = projet.organisation === "classe";
+  const tm = await getTranslations("metier");
   const [classes, plan, offre, limites] = await Promise.all([
     deClasse ? mesClasses(enseignant) : Promise.resolve([]), planDe(enseignant, projet.id), offreActuelle(), limitesDuProjet(enseignant.supabase, projet.id),
   ]);
@@ -33,7 +34,7 @@ export default async function Page({ params }: Props) {
       <EnteteProjet enseignant={enseignant} projet={projet} onglet={null} />
       <ReglagesDuProjet
         projet={{
-          mode: `${libelleOrganisation(projet.organisation)} · ${libelleRecit(projet.recit)}`,
+          mode: `${tm(`organisation.${projet.organisation}`)} · ${tm(`recit.${projet.recit}`)}`,
           id: projet.id, titre: projet.titre, deClasse, lectureOuverte: projet.lectureOuverte, miseEnFormeEleves: projet.miseEnFormeEleves,
           imageId: projet.imageId, visuelChoisi: projet.visuelChoisi, visuelDefaut: projet.visuelDefaut,
           styleImages: projet.styleImages, styleAutre: projet.styleAutre, herosAbsent: projet.herosAbsent, consigneEcriture: projet.consigneEcriture,

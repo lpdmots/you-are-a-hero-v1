@@ -1,10 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
-  aRegarder, compteARegarder, MOT_DE_MARQUE, ordreDeLecture, peutConstruire, type ARegarder, type Chemins as DonneesDesChemins, type EntreeDeChemin, type LienDeChemin,
+  aRegarder, ordreDeLecture, peutConstruire, type ARegarder, type Chemins as DonneesDesChemins, type EntreeDeChemin, type LienDeChemin,
   type NoeudDeChemin, type SorteARegarder,
 } from "@/domaine/chemins";
 import type { Construire } from "./chemins/Construire";
@@ -12,7 +13,6 @@ import { referenceScene } from "@/domaine/recit";
 import { Bulle } from "./Bulle";
 import { Icone } from "./Icone";
 import { TamponScene } from "./TamponScene";
-import { nomDuChoix } from "@/domaine/copie";
 
 /**
  * La vue « Chemins » d'un chapitre (F03.1, « Vue Chemins à reprendre » ; docs/design.md,
@@ -24,8 +24,14 @@ import { nomDuChoix } from "@/domaine/copie";
  * (F03.1, « Construire dans Chemins », F03-AC57).
  */
 
-const ATTENTE = <p className="chemins__attente">Les chemins se dessinent…</p>;
+function Attente() {
+  return <p className="chemins__attente">{useTranslations("chemins")("attente")}</p>;
+}
+const ATTENTE = <Attente />;
 const Schema = dynamic(() => import("./chemins/Schema"), { ssr: false, loading: () => ATTENTE });
+
+/** « 2 choix sans destination », « 1 scène où rien ne mène » : un élément de la ligne « À regarder », dans la langue de l'écran. */
+const CLE_DU_COMPTE = { "sans-destination": "sansDestination", supprimee: "supprimee", "rien-n-y-mene": "rienNyMene", "sans-suite": "sansSuite" } as const;
 
 // Téléphone ou écran large : on ne le sait que dans le navigateur
 const ETROIT = "(max-width: 720px)";
@@ -42,29 +48,22 @@ const pasEncoreSu = (): boolean | null => null;
  * schéma, s'y déplacer et, pour l'adulte d'un récit à choix, y construire.
  */
 export function AideDesChemins({ pourEleve = false, construit = false }: { pourEleve?: boolean; construit?: boolean }) {
+  const t = useTranslations("chemins.aide");
   // Pour un enfant : trois phrases courtes, sans le mode d'emploi de l'adulte (révision de novembre 2026)
   if (pourEleve) {
     return (
-      <Bulle question="Comment lire ces chemins ?">
-        Chaque carte est une scène. Sous la carte, ses choix : un trait mène à la scène suivante.
-        <span>Clique une scène pour voir ses chemins.</span>
-        <span>Tire le fond pour te déplacer.</span>
+      <Bulle question={t("question")}>
+        {t("eleveCarte")}
+        <span>{t("eleveCliquer")}</span>
+        <span>{t("eleveTirer")}</span>
       </Bulle>
     );
   }
   return (
-    <Bulle question="Comment lire ces chemins ?">
-      Sous chaque scène, ses choix : un trait part de chacun vers la scène où il mène. Un trait en petits points est un lien caché. Un choix qui ramène le lecteur
-      en arrière, qui mène dans un autre chapitre ou qui n’a pas encore de destination le dit sous sa phrase.
-      <span>Tirer le fond déplace le schéma ; la molette change sa taille.</span>
-      {construit ? (
-        <span>
-          Pour construire : le « + » sous une scène ajoute la scène suivante ; tiré jusqu’à une autre scène, il les relie. Un choix « Sans destination » se tire lui aussi jusqu’à une scène.
-          Une scène cliquée ouvre son titre, sa consigne et ses choix.
-        </span>
-      ) : (
-        <span>Cliquer une scène montre ses chemins.</span>
-      )}
+    <Bulle question={t("question")}>
+      {t("adulte")}
+      <span>{t("deplacer")}</span>
+      {construit ? <span>{t("construire")}</span> : <span>{t("cliquer")}</span>}
     </Bulle>
   );
 }
@@ -81,6 +80,7 @@ export function Chemins({
   /** Les gestes de l'adulte en récit à choix : ajouter une scène, relier, titre et consigne, supprimer (F03.1) */
   construire?: Construire;
 }) {
+  const t = useTranslations("chemins.regarder");
   const etroit = useSyncExternalStore(suivreLaLargeur, estEtroit, pasEncoreSu);
   const chemins = useMemo<DonneesDesChemins>(() => ({ noeuds, liens, entrees }), [noeuds, liens, entrees]);
   // Un élève ne connaît ni les chemins venus d'autres chapitres ni les liens cachés : on ne lui dit que ses choix
@@ -111,18 +111,19 @@ export function Chemins({
   const tete = regard.sortes.length ? (
     <div className="chemins__regarder">
       <span className="chemins__regarder-mot">
-        <span className="point-regarder" aria-hidden="true" />À regarder :
+        <span className="point-regarder" aria-hidden="true" />
+        {t("titre")}
       </span>
       {regard.sortes.map(({ sorte, ou }) => (
         <button key={sorte} type="button" className={`lien${courant?.sorte === sorte ? " est-courant" : ""}`} aria-current={courant?.sorte === sorte || undefined} onClick={() => allerA(sorte)}>
-          {compteARegarder(sorte, ou.length)}
+          {t(CLE_DU_COMPTE[sorte], { n: ou.length })}
         </button>
       ))}
-      <span className="chemins__pas" role="group" aria-label="Parcourir ce qui est à regarder">
-        <button type="button" className="btn btn--petit" aria-label="Précédent" onClick={() => aller(courant ? rang - 1 : aVoir.length - 1)}>
+      <span className="chemins__pas" role="group" aria-label={t("parcourir")}>
+        <button type="button" className="btn btn--petit" aria-label={t("precedent")} onClick={() => aller(courant ? rang - 1 : aVoir.length - 1)}>
           <Icone nom="chevron-haut" />
         </button>
-        <button type="button" className="btn btn--petit" aria-label="Suivant" onClick={() => aller(courant ? rang + 1 : 0)}>
+        <button type="button" className="btn btn--petit" aria-label={t("suivant")} onClick={() => aller(courant ? rang + 1 : 0)}>
           <Icone nom="chevron-bas" />
         </button>
         {/* Après les flèches, qui ne bougent pas ; rien tant qu'aucun cas n'est désigné : « – / 6 » ne disait rien
@@ -162,12 +163,13 @@ function Liste({
   montre: string | null; fois: number;
   pourEleve: boolean; tete: ReactNode;
 }) {
+  const t = useTranslations("chemins");
   const { noeuds, liens, entrees } = chemins;
   const ordre = useMemo(() => ordreDeLecture(noeuds, liens), [noeuds, liens]);
   const liste = useRef<HTMLOListElement>(null);
   const nomDe = (id: string) => {
     const n = noeuds.find((x) => x.id === id);
-    return n ? `${pourEleve ? "" : `${referenceScene(n.reference)} `}${n.titre ?? (pourEleve ? "scène sans titre" : "")}`.trim() : "";
+    return n ? `${pourEleve ? "" : `${referenceScene(n.reference)} `}${n.titre ?? (pourEleve ? t("sceneSansTitre") : "")}`.trim() : "";
   };
   const arriveesDe = (id: string) => liens.filter((l) => l.vers === id && l.de !== id).length + entrees.filter((e) => e.vers === id).length;
 
@@ -194,33 +196,33 @@ function Liste({
                 {n.depart ? (
                   <span className="repere repere--depart">
                     <Icone nom="drapeau" />
-                    Départ du livre
+                    {t("depart")}
                   </span>
                 ) : null}
                 {n.fin ? (
                   <span className="repere repere--fin">
                     <Icone nom="fin" />
-                    Fin de l’histoire
+                    {t("fin")}
                   </span>
                 ) : null}
-                {nombre > 1 ? <span className="repere">{nombre} chemins se rejoignent</span> : null}
+                {nombre > 1 ? <span className="repere">{t("liste.rejoignent", { n: nombre })}</span> : null}
                 {entrees
                   .filter((e) => e.vers === n.id)
                   .map((e, k) =>
                     e.lien ? (
                       <Link key={k} className="repere repere--ailleurs" href={e.lien}>
-                        depuis {e.chapitre}
+                        {t("depuis", { nomChapitre: e.chapitre })}
                       </Link>
                     ) : (
                       <span key={k} className="repere">
-                        depuis {e.chapitre}
+                        {t("depuis", { nomChapitre: e.chapitre })}
                       </span>
                     ),
                   )}
                 {marques.includes("rien-n-y-mene") ? (
                   <span className="repere repere--regarder">
                     <span className="point-regarder" aria-hidden="true" />
-                    {MOT_DE_MARQUE["rien-n-y-mene"]}
+                    {t("marques.rienNyMene")}
                   </span>
                 ) : null}
               </p>
@@ -229,7 +231,7 @@ function Liste({
                   {pourEleve ? null : <span className="fiche__ref">{referenceScene(n.reference)}</span>}
                   <TamponScene etat={n.etat} vide={n.vide} />
                 </div>
-                <p className={`fiche__titre${n.titre ? "" : " fiche__titre--vide"}`}>{n.titre ?? "sans titre"}</p>
+                <p className={`fiche__titre${n.titre ? "" : " fiche__titre--vide"}`}>{n.titre ?? t("sansTitre")}</p>
                 <ul className="noeud__suites">
                   {suites.map((l) => (
                     <li key={l.id} data-chemin={l.id} className={`${l.cache ? "est-cache" : ""}${montre === l.id ? " est-montree" : ""}` || undefined}>
@@ -237,16 +239,16 @@ function Liste({
                         {l.cache ? (
                           <>
                             <Icone nom="cle" />
-                            Lien caché
+                            {t("lienCache")}
                           </>
                         ) : (
-                          nomDuChoix(l)
+                          l.libelle.trim() || t("suite")
                         )}
                       </span>
                       {l.manque ? (
                         <span className="noeud__manque">
                           <span className="point-regarder" aria-hidden="true" />
-                          {l.manque === "sans" ? "Sans destination" : "Scène supprimée"}
+                          {l.manque === "sans" ? t("sansDestination") : t("sceneSupprimee")}
                         </span>
                       ) : l.ailleurs ? (
                         l.ailleurs.lien ? (
@@ -258,7 +260,7 @@ function Liste({
                         ) : (
                           <span className="noeud__ailleurs">
                             <Icone nom="sortie" />
-                            autre chapitre · {l.ailleurs.chapitre}
+                            {t("liste.autreChapitre", { nomChapitre: l.ailleurs.chapitre })}
                           </span>
                         )
                       ) : l.vers ? (
@@ -272,12 +274,12 @@ function Liste({
                   {suites.length === 0 && !n.fin && !pourEleve ? (
                     <li className="noeud__sans-suite">
                       {marques.includes("sans-suite") ? <span className="point-regarder" aria-hidden="true" /> : null}
-                      {MOT_DE_MARQUE["sans-suite"]}
+                      {t("marques.sansSuite")}
                     </li>
                   ) : null}
                 </ul>
-                <Link className="noeud__ouvrir" href={n.lien} aria-label={`Ouvrir ${pourEleve ? (n.titre ?? "la scène") : referenceScene(n.reference)}`}>
-                  Ouvrir
+                <Link className="noeud__ouvrir" href={n.lien} aria-label={pourEleve && !n.titre ? t("ouvrirLaScene") : t("ouvrirNom", { nom: pourEleve ? n.titre! : referenceScene(n.reference) })}>
+                  {t("ouvrir")}
                   <Icone nom="fleche" />
                 </Link>
               </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type CSSProperties, type ReactNode } from "react";
 import { ChoisirImage, type ChoixImage } from "@/composants/ChoisirImage";
@@ -7,7 +8,6 @@ import { Etapes } from "@/composants/Etapes";
 import { Icone } from "@/composants/Icone";
 import { deposer, type ImageReduite } from "@/composants/importer";
 import { couleurDe, initiales } from "@/domaine/eleves";
-import { libelleRecit } from "@/domaine/projets";
 import { adresseVisuel } from "@/domaine/visuels";
 import { choisirRepere } from "../../projet/actions-recit";
 import { creerProjet } from "../actions";
@@ -91,6 +91,10 @@ function Choix<T extends Qui | Recit>({
 type LivreGratuit = { scenes: number; images: number; prix: string };
 
 export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { classes: ClasseOfferte[]; visuelDefaut: string; gratuit?: LivreGratuit | null }) {
+  const t = useTranslations("projets.nouveau");
+  const tp = useTranslations("projets");
+  const tm = useTranslations("metier");
+  const ti = useTranslations("images.choisir");
   const routeur = useRouter();
   const [etape, setEtape] = useState(1);
   // L'image de la carte (F10-AC21) : rien de choisi, un visuel proposé, ou une image qui attend le projet
@@ -140,32 +144,29 @@ export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { class
 
   return (
     <>
-      <Etapes noms={["Qui écrit ?", "Quel récit ?", "Le titre"]} enCours={etape} />
+      <Etapes noms={[t("etapeQui"), t("etapeRecit"), t("etapeTitre")]} enCours={etape} />
       <section className="etape" aria-labelledby="question">
         <h2 id="question" tabIndex={-1} ref={question}>
-          {etape === 1 ? "Qui écrit ?" : etape === 2 ? "Quel récit ?" : "Quel titre ?"}
+          {etape === 1 ? t("etapeQui") : etape === 2 ? t("etapeRecit") : t("questionTitre")}
         </h2>
 
         {etape === 1 ? (
           <>
             <div className={styles.grille} role="radiogroup" aria-labelledby="question">
-              <Choix groupe="qui" valeur="classe" choisi={qui === "classe"} titre="Ma classe" texte="Les élèves écrivent les scènes. Vous préparez, relisez et validez." onChoisir={setQui} />
-              <Choix groupe="qui" valeur="personnel" choisi={qui === "personnel"} titre="Moi" texte="Vous écrivez votre histoire, sans élèves." onChoisir={setQui} />
+              <Choix groupe="qui" valeur="classe" choisi={qui === "classe"} titre={t("classe")} texte={t("classeTexte")} onChoisir={setQui} />
+              <Choix groupe="qui" valeur="personnel" choisi={qui === "personnel"} titre={t("personnel")} texte={t("personnelTexte")} onChoisir={setQui} />
             </div>
-            <p className={styles.fixe}>
-              Ce choix ne se change pas ensuite. Avec une classe, vous préparez l’histoire avec vos élèves (univers,
-              héros…) ; ils n’écrivent leurs scènes que lorsque vous leur en ouvrez l’accès.
-            </p>
+            <p className={styles.fixe}>{t("fixeQui")}</p>
           </>
         ) : null}
 
         {etape === 2 ? (
           <>
             <div className={styles.grille} role="radiogroup" aria-labelledby="question">
-              <Choix groupe="recit" valeur="choix" choisi={recit === "choix"} titre="À choix" texte="Le lecteur choisit sa route, comme dans un livre dont on est le héros." onChoisir={setRecit} />
-              <Choix groupe="recit" valeur="classique" choisi={recit === "classique"} titre="Classique" texte="L’histoire se lit du début à la fin, comme un roman." onChoisir={setRecit} />
+              <Choix groupe="recit" valeur="choix" choisi={recit === "choix"} titre={t("choix")} texte={t("choixTexte")} onChoisir={setRecit} />
+              <Choix groupe="recit" valeur="classique" choisi={recit === "classique"} titre={t("classique")} texte={t("classiqueTexte")} onChoisir={setRecit} />
             </div>
-            <p className={styles.fixe}>Ce choix ne se change pas ensuite.</p>
+            <p className={styles.fixe}>{t("fixe")}</p>
           </>
         ) : null}
 
@@ -173,30 +174,30 @@ export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { class
           <div className={styles.avecCarte}>
            <div>
             <label className={styles.champ}>
-              <span className="vh">Titre du projet</span>
+              <span className="vh">{t("titreDuProjet")}</span>
               <input
                 className={styles.titre}
                 type="text"
                 value={titre}
                 maxLength={120}
-                placeholder="Le titre de votre histoire"
+                placeholder={t("titreExemple")}
                 autoComplete="off"
                 onChange={(e) => setTitre(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter" && titre.trim()) creer(); }}
               />
-              <span className={styles.aide}>Vous pourrez le changer.</span>
+              <span className={styles.aide}>{t("titreChangeable")}</span>
             </label>
             {qui === "classe" ? (
               classes.length ? (
                 <fieldset className={styles.classes}>
-                  <legend>Classe</legend>
+                  <legend>{t("classeLegende")}</legend>
                   {classes.map((c) => (
                     <label key={c.id} className={styles.classe}>
                       <input type="radio" name="classe" value={c.id} checked={classe === c.id} onChange={() => setClasse(c.id)} />
                       <span>
                         <b>{c.nom}</b>
                         <span>
-                          {c.annee} · {c.eleves ? `${c.eleves} élève${c.eleves > 1 ? "s" : ""}` : "aucun élève inscrit"}
+                          {c.annee} · {tp("elevesInscrits", { n: c.eleves })}
                         </span>
                       </span>
                     </label>
@@ -204,28 +205,23 @@ export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { class
                   <label className={styles.classe}>
                     <input type="radio" name="classe" value="" checked={classe === ""} onChange={() => setClasse("")} />
                     <span>
-                      <b>Choisir plus tard</b>
-                      <span>Vous préparez d’abord l’histoire.</span>
+                      <b>{t("plusTard")}</b>
+                      <span>{t("plusTardTexte")}</span>
                     </span>
                   </label>
                 </fieldset>
               ) : (
-                <p className={styles.sansClasse}>
-                  Vous n’avez pas encore de classe. Vous pourrez en créer une et la rattacher à ce projet plus tard.
-                </p>
+                <p className={styles.sansClasse}>{t("aucuneClasse")}</p>
               )
             ) : null}
             <p className={styles.recap}>
-              <span className="repere">{qui === "personnel" ? "Projet personnel" : "Projet de classe"}</span>
-              <span className="repere">{recit === "classique" ? "Récit classique" : "Récit à choix"}</span>
-              <span>ne se changent pas ensuite. {qui === "personnel" ? "Le titre, si." : "Le titre et la classe, si."}</span>
+              <span className="repere">{tm(qui === "personnel" ? "organisation.personnel" : "organisation.classe")}</span>
+              <span className="repere">{tm(recit === "classique" ? "recit.classique" : "recit.choix")}</span>
+              <span>{t(qui === "personnel" ? "recapPersonnel" : "recapClasse")}</span>
             </p>
             {/* Pour ne pas découvrir la limite au milieu du livre ; pas d'achat ici, le projet n'existe pas encore */}
             {gratuit ? (
-              <p className={styles.gratuit}>
-                Gratuit jusqu’à {gratuit.scenes} scènes et {gratuit.images} images ; le pass du livre les lève ({gratuit.prix}), à tout
-                moment depuis le projet.
-              </p>
+              <p className={styles.gratuit}>{t("gratuit", { scenes: gratuit.scenes, images: gratuit.images, prix: gratuit.prix })}</p>
             ) : null}
             {erreur ? (
               <p className="erreur" role="alert">
@@ -234,23 +230,23 @@ export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { class
               </p>
             ) : null}
            </div>
-            <aside className={styles.apercu} aria-label="La carte du projet">
+            <aside className={styles.apercu} aria-label={t("carte")}>
               <div className={styles.carte}>
                 <span className={styles.carte__image}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- visuel livré avec l'application, ou image qui attend le projet */}
                   <img className="image-couvrante" src={adresseImage} alt="" />
                 </span>
                 <span className={styles.carte__texte}>
-                  <b className={titre.trim() ? undefined : styles.carte__vide}>{titre.trim() || "Le titre de votre histoire"}</b>
+                  <b className={titre.trim() ? undefined : styles.carte__vide}>{titre.trim() || t("titreExemple")}</b>
                   <span>
-                    {qui === "personnel" ? "Projet personnel" : (classes.find((c) => c.id === classe)?.nom ?? "Sans classe")} · {libelleRecit(recit ?? "choix")}
+                    {qui === "personnel" ? tm("organisation.personnel") : (classes.find((c) => c.id === classe)?.nom ?? tp("sansClasse"))} · {tm(`recit.${recit ?? "choix"}`)}
                   </span>
                 </span>
               </div>
               <button type="button" className="lien" onClick={() => setChoixImage(true)}>
-                Choisir une image
+                {t("choisirImage")}
               </button>
-              <span className={styles.aide}>Facultatif : vous pourrez la changer.</span>
+              <span className={styles.aide}>{t("imageFacultative")}</span>
             </aside>
           </div>
         ) : null}
@@ -258,19 +254,19 @@ export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { class
         <footer className={styles.pied}>
           {etape > 1 ? (
             <button type="button" className="btn btn--grand" onClick={() => setEtape(etape - 1)}>
-              Retour
+              {t("retourEtape")}
             </button>
           ) : (
             <span />
           )}
           {etape < 3 ? (
             <button type="button" className="btn btn--primaire btn--grand" disabled={etape === 1 ? !qui : !recit} onClick={() => setEtape(etape + 1)}>
-              Continuer
+              {t("continuer")}
               <Icone nom="fleche" />
             </button>
           ) : (
             <button type="button" className="btn btn--primaire btn--grand" disabled={!titre.trim() || enCours} aria-busy={enCours || undefined} onClick={creer}>
-              Créer le projet
+              {t("creer")}
             </button>
           )}
         </footer>
@@ -279,7 +275,7 @@ export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { class
         <ChoisirImage
           projetId={null}
           actuel={{ imageId: null, visuelChoisi: image && "visuel" in image ? image.visuel : null, locale: !!image && "locale" in image }}
-          pour="du projet"
+          pour={ti("pourLeProjet")}
           onChoisir={retenirImage}
           onFermer={() => setChoixImage(false)}
         />

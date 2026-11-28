@@ -1,28 +1,32 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { prendreDansLaReserve, type Rubrique } from "@/domaine/preparation";
 import type { ReponsePreparation, SorteAidePreparation } from "@/serveur/preparation-ia";
 import { appelerUneAide } from "@/composants/PlusDEtoiles";
 
-/** Demande une aide de la Préparation par son adresse (F13.4) ; une panne se dit comme un refus. */
-export async function demanderALaPreparation(projetId: string, etape: Rubrique, sorte: SorteAidePreparation, heros: string | null = null): Promise<ReponsePreparation> {
+/**
+ * Demande une aide de la Préparation par son adresse (F13.4) ; une panne se dit comme un refus, par `panne`
+ * (« L'aide n'a pas répondu… », dans la langue de l'écran).
+ */
+export async function demanderALaPreparation(
+  projetId: string, etape: Rubrique, sorte: SorteAidePreparation, heros: string | null, panne: string,
+): Promise<ReponsePreparation> {
   try {
     const r = await appelerUneAide("/ia/preparation", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ projet: projetId, etape, sorte, heros }),
     });
-    if (!r.ok && r.status !== 401 && r.status !== 500) return { ok: false, message: MESSAGES_IA.pasDeReponse };
+    if (!r.ok && r.status !== 401 && r.status !== 500) return { ok: false, message: panne };
     return (await r.json()) as ReponsePreparation;
   } catch {
-    return { ok: false, message: MESSAGES_IA.pasDeReponse };
+    return { ok: false, message: panne };
   }
 }
 
-/** Une question ou une idée qui ne vient pas : aucun texte n'était en jeu (révision de novembre 2026). */
-const PAS_DE_REPONSE = "L'aide n'a pas répondu. Réessayez dans un moment.";
 
 /**
  * La réserve de l'IA pour une liste d'une étape (F13.4) : une demande en rend six, livrées une à
@@ -45,6 +49,10 @@ export function useReserveIa({
   /** Ajoute l'élément livré à la liste, marqué comme venant de l'IA */
   ajouter: (texte: string) => Promise<{ ok: boolean; erreur?: string }>;
 }) {
+  const t = useTranslations("preparation.etape");
+  const tm = useTranslations("metier");
+  // Une question ou une idée qui ne vient pas : aucun texte n'était en jeu (révision de novembre 2026)
+  const pasDeReponse = t("pasDeReponse");
   const [attente, setAttente] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [reste, setReste] = useState<string | null>(null);
@@ -57,7 +65,7 @@ export function useReserveIa({
 
   const livrer = async (element: string) => {
     const fait = await ajouter(element);
-    if (!fait.ok) setErreur(fait.erreur ?? "Cela n’a pas pu être enregistré. Réessayez.");
+    if (!fait.ok) setErreur(fait.erreur ?? t("nonEnregistre"));
   };
 
   /** Un clic sur ✦ : l'élément suivant de la réserve, ou une nouvelle demande quand elle est vide. */
@@ -71,16 +79,18 @@ export function useReserveIa({
     }
     setAttente(true);
     await avantDeDemander();
-    const r = await demanderALaPreparation(projetId, etape, sorte, heros);
+    const panne = tm("ia.pasDeReponse");
+    const r = await demanderALaPreparation(projetId, etape, sorte, heros, panne);
     if (!r.ok || r.sorte === "retenons") {
       setAttente(false);
-      return setErreur(r.ok || r.message === MESSAGES_IA.pasDeReponse ? PAS_DE_REPONSE : r.message);
+      // La panne de l'adresse arrive en français tant qu'elle n'a pas sa traduction
+      return setErreur(r.ok || r.message === panne || r.message === MESSAGES_IA.pasDeReponse ? pasDeReponse : r.message);
     }
     setReste(r.reste);
     const recue = prendreDansLaReserve(r.elements, liste.current);
     reserve.current = recue.reste;
     if (recue.element) await livrer(recue.element);
-    else setErreur(PAS_DE_REPONSE);
+    else setErreur(pasDeReponse);
     setAttente(false);
   };
 

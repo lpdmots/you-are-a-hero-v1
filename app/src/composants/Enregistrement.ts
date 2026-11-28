@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 type Envoi = () => Promise<{ ok: boolean; erreur?: string }>;
@@ -10,6 +11,7 @@ type Envoi = () => Promise<{ ok: boolean; erreur?: string }>;
  * jamais chassé par ce qu'on change dans un autre.
  */
 export function useEnregistrement() {
+  const t = useTranslations("copie.enregistrement");
   const [enregistre, setEnregistre] = useState(false);
   const [enCours, setEnCours] = useState(0);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -31,7 +33,7 @@ export function useEnregistrement() {
     if (fait.ok) {
       setErreur(null);
       setEnregistre(true);
-    } else setErreur(fait.erreur ?? "Cela n’a pas pu être enregistré.");
+    } else setErreur(fait.erreur ?? t("echec"));
   };
   /** Prévoit un envoi ; un autre envoi prévu sous la même clé est remplacé par celui-ci. */
   const prevoir = (envoi: Envoi, delai = 700, cle = "champ") => {

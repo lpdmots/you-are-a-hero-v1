@@ -14,6 +14,7 @@ import { chapitresDe, departDe, nomScene, scenesDe, type Lien, type Plan, type S
 import { pluriel } from "./texte";
 import { estImageLigne, type Texte } from "./copie";
 import { LARGEURS_PROPOSEES, SEUIL_PPP, hauteurDeLigne, largeurImprimee, pointsParPouce, zoneDeTexte, type ReglagesDuLivre } from "./mise-en-page";
+import type { Catalogue } from "@/langues/messages/fr";
 
 export type Gravite = "bloque" | "avert" | "info";
 export type EtapeDuLivre = "relire" | "chemins";
@@ -469,6 +470,56 @@ export function phraseDe(p: Point): { quoi: string; detail: string; suite?: stri
       const phrase = `${n} passage${pluriel(n)} demande${n > 1 ? "nt" : ""} d’agir sur une feuille d’aventure, et le livre n’en a pas.`;
       return { quoi: phrase, detail: phrase };
     }
+  }
+}
+
+/** Une phrase d'un point, à mettre en mots dans la langue de l'écran : sa clé dans `livre.points`, et ses valeurs (F16, lot 2). */
+export type PhraseCodee = { cle: keyof Catalogue["livre"]["points"]; valeurs?: Record<string, string | number> };
+
+/**
+ * Ce qu'un point dit, en clés du catalogue (F16, lot 2) : la phrase courte et sa suite, celles de
+ * `phraseDe`, que le PDF de travail imprime encore en français. Les écrans de l'adulte les mettent en mots
+ * dans leur langue ; `livre.points` les écrit mot pour mot comme `phraseDe` en français.
+ */
+export function codeDePhrase(p: Point): { quoi: PhraseCodee; suite?: PhraseCodee } {
+  const lequel = (c: Chemin) => (c.cache ? { lequel: "cache", libelle: "" } : c.libelle.trim() ? { lequel: "choix", libelle: c.libelle.trim() } : { lequel: "suite", libelle: "" });
+  switch (p.sorte) {
+    case "image-manquante":
+      return { quoi: { cle: "imageManquante" } };
+    case "image-floue":
+      return { quoi: { cle: "imageFloue" } };
+    case "largeur-reduite":
+      return { quoi: { cle: "largeurReduite" } };
+    case "hors-marges":
+      return { quoi: { cle: "horsMarges", valeurs: { page: String(p.page) } } };
+    case "a-finir":
+      return { quoi: { cle: "aFinir" } };
+    case "vide":
+      return { quoi: { cle: p.prete ? "videPrete" : "vide" } };
+    case "depart":
+      return { quoi: { cle: "depart" } };
+    case "impasse":
+      return { quoi: { cle: "impasse" } };
+    case "sans-destination":
+      return { quoi: { cle: "sansDestination", valeurs: lequel(p) } };
+    case "supprimee":
+      return { quoi: { cle: "supprimee", valeurs: lequel(p) } };
+    case "exclue":
+      return { quoi: { cle: "exclue", valeurs: lequel(p) } };
+    case "numero":
+      return { quoi: { cle: p.avec ? "numeroDouble" : p.parEnigme ? "numeroEnigme" : "numeroFixe" } };
+    case "inaccessible": {
+      const n = p.scenes.length - 1;
+      return { quoi: { cle: "inaccessible" }, ...(n ? { suite: { cle: "inaccessibleSuite", valeurs: { n } } } : {}) };
+    }
+    case "sans-fin": {
+      const n = p.scenes.length - 1;
+      return { quoi: { cle: "sansFin" }, ...(n ? { suite: { cle: "sansFinSuite", valeurs: { n } } } : {}) };
+    }
+    case "sortie":
+      return { quoi: { cle: "sortie" } };
+    case "jeu-sans-feuille":
+      return { quoi: { cle: "jeuSansFeuille", valeurs: { n: p.passages } } };
   }
 }
 

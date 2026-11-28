@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { ONGLETS, type Onglet } from "@/domaine/projets";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { projetDe } from "@/serveur/lectures";
@@ -8,7 +9,9 @@ import { livreALirePourLAdulte } from "@/serveur/lecture";
 import { LectureAdulte } from "./LectureAdulte";
 import { ParOuCommencer } from "./ParOuCommencer";
 
-export const metadata: Metadata = { title: "Lecture d’essai" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("lecture.essai"))("titre") };
+}
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ depart?: string; de?: string; scene?: string; onglet?: string; reprendre?: string }> };
 

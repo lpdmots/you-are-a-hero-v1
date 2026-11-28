@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { appelerUneAide } from "@/composants/PlusDEtoiles";
 import { Bulle } from "@/composants/Bulle";
@@ -9,9 +10,8 @@ import { PointsASavoir } from "./PointsASavoir";
 import { Icone } from "@/composants/Icone";
 import { useMessage } from "@/composants/Messages";
 import { useAidesIa } from "@/composants/AidesIa";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
-import { ATTESTATIONS, CLAUSE_DE_PUBLICATION, PRESENTATION_MAX } from "@/domaine/bibliotheque";
-import { ETAPES_DU_LIVRE, type RaisonDeRefus } from "@/domaine/livre";
+import { PRESENTATION_MAX } from "@/domaine/bibliotheque";
+import type { RaisonDeRefus } from "@/domaine/livre";
 import { EDITEUR } from "@/domaine/textes-publics";
 import { commeLeLivre, type NomsDuPartage } from "@/domaine/partage";
 import { couperUnCanal, mettreAJour, noms as reglerNoms, nouveauLien, ouvrirUnCanal, proposer, retirer } from "../../actions-partage";
@@ -79,6 +79,7 @@ type Reponse = { ok: true } | { ok: false; erreur: string; raisons?: RaisonDeRef
 const lisible = (adresse: string) => adresse.replace(/^https?:\/\//, "");
 
 export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: PartageAffiche; rappels: string[] }) {
+  const t = useTranslations("partage.partager");
   const dire = useMessage();
   const [ouvert, setOuvert] = useState<Ouvert>(null);
   const [enCours, setEnCours] = useState(false);
@@ -126,13 +127,9 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
     <div className="partager">
       <section className="partager__principal" aria-labelledby="partage-t">
         <h2 id="partage-t" className="imprimer__titre">
-          Partager
-          <Bulle question="Quelles sont les façons de partager ?">
-            <span>
-              En public, le livre entre dans la bibliothèque du site, une fois relu par l’éditeur : tout le monde peut le lire, et d’autres classes le
-              découvrent. En privé, vos élèves le lisent avec leur compte, et leurs familles par un lien. Chaque partage est une copie datée : vos
-              corrections ne la changent pas tant que vous ne la mettez pas à jour.
-            </span>
+          {t("titre")}
+          <Bulle question={t("facons.question")}>
+            <span>{t("facons.reponse")}</span>
           </Bulle>
         </h2>
 
@@ -140,7 +137,7 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
           <div className="imprimer__refus">
             <p className="imprimer__etat imprimer__etat--refus">
               <Icone nom="bloque" />
-              Partage pas encore possible.
+              {t("pasEncore")}
             </p>
             <Raisons projetId={projetId} raisons={p.raisons} />
           </div>
@@ -152,33 +149,27 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
             <span className="facon__signe" aria-hidden="true">
               <Icone nom="livre" />
             </span>
-            Public
-            <small>la bibliothèque du site</small>
+            {t("public")}
+            <small>{t("publicDetail")}</small>
           </h3>
           {jamaisPropose && ouvert !== "proposer" ? (
             <>
               <ul className="vitrine__avantages">
                 <li>
                   <Icone nom="eleves" />
-                  <span>
-                    <b>Lu par d’autres classes</b> du même âge, dans leur espace « Lire ».
-                  </span>
+                  <span>{t.rich("avantages.lu", { b: (m) => <b>{m}</b> })}</span>
                 </li>
                 <li>
                   <Icone nom="loupe" />
-                  <span>
-                    <b>Facile à retrouver</b> : sur le site, dans la bibliothèque.
-                  </span>
+                  <span>{t.rich("avantages.retrouver", { b: (m) => <b>{m}</b> })}</span>
                 </li>
                 <li>
                   <Icone nom="coeur" />
-                  <span>
-                    <b>Des cœurs</b> de vos lecteurs.
-                  </span>
+                  <span>{t.rich("avantages.coeurs", { b: (m) => <b>{m}</b> })}</span>
                 </li>
               </ul>
               <p className="vitrine__adresse">
-                <span>Son adresse :</span> <b>{lisible(p.adresseEnBibliotheque)}</b>
+                <span>{t("sonAdresse")}</span> <b>{lisible(p.adresseEnBibliotheque)}</b>
               </p>
             </>
           ) : null}
@@ -191,23 +182,21 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
             onOuvrir={() => ouvrir("proposer")}
             onFermer={() => setOuvert(null)}
             onProposer={(presentation, atteste) =>
-              void faire(() => proposer(projetId, presentation, atteste), "Livre proposé : il sera relu avant d’entrer dans la bibliothèque.", () => setInvitation(false))
+              void faire(() => proposer(projetId, presentation, atteste), t("propose"), () => setInvitation(false))
             }
             retrait={
               ouvert === "retirer" ? (
                 <Couper
-                  question={p.publication.etat === "publiee" ? "Retirer le livre de la bibliothèque ?" : "Retirer la proposition ?"}
-                  effet={p.publication.etat === "publiee"
-                    ? "Il ne se lira plus dans la bibliothèque ; le partage privé ne change pas. Pour le remettre, proposez-le de nouveau : après relecture, il retrouvera son adresse et ses cœurs."
-                    : "Le livre ne sera pas relu. Vous pourrez le proposer de nouveau."}
-                  action={p.publication.etat === "publiee" ? "Retirer de la bibliothèque" : "Retirer la proposition"}
+                  question={p.publication.etat === "publiee" ? t("retrait.questionPublie") : t("retrait.questionPropose")}
+                  effet={p.publication.etat === "publiee" ? t("retrait.effetPublie") : t("retrait.effetPropose")}
+                  action={p.publication.etat === "publiee" ? t("retrait.actionPublie") : t("retrait.actionPropose")}
                   enCours={enCours}
-                  onConfirmer={() => void faire(() => retirer(projetId), p.publication.etat === "publiee" ? "Le livre a quitté la bibliothèque." : "La proposition est retirée.")}
+                  onConfirmer={() => void faire(() => retirer(projetId), p.publication.etat === "publiee" ? t("retrait.faitPublie") : t("retrait.faitPropose"))}
                   onAnnuler={() => setOuvert(null)}
                 />
               ) : (
                 <button type="button" className="lien lien--danger facon__suite" onClick={() => ouvrir("retirer")}>
-                  {p.publication.etat === "publiee" ? "Retirer de la bibliothèque…" : "Retirer la proposition…"}
+                  {p.publication.etat === "publiee" ? t("retrait.ouvrirPublie") : t("retrait.ouvrirPropose")}
                 </button>
               )
             }
@@ -221,22 +210,22 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
             <span className="facon__signe" aria-hidden="true">
               <Icone nom="cadenas" />
             </span>
-            Privé
-            <small>{p.classes || auxClasses ? "vos élèves et leurs familles" : "vos proches"}</small>
+            {t("prive")}
+            <small>{p.classes || auxClasses ? t("priveClasse") : t("priveProches")}</small>
           </h3>
           <div className="facon__canaux">
             {p.classes || auxClasses ? (
               <Canal
-                nom="Comptes des élèves"
-                detail="Dans « Lire », en classe ou chez eux, avec leur code."
+                nom={t("comptes")}
+                detail={t("comptesDetail")}
                 actif={auxClasses}
                 desactive={!auxClasses && !ouvrable}
                 onChanger={(oui) => ouvrir(oui ? "classes" : "couper-classes")}
               />
             ) : null}
             <Canal
-              nom="Lien pour les familles"
-              detail="À coller dans l’ENT ou le cahier de liaison ; qui a le lien peut lire le livre."
+              nom={t("lien")}
+              detail={t("lienDetail")}
               actif={parLien}
               desactive={!parLien && !ouvrable}
               onChanger={(oui) => ouvrir(oui ? "lien" : "couper-lien")}
@@ -244,27 +233,27 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
           </div>
 
           {ouvert === "classes" ? (
-            <Rappel rappels={partage ? [] : rappels} action="Partager aux comptes des élèves" enCours={enCours}
-              onConfirmer={() => partagerEnPrive("classes", "Vos élèves peuvent lire le livre.")} onAnnuler={() => setOuvert(null)} />
+            <Rappel rappels={partage ? [] : rappels} action={t("partagerAuxComptes")} enCours={enCours}
+              onConfirmer={() => partagerEnPrive("classes", t("partageAuxComptes"))} onAnnuler={() => setOuvert(null)} />
           ) : ouvert === "lien" ? (
-            <Rappel rappels={partage ? [] : rappels} action="Créer le lien" enCours={enCours}
-              onConfirmer={() => partagerEnPrive("lien", "Le lien est prêt : copiez-le pour les familles.")} onAnnuler={() => setOuvert(null)} />
+            <Rappel rappels={partage ? [] : rappels} action={t("creerLeLien")} enCours={enCours}
+              onConfirmer={() => partagerEnPrive("lien", t("lienCree"))} onAnnuler={() => setOuvert(null)} />
           ) : ouvert === "couper-classes" ? (
             <Couper
-              question="Ne plus proposer le livre à vos élèves ?"
-              effet={`Ils ne le verront plus dans « Lire ».${parLien ? " Le lien pour les familles ne change pas." : ""} La bibliothèque non plus.`}
-              action="Ne plus le proposer"
+              question={t("couperComptes.question")}
+              effet={parLien ? t("couperComptes.effetAvecLien") : t("couperComptes.effet")}
+              action={t("couperComptes.action")}
               enCours={enCours}
-              onConfirmer={() => void faire(() => couperUnCanal(projetId, "classes"), "Vos élèves ne voient plus le livre.")}
+              onConfirmer={() => void faire(() => couperUnCanal(projetId, "classes"), t("couperComptes.fait"))}
               onAnnuler={() => setOuvert(null)}
             />
           ) : ouvert === "couper-lien" ? (
             <Couper
-              question="Retirer le lien ?"
-              effet={`Il affichera « Ce livre n’est plus partagé ».${auxClasses ? " Vos élèves lisent toujours le livre." : ""}`}
-              action="Retirer le lien"
+              question={t("couperLien.question")}
+              effet={auxClasses ? t("couperLien.effetAvecComptes") : t("couperLien.effet")}
+              action={t("couperLien.action")}
               enCours={enCours}
-              onConfirmer={() => void faire(() => couperUnCanal(projetId, "lien"), "Le lien est retiré.")}
+              onConfirmer={() => void faire(() => couperUnCanal(projetId, "lien"), t("couperLien.fait"))}
               onAnnuler={() => setOuvert(null)}
             />
           ) : null}
@@ -276,7 +265,7 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
               changer={ouvert === "changer-lien"}
               enCours={enCours}
               onChanger={() => ouvrir("changer-lien")}
-              onConfirmerChanger={() => void faire(() => nouveauLien(projetId), "Nouveau lien : redonnez-le aux familles.")}
+              onConfirmerChanger={() => void faire(() => nouveauLien(projetId), t("nouveauLien"))}
               onAnnuler={() => setOuvert(null)}
             />
           ) : null}
@@ -285,18 +274,18 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
             <EtatPrive projetId={projetId} p={p} majOuverte={ouvert === "maj"} onMettreAJour={() => ouvrir("maj")} />
           ) : null}
           {ouvert === "maj" ? (
-            <Rappel rappels={rappels} action="Mettre à jour" enCours={enCours}
-              onConfirmer={() => void faire(() => mettreAJour(projetId, true), "Version privée mise à jour : vos lecteurs lisent le livre corrigé.")} onAnnuler={() => setOuvert(null)} />
+            <Rappel rappels={rappels} action={t("mettreAJour")} enCours={enCours}
+              onConfirmer={() => void faire(() => mettreAJour(projetId, true), t("misAJour"))} onAnnuler={() => setOuvert(null)} />
           ) : null}
 
           {invitation && jamaisPropose && ouvert === null ? (
             <p className="invitation" role="status">
               <Icone nom="livre" />
-              <span>Votre livre pourrait aussi être lu par d’autres classes.</span>
+              <span>{t("invitation")}</span>
               <button type="button" className="lien" onClick={proposerDepuisLInvitation}>
-                Proposer à la bibliothèque
+                {t("proposerALaBibliotheque")}
               </button>
-              <button type="button" className="invitation__fermer" aria-label="Fermer" onClick={() => setInvitation(false)}>
+              <button type="button" className="invitation__fermer" aria-label={t("fermer")} onClick={() => setInvitation(false)}>
                 <Icone nom="fermer" />
               </button>
             </p>
@@ -311,20 +300,20 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
         {p.deClasse && ouvert !== "proposer" ? (
           <section className="partager__carte partager__familles" aria-labelledby="familles-t">
             <h3 id="familles-t" className="partager__carte-titre">
-              Pour les familles
+              {t("familles.titre")}
             </h3>
-            <p>L’autorisation, à faire signer de préférence dès la rentrée.</p>
+            <p>{t("familles.texte")}</p>
             <ul>
               <li>
                 <a className="lien" href="/ressources/lettre-aux-familles-coupon.pdf" target="_blank" rel="noopener">
                   <Icone nom="telecharger" />
-                  Autorisation (coupon)
+                  {t("familles.coupon")}
                 </a>
               </li>
               <li>
                 <a className="lien" href="/modeles/information-des-familles/fichier" download>
                   <Icone nom="telecharger" />
-                  Information des familles
+                  {t("familles.information")}
                 </a>
               </li>
             </ul>
@@ -334,12 +323,12 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
         <p className="partager__voir">
           <Link className="btn" href={`/previsualiser/${projetId}`}>
             <Icone nom="oeil" />
-            Prévisualiser
+            {t("previsualiser")}
           </Link>
           {p.deClasse ? (
             <span className="partager__jamais">
               <Icone nom="cadenas" />
-              Le partage ne montre jamais le travail de la classe.
+              {t("jamais")}
             </span>
           ) : null}
         </p>
@@ -350,6 +339,7 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
 
 /** Un canal privé et son interrupteur, sans rien de coché d'avance (F15-AC15). */
 function Canal({ nom, detail, actif, desactive, onChanger }: { nom: string; detail: string; actif: boolean; desactive: boolean; onChanger: (oui: boolean) => void }) {
+  const t = useTranslations("partage.partager");
   return (
     <div className="canal facon__canal">
       <span className="canal__texte">
@@ -359,7 +349,7 @@ function Canal({ nom, detail, actif, desactive, onChanger }: { nom: string; deta
       <label className="inter canal__inter">
         <input type="checkbox" role="switch" checked={actif} disabled={desactive} onChange={(e) => onChanger(e.target.checked)} aria-label={nom} />
         <span className="inter__piste" aria-hidden="true" />
-        <span>{actif ? "Activé" : "Désactivé"}</span>
+        <span>{actif ? t("active") : t("desactive")}</span>
       </label>
     </div>
   );
@@ -374,49 +364,48 @@ function LienPourLesFamilles({ adresse, bibliotheque, changer, enCours, onChange
   adresse: string; bibliotheque: string | null; changer: boolean; enCours: boolean;
   onChanger: () => void; onConfirmerChanger: () => void; onAnnuler: () => void;
 }) {
+  const t = useTranslations("partage.partager");
   const dire = useMessage();
   const copier = async () => {
     try {
       await navigator.clipboard.writeText(adresse);
-      dire({ texte: "Lien copié." });
+      dire({ texte: t("lienCopie") });
     } catch {
-      dire({ texte: "Le lien n’a pas pu être copié : sélectionnez-le à la main." });
+      dire({ texte: t("lienPasCopie") });
     }
   };
   return (
     <div className="lien-de-lecture">
       <p className="lien-de-lecture__ligne">
-        <input className="champ lien-de-lecture__adresse" readOnly value={adresse} aria-label="Lien pour les familles" onFocus={(e) => e.currentTarget.select()} />
+        <input className="champ lien-de-lecture__adresse" readOnly value={adresse} aria-label={t("lien")} onFocus={(e) => e.currentTarget.select()} />
         <button type="button" className="btn btn--petit" onClick={() => void copier()}>
           <Icone nom="copier" />
-          Copier le lien
+          {t("copierLeLien")}
         </button>
         <a className="btn btn--petit" href={adresse} target="_blank" rel="noreferrer">
-          Ouvrir
+          {t("ouvrir")}
         </a>
       </p>
       {bibliotheque ? (
-        <small className="lien-de-lecture__note">
-          Plus simple à retenir : <b>{lisible(bibliotheque)}</b>, l’adresse du livre dans la bibliothèque.
-        </small>
+        <small className="lien-de-lecture__note">{t.rich("plusSimple", { adresse: lisible(bibliotheque), b: (m) => <b>{m}</b> })}</small>
       ) : null}
       {changer ? (
-        <div className="partager__couper" role="group" aria-label="Changer de lien ?">
+        <div className="partager__couper" role="group" aria-label={t("changerDeLien.question")}>
           <p>
-            <b>Changer de lien ?</b> L’ancien affichera « Ce livre n’est plus partagé » ; il faudra redonner le nouveau.
+            <b>{t("changerDeLien.question")}</b> {t("changerDeLien.effet")}
           </p>
           <p className="imprimer__cmd">
             <button type="button" className="btn" disabled={enCours} aria-busy={enCours || undefined} onClick={onConfirmerChanger}>
-              Changer de lien
+              {t("changerDeLien.action")}
             </button>
             <button type="button" className="lien" disabled={enCours} onClick={onAnnuler}>
-              Annuler
+              {t("annuler")}
             </button>
           </p>
         </div>
       ) : (
         <button type="button" className="lien lien-de-lecture__changer" onClick={onChanger}>
-          Changer de lien…
+          {t("changerDeLien.ouvrir")}
         </button>
       )}
     </div>
@@ -425,20 +414,20 @@ function LienPourLesFamilles({ adresse, bibliotheque, changer, enCours, onChange
 
 /** La version privée : à jour, ou changée depuis, avec sa mise à jour (F12-AC09, F11-AC72). */
 function EtatPrive({ projetId, p, majOuverte, onMettreAJour }: { projetId: string; p: PartageAffiche; majOuverte: boolean; onMettreAJour: () => void }) {
+  const t = useTranslations("partage.partager");
   const partage = p.partage!;
+  const b = (m: ReactNode) => <b>{m}</b>;
   return (
     <div className="facon__etat">
       {partage.aJour ? (
         <p className="facon__ligne facon__ligne--fait">
           <Icone nom="coche" />
-          <span>À jour depuis le {partage.etatDu}.</span>
+          <span>{t("aJourDepuis", { date: partage.etatDu })}</span>
         </p>
       ) : (
         <p className="facon__ligne facon__ligne--change">
           <Icone nom="alerte" />
-          <span>
-            <b>Le livre a changé</b> depuis la version du {partage.etatDu}.
-          </span>
+          <span>{t.rich("aChangeDepuis", { date: partage.etatDu, b })}</span>
         </p>
       )}
       {!partage.aJour && !majOuverte ? (
@@ -446,12 +435,12 @@ function EtatPrive({ projetId, p, majOuverte, onMettreAJour }: { projetId: strin
           <p className="imprimer__cmd">
             <button type="button" className="btn" onClick={onMettreAJour}>
               <Icone nom="refaire" />
-              Mettre à jour…
+              {t("mettreAJourOuvrir")}
             </button>
           </p>
         ) : (
           <div className="imprimer__refus">
-            <p className="partager__impossible">Mise à jour impossible pour l’instant : vos élèves gardent la version du {partage.etatDu}.</p>
+            <p className="partager__impossible">{t("majImpossible", { date: partage.etatDu })}</p>
             <Raisons projetId={projetId} raisons={p.raisons} />
           </div>
         )
@@ -459,10 +448,10 @@ function EtatPrive({ projetId, p, majOuverte, onMettreAJour }: { projetId: strin
       {partage.pdf ? (
         <p className="partager__pdf">
           {partage.pdf.memeTexte === "inconnu"
-            ? `Comparaison impossible avec le PDF définitif du ${partage.pdf.etatDu}.`
+            ? t("pdfInconnu", { date: partage.pdf.etatDu })
             : partage.pdf.memeTexte
-              ? `Même texte que le PDF définitif du ${partage.pdf.etatDu}.`
-              : `Texte différent du PDF définitif du ${partage.pdf.etatDu}.`}
+              ? t("pdfMeme", { date: partage.pdf.etatDu })
+              : t("pdfDifferent", { date: partage.pdf.etatDu })}
         </p>
       ) : null}
     </div>
@@ -480,6 +469,8 @@ function Publication({ projetId, p, rappels, ouvert, enCours, onOuvrir, onFermer
   /** « Retirer de la bibliothèque… », ou « Retirer la proposition… » avant toute publication, et sa confirmation (F15-AC09) */
   retrait: ReactNode;
 }) {
+  const t = useTranslations("partage.partager.publication");
+  const b = (m: ReactNode) => <b>{m}</b>;
   const pub = p.publication;
   const formulaire = (action: string) =>
     ouvert ? (
@@ -504,9 +495,9 @@ function Publication({ projetId, p, rappels, ouvert, enCours, onOuvrir, onFermer
   if (pub.etat === "aucune")
     return (
       <>
-        <p className="facon__note">Lisible par tous, une fois relu par l’éditeur.</p>
-        {ouvrirLe("Proposer à la bibliothèque…")}
-        {formulaire("Proposer le livre")}
+        <p className="facon__note">{t("note")}</p>
+        {ouvrirLe(t("proposerOuvrir"))}
+        {formulaire(t("proposerLeLivre"))}
       </>
     );
   if (pub.etat === "attente")
@@ -514,9 +505,7 @@ function Publication({ projetId, p, rappels, ouvert, enCours, onOuvrir, onFermer
       <>
         <p className="facon__ligne facon__ligne--attente">
           <Icone nom="sablier" />
-          <span>
-            <b>En attente de relecture</b> depuis le {pub.le}. Vous recevrez un courriel.
-          </span>
+          <span>{t.rich("attente", { date: pub.le ?? "", b })}</span>
         </p>
         {retrait}
       </>
@@ -525,25 +514,23 @@ function Publication({ projetId, p, rappels, ouvert, enCours, onOuvrir, onFermer
     return (
       <>
         {pub.retirePar === "porteur" ? (
-          <Refus le={pub.le!} motif={pub.motif ?? ""} titre="Retiré de la bibliothèque par l’éditeur" question />
+          <Refus le={pub.le!} motif={pub.motif ?? ""} titre={t("retireParLEditeur")} question />
         ) : (
           <p className="facon__ligne facon__ligne--neutre">
             <Icone nom="livre" />
-            <span>
-              <b>Retiré de la bibliothèque</b> par vous, le {pub.le}.
-            </span>
+            <span>{t.rich("retireParVous", { date: pub.le ?? "", b })}</span>
           </p>
         )}
-        {ouvrirLe("Proposer de nouveau…")}
-        {formulaire("Proposer de nouveau")}
+        {ouvrirLe(t("deNouveauOuvrir"))}
+        {formulaire(t("deNouveau"))}
       </>
     );
   if (pub.etat === "refusee")
     return (
       <>
-        <Refus le={pub.le!} motif={pub.motif!} titre="Refusé" />
-        {ouvrirLe("Proposer de nouveau…")}
-        {formulaire("Proposer de nouveau")}
+        <Refus le={pub.le!} motif={pub.motif!} titre={t("refuse")} />
+        {ouvrirLe(t("deNouveauOuvrir"))}
+        {formulaire(t("deNouveau"))}
       </>
     );
   const maj = pub.miseAJour;
@@ -551,54 +538,50 @@ function Publication({ projetId, p, rappels, ouvert, enCours, onOuvrir, onFermer
     <>
       <p className="facon__ligne facon__ligne--fait">
         <Icone nom="coche" />
-        <span>
-          <b>Publié</b>, version du {pub.le}.
-        </span>
+        <span>{t.rich("publie", { date: pub.le ?? "", b })}</span>
       </p>
       <AdresseDuLivre adresse={pub.adresse!} />
       {maj?.sorte === "attente" ? (
         <p className="facon__ligne facon__ligne--attente">
           <Icone nom="sablier" />
-          <span>
-            <b>Mise à jour en attente de relecture</b> depuis le {maj.le}. La bibliothèque montre la version publiée.
-          </span>
+          <span>{t.rich("majEnAttente", { date: maj.le, b })}</span>
         </p>
       ) : maj?.sorte === "refusee" ? (
-        <Refus le={maj.le} motif={maj.motif!} titre="Mise à jour refusée" suite="La bibliothèque montre toujours la version publiée." />
+        <Refus le={maj.le} motif={maj.motif!} titre={t("majRefusee")} suite={t("majRefuseeSuite")} />
       ) : !pub.aJour ? (
         <p className="facon__ligne facon__ligne--change">
           <Icone nom="alerte" />
-          <span>
-            <b>Le livre a changé</b> depuis la version publiée.
-          </span>
+          <span>{t.rich("aChange", { b })}</span>
         </p>
       ) : null}
-      {maj?.sorte !== "attente" ? (pub.aJour && !maj ? ouvrirLe("Proposer une mise à jour…", true) : ouvrirLe("Proposer la mise à jour…")) : null}
-      {formulaire("Proposer la mise à jour")}
+      {maj?.sorte !== "attente" ? (pub.aJour && !maj ? ouvrirLe(t("proposerUneMaj"), true) : ouvrirLe(t("proposerLaMajOuvrir"))) : null}
+      {formulaire(t("proposerLaMaj"))}
       {ouvert ? null : retrait}
     </>
   );
 }
 
 function Refus({ le, motif, titre, suite, question = false }: { le: string; motif: string; titre: string; suite?: string; question?: boolean }) {
+  const t = useTranslations("partage.partager.refus");
   return (
     <div className="facon__refus" role="group" aria-label={titre}>
       <p className="facon__refus-tete">
         <Icone nom="bloque" />
         <span>
-          <b>{titre}</b> le {le}.{suite ? ` ${suite}` : ""}
+          {t.rich("le", { titre, date: le, b: (m) => <b>{m}</b> })}
+          {suite ? ` ${suite}` : ""}
         </span>
       </p>
       <p className="facon__motif">
-        <b>Motif :</b> {motif}
+        <b>{t("motif")}</b> {motif}
       </p>
       <p className="facon__motif-suite">
-        Corrigez le livre, puis proposez-le de nouveau.
+        {t("corriger")}
         {/* Un retrait par l'éditeur se discute : l'adresse de contact, à portée */}
         {question ? (
           <>
             {" "}
-            Une question ? <a className="lien" href={`mailto:${EDITEUR.contact}`}>{EDITEUR.contact}</a>
+            {t("question")} <a className="lien" href={`mailto:${EDITEUR.contact}`}>{EDITEUR.contact}</a>
           </>
         ) : null}
       </p>
@@ -608,24 +591,25 @@ function Refus({ le, motif, titre, suite, question = false }: { le: string; moti
 
 /** L'adresse du livre dans la bibliothèque : le lien direct à donner aux familles (F15-AC04). */
 function AdresseDuLivre({ adresse }: { adresse: string }) {
+  const t = useTranslations("partage.partager");
   const dire = useMessage();
   const copier = async () => {
     try {
       await navigator.clipboard.writeText(adresse);
-      dire({ texte: "Lien copié." });
+      dire({ texte: t("lienCopie") });
     } catch {
-      dire({ texte: "Le lien n’a pas pu être copié : sélectionnez-le à la main." });
+      dire({ texte: t("lienPasCopie") });
     }
   };
   return (
     <p className="lien-de-lecture__ligne">
-      <input className="champ lien-de-lecture__adresse" readOnly value={adresse} aria-label="Adresse du livre dans la bibliothèque" onFocus={(e) => e.currentTarget.select()} />
+      <input className="champ lien-de-lecture__adresse" readOnly value={adresse} aria-label={t("adresseDuLivre")} onFocus={(e) => e.currentTarget.select()} />
       <button type="button" className="btn btn--petit" onClick={() => void copier()}>
         <Icone nom="copier" />
-        Copier le lien
+        {t("copierLeLien")}
       </button>
       <a className="btn btn--petit" href={adresse} target="_blank" rel="noreferrer">
-        Ouvrir
+        {t("ouvrir")}
       </a>
     </p>
   );
@@ -640,6 +624,8 @@ function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, e
   projetId: string; deClasse: boolean; couverture: { id: string } | null; rappels: string[]; initiale: string; action: string; enCours: boolean;
   onProposer: (presentation: string, atteste: boolean) => void; onAnnuler: () => void;
 }) {
+  const t = useTranslations("partage.partager");
+  const tm = useTranslations("metier");
   const aides = useAidesIa();
   const dire = useMessage();
   const [texte, setTexte] = useState(initiale);
@@ -657,9 +643,9 @@ function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, e
       if (!r.ok) return dire({ texte: r.message });
       const avant = texte;
       setTexte(r.presentation);
-      dire({ texte: r.reste ?? "Présentation proposée : retouchez-la si besoin.", annuler: () => setTexte(avant) });
+      dire({ texte: r.reste ?? t("proposer.presentationProposee"), annuler: () => setTexte(avant) });
     } catch {
-      dire({ texte: MESSAGES_IA.pasDeReponse });
+      dire({ texte: tm("ia.pasDeReponse") });
     } finally {
       setDemande(false);
     }
@@ -668,16 +654,16 @@ function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, e
   return (
     <div className="proposer" role="group" aria-labelledby="proposer-t">
       <p id="proposer-t" className="imprimer__rappel-titre">
-        Proposer à la bibliothèque
+        {t("proposerALaBibliotheque")}
       </p>
       {/* La couverture que la bibliothèque montrera : elle se fait dans « La couverture », à côté (F11-AC113) */}
       <div className="proposer__couverture">
         {couverture ? (
           // Une image du projet, servie par l'application : pas d'optimisation de Next
           // eslint-disable-next-line @next/next/no-img-element
-          <img className="proposer__vignette" src={`/images/${couverture.id}?v=1`} alt="La couverture proposée" />
+          <img className="proposer__vignette" src={`/images/${couverture.id}?v=1`} alt={t("proposer.couvertureProposee")} />
         ) : null}
-        <span>{couverture ? "La bibliothèque montrera cette couverture." : "Sans couverture, la bibliothèque montre la page de titre."}</span>
+        <span>{couverture ? t("proposer.avecCouverture") : t("proposer.sansCouverture")}</span>
         <button
           type="button"
           className="lien"
@@ -687,17 +673,17 @@ function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, e
             bloc?.querySelector<HTMLElement>("textarea")?.focus({ preventScroll: true });
           }}
         >
-          {couverture ? "Changer" : "Faire la couverture"}
+          {couverture ? t("proposer.changer") : t("proposer.faireLaCouverture")}
         </button>
       </div>
 
       <div className="proposer__champ">
         <span className="proposer__etiquette">
-          <label htmlFor="presentation-livre">Présentation</label>
+          <label htmlFor="presentation-livre">{t("proposer.presentation")}</label>
           {aides.proposer ? (
             <button type="button" className="btn btn--petit btn--ia" disabled={demande} aria-busy={demande || undefined} onClick={() => void proposerIa()}>
               <Icone nom="ia" />
-              {demande ? "Un instant…" : longueur ? "Autre version" : "Écrire"}
+              {demande ? t("proposer.unInstant") : longueur ? t("proposer.autreVersion") : t("proposer.ecrire")}
             </button>
           ) : null}
         </span>
@@ -707,7 +693,7 @@ function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, e
           rows={3}
           value={texte}
           maxLength={PRESENTATION_MAX}
-          placeholder="Deux ou trois phrases qui donnent envie de l’ouvrir, sans dévoiler la fin."
+          placeholder={t("proposer.exemple")}
           onChange={(e) => setTexte(e.target.value)}
         />
         <small className="proposer__compte" aria-live="polite">
@@ -716,7 +702,7 @@ function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, e
       </div>
 
       {rappels.length ? (
-        <ul className="proposer__a-savoir" aria-label="À savoir">
+        <ul className="proposer__a-savoir" aria-label={t("proposer.aSavoir")}>
           {rappels.map((x) => (
             <li key={x}>
               <Icone nom="alerte" />
@@ -730,36 +716,33 @@ function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, e
         <label className="partager__relu proposer__atteste">
           <input type="checkbox" checked={atteste} onChange={(e) => setAtteste(e.target.checked)} />
           <span>
-            {deClasse ? ATTESTATIONS.classe : ATTESTATIONS.auteur}
-            <Bulle question="Que vérifier avant de proposer ?">
-              <span>
-                Aucun nom ni prénom réel dans le récit, sauf si vous l’avez voulu ; aucune photo où une personne est reconnaissable ; aucune image dont vous
-                n’avez pas les droits. L’application ne détecte ni les noms ni les visages.
-              </span>
+            {deClasse ? t("proposer.attestationClasse") : t("proposer.attestationAuteur")}
+            <Bulle question={t("proposer.verifierQuestion")}>
+              <span>{t("proposer.verifierReponse")}</span>
             </Bulle>
           </span>
         </label>
         {deClasse ? (
           <a className="lien proposer__modele" href="/ressources/lettre-aux-familles-coupon.pdf" target="_blank" rel="noopener">
             <Icone nom="telecharger" />
-            Autorisation à faire signer
+            {t("proposer.autorisation")}
           </a>
         ) : null}
       </div>
       <small className="proposer__clause">
-        {CLAUSE_DE_PUBLICATION}{" "}
+        {t("proposer.clause")}{" "}
         <a className="lien" href="/conditions" target="_blank" rel="noreferrer">
-          Conditions d’utilisation
+          {t("proposer.conditions")}
         </a>
       </small>
 
       <p className="imprimer__cmd">
         <button type="button" className="btn btn--primaire" disabled={!atteste || !longueur || enCours} aria-busy={enCours || undefined} onClick={() => onProposer(texte, atteste)}>
           <Icone nom="livre" />
-          {enCours ? "Un instant…" : action}
+          {enCours ? t("proposer.unInstant") : action}
         </button>
         <button type="button" className="lien" disabled={enCours} onClick={onAnnuler}>
-          Annuler
+          {t("annuler")}
         </button>
       </p>
     </div>
@@ -767,12 +750,13 @@ function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, e
 }
 
 function Raisons({ projetId, raisons }: { projetId: string; raisons: RaisonDeRefus[] }) {
+  const t = useTranslations("partage.partager.etapes");
   return (
     <ul className="imprimer__raisons">
       {raisons.map((r) => (
         <li key={`${r.etape}-${r.texte}`}>
           <Link className="lien" href={`/projet/${projetId}/livre?etape=${r.etape}`} scroll={false}>
-            {ETAPES_DU_LIVRE.find((x) => x.id === r.etape)!.nom}
+            {t(r.etape)}
           </Link>{" "}
           · {r.texte}
         </li>
@@ -785,32 +769,33 @@ function Raisons({ projetId, raisons }: { projetId: string; raisons: RaisonDeRef
 function Rappel({ rappels, action, enCours, onConfirmer, onAnnuler }: {
   rappels: string[]; action: string; enCours: boolean; onConfirmer: () => void; onAnnuler: () => void;
 }) {
+  const t = useTranslations("partage.partager");
   const [relu, setRelu] = useState(false);
   return (
     <div className="imprimer__rappel partager__rappel" role="group" aria-labelledby="rappel-partage-t">
       <p id="rappel-partage-t" className="imprimer__rappel-titre">
-        À relire avant de partager
+        {t("rappel.titre")}
       </p>
       <PointsASavoir rappels={rappels} />
       <ul>
-        <li>Aucun nom ni prénom réel dans le récit, sauf si vous l’avez voulu.</li>
-        <li>Aucune photo où une personne est reconnaissable.</li>
-        <li>Aucune image dont vous n’avez pas les droits.</li>
+        <li>{t("rappel.noms")}</li>
+        <li>{t("rappel.photos")}</li>
+        <li>{t("rappel.droits")}</li>
       </ul>
       <label className="partager__relu">
         <input type="checkbox" checked={relu} onChange={(e) => setRelu(e.target.checked)} />
-        J’ai relu le livre sur ces points.
+        {t("rappel.relu")}
       </label>
       <p className="imprimer__cmd">
         <button type="button" className="btn btn--primaire" disabled={!relu || enCours} aria-busy={enCours || undefined} onClick={onConfirmer}>
           <Icone nom="partager" />
-          {enCours ? "Un instant…" : action}
+          {enCours ? t("proposer.unInstant") : action}
         </button>
         <button type="button" className="lien" disabled={enCours} onClick={onAnnuler}>
-          Annuler
+          {t("annuler")}
         </button>
       </p>
-      <small className="partager__detecte">L’application ne détecte ni les noms ni les visages.</small>
+      <small className="partager__detecte">{t("rappel.detecte")}</small>
     </div>
   );
 }
@@ -819,6 +804,7 @@ function Rappel({ rappels, action, enCours, onConfirmer, onAnnuler }: {
 function Couper({ question, effet, action, enCours, onConfirmer, onAnnuler }: {
   question: string; effet: string; action: string; enCours: boolean; onConfirmer: () => void; onAnnuler: () => void;
 }) {
+  const t = useTranslations("partage.partager");
   return (
     <div className="partager__couper" role="group" aria-label={question}>
       <p>
@@ -829,7 +815,7 @@ function Couper({ question, effet, action, enCours, onConfirmer, onAnnuler }: {
           {action}
         </button>
         <button type="button" className="lien" disabled={enCours} onClick={onAnnuler}>
-          Annuler
+          {t("annuler")}
         </button>
       </p>
     </div>
@@ -842,11 +828,12 @@ function Couper({ question, effet, action, enCours, onConfirmer, onAnnuler }: {
  * des auteurs, affichée ou non. Un réglage par façon reste différé.
  */
 function Noms({ projetId, p }: { projetId: string; p: PartageAffiche }) {
+  const t = useTranslations("partage.partager.noms");
   const [ouverts, setOuverts] = useState(false);
   const [noms, setNoms] = useState(p.noms);
   const [texte, setTexte] = useState(p.noms.texte ?? "");
   const [erreur, setErreur] = useState<string | null>(null);
-  const nomDeLaLigne = p.deClasse ? "Ligne de classe" : "Nom de l’auteur";
+  const nomDeLaLigne = p.deClasse ? t("ligneDeClasse") : t("nomDeLAuteur");
   const garder = async (n: NomsDuPartage) => {
     setNoms(n);
     setErreur(null);
@@ -857,47 +844,47 @@ function Noms({ projetId, p }: { projetId: string; p: PartageAffiche }) {
   return (
     <section className="partager__carte partager__noms" aria-labelledby="noms-t">
       <h3 id="noms-t" className="partager__carte-titre">
-        Noms affichés
+        {t("titre")}
       </h3>
       {!ouverts ? (
         <p className="partager__noms-ligne">
-          {commeLeLivre(noms) ? "Comme dans le livre, en privé et en public." : "Modifiés pour le partage, privé et public ; le livre imprimé ne change pas."}{" "}
+          {commeLeLivre(noms) ? t("commeLeLivre") : t("modifies")}{" "}
           <button type="button" className="lien" onClick={() => setOuverts(true)}>
-            Modifier
+            {t("modifier")}
           </button>
         </p>
       ) : (
         <div className="partager__noms-reglages">
           <p className="partager__noms-ligne">
-            En privé et en public ; le livre imprimé ne change pas.{" "}
+            {t("reglages")}{" "}
             <button type="button" className="lien" onClick={() => setOuverts(false)}>
-              Replier
+              {t("replier")}
             </button>
           </p>
           <div className="nom-partage">
             <span className="canal__texte">
               <b>{nomDeLaLigne}</b>
-              <small>{p.livre.titreEnImage ? "La page de titre est une image : elle s’affiche telle quelle." : "Sous le titre, sur la première page."}</small>
+              <small>{p.livre.titreEnImage ? t("titreEnImage") : t("sousLeTitre")}</small>
             </span>
             {!p.livre.titreEnImage ? (
               <>
                 <label className="inter canal__inter">
                   <input type="checkbox" role="switch" checked={noms.ligne} onChange={(e) => void garder({ ...noms, ligne: e.target.checked })} aria-label={nomDeLaLigne} />
                   <span className="inter__piste" aria-hidden="true" />
-                  <span>{noms.ligne ? "Affichée" : "Retirée"}</span>
+                  <span>{noms.ligne ? t("affichee") : t("retiree")}</span>
                 </label>
                 {noms.ligne ? (
                   <label className="nom-partage__texte">
-                    <span>Texte affiché</span>
+                    <span>{t("texteAffiche")}</span>
                     <input
                       className="champ"
                       value={texte}
-                      placeholder={p.livre.ligne || "Comme dans le livre"}
+                      placeholder={p.livre.ligne || t("commeDansLeLivre")}
                       maxLength={120}
                       onChange={(e) => setTexte(e.target.value)}
                       onBlur={() => void garder({ ...noms, texte: texte.trim() || null })}
                     />
-                    <small>{texte.trim() ? `Le livre imprime : « ${livre} ».` : "Vide : celle du livre."}</small>
+                    <small>{texte.trim() ? t("livreImprime", { ligne: livre }) : t("vide")}</small>
                   </label>
                 ) : null}
               </>
@@ -905,25 +892,25 @@ function Noms({ projetId, p }: { projetId: string; p: PartageAffiche }) {
           </div>
           <div className="nom-partage">
             <span className="canal__texte">
-              <b>Page des auteurs</b>
+              <b>{t("pageDesAuteurs")}</b>
               <small>
                 {p.livre.auteurs
                   ? p.livre.auteurs.enImage
-                    ? "Une image : affichée ou retirée en entier."
-                    : `${p.livre.auteurs.nombre} prénom${p.livre.auteurs.nombre > 1 ? "s" : ""}, comme dans le livre.`
-                  : "Le livre n’a pas de page des auteurs."}
+                    ? t("auteursEnImage")
+                    : t("prenoms", { n: p.livre.auteurs.nombre })
+                  : t("sansAuteurs")}
               </small>
             </span>
             {p.livre.auteurs ? (
               <label className="inter canal__inter">
-                <input type="checkbox" role="switch" checked={noms.auteurs} onChange={(e) => void garder({ ...noms, auteurs: e.target.checked })} aria-label="Page des auteurs" />
+                <input type="checkbox" role="switch" checked={noms.auteurs} onChange={(e) => void garder({ ...noms, auteurs: e.target.checked })} aria-label={t("pageDesAuteurs")} />
                 <span className="inter__piste" aria-hidden="true" />
-                <span>{noms.auteurs ? "Affichée" : "Retirée"}</span>
+                <span>{noms.auteurs ? t("affichee") : t("retiree")}</span>
               </label>
             ) : null}
           </div>
           {p.partage || p.publication.etat === "publiee" ? (
-            <small className="partager__prochaine">Un changement vaut pour la prochaine mise à jour, privée ou publique.</small>
+            <small className="partager__prochaine">{t("prochaine")}</small>
           ) : null}
         </div>
       )}

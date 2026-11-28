@@ -1,11 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { ChampQuiGrandit } from "@/composants/ChampQuiGrandit";
 import { Icone } from "@/composants/Icone";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { useCopie, type Services } from "./contexte";
-import { ChoisirDestination, nomDeDestination } from "./FicheChoix";
+import { ChoisirDestination, useNomDeDestination } from "./FicheChoix";
 import { avantDePartir } from "./sortie";
 
 /**
@@ -40,14 +40,24 @@ type Etat = {
 };
 
 const ETAT_DE_DEPART: Etat = { montrees: [], reserve: [], vues: [], orientation: "", demande: false, erreur: null, premiere: true, reste: null };
-const PAS_ENREGISTRE = "Vos dernières modifications ne sont pas encore enregistrées : réessayez dans un instant.";
 
-/** Le libellé du bouton d'ajout : ce qu'il ajoute, en toutes lettres. */
+/**
+ * Le libellé du bouton d'ajout : ce qu'il ajoute, en toutes lettres. En français, gardé pour ses tests : l'écran
+ * l'écrit dans sa langue (`ajouterChoix`, `ajouterChoixEtScenes` du catalogue), avec les mêmes formes.
+ */
 export function libelleDAjout(idees: Pick<Idee, "destination">[]): string {
   const n = idees.length;
   const scenes = idees.filter((i) => i.destination.sorte === "nouvelle").length;
   if (n === 0) return "Ajouter";
   return `Ajouter ${n} choix${scenes ? ` et ${scenes} scène${scenes > 1 ? "s" : ""}` : ""}`;
+}
+
+/** `libelleDAjout` dans la langue de l'écran. */
+function libelleDAjoutTraduit(idees: Pick<Idee, "destination">[], t: ReturnType<typeof useTranslations<"blocs.idees">>): string {
+  const n = idees.length;
+  const scenes = idees.filter((i) => i.destination.sorte === "nouvelle").length;
+  if (n === 0) return t("ajouter");
+  return scenes ? t("ajouterChoixEtScenes", { n, scenes }) : t("ajouterChoix", { n });
 }
 
 /**
@@ -56,6 +66,8 @@ export function libelleDAjout(idees: Pick<Idee, "destination">[]): string {
  */
 export function useIdeesDeChoix(demanderIdees: Services["demanderIdees"], chapitreId: string) {
   const [etat, setEtat] = useState<Etat>(ETAT_DE_DEPART);
+  const t = useTranslations("blocs.idees");
+  const tm = useTranslations("metier");
   // Lu dans les gestes : la demande part avec ce que l'adulte vient de taper
   const tenu = useRef(etat);
   useEffect(() => {
@@ -65,13 +77,13 @@ export function useIdeesDeChoix(demanderIdees: Services["demanderIdees"], chapit
   const demander = async () => {
     if (!demanderIdees || tenu.current.demande) return;
     setEtat((e) => ({ ...e, demande: true, erreur: null }));
-    if (!(await avantDePartir())) return setEtat((e) => ({ ...e, demande: false, erreur: PAS_ENREGISTRE }));
+    if (!(await avantDePartir())) return setEtat((e) => ({ ...e, demande: false, erreur: t("pasEnregistre") }));
     const { orientation, vues } = tenu.current;
     let r: Awaited<ReturnType<NonNullable<Services["demanderIdees"]>>>;
     try {
       r = await demanderIdees({ orientation, dejaMontrees: vues });
     } catch {
-      r = { ok: false, message: MESSAGES_IA.pasDeReponse };
+      r = { ok: false, message: tm("ia.pasDeReponse") };
     }
     if (!r.ok) return setEtat((e) => ({ ...e, demande: false, erreur: r.message }));
     const recues: Idee[] = r.idees.map((i) => ({
@@ -123,6 +135,8 @@ export type IdeesDeChoix = ReturnType<typeof useIdeesDeChoix>;
 /** Une idée : la case, le libellé, l'intention, la destination et « Changer ». */
 function LigneIdee({ idee, idees, services }: { idee: Idee; idees: IdeesDeChoix; services: Services }) {
   const { livre, lieu } = useCopie();
+  const t = useTranslations("blocs");
+  const nommer = useNomDeDestination();
   const id = useId();
   const [changer, setChanger] = useState(false);
   const d = idee.destination;
@@ -130,14 +144,14 @@ function LigneIdee({ idee, idees, services }: { idee: Idee; idees: IdeesDeChoix;
   const ailleurs = d.sorte === "nouvelle" && d.chapitreId !== lieu.chapitreId ? livre.chapitres.find((c) => c.id === d.chapitreId) : undefined;
   return (
     <li className={`ix-idee${idee.cochee ? " est-cochee" : ""}`}>
-      <input id={`${id}-case`} className="ix-idee__case" type="checkbox" checked={idee.cochee} onChange={(e) => idees.cocher(idee.id, e.target.checked)} aria-label={`Garder l’idée « ${idee.libelle} »`} />
+      <input id={`${id}-case`} className="ix-idee__case" type="checkbox" checked={idee.cochee} onChange={(e) => idees.cocher(idee.id, e.target.checked)} aria-label={t("idees.garder", { libelle: idee.libelle })} />
       <div className="ix-idee__corps">
         <input
           className="ix-libelle"
           type="text"
           maxLength={200}
           value={idee.libelle}
-          aria-label="Ce que fait le lecteur"
+          aria-label={t("ceQueFaitLeLecteur")}
           onChange={(e) => idees.modifier(idee.id, { libelle: e.target.value })}
         />
         <ChampQuiGrandit
@@ -145,7 +159,7 @@ function LigneIdee({ idee, idees, services }: { idee: Idee; idees: IdeesDeChoix;
           rows={1}
           maxLength={600}
           value={idee.intention}
-          aria-label="Ce que ce choix fait vivre au lecteur"
+          aria-label={t("idees.intention")}
           onChange={(e) => idees.modifier(idee.id, { intention: e.target.value })}
         />
         {changer ? (
@@ -166,7 +180,7 @@ function LigneIdee({ idee, idees, services }: { idee: Idee; idees: IdeesDeChoix;
               titreNouvelle={d.sorte === "nouvelle" ? d.titre : undefined}
               chapitreNouvelle={d.sorte === "nouvelle" ? d.chapitreId : undefined}
               issueDeDepart={d.sorte}
-              creer="Mener à cette nouvelle scène"
+              creer={t("idees.menerNouvelle")}
               sansPlusTard
               focus
               differer={({ titre, chapitreId }) => {
@@ -180,7 +194,7 @@ function LigneIdee({ idee, idees, services }: { idee: Idee; idees: IdeesDeChoix;
             />
             <p className="cx-autre">
               <button type="button" className="lien cx-discret" onClick={() => setChanger(false)}>
-                Fermer sans changer
+                {t("idees.fermerSansChanger")}
               </button>
             </p>
           </div>
@@ -188,11 +202,11 @@ function LigneIdee({ idee, idees, services }: { idee: Idee; idees: IdeesDeChoix;
           <div className="ix-dest">
             <p className="ix-dest__tete">
               <Icone nom="fleche" />
-              <span className="ix-dest__sorte">{d.sorte === "nouvelle" ? "Nouvelle scène" : "Scène existante"}</span>
-              {ailleurs ? <small className="ix-dest__ailleurs">dans {ailleurs.titre}</small> : null}
-              {d.sorte === "existante" && livre.numeros[d.sceneId] ? <small className="ix-dest__ailleurs">n° {livre.numeros[d.sceneId]}</small> : null}
+              <span className="ix-dest__sorte">{d.sorte === "nouvelle" ? t("destination.nouvelle") : t("destination.existante")}</span>
+              {ailleurs ? <small className="ix-dest__ailleurs">{t("idees.dansLeChapitre", { titre: ailleurs.titre })}</small> : null}
+              {d.sorte === "existante" && livre.numeros[d.sceneId] ? <small className="ix-dest__ailleurs">{t("numero", { n: String(livre.numeros[d.sceneId]) })}</small> : null}
               <button type="button" className="lien cx-discret ix-dest__changer" onClick={() => setChanger(true)}>
-                Changer
+                {t("idees.changer")}
               </button>
             </p>
             {d.sorte === "nouvelle" ? (
@@ -201,13 +215,13 @@ function LigneIdee({ idee, idees, services }: { idee: Idee; idees: IdeesDeChoix;
                 rows={1}
                 maxLength={120}
                 value={d.titre}
-                aria-label="Titre de la nouvelle scène"
+                aria-label={t("destination.titreNouvelle")}
                 // Un titre tient sur une ligne : Entrée ne l'allonge pas
                 onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
                 onChange={(e) => idees.modifier(idee.id, { destination: { ...d, titre: e.target.value.replace(/\n/g, " ") } })}
               />
             ) : (
-              <p className="ix-dest__scene">{nomDeDestination(scene, false) || "Scène supprimée"}</p>
+              <p className="ix-dest__scene">{nommer(scene, false) || t("idees.sceneSupprimee")}</p>
             )}
           </div>
         )}
@@ -228,6 +242,7 @@ export function FicheIdees({
   onFermer: () => void;
 }) {
   const { etat } = idees;
+  const t = useTranslations("blocs.idees");
   const idOrienter = useId();
   const [orienter, setOrienter] = useState(() => etat.orientation.trim() !== "");
   // Avant la première demande, le champ est là d'emblée : on oriente l'IA dès le premier appel (18 octobre 2026)
@@ -248,7 +263,7 @@ export function FicheIdees({
   return (
     <section
       className="cx cx--ia"
-      aria-label="Idées de choix"
+      aria-label={t("titre")}
       aria-busy={etat.demande || undefined}
       onKeyDown={(e) => {
         if (e.key !== "Escape") return;
@@ -259,24 +274,24 @@ export function FicheIdees({
     >
       <header className="cx__tete">
         <Icone nom="ia" />
-        <h3>Idées de choix</h3>
-        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label="Fermer les idées de choix">
+        <h3>{t("titre")}</h3>
+        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label={t("fermer")}>
           <Icone nom="fermer" />
         </button>
       </header>
       <div className="cx__corps ix">
         <div className="ix__tete">
-          {etat.montrees.length ? <p className="ix__aide">Cochez celles à ajouter ; un clic sur un texte le retouche.</p> : null}
+          {etat.montrees.length ? <p className="ix__aide">{t("aide")}</p> : null}
           {orienterOuvert ? null : (
             <button type="button" className="lien cx-discret" onClick={() => setOrienter(true)}>
-              Orienter l’IA
+              {t("orienter")}
             </button>
           )}
         </div>
         {orienterOuvert ? (
           <div className="ix__orienter">
             <label htmlFor={idOrienter}>
-              Orienter l’IA <span className="ix__facultatif">facultatif</span>
+              {t("orienter")} <span className="ix__facultatif">{t("facultatif")}</span>
             </label>
             <ChampQuiGrandit
               id={idOrienter}
@@ -285,14 +300,14 @@ export function FicheIdees({
               maxLength={600}
               autoFocus
               value={etat.orientation}
-              placeholder="Par exemple : un choix risqué, une fausse piste, la lanterne"
+              placeholder={t("exemple")}
               onChange={(e) => idees.orienter(e.target.value)}
             />
           </div>
         ) : null}
         {etat.montrees.length ? (
           <>
-            <ul className="ix__liste" aria-label="Idées proposées" ref={liste}>
+            <ul className="ix__liste" aria-label={t("proposees")} ref={liste}>
               {etat.montrees.map((i) => (
                 <LigneIdee key={i.id} idee={i} idees={idees} services={services} />
               ))}
@@ -302,7 +317,7 @@ export function FicheIdees({
         {etat.demande ? (
           <p className="ix__attente" role="status">
             <Icone nom="ia" />
-            {etat.premiere ? "L’IA cherche des idées pour cette scène…" : "L’IA cherche d’autres idées…"}
+            {etat.premiere ? t("cherche") : t("chercheDAutres")}
           </p>
         ) : etat.erreur ? (
           <p className="ix__erreur" role="alert">
@@ -315,7 +330,7 @@ export function FicheIdees({
         {etat.demande || (!etat.montrees.length && !etat.erreur && !etat.premiere) ? null : (
           <button type="button" className="btn btn--ia ix__autres" onClick={() => void (etat.premiere || (etat.erreur && !etat.montrees.length) ? idees.demander() : idees.autres())}>
             <Icone nom="ia" />
-            {etat.premiere || (etat.erreur && !etat.montrees.length) ? "Proposer des idées" : nouvelles ? "Nouvelles idées" : "D’autres idées"}
+            {etat.premiere || (etat.erreur && !etat.montrees.length) ? t("proposer") : nouvelles ? t("nouvelles") : t("dAutres")}
           </button>
         )}
       </div>
@@ -327,10 +342,10 @@ export function FicheIdees({
           className="btn btn--primaire ix__ajouter"
           disabled={ajout || pretes.length === 0 || pretes.length !== cochees.length}
           aria-busy={ajout || undefined}
-          title={cochees.length === 0 ? "Cochez les idées à ajouter" : pretes.length !== cochees.length ? "Une idée cochée n’a pas de libellé ou pas de titre" : undefined}
+          title={cochees.length === 0 ? t("cochez") : pretes.length !== cochees.length ? t("incomplete") : undefined}
           onClick={() => onAjouter(pretes)}
         >
-          {libelleDAjout(cochees)}
+          {libelleDAjoutTraduit(cochees, t)}
         </button>
       </footer>
       )}

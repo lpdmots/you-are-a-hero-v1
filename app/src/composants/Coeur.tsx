@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { coeursMontres } from "@/domaine/bibliotheque-publique";
 import { Icone } from "./Icone";
@@ -47,6 +48,7 @@ const retenir = (adresse: string, oui: boolean) => {
 export type CoeurDuProfil = { donne: boolean; basculer: (oui: boolean) => Promise<{ ok: boolean; coeurs?: number; donne?: boolean }> };
 
 export function Coeur({ adresse, nombre, variante = "tiroir", profil }: { adresse: string; nombre: number; variante?: "tiroir" | "fin"; profil?: CoeurDuProfil }) {
+  const t = useTranslations("composants.coeur");
   const [donne, setDonne] = useState(profil?.donne ?? false);
   const [compte, setCompte] = useState(nombre);
   const [envoi, setEnvoi] = useState(false);
@@ -97,13 +99,13 @@ export function Coeur({ adresse, nombre, variante = "tiroir", profil }: { adress
 
   return (
     <div className={`coeur coeur--${variante}`}>
-      {variante === "fin" ? <p className="coeur__question">Ce livre t’a plu ?</p> : null}
+      {variante === "fin" ? <p className="coeur__question">{t("question")}</p> : null}
       <button
         type="button"
         className="coeur__bouton"
         aria-pressed={donne}
-        aria-label={donne ? "Retirer mon cœur" : "Donner un cœur à ce livre"}
-        title={donne ? "Retirer mon cœur" : "Donner un cœur à ce livre"}
+        aria-label={donne ? t("retirer") : t("donner")}
+        title={donne ? t("retirer") : t("donner")}
         onClick={() => void basculer()}
       >
         <Icone nom="coeur" />

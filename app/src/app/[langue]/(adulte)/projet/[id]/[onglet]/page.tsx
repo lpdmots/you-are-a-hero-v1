@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { limitesDuProjet } from "@/serveur/offre";
 import { cookies, headers } from "next/headers";
 import { notFound } from "next/navigation";
+import { getLocale, getTranslations } from "next-intl/server";
+import { formaterDate, heureEnMots, jourCourt } from "@/langues/formats";
+import { langueOuSource, type Langue } from "@/langues/langues";
 import { MessageAuChargement } from "@/composants/MessageAuChargement";
 import { MerciDuPass } from "@/composants/OffreDuPass";
 import { offreActuelle } from "@/serveur/offre";
-import { estOnglet, NOM_ONGLET, ongletsDe, type Onglet } from "@/domaine/projets";
+import { estOnglet, ongletsDe, type Onglet } from "@/domaine/projets";
 import { referenceScene } from "@/domaine/recit";
-import { avertissementsAcceptes, conditionsDuLivre, estEtapeLivre, etatChemins, etatRelire, type EtapeLivre, type MarqueEtape } from "@/domaine/livre";
+import { avertissementsAcceptes, conditionsDuLivre, estEtapeLivre, etatChemins, etatRelire, type EtapeLivre, type MarqueEtape, type RaisonDeRefus } from "@/domaine/livre";
 import { filtresDepuis } from "@/domaine/suivi";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { textesGardesDuProjet } from "@/serveur/copie";
@@ -26,7 +29,7 @@ import { instantaneDuLivre } from "@/serveur/livre/livre";
 import { etatDeLOrdre, ordreDuContenu } from "@/serveur/livre/ordre";
 import { contenuDuLivre } from "@/serveur/livre/contenu";
 import { nomPourEleves } from "@/domaine/eleves";
-import { etatEnMots, pdfDuProjet } from "@/serveur/livre/pdf";
+import { pdfDuProjet } from "@/serveur/livre/pdf";
 import { aDesClassesEnCours, partageDuProjet, versionsDe } from "@/serveur/partage";
 import { couvertureDuProjet } from "@/serveur/images-creees";
 import { publicationDuProjet, type PublicationLue } from "@/serveur/publication";
@@ -45,7 +48,8 @@ type Props = { params: Promise<{ id: string; onglet: string }>; searchParams: Pr
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id, onglet } = await params;
   const projet = await projetDe(await exigerEnseignant(), id);
-  return { title: projet && estOnglet(onglet) ? `${NOM_ONGLET[onglet]} — ${projet.titre}` : "Projet" };
+  const [t, tm] = await Promise.all([getTranslations("projet"), getTranslations("metier")]);
+  return { title: projet && estOnglet(onglet) ? t("titreDeLOnglet", { onglet: tm(`onglets.${onglet}`), titre: projet.titre }) : t("titreParDefaut") };
 }
 
 // Ce que cet onglet deviendra, et à quelle étape du plan de réalisation.
@@ -59,6 +63,9 @@ export default async function PageProjet({ params, searchParams }: Props) {
   if (!projet || !estOnglet(onglet) || !ongletsDe().includes(onglet)) notFound();
   const deClasse = projet.organisation === "classe";
   const aChoix = projet.recit === "choix";
+  const [t, tm, langue] = await Promise.all([getTranslations("projet"), getTranslations("metier"), getLocale().then(langueOuSource)]);
+  // « 6 octobre, 10 h 42 » : le moment d'une version, dans la langue de la page (`etatEnMots` du serveur, sans « état du »)
+  const moment = (iso: string) => t("moment", { jour: jourCourt(langue, iso), heure: heureEnMots(langue, iso) });
 
   let contenu;
   if (onglet === "plan") {
@@ -140,6 +147,9 @@ export default async function PageProjet({ params, searchParams }: Props) {
     const ordre = aChoix && pageOuverte ? await etatDeLOrdre(enseignant, projet.id, instantane.empreinte) : null;
     const douteOrdre = Boolean(ordre?.doute);
     // La règle unique du PDF définitif (F11.2) ; l'étape d'arrivée est cochée quand il est à jour
+    const tLivre = await getTranslations("livre");
+    // Les raisons du refus, dans la langue de l'écran ; le français est celui du domaine
+    const enMotsDuLivre = (r: RaisonDeRefus): RaisonDeRefus => ({ ...r, texte: r.morceaux.map((m) => tLivre(`raisons.${m.cle}`, { n: m.n ?? 0 })).join(tLivre("raisons.joindre")) });
     const conditions = conditionsDuLivre(livre.problemes, { aChoix, convient: livre.miseEnPageConvient, doute: douteOrdre, imprimerOuvert: sortieOuverte });
     const definitifs = pdf.filter((x) => x.sorte === "definitif");
     const aJour = conditions.pdf.possible && definitifs[0]?.empreinte === instantane.empreinte;
@@ -171,7 +181,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
     const noms = Object.fromEntries(
       plan.parties.flatMap((p) => p.chapitres.flatMap((c) => c.scenes.map((s) => {
         const numero = instantane.livre.passages.find((x) => x.sceneId === s.id)?.numero;
-        return [s.id, `${numero ? `n° ${numero} · ` : ""}${referenceScene(s.reference)}`];
+        return [s.id, numero ? t("numeroDePassage", { numero: String(numero), reference: referenceScene(s.reference) }) : referenceScene(s.reference)];
       }))),
     );
     contenu = (
@@ -181,7 +191,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
         marques={marques}
         chemins={chemins ? afficherChemins(chemins, plan, projet.id) : null}
         relire={afficherRelire(relire, plan, projet.id)}
-        pdfDeTravail={travail ? { id: travail.id, etat: etatEnMots(travail.etatDu), pages: travail.pages } : null}
+        pdfDeTravail={travail ? { id: travail.id, etat: t("etatDu", { moment: moment(travail.etatDu) }), etatDu: travail.etatDu, pages: travail.pages } : null}
         empreinte={instantane.empreinte}
         noms={noms}
         numeros={Object.fromEntries(instantane.livre.passages.flatMap((x) => (x.numero ? [[x.sceneId, x.numero]] : [])))}
@@ -202,15 +212,15 @@ export default async function PageProjet({ params, searchParams }: Props) {
                 titre: projet.titre,
                 couverture,
                 possible: conditions.pdf.possible,
-                raisons: conditions.pdf.raisons,
-                rappels: conditions.rappels.map((p) => rappelDe(p, noms)),
-                definitifs: definitifs.map((x) => ({ id: x.id, etat: etatEnMots(x.etatDu), pages: x.pages, taille: x.taille, aJour: x.empreinte === instantane.empreinte })),
+                raisons: conditions.pdf.raisons.map(enMotsDuLivre),
+                rappels: conditions.rappels.map((p) => rappelDe(p, noms, (cle, valeurs) => tLivre(cle as never, valeurs as never))),
+                definitifs: definitifs.map((x) => ({ id: x.id, etat: t("etatDu", { moment: moment(x.etatDu) }), etatDu: x.etatDu, pages: x.pages, taille: x.taille, aJour: x.empreinte === instantane.empreinte })),
                 placeOccupee: definitifs.reduce((n, x) => n + x.taille, 0),
                 voletDemande: demande.volet === "partager" ? "partager" : undefined,
                 partager: {
                   deClasse,
                   possible: conditions.partage.possible,
-                  raisons: conditions.partage.raisons,
+                  raisons: conditions.partage.raisons.map(enMotsDuLivre),
                   classes: classesEnCours,
                   // L'adresse que le livre aurait, montrée avant de proposer ; fixée à la première publication (F15)
                   adresseEnBibliotheque: `${adresseSite}/bibliotheque/${adresseDepuisTitre(projet.titre)}`,
@@ -226,14 +236,14 @@ export default async function PageProjet({ params, searchParams }: Props) {
                         parLien: partage.parLien,
                         auxClasses: partage.auxClasses,
                         adresse: `${adresseSite}/lire/${codeAffiche(partage.code)}`,
-                        etatDu: etatEnMots(partage.version.etatDu).replace(/^état du /, ""),
+                        etatDu: moment(partage.version.etatDu),
                         aJour: etatPartage.aJour,
                         pdf: definitifs[0] && etatPartage.memeTexteQueLePdf !== null
-                          ? { etatDu: etatEnMots(definitifs[0].etatDu).replace(/^état du /, ""), memeTexte: etatPartage.memeTexteQueLePdf }
+                          ? { etatDu: moment(definitifs[0].etatDu), memeTexte: etatPartage.memeTexteQueLePdf }
                           : null,
                       }
                     : null,
-                  publication: publicationAffichee(publication, publiable, adresseSite),
+                  publication: publicationAffichee(publication, publiable, adresseSite, langue),
                   couverture: couverture?.image ? { id: couverture.image.id } : null,
                 },
               }
@@ -267,7 +277,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
     contenu = (
       <>
         <section className={styles.aVenir} aria-labelledby="a-venir">
-          <h2 id="a-venir">{NOM_ONGLET[onglet]}</h2>
+          <h2 id="a-venir">{tm(`onglets.${onglet as Onglet}`)}</h2>
           <p>{A_VENIR[onglet]}</p>
         </section>
       </>
@@ -279,7 +289,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
 
   return (
     <div className="page">
-      {message === "cree" ? <MessageAuChargement texte={`« ${projet.titre} » est créé. Commencez par la préparation.`} /> : null}
+      {message === "cree" ? <MessageAuChargement texte={t("cree", { titre: projet.titre })} /> : null}
       {merci?.[1]?.pass ? (
         <MerciDuPass
           titre={projet.titre} offre={merci[0]} projetId={projet.id} solde={enseignant.etoiles}
@@ -288,7 +298,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
         />
       ) : null}
       {message === "cree-sans-image" ? (
-        <MessageAuChargement texte={`« ${projet.titre} » est créé, mais son image n’a pas pu être importée. Choisissez-la depuis les réglages du projet.`} />
+        <MessageAuChargement texte={t("creeSansImage", { titre: projet.titre })} />
       ) : null}
       <EnteteProjet enseignant={enseignant} projet={projet} onglet={onglet} />
       {contenu}
@@ -296,10 +306,10 @@ export default async function PageProjet({ params, searchParams }: Props) {
   );
 }
 
-const jourEnMots = (iso: string) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" }).format(new Date(iso));
-
 /** Où en est le livre dans la bibliothèque, tel que « Imprimer et partager » le dit (F15, « Côté enseignant »). */
-function publicationAffichee(pub: PublicationLue | null, empreinteActuelle: string | null, site: string): PublicationAffichee {
+function publicationAffichee(pub: PublicationLue | null, empreinteActuelle: string | null, site: string, langue: Langue): PublicationAffichee {
+  // « 1 octobre », sans « 1er » : la date telle qu'Intl l'écrit, dans la langue de la page
+  const jourEnMots = (iso: string) => formaterDate(langue, new Date(iso), { day: "numeric", month: "long" });
   const e = pub?.etat ?? { sorte: "aucune" as const };
   const base = { le: null, motif: null, adresse: null, miseAJour: null, aJour: true, presentation: pub?.presentation ?? "", retirePar: null };
   if (e.sorte === "aucune") return { ...base, etat: "aucune" };

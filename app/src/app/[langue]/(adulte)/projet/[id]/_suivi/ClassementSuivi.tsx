@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Bulle } from "@/composants/Bulle";
 import { Classement, type MarcheNommee } from "@/composants/Encouragements";
@@ -20,6 +21,7 @@ export function ClassementDuSuivi({
 }: {
   projetId: string; eleves: ElevePlan[]; totaux: ReadonlyMap<string, Totaux>; montre: boolean;
 }) {
+  const t = useTranslations("suivi.classement");
   const dire = useMessage();
   const [montre, setMontre] = useState(recu);
   const [enCours, setEnCours] = useState(false);
@@ -46,29 +48,29 @@ export function ClassementDuSuivi({
   return (
     <section className="suivi-classement" aria-labelledby="classement-t">
       <div className="suivi-classement__tete">
-        <h2 id="classement-t">Classement des encouragements</h2>
+        <h2 id="classement-t">{t("titre")}</h2>
         <label className="inter">
           <input type="checkbox" role="switch" checked={montre} disabled={enCours} onChange={(e) => void regler(e.target.checked)} />
           <span className="inter__piste" aria-hidden="true" />
-          <span>Montrer le classement aux élèves</span>
+          <span>{t("montrer")}</span>
         </label>
-        <Bulle question="Que voient les élèves ?">
-          <span>Chaque élève voit ses propres encouragements, jamais ceux d’un camarade.</span>
-          <span>Si vous montrez le classement, il voit aussi, dans « Mon travail », les trois premiers de chaque catégorie et son propre total. Jamais la suite.</span>
-          <span>Un élève sans encouragement y lit quand même les prénoms des premiers.</span>
+        <Bulle question={t("question")}>
+          <span>{t("reponse1")}</span>
+          <span>{t("reponse2")}</span>
+          <span>{t("reponse3")}</span>
         </Bulle>
       </div>
       {vide ? (
-        <p className="suivi-classement__vide">Aucun encouragement donné pour l’instant. Ils se donnent sur la page d’une scène.</p>
+        <p className="suivi-classement__vide">{t("vide")}</p>
       ) : (
         <Classement colonnes={parCategorie.map((c) => ({ categorie: c.categorie, marches: nommer(premieres(c.marches)), suite: entier ? nommer(suite(c.marches)) : [] }))} />
       )}
       {ilYAUneSuite ? (
         <p className="suivi-classement__suite">
           <button type="button" className="lien" aria-expanded={entier} onClick={() => setEntier((v) => !v)}>
-            {entier ? "Revenir aux trois premiers" : "Voir la suite"}
+            {entier ? t("revenir") : t("voirSuite")}
           </button>
-          {entier ? <span>La suite, en gris, n’est montrée qu’à vous.</span> : null}
+          {entier ? <span>{t("suiteGrise")}</span> : null}
         </p>
       ) : null}
     </section>

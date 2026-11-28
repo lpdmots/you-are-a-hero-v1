@@ -12,6 +12,7 @@ import { conditionsDuLivre, type RaisonDeRefus } from "@/domaine/livre";
 import type { Composition } from "./composer";
 import { contenuDuLivre, empreinteDeLecture, livreDuContenu, type ImageDuProjet } from "./contenu";
 import { etatEnMots, pdfDe, SEAU, type PdfDuLivre } from "./pdf";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * Le livre d'un projet tel que la base le donne à l'instant : un instantané (F11.2). Tout est
@@ -73,7 +74,7 @@ export async function composerLInstantane(i: Instantane, travail: boolean, alleg
  */
 export async function produirePdfDeTravail(e: Enseignant, projetId: string): Promise<{ ok: true; pdf: PdfDuLivre } | { ok: false; erreur: string }> {
   const instantane = await instantaneDuLivre(e, projetId);
-  if (!instantane) return { ok: false, erreur: "Ce projet est introuvable." };
+  if (!instantane) return { ok: false, erreur: traducteur(e.langue, "livre")("erreurs.projetIntrouvable") };
   const composition = await composerLInstantane(instantane, true);
   const id = randomUUID();
   const chemin = `${e.id}/${projetId}/${id}.pdf`;
@@ -104,16 +105,17 @@ export async function produirePdfDeTravail(e: Enseignant, projetId: string): Pro
  * entières, puis déposé et inscrit. Tous les PDF définitifs sont gardés (15 octobre 2026).
  */
 export async function produirePdfDefinitif(e: Enseignant, projetId: string): Promise<{ ok: true; pdf: PdfDuLivre } | { ok: false; erreur: string; raisons?: RaisonDeRefus[] }> {
-  if (!estUuid(projetId)) return { ok: false, erreur: "Ce projet est introuvable." };
+  const t = traducteur(e.langue, "livre");
+  if (!estUuid(projetId)) return { ok: false, erreur: t("erreurs.projetIntrouvable") };
   const [instantane, projet] = await Promise.all([
     instantaneDuLivre(e, projetId),
     e.supabase.from("projets").select("recit, mise_en_page_convient_le, imprimer_ouvert_le").eq("id", projetId).maybeSingle(),
   ]);
-  if (!instantane || !projet.data) return { ok: false, erreur: "Ce projet est introuvable." };
+  if (!instantane || !projet.data) return { ok: false, erreur: t("erreurs.projetIntrouvable") };
   const conditions = conditionsDuLivre(instantane.problemes, {
     aChoix: projet.data.recit === "choix", convient: Boolean(projet.data.mise_en_page_convient_le), doute: false, imprimerOuvert: Boolean(projet.data.imprimer_ouvert_le),
   });
-  if (!conditions.pdf.possible) return { ok: false, erreur: "Le PDF définitif n’est pas encore possible.", raisons: conditions.pdf.raisons };
+  if (!conditions.pdf.possible) return { ok: false, erreur: t("erreurs.definitifImpossible"), raisons: conditions.pdf.raisons };
   const composition = await composerLInstantane(instantane, false);
   const id = randomUUID();
   const chemin = `${e.id}/${projetId}/${id}.pdf`;
@@ -135,11 +137,12 @@ export async function produirePdfDefinitif(e: Enseignant, projetId: string): Pro
 
 /** Supprimer un PDF définitif dont l'adulte n'a plus besoin, après confirmation à l'écran (F11-AC101). */
 export async function supprimerPdfDefinitif(e: Enseignant, pdfId: string): Promise<{ ok: true; projetId: string } | { ok: false; erreur: string }> {
-  if (!estUuid(pdfId)) return { ok: false, erreur: "PDF inconnu." };
+  const t = traducteur(e.langue, "livre");
+  if (!estUuid(pdfId)) return { ok: false, erreur: t("erreurs.pdfInconnu") };
   const { data } = await e.supabase.from("pdf_du_livre").select("chemin, projet_id, sorte").eq("id", pdfId).maybeSingle();
-  if (!data || data.sorte !== "definitif") return { ok: false, erreur: "PDF inconnu." };
+  if (!data || data.sorte !== "definitif") return { ok: false, erreur: t("erreurs.pdfInconnu") };
   const { error } = await e.supabase.from("pdf_du_livre").delete().eq("id", pdfId);
-  if (error) return { ok: false, erreur: "Le PDF n’a pas pu être supprimé." };
+  if (error) return { ok: false, erreur: t("erreurs.pdfNonSupprime") };
   await clientService().storage.from(SEAU).remove([data.chemin as string]);
   return { ok: true, projetId: data.projet_id as string };
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { vueDuChapitre } from "@/domaine/chemins";
 import { chapitresDe } from "@/domaine/recit";
 import { exigerEnseignant } from "@/serveur/adulte";
@@ -26,7 +27,7 @@ async function lire({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const lu = await lire(props);
-  return { title: lu ? `${lu.chapitre.titre} — ${lu.projet.titre}` : "Chapitre" };
+  return { title: lu ? `${lu.chapitre.titre} — ${lu.projet.titre}` : (await getTranslations("plan.chapitre"))("titrePage") };
 }
 
 /** La page d'un chapitre : ses scènes, dans l'ordre du plan (F03.1). */

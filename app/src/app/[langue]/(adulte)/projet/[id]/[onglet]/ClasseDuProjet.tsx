@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Icone } from "@/composants/Icone";
@@ -23,6 +24,7 @@ export function ClasseDuProjet({
   projetId: string; titre: string; classeId: string | null; classes: ClasseOfferte[];
   onFermer: () => void;
 }) {
+  const t = useTranslations("projet.classe");
   const routeur = useRouter();
   const dire = useMessage();
   const [choix, setChoix] = useState(classeId ?? (classes.length === 1 ? classes[0].id : ""));
@@ -40,23 +42,23 @@ export function ClasseDuProjet({
       const classe = classes.find((c) => c.id === choix);
       onFermer();
       routeur.refresh();
-      dire({ texte: `« ${titre} » est le projet de ${classe?.nom ?? "la classe"}. Les élèves commencent quand vous leur attribuez un chapitre.` });
+      dire({ texte: t("choisie", { titre, nom: classe?.nom ?? t("laClasse") }) });
     });
   };
 
   return (
     <Panneau
-      titre="Classe du projet"
+      titre={t("titre")}
       sous={titre}
       onFermer={onFermer}
       pied={
         classes.length ? (
           <button type="button" className="btn btn--primaire btn--grand" disabled={!choix || choix === classeId || enCours} aria-busy={enCours || undefined} onClick={choisir}>
-            Choisir cette classe
+            {t("choisir")}
           </button>
         ) : (
           <button type="button" className="btn btn--grand" onClick={onFermer}>
-            Fermer
+            {t("fermer")}
           </button>
         )
       }
@@ -65,14 +67,14 @@ export function ClasseDuProjet({
         <>
           <section>
             <fieldset className={styles.classes}>
-              <legend className="vh">Classe</legend>
+              <legend className="vh">{t("legende")}</legend>
               {classes.map((c) => (
                 <label key={c.id} className={styles.classe}>
                   <input type="radio" name="classe-du-projet" value={c.id} checked={choix === c.id} onChange={() => setChoix(c.id)} />
                   <span>
                     <b>{c.nom}</b>
                     <span>
-                      {c.annee} · {c.eleves ? `${c.eleves} élève${c.eleves > 1 ? "s" : ""}` : "aucun élève inscrit"}
+                      {c.annee} · {t("eleves", { n: c.eleves })}
                     </span>
                   </span>
                 </label>
@@ -86,15 +88,15 @@ export function ClasseDuProjet({
             ) : null}
           </section>
           <section>
-            <p>Choisir la classe ne donne encore aucun accès aux élèves. Ils commencent quand vous leur attribuez un chapitre.</p>
+            <p>{t("aucunAcces")}</p>
           </section>
         </>
       ) : (
         <section>
-          <p>Vous n’avez pas encore de classe.</p>
+          <p>{t("aucuneClasse")}</p>
           <Link className="btn" href="/classes?nouvelle=1">
             <Icone nom="plus" />
-            Créer ma classe
+            {t("creer")}
           </Link>
         </section>
       )}

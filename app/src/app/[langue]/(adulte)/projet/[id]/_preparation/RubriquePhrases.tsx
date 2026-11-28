@@ -1,11 +1,13 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useEnregistrement } from "@/composants/Enregistrement";
 import { CONSTRUCTIONS, FORMULES_RENVOI, phraseDeChoix, type Construction, type FormuleRenvoi, type Preparation } from "@/domaine/preparation";
 import { reglerPhrases } from "../../actions-preparation";
 import styles from "./preparation.module.css";
 
+// L'exemple s'écrit avec les formules de renvoi du livre, en français jusqu'à ce que le livre ait les siennes (lot 4)
 const EXEMPLE = { libelle: "Suivre la lumière", numero: 17 };
 
 /**
@@ -18,16 +20,18 @@ export function RubriquePhrases({ projetId, preparation }: { projetId: string; p
   const [constructions, setConstructions] = useState<Construction[]>(preparation.constructions);
   const [fin, setFin] = useState(preparation.marqueFin);
   const e = useEnregistrement();
+  const t = useTranslations("preparation.phrases");
+  const tc = useTranslations("composants");
 
   return (
-    <section className={styles.facultatif__corps} aria-label="Phrases de choix">
+    <section className={styles.facultatif__corps} aria-label={t("phrasesDeChoix")}>
       <div>
         <div className={styles.reglages}>
           {/* Une seule partie : les phrases que l'on coche, écrites en entier ; au-dessus, la façon
               d'annoncer le numéro, qui vaut pour tout le livre et récrit les exemples (F05, F11.5). */}
           <div className={`${styles.formules} ${styles.deuxTiers}`}>
             <fieldset className={styles.renvoi}>
-              <legend>Renvoi vers la suite</legend>
+              <legend>{t("renvoi")}</legend>
               {(Object.keys(FORMULES_RENVOI) as FormuleRenvoi[]).map((k) => (
                 <label key={k}>
                   <input
@@ -45,7 +49,7 @@ export function RubriquePhrases({ projetId, preparation }: { projetId: string; p
               ))}
             </fieldset>
             <fieldset className={styles.formules}>
-              <legend>Formulations des nouveaux choix</legend>
+              <legend>{t("formulations")}</legend>
               {(Object.keys(CONSTRUCTIONS) as Construction[]).map((k) => (
                 <label key={k} className={styles.formule}>
                   <input
@@ -61,19 +65,19 @@ export function RubriquePhrases({ projetId, preparation }: { projetId: string; p
                   />
                   {/* Avec la flèche, les trois autres phrases gardent leur forme en mots, grisée : elles ne servent pas */}
                   <span className={`recit ${styles.formule__ex}`}>{phraseDeChoix(EXEMPLE.libelle, EXEMPLE.numero, formule === "fleche" && k !== "neutre" ? "rends" : formule, k)}</span>
-                  {k === "neutre" ? <em className={styles.formule__note}>toujours proposée</em> : null}
+                  {k === "neutre" ? <em className={styles.formule__note}>{t("toujours")}</em> : null}
                 </label>
               ))}
               <p className={styles.aide}>
                 {formule === "fleche"
-                  ? "Avec la flèche, seule la première forme est utilisée."
-                  : "À chaque nouveau choix, une des formes cochées est tirée au hasard, puis conservée."}
+                  ? t("fleche")
+                  : t("hasard")}
               </p>
             </fieldset>
           </div>
           <div className={styles.formules}>
             <label className={styles.legende} htmlFor="marque-fin">
-              Texte de fin
+              {t("texteDeFin")}
             </label>
             <input
               id="marque-fin"
@@ -88,13 +92,13 @@ export function RubriquePhrases({ projetId, preparation }: { projetId: string; p
               onBlur={() => void e.partir()}
             />
             <div className={`recit ${styles.extrait}`} aria-hidden="true">
-              <p>La brume se lève. Lou et son père rentrent au port.</p>
+              <p>{t("extrait")}</p>
               <p className={styles.extrait__fin}>{fin.trim() || "Fin"}</p>
             </div>
           </div>
         </div>
         <p className={styles.etat} role="status">
-          {e.enCours ? "Enregistrement…" : e.erreur ? e.erreur : e.enregistre ? "Enregistré" : ""}
+          {e.enCours ? tc("enregistrement") : e.erreur ? e.erreur : e.enregistre ? tc("enregistre") : ""}
         </p>
       </div>
     </section>

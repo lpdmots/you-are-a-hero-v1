@@ -1,0 +1,58 @@
+import type { Catalogue } from "../fr";
+
+export const entree: Catalogue["entree"] = {
+  connexion: {
+    titre: "Anmelden",
+    supprime: "Ihr Konto ist gelöscht, mit allem, was es enthielt.",
+    versInscription: "Um ein Konto anzulegen, weiter bei",
+    versEleves: "Du bist Schülerin oder Schüler? Lies weiter bei",
+  },
+  inscription: {
+    titre: "Konto anlegen",
+    versConnexion: "Wenn Sie schon ein Konto haben, weiter bei",
+  },
+  oubli: {
+    titre: "Passwort vergessen",
+    perime: "Dieser Link ist nicht mehr gültig. Fordern Sie einen neuen an und öffnen Sie ihn auf diesem Computer.",
+    aide: "Geben Sie Ihre E-Mail-Adresse ein: Sie erhalten einen Link, um ein neues Passwort zu wählen.",
+    versConnexion: "Zurück zur Anmeldung: weiter bei",
+  },
+  nouveau: {
+    titre: "Neues Passwort",
+    aide: "Mindestens acht Zeichen. Das alte gilt dann nicht mehr.",
+  },
+  formulaire: {
+    adresse: "E-Mail-Adresse",
+    motDePasse: "Passwort",
+    oubli: "Passwort vergessen?",
+    entrer: "Anmelden",
+    ou: "oder",
+    google: "Weiter mit Google",
+    refusEchec: "Die Anmeldung hat nicht geklappt. Versuchen Sie es erneut.",
+    refusLien: "Dieser Link ist nicht mehr gültig. Wenn Sie ihn schon geöffnet haben, melden Sie sich mit Ihrem Passwort an.",
+    renvoye: "Eine neue E-Mail ist unterwegs.",
+    renvoyer: "E-Mail erneut senden",
+    motDePasseNeuf: "Passwort, mindestens acht Zeichen",
+    creer: "Mein Konto anlegen",
+    conditions: "Mit dem Anlegen eines Kontos akzeptieren Sie die <conditions>Nutzungsbedingungen</conditions> und die <confidentialite>Datenschutzerklärung</confidentialite>.",
+    envoye: "Eine E-Mail an <strong>{adresse}</strong> ist unterwegs. Öffnen Sie den Link darin, um sich anzumelden.",
+    rienRecu: "Nichts erhalten? Sehen Sie im Spam-Ordner nach, dann:",
+    oubliEnvoye: "Wenn zu dieser Adresse ein Konto gehört, ist eine E-Mail unterwegs. Öffnen Sie den Link auf diesem Computer.",
+    recevoir: "Link anfordern",
+    nouveauMotDePasse: "Neues Passwort",
+    enregistrer: "Dieses Passwort speichern",
+  },
+  erreurs: {
+    ecrireTout: "Geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.",
+    tropDEssais: "Zu viele Versuche. Warten Sie einige Minuten.",
+    nonConfirmee: "Ihre Adresse ist noch nicht bestätigt: Öffnen Sie den Link in der erhaltenen E-Mail.",
+    mauvais: "E-Mail-Adresse oder Passwort ist falsch.",
+    adresse: "Geben Sie Ihre E-Mail-Adresse ein.",
+    huit: "Wählen Sie ein Passwort mit mindestens acht Zeichen.",
+    refuse: "Dieses Passwort wurde nicht angenommen. Versuchen Sie ein anderes.",
+    pasCree: "Das Konto konnte nicht angelegt werden. Versuchen Sie es erneut.",
+    dejaParti: "Gerade wurde schon eine E-Mail gesendet. Warten Sie eine Minute.",
+    lienPerime: "Dieser Link ist nicht mehr gültig. Fordern Sie einen neuen an.",
+    different: "Wählen Sie ein anderes Passwort als das alte.",
+  },
+};

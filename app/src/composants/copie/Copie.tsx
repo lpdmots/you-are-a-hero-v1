@@ -4,12 +4,13 @@ import { posesDImages } from "@/domaine/offre";
 import { BoldPlugin, ItalicPlugin, UnderlinePlugin } from "@platejs/basic-nodes/react";
 import { RangeApi } from "platejs";
 import { createPlatePlugin, ParagraphPlugin, Plate, PlateContent, usePlateEditor } from "platejs/react";
+import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { poser } from "@/composants/flottant";
 import { BoutonDictee, useDictee, useDicteeActive } from "@/composants/dictee/Dictee";
 import { Icone } from "@/composants/Icone";
-import { MESSAGES_DICTEE, raccorder } from "@/domaine/dictee";
+import { raccorder } from "@/domaine/dictee";
 import {
   ciblesDe, estAuto, estChoix, estImageLigne, estLiaison, estRenvoi, estSuite, estVide, LARGEURS, lettresDe, liaisonsDe, nouvelId, ouPoser, paragrapheVide, placeALaFin, recitDe, renvoisDe, texteOuvert, tirerConstruction,
   type Choix, type Droits, type DuPlan, type ImageBloc, type ImageLigne, type Liaison, type SigneAction, type Texte,
@@ -17,7 +18,6 @@ import {
 import { compterMots } from "@/domaine/correction";
 import { constructionsUtiles } from "@/domaine/preparation";
 import { nomScene } from "@/domaine/recit";
-import { pluriel } from "@/domaine/texte";
 import { ActionDeJeu, ImageEnBloc, ImageSurLaLigne, NoteDeLEnseignant, Paragraphe, PhraseDeChoix, RenvoiEnLigne } from "./Blocs";
 import {
   Contexte, estAuCurseur, SANS_JEU, SANS_VOISINES, type ApercuDeChoix, type ContexteDeCopie, type FicheOuverte, type Jeu, type Lieu, type Livre, type SceneConnue, type SceneCreee,
@@ -53,11 +53,15 @@ function Reglages({ panneau, children }: { panneau: HTMLElement | null; children
  */
 
 type Marque = "bold" | "italic" | "underline";
-const MARQUES: { cle: Marque; lettre: string; nom: string; touche: string }[] = [
-  { cle: "bold", lettre: "G", nom: "Gras", touche: "b" },
-  { cle: "italic", lettre: "I", nom: "Italique", touche: "i" },
-  { cle: "underline", lettre: "S", nom: "Souligné", touche: "u" },
+// Le nom et la lettre de chaque bouton sont ceux de la langue (« G », « B », « F »…) ; les raccourcis restent b, i, u
+const MARQUES: { cle: Marque; lettre: "lettreGras" | "lettreItalique" | "lettreSouligne"; nom: "gras" | "italique" | "souligne"; touche: string }[] = [
+  { cle: "bold", lettre: "lettreGras", nom: "gras", touche: "b" },
+  { cle: "italic", lettre: "lettreItalique", nom: "italique", touche: "i" },
+  { cle: "underline", lettre: "lettreSouligne", nom: "souligne", touche: "u" },
 ];
+
+/** Une commande se cherche après « / » par sa clé ou par son nom dans la langue, sans accents ni espaces. */
+const pourChercher = (mot: string, langue: string): string => mot.toLocaleLowerCase(langue).normalize("NFD").replace(/[\u0300-\u036f\s]/g, "");
 
 /** Ce que la copie vient de faire, dit au pied du texte, avec de quoi revenir en arrière. */
 type Bandeau = {
@@ -84,7 +88,7 @@ export type AutreTexte = { barre?: ReactNode; corps: ReactNode; pied?: ReactNode
 export const DROITS_ADULTE: Droits = { role: "adulte" };
 
 export function Copie({
-  texte, version, cible, marques, libelle, invite = "Écrivez ici.", tete, dessus, pied, autre, apresRetour, onEtat, onVide, onVersion,
+  texte, version, cible, marques, libelle, invite: inviteRecue, tete, dessus, pied, autre, apresRetour, onEtat, onVide, onVersion,
   livre: livreRecu, droits, lieu, pourEleve = false, services, protection = false, enseignant = null, jeu = SANS_JEU,
   voisines: voisinesRecues = SANS_VOISINES, voisinesAffichees = true, lienDeScene, panneau = null, onPanneau, ouvrirChoix, ouvrirImage, aPoser, onPosee, onCreationDImage, aides, onSelection, onMots,
 }: {
@@ -158,6 +162,10 @@ export function Copie({
    */
   onMots?: (mots: { tout: number; selection: number }) => void;
 }) {
+  const t = useTranslations("copie");
+  const tc = useTranslations("composants");
+  const langue = useLocale();
+  const invite = inviteRecue ?? t("invite");
   // Ce que la copie a appris depuis que la page lui a donné le livre : numéros relus, scènes créées
   // depuis un choix. Quand la page relit le livre, c'est elle qui fait foi.
   const [appris, setAppris] = useState<{ pour: Livre; numeros?: Record<string, number>; scenes: SceneConnue[]; retirees: string[] }>({ pour: livreRecu, scenes: [], retirees: [] });
@@ -222,6 +230,8 @@ export function Copie({
   // Les idées de choix de l'IA : l'adulte seul, en récit à choix, quand les aides sont proposées (F13.3)
   const peutDemanderIdees = livre.aChoix && adulte && !!services.demanderIdees;
   const vous = !pourEleve;
+  // Les phrases qui valent pour l'adulte et pour l'élève choisissent leur forme par « qui »
+  const qui = vous ? "adulte" : "eleve";
 
   useEffect(() => {
     onEtat?.(sauvegarde.etat);
@@ -234,44 +244,23 @@ export function Copie({
 
   const signaler = useCallback(
     (s: Signal) => {
-      if (s.sorte === "image") return setBandeau({ texte: "L’image n’a pas été collée : une image s’ajoute avec le bouton « Image »." });
+      if (s.sorte === "image") return setBandeau({ texte: t("messages.imageCollee") });
       if (s.sorte === "supprime") {
         const dit: string[] = [];
-        if (s.choix || s.renvois) {
-          const quoi = s.choix ? `${s.choix} choix supprimé${pluriel(s.choix)}` : `${s.renvois} renvoi${pluriel(s.renvois ?? 1)} retiré${pluriel(s.renvois ?? 1)}`;
-          dit.push(`${quoi}. ${(s.choix || s.renvois || 1) > 1 ? "Les scènes où ils menaient sont toujours là." : "La scène où il menait est toujours là."}`);
-        }
-        if (s.actions) dit.push(`${s.actions} action${pluriel(s.actions)} de jeu supprimée${pluriel(s.actions)}.`);
-        if (s.images) dit.push(`${s.images} image${pluriel(s.images)} supprimée${pluriel(s.images)}. ${s.images > 1 ? "Elles restent" : "Elle reste"} parmi les images du projet.`);
+        if (s.choix || s.renvois) dit.push(s.choix ? t("messages.choixSupprimes", { n: s.choix }) : t("messages.renvoisRetires", { n: s.renvois ?? 1 }));
+        if (s.actions) dit.push(t("messages.actionsSupprimees", { n: s.actions }));
+        if (s.images) dit.push(t("messages.imagesSupprimees", { n: s.images }));
         return setBandeau({ texte: dit.join(" "), annuler: true });
       }
       const dit: string[] = [];
-      if (s.deplaces) dit.push(`${s.deplaces} choix déplacé${pluriel(s.deplaces)}.`);
-      if (s.copies) dit.push(`${s.copies} choix copié${pluriel(s.copies)}.`);
-      if (s.ecartes) {
-        dit.push(
-          s.ecartes > 1
-            ? `${s.ecartes} phrases de choix n’ont pas été collées : ${vous ? "vous ne pouvez" : "tu ne peux"} pas créer ces choix ici.`
-            : `La phrase de choix n’a pas été collée : ${vous ? "vous ne pouvez" : "tu ne peux"} pas créer ce choix ici.`,
-        );
-      }
-      if (s.actionsEcartees) {
-        dit.push(
-          s.actionsEcartees > 1
-            ? `${s.actionsEcartees} actions de jeu n’ont pas été collées : ${vous ? "vous ne pouvez" : "tu ne peux"} pas en écrire ici.`
-            : `L’action de jeu n’a pas été collée : ${vous ? "vous ne pouvez" : "tu ne peux"} pas en écrire ici.`,
-        );
-      }
-      if (s.imagesEcartees) {
-        dit.push(
-          s.imagesEcartees > 1
-            ? `${s.imagesEcartees} images n’ont pas été collées : ${vous ? "une image se pose avec le bouton « Image »" : "tu ne peux pas ajouter d’image ici"}.`
-            : `L’image n’a pas été collée : ${vous ? "une image se pose avec le bouton « Image »" : "tu ne peux pas ajouter d’image ici"}.`,
-        );
-      }
+      if (s.deplaces) dit.push(t("messages.choixDeplaces", { n: s.deplaces }));
+      if (s.copies) dit.push(t("messages.choixCopies", { n: s.copies }));
+      if (s.ecartes) dit.push(t("messages.phrasesEcartees", { n: s.ecartes, qui }));
+      if (s.actionsEcartees) dit.push(t("messages.actionsEcartees", { n: s.actionsEcartees, qui }));
+      if (s.imagesEcartees) dit.push(t("messages.imagesEcartees", { n: s.imagesEcartees, qui }));
       setBandeau({ texte: dit.join(" "), annuler: s.deplaces + s.copies > 0 });
     },
-    [vous],
+    [qui, t],
   );
 
   const plugins = useMemo(
@@ -376,7 +365,7 @@ export function Copie({
   };
   const nomDe = (sceneId: string | null): string => {
     const s = livre.scenes.find((x) => x.id === sceneId);
-    return s ? nomScene(s) : "La scène";
+    return s ? nomScene(s) : t("messages.laScene");
   };
   const fermer = () => {
     setFiche(null);
@@ -487,14 +476,14 @@ export function Copie({
     }
     setBandeau({
       texte: creee
-        ? `${nomScene(creee)} est créée${creee.chapitreId !== lieu.chapitreId ? " dans un autre chapitre" : ""}. ${vous ? "Vous restez" : "Tu restes"} dans cette scène.`
+        ? t(creee.chapitreId !== lieu.chapitreId ? "messages.sceneCreeeAilleurs" : "messages.sceneCreee", { nom: nomScene(creee), qui })
         : choix.auto && choix.cible === null
           ? estSuite(choix)
-            ? "La suite est ajoutée, sans destination : elle bloquera le PDF définitif tant qu’elle n’en a pas."
-            : "Le choix est ajouté, sans destination : il bloquera le PDF définitif tant qu’il n’en a pas."
-          : estSuite(choix) ? "La suite est ajoutée." : "Le choix est ajouté.",
+            ? t("messages.suiteSansDestination")
+            : t("messages.choixSansDestination")
+          : estSuite(choix) ? t("messages.suiteAjoutee") : t("messages.choixAjoute"),
       annuler: true,
-      actions: [{ libelle: "Ajouter un autre choix", faire: () => ouvrirCreation(choix.id) }],
+      actions: [{ libelle: t("messages.autreChoix"), faire: () => ouvrirCreation(choix.id) }],
     });
   };
 
@@ -526,7 +515,7 @@ export function Copie({
       if (!fait.ok) {
         await Promise.all(creees.map((c) => services.supprimerScene(c.scene.id)));
         setAjoutIdees(false);
-        setBandeau({ texte: `Les idées n’ont pas été ajoutées : ${fait.erreur}` });
+        setBandeau({ texte: t("messages.ideesRefusees", { erreur: fait.erreur }) });
         return;
       }
       creees.push({ idee: idee.id, scene: fait.scene });
@@ -548,9 +537,12 @@ export function Copie({
     requestAnimationFrame(() => zone.current?.querySelector(`[data-bloc="${blocs[0].id}"]`)?.scrollIntoView({ block: "nearest" }));
     const n = blocs.length;
     setBandeau({
-      texte: `${n} choix ajouté${pluriel(n)} à la fin de la scène${
-        creees.length ? `, et ${creees.length > 1 ? `${creees.length} scènes créées` : "1 scène créée"} dans le chapitre : ${creees.map((c) => `« ${c.scene.titre ?? "sans titre"} »`).join(", ")}` : ""
-      }.`,
+      texte: creees.length
+        ? t("messages.ideesAjouteesAvecScenes", {
+            n, k: creees.length,
+            titres: creees.map((c) => t("messages.titreCree", { titre: c.scene.titre ?? t("messages.sansTitre") })).join(", "),
+          })
+        : t("messages.ideesAjoutees", { n }),
       annuler: () => {
         e.tf.withoutNormalizing(() => {
           for (const b of blocs) {
@@ -560,7 +552,7 @@ export function Copie({
         });
         void Promise.all(creees.map((c) => services.supprimerScene(c.scene.id))).then(() => creees.forEach((c) => apprendre({ retiree: c.scene.id })));
         idees.remettre(choisies);
-        setBandeau({ texte: creees.length ? "Les choix et les scènes créées sont retirés. Les idées restent à cocher." : "Les choix sont retirés. Les idées restent à cocher." });
+        setBandeau({ texte: creees.length ? t("messages.ideesRetireesAvecScenes") : t("messages.ideesRetirees") });
       },
     });
   };
@@ -625,7 +617,7 @@ export function Copie({
     setFiche(null);
     reprendreLeTexte();
     setBandeau({
-      texte: `Le lien caché est créé, vers ${nomDe(liaison.cible)}${numero ? `, n° ${numero}` : ""}. Il ne s’imprime pas : l’énigme s’écrit dans le texte.`,
+      texte: numero ? t("messages.lienCreeNumero", { nom: nomDe(liaison.cible), numero: String(numero) }) : t("messages.lienCree", { nom: nomDe(liaison.cible) }),
       annuler: () => changerLiaisons(liaisonsTenues.current.filter((x) => x.id !== liaison.id)),
     });
   };
@@ -642,7 +634,7 @@ export function Copie({
     if (i !== -1) e.tf.removeNodes({ at: [i] });
     setFiche(null);
     setBandeau({
-      texte: `Le choix est caché : c’est maintenant un lien caché, hors du récit. ${nomDe(cible)} garde le n° ${fait.numero ?? "…"}.`,
+      texte: t("messages.choixCache", { nom: nomDe(cible), numero: fait.numero ? String(fait.numero) : "…" }),
       annuler: () => {
         e.tf.undo();
         changerLiaisons(liaisonsTenues.current.filter((x) => x.id !== liaison.id));
@@ -662,7 +654,7 @@ export function Copie({
       changerLiaisons(liaisonsTenues.current.filter((x) => x.id !== liaison.id));
       reprendreLeTexte();
       setBandeau({
-        texte: "Le lien caché est devenu une phrase de choix, à la fin du texte.",
+        texte: t("messages.lienDevenuChoix"),
         annuler: () => {
           changerLiaisons([...liaisonsTenues.current, liaison]);
           e.tf.undo();
@@ -675,16 +667,16 @@ export function Copie({
       const cible = liaison.cible;
       setBandeau({
         // La scène garde son numéro : une énigme peut rester dans un texte (F11-AC98)
-        texte: fixe && cible ? `Lien caché retiré. ${nomDe(cible)} garde le n° ${fixe} fixé.` : "Lien caché retiré.",
+        texte: fixe && cible ? t("messages.lienRetireFixe", { nom: nomDe(cible), numero: String(fixe) }) : t("messages.lienRetire"),
         annuler: () => changerLiaisons([...liaisonsTenues.current, liaison]),
         actions:
           fixe && cible && services.libererNumero
             ? [
                 {
-                  libelle: "Libérer le numéro",
+                  libelle: t("messages.liberer"),
                   faire: () =>
                     void services.libererNumero!(cible).then((fait) => {
-                      setBandeau({ texte: fait.ok ? `${nomDe(cible)} n’a plus de numéro fixé.` : (fait.erreur ?? "Le numéro n’a pas pu être libéré.") });
+                      setBandeau({ texte: fait.ok ? t("messages.libere", { nom: nomDe(cible) }) : (fait.erreur ?? t("messages.pasLibere")) });
                       if (fait.ok) void services.relireNumeros().then((numeros) => apprendre({ numeros }));
                     }),
                 },
@@ -892,7 +884,7 @@ export function Copie({
     return ici && e.selection && (ici.bloc.type === "p" || ici.bloc.type === "note") ? ici : null;
   };
   const dictee = useDictee({
-    avantDeCommencer: () => (ouDicter() ? null : MESSAGES_DICTEE.placer),
+    avantDeCommencer: () => (ouDicter() ? null : tc("dictee.refus.placer")),
     inserer: (entendu) => {
       const ici = ouDicter();
       if (!ici || !e.selection) return;
@@ -962,18 +954,19 @@ export function Copie({
 
   // ——— Commandes du texte : « / » propose celles que la personne peut utiliser (F05.2) ———
   const commandes: Commande[] = [
-    ...(peutChoisir ? [{ cle: "choix", nom: "Choix", aide: "Une phrase qui mène à une autre scène", icone: "choix", faire: () => ouvrirCreation() } as Commande] : []),
+    ...(peutChoisir ? [{ cle: "choix", nom: t("commandes.choix"), aide: t("commandes.choixAide"), icone: "choix", faire: () => ouvrirCreation() } as Commande] : []),
     // La note est à l'adulte seul, dans les quatre combinaisons (F05-AC52)
-    ...(peutChoisir ? [{ cle: "action", nom: "Action de jeu", aide: "Ce que le lecteur fait sur sa feuille d’aventure", icone: "crayon", faire: ouvrirAction } as Commande] : []),
+    ...(peutChoisir ? [{ cle: "action", nom: t("commandes.action"), aide: t("commandes.actionAide"), icone: "crayon", faire: ouvrirAction } as Commande] : []),
     // Les objets servent à la cohérence de tout récit, classique compris (F04-AC26)
-    { cle: "objet", nom: "Objet", aide: "Un nom de la liste des objets de l’histoire", icone: "sac", faire: ouvrirObjets },
+    { cle: "objet", nom: t("commandes.objet"), aide: t("commandes.objetAide"), icone: "sac", faire: ouvrirObjets },
     // Les personnages de l'histoire, en texte ordinaire comme les objets (F10.2)
-    { cle: "personnage", nom: "Personnage", aide: "Un nom de la liste des personnages", icone: "personnage", faire: ouvrirPersonnages },
+    { cle: "personnage", nom: t("commandes.personnage"), aide: t("commandes.personnageAide"), icone: "personnage", faire: ouvrirPersonnages },
     // L'enseignant importe et place les images (F10)
-    ...(adulte ? [{ cle: "image", nom: "Image", aide: "Dans le texte, ou sur la ligne", icone: "image", faire: ouvrirPoserImage } as Commande] : []),
-    ...(adulte ? [{ cle: "note", nom: "Note", aide: "Pour vous seul, jamais imprimée", icone: "noter", faire: ajouterNote } as Commande] : []),
+    ...(adulte ? [{ cle: "image", nom: t("commandes.image"), aide: t("commandes.imageAide"), icone: "image", faire: ouvrirPoserImage } as Commande] : []),
+    ...(adulte ? [{ cle: "note", nom: t("commandes.note"), aide: t("commandes.noteAide"), icone: "noter", faire: ajouterNote } as Commande] : []),
   ];
-  const proposees = barre ? commandes.filter((c) => c.cle.startsWith(barre.demande)) : [];
+  // « /choix » partout ; dans une autre langue, aussi le nom de la commande (« /choice », « /acción »)
+  const proposees = barre ? commandes.filter((c) => c.cle.startsWith(barre.demande) || pourChercher(c.nom, langue).startsWith(pourChercher(barre.demande, langue))) : [];
   const lancerCommande = (c: Commande) => {
     // Ce qu'on vient de taper, « /choix », ne reste pas dans le texte
     const point = e.selection?.anchor;
@@ -987,7 +980,7 @@ export function Copie({
     if (!ici || !s || commandes.length === 0 || ici.bloc.type !== "p" || s.anchor.path.join() !== s.focus.path.join() || s.anchor.offset !== s.focus.offset) return setBarre(null);
     const lettres = (ici.bloc.children[s.anchor.path[1]] as { text?: string }).text ?? "";
     // Au début d'une ligne, après une espace ou une ponctuation : « et/ou » et « 1/2 » restent du texte
-    const trouve = /(?:^|[\s.,;:!?…»)])\/([a-zé]*)$/.exec(lettres.slice(0, s.anchor.offset));
+    const trouve = /(?:^|[\s.,;:!?…»”“)])\/(\p{Ll}*)$/u.exec(lettres.slice(0, s.anchor.offset));
     setBarre((avant) => (trouve ? { demande: trouve[1], choisie: avant?.demande === trouve[1] ? avant.choisie : 0 } : null));
   };
 
@@ -1207,7 +1200,7 @@ export function Copie({
   };
 
   const caseVoisines = (
-    <label className="outil-case" title={vous ? "Ce réglage vaut pour toutes vos scènes" : "Ce réglage vaut pour toutes tes scènes"}>
+    <label className="outil-case" title={t("voisines.reglage", { qui })}>
       <input
         type="checkbox"
         checked={avecVoisines}
@@ -1216,13 +1209,11 @@ export function Copie({
           setAvecVoisines(affiche);
           void services.reglerVoisines?.(affiche);
           setBandeau({
-            texte: affiche
-              ? `Les scènes voisines s’affichent, dans toutes ${vous ? "vos" : "tes"} scènes.`
-              : `Les scènes voisines ne s’affichent plus, dans aucune de ${vous ? "vos" : "tes"} scènes. ${vous ? "Vous pouvez" : "Tu peux"} recocher la case.`,
+            texte: affiche ? t("voisines.affichees", { qui }) : t("voisines.masquees", { qui }),
           });
         }}
       />
-      <span>Scènes voisines</span>
+      <span>{t("voisines.case")}</span>
     </label>
   );
   const protege = paragrapheCourant();
@@ -1248,13 +1239,13 @@ export function Copie({
                 <button
                   type="button"
                   className={`btn btn--petit btn--ia copie__idees${fiche?.sorte === "idees" ? " est-ouvert" : ""}`}
-                  title="Demander à l’IA des idées de choix pour la fin de la scène"
+                  title={t("outils.ideesAide")}
                   aria-pressed={fiche?.sorte === "idees"}
                   onMouseDown={(ev) => ev.preventDefault()}
                   onClick={() => (fiche?.sorte === "idees" ? fermer() : ouvrirIdees())}
                 >
                   <Icone nom="ia" />
-                  Idées de choix
+                  {t("outils.idees")}
                 </button>
               ) : null}
             </div>
@@ -1262,7 +1253,7 @@ export function Copie({
           {autre ? (
             autre.barre
           ) : arrete ? null : (
-            <div className="copie__outils" role="toolbar" aria-label="Outils de la copie">
+            <div className="copie__outils" role="toolbar" aria-label={t("outils.barre")}>
               {/* À gauche, ce qui s'applique au texte : la mise en forme, comme dans un traitement de texte, et la protection du paragraphe ; à droite, ce qu'on insère */}
               {marques
                 ? MARQUES.map((m) => (
@@ -1270,14 +1261,14 @@ export function Copie({
                       key={m.cle}
                       type="button"
                       className={`outil outil--${m.cle}`}
-                      aria-label={m.nom}
-                      title={m.nom}
+                      aria-label={t(`marques.${m.nom}`)}
+                      title={t(`marques.${m.nom}`)}
                       aria-pressed={actives[m.cle]}
                       // Le bouton ne prend pas le curseur à la copie
                       onMouseDown={(ev) => ev.preventDefault()}
                       onClick={() => basculer(m.cle)}
                     >
-                      {m.lettre}
+                      {t(`marques.${m.lettre}`)}
                     </button>
                   ))
                 : null}
@@ -1287,15 +1278,15 @@ export function Copie({
                   className="outil outil--texte"
                   aria-pressed={!!protege?.bloc.protege}
                   disabled={!protege}
-                  title={protege ? undefined : "Placez le curseur dans un paragraphe de récit"}
+                  title={protege ? undefined : t("outils.placer")}
                   onMouseDown={(ev) => ev.preventDefault()}
                   onClick={basculerProtection}
                 >
                   <Icone nom={protege?.bloc.protege ? "cadenas-ouvert" : "cadenas"} />
                   {/* Les deux libellés occupent la même place : la barre ne bouge pas quand le curseur change de paragraphe */}
                   <span className="outil__deux">
-                    <span aria-hidden={!!protege?.bloc.protege} className={protege?.bloc.protege ? "est-cache" : undefined}>Protéger</span>
-                    <span aria-hidden={!protege?.bloc.protege} className={protege?.bloc.protege ? undefined : "est-cache"}>Retirer la protection</span>
+                    <span aria-hidden={!!protege?.bloc.protege} className={protege?.bloc.protege ? "est-cache" : undefined}>{t("outils.proteger")}</span>
+                    <span aria-hidden={!protege?.bloc.protege} className={protege?.bloc.protege ? undefined : "est-cache"}>{t("outils.retirerProtection")}</span>
                   </span>
                 </button>
               ) : null}
@@ -1303,7 +1294,7 @@ export function Copie({
               {peutChoisir ? (
                 <button type="button" className="outil outil--texte" onMouseDown={(ev) => ev.preventDefault()} onClick={() => ouvrirCreation()}>
                   <Icone nom="choix" />
-                  Choix
+                  {t("commandes.choix")}
                 </button>
               ) : null}
               {/* « Choix » garde son bouton, le geste central d'un livre-jeu ; le reste de ce que « / » propose passe par « Insérer » (9 novembre 2026) */}
@@ -1371,14 +1362,14 @@ export function Copie({
               if (cree && !suite.some((b) => b.id === cree.choix)) {
                 creation.current = null;
                 setBandeau({
-                  texte: `Choix retiré. La scène ${nomScene(cree.scene)} reste dans le chapitre.`,
+                  texte: t("messages.choixRetire", { nom: nomScene(cree.scene) }),
                   actions: [
                     {
-                      libelle: "Supprimer aussi la scène",
+                      libelle: t("messages.supprimerLaScene"),
                       faire: () =>
                         void services.supprimerScene(cree.scene.id).then((fait) => {
                           if (fait.ok) apprendre({ retiree: cree.scene.id });
-                          setBandeau({ texte: fait.ok ? `${nomScene(cree.scene)} est supprimée.` : (fait.erreur ?? "La scène n’a pas pu être supprimée.") });
+                          setBandeau({ texte: fait.ok ? t("messages.sceneSupprimee", { nom: nomScene(cree.scene) }) : (fait.erreur ?? t("messages.scenePasSupprimee")) });
                         }),
                     },
                   ],
@@ -1425,7 +1416,7 @@ export function Copie({
             />
           </Plate>
           {menuOuvert ? (
-            <div className="slash flottant" role="listbox" aria-label="Commandes" ref={menuRef}>
+            <div className="slash flottant" role="listbox" aria-label={t("outils.commandes")} ref={menuRef}>
               {proposees.map((c, i) => (
                 <button key={c.cle} type="button" role="option" aria-selected={i === barre.choisie} onMouseDown={(ev) => ev.preventDefault()} onClick={() => lancerCommande(c)}>
                   <Icone nom={c.icone} />
@@ -1433,7 +1424,7 @@ export function Copie({
                     <b>{c.nom}</b>
                     {c.aide}
                   </span>
-                  <kbd>Entrée</kbd>
+                  <kbd>{t("outils.entree")}</kbd>
                 </button>
               ))}
             </div>
@@ -1553,10 +1544,10 @@ export function Copie({
                   reprendreLeTexte();
                 }}
               >
-                Annuler
+                {t("messages.annuler")}
               </button>
             ) : null}
-            <button type="button" className="btn btn--discret btn--petit" aria-label="Fermer ce message" onClick={() => setBandeau(null)}>
+            <button type="button" className="btn btn--discret btn--petit" aria-label={t("messages.fermer")} onClick={() => setBandeau(null)}>
               <Icone nom="fermer" />
             </button>
           </div>

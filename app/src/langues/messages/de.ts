@@ -1,4 +1,25 @@
 import type { Catalogue } from "./fr";
+import { metier } from "./de/metier";
+import { composants } from "./de/composants";
+import { compte } from "./de/compte";
+import { colonne } from "./de/colonne";
+import { etoiles } from "./de/etoiles";
+import { entree } from "./de/entree";
+import { projets } from "./de/projets";
+import { projet } from "./de/projet";
+import { copie } from "./de/copie";
+import { blocs } from "./de/blocs";
+import { images } from "./de/images";
+import { chemins } from "./de/chemins";
+import { scene } from "./de/scene";
+import { livre } from "./de/livre";
+import { partage } from "./de/partage";
+import { lecture } from "./de/lecture";
+import { plan } from "./de/plan";
+import { preparation } from "./de/preparation";
+import { suivi } from "./de/suivi";
+import { fiches } from "./de/fiches";
+import { classes } from "./de/classes";
 
 /**
  * Les textes de l'outil en allemand (F16.3), traduits par Claude d'après `fr.ts` : l'adulte vouvoyé
@@ -25,11 +46,11 @@ export const de: Catalogue = {
     choisir: "Sprache der Website",
   },
   base: {
-    aucun_eleve_sur_la_scene: "Kein Schüler und keine Schülerin kümmert sich um diese Szene.",
+    aucun_eleve_sur_la_scene: "Kein Schüler und keine Schülerin schreibt diese Szene.",
     seul_chapitre_de_la_partie: "Das ist das einzige Kapitel dieses Teils: Löschen Sie den Teil.",
     chapitre_inexistant: "Dieses Kapitel gibt es nicht.",
     chapitre_ou_partie_inexistant: "Dieses Kapitel oder dieser Teil existiert nicht.",
-    choix_deja_relie: "Diese Entscheidung hat schon ein Ziel: Öffnen Sie die Szene, um es zu ändern.",
+    choix_deja_relie: "Diese Entscheidung führt schon zu einer Szene: Öffnen Sie die Szene, um das zu ändern.",
     choix_hors_de_la_scene: "Diese Entscheidung steht nicht mehr in der Szene.",
     projet_inexistant: "Dieses Projekt gibt es nicht.",
     projet_disparu: "Dieses Projekt gibt es nicht mehr.",
@@ -60,15 +81,15 @@ export const de: Catalogue = {
     scene_disparue: "Diese Szene gibt es nicht mehr.",
     version_disparue: "Diese Version gibt es nicht mehr.",
     projet_personnel_vos_scenes: "In einem persönlichen Projekt sind alle Szenen Ihre eigenen.",
-    projet_personnel_deux_etats: "In einem persönlichen Projekt ist eine Szene „In Arbeit“ oder „Fertig“.",
+    projet_personnel_deux_etats: "In einem persönlichen Projekt ist eine Szene „In Arbeit“ oder „Druckfertig“.",
     classe_du_projet_fixee: "Kapitel sind zugeordnet: Die Klasse dieses Projekts lässt sich nicht mehr ändern.",
     horaires_sans_plage: "Eingeschränkte Zeiten brauchen mindestens einen Zeitraum.",
     annee_terminee_a_rouvrir: "Das Schuljahr dieser Klasse ist beendet: Öffnen Sie sie wieder, um sie zu ändern.",
     ordre_pas_etabli: "Die Reihenfolge des Buches steht noch nicht fest.",
     projet_modes_fixes: "Organisation und Art der Geschichte eines Projekts lassen sich nicht ändern.",
-    reference_et_auteur_fixes: "Kennung und Autor einer Szene lassen sich nicht ändern.",
-    depart_numero_un: "Der Anfang des Buches trägt immer die Nummer 1.",
-    personne_sur_la_scene: "Niemand kümmert sich um diese Szene: Sie ist „In Arbeit“, „Freigegeben“ oder „Fertig“.",
+    reference_et_auteur_fixes: "Nummer und Autor einer Szene lassen sich nicht ändern.",
+    depart_numero_un: "Die Anfangsszene des Buchs trägt immer die Nummer 1.",
+    personne_sur_la_scene: "Noch niemand schreibt diese Szene: Sie ist „In Arbeit“, „Freigegeben“ oder „Druckfertig“.",
     rangs_illisibles: "Unlesbare Positionen.",
     restaurer_la_partie: "Stellen Sie zuerst den Teil dieses Kapitels wieder her.",
     restaurer_le_chapitre: "Stellen Sie zuerst das Kapitel dieser Szene wieder her.",
@@ -86,10 +107,32 @@ export const de: Catalogue = {
     classe_terminee_sans_projet: "Eine Klasse mit beendetem Schuljahr bekommt kein Projekt.",
     classe_occupee: "Eine Klasse mit Schülern oder einem Projekt lässt sich nicht löschen.",
     partie_garde_un_chapitre: "Ein Teil behält mindestens ein Kapitel: Dieses ist das einzige seines Teils.",
-    reference_jamais_redonnee: "Die Kennung einer Szene wird nie wieder vergeben.",
+    reference_jamais_redonnee: "Die Nummer einer Szene wird nie wieder vergeben.",
     scene_garde_son_chapitre: "Eine Szene wechselt nicht das Kapitel.",
     adulte_inconnu: "unbekannter Erwachsener",
     numero_entre_1_et_9999: "Geben Sie eine Nummer zwischen 1 und 9999 ein.",
     element_inconnu: "Unbekanntes Element.",
   },
+  // Les écrans de l'adulte (lot 2 du plan, 28 novembre 2026), un fichier par espace dans ./de/
+  metier,
+  composants,
+  compte,
+  colonne,
+  etoiles,
+  entree,
+  projets,
+  projet,
+  copie,
+  blocs,
+  images,
+  chemins,
+  scene,
+  livre,
+  partage,
+  lecture,
+  plan,
+  preparation,
+  suivi,
+  fiches,
+  classes,
 };

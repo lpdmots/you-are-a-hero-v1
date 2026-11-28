@@ -239,12 +239,20 @@ export function resteDEtoiles(solde: number | null, peu: number): string | null 
 export type RefusIa = "eteint" | "absentes" | "etoiles" | "delai" | "echec";
 
 export function messageDuRefus(refus: RefusIa, sorte: "texte" | "image" = "texte"): string {
+  return MESSAGES_IA[cleDuRefus(refus, sorte)];
+}
+
+/**
+ * Le message d'un refus, par sa clé : celle de `MESSAGES_IA`, et de `metier.ia` dans les catalogues, où le
+ * serveur le prend dans la langue de l'adulte (F16, lot 2).
+ */
+export function cleDuRefus(refus: RefusIa, sorte: "texte" | "image" = "texte"): keyof typeof MESSAGES_IA {
   switch (refus) {
     case "etoiles":
-      return MESSAGES_IA.etoiles;
+      return "etoiles";
     case "absentes":
-      return MESSAGES_IA.absentes;
+      return "absentes";
     default:
-      return sorte === "image" ? MESSAGES_IA.pasDImage : MESSAGES_IA.pasDeReponse;
+      return sorte === "image" ? "pasDImage" : "pasDeReponse";
   }
 }

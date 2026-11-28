@@ -1,11 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { ordreDeLecture, retoursEnArriere, type Chemins, type LienDeChemin, type NoeudDeChemin } from "@/domaine/chemins";
-import { LIBELLE_MAX, nomDuChoix } from "@/domaine/copie";
-import { nomScene, referenceScene } from "@/domaine/recit";
+import { LIBELLE_MAX } from "@/domaine/copie";
+import { referenceScene } from "@/domaine/recit";
 import { useConsigneIa } from "@/app/[langue]/(adulte)/projet/[id]/scene/[scene]/AidesDeScene";
 import { ChampQuiGrandit } from "../ChampQuiGrandit";
 import { ListeAModifier } from "../verification/Liste";
@@ -50,9 +51,12 @@ export type Construire = {
 /** Ce que demande la bulle : une suite depuis une scène, ou le libellé d'un lien qu'on vient de tirer. */
 export type Geste = { sorte: "ajout"; de: string } | { sorte: "lien"; de: string; vers: string };
 
-const titreDe = (n: NoeudDeChemin | undefined): string => (n ? (n.titre ?? "sans titre") : "");
-/** L'exemple de libellé de la copie (« Nouveau choix ») : les mêmes mots aux deux endroits. */
-const EXEMPLE = "Traverser le pont";
+/** Ce que les écrans de « Chemins » écrivent, dans leur langue */
+type Traduire = ReturnType<typeof useTranslations<"chemins">>;
+const titreDe = (t: Traduire, n: NoeudDeChemin | undefined): string => (n ? (n.titre ?? t("sansTitre")) : "");
+/** Une scène dans une liste : sa référence suivie de son titre (F03.1), les guillemets de la langue de l'écran. */
+export const nomDeScene = (t: Traduire, s: { reference: number; titre: string | null }): string =>
+  s.titre ? t("nomScene", { reference: referenceScene(s.reference), titre: s.titre }) : referenceScene(s.reference);
 
 /**
  * La bulle d'un geste, posée sous la carte : ce que fait le lecteur, puis où cela mène — une
@@ -74,6 +78,7 @@ export function BulleDuGeste({
   avant: (de: string) => void;
   onFermer: (fait: boolean) => void;
 }) {
+  const t = useTranslations("chemins");
   const bulle = useRef<HTMLFormElement>(null);
   const idLibelle = useId();
   const idSuite = useId();
@@ -140,7 +145,7 @@ export function BulleDuGeste({
     <form
       ref={bulle}
       className="geste-chemin"
-      aria-label={geste.sorte === "lien" ? `Relier « ${titreDe(origine)} » à « ${titreDe(arrivee)} »` : `Ajouter une suite à « ${titreDe(origine)} »`}
+      aria-label={geste.sorte === "lien" ? t("geste.relierAria", { de: titreDe(t, origine), vers: titreDe(t, arrivee) }) : t("schema.ajouterSuite", { titre: titreDe(t, origine) })}
       onSubmit={(e) => {
         e.preventDefault();
         void envoyer();
@@ -148,19 +153,19 @@ export function BulleDuGeste({
     >
       {/* D'où l'on part, et où l'on arrive : la bulle peut couvrir les cartes */}
       <p className="geste-chemin__trajet">
-        <span>{titreDe(origine)}</span>
+        <span>{titreDe(t, origine)}</span>
         <Icone nom="fleche" />
-        {geste.sorte === "lien" ? <span>{titreDe(arrivee)}</span> : null}
+        {geste.sorte === "lien" ? <span>{titreDe(t, arrivee)}</span> : null}
       </p>
       <div className="geste-chemin__champ">
-        <label htmlFor={idLibelle}>Ce que fait le lecteur</label>
+        <label htmlFor={idLibelle}>{t("geste.ceQueFait")}</label>
         <input
           id={idLibelle}
           className="pchamp"
           type="text"
           value={libelle}
           maxLength={LIBELLE_MAX}
-          placeholder={suite ? "Aucune action : la suite" : `Par exemple : ${EXEMPLE}`}
+          placeholder={suite ? t("geste.aucuneAction") : t("geste.parExemple", { exemple: t("geste.exemple") })}
           autoComplete="off"
           onChange={(e) => setLibelle(e.target.value)}
         />
@@ -176,20 +181,20 @@ export function BulleDuGeste({
               requestAnimationFrame(() => bulleIci?.querySelector<HTMLElement>(`#${CSS.escape(idSuite)}, button[type="submit"]`)?.focus());
             }}
           >
-            Juste la suite →
+            {t("geste.justeLaSuite")}
           </button>
         )}
       </div>
       {geste.sorte === "ajout" ? (
         <div className="geste-chemin__champ">
-          <label htmlFor={idSuite}>{existante ? "Scène existante" : "Nouvelle scène"}</label>
+          <label htmlFor={idSuite}>{existante ? t("geste.existante") : t("geste.nouvelle")}</label>
           {existante ? (
             <span className="geste-chemin__liste">
               <select id={idSuite} className="pchamp" value={vers} onChange={(e) => setVers(e.target.value)}>
-                <option value="">Choisir une scène du chapitre</option>
+                <option value="">{t("geste.choisir")}</option>
                 {autres.map((n) => (
                   <option key={n.id} value={n.id}>
-                    {nomScene(n)}
+                    {nomDeScene(t, n)}
                   </option>
                 ))}
               </select>
@@ -202,7 +207,7 @@ export function BulleDuGeste({
               type="text"
               value={titre}
               maxLength={120}
-              placeholder="Son titre"
+              placeholder={t("geste.sonTitre")}
               autoComplete="off"
               onFocus={(e) => e.target.select()}
               onChange={(e) => setTitreEcrit(e.target.value)}
@@ -218,7 +223,7 @@ export function BulleDuGeste({
                 setErreur(null);
               }}
             >
-              {existante ? "Créer plutôt une nouvelle scène" : "Relier plutôt à une scène existante"}
+              {existante ? t("geste.plutotNouvelle") : t("geste.plutotExistante")}
             </button>
           ) : null}
         </div>
@@ -230,10 +235,10 @@ export function BulleDuGeste({
       ) : null}
       <div className="geste-chemin__pied">
         <button type="button" className="btn btn--petit btn--discret" onClick={() => onFermer(false)}>
-          Annuler
+          {t("geste.annuler")}
         </button>
         <button type="submit" className="btn btn--petit btn--primaire" disabled={!pret} aria-busy={attente || undefined}>
-          {geste.sorte === "lien" || existante ? "Relier" : "Ajouter"}
+          {geste.sorte === "lien" || existante ? t("geste.relier") : t("geste.ajouter")}
         </button>
       </div>
     </form>,
@@ -262,6 +267,7 @@ export function PanneauDeScene({
   /** « ✦ Construire avec l'IA » : le panneau du bloc de scènes, depuis cette scène (F13.7) */
   onConstruireLaSuite?: () => void;
 }) {
+  const t = useTranslations("chemins");
   const id = useId();
   const aides = useAidesIa();
   const [titre, setTitre] = useState(scene.titre ?? "");
@@ -348,28 +354,28 @@ export function PanneauDeScene({
     >
       <header className="panneau-chemin__tete">
         <h2 id={`${id}-nom`} className="fiche__ref">
-          <span className="vh">Scène </span>
+          <span className="vh">{t("panneau.scene")} </span>
           {referenceScene(scene.reference)}
         </h2>
         <TamponScene etat={scene.etat} vide={scene.vide} />
         <p className={`enregistre${e.enCours ? " enregistre--attente" : ""}`} role="status">
           {e.enCours ? (
-            "Enregistrement…"
+            t("enregistrement")
           ) : e.enregistre ? (
             <>
               <Icone nom="coche" />
-              Enregistré
+              {t("enregistre")}
             </>
           ) : null}
         </p>
-        <button type="button" className="btn btn--discret panneau-chemin__fermer" aria-label="Fermer le panneau de la scène" onClick={onFermer}>
+        <button type="button" className="btn btn--discret panneau-chemin__fermer" aria-label={t("panneau.fermer")} onClick={onFermer}>
           <Icone nom="fermer" />
         </button>
       </header>
 
       <div className="panneau-chemin__corps">
         <div className="panneau-chemin__champ panneau-chemin__champ--titre">
-          <label htmlFor={`${id}-titre`}>Titre</label>
+          <label htmlFor={`${id}-titre`}>{t("panneau.titre")}</label>
           <input
             id={`${id}-titre`}
             className="pchamp"
@@ -387,10 +393,10 @@ export function PanneauDeScene({
         {/* Les choix tout de suite sous le titre : dans « Chemins », ils sont le plan */}
         <section className="panneau-chemin__choix" aria-labelledby={`${id}-choix`}>
           <div className="panneau-chemin__rang">
-            <h3 id={`${id}-choix`}>Ses choix</h3>
+            <h3 id={`${id}-choix`}>{t("panneau.sesChoix")}</h3>
             <button type="button" className="btn btn--petit" ref={boutonAjouter} onClick={onAjouter}>
               <Icone nom="plus" />
-              Ajouter un choix
+              {t("panneau.ajouterChoix")}
             </button>
           </div>
           {choix.length ? (
@@ -404,11 +410,11 @@ export function PanneauDeScene({
                       <button
                         type="button"
                         className={`panneau-chemin__libelle panneau-chemin__ouvrir${!l.cache && !l.libelle.trim() ? " est-sans-action" : ""}`}
-                        title={l.cache ? "Régler ce lien caché" : "Modifier ce choix"}
+                        title={l.cache ? t("panneau.reglerLien") : t("panneau.modifierChoix")}
                         onClick={() => onOuvrirChoix(l.id, groupe.map((d) => d.id))}
                       >
                         {l.cache ? <Icone nom="cle" /> : null}
-                        <span>{nomDuChoix(l)}</span>
+                        <span>{l.cache ? t("lienCache") : l.libelle.trim() || t("suite")}</span>
                         <Icone nom="chevron-bas" className="panneau-chemin__vers-le-choix" />
                       </button>
                     ) : (
@@ -416,10 +422,10 @@ export function PanneauDeScene({
                         {l.cache ? (
                           <>
                             <Icone nom="cle" />
-                            Lien caché
+                            {t("lienCache")}
                           </>
                         ) : (
-                          nomDuChoix(l)
+                          l.libelle.trim() || t("suite")
                         )}
                       </span>
                     )}
@@ -430,22 +436,22 @@ export function PanneauDeScene({
                         {d.manque ? (
                           <span className="panneau-chemin__vers panneau-chemin__vers--manque">
                             <span className="point-regarder" aria-hidden="true" />
-                            {d.manque === "sans" ? "Sans destination" : "Scène supprimée"}
+                            {d.manque === "sans" ? t("sansDestination") : t("sceneSupprimee")}
                             {/* Le remède, là où le manque est dit : choisir la scène, ou tirer l'onglet dans le schéma */}
                             {d.manque === "sans" && construire.relierChoix && autres.length ? (
                               <span className="geste-chemin__liste panneau-chemin__relier">
                                 <select
                                   className="pchamp"
                                   value=""
-                                  aria-label={`Relier ${l.libelle.trim() ? `le choix « ${l.libelle.trim()} »` : "la suite"} à une scène`}
-                                  title="Ou tirez son onglet, dans le schéma, jusqu’à une scène"
+                                  aria-label={l.libelle.trim() ? t("panneau.relierLeChoix", { libelle: l.libelle.trim() }) : t("panneau.relierLaSuite")}
+                                  title={t("panneau.tirerOnglet")}
                                   disabled={enLiaison !== null}
                                   onChange={(ev) => void lier(d, ev.target.value)}
                                 >
-                                  <option value="">Relier à…</option>
+                                  <option value="">{t("panneau.relierA")}</option>
                                   {autres.map((n) => (
                                     <option key={n.id} value={n.id}>
-                                      {nomScene(n)}
+                                      {nomDeScene(t, n)}
                                     </option>
                                   ))}
                                 </select>
@@ -458,9 +464,9 @@ export function PanneauDeScene({
                             <Icone nom={d.ailleurs ? "sortie" : retours.has(d.id) ? "fleche-haut" : "fleche"} />
                             {/* Près d'un choix, le titre seul, comme dans la copie ; la référence en secours (décidé le 27 novembre 2026) */}
                             {d.ailleurs
-                              ? [d.ailleurs.chapitre, d.ailleurs.titre ?? d.ailleurs.nom].filter(Boolean).join(" · ")
+                              ? [d.ailleurs.chapitre, d.ailleurs.reference ? t("sansTitreRef", { reference: d.ailleurs.reference }) : (d.ailleurs.titre ?? d.ailleurs.nom)].filter(Boolean).join(" · ")
                               : cible
-                                ? (cible.titre ?? `${referenceScene(cible.reference)}, sans titre`)
+                                ? (cible.titre ?? t("sansTitreRef", { reference: referenceScene(cible.reference) }))
                                 : ""}
                           </span>
                         )}
@@ -472,8 +478,8 @@ export function PanneauDeScene({
                       <button
                         type="button"
                         className="btn btn--discret panneau-chemin__retirer"
-                        aria-label={`Supprimer ${l.libelle.trim() ? `le choix « ${l.libelle.trim()} »` : "la suite"}`}
-                        title="Supprimer ce choix"
+                        aria-label={l.libelle.trim() ? t("panneau.supprimerLeChoix", { libelle: l.libelle.trim() }) : t("panneau.supprimerLaSuite")}
+                        title={t("panneau.supprimerCeChoix")}
                         disabled={enRetrait !== null}
                         aria-busy={enRetrait === l.id || undefined}
                         style={{ gridRow: `1 / span ${groupe.length + 1}` }}
@@ -487,19 +493,19 @@ export function PanneauDeScene({
               })}
             </ul>
           ) : (
-            <p className="panneau-chemin__aucun">{scene.fin ? "Fin de l’histoire : aucun choix n’en part." : "Aucun choix n’en part encore."}</p>
+            <p className="panneau-chemin__aucun">{scene.fin ? t("panneau.finAucun") : t("panneau.aucun")}</p>
           )}
           {/* Plusieurs scènes d'un coup ne s'ajoutent que par l'IA (F03.1, F13.7) */}
           {onConstruireLaSuite && aides.proposer && !scene.fin ? (
             <button type="button" className="btn btn--petit btn--ia panneau-chemin__bloc" onClick={onConstruireLaSuite}>
               <Icone nom="ia" />
-              Construire avec l’IA
+              {t("construireIa")}
             </button>
           ) : null}
         </section>
         <div className="panneau-chemin__champ">
           <label htmlFor={`${id}-consigne`}>
-            Consigne <span className="facultatif">facultative</span>
+            {t("panneau.consigne")} <span className="facultatif">{t("panneau.facultative")}</span>
           </label>
           <ChampQuiGrandit
             id={`${id}-consigne`}
@@ -537,10 +543,10 @@ export function PanneauDeScene({
       <footer className="panneau-chemin__pied">
         <button type="button" className="btn btn--discret panneau-chemin__supprimer" onClick={() => void e.partir().then(() => construire.supprimerScene(scene.id))}>
           <Icone nom="corbeille" />
-          Supprimer la scène
+          {t("panneau.supprimerScene")}
         </button>
         <Link className="btn" href={scene.lien}>
-          Ouvrir
+          {t("ouvrir")}
           <Icone nom="fleche" />
         </Link>
       </footer>

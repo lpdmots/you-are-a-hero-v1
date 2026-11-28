@@ -1,7 +1,8 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import { revaliderPartout } from "@/langues/revalider";
-import { defautsDEcriture, estEtat, type Etat } from "@/domaine/etats";
+import { codesDesDefauts, estEtat, type Etat } from "@/domaine/etats";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { texteDeScene, type TexteDeScene } from "@/serveur/copie";
 import { estUuid } from "@/serveur/recit";
@@ -29,14 +30,15 @@ export async function changerEtat(
   sceneId: string, etat: Etat, lu: { version: number; tour: number }, options: { remarque?: string; confirme?: boolean } = {},
 ): Promise<SuiteEtat> {
   const e = await exigerEnseignant();
-  if (!estUuid(sceneId) || !estEtat(etat) || !Number.isInteger(lu?.version) || !Number.isInteger(lu?.tour)) return echec("Cette scène n’existe plus.");
+  const t = await getTranslations("scene.erreurs");
+  if (!estUuid(sceneId) || !estEtat(etat) || !Number.isInteger(lu?.version) || !Number.isInteger(lu?.tour)) return echec(t("existePlus"));
   const { data: scene } = await e.supabase
     .from("scenes")
     .select("projet_id, texte_vide, fin, etat")
     .eq("id", sceneId)
     .is("supprime_le", null)
     .maybeSingle();
-  if (!scene) return echec("Cette scène n’existe plus.");
+  if (!scene) return echec(t("existePlus"));
   const projetId = scene.projet_id as string;
 
   // Le rappel avant « prête » se fait d'après le texte enregistré, que la page vient d'envoyer (F11.1)
@@ -45,25 +47,28 @@ export async function changerEtat(
       e.supabase.from("projets").select("recit").eq("id", projetId).maybeSingle(),
       e.supabase.from("liens").select("cible_id, cache").eq("scene_id", sceneId),
     ]);
-    const defauts = defautsDEcriture({
+    const defauts = codesDesDefauts({
       vide: scene.texte_vide !== false,
       aChoix: projet?.recit === "choix",
       fin: scene.fin === true,
       liens: ((liens ?? []) as { cible_id: string | null; cache: boolean }[]).map((l) => ({ cibleId: l.cible_id, cache: l.cache })),
     });
-    if (defauts.length) return { ok: true, fait: false, rappel: defauts };
+    if (defauts.length) {
+      const tm = await getTranslations("metier");
+      return { ok: true, fait: false, rappel: defauts.map((code) => tm(`defauts.${code}`)) };
+    }
   }
 
   const { data, error } = await e.supabase.rpc("changer_etat", {
     p_scene: sceneId, p_etat: etat, p_version: lu.version, p_tour: lu.tour,
     p_remarque: etat === "reprendre" ? String(options.remarque ?? "").slice(0, 2000) : null,
   });
-  if (error) return echec(error.code && /^P000\d$/.test(error.code) ? await phraseDeLaBase(error.message) : "L’état n’a pas pu être changé. Réessayez.");
+  if (error) return echec(error.code && /^P000\d$/.test(error.code) ? await phraseDeLaBase(error.message) : t("etatPasChange"));
   const relecture = await relectureDe(e, sceneId);
-  if (!relecture) return echec("Cette scène n’existe plus.");
+  if (!relecture) return echec(t("existePlus"));
   if ((data as { suspendu?: boolean } | null)?.suspendu) {
     const texte = await texteDeScene(e, sceneId);
-    return texte ? { ok: true, fait: false, suspendu: true, scene: texte, relecture } : echec("Cette scène n’existe plus.");
+    return texte ? { ok: true, fait: false, suspendu: true, scene: texte, relecture } : echec(t("existePlus"));
   }
   revaliderPartout(`/projet/${projetId}`, "layout");
   return { ok: true, fait: true, relecture };

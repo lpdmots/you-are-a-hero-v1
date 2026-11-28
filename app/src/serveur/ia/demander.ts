@@ -1,5 +1,8 @@
 import "server-only";
-import { PLAFONDS, TAILLES_DES_IMAGES, messageDuRefus, qualiteDeLImage, resteDEtoiles, type AideImage, type RefusIa, type ReglagesIa, type UsageDImage } from "@/domaine/aides-ia";
+import { PLAFONDS, TAILLES_DES_IMAGES, cleDuRefus, enEtoiles, qualiteDeLImage, type AideImage, type RefusIa, type ReglagesIa, type UsageDImage } from "@/domaine/aides-ia";
+import { languesOuvertes, lireLAdresse } from "@/langues/adresses";
+import type { Langue } from "@/langues/langues";
+import { traducteur } from "@/langues/serveur";
 import { clientService } from "../supabase";
 import type { DefinitionAide } from "./aide";
 import { appelerLeFournisseur, creerDesImages, jetonsDe, type RequeteImages } from "./fournisseurs";
@@ -26,9 +29,24 @@ export type ResultatIa<S> =
   | { ok: true; valeur: S; /** « Il vous reste 8 ✦. », ou rien */ reste: string | null }
   | { ok: false; refus: RefusIa; message: string };
 
-export type Demandeur = { id: string; reglagesIa: ReglagesIa };
+/** `langue` : celle de l'adulte (F16.1), où s'écrivent ses refus et son reste d'étoiles ; le français sans elle */
+export type Demandeur = { id: string; reglagesIa: ReglagesIa; langue?: Langue };
 
-const refus = <S>(r: RefusIa): ResultatIa<S> => ({ ok: false, refus: r, message: messageDuRefus(r) });
+/** Le refus d'une aide dans la langue de l'adulte (`metier.ia`), comme `messageDuRefus` le dit en français. */
+function messageDuRefusPour(adulte: Demandeur, r: RefusIa, sorte: "texte" | "image" = "texte"): string {
+  return traducteur(adulte.langue ?? "fr", "metier")(`ia.${cleDuRefus(r, sorte)}`);
+}
+
+const refus = <S>(adulte: Demandeur, r: RefusIa): ResultatIa<S> => ({ ok: false, refus: r, message: messageDuRefusPour(adulte, r) });
+
+/**
+ * « Connectez-vous de nouveau. », pour une adresse des aides appelée sans compte : la langue du domaine où
+ * l'on est (F16.2), faute de compte qui dise la sienne.
+ */
+export function messageDeReconnexion(requete: Request): string {
+  const hote = languesOuvertes() ? requete.headers.get("host") : null;
+  return traducteur(lireLAdresse(hote, "/").langue, "metier")("ia.reconnecter");
+}
 
 export type ModeSimule = "reponse" | "echec" | "delai" | "sans-cle";
 const MODES: Record<string, ModeSimule> = { "1": "reponse", echec: "echec", delai: "delai", "sans-cle": "sans-cle" };
@@ -98,15 +116,21 @@ async function commencer(adulte: string, aide: string, sorte: "texte" | "image",
   return r.refus ? { refus: r.refus === "etoiles" ? "etoiles" : "echec" } : { id: r.id };
 }
 
-/** Le solde après une demande, à dire s'il en reste peu (F14-AC07) ; rien pour le porteur. */
-async function resteApres(adulte: string): Promise<string | null> {
+/**
+ * Le solde après une demande, à dire s'il en reste peu (F14-AC07) ; rien pour le porteur. Les mêmes phrases
+ * que `resteDEtoiles`, dans la langue de l'adulte (`metier.ia`).
+ */
+async function resteApres(adulte: Demandeur): Promise<string | null> {
   const base = clientService();
   const [{ data: compte }, { data: reglages }] = await Promise.all([
-    base.from("enseignants").select("etoiles, createur").eq("id", adulte).single(),
+    base.from("enseignants").select("etoiles, createur").eq("id", adulte.id).single(),
     base.from("reglages_application").select("etoiles_peu").single(),
   ]);
   if (!compte || compte.createur) return null;
-  return resteDEtoiles(compte.etoiles as number, (reglages?.etoiles_peu as number | undefined) ?? 10);
+  const solde = compte.etoiles as number;
+  if (solde > ((reglages?.etoiles_peu as number | undefined) ?? 10)) return null;
+  const t = traducteur(adulte.langue ?? "fr", "metier");
+  return solde > 0 ? t("ia.reste", { etoiles: enEtoiles(solde) }) : t("ia.plusAucune");
 }
 
 /**
@@ -119,14 +143,14 @@ export async function demanderUneAide<E, S>(
   entree: E,
   options: { delaiMs?: number } = {},
 ): Promise<ResultatIa<S>> {
-  if (!adulte.reglagesIa.proposer) return refus("eteint");
+  if (!adulte.reglagesIa.proposer) return refus(adulte, "eteint");
   const modele = MODELE_DES_AIDES[def.aide];
-  if (!clePosee(MODELES[modele].fournisseur)) return refus("absentes");
+  if (!clePosee(MODELES[modele].fournisseur)) return refus(adulte, "absentes");
   const base = clientService();
   const delaiMs = options.delaiMs ?? PLAFONDS.secondes * 1000;
 
   const commence = await commencer(adulte.id, def.aide, "texte", 1, delaiMs);
-  if (commence.refus || !commence.id) return refus(commence.refus ?? "echec");
+  if (commence.refus || !commence.id) return refus(adulte, commence.refus ?? "echec");
 
   const arret = new AbortController();
   const minuterie = setTimeout(() => arret.abort(new Error("délai")), delaiMs);
@@ -155,8 +179,8 @@ export async function demanderUneAide<E, S>(
   });
   if (fin) console.error(`Journal des aides : ${fin.message}`);
 
-  if (issue !== "reussi" || valeur === null) return refus(issue === "delai" ? "delai" : "echec");
-  return { ok: true, valeur, reste: await resteApres(adulte.id) };
+  if (issue !== "reussi" || valeur === null) return refus(adulte, issue === "delai" ? "delai" : "echec");
+  return { ok: true, valeur, reste: await resteApres(adulte) };
 }
 
 export type ResultatImages =
@@ -183,7 +207,7 @@ export type DemandeDImages = {
 let derniereSimulee: { prompt: string; usage: UsageDImage; taille: string; qualite: "normale" | "haute"; nombre: number; references: number } | null = null;
 export const derniereCreationSimulee = () => derniereSimulee;
 
-const refusImage = (r: RefusIa): ResultatImages => ({ ok: false, refus: r, message: messageDuRefus(r, "image") });
+const refusImage = (adulte: Demandeur, r: RefusIa): ResultatImages => ({ ok: false, refus: r, message: messageDuRefusPour(adulte, r, "image") });
 const decoder = (b64: string) => new Uint8Array(Buffer.from(b64, "base64"));
 
 /**
@@ -193,15 +217,15 @@ const decoder = (b64: string) => new Uint8Array(Buffer.from(b64, "base64"));
  * du compte et l'usage (F10-AC37). Rien n'est gardé ici : la page propose, l'adulte garde.
  */
 export async function demanderDesImages(adulte: Demandeur, demande: DemandeDImages, options: { delaiMs?: number } = {}): Promise<ResultatImages> {
-  if (!adulte.reglagesIa.proposer) return refusImage("eteint");
-  if (!clePosee("openai")) return refusImage("absentes");
+  if (!adulte.reglagesIa.proposer) return refusImage(adulte, "eteint");
+  if (!clePosee("openai")) return refusImage(adulte, "absentes");
   const base = clientService();
   const nombre = demande.nombre ?? adulte.reglagesIa.imagesParCreation;
   const qualite = qualiteDeLImage(adulte.reglagesIa.qualite, demande.usage);
   const delaiMs = options.delaiMs ?? PLAFONDS.secondesImage * 1000;
 
   const commence = await commencer(adulte.id, demande.aide, "image", nombre, delaiMs);
-  if (commence.refus || !commence.id) return refusImage(commence.refus ?? "echec");
+  if (commence.refus || !commence.id) return refusImage(adulte, commence.refus ?? "echec");
 
   const arret = new AbortController();
   const minuterie = setTimeout(() => arret.abort(new Error("délai")), delaiMs);
@@ -239,8 +263,8 @@ export async function demanderDesImages(adulte: Demandeur, demande: DemandeDImag
   });
   if (fin) console.error(`Journal des aides : ${fin.message}`);
 
-  if (issue !== "reussi") return refusImage(issue === "delai" ? "delai" : "echec");
-  return { ok: true, images, qualite, reste: await resteApres(adulte.id) };
+  if (issue !== "reussi") return refusImage(adulte, issue === "delai" ? "delai" : "echec");
+  return { ok: true, images, qualite, reste: await resteApres(adulte) };
 }
 
 /**

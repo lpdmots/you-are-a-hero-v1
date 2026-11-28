@@ -8,6 +8,7 @@ import { Messages } from "@/composants/Messages";
 import { OffreDuPass } from "@/composants/OffreDuPass";
 import { MerciDeLaRecharge, PlusDEtoiles } from "@/composants/PlusDEtoiles";
 import { ProjetCourant } from "@/composants/ProjetCourant";
+import { TextesDesEcrans } from "@/composants/TextesDesEcrans";
 import { invitationALaVideoIa } from "@/domaine/tutos";
 import { aUtiliseUneAide, exigerEnseignant } from "@/serveur/adulte";
 import { projetDe, projetDeLaColonne } from "@/serveur/lectures";
@@ -16,7 +17,7 @@ import { projetDe, projetDeLaColonne } from "@/serveur/lectures";
  * Espace de l'adulte : une colonne de navigation à gauche, la même partie partout (F06.5, révisé le
  * 8 novembre 2026). Elle montre le dernier projet ouvert, que chaque page du projet tient à jour.
  */
-export default async function Espace({ children }: { children: ReactNode }) {
+export default async function Espace({ children, params }: { children: ReactNode; params: Promise<{ langue: string }> }) {
   const enseignant = await exigerEnseignant();
   const dernier = enseignant.dernierProjetId ? await projetDe(enseignant, enseignant.dernierProjetId) : null;
   const [colonne, magasin] = await Promise.all([dernier ? projetDeLaColonne(enseignant, dernier) : null, cookies()]);
@@ -26,25 +27,27 @@ export default async function Espace({ children }: { children: ReactNode }) {
   const compte = { createur: enseignant.createur, aidesProposees: enseignant.reglagesIa.proposer, aidesMasquees: enseignant.aidesMasquees, aUnProjet: !!colonne };
   const invitation = invitationALaVideoIa({ ...compte, aideUtilisee: false }) && !(await aUtiliseUneAide(enseignant));
   return (
-    <Messages>
-      <ProjetCourant depart={colonne}>
-        <AidesIa reglages={enseignant.reglagesIa}>
-          {/* Le micro de la dictée, dans les champs de l'adulte et sa copie (F07.4) */}
-          <DicteeDeLAdulte>
-            <EspaceAdulte nomAffiche={enseignant.nomAffiche} courriel={enseignant.courriel} etoiles={enseignant.etoiles} admin={enseignant.createur} repli={repli} invitationIa={invitation}>
-              {children}
-            </EspaceAdulte>
-          </DicteeDeLAdulte>
-          {/* Le dialogue d'une limite gratuite atteinte, ouvert d'où qu'on soit (F14-AC13, AC14) */}
-          <OffreDuPass />
-          {/* La recharge, quand une aide est refusée faute d'étoiles (F14-AC38) */}
-          <PlusDEtoiles />
-          {/* Le merci d'une recharge payée, sur la page d'où l'on a rechargé (F14-AC44) */}
-          <Suspense fallback={null}>
-            <MerciDeLaRecharge solde={enseignant.etoiles} />
-          </Suspense>
-        </AidesIa>
-      </ProjetCourant>
-    </Messages>
+    <TextesDesEcrans params={params}>
+      <Messages>
+        <ProjetCourant depart={colonne}>
+          <AidesIa reglages={enseignant.reglagesIa}>
+            {/* Le micro de la dictée, dans les champs de l'adulte et sa copie (F07.4) */}
+            <DicteeDeLAdulte>
+              <EspaceAdulte nomAffiche={enseignant.nomAffiche} courriel={enseignant.courriel} etoiles={enseignant.etoiles} admin={enseignant.createur} repli={repli} invitationIa={invitation}>
+                {children}
+              </EspaceAdulte>
+            </DicteeDeLAdulte>
+            {/* Le dialogue d'une limite gratuite atteinte, ouvert d'où qu'on soit (F14-AC13, AC14) */}
+            <OffreDuPass />
+            {/* La recharge, quand une aide est refusée faute d'étoiles (F14-AC38) */}
+            <PlusDEtoiles />
+            {/* Le merci d'une recharge payée, sur la page d'où l'on a rechargé (F14-AC44) */}
+            <Suspense fallback={null}>
+              <MerciDeLaRecharge solde={enseignant.etoiles} />
+            </Suspense>
+          </AidesIa>
+        </ProjetCourant>
+      </Messages>
+    </TextesDesEcrans>
   );
 }

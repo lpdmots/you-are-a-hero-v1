@@ -217,7 +217,13 @@ export const estEtapeLivre = (v: unknown): v is EtapeLivre => ETAPES_DU_LIVRE.so
 // ——— Une seule règle pour le PDF définitif et le partage (F11.2, 15 octobre 2026) ———
 
 /** Ce qui manque encore, étape par étape : chaque raison mène au temps où elle se traite. */
-export type RaisonDeRefus = { etape: EtapeLivre; texte: string };
+export type RaisonDeRefus = {
+  etape: EtapeLivre;
+  /** En français, tel que le PDF de travail et les tests le lisent */
+  texte: string;
+  /** Les morceaux de la raison, pour l'écrire dans la langue de l'écran (F16, lot 2) : `livre.raisons.<cle>` */
+  morceaux: { cle: "finir" | "corriger" | "convient" | "doute" | "imprimer"; n?: number }[];
+};
 
 export type Conditions = {
   pdf: { possible: boolean; raisons: RaisonDeRefus[] };
@@ -240,13 +246,14 @@ export function conditionsDuLivre(problemes: Probleme[], o: { aChoix: boolean; c
   const dans = (etape: "relire" | "chemins") => bloquants.filter((p) => (o.aChoix ? p.etape : "relire") === etape).length;
   const contenu: RaisonDeRefus[] = [];
   const relire = [finir ? `${finir} scène${finir > 1 ? "s" : ""} à finir` : "", dans("relire") ? `${dans("relire")} à corriger` : ""].filter(Boolean).join(", ");
-  if (relire) contenu.push({ etape: "relire", texte: relire });
-  if (o.aChoix && dans("chemins")) contenu.push({ etape: "chemins", texte: `${dans("chemins")} à corriger` });
+  const morceauxRelire: RaisonDeRefus["morceaux"] = [...(finir ? [{ cle: "finir" as const, n: finir }] : []), ...(dans("relire") ? [{ cle: "corriger" as const, n: dans("relire") }] : [])];
+  if (relire) contenu.push({ etape: "relire", texte: relire, morceaux: morceauxRelire });
+  if (o.aChoix && dans("chemins")) contenu.push({ etape: "chemins", texte: `${dans("chemins")} à corriger`, morceaux: [{ cle: "corriger", n: dans("chemins") }] });
   const pourLePdf = [...contenu];
-  if (!o.convient) pourLePdf.push({ etape: "page", texte: "« La mise en page me convient » reste à déclarer" });
-  else if (o.doute) pourLePdf.push({ etape: "page", texte: "L’ordre des passages est à confirmer" });
+  if (!o.convient) pourLePdf.push({ etape: "page", texte: "« La mise en page me convient » reste à déclarer", morceaux: [{ cle: "convient" }] });
+  else if (o.doute) pourLePdf.push({ etape: "page", texte: "L’ordre des passages est à confirmer", morceaux: [{ cle: "doute" }] });
   const pourLePartage = [...contenu];
-  if (!o.imprimerOuvert) pourLePartage.push({ etape: "sortie", texte: "« Imprimer et partager » n’est pas encore ouverte" });
+  if (!o.imprimerOuvert) pourLePartage.push({ etape: "sortie", texte: "« Imprimer et partager » n’est pas encore ouverte", morceaux: [{ cle: "imprimer" }] });
   return {
     pdf: { possible: pourLePdf.length === 0, raisons: pourLePdf },
     partage: { possible: pourLePartage.length === 0, raisons: pourLePartage },

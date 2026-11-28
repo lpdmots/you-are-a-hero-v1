@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { NoeudDeChemin } from "@/domaine/chemins";
 import { estChoix, type Choix, type Liaison } from "@/domaine/copie";
@@ -58,6 +59,7 @@ export function PanneauDeChoix({
   /** Juste avant d'enregistrer : le schéma retient la carte qui ne doit pas bouger */
   avant: () => void;
 }) {
+  const t = useTranslations("chemins");
   const id = useId();
   const e = useEnregistrement();
   const [lu, setLu] = useState<Lu | null>(null);
@@ -144,24 +146,24 @@ export function PanneauDeChoix({
       : undefined,
   });
 
-  const titre = scene.titre ?? "Scène sans titre";
+  const titre = scene.titre ?? t("sceneSansTitreMaj");
   return (
     <aside className="panneau-chemin panneau-choix" aria-labelledby={`${id}-nom`} aria-busy={enGeste || undefined}>
       <header className="panneau-chemin__tete">
-        <button ref={retour} type="button" className="btn btn--discret panneau-choix__retour" title="Revenir à la scène (Échap)" onClick={onRevenir}>
+        <button ref={retour} type="button" className="btn btn--discret panneau-choix__retour" title={t("choix.revenir")} onClick={onRevenir}>
           <Icone nom="fleche-g" />
           <span id={`${id}-nom`}>
-            <span className="vh">Revenir à la scène </span>
+            <span className="vh">{t("choix.revenirA")} </span>
             {titre}
           </span>
         </button>
         <p className={`enregistre${e.enCours ? " enregistre--attente" : ""}`} role="status">
           {e.enCours ? (
-            "Enregistrement…"
+            t("enregistrement")
           ) : e.enregistre ? (
             <>
               <Icone nom="coche" />
-              Enregistré
+              {t("enregistre")}
             </>
           ) : null}
         </p>
@@ -181,7 +183,7 @@ export function PanneauDeChoix({
           </p>
         ) : !bloc || !contexte ? (
           <p className="panneau-chemin__aucun" role="status">
-            {tarde ? "Ouverture du choix…" : null}
+            {tarde ? t("choix.ouverture") : null}
           </p>
         ) : (
           <Contexte value={contexte}>

@@ -1,23 +1,22 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { EntreeIllustree, PASSAGES } from "@/composants/EntreeIllustree";
 import { FormulaireOubli } from "../FormulaireEntree";
 
-export const metadata: Metadata = { title: "Mot de passe oublié" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("entree.oubli"))("titre") };
+}
 
 export default async function Oubli({ searchParams }: { searchParams: Promise<{ lien?: string }> }) {
-  const { lien } = await searchParams;
+  const [{ lien }, t] = await Promise.all([searchParams, getTranslations("entree.oubli")]);
   return (
     <EntreeIllustree
-      titre="Mot de passe oublié"
+      titre={t("titre")}
       numero={PASSAGES.oubli.vers}
       illustration="enseignant"
       retourAccueil
-      aide={
-        lien === "perime"
-          ? "Ce lien n’est plus valable. Demandez-en un nouveau, et ouvrez-le sur cet ordinateur."
-          : "Écrivez votre adresse : vous recevrez un lien pour choisir un nouveau mot de passe."
-      }
-      choix={[{ phrase: "Pour revenir à la connexion, rendez-vous au", ...PASSAGES.enseignant }]}
+      aide={lien === "perime" ? t("perime") : t("aide")}
+      choix={[{ phrase: t("versConnexion"), ...PASSAGES.enseignant }]}
     >
       <FormulaireOubli />
     </EntreeIllustree>

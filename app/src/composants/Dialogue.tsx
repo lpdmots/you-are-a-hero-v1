@@ -1,10 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
 /** Dialogue de confirmation : quelques faits, la décision, « Annuler ». */
 export function Dialogue({
-  titre, children, boutons, onFermer, fermer = "Annuler", className,
+  titre, children, boutons, onFermer, fermer, className,
 }: {
   titre: ReactNode;
   children: ReactNode;
@@ -16,6 +17,7 @@ export function Dialogue({
   /** Une forme à part, pour un dialogue qui le demande */
   className?: string;
 }) {
+  const t = useTranslations("composants");
   const id = useId();
   const ref = useRef<HTMLHeadingElement>(null);
 
@@ -44,7 +46,7 @@ export function Dialogue({
           {boutons}
           {fermer !== null ? (
             <button type="button" className="btn" onClick={onFermer}>
-              {fermer}
+              {fermer ?? t("annuler")}
             </button>
           ) : null}
         </p>

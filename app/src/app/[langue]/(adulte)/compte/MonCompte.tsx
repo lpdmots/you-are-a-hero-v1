@@ -1,8 +1,9 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useId, useState, useTransition, type ReactNode } from "react";
-import { enregistrerNomAffiche, reglerAidesIa, supprimerMonCompte } from "@/app/[langue]/(adulte)/actions-compte";
+import { useEffect, useId, useState, useTransition, type ReactNode } from "react";
+import { choisirLaLangue, choisirLePapier, enregistrerNomAffiche, reglerAidesIa, supprimerMonCompte } from "@/app/[langue]/(adulte)/actions-compte";
 import { acheterUneRecharge } from "@/app/[langue]/(adulte)/projet/actions-paiement";
 import { Bulle } from "@/composants/Bulle";
 import { Dialogue } from "@/composants/Dialogue";
@@ -10,9 +11,11 @@ import { Icone } from "@/composants/Icone";
 import { MessageAuChargement } from "@/composants/MessageAuChargement";
 import { VignettesDeTuto } from "@/composants/Tutos";
 import { Connexion } from "./Connexion";
-import { DEGRES, NOMS_DES_DEGRES, QUALITES, enEtoiles, type Degre, type ReglagesIa } from "@/domaine/aides-ia";
+import { DEGRES, QUALITES, enEtoiles, type Degre, type ReglagesIa } from "@/domaine/aides-ia";
+import { PAPIERS, papierDuNavigateur, type Papier } from "@/domaine/papier";
 import { EDITEUR } from "@/domaine/textes-publics";
 import { VIDEO_IA } from "@/domaine/tutos";
+import { LANGUES, NOMS_DES_LANGUES, type Langue } from "@/langues/langues";
 import styles from "./compte.module.css";
 
 type Props = {
@@ -31,13 +34,19 @@ type Props = {
   adresseEnAttente: string | null;
   /** Ce qu'on vient de faire ailleurs : une recharge payée, un lien de changement d'adresse ouvert */
   message?: string;
+  /** La langue du compte (F16-AC02) */
+  langue: Langue;
+  /** Le papier choisi (F16-AC17) ; null, celui que propose le navigateur */
+  papier: Papier | null;
 };
 
 /**
  * « Mon compte », en page : ce que lisent les élèves, les étoiles, les aides IA, puis, au pied, le
  * contact et la suppression. Chaque réglage s'enregistre aussitôt, et le dit au bout de sa ligne. Une ligne par réglage, son nom à gauche, sa commande à droite, l'aide dans un « i ».
  */
-export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge, porteur, motDePasse, adresseEnAttente, message }: Props) {
+export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge, porteur, motDePasse, adresseEnAttente, message, langue, papier }: Props) {
+  const t = useTranslations("compte");
+  const tm = useTranslations("metier");
   const id = useId();
   const routeur = useRouter();
   const [nom, setNom] = useState(nomAffiche ?? "");
@@ -57,6 +66,15 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
   const [supprimer, setSupprimer] = useState<string | null>(null);
   const [erreurSuppression, setErreurSuppression] = useState<string | null>(null);
   const [suppressionEnCours, lancerSuppression] = useTransition();
+  // Le papier que propose le navigateur, tant que l'adulte n'en a choisi aucun (F16-AC17) ; lu une fois la page ouverte
+  const [papierChoisi, setPapierChoisi] = useState<Papier | null>(papier);
+  const [papierPropose, setPapierPropose] = useState<Papier>("a4");
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- la langue du navigateur ne se lit qu'une fois la page ouverte
+    setPapierPropose(papierDuNavigateur(navigator.languages?.length ? navigator.languages : [navigator.language]));
+  }, []);
+  const papierMontre = papierChoisi ?? papierPropose;
+  const [langueChoisie, setLangueChoisie] = useState<Langue>(langue);
 
   const garder = (cle: string, envoi: () => Promise<void>) => {
     setEtat({ cle, sorte: "attente" });
@@ -83,17 +101,17 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
   const etatDe = (cle: string): ReactNode => (
     <span className={styles.etat} role="status">
       {etat?.cle !== cle ? null : etat.sorte === "attente" ? (
-        <span className={styles.attente}>Enregistrement…</span>
+        <span className={styles.attente}>{t("enregistrement")}</span>
       ) : etat.sorte === "fait" ? (
         <span className={styles.fait} key={etat.fois}>
           <Icone nom="coche" />
-          Enregistré
+          {t("enregistre")}
         </span>
       ) : (
         <span className={styles.echec}>
-          Pas enregistré ·{" "}
+          {t("pasEnregistre")}{" "}
           <button type="button" className="lien" onClick={etat.reprendre}>
-            Réessayer
+            {t("reessayer")}
           </button>
         </span>
       )}
@@ -117,15 +135,15 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
     <div className={`page ${styles.page}`}>
       {message ? <MessageAuChargement texte={message} /> : null}
       <header className={`page-tete ${styles.tete}`}>
-        <h1>Mon compte</h1>
+        <h1>{t("titre")}</h1>
       </header>
 
       <section className={styles.bloc} aria-labelledby={`${id}-eleves`}>
-        <h2 id={`${id}-eleves`}>Pour vos élèves</h2>
+        <h2 id={`${id}-eleves`}>{t("eleves.titre")}</h2>
         <div className={styles.lignes}>
           <div className={styles.ligne}>
             <label className={styles.nomReglage} htmlFor="compte-nom">
-              Nom affiché aux élèves
+              {t("eleves.nom")}
             </label>
             <div className={styles.commande}>
               <input
@@ -134,7 +152,7 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
                 type="text"
                 value={nom}
                 maxLength={60}
-                placeholder="Mme Laurent"
+                placeholder={t("eleves.exemple")}
                 autoComplete="off"
                 onChange={(e) => {
                   setNom(e.target.value);
@@ -147,11 +165,7 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
               />
               {etatDe("nom")}
               <p className={styles.apercu}>
-                {nom.trim() ? (
-                  <>Les élèves lisent : « Demande à {nom.trim()}. »</>
-                ) : (
-                  <>Sans nom, les élèves lisent : « Demande à ton enseignant(e). »</>
-                )}
+                {nom.trim() ? t("eleves.apercu", { nom: nom.trim() }) : t("eleves.sansNom")}
               </p>
             </div>
           </div>
@@ -162,16 +176,11 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
       {etoiles !== null ? (
         <section className={styles.bloc} aria-labelledby={`${id}-etoiles`}>
           <div className={styles.titre}>
-            <h2 id={`${id}-etoiles`}>Étoiles</h2>
-            <Bulle question="À quoi servent les étoiles ?">
-              Chaque demande à une aide IA use des étoiles, selon ce qu’elle coûte : une image en use plus qu’un texte. Si une aide échoue,
-              aucune étoile n’est retirée.
-            </Bulle>
+            <h2 id={`${id}-etoiles`}>{t("etoiles.titre")}</h2>
+            <Bulle question={t("etoiles.question")}>{t("etoiles.reponse")}</Bulle>
           </div>
           <div className={styles.solde}>
-            <p>
-              Il vous reste <strong>{enEtoiles(etoiles)}</strong> pour les aides.
-            </p>
+            <p>{t.rich("etoiles.reste", { solde: enEtoiles(etoiles), strong: (morceaux) => <strong>{morceaux}</strong> })}</p>
             {recharge ? (
               <button type="button" className="btn" onClick={recharger} disabled={rechargeEnCours} aria-busy={rechargeEnCours || undefined}>
                 {recharge}
@@ -189,11 +198,8 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
 
       <section className={styles.bloc} aria-labelledby={`${id}-ia`}>
         <div className={styles.titre}>
-          <h2 id={`${id}-ia`}>Aides IA</h2>
-          <Bulle question="Que se passe-t-il si on les éteint ?">
-            Plus aucun bouton d’IA ne s’affiche, dans aucun de vos projets. Tout le reste fonctionne comme avant. Cela sert si vous préférez
-            travailler sans IA, ou si vous projetez l’écran devant la classe sans vouloir que les élèves voient ces boutons.
-          </Bulle>
+          <h2 id={`${id}-ia`}>{t("ia.titre")}</h2>
+          <Bulle question={t("ia.question")}>{t("ia.reponse")}</Bulle>
           <span className={styles.interTitre}>
             {etatDe("proposer")}
             <label className="inter">
@@ -204,24 +210,21 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
                 onChange={(e) => reglerIa("proposer", { proposer: e.target.checked })}
               />
               <span className="inter__piste" aria-hidden="true" />
-              <span>Proposer les aides IA</span>
+              <span>{t("ia.proposer")}</span>
             </label>
           </span>
         </div>
-        {ia.proposer ? null : <p className={styles.note}>Aucune aide IA dans vos projets. Tout le reste fonctionne.</p>}
+        {ia.proposer ? null : <p className={styles.note}>{t("ia.aucune")}</p>}
         {etoiles === null ? videoIa : null}
 
         {ia.proposer ? (
           <>
-            <h3 className={styles.sousTitre}>Textes</h3>
+            <h3 className={styles.sousTitre}>{t("ia.textes")}</h3>
             <div className={styles.lignes}>
               <div className={styles.ligne}>
                 <span className={styles.nomReglage}>
-                  <label htmlFor={`${id}-degre`}>Degré de correction par défaut</label>
-                  <Bulle question="Peut-on changer de degré ?">
-                    Oui. Ce degré est proposé en premier quand vous demandez une correction, et vous pouvez en choisir un autre à chaque
-                    fois.
-                  </Bulle>
+                  <label htmlFor={`${id}-degre`}>{t("ia.degre")}</label>
+                  <Bulle question={t("ia.degreQuestion")}>{t("ia.degreReponse")}</Bulle>
                 </span>
                 <div className={styles.commande}>
                   <select
@@ -236,7 +239,7 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
                   >
                     {DEGRES.map((d) => (
                       <option key={d} value={d}>
-                        Degré {d} · {NOMS_DES_DEGRES[d]}
+                        {t("ia.degreOption", { degre: d, nom: tm(`degres.d${d}`) })}
                       </option>
                     ))}
                   </select>
@@ -245,15 +248,12 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
               </div>
             </div>
 
-            <h3 className={styles.sousTitre}>Images</h3>
+            <h3 className={styles.sousTitre}>{t("ia.images")}</h3>
             <div className={styles.lignes}>
               <div className={styles.ligne}>
                 <span className={styles.nomReglage}>
-                  <span id={`${id}-nombre`}>Images par création</span>
-                  <Bulle question="Une ou deux images ?">
-                    Avec « Deux », l’IA propose deux images à chaque demande, et vous gardez celle que vous préférez. Cela use deux fois
-                    plus d’étoiles.
-                  </Bulle>
+                  <span id={`${id}-nombre`}>{t("ia.nombre")}</span>
+                  <Bulle question={t("ia.nombreQuestion")}>{t("ia.nombreReponse")}</Bulle>
                 </span>
                 <div className={styles.commande}>
                   <div className="bascule" role="group" aria-labelledby={`${id}-nombre`}>
@@ -264,7 +264,7 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
                         aria-pressed={ia.imagesParCreation === n}
                         onClick={() => reglerIa("nombre", { imagesParCreation: n })}
                       >
-                        {n === 1 ? "Une" : "Deux"}
+                        {n === 1 ? t("ia.une") : t("ia.deux")}
                       </button>
                     ))}
                   </div>
@@ -274,17 +274,14 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
 
               <div className={styles.ligne}>
                 <span className={styles.nomReglage}>
-                  <span id={`${id}-qualite`}>Qualité des images</span>
-                  <Bulle question="Quelle qualité choisir ?">
-                    En « Automatique », une image en pleine page est créée en haute qualité, et les autres en qualité normale. Une image en
-                    haute qualité use environ quatre fois plus d’étoiles.
-                  </Bulle>
+                  <span id={`${id}-qualite`}>{t("ia.qualite")}</span>
+                  <Bulle question={t("ia.qualiteQuestion")}>{t("ia.qualiteReponse")}</Bulle>
                 </span>
                 <div className={styles.commande}>
                   <div className="bascule" role="group" aria-labelledby={`${id}-qualite`}>
                     {QUALITES.map((q) => (
                       <button key={q} type="button" aria-pressed={ia.qualite === q} onClick={() => reglerIa("qualite", { qualite: q })}>
-                        {q === "auto" ? "Automatique" : q === "normale" ? "Normale" : "Haute"}
+                        {q === "auto" ? t("ia.automatique") : q === "normale" ? t("ia.normale") : t("ia.haute")}
                       </button>
                     ))}
                   </div>
@@ -294,19 +291,15 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
 
               <div className={styles.ligne}>
                 <span className={styles.nomReglage}>
-                  <span>Image créée à l’ajout</span>
-                  <Bulle question="Que fait ce réglage ?">
-                    Quand vous ajoutez une partie ou un chapitre proposé par l’IA, une image est créée d’après son résumé. Elle use des
-                    étoiles. Si ce réglage est éteint, aucune image n’est créée : vous en choisissez une vous-même depuis « Choisir une
-                    image ».
-                  </Bulle>
+                  <span>{t("ia.ajout")}</span>
+                  <Bulle question={t("ia.ajoutQuestion")}>{t("ia.ajoutReponse")}</Bulle>
                 </span>
                 <div className={styles.commande}>
                   <label className="inter">
                     <input
                       type="checkbox"
                       role="switch"
-                      aria-label="Créer l’image des parties et chapitres ajoutés par l’IA"
+                      aria-label={t("ia.ajoutLibelle")}
                       checked={ia.imageALAjout}
                       onChange={(e) => reglerIa("ajout", { imageALAjout: e.target.checked })}
                     />
@@ -319,19 +312,15 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
               {/* La bibliothèque d'images (F10.1, 21 octobre 2026) : allumé par défaut, décision du porteur */}
               <div className={styles.ligne}>
                 <span className={styles.nomReglage}>
-                  <span>Bibliothèque d’images</span>
-                  <Bulle question="Que devient une image proposée ?">
-                    Une image créée par l’IA qui ne montre aucun personnage, un lieu ou un décor, peut rejoindre la bibliothèque d’images.
-                    Le créateur du site relit chaque image avant de la publier ; tout enseignant peut ensuite la choisir pour ses projets.
-                    Une image publiée y reste, même si vous supprimez votre compte.
-                  </Bulle>
+                  <span>{t("ia.bibliotheque")}</span>
+                  <Bulle question={t("ia.bibliothequeQuestion")}>{t("ia.bibliothequeReponse")}</Bulle>
                 </span>
                 <div className={styles.commande}>
                   <label className="inter">
                     <input
                       type="checkbox"
                       role="switch"
-                      aria-label="Proposer mes images sans personnage à la bibliothèque"
+                      aria-label={t("ia.bibliothequeLibelle")}
                       checked={ia.bibliotheque}
                       onChange={(e) => reglerIa("bibliotheque", { bibliotheque: e.target.checked })}
                     />
@@ -345,14 +334,77 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
         ) : null}
       </section>
 
+      {/* La langue et le papier (F16-AC02, AC17) : chacun s'enregistre aussitôt, comme le reste */}
+      <section className={styles.bloc} aria-labelledby={`${id}-affichage`}>
+        <h2 id={`${id}-affichage`}>{t("affichage.titre")}</h2>
+        <div className={styles.lignes}>
+          <div className={styles.ligne}>
+            <span className={styles.nomReglage}>
+              <label htmlFor={`${id}-langue`}>{t("affichage.langue")}</label>
+              <Bulle question={t("affichage.langueQuestion")}>{t("affichage.langueReponse")}</Bulle>
+            </span>
+            <div className={styles.commande}>
+              <select
+                id={`${id}-langue`}
+                className={`pchamp ${styles.champ}`}
+                value={langueChoisie}
+                onChange={(e) => {
+                  const choisie = e.target.value as Langue;
+                  setLangueChoisie(choisie);
+                  garder("langue", async () => {
+                    const r = await choisirLaLangue(choisie);
+                    if (!r.ok) throw new Error("langue");
+                  });
+                }}
+              >
+                {LANGUES.map((l) => (
+                  <option key={l} value={l} lang={l}>
+                    {NOMS_DES_LANGUES[l]}
+                  </option>
+                ))}
+              </select>
+              {/* Les écrans passent dans la nouvelle langue au rafraîchissement, « Enregistré » compris */}
+              {etatDe("langue")}
+            </div>
+          </div>
+          <div className={styles.ligne}>
+            <span className={styles.nomReglage}>
+              <span id={`${id}-papier`}>{t("affichage.papier")}</span>
+              <Bulle question={t("affichage.papierQuestion")}>{t("affichage.papierReponse")}</Bulle>
+            </span>
+            <div className={styles.commande}>
+              <div className="bascule" role="group" aria-labelledby={`${id}-papier`}>
+                {PAPIERS.map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    aria-pressed={papierMontre === p}
+                    onClick={() => {
+                      setPapierChoisi(p);
+                      garder("papier", async () => {
+                        const r = await choisirLePapier(p);
+                        if (!r.ok) throw new Error("papier");
+                      });
+                    }}
+                  >
+                    {t(`affichage.${p}`)}
+                  </button>
+                ))}
+              </div>
+              {etatDe("papier")}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <Connexion courriel={courriel} motDePasse={motDePasse} adresseEnAttente={adresseEnAttente} />
 
       <footer className={styles.pied}>
         {/* Le support : un courriel, sans délai promis (F14-AC36) */}
         <p>
-          Une question, une idée ?{" "}
+          {t("pied.question")}{" "}
           <a className="lien" href={`mailto:${EDITEUR.contact}`}>
-            Écrire au créateur
+            {t("pied.ecrire")}
           </a>
         </p>
         {porteur ? null : (
@@ -364,14 +416,14 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
               setErreurSuppression(null);
             }}
           >
-            Supprimer mon compte
+            {t("pied.supprimer")}
           </button>
         )}
       </footer>
 
       {supprimer !== null ? (
         <Dialogue
-          titre="Supprimer votre compte ?"
+          titre={t("suppression.titre")}
           onFermer={() => setSupprimer(null)}
           boutons={
             <button
@@ -386,17 +438,17 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
                 })
               }
             >
-              Supprimer mon compte
+              {t("suppression.bouton")}
             </button>
           }
         >
           <ul className="dialogue__faits">
-            <li>Vos projets, vos classes et leurs élèves, vos images et vos livres partagés sont effacés aussitôt, sans retour.</li>
-            <li>Les liens de lecture de vos livres ne mènent plus à rien.</li>
-            {etoiles !== null && etoiles > 0 ? <li>Vos {enEtoiles(etoiles)} restantes sont perdues.</li> : null}
+            <li>{t("suppression.efface")}</li>
+            <li>{t("suppression.liens")}</li>
+            {etoiles !== null && etoiles > 0 ? <li>{t("suppression.perdues", { solde: enEtoiles(etoiles) })}</li> : null}
           </ul>
           <label className="champ champ--plein">
-            <span>Pour confirmer, écrivez votre adresse</span>
+            <span>{t("suppression.confirmer")}</span>
             <input type="email" value={supprimer} autoComplete="off" onChange={(e) => setSupprimer(e.target.value)} />
           </label>
           {erreurSuppression ? (

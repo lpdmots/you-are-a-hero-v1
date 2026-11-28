@@ -1,6 +1,12 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import { useTranslations } from "next-intl";
+
+function Ouverture() {
+  const t = useTranslations("lecture.commun");
+  return <p className="lecture__attente">{t("ouverture")}</p>;
+}
 
 /**
  * La lecture ne se dessine que dans le navigateur : elle reprend, au retour d'une scène, ce que
@@ -8,5 +14,5 @@ import dynamic from "next/dynamic";
  */
 export const LectureClient = dynamic(() => import("./Lecture"), {
   ssr: false,
-  loading: () => <p className="lecture__attente">Ouverture de la lecture…</p>,
+  loading: () => <Ouverture />,
 });

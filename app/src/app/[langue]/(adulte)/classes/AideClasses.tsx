@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { EcranAide } from "@/composants/EcranAide";
 import { tutosDeLEcran } from "@/domaine/tutos";
@@ -7,10 +8,11 @@ import { reglerAide } from "../actions-compte";
 
 /** L'aide de « Mes classes », rouverte par « Aide » depuis la liste comme depuis une classe. */
 export function AideClasses({ dejaVue, masquee, onCommencer }: { dejaVue: boolean; masquee: boolean; onCommencer: () => void }) {
+  const t = useTranslations("classes");
   const [, lancer] = useTransition();
   return (
     <EcranAide
-      titre="Mes classes"
+      titre={t("titre")}
       tutos={tutosDeLEcran("classes")}
       dejaVue={dejaVue}
       masquee={masquee}
@@ -22,45 +24,21 @@ export function AideClasses({ dejaVue, masquee, onCommencer }: { dejaVue: boolea
       onMasquer={(m) => lancer(() => reglerAide("classes", m))}
       questions={[
         {
-          question: "Que fait-on ici ?",
+          question: t("aideQuestion"),
           reponse: (
             <>
-              <p>On inscrit ses élèves et on leur donne de quoi se connecter.</p>
+              <p>{t("aide.ici")}</p>
               <ul className="aide-etape__taches">
-                <li>Inscrire les élèves de la classe</li>
-                <li>Imprimer leurs étiquettes, avec leur code</li>
-                <li>Régler les horaires, si on le souhaite</li>
+                <li>{t("aide.inscrire")}</li>
+                <li>{t("aide.etiquettes")}</li>
+                <li>{t("aide.horaires")}</li>
               </ul>
             </>
           ),
         },
-        {
-          question: "Comment un élève se connecte-t-il ?",
-          reponse: (
-            <p>
-              Sur l’ordinateur, on ouvre la classe avec son identifiant et son mot de passe. L’élève clique sur son prénom,
-              puis tape son code à quatre chiffres.
-            </p>
-          ),
-        },
-        {
-          question: "Un élève a oublié son code ?",
-          reponse: (
-            <p>
-              Ouvrez la classe et cliquez sur son prénom : son code s’affiche. Vous pouvez le changer et réimprimer son
-              étiquette.
-            </p>
-          ),
-        },
-        {
-          question: "Et l’année prochaine ?",
-          reponse: (
-            <p>
-              Vous terminez l’année de cette classe, puis vous en créez une nouvelle. Les élèves que vous gardez se
-              réinscrivent d’une coche, avec le même code.
-            </p>
-          ),
-        },
+        { question: t("aide.connexion"), reponse: <p>{t("aide.connexionReponse")}</p> },
+        { question: t("aide.oubli"), reponse: <p>{t("aide.oubliReponse")}</p> },
+        { question: t("aide.annee"), reponse: <p>{t("aide.anneeReponse")}</p> },
       ]}
     />
   );

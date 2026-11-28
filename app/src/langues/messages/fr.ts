@@ -1,3 +1,24 @@
+import { metier } from "./fr/metier";
+import { composants } from "./fr/composants";
+import { compte } from "./fr/compte";
+import { colonne } from "./fr/colonne";
+import { etoiles } from "./fr/etoiles";
+import { entree } from "./fr/entree";
+import { projets } from "./fr/projets";
+import { projet } from "./fr/projet";
+import { copie } from "./fr/copie";
+import { blocs } from "./fr/blocs";
+import { images } from "./fr/images";
+import { chemins } from "./fr/chemins";
+import { scene } from "./fr/scene";
+import { livre } from "./fr/livre";
+import { partage } from "./fr/partage";
+import { lecture } from "./fr/lecture";
+import { plan } from "./fr/plan";
+import { preparation } from "./fr/preparation";
+import { suivi } from "./fr/suivi";
+import { fiches } from "./fr/fiches";
+import { classes } from "./fr/classes";
 /**
  * Les textes de l'outil en français, langue source (F16.3). Chaque texte s'écrit ici d'abord, puis dans
  * `en.ts`, `de.ts`, `es.ts` et `it.ts`, qui ont le même type : un texte sans ses quatre traductions ne
@@ -100,6 +121,28 @@ export const fr = {
     numero_entre_1_et_9999: "Écrivez un numéro entre 1 et 9999.",
     element_inconnu: "Élément inconnu.",
   },
+  // Les écrans de l'adulte (lot 2 du plan, 28 novembre 2026), un fichier par espace dans ./fr/
+  metier,
+  composants,
+  compte,
+  colonne,
+  etoiles,
+  entree,
+  projets,
+  projet,
+  copie,
+  blocs,
+  images,
+  chemins,
+  scene,
+  livre,
+  partage,
+  lecture,
+  plan,
+  preparation,
+  suivi,
+  fiches,
+  classes,
 };
 
 /** Le type commun aux cinq langues : les mêmes clés, des textes. */

@@ -1,4 +1,4 @@
-import { phraseDe, type Gravite, type Probleme, type Sorte } from "@/domaine/controles";
+import { codeDePhrase, phraseDe, type Gravite, type PhraseCodee, type Probleme, type Sorte } from "@/domaine/controles";
 import type { EtatChemins, EtatRelire, MarqueEtape, TacheChemins, TacheRelire } from "@/domaine/livre";
 import { chapitresDe, referenceScene, type Plan } from "@/domaine/recit";
 
@@ -14,9 +14,12 @@ export type PointAffiche = {
   /** La scène désignée : « S029 », et son titre */
   ref: string | null;
   titre: string | null;
-  quoi: string;
+  /** Une page de présentation, qui n'a pas de scène : son nom se dit dans la langue de l'écran (`livre.pages`) */
+  page?: PageDuLivre;
+  /** La phrase courte, en clé du catalogue (`livre.points`) : l'écran la met en mots dans sa langue */
+  quoi: PhraseCodee;
   /** « Et 32 scènes qui n'ont pas d'autre accès. » */
-  suite?: string;
+  suite?: PhraseCodee;
   /** La page de la scène, avec « Retour au Livre » ; sur un choix, ce choix désigné, son panneau ouvert */
   ouvrir?: string;
   /** La scène, ouverte à côté de l'aperçu (F11-AC85), et le choix à y désigner */
@@ -28,10 +31,25 @@ export type PointAffiche = {
   fin?: string;
   /** « C'est voulu » : un avertissement ; « Garder ainsi » pour une image peu définie (F11.6) */
   accepter: boolean;
-  accepterLibelle?: string;
-  /** Un lien propre au point : choisir le départ, composer la feuille d'aventure */
-  lien?: { href: string; texte: string };
+  garderAinsi?: boolean;
+  /** Un lien propre au point : choisir le départ, composer la feuille d'aventure ; son texte en clé (`livre.livre`) */
+  lien?: { href: string; texte: "choisirDepart" | "ouvrirPages" | "composerFeuille" };
 };
+
+/** Les pages de présentation, par la clé de leur nom (`livre.pages`) */
+export type PageDuLivre = "titre" | "auteurs" | "commentLire" | "feuille" | "fin";
+
+/** Le nom que les contrôles donnent à une page de présentation (`imagesDesPages`), et sa clé */
+const PAGE_PAR_NOM: Record<string, PageDuLivre> = {
+  "Page de titre": "titre",
+  "Page des auteurs": "auteurs",
+  "Comment lire ce livre": "commentLire",
+  "Feuille d’aventure": "feuille",
+  "Page de fin": "fin",
+};
+
+/** Mettre en mots un texte du catalogue `livre` : le `t` de `useTranslations("livre")`, ou de `getTranslations("livre")`. */
+export type TraduireLivre = (cle: string, valeurs?: Record<string, string | number>) => string;
 
 export type TacheAffichee = { id: TacheChemins; nom: string; points: PointAffiche[]; acceptes: PointAffiche[]; avert: boolean; attente: boolean; faite: boolean };
 
@@ -49,7 +67,7 @@ export function afficherPoint(p: Probleme, plan: Plan, projetId: string): PointA
   const ou = new Map(chapitresDe(plan).flatMap((c) => c.scenes.map((s) => [s.id, { scene: s, chapitre: c }] as const)));
   const sceneId = "sceneId" in p ? p.sceneId : null;
   const lu = sceneId ? ou.get(sceneId) : undefined;
-  const phrase = phraseDe(p);
+  const phrase = codeDePhrase(p);
   const surUnChoix = p.sorte === "sans-destination" || p.sorte === "supprimee" || p.sorte === "exclue";
   const point: PointAffiche = {
     cle: p.cle, sorte: p.sorte, gravite: p.gravite,
@@ -66,14 +84,15 @@ export function afficherPoint(p: Probleme, plan: Plan, projetId: string): PointA
     point.chemins = `/projet/${projetId}/chapitre/${lu.chapitre.id}?vue=chemins&scene=${lu.scene.id}&de=livre`;
   }
   if (p.sorte === "impasse") point.fin = p.sceneId;
-  if (p.sorte === "depart" && !lu) point.lien = { href: `/projet/${projetId}/plan`, texte: "Choisir le départ" };
-  if (p.sorte === "image-floue") point.accepterLibelle = "Garder ainsi";
+  if (p.sorte === "depart" && !lu) point.lien = { href: `/projet/${projetId}/plan`, texte: "choisirDepart" };
+  if (p.sorte === "image-floue") point.garderAinsi = true;
   // Une image d'une page de présentation se règle dans « Mettre en page »
   if ((p.sorte === "image-manquante" || p.sorte === "image-floue") && p.pageDuLivre) {
     point.titre = p.pageDuLivre;
-    point.lien = { href: `/projet/${projetId}/livre?etape=page`, texte: "Ouvrir les pages de début et de fin" };
+    if (PAGE_PAR_NOM[p.pageDuLivre]) point.page = PAGE_PAR_NOM[p.pageDuLivre];
+    point.lien = { href: `/projet/${projetId}/livre?etape=page`, texte: "ouvrirPages" };
   }
-  if (p.sorte === "jeu-sans-feuille") point.lien = { href: `/projet/${projetId}/preparation`, texte: "Composer la feuille d’aventure" };
+  if (p.sorte === "jeu-sans-feuille") point.lien = { href: `/projet/${projetId}/preparation`, texte: "composerFeuille" };
   return point;
 }
 
@@ -111,10 +130,16 @@ export function afficherRelire(etat: EtatRelire, plan: Plan, projetId: string): 
  * Un point rappelé avant le PDF définitif ou le partage (F11.2, F12.1) : « n° 4 · S004 · Image
  * peu définie. » pour une scène ; « Page de titre · Image peu définie. » pour une page de
  * présentation, qui n'a pas de scène ; la phrase seule pour ce qui porte sur tout le livre.
+ * Avec `t` (le catalogue `livre` de la page), le rappel se dit dans la langue de l'écran ; sans lui, en
+ * français.
  */
-export function rappelDe(p: Probleme, noms: Readonly<Record<string, string>>): string {
+export function rappelDe(p: Probleme, noms: Readonly<Record<string, string>>, t?: TraduireLivre): string {
   const sceneId = "sceneId" in p ? (p.sceneId as string | null) : null;
   const page = (p.sorte === "image-manquante" || p.sorte === "image-floue") && p.pageDuLivre ? p.pageDuLivre : null;
-  const ou = sceneId && noms[sceneId] ? noms[sceneId] : page;
-  return `${ou ? `${ou} · ` : ""}${phraseDe(p).quoi}`;
+  const nomDeLaPage = page && t && PAGE_PAR_NOM[page] ? t(`pages.${PAGE_PAR_NOM[page]}`) : page;
+  const ou = sceneId && noms[sceneId] ? noms[sceneId] : nomDeLaPage;
+  return `${ou ? `${ou} · ` : ""}${t ? enMots(t, codeDePhrase(p).quoi) : phraseDe(p).quoi}`;
 }
+
+/** Une phrase d'un point, dans la langue de `t`. */
+export const enMots = (t: TraduireLivre, phrase: PhraseCodee): string => t(`points.${phrase.cle}`, phrase.valeurs);

@@ -99,6 +99,21 @@ export const texteDuLibelle = (l: { libelle: string; cache: boolean }): string =
 export const texteDeLEtiquette = (e: Element): string => (e.sorte === "entree" ? `depuis ${e.chapitre}` : "");
 
 /**
+ * Les mots de l'outil sur le schéma, dans la langue de l'écran (F16, lot 2) : la phrase d'un onglet, l'étiquette
+ * d'un chemin venu d'ailleurs, la note sous un onglet. L'écran les tire de son catalogue ; à défaut, le français,
+ * celui des fonctions ci-dessus et des tests. Mesurés tels qu'ils s'affichent : la disposition suit leur longueur.
+ */
+export type MotsDuSchema = {
+  libelle: (l: { libelle: string; cache: boolean }) => string;
+  etiquette: (e: Element) => string;
+  note: (sorte: SorteDOnglet, l: LienDeChemin, titreDe: (scene: string) => string) => string | null;
+  /** La note d'un retour vers une scène sans titre ; `titreVide` : le titre d'une carte sans titre */
+  sansTitre: string;
+  titreVide: string;
+};
+const MOTS_FRANCAIS: MotsDuSchema = { libelle: texteDuLibelle, etiquette: texteDeLEtiquette, note: noteDeLOnglet, sansTitre: "scène sans titre", titreVide: "sans titre" };
+
+/**
  * Le nombre de lignes que prend un texte dans une largeur, coupé aux espaces comme le navigateur le
  * coupe ; un mot plus long que la ligne se coupe où il faut. Une espace insécable ne coupe pas.
  */
@@ -198,7 +213,7 @@ function tracerLeRetour(depart: Point, de: Place, vers: Place, titre: number): P
   return [depart, { x: depart.x, y: depart.y + RETOUR.bas }, { x: couloir, y: depart.y + RETOUR.bas }, { x: couloir, y: milieu }, { x: entree, y: milieu }];
 }
 
-export function disposer(chemins: Chemins, marques: Map<string, Marque[]>, mesurer: Mesure = estimer): Disposition {
+export function disposer(chemins: Chemins, marques: Map<string, Marque[]>, mesurer: Mesure = estimer, mots: MotsDuSchema = MOTS_FRANCAIS): Disposition {
   const { noeuds, liens, entrees } = chemins;
   const scenes = new Set(noeuds.map((n) => n.id));
   const aPoser: Aposer[] = [];
@@ -207,12 +222,12 @@ export function disposer(chemins: Chemins, marques: Map<string, Marque[]>, mesur
     aPoser.push({ element, l, h });
     poses.add(element.id);
   };
-  const etiquette = (e: Element) => poser(e, Math.min(ETIQUETTE.max, Math.ceil(mesurer(texteDeLEtiquette(e), "etiquette")) + 48), ETIQUETTE.h);
+  const etiquette = (e: Element) => poser(e, Math.min(ETIQUETTE.max, Math.ceil(mesurer(mots.etiquette(e), "etiquette")) + 48), ETIQUETTE.h);
 
   // ——— Les onglets de chaque scène : un par choix, d'abord dans l'ordre du texte. Seul, il prend la largeur de la
   // carte ; à plusieurs, la carte s'élargit d'un onglet par choix, sur un seul rang ———
   const retours = retoursEnArriere(noeuds, liens);
-  const titres = new Map(noeuds.map((n) => [n.id, n.titre ?? "scène sans titre"]));
+  const titres = new Map(noeuds.map((n) => [n.id, n.titre ?? mots.sansTitre]));
   // Les destinations d'un même choix se suivent dans le texte : elles partagent son onglet
   const choixDe = new Map<string, LienDeChemin[][]>();
   for (const l of liens) {
@@ -231,11 +246,11 @@ export function disposer(chemins: Chemins, marques: Map<string, Marque[]>, mesur
       const lien = groupe[0];
       // La mesure d'une phrase est juste à peu de chose près : un rien de marge évite la ligne de trop qu'on n'aurait pas prévue
       const utile = (l - 2 * ONGLET.cote - (lien.cache ? ONGLET.signe : 0)) / 1.04;
-      const lignes = lignesDe(texteDuLibelle(lien), utile, (t) => mesurer(t, "onglet"));
+      const lignes = lignesDe(mots.libelle(lien), utile, (t) => mesurer(t, "onglet"));
       const destinations = groupe.map((d) => {
         const sorte = sorteDOnglet(d, scenes, retours);
         // La note tient sur deux lignes au plus : « retour à » et le titre de la scène, qui se reconnaît à sa fin
-        const texte = noteDeLOnglet(sorte, d, (s) => titres.get(s) ?? "scène sans titre");
+        const texte = mots.note(sorte, d, (s) => titres.get(s) ?? mots.sansTitre);
         const lignesDeNote = texte === null ? 0 : lignesDe(texte, (l - 2 * ONGLET.cote - ONGLET.signe) / 1.04, (t) => mesurer(t, "etiquette"));
         return { lien: d, sorte, note: Math.min(ONGLET.lignesDeNote, lignesDeNote), noteCoupee: lignesDeNote > ONGLET.lignesDeNote };
       });
@@ -261,7 +276,7 @@ export function disposer(chemins: Chemins, marques: Map<string, Marque[]>, mesur
     const tete = n.depart || m.includes("rien-n-y-mene") ? CARTE.bande : 0;
     const bas = (n.fin ? CARTE.bande : 0) + (pied ? pied.h : m.includes("sans-suite") ? CARTE.bande : 0);
     const l = Math.max(CARTE.l, (pied?.onglets.length ?? 0) > 1 ? pied!.onglets.length * ONGLET.l : 0);
-    const lignes = Math.min(2, lignesDe(n.titre ?? "sans titre", (l - CARTE.margesDuTitre) / 1.04, (t) => mesurer(t, "titre")));
+    const lignes = Math.min(2, lignesDe(n.titre ?? mots.titreVide, (l - CARTE.margesDuTitre) / 1.04, (t) => mesurer(t, "titre")));
     milieuxDuTitre.set(n.id, tete + CARTE.hautDuTitre + (lignes * CARTE.ligneDeTitre) / 2);
     poser({ sorte: "scene", id: n.id, marques: m }, l, teteDeCarte(lignes) + tete + bas);
   }

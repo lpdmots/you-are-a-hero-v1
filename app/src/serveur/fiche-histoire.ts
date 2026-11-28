@@ -1,6 +1,7 @@
 import "server-only";
 import { casesMasquees, composerLaFiche, type CaseDeFiche, type FicheDeLHistoire } from "@/domaine/fiche-histoire";
 import type { Organisation } from "@/domaine/projets";
+import { traducteur } from "@/langues/serveur";
 import type { Enseignant } from "./adulte";
 import { projetDe } from "./lectures";
 import { estUuid, planDe, preparationDe } from "./recit";
@@ -19,6 +20,8 @@ export async function ficheDuProjet(
     preparationDe(e, projet.id), planDe(e, projet.id), e.supabase.from("projets").select("fiche_masquee").eq("id", projet.id).maybeSingle(),
   ]);
   if (!preparation) return null;
+  // Les titres des rubriques dans la langue de l'adulte (F16, lot 2) ; ce qu'il a écrit ne se traduit pas
+  const t = traducteur(e.langue, "preparation");
   return {
     organisation: projet.organisation,
     // Les rubriques décochées sous « Réglages », gardées avec le projet (19 novembre 2026)
@@ -27,14 +30,16 @@ export async function ficheDuProjet(
       { titre: projet.titre, organisation: projet.organisation, recit: projet.recit, consigneEcriture: projet.consigneEcriture },
       preparation,
       plan.parties,
+      (cle, valeurs) => t(`fiche.rubriques.${cle}` as never, valeurs as never),
     ),
   };
 }
 
 /** Garde les rubriques décochées de la fiche avec le projet ; un projet qui n'est pas le sien n'est pas touché. */
 export async function garderLesRubriques(e: Enseignant, projetId: string, masquees: unknown): Promise<{ ok: true } | { ok: false; erreur: string }> {
-  if (!estUuid(projetId)) return { ok: false, erreur: "Projet inconnu." };
+  const t = traducteur(e.langue, "preparation");
+  if (!estUuid(projetId)) return { ok: false, erreur: t("erreurs.projet") };
   const { data, error } = await e.supabase.from("projets").update({ fiche_masquee: casesMasquees(masquees) }).eq("id", projetId).select("id");
-  if (error || !data?.length) return { ok: false, erreur: "Ce réglage n’a pas pu être gardé. Réessayez." };
+  if (error || !data?.length) return { ok: false, erreur: t("erreurs.reglageNonGarde") };
   return { ok: true };
 }

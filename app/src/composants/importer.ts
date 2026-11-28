@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { enregistrerImage, preparerImport } from "@/app/[langue]/(adulte)/projet/actions-images";
 
 /**
@@ -6,6 +7,18 @@ import { enregistrerImage, preparerImport } from "@/app/[langue]/(adulte)/projet
  */
 
 export const REFUS_IMPORT = "Cette image n’a pas pu être importée. Choisissez un fichier JPEG, PNG ou WebP de moins de 20 Mo.";
+
+/**
+ * Les messages de l'import et des images créées, dans la langue de l'écran (F16, lot 2) : à passer à `deposer`,
+ * `garderLaProposition` et `demanderAuxImages`, qui gardent leur français quand on ne leur donne rien.
+ */
+export type TextesDesImages = { refus: string; pasArrivee: string; pasGardee: string; pasDImage: string; pasDeReponse: string };
+
+export function useTextesDesImages(): TextesDesImages {
+  const t = useTranslations("images.importer");
+  const tm = useTranslations("metier.ia");
+  return { refus: t("refus"), pasArrivee: t("pasArrivee"), pasGardee: t("pasGardee"), pasDImage: tm("pasDImage"), pasDeReponse: tm("pasDeReponse") };
+}
 const FORMATS = ["image/jpeg", "image/png", "image/webp"];
 const POIDS_MAX = 20 * 1024 * 1024;
 /** Plus grand côté gardé : de quoi imprimer en pleine page dans le format du livre (F10, 3 octobre 2026). */
@@ -92,10 +105,10 @@ const envoyer = async (adresse: string, contenu: Blob): Promise<boolean> => {
 };
 
 /** Dépose l'image réduite dans le projet et rend son identifiant. */
-export async function deposer(projetId: string, reduite: ImageReduite): Promise<{ ok: true; id: string } | { ok: false; erreur: string }> {
+export async function deposer(projetId: string, reduite: ImageReduite, textes?: Pick<TextesDesImages, "pasArrivee">): Promise<{ ok: true; id: string } | { ok: false; erreur: string }> {
   const depot = await preparerImport(projetId);
   if (!depot.ok) return depot;
   const [image, vignette] = await Promise.all([envoyer(depot.depot, reduite.image), envoyer(depot.depotVignette, reduite.vignette)]);
-  if (!image || !vignette) return { ok: false, erreur: "L’image n’est pas arrivée. Vérifiez la connexion et réessayez." };
+  if (!image || !vignette) return { ok: false, erreur: textes?.pasArrivee ?? "L’image n’est pas arrivée. Vérifiez la connexion et réessayez." };
   return enregistrerImage(projetId, depot.id);
 }

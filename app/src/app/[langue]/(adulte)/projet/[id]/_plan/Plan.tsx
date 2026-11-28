@@ -8,6 +8,7 @@ import {
 import { arrayMove, rectSortingStrategy, SortableContext, useSortable, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BoutonDouble } from "@/composants/BoutonDouble";
 import { ChoisirImage, type ChoixImage } from "@/composants/ChoisirImage";
@@ -21,13 +22,12 @@ import { AttenteDImage, useImagesALAjout } from "@/composants/ImagesALAjout";
 import { Menu } from "@/composants/Menu";
 import { useEnregistrement } from "@/composants/Enregistrement";
 import { useMessage } from "@/composants/Messages";
-import { annonces, CONSIGNES_CLAVIER, Prise, useCapteurs } from "@/composants/Tirer";
+import { Prise, useAnnoncesDuTirer, useCapteurs } from "@/composants/Tirer";
 import {
-  aCompleter, chercherScenes, compteScenes, couleurDeChapitre, departDe, ecritParLEnseignant, libelleManque, referenceScene, sansEleve, scenesDe,
+  aCompleter, chercherScenes, couleurDeChapitre, departDe, ecritParLEnseignant, entreGuillemets, nomSceneDans, referenceScene, sansEleve, scenesDe,
   type Chapitre, type ElevePlan, type Manque, type Partie, type Plan as PlanDuRecit, type Supprime,
 } from "@/domaine/recit";
-import { raisonDuReperage } from "@/domaine/illustration";
-import { pluriel } from "@/domaine/texte";
+import { cleDeLaRaisonDuReperage } from "@/domaine/illustration";
 import {
   choisirRepere, creerChapitre, creerPartie, designerDepart, exclureDuLivre, placerChapitre, placerPartie, restaurer, supprimer, supprimerPourDeBon, viderLaCorbeille,
 } from "../../actions-recit";
@@ -84,10 +84,25 @@ export function Plan({
   /** L'orientation de « Grandes étapes » : celle des idées de parties, dans les deux vues (F13.5) */
   orientation: string;
 }) {
+  const t = useTranslations("plan.plan");
+  const tc = useTranslations("plan.commun");
+  const ti = useTranslations("images.choisir");
+  const tr = useTranslations("images.reperage");
+  /** Pourquoi l'image ne se crée pas encore (pas de résumé), dans la langue de l'écran (`raisonDuReperage`) */
+  const raisonDuReperageDite = (element: Parameters<typeof cleDeLaRaisonDuReperage>[0]) => {
+    const cle = cleDeLaRaisonDuReperage(element);
+    return cle ? tr(cle) : null;
+  };
+  const tq = useTranslations("plan.qui");
+  const langue = useLocale();
   const dire = useMessage();
+  /** « 2 chapitres sans scène », « pas de départ du livre » : ce qui manque au plan (`libelleManque`, dans la langue de l'écran) */
+  const libelleDuManque = (m: Manque): string =>
+    m.sorte === "sans-depart" ? t("manques.sansDepart") : t(`manques.${m.sorte === "sans-scene" ? "sansScene" : m.sorte === "sans-eleve" ? "sansEleve" : "elevesSansChapitre"}`, { n: m.nombre });
   const imagesALAjout = useImagesALAjout();
   const suppression = useConfirmerSuppression({ plan, eleves });
   const capteurs = useCapteurs();
+  const tirer = useAnnoncesDuTirer();
   const [aide, setAide] = useState(!aideMasquee && !aideVue);
   const [vue, setVue] = useState(aideVue);
   const [ouvert, setOuvert] = useState<Ouvert>(null);
@@ -143,8 +158,8 @@ export function Plan({
 
   const nomDe = (id: string | number): string => {
     const cle = cleDe(id);
-    if (sorteDe(id) === "p" || sorteDe(id) === "z") return `la partie ${parties.find((p) => p.id === cle)?.titre ?? ""}`;
-    return `le chapitre ${chapitres.find((c) => c.id === cle)?.titre ?? ""}`;
+    if (sorteDe(id) === "p" || sorteDe(id) === "z") return tc("nomPartie", { titre: parties.find((p) => p.id === cle)?.titre ?? "" });
+    return tc("nomChapitre", { titre: chapitres.find((c) => c.id === cle)?.titre ?? "" });
   };
 
   const lancer = async (cle: string, suite: () => Promise<void>) => {
@@ -180,7 +195,7 @@ export function Plan({
     // Son image, créée d'office d'après le résumé, remplacera le visuel par défaut (F10.1)
     imagesALAjout("chapitre", [fait.id]);
     dire({
-      texte: `« ${c.titre} » est ajouté à la fin de « ${partie.titre} ».`,
+      texte: t("chapitreAjoute", { titre: c.titre, nomPartie: partie.titre }),
       // Le chapitre va à la corbeille, et sa proposition retourne dans la série
       annuler: () => {
         void supprimer("chapitre", fait.id);
@@ -197,41 +212,36 @@ export function Plan({
 
   // ——— Supprimer, restaurer (F03-AC22, F03-AC27) ———
   const supprimerElement = (sorte: "partie" | "chapitre", id: string, titre: string) =>
-    suppression.demander(sorte, id, `« ${titre} »`, () => void retirerElement(sorte, id, titre));
+    suppression.demander(sorte, id, entreGuillemets(langue, titre), () => void retirerElement(sorte, id, titre));
   const retirerElement = async (sorte: "partie" | "chapitre", id: string, titre: string) => {
     const dedans = sorte === "partie" ? (parties.find((p) => p.id === id)?.chapitres ?? []) : chapitres.filter((c) => c.id === id);
     const emporteLeDepart = !!depart && dedans.some((c) => c.id === depart.chapitreId);
     const fait = await supprimer(sorte, id);
     if (!fait.ok) return dire({ texte: fait.erreur });
-    const accord = sorte === "partie" ? "supprimée" : "supprimé";
     dire({
-      texte: emporteLeDepart
-        ? `« ${titre} » est ${accord}. Le livre n’aura plus de départ.`
-        : `« ${titre} » est ${accord}. Vous le retrouvez dans la corbeille du projet.`,
+      texte: tc(sorte === "partie" ? (emporteLeDepart ? "partieSupprimeeSansDepart" : "partieSupprimee") : emporteLeDepart ? "chapitreSupprimeSansDepart" : "chapitreSupprime", { titre }),
       annuler: () => void restaurer(sorte, id),
-      autre: emporteLeDepart ? { libelle: "Choisir un autre départ", faire: () => setOuvert({ sorte: "depart" }) } : undefined,
+      autre: emporteLeDepart ? { libelle: tc("autreDepart"), faire: () => setOuvert({ sorte: "depart" }) } : undefined,
     });
   };
   const restaurerElement = (element: Supprime) =>
     lancer(element.id, async () => {
       const fait = await restaurer(element.sorte, element.id);
       if (!fait.ok) return dire({ texte: fait.erreur });
-      const accord = element.sorte === "chapitre" ? "restauré" : "restaurée";
-      const avec = fait.eleves ? `, avec ses ${fait.eleves} élève${pluriel(fait.eleves)}` : "";
-      dire({ texte: `« ${element.nom} » est ${accord}${fait.eleves === 1 ? ", avec son élève" : avec}.` });
+      dire({ texte: t(element.sorte === "chapitre" ? "restaureChapitre" : "restaureAutre", { nom: element.nom, eleves: fait.eleves }) });
     });
 
   // ——— Exclure du livre (F11.2) ———
   const reintegrer = async (c: Chapitre) => {
     const fait = await exclureDuLivre("chapitre", c.id, false);
-    dire({ texte: fait.ok ? `« ${c.titre} » est de nouveau dans le livre${fait.aLaSuite ? " ; ses passages prennent la suite de leur partie" : ""}.` : fait.erreur });
+    dire({ texte: fait.ok ? tc(fait.aLaSuite ? "chapitreReintegreALaSuite" : "chapitreReintegre", { titre: c.titre }) : fait.erreur });
   };
   const exclure = (c: Chapitre) =>
     lancer("exclure", async () => {
       const fait = await exclureDuLivre("chapitre", c.id, true);
       setOuvert(null);
       if (!fait.ok) return dire({ texte: fait.erreur });
-      dire({ texte: `« ${c.titre} » est hors du livre.`, annuler: () => void exclureDuLivre("chapitre", c.id, false, true) });
+      dire({ texte: tc("chapitreExclu", { titre: c.titre }), annuler: () => void exclureDuLivre("chapitre", c.id, false, true) });
     });
 
   // ——— Départ du livre (F03-AC40) ———
@@ -240,13 +250,13 @@ export function Plan({
     if (!fait.ok) return dire({ texte: fait.erreur });
     setOuvert(null);
     const scene = scenesDe(plan).find((s) => s.id === sceneId);
-    const nom = scene ? `${referenceScene(scene.reference)}${scene.titre ? ` « ${scene.titre} »` : ""}` : "Cette scène";
-    dire({ texte: `${nom} est le départ du livre.`, annuler: () => void designerDepart(projet.id, fait.ancien?.id ?? null) });
+    const nom = scene ? nomSceneDans(langue, scene) : t("cetteScene");
+    dire({ texte: tc("estLeDepart", { nom }), annuler: () => void designerDepart(projet.id, fait.ancien?.id ?? null) });
   };
 
   // ——— Image de repérage (F10.1) ———
   const choisirImage = async (pour: "chapitre" | "partie", id: string, choix: ChoixImage): Promise<string | null> => {
-    if ("locale" in choix) return "Cette image n’a pas pu être importée.";
+    if ("locale" in choix) return tc("imageNonImportee");
     const fait = await choisirRepere(pour, id, choix);
     return fait.ok ? null : fait.erreur;
   };
@@ -313,7 +323,7 @@ export function Plan({
         }
         const apres = suite[vers + 1];
         dire({
-          texte: apres ? `« ${titre} » est placée avant « ${apres.titre} ».` : `« ${titre} » est placée à la fin.`,
+          texte: apres ? t("partiePlaceeAvant", { titre, apres: apres.titre }) : t("partiePlaceeFin", { titre }),
           annuler: () => void placerPartie(id, de),
         });
       });
@@ -335,7 +345,7 @@ export function Plan({
     const rang = maintenant.chapitres.findIndex((c) => c.id === id);
     if (avant.id === maintenant.id && rang === rangAvant) {
       setLocal(null);
-      if (refuse) dire({ texte: `C’est le seul chapitre de « ${refuse} » : il y reste. Une partie garde toujours un chapitre.` });
+      if (refuse) dire({ texte: t("seulChapitreReste", { nomPartie: refuse }) });
       return;
     }
     setLocal({ base: plan, parties: suite });
@@ -349,10 +359,10 @@ export function Plan({
       dire({
         texte:
           avant.id !== maintenant.id
-            ? `« ${titre} » est maintenant dans « ${maintenant.titre} ».`
+            ? t("chapitreDans", { titre, nomPartie: maintenant.titre })
             : apres
-              ? `« ${titre} » est placé avant « ${apres.titre} ».`
-              : `« ${titre} » est placé à la fin de « ${maintenant.titre} ».`,
+              ? t("chapitrePlaceAvant", { titre, apres: apres.titre })
+              : t("chapitrePlaceFin", { titre, nomPartie: maintenant.titre }),
         annuler: () => void placerChapitre(id, avant.id, rangAvant),
       });
     });
@@ -369,31 +379,29 @@ export function Plan({
     <>
       {/* Plan vide : la bande n'a rien à dire, la feuille du plan vide porte le seul bouton ;
           « Aide » passe par la ligne du titre (DansLaTete) et reste visible */}
-      <section className={`reste${parties.length === 0 ? " reste--vide" : ""}`} aria-label="Le plan de l’histoire">
+      <section className={`reste${parties.length === 0 ? " reste--vide" : ""}`} aria-label={t("lePlan")}>
         <div className="reste__texte">
           {parties.length === 0 ? null : (
           <p className="reste__titre">
-            {parties.length} partie{pluriel(parties.length)} · {chapitres.length} chapitre{pluriel(chapitres.length)} ·{" "}
+            {t("compteParties", { n: parties.length })} · {t("compteChapitres", { n: chapitres.length })} ·{" "}
             {projet.scenesGratuites && nbScenes >= projet.scenesGratuites ? (
               // La taille du livre gratuit atteinte : l'ambre, et le pass à portée (F14-AC13)
               <>
-                <span className={stylesPass.limite}>
-                  {nbScenes} scènes sur {projet.scenesGratuites}
-                </span>
+                <span className={stylesPass.limite}>{t("scenesSurLimite", { n: nbScenes, limite: projet.scenesGratuites })}</span>
                 {" · "}
                 <button type="button" className="lien" onClick={() => ouvrirOffreDuPass(projet.id, "scenes", true)}>
-                  Pass du livre
+                  {t("passDuLivre")}
                 </button>
               </>
             ) : (
               <>
-                {nbScenes} scène{pluriel(nbScenes)}
+                {t("compteScenes", { n: nbScenes })}
                 {projet.scenesGratuites ? (
                   // Le pass à portée avant la limite aussi : qui sait déjà qu'il écrira plus loin l'achète d'ici (F14-AC43)
                   <>
-                    {` sur ${projet.scenesGratuites} · `}
+                    {` ${t("surLimite", { limite: projet.scenesGratuites })} · `}
                     <button type="button" className="lien" onClick={() => ouvrirOffreDuPass(projet.id, null, true)}>
-                      Pass du livre
+                      {t("passDuLivre")}
                     </button>
                   </>
                 ) : null}
@@ -403,16 +411,16 @@ export function Plan({
           )}
           {manques.length ? (
             <p className="reste__manques">
-              <b>À compléter :</b>
+              <b>{t("aCompleter")}</b>
               {manques.map((m, i) => (
                 <span key={m.sorte}>
                   {m.sorte === "eleves-sans-chapitre" ? (
                     <Link className="lien" href={`/projet/${projet.id}/suivi?vue=eleves`}>
-                      {libelleManque(m)}
+                      {libelleDuManque(m)}
                     </Link>
                   ) : (
                     <button type="button" className="lien" onClick={() => montrer(m)}>
-                      {libelleManque(m)}
+                      {libelleDuManque(m)}
                     </button>
                   )}
                   {i < manques.length - 1 ? (
@@ -428,9 +436,9 @@ export function Plan({
         <div className="reste__actions">
           {nbScenes ? (
             <label className="recherche">
-              <span className="vh">Rechercher une scène dans tout le livre</span>
+              <span className="vh">{t("rechercherToutLeLivre")}</span>
               <Icone nom="loupe" />
-              <input type="search" placeholder="Rechercher une scène" value={demande} onChange={(e) => setDemande(e.target.value)} />
+              <input type="search" placeholder={tc("rechercherScene")} value={demande} onChange={(e) => setDemande(e.target.value)} />
             </label>
           ) : null}
           {/* À droite du titre de la page, comme sur chaque onglet (F06.5, 8 novembre 2026) */}
@@ -438,7 +446,7 @@ export function Plan({
             <button
               type="button"
               className="aide-bouton"
-              title="Que fait-on ici ?"
+              title={t("aideQuestion")}
               onClick={() => {
                 // Rouverte par « Aide », elle se referme par « Fermer l'aide »
                 setVue(true);
@@ -446,14 +454,14 @@ export function Plan({
               }}
             >
               <Icone nom="aide" />
-              Aide
+              {t("aide")}
             </button>
           </DansLaTete>
           {parties.length ? (
             <BoutonDouble
               primaire
-              libelle="Ajouter une partie"
-              nomIa="Demander des idées de parties à l’IA"
+              libelle={t("ajouterPartie")}
+              nomIa={t("ideesIa")}
               desactive={attente === "partie"}
               onMain={ajouterPartie}
               onIa={() => setOuvert({ sorte: "idees" })}
@@ -465,22 +473,17 @@ export function Plan({
       {trouvees ? (
         nbTrouvees === 0 ? (
           <p className="aucun" aria-live="polite">
-            Aucune scène trouvée pour « {demande.trim()} » dans le livre.{" "}
+            {t("aucuneTrouvee", { demande: demande.trim() })}{" "}
             <button type="button" className="lien" onClick={() => setDemande("")}>
-              Effacer la recherche
+              {tc("effacerRecherche")}
             </button>
           </p>
         ) : (
-          <section className="trouves" aria-live="polite" aria-label="Scènes trouvées">
+          <section className="trouves" aria-live="polite" aria-label={t("trouvees")}>
             <p className="trouves__compte">
-              <span>
-                <b>
-                  {nbTrouvees} scène{pluriel(nbTrouvees)}
-                </b>{" "}
-                pour « {demande.trim()} »
-              </span>
+              <span>{t.rich("nombreTrouvees", { n: nbTrouvees, demande: demande.trim(), b: (m) => <b>{m}</b> })}</span>
               <button type="button" className="lien" onClick={() => setDemande("")}>
-                Effacer la recherche
+                {tc("effacerRecherche")}
               </button>
             </p>
             {trouvees.map(({ chapitre, scenes }) => (
@@ -493,17 +496,17 @@ export function Plan({
                   {scenes.map((s) => (
                     <li key={s.id} className="trouve trouve--etat">
                       <span className="fiche__ref">{referenceScene(s.reference)}</span>
-                      <span className="trouve__titre">{s.titre ?? <span className="sans-consigne">sans titre</span>}</span>
+                      <span className="trouve__titre">{s.titre ?? <span className="sans-consigne">{tc("sansTitre")}</span>}</span>
                       <TamponScene etat={s.etat} vide={s.texteVide} />
-                      {projet.deClasse ? <span className="fiche__qui">{libelleQui(s, chapitre, eleves)}</span> : null}
+                      {projet.deClasse ? <span className="fiche__qui">{libelleQui(tq, s, chapitre, eleves)}</span> : null}
                       <span className="trouve__ouvrir" aria-hidden="true">
-                        Ouvrir
+                        {tc("ouvrir")}
                         <Icone nom="fleche" />
                       </span>
                       <Link
                         className="trouve__cible"
                         href={`/projet/${projet.id}/scene/${s.id}`}
-                        aria-label={`Ouvrir ${referenceScene(s.reference)}${s.titre ? ` — ${s.titre}` : ""}`}
+                        aria-label={s.titre ? tc("ouvrirSceneTitre", { ref: referenceScene(s.reference), titre: s.titre }) : tc("ouvrirScene", { ref: referenceScene(s.reference) })}
                       />
                     </li>
                   ))}
@@ -514,13 +517,11 @@ export function Plan({
         )
       ) : parties.length === 0 ? (
         <div className="vide-chap">
-          <p>
-            Le plan est encore vide. Une partie regroupe des chapitres : ajoutez la première, son premier chapitre se crée avec elle.
-          </p>
+          <p>{t("vide")}</p>
           <BoutonDouble
             primaire
-            libelle="Ajouter une partie"
-            nomIa="Demander des idées de parties à l’IA"
+            libelle={t("ajouterPartie")}
+            nomIa={t("ideesIa")}
             desactive={attente === "partie"}
             onMain={ajouterPartie}
             onIa={() => setOuvert({ sorte: "idees" })}
@@ -531,7 +532,7 @@ export function Plan({
           id="plan"
           sensors={capteurs}
           collisionDetection={collision}
-          accessibility={{ announcements: annonces(nomDe), screenReaderInstructions: CONSIGNES_CLAVIER }}
+          accessibility={{ announcements: tirer.annonces(nomDe), screenReaderInstructions: tirer.consignes }}
           onDragStart={({ active }) => {
             seulRefuse.current = null;
             setTire(String(active.id));
@@ -595,7 +596,7 @@ export function Plan({
       <p className="corbeille-lien">
         <button type="button" className="lien" onClick={() => setOuvert({ sorte: "corbeille" })}>
           <Icone nom="corbeille" />
-          Corbeille du projet{plan.corbeille.length ? ` · ${plan.corbeille.length} élément${pluriel(plan.corbeille.length)}` : ""}
+          {plan.corbeille.length ? t("corbeilleAvec", { n: plan.corbeille.length }) : tc("corbeille")}
         </button>
       </p>
 
@@ -623,8 +624,8 @@ export function Plan({
         <ChoisirImage
           projetId={projet.id}
           actuel={(ouvert.pour === "chapitre" ? chapitreOuvert : partieOuverte)!}
-          pour={`de « ${(ouvert.pour === "chapitre" ? chapitreOuvert : partieOuverte)!.titre} »`}
-          creer={{ sorte: ouvert.pour, id: ouvert.id, raison: raisonDuReperage(ouvert.pour === "chapitre" ? chapitreOuvert : partieOuverte) }}
+          pour={ti("pourLElement", { titre: (ouvert.pour === "chapitre" ? chapitreOuvert : partieOuverte)!.titre })}
+          creer={{ sorte: ouvert.pour, id: ouvert.id, raison: raisonDuReperageDite(ouvert.pour === "chapitre" ? chapitreOuvert : partieOuverte) }}
           onChoisir={(choix) => choisirImage(ouvert.pour, ouvert.id, choix)}
           onFermer={() => setOuvert({ sorte: ouvert.pour, id: ouvert.id, neuf: false })}
         />
@@ -640,13 +641,13 @@ export function Plan({
           onSupprimer={(x) =>
             lancer(x.id, async () => {
               const fait = await supprimerPourDeBon(x.sorte, x.id);
-              dire({ texte: fait.ok ? `« ${x.nom} » est supprimé pour de bon.` : fait.erreur });
+              dire({ texte: fait.ok ? t("supprimePourDeBon", { nom: x.nom }) : fait.erreur });
             })
           }
           onVider={() =>
             lancer("vider", async () => {
               const fait = await viderLaCorbeille(projet.id);
-              dire({ texte: fait.ok ? "La corbeille est vide." : fait.erreur });
+              dire({ texte: fait.ok ? tc("corbeilleVide") : fait.erreur });
             })
           }
           onFermer={() => setOuvert(null)}
@@ -673,25 +674,18 @@ export function Plan({
       {suppression.dialogue}
       {ouvert?.sorte === "exclure" && chapitreOuvert ? (
         <Dialogue
-          titre={`Exclure « ${chapitreOuvert.titre} » du livre ?`}
+          titre={tc("exclureTitre", { titre: chapitreOuvert.titre })}
           onFermer={() => setOuvert(null)}
           boutons={
             <button type="button" className="btn btn--primaire" disabled={attente === "exclure"} aria-busy={attente === "exclure" || undefined} onClick={() => void exclure(chapitreOuvert)}>
-              Exclure du livre
+              {tc("exclure")}
             </button>
           }
         >
           <ul className="dialogue__faits">
-            <li>
-              {chapitreOuvert.scenes.length > 1
-                ? `Ses ${chapitreOuvert.scenes.length} scènes seront hors du livre.`
-                : chapitreOuvert.scenes.length === 1
-                  ? "Sa scène sera hors du livre."
-                  : "Ses scènes seront hors du livre."}{" "}
-              Elles restent dans le projet.
-            </li>
-            {projet.deClasse ? <li>Les élèves continuent d’y écrire.</li> : null}
-            <li>Vous le remettez dans le livre depuis ce même menu.</li>
+            <li>{t("exclureScenes", { n: chapitreOuvert.scenes.length })}</li>
+            {projet.deClasse ? <li>{tc("exclureEleves")}</li> : null}
+            <li>{tc("exclureRemettre")}</li>
           </ul>
         </Dialogue>
       ) : null}
@@ -708,10 +702,12 @@ function SectionPartie({
 }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: `p:${partie.id}` });
   const { setNodeRef: poserZone, isOver: accueille } = useDroppable({ id: `z:${partie.id}` });
+  const t = useTranslations("plan.plan");
+  const tc = useTranslations("plan.commun");
   const nbScenes = partie.chapitres.reduce((n, c) => n + c.scenes.length, 0);
   const nbEleves = new Set(partie.chapitres.flatMap((c) => c.attributions.map((a) => a.eleveId))).size;
-  const meta = [`Partie ${rang + 1}`, `${partie.chapitres.length} chapitre${pluriel(partie.chapitres.length)}`, `${nbScenes} scène${pluriel(nbScenes)}`];
-  if (deClasse) meta.push(`${nbEleves} élève${pluriel(nbEleves)}`);
+  const meta = [t("partieRang", { rang: rang + 1 }), t("compteChapitres", { n: partie.chapitres.length }), t("compteScenes", { n: nbScenes })];
+  if (deClasse) meta.push(tc("compteEleves", { n: nbEleves }));
   return (
     <section
       ref={setNodeRef}
@@ -720,7 +716,7 @@ function SectionPartie({
       aria-labelledby={`partie-${partie.id}`}
     >
       <header className={`partie__tete${unique ? "" : " se-tire"}`} {...(unique ? {} : listeners)}>
-        {unique ? <span /> : <Prise nom={`la partie ${partie.titre}`} ref={setActivatorNodeRef} {...attributes} />}
+        {unique ? <span /> : <Prise nom={tc("nomPartie", { titre: partie.titre })} ref={setActivatorNodeRef} {...attributes} />}
         <div className="partie__vignette">
           <ImageRepere repere={partie} graine={partie.id} />
           <AttenteDImage id={partie.id} />
@@ -729,14 +725,14 @@ function SectionPartie({
           <h2 id={`partie-${partie.id}`}>{partie.titre}</h2>
           <p>{meta.join(" · ")}</p>
         </div>
-        <Menu libelle={`Autres commandes de la partie ${partie.titre}`} discret>
+        <Menu libelle={t("autresCommandesPartie", { titre: partie.titre })} discret>
           {(fermer) => (
             <>
               <button type="button" onClick={() => { fermer(); onReglages(); }}>
-                Réglages
+                {tc("reglages")}
               </button>
               <button type="button" onClick={() => { fermer(); onSupprimer(); }}>
-                Supprimer
+                {tc("supprimer")}
               </button>
             </>
           )}
@@ -759,6 +755,7 @@ function CarteChapitre({
   onReglages: () => void; onAttribuer: () => void; onExclure: () => void; onSupprimer: () => void;
 }) {
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: `c:${chapitre.id}` });
+  const tc = useTranslations("plan.commun");
   return (
     <li ref={setNodeRef} id={`chapitre-${chapitre.id}`} className={isDragging ? "est-tiree" : undefined} style={{ transform: CSS.Translate.toString(transform), transition }} {...listeners}>
       <Cahier
@@ -767,27 +764,27 @@ function CarteChapitre({
         eleves={eleves}
         montree={montree}
         lien={`/projet/${projetId}/chapitre/${chapitre.id}`}
-        prise={<Prise nom={`le chapitre ${chapitre.titre}`} ref={setActivatorNodeRef} {...attributes} />}
+        prise={<Prise nom={tc("nomChapitre", { titre: chapitre.titre })} ref={setActivatorNodeRef} {...attributes} />}
         menu={
-          <Menu libelle={`Autres commandes du chapitre ${chapitre.titre}`} agauche>
+          <Menu libelle={tc("autresCommandesChapitre", { titre: chapitre.titre })} agauche>
             {(fermer) => (
               <>
                 <button type="button" onClick={() => { fermer(); onReglages(); }}>
-                  Réglages
+                  {tc("reglages")}
                 </button>
                 {deClasse ? (
                   <button type="button" onClick={() => { fermer(); onAttribuer(); }}>
-                    Attribuer des élèves
+                    {tc("attribuer")}
                   </button>
                 ) : null}
                 <button type="button" onClick={() => { fermer(); onExclure(); }}>
-                  {chapitre.horsLivre ? "Réintégrer dans le livre" : "Exclure du livre"}
+                  {chapitre.horsLivre ? tc("reintegrer") : tc("exclure")}
                 </button>
                 <hr />
                 <button type="button" disabled={seul} onClick={() => { fermer(); onSupprimer(); }}>
-                  Supprimer
+                  {tc("supprimer")}
                 </button>
-                {seul ? <p className="menu__note">C’est le seul chapitre de sa partie : supprimez la partie.</p> : null}
+                {seul ? <p className="menu__note">{tc("seulChapitre")}</p> : null}
               </>
             )}
           </Menu>
@@ -802,16 +799,17 @@ function CarteChapitre({
  * le nombre de scènes, puis, s'il y en a, ce qui attend l'adulte (décidé le 6 octobre 2026).
  */
 function LigneDesEtats({ scenes }: { scenes: Chapitre["scenes"] }) {
+  const tc = useTranslations("plan.commun");
   const compte = (etat: string) => scenes.filter((s) => s.etat === etat).length;
   const [validees, pretes, aValider, aReprendre] = [compte("valide"), compte("prete"), compte("valider"), compte("reprendre")];
-  const attend = [aValider ? `${aValider} à valider` : null, aReprendre ? `${aReprendre} à reprendre` : null].filter(Boolean);
+  const attend = [aValider ? tc("aValider", { n: aValider }) : null, aReprendre ? tc("aReprendre", { n: aReprendre }) : null].filter(Boolean);
   return (
     <>
       <p className="cahier__ligne cahier__ligne--compte">
         <span>
-          {compteScenes(scenes.length)}
-          {validees ? <span className="cahier__jalon"> · {validees} validée{pluriel(validees)}</span> : null}
-          {pretes ? <span className="cahier__jalon"> · {pretes} prête{pluriel(pretes)}</span> : null}
+          {tc("compteScenes", { n: scenes.length })}
+          {validees ? <span className="cahier__jalon"> · {tc("validees", { n: validees })}</span> : null}
+          {pretes ? <span className="cahier__jalon"> · {tc("pretes", { n: pretes })}</span> : null}
         </span>
       </p>
       {attend.length ? <p className="cahier__ligne cahier__ligne--attend">{attend.join(" · ")}</p> : null}
@@ -829,11 +827,13 @@ export function Cahier({
 }: {
   chapitre: Chapitre; deClasse: boolean; eleves: ElevePlan[]; montree?: boolean; lien?: string; prise?: React.ReactNode; menu?: React.ReactNode;
 }) {
+  const t = useTranslations("plan.plan");
+  const tc = useTranslations("plan.commun");
   // Un chapitre que l'enseignant écrit seul n'attend pas d'élève (F03.1)
-  const manques = [chapitre.scenes.length === 0 ? "Aucune scène" : null, deClasse && sansEleve(chapitre) ? "aucun élève" : null].filter(Boolean);
+  const manques = [chapitre.scenes.length === 0 ? t("aucuneScene") : null, deClasse && sansEleve(chapitre) ? t("aucunEleve") : null].filter(Boolean);
   return (
     <article className={`cahier${lien ? " cahier--ouvrable se-tire" : ""}${montree ? " est-montree" : ""}`} style={varsCouleur(chapitre.couleur)}>
-      {lien ? <Link className="cahier__cible" href={lien} aria-label={`Ouvrir ${chapitre.titre}`} draggable={false} /> : null}
+      {lien ? <Link className="cahier__cible" href={lien} aria-label={tc("ouvrirTitre", { titre: chapitre.titre })} draggable={false} /> : null}
       {/* Le repère de prise sur l'image, en haut à gauche ; le menu au pied, à gauche, en face d'« Ouvrir » */}
       {prise}
       <div className="cahier__couv">
@@ -848,7 +848,7 @@ export function Cahier({
       </div>
       <div className="cahier__pied">
         {chapitre.scenes.length ? <LigneDesEtats scenes={chapitre.scenes} /> : null}
-        {deClasse && ecritParLEnseignant(chapitre) && !eleves.length ? <p className="cahier__ligne">Vous l’écrivez vous-même</p> : null}
+        {deClasse && ecritParLEnseignant(chapitre) && !eleves.length ? <p className="cahier__ligne">{t("vousLEcrivez")}</p> : null}
         {eleves.length ? (
           <p className="cahier__ligne">
             <span className="gommettes">
@@ -856,7 +856,7 @@ export function Cahier({
                 <Gommette key={e.id} prenom={e.prenom} couleur={e.couleur} taille="s" />
               ))}
             </span>
-            {eleves.length} élève{pluriel(eleves.length)}
+            {tc("compteEleves", { n: eleves.length })}
           </p>
         ) : null}
         {manques.length ? (
@@ -867,13 +867,13 @@ export function Cahier({
         ) : null}
         {chapitre.horsLivre ? (
           <p className="cahier__ligne">
-            <span className="repere">hors du livre</span>
+            <span className="repere">{tc("horsDuLivre")}</span>
           </p>
         ) : null}
         <div className="cahier__actions">
           {menu}
           <span className="cahier__ouvrir" aria-hidden="true">
-            Ouvrir
+            {tc("ouvrir")}
             <Icone nom="fleche" />
           </span>
         </div>

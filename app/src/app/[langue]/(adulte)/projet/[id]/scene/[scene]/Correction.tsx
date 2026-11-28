@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useAidesIa } from "@/composants/AidesIa";
 import { TexteLu } from "@/composants/copie/Blocs";
@@ -8,12 +9,12 @@ import type { Livre } from "@/composants/copie/contexte";
 import { Icone } from "@/composants/Icone";
 import { Menu } from "@/composants/Menu";
 import { useMessage } from "@/composants/Messages";
-import { DEGRES, marquesDansLaCopie, NOMS_DES_DEGRES, ROLES_DES_DEGRES, type Degre } from "@/domaine/aides-ia";
+import { DEGRES, marquesDansLaCopie, type Degre } from "@/domaine/aides-ia";
 import {
-  cibleDe, changementsDe, compterMots, FACTEURS, longueurReglable, MEME_LONGUEUR, MOTS_DEMANDES, nomDeLongueur, segmentsParParagraphe, type Longueur, type Proposition,
+  cibleDe, changementsDe, compterMots, FACTEURS, longueurReglable, MEME_LONGUEUR, MOTS_DEMANDES, segmentsParParagraphe, type Longueur, type Proposition,
 } from "@/domaine/correction";
 import type { Texte } from "@/domaine/copie";
-import { pluriel } from "@/domaine/texte";
+import { formaterNombre } from "@/langues/formats";
 import type { TexteDeScene } from "@/serveur/copie";
 import type { ReponseCorrection } from "@/serveur/correction";
 import { annulerLaCorrection, garderLaCorrection } from "../../../actions-correction";
@@ -45,7 +46,12 @@ type Revue = {
 
 type Phase = null | { sorte: "demande"; degre: Degre } | { sorte: "change" } | ({ sorte: "revue" } & Revue);
 
-export const AUCUN_CHANGEMENT = (degre: Degre) => `Rien à corriger au degré ${degre}.`;
+/** « ×1,5 », « ≈ 300 mots », ou rien pour la même longueur : `nomDeLongueur` du domaine, dans la langue de l'écran. */
+function useNomDeLongueur(): (l: Longueur) => string | null {
+  const t = useTranslations("scene");
+  const langue = useLocale();
+  return (l) => ("mots" in l ? t("environMots", { mots: String(l.mots) }) : l.facteur === 1 ? null : t("correction.facteur", { facteur: formaterNombre(langue, l.facteur) }));
+}
 
 export function useCorrection({
   sceneId, version, selection, livre, consigne, mots, avantDePartir, enAttente, relire, onRemplace,
@@ -68,6 +74,10 @@ export function useCorrection({
   relire: () => Promise<void>;
   onRemplace: (suite: TexteDeScene) => void;
 }) {
+  const t = useTranslations("scene.correction");
+  const ts = useTranslations("scene");
+  const tm = useTranslations("metier");
+  const nomDeLongueur = useNomDeLongueur();
   const aides = useAidesIa();
   const dire = useMessage();
   const [degre, setDegre] = useState<Degre>(aides.degre);
@@ -81,7 +91,7 @@ export function useCorrection({
     setPhase({ sorte: "demande", degre: pour });
     if (!(await avantDePartir())) {
       setPhase(null);
-      return dire({ texte: "Vos dernières corrections ne sont pas encore enregistrées : réessayez dans un instant." });
+      return dire({ texte: ts("pasEnregistre") });
     }
     const depuis = version();
     let r: ReponseCorrection;
@@ -91,9 +101,9 @@ export function useCorrection({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ scene: sceneId, version: depuis, degre: pour, selection: sur, longueur: longueurReglable(pour) ? longueur : undefined }),
       });
-      r = reponse.status === 401 ? { ok: false, message: "Connectez-vous de nouveau." } : ((await reponse.json()) as ReponseCorrection);
+      r = reponse.status === 401 ? { ok: false, message: tm("ia.reconnecter") } : ((await reponse.json()) as ReponseCorrection);
     } catch {
-      r = { ok: false, message: "L’aide n’a pas répondu. Le texte n’a pas changé." };
+      r = { ok: false, message: ts("aideMuette") };
     }
     if (!r.ok) {
       if (r.change) return setPhase({ sorte: "change" });
@@ -105,7 +115,7 @@ export function useCorrection({
     const n = changementsDe(r.propositions);
     if (n === 0) {
       setPhase(null);
-      return dire({ texte: `${AUCUN_CHANGEMENT(pour)}${r.reste ? ` ${r.reste}` : ""}` });
+      return dire({ texte: `${t("rien", { degre: pour })}${r.reste ? ` ${r.reste}` : ""}` });
     }
     setPhase({ sorte: "revue", degre: pour, version: r.version, texte: r.texte, propositions: r.propositions, refuses: [], onglet: "proposition", reste: r.reste, longueur: longueurReglable(pour) ? longueur : MEME_LONGUEUR });
   };
@@ -129,17 +139,17 @@ export function useCorrection({
     const gardes = marquesDansLaCopie(revue.degre) ? changementsDe(revue.propositions) - revue.refuses.length : null;
     const apres = fait.scene.version;
     dire({
-      texte: gardes === null ? "La proposition est maintenant le texte de la scène." : `${gardes} changement${pluriel(gardes)} gardé${pluriel(gardes)}.`,
+      texte: gardes === null ? t("propositionMise") : t("gardes", { n: gardes }),
       annuler: () => void annuler(revue.texte, apres),
     });
   };
 
   const annuler = async (texte: Texte, apres: number) => {
-    if (!(await avantDePartir())) return dire({ texte: "Le texte a changé entre-temps : rien n’a été annulé." });
+    if (!(await avantDePartir())) return dire({ texte: ts("changeEntreTemps") });
     const fait = await annulerLaCorrection(sceneId, apres, texte);
     if (!fait.ok) return dire({ texte: fait.message });
     onRemplace(fait.scene);
-    dire({ texte: "La scène a retrouvé son texte d’avant la correction." });
+    dire({ texte: t("retrouve") });
   };
 
   const revue = phase?.sorte === "revue" ? phase : null;
@@ -151,7 +161,7 @@ export function useCorrection({
       <button
         type="button"
         className="outil outil--texte outil--ia"
-        title="Demander à l’IA une correction"
+        title={t("demander")}
         disabled={phase?.sorte === "demande"}
         aria-busy={phase?.sorte === "demande"}
         // Le bouton ne prend pas le curseur à la copie : la sélection reste
@@ -161,25 +171,28 @@ export function useCorrection({
         <Icone nom="ia" />
         {/* Seul le libellé du moment s'affiche : la pastille, calée à droite, grandit vers la gauche et le degré ne bouge pas */}
         <span className="outil__deux">
-          <span aria-hidden={!!selection || phase?.sorte === "demande"} className={selection || phase?.sorte === "demande" ? "est-cache" : undefined}>Corriger</span>
-          <span aria-hidden={!selection || phase?.sorte === "demande"} className={selection && phase?.sorte !== "demande" ? undefined : "est-cache"}>Corriger la sélection</span>
-          <span aria-hidden={phase?.sorte !== "demande"} className={phase?.sorte === "demande" ? undefined : "est-cache"}>Correction…</span>
+          <span aria-hidden={!!selection || phase?.sorte === "demande"} className={selection || phase?.sorte === "demande" ? "est-cache" : undefined}>{t("corriger")}</span>
+          <span aria-hidden={!selection || phase?.sorte === "demande"} className={selection && phase?.sorte !== "demande" ? undefined : "est-cache"}>{t("corrigerSelection")}</span>
+          <span aria-hidden={phase?.sorte !== "demande"} className={phase?.sorte === "demande" ? undefined : "est-cache"}>{t("enCours")}</span>
         </span>
       </button>
       <Menu
         fixe
-        libelle={`Degré de correction : ${degre}, ${NOMS_DES_DEGRES[degre]}${longueurReglable(degre) && nomDeLongueur(longueur) ? `, longueur ${nomDeLongueur(longueur)}` : ""}`}
+        libelle={
+          longueurReglable(degre) && nomDeLongueur(longueur)
+            ? t("libelleLongueur", { degre, nom: tm(`degres.d${degre}`), longueur: nomDeLongueur(longueur)! })
+            : t("libelle", { degre, nom: tm(`degres.d${degre}`) })
+        }
         // Le nom du degré se lit dans la liste et en tête de la proposition : l'en-tête de la copie n'a la place que du numéro
         bouton={
-          <span title={`Degré ${degre} · ${NOMS_DES_DEGRES[degre]}`}>
-            Degré {degre}
-            {longueurReglable(degre) && nomDeLongueur(longueur) ? ` · ${nomDeLongueur(longueur)}` : ""}
+          <span title={t("degreNom", { degre, nom: tm(`degres.d${degre}`) })}>
+            {longueurReglable(degre) && nomDeLongueur(longueur) ? t("degreLongueur", { degre, longueur: nomDeLongueur(longueur)! }) : t("degre", { degre })}
             <Icone nom="chevron-bas" />
           </span>
         }
       >
         {(fermer) => (
-          <div role="group" aria-label="Degré de correction">
+          <div role="group" aria-label={t("degres")}>
             {DEGRES.map((d) => (
               <button
                 key={d}
@@ -195,15 +208,15 @@ export function useCorrection({
                 }}
               >
                 <b>
-                  Degré {d} · {NOMS_DES_DEGRES[d]}
-                  {d === aides.degre ? <small> · par défaut</small> : null}
+                  {t("degreNom", { degre: d, nom: tm(`degres.d${d}`) })}
+                  {d === aides.degre ? <small>{t("parDefaut")}</small> : null}
                 </b>
-                <span>{ROLES_DES_DEGRES[d]}</span>
+                <span>{t(`roles.d${d}`)}</span>
                 {d === degre ? <Icone nom="coche" /> : null}
               </button>
             ))}
             {longueurReglable(degre) ? (
-              <ReglageLongueur longueur={longueur} actuels={selection ? mots().selection : mots().tout} sur={selection ? "la sélection" : "le texte"} onChoisir={setLongueur} fermer={fermer} />
+              <ReglageLongueur longueur={longueur} actuels={selection ? mots().selection : mots().tout} sur={selection ? "selection" : "texte"} onChoisir={setLongueur} fermer={fermer} />
             ) : null}
           </div>
         )}
@@ -215,14 +228,14 @@ export function useCorrection({
     phase?.sorte === "change" ? (
       <div className="note note--attend" role="status">
         <Icone nom="horloge" />
-        <p>Le texte a changé depuis la demande. Redemander ?</p>
+        <p>{tm("ia.texteChange")}</p>
         <span className="note__cmd">
           <button type="button" className="btn btn--petit btn--ia" onClick={() => void redemander()}>
             <Icone nom="ia" />
-            Redemander
+            {ts("redemander")}
           </button>
           <button type="button" className="lien" onClick={() => setPhase(null)}>
-            Laisser
+            {ts("laisser")}
           </button>
         </span>
       </div>
@@ -246,17 +259,17 @@ export function useCorrection({
         pied: (
           <>
             <p className="corr-compte" role="status">
-              {total - refuses} changement{pluriel(total - refuses)} sur {total}.
-              <span> Cliquez un changement pour le refuser ou le rétablir.</span>
+              {t("compte", { n: total - refuses, total: String(total) })}
+              <span> {t("cliquez")}</span>
               {revue.reste ? <span className="corr-reste"> {revue.reste}</span> : null}
             </p>
             <span className="corr-cmd">
               <button type="button" className="btn" disabled={occupe} onClick={() => setPhase(null)}>
-                Laisser
+                {ts("laisser")}
               </button>
               <button type="button" className="btn btn--primaire" disabled={occupe || refuses === total} onClick={() => void garder(revue)}>
                 <Icone nom="coche" />
-                Garder les changements
+                {t("garder")}
               </button>
             </span>
           </>
@@ -277,13 +290,13 @@ export function useCorrection({
         pied: (
           <>
             <p className="corr-compte">
-              {compterMots(revue.propositions.map((p) => p.avant).join(" "))} → {compterMots(revue.propositions.map((p) => p.apres).join(" "))} mots.
-              <span> La proposition se modifie sur place.</span>
+              {t("mots", { avant: String(compterMots(revue.propositions.map((p) => p.avant).join(" "))), apres: String(compterMots(revue.propositions.map((p) => p.apres).join(" "))) })}
+              <span> {ts("seModifie")}</span>
               {revue.reste ? <span className="corr-reste"> {revue.reste}</span> : null}
             </p>
             <span className="corr-cmd">
               <button type="button" className="btn" disabled={occupe} onClick={() => setPhase(null)}>
-                Laisser
+                {ts("laisser")}
               </button>
               <button
                 type="button"
@@ -292,7 +305,7 @@ export function useCorrection({
                 onClick={() => void garder(revue)}
               >
                 <Icone nom="coche" />
-                Mettre ce texte dans la scène
+                {ts("mettreDansLaScene")}
               </button>
             </span>
           </>
@@ -305,11 +318,14 @@ export function useCorrection({
 }
 
 function EnTete({ degre, longueur }: { degre: Degre; longueur: Longueur }) {
+  const t = useTranslations("scene.correction");
+  const tm = useTranslations("metier");
+  const nomDeLongueur = useNomDeLongueur();
   const l = longueurReglable(degre) ? nomDeLongueur(longueur) : null;
   return (
     <span className="copie__lecture corr-tete">
       <Icone nom="ia" />
-      Correction proposée · Degré {degre} · {NOMS_DES_DEGRES[degre]}
+      {t("enTete", { degre, nom: tm(`degres.d${degre}`) })}
       {l ? ` · ${l}` : ""}
     </span>
   );
@@ -321,12 +337,15 @@ function EnTete({ degre, longueur }: { degre: Degre; longueur: Longueur }) {
  */
 function ReglageLongueur({
   longueur, actuels, sur, onChoisir, fermer,
-}: { longueur: Longueur; actuels: number; /** « le texte » ou « la sélection » */ sur: string; onChoisir: (l: Longueur) => void; fermer: () => void }) {
+}: { longueur: Longueur; actuels: number; /** Le texte entier ou la sélection */ sur: "texte" | "selection"; onChoisir: (l: Longueur) => void; fermer: () => void }) {
+  const t = useTranslations("scene.correction");
+  const ts = useTranslations("scene");
+  const nomDeLongueur = useNomDeLongueur();
   const [saisie, setSaisie] = useState("mots" in longueur ? String(longueur.mots) : "");
   return (
-    <div className="corriger__longueur" role="group" aria-label="Longueur de la proposition">
+    <div className="corriger__longueur" role="group" aria-label={t("longueurProposition")}>
       <div className="corriger__facteurs">
-        <b>Longueur</b>
+        <b>{t("longueur")}</b>
         {FACTEURS.map((f) => {
           const choisi = !("mots" in longueur) && longueur.facteur === f;
           const cible = cibleDe({ facteur: f }, actuels);
@@ -335,7 +354,7 @@ function ReglageLongueur({
               key={f}
               type="button"
               aria-pressed={choisi}
-              title={cible ? `Environ ${cible} mots` : `${actuels} mots, comme ${sur}`}
+              title={cible ? t("environ", { mots: String(cible) }) : t(sur === "selection" ? "commeSelection" : "commeTexte", { mots: String(actuels) })}
               onMouseDown={(ev) => ev.preventDefault()}
               onClick={() => {
                 setSaisie("");
@@ -343,13 +362,13 @@ function ReglageLongueur({
                 fermer();
               }}
             >
-              {f === 1 ? "Même longueur" : nomDeLongueur({ facteur: f })}
+              {f === 1 ? t("memeLongueur") : nomDeLongueur({ facteur: f })}
             </button>
           );
         })}
       </div>
       <label className="corriger__mots">
-        ou environ
+        {t("ouEnviron")}
         <input
           type="number"
           inputMode="numeric"
@@ -357,8 +376,8 @@ function ReglageLongueur({
           max={MOTS_DEMANDES.max}
           step={10}
           value={saisie}
-          placeholder="ex. 100"
-          aria-label="Nombre de mots approximatif"
+          placeholder={t("exemple")}
+          aria-label={ts("nombreDeMots")}
           onChange={(ev) => {
             setSaisie(ev.target.value);
             const n = Number(ev.target.value);
@@ -371,7 +390,7 @@ function ReglageLongueur({
             }
           }}
         />
-        mots <span className="corriger__compte">· {sur === "la sélection" ? "sélection actuelle" : "texte actuel"} : {actuels}</span>
+        {t("motsUnite")} <span className="corriger__compte">{t(sur === "selection" ? "selectionActuelle" : "texteActuel", { mots: String(actuels) })}</span>
       </label>
     </div>
   );
@@ -382,11 +401,12 @@ const enClair = (t: string): string => (/[\p{L}\p{N}]/u.test(t) ? t.trim() : t.r
 
 /** Degrés 1 à 3 : la copie, en lecture, avec les changements au stylo. */
 function Marques({ revue, livre, onBasculer }: { revue: Revue; livre: Livre; onBasculer: (n: number) => void }) {
+  const t = useTranslations("scene.correction");
   const segments = segmentsParParagraphe(revue.propositions);
   return (
     <TexteLu
       texte={revue.texte}
-      libelle="Correction proposée, dans le texte de la scène"
+      libelle={t("dansLeTexte")}
       livre={livre}
       className="corr-texte"
       paragraphe={(bloc) => {
@@ -399,15 +419,15 @@ function Marques({ revue, livre, onBasculer }: { revue: Revue; livre: Livre; onB
               const refuse = revue.refuses.includes(seg.n);
               const avant = enClair(seg.retire);
               const apres = enClair(seg.ajoute);
-              const nom = !avant ? `ajouter « ${apres} »` : !apres ? `retirer « ${avant} »` : `« ${avant} » devient « ${apres} »`;
+              const nom = !avant ? t("ajouter", { apres }) : !apres ? t("retirer", { avant }) : t("devient", { avant, apres });
               return (
                 <button
                   key={k}
                   type="button"
                   className={`corr${refuse ? " corr--refuse" : ""}`}
                   aria-pressed={!refuse}
-                  aria-label={`Changement ${seg.n + 1} : ${nom}. ${refuse ? "Refusé" : "Gardé"}.`}
-                  title={refuse ? "Refusé. Cliquer pour le rétablir." : "Cliquer pour refuser ce changement."}
+                  aria-label={t(refuse ? "refuse" : "garde", { n: String(seg.n + 1), nom })}
+                  title={refuse ? t("retablir") : t("refuser")}
                   onClick={() => onBasculer(seg.n)}
                 >
                   {refuse ? (
@@ -432,36 +452,37 @@ function Marques({ revue, livre, onBasculer }: { revue: Revue; livre: Livre; onB
 function CoteACote({
   revue, livre, consigne, onOnglet, onModifier,
 }: { revue: Revue; livre: Livre; consigne: string; onOnglet: (o: Revue["onglet"]) => void; onModifier: (id: string, apres: string) => void }) {
+  const t = useTranslations("scene.correction");
   const parId = new Map(revue.propositions.map((p) => [p.id, p]));
   return (
     <div className="corr-cote" data-onglet={revue.onglet}>
       {/* Au degré 5, la proposition se juge d'après la consigne : elle reste sous les yeux, la colonne de droite étant repliée */}
       {revue.degre === 5 && consigne.trim() ? (
         <p className="corr-consigne">
-          <b>Consigne</b> {consigne.trim()}
+          <b>{t("consigne")}</b> {consigne.trim()}
         </p>
       ) : null}
-      <div className="corr-cote__onglets" role="tablist" aria-label="Textes à comparer">
+      <div className="corr-cote__onglets" role="tablist" aria-label={t("comparer")}>
         <button type="button" role="tab" aria-selected={revue.onglet === "scene"} onClick={() => onOnglet("scene")}>
-          Texte actuel
+          {t("texteActuelTitre")}
         </button>
         <button type="button" role="tab" aria-selected={revue.onglet === "proposition"} onClick={() => onOnglet("proposition")}>
           <Icone nom="ia" />
-          Proposition
+          {t("proposition")}
         </button>
       </div>
       <section className="corr-cote__col" data-col="scene" aria-labelledby="corr-scene-t">
-        <h3 id="corr-scene-t">Texte actuel</h3>
-        <TexteLu texte={revue.texte} libelle="Texte de la scène, tel qu’il est" livre={livre} />
+        <h3 id="corr-scene-t">{t("texteActuelTitre")}</h3>
+        <TexteLu texte={revue.texte} libelle={t("telQuIlEst")} livre={livre} />
       </section>
       <section className="corr-cote__col corr-cote__col--prop" data-col="proposition" aria-labelledby="corr-prop-t">
         <h3 id="corr-prop-t">
           <Icone nom="ia" />
-          Proposition
+          {t("proposition")}
         </h3>
         <TexteLu
           texte={revue.texte}
-          libelle="Proposition, modifiable"
+          libelle={t("modifiable")}
           livre={livre}
           paragraphe={(bloc) => {
             const p = parId.get(bloc.id);
@@ -475,6 +496,7 @@ function CoteACote({
 
 /** Un paragraphe de la proposition, modifiable, qui grandit avec son texte. */
 export function Champ({ valeur, change, onChange }: { valeur: string; change: boolean; onChange: (v: string) => void }): ReactNode {
+  const t = useTranslations("scene.correction");
   const ref = useRef<HTMLTextAreaElement>(null);
   // La hauteur suit le texte, et la largeur : un champ mesuré caché, ou avant que l'écran tourne, se remesure
   useLayoutEffect(() => {
@@ -493,7 +515,7 @@ export function Champ({ valeur, change, onChange }: { valeur: string; change: bo
     <textarea
       ref={ref}
       className={`corr-champ${change ? " corr-champ--change" : ""}`}
-      aria-label="Paragraphe proposé"
+      aria-label={t("paragraphe")}
       rows={1}
       value={valeur}
       spellCheck

@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icone } from "@/composants/Icone";
 import { referenceScene } from "@/domaine/recit";
-import { pluriel } from "@/domaine/texte";
 import type { RappelTextes as Rappel } from "@/serveur/copie";
 
 /**
@@ -10,18 +10,17 @@ import type { RappelTextes as Rappel } from "@/serveur/copie";
  * scènes, les références seules, avec le nombre quand une scène en porte plusieurs.
  */
 export function RappelTextes({ projetId, scenes }: { projetId: string; scenes: Rappel[] }) {
+  const t = useTranslations("projet.rappel");
   if (scenes.length === 0) return null;
   const total = scenes.reduce((n, s) => n + s.nombre, 0);
   const court = scenes.length > 2;
   return (
     <p className="rappel">
       <Icone nom="apart" />
-      <span>
-        {total} texte{pluriel(total)} gardé{pluriel(total)} à part :
-      </span>
+      <span>{t("textes", { n: total })}</span>
       {scenes.map((s, i) => (
         <span key={s.sceneId}>
-          {i > 0 ? (court ? "· " : "et ") : null}
+          {i > 0 ? (court ? "· " : `${t("et")} `) : null}
           <Link className="lien" href={`/projet/${projetId}/scene/${s.sceneId}?texte=${s.copieId}&de=suivi`}>
             <span className="code">{referenceScene(s.reference)}</span>
             {!court && s.titre ? ` ${s.titre}` : ""}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ToucheReact } from "react";
 import { ListeAModifier } from "@/composants/verification/Liste";
 import { listePropre } from "@/domaine/verification";
@@ -8,11 +9,11 @@ import { useAidesIa } from "@/composants/AidesIa";
 import { ChampQuiGrandit } from "@/composants/ChampQuiGrandit";
 import { Icone } from "@/composants/Icone";
 import { useMessage } from "@/composants/Messages";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import type { ReponseConsigne, ReponseTitres } from "@/serveur/aides-de-la-scene";
 import type { ReponseIdees } from "@/serveur/idees-de-choix";
 import type { ServicesImage } from "@/composants/copie/contexte";
 import { demanderAuxImages, garderLaProposition } from "@/composants/imagesCreees";
+import type { TextesDesImages } from "@/composants/importer";
 import type { DemandeDImage } from "@/serveur/images-creees";
 import { demandeDImage, fermerUneDemande, noterLImage, ouvrirLImage, promptDeLImage, propositionPosee, rendreUneProposition, reserverUneProposition, suivreLaDemande } from "../../../actions-images-creees";
 import { appelerUneAide } from "@/composants/PlusDEtoiles";
@@ -26,15 +27,22 @@ import { appelerUneAide } from "@/composants/PlusDEtoiles";
  * éteintes (F13).
  */
 
-const PAS_ENREGISTRE = "Vos dernières modifications ne sont pas encore enregistrées : réessayez dans un instant.";
+/** Ce qu'une demande dit quand elle n'aboutit pas : la session finie, ou l'aide muette ; lu par la page dans sa langue */
+export type MessagesDeLAide = { reconnecter: string; pasDeReponse: string };
 
-async function demander<R extends { ok: boolean }>(adresse: string, scene: string): Promise<R | { ok: false; message: string }> {
+/** Les messages d'une demande qui n'aboutit pas, dans la langue de l'écran. */
+export function useMessagesDeLAide(): MessagesDeLAide {
+  const tm = useTranslations("metier");
+  return { reconnecter: tm("ia.reconnecter"), pasDeReponse: tm("ia.pasDeReponse") };
+}
+
+async function demander<R extends { ok: boolean }>(adresse: string, scene: string, messages: MessagesDeLAide): Promise<R | { ok: false; message: string }> {
   try {
     const reponse = await appelerUneAide(adresse, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ scene }) });
-    if (reponse.status === 401) return { ok: false, message: "Connectez-vous de nouveau." };
+    if (reponse.status === 401) return { ok: false, message: messages.reconnecter };
     return (await reponse.json()) as R;
   } catch {
-    return { ok: false, message: MESSAGES_IA.pasDeReponse };
+    return { ok: false, message: messages.pasDeReponse };
   }
 }
 
@@ -43,21 +51,25 @@ async function demander<R extends { ok: boolean }>(adresse: string, scene: strin
  * description et créer l'image par `/ia/images`, copier le prompt sans IA, garder une proposition
  * comme une image importée.
  */
-export function imageDeScene(projetId: string, sceneId: string, ia: boolean): ServicesImage {
+export function imageDeScene(
+  projetId: string, sceneId: string, ia: boolean,
+  /** Les messages dans la langue de l'écran : « Cette image est déjà posée dans la scène. », et ceux de `useTextesDesImages` */
+  textes: { dejaPosee: string; images: TextesDesImages },
+): ServicesImage {
   return {
     ia,
     ouvrir: () => ouvrirLImage(sceneId),
     noter: (note) => noterLImage(sceneId, note),
-    proposer: (d) => demanderAuxImages({ demande: "description", scene: sceneId, ...d }),
+    proposer: (d) => demanderAuxImages({ demande: "description", scene: sceneId, ...d }, false, textes.images),
     creer: async (d) => {
-      const r = await demanderAuxImages<{ ok: true; demande: string } | { ok: false; message: string }>({ demande: "image-scene", scene: sceneId, ...d }, true);
+      const r = await demanderAuxImages<{ ok: true; demande: string } | { ok: false; message: string }>({ demande: "image-scene", scene: sceneId, ...d }, true, textes.images);
       window.dispatchEvent(new Event("image-de-scene"));
       return r;
     },
     suivre: (id) => suivreLaDemande(id),
     prompt: (d) => promptDeLImage(sceneId, d),
     adresse: (p) => `/images/proposition/${projetId}/${p}`,
-    garder: (p, demandeId) => garderReservee(projetId, demandeId, p),
+    garder: (p, demandeId) => garderReservee(projetId, demandeId, p, textes.dejaPosee, textes.images),
     fermer: async (id) => {
       await fermerUneDemande(id);
       window.dispatchEvent(new Event("image-de-scene"));
@@ -110,9 +122,11 @@ export function useImageDemandee(sceneId: string, suivre: boolean): DemandeDImag
  * fois, que l'adulte la garde dans le panneau ou que la page la pose d'office ; puis déposée comme une
  * image importée, et notée posée. Rend l'image, que la copie écrit dans le texte.
  */
-async function garderReservee(projetId: string, demandeId: string, proposition: string): Promise<{ ok: true; id: string } | { ok: false; erreur: string }> {
-  if (!(await reserverUneProposition(demandeId, proposition))) return { ok: false, erreur: DEJA_POSEE };
-  const fait = await garderLaProposition(projetId, proposition, []);
+async function garderReservee(
+  projetId: string, demandeId: string, proposition: string, dejaPosee: string, images?: TextesDesImages,
+): Promise<{ ok: true; id: string } | { ok: false; erreur: string }> {
+  if (!(await reserverUneProposition(demandeId, proposition))) return { ok: false, erreur: dejaPosee };
+  const fait = await garderLaProposition(projetId, proposition, [], images);
   if (!fait.ok) {
     await rendreUneProposition(demandeId, proposition);
     return fait;
@@ -120,13 +134,13 @@ async function garderReservee(projetId: string, demandeId: string, proposition: 
   await propositionPosee(demandeId, proposition, fait.id);
   return fait;
 }
-const DEJA_POSEE = "Cette image est déjà posée dans la scène.";
 
 /** Pose d'office la première image d'une demande prête, quand l'adulte a quitté le panneau. */
 export async function poserLaPremiere(projetId: string, demande: DemandeDImage): Promise<{ ok: true; image: string } | { ok: false }> {
   const premiere = demande.propositions[0];
   if (!premiere) return { ok: false };
-  const fait = await garderReservee(projetId, demande.id, premiere);
+  // Un refus n'est pas montré ici : la page n'en dit rien
+  const fait = await garderReservee(projetId, demande.id, premiere, "");
   return fait.ok ? { ok: true, image: fait.id } : { ok: false };
 }
 
@@ -134,17 +148,17 @@ export async function poserLaPremiere(projetId: string, demande: DemandeDImage):
  * « ✦ Idées de choix » (F13.3) : le panneau des idées, dans la copie, demande par cette adresse.
  * La page n'envoie que l'orientation et les libellés déjà montrés ; le serveur relit le reste.
  */
-export async function demanderDesIdees(scene: string, demande: { orientation: string; dejaMontrees: string[] }): Promise<ReponseIdees> {
+export async function demanderDesIdees(scene: string, demande: { orientation: string; dejaMontrees: string[] }, messages: MessagesDeLAide): Promise<ReponseIdees> {
   try {
     const reponse = await appelerUneAide("/ia/idees-choix", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ scene, orientation: demande.orientation, dejaMontrees: demande.dejaMontrees }),
     });
-    if (reponse.status === 401) return { ok: false, message: "Connectez-vous de nouveau." };
+    if (reponse.status === 401) return { ok: false, message: messages.reconnecter };
     return (await reponse.json()) as ReponseIdees;
   } catch {
-    return { ok: false, message: MESSAGES_IA.pasDeReponse };
+    return { ok: false, message: messages.pasDeReponse };
   }
 }
 
@@ -163,6 +177,9 @@ type Commun = {
 export function useTitreIa({
   sceneId, avantDePartir, actuel, onUtiliser, champ,
 }: Commun & { actuel: string; onUtiliser: (titre: string) => void; /** Le champ du titre, sous lequel la liste s'ouvre */ champ: () => HTMLElement | null }) {
+  const t = useTranslations("scene.aides");
+  const ts = useTranslations("scene");
+  const messages = useMessagesDeLAide();
   const aides = useAidesIa();
   const dire = useMessage();
   const [titres, setTitres] = useState<string[] | null>(null);
@@ -176,9 +193,9 @@ export function useTitreIa({
     setDemande(true);
     if (!(await avantDePartir())) {
       setDemande(false);
-      return dire({ texte: PAS_ENREGISTRE });
+      return dire({ texte: t("pasEnregistre") });
     }
-    const r = await demander<ReponseTitres>("/ia/titre", sceneId);
+    const r = await demander<ReponseTitres>("/ia/titre", sceneId, messages);
     setDemande(false);
     if (!r.ok) return dire({ texte: r.message });
     setTitres(r.titres);
@@ -186,11 +203,11 @@ export function useTitreIa({
   };
 
   const fermer = () => setTitres(null);
-  const utiliser = (t: string) => {
+  const utiliser = (titre: string) => {
     const avant = actuel;
     fermer();
-    onUtiliser(t);
-    dire({ texte: "Titre changé.", annuler: () => onUtiliser(avant) });
+    onUtiliser(titre);
+    dire({ texte: t("titreChange"), annuler: () => onUtiliser(avant) });
   };
 
   // Sous le titre, dans la fenêtre ; le premier titre prend le clavier
@@ -238,9 +255,9 @@ export function useTitreIa({
       ref={bouton}
       type="button"
       className="btn btn--discret ia-titre"
-      aria-label="Proposer des titres"
+      aria-label={t("proposerTitres")}
       aria-expanded={ouverte}
-      title="Demander à l’IA des titres"
+      title={t("demanderTitres")}
       disabled={demande}
       aria-busy={demande}
       onClick={() => (ouverte ? fermer() : void proposer())}
@@ -249,24 +266,24 @@ export function useTitreIa({
     </button>
   );
   const proposition = titres ? (
-    <div ref={liste} className="menu__liste flottant ia-titres" style={{ position: "fixed" }} role="group" aria-label="Titres proposés" onKeyDown={parcourir}>
+    <div ref={liste} className="menu__liste flottant ia-titres" style={{ position: "fixed" }} role="group" aria-label={t("titresProposes")} onKeyDown={parcourir}>
       <p className="ia-propose__tete">
         <Icone nom="ia" />
-        Titres proposés
-        <span>cliquez pour l’utiliser</span>
+        {t("titresProposes")}
+        <span>{t("cliquez")}</span>
       </p>
-      {titres.map((t) => (
-        <button key={t} type="button" className="ia-titres__choix" onClick={() => utiliser(t)}>
-          {t}
+      {titres.map((titre) => (
+        <button key={titre} type="button" className="ia-titres__choix" onClick={() => utiliser(titre)}>
+          {titre}
         </button>
       ))}
       <span className="ia-titres__pied">
         <button type="button" className="btn btn--petit btn--ia" disabled={demande} aria-busy={demande} onClick={() => void proposer()}>
           <Icone nom="ia" />
-          D’autres titres
+          {t("autresTitres")}
         </button>
         <button type="button" className="btn btn--petit btn--discret" onClick={fermer}>
-          Laisser
+          {ts("laisser")}
         </button>
       </span>
     </div>
@@ -290,6 +307,9 @@ export function useConsigneIa({
   /** Une demande part : l'autre proposition ouverte se referme */
   onDemande: () => void;
 }) {
+  const t = useTranslations("scene.aides");
+  const ts = useTranslations("scene");
+  const messages = useMessagesDeLAide();
   const aides = useAidesIa();
   const dire = useMessage();
   // En classe, la consigne et sa liste de vérification ; en mode personnel, la note seule (F13.2)
@@ -310,9 +330,9 @@ export function useConsigneIa({
     onDemande();
     if (!(await avantDePartir())) {
       setDemande(false);
-      return dire({ texte: PAS_ENREGISTRE });
+      return dire({ texte: t("pasEnregistre") });
     }
-    const r = await demander<ReponseConsigne>("/ia/consigne", sceneId);
+    const r = await demander<ReponseConsigne>("/ia/consigne", sceneId, messages);
     setDemande(false);
     if (!r.ok) return dire({ texte: r.message });
     setPropose(r.consigne);
@@ -328,7 +348,7 @@ export function useConsigneIa({
     const listeAvant = actuelleListe;
     setPropose(null);
     onUtiliser(texte, deClasse ? listePropre(listeProposee) : []);
-    dire({ texte: deClasse ? "Consigne et liste remplacées." : "Consigne remplacée.", annuler: () => onUtiliser(avant, listeAvant) });
+    dire({ texte: deClasse ? t("consigneEtListe") : t("consigneRemplacee"), annuler: () => onUtiliser(avant, listeAvant) });
   };
 
   if (!aides.proposer) return { bouton: null, proposition: null };
@@ -336,13 +356,13 @@ export function useConsigneIa({
     <button
       type="button"
       className="btn btn--petit btn--ia ia-formuler"
-      title={deClasse ? "Demander à l’IA de formuler la consigne d’après vos mots" : "Demander à l’IA une note d’intention d’après vos mots"}
+      title={deClasse ? t("formulerClasse") : t("formulerPersonnel")}
       disabled={demande}
       aria-busy={demande}
       onClick={() => void formuler()}
     >
       <Icone nom="ia" />
-      Formuler
+      {t("formuler")}
     </button>
   );
   const proposition =
@@ -350,26 +370,26 @@ export function useConsigneIa({
       <div ref={cadre} className="ia-propose ia-propose--consigne" role="group" aria-labelledby="ia-consigne-t">
         <p className="ia-propose__tete" id="ia-consigne-t">
           <Icone nom="ia" />
-          {deClasse ? "Consigne et liste proposées" : "Consigne proposée"}
-          <span>modifiable</span>
+          {deClasse ? t("proposeesClasse") : t("proposee")}
+          <span>{t("modifiable")}</span>
         </p>
         <ChampQuiGrandit
           className="pchamp"
-          aria-label="Consigne proposée"
+          aria-label={t("proposee")}
           rows={3}
           maxLength={4000}
           value={propose}
           onChange={(e) => setPropose(e.target.value)}
         />
         {deClasse ? (
-          <ListeAModifier key={tirage} depart={listeProposee} onChange={setListeProposee} titre="Liste proposée" etiquette="Élément proposé" cases={false} />
+          <ListeAModifier key={tirage} depart={listeProposee} onChange={setListeProposee} titre={t("listeProposee")} etiquette={t("elementPropose")} cases={false} />
         ) : null}
         <span className="ia-propose__gestes">
           <button type="button" className="btn btn--petit" disabled={!propose.trim()} onClick={utiliser}>
-            Utiliser
+            {t("utiliser")}
           </button>
           <button type="button" className="btn btn--petit btn--discret" onClick={() => setPropose(null)}>
-            Laisser
+            {ts("laisser")}
           </button>
         </span>
       </div>

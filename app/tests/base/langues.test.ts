@@ -77,3 +77,24 @@ describe("F16-AC03 — Comptes existants", () => {
     expect((await client.from("enseignants").select("langue").eq("id", lu.id).single()).data).toEqual({ langue: "fr" });
   });
 });
+
+describe("F16-AC17 — Papier (le réglage, lot 2)", () => {
+  const papierDe = async (id: string) => (await sql<{ papier: string | null }>("select papier from public.enseignants where id = $1", [id]))[0]?.papier;
+
+  it("étant donné un compte neuf, alors son papier est vide, et le navigateur le propose ; l'adulte choisit Letter, puis A4", async () => {
+    const hughes = await creerEnseignant("Mrs Hughes");
+    expect(await papierDe(hughes.id)).toBeNull();
+    expect((await hughes.base.from("enseignants").update({ papier: "letter" }).eq("id", hughes.id)).error).toBeNull();
+    expect(await papierDe(hughes.id)).toBe("letter");
+    expect((await hughes.base.from("enseignants").update({ papier: "a4" }).eq("id", hughes.id)).error).toBeNull();
+    expect(await papierDe(hughes.id)).toBe("a4");
+  });
+
+  it("un autre format est refusé, et l'adulte ne change que le sien", async () => {
+    const hughes = await creerEnseignant();
+    const autre = await creerEnseignant();
+    expect((await hughes.base.from("enseignants").update({ papier: "a5" }).eq("id", hughes.id)).error).not.toBeNull();
+    await hughes.base.from("enseignants").update({ papier: "letter" }).eq("id", autre.id);
+    expect(await papierDe(autre.id)).toBeNull();
+  });
+});

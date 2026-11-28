@@ -30,7 +30,7 @@ describe("Une seule règle pour le PDF définitif et le partage (F11.2)", () => 
 
   it("F11-AC04, F11-AC05 — une scène du livre à finir refuse le PDF et le partage ; une scène hors du livre, même en cours, ne bloque rien", () => {
     const c = conditionsDuLivre(controles([...livreFini.slice(0, 1), { ref: 2, fin: true, etat: "cours" }]), PRET);
-    expect(c.pdf).toEqual({ possible: false, raisons: [{ etape: "relire", texte: "1 scène à finir" }] });
+    expect(c.pdf).toEqual({ possible: false, raisons: [{ etape: "relire", texte: "1 scène à finir", morceaux: [{ cle: "finir", n: 1 }] }] });
     expect(c.partage.possible).toBe(false);
     expect(conditionsDuLivre(controles([...livreFini, { ref: 3, hors: true, etat: "cours" }]), PRET).pdf.possible).toBe(true);
   });
@@ -46,18 +46,18 @@ describe("Une seule règle pour le PDF définitif et le partage (F11.2)", () => 
     );
     expect(c.pdf.possible).toBe(false);
     expect(c.pdf.raisons).toEqual([
-      { etape: "relire", texte: "1 à corriger" },
-      { etape: "chemins", texte: "2 à corriger" },
+      { etape: "relire", texte: "1 à corriger", morceaux: [{ cle: "corriger", n: 1 }] },
+      { etape: "chemins", texte: "2 à corriger", morceaux: [{ cle: "corriger", n: 2 }] },
     ]);
   });
 
   it("F11-AC99 — un doute sur l'ordre refuse le PDF définitif, pas le partage ; sans « La mise en page me convient », le PDF attend sa déclaration", () => {
     const pts = controles(livreFini);
     const doute = conditionsDuLivre(pts, { ...PRET, doute: true });
-    expect(doute.pdf).toEqual({ possible: false, raisons: [{ etape: "page", texte: "L’ordre des passages est à confirmer" }] });
+    expect(doute.pdf).toEqual({ possible: false, raisons: [{ etape: "page", texte: "L’ordre des passages est à confirmer", morceaux: [{ cle: "doute" }] }] });
     expect(doute.partage.possible).toBe(true);
-    expect(conditionsDuLivre(pts, { ...PRET, convient: false }).pdf.raisons).toEqual([{ etape: "page", texte: "« La mise en page me convient » reste à déclarer" }]);
-    expect(conditionsDuLivre(pts, { ...PRET, imprimerOuvert: false }).partage.raisons).toEqual([{ etape: "sortie", texte: "« Imprimer et partager » n’est pas encore ouverte" }]);
+    expect(conditionsDuLivre(pts, { ...PRET, convient: false }).pdf.raisons).toEqual([{ etape: "page", texte: "« La mise en page me convient » reste à déclarer", morceaux: [{ cle: "convient" }] }]);
+    expect(conditionsDuLivre(pts, { ...PRET, imprimerOuvert: false }).partage.raisons).toEqual([{ etape: "sortie", texte: "« Imprimer et partager » n’est pas encore ouverte", morceaux: [{ cle: "imprimer" }] }]);
   });
 
   it("F11-AC100, F04-AC33 — une image peu définie et des actions sans feuille d'aventure ne bloquent rien ; elles sont rappelées", () => {

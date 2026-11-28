@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Dragon } from "@/composants/Dragon";
 import { Icone } from "@/composants/Icone";
@@ -12,6 +13,7 @@ import { chapitresLus, livreLuDe, premiersMots, type ChapitreLu, type Presentati
 import type { TexteLeger } from "@/domaine/pages";
 import { BarreDeLaFeuille, Feuille, useAuDessusDuClavier } from "./Feuille";
 import { basculerDansLaListe, dansLaListe, listeDesObjets } from "@/domaine/inventaire";
+import { NOM_DU_SITE, type Langue } from "@/langues/langues";
 import { Mots, Passage, SourceDesImages, type SourceImage } from "./Passage";
 
 /**
@@ -73,6 +75,7 @@ function ImagePleinePage({ image, source, alt }: { image: string; source: Source
  * situation qu'une feuille de recherche fait étudier. Un numéro absent du livre se dit, et l'on reste.
  */
 function AllerAuPassage({ trouver, onAller, focus = false }: { trouver: (n: number) => string | null; onAller: (id: string) => void; focus?: boolean }) {
+  const t = useTranslations("lecture.enLigne");
   const [saisie, setSaisie] = useState("");
   const [absent, setAbsent] = useState<string | null>(null);
   return (
@@ -85,7 +88,7 @@ function AllerAuPassage({ trouver, onAller, focus = false }: { trouver: (n: numb
         else setAbsent(saisie);
       }}
     >
-      <label htmlFor="aller-au-passage">Aller au passage n°</label>
+      <label htmlFor="aller-au-passage">{t("allerAuPassage")}</label>
       <div className="lecteur__aller-saisie">
         <input
           id="aller-au-passage"
@@ -103,13 +106,13 @@ function AllerAuPassage({ trouver, onAller, focus = false }: { trouver: (n: numb
             setAbsent(null);
           }}
         />
-        <button type="submit" className="btn btn--primaire" disabled={!saisie} aria-label="Y aller">
+        <button type="submit" className="btn btn--primaire" disabled={!saisie} aria-label={t("yAller")}>
           <Icone nom="fleche" />
         </button>
       </div>
       {absent ? (
         <p className="lecteur__aller-absent" id="aller-au-passage-absent" role="alert">
-          Il n’y a pas de passage {absent} dans ce livre.
+          {t("absent", { numero: absent })}
         </p>
       ) : null}
     </form>
@@ -117,10 +120,11 @@ function AllerAuPassage({ trouver, onAller, focus = false }: { trouver: (n: numb
 }
 
 function PageDesAuteurs({ p, source }: { p: NonNullable<PresentationPartagee["auteurs"]>; source: SourceImage }) {
+  const t = useTranslations("lecture.enLigne");
   return (
-    <section className="lecteur__presentation lecteur__auteurs recit" aria-label="Les auteurs">
+    <section className="lecteur__presentation lecteur__auteurs recit" aria-label={t("lesAuteurs")}>
       {p.image ? (
-        <ImagePleinePage image={p.image} source={source} alt="Les auteurs du livre" />
+        <ImagePleinePage image={p.image} source={source} alt={t("auteursDuLivre")} />
       ) : (
         <>
           {p.introduction ? <p className="lecteur__auteurs-intro">{p.introduction}</p> : null}
@@ -137,30 +141,32 @@ function PageDesAuteurs({ p, source }: { p: NonNullable<PresentationPartagee["au
 }
 
 function PageDeFin({ p, source }: { p: NonNullable<PresentationPartagee["fin"]>; source: SourceImage }) {
+  const t = useTranslations("lecture.enLigne");
   return (
-    <section className="lecteur__presentation recit" aria-label="Page de fin">
-      {p.image ? <ImagePleinePage image={p.image} source={source} alt="Page de fin du livre" /> : <TexteCourt texte={p.texte} />}
+    <section className="lecteur__presentation recit" aria-label={t("pageDeFin")}>
+      {p.image ? <ImagePleinePage image={p.image} source={source} alt={t("pageDeFinDuLivre")} /> : <TexteCourt texte={p.texte} />}
     </section>
   );
 }
 
 /** « Comment lire ce livre » à l'écran : le texte de l'application, puis les règles de l'adulte (F12.1, amendement du 2 octobre 2026). */
 function CommentLire({ version, retour }: { version: VersionPartagee; retour: ReactNode }) {
+  const t = useTranslations("lecture");
   const c = version.presentation?.commentLire;
   return (
     <article className="lecteur__page recit lecteur__comment" aria-labelledby="comment-t">
       <h1 id="comment-t" className="lecteur__titre-page">
-        Comment lire ce livre
+        {t("enLigne.comment.titre")}
       </h1>
-      <p>Ce livre ne se lit pas d’une traite : c’est toi qui choisis le chemin du héros.</p>
-      <p>À la fin de chaque passage, choisis ce que tu veux faire : touche ta phrase, et tu arrives au passage qui porte son numéro.</p>
-      <p>Tu peux revenir en arrière quand tu veux : « Parcours » garde la liste des passages que tu as lus.</p>
-      {c?.enigmes ? <p>Parfois, un passage cache une énigme : trouve le bon numéro et écris-le dans la case pour continuer.</p> : null}
-      {version.feuille ? <p>Ta feuille d’aventure s’ouvre avec « Ma feuille » : c’est toi qui la remplis, comme au crayon. Rien n’y est vérifié.</p> : null}
-      <p>Certaines fins sont heureuses, d’autres non : tu peux toujours recommencer et essayer un autre chemin.</p>
+      <p>{t("enLigne.comment.traite")}</p>
+      <p>{t("enLigne.comment.choisir")}</p>
+      <p>{t("enLigne.comment.revenir")}</p>
+      {c?.enigmes ? <p>{t("enLigne.comment.enigme")}</p> : null}
+      {version.feuille ? <p>{t("enLigne.comment.feuille")}</p> : null}
+      <p>{t("enLigne.comment.fins")}</p>
       {c?.regles.trim() ? (
         <section className="lecteur__regles" aria-labelledby="regles-t">
-          <h2 id="regles-t">Règles du jeu</h2>
+          <h2 id="regles-t">{t("commun.reglesDuJeu")}</h2>
           {c.regles.split(/\n+/).map((l, i) => (
             <p key={i}>{l}</p>
           ))}
@@ -177,9 +183,11 @@ function CommentLire({ version, retour }: { version: VersionPartagee; retour: Re
  * l'accueil.
  */
 function EcritAvec() {
+  const t = useTranslations("lecture.enLigne");
+  const langue = useLocale() as Langue;
   return (
     <p className="lecteur__mention">
-      <Link href="/">Écrit avec Il était une classe</Link>
+      <Link href="/">{t("ecritAvec", { site: NOM_DU_SITE[langue] })}</Link>
     </p>
   );
 }
@@ -201,6 +209,8 @@ export function LecteurEnLigne({
   /** Le lien de lecture : la mention « Écrit avec Il était une classe » (F14-AC34) */
   mention?: boolean;
 }) {
+  const t = useTranslations("lecture");
+  const langue = useLocale() as Langue;
   const dire = useMessage();
   const livre = useMemo(() => livreLuDe(version), [version]);
   const chapitres = useMemo(() => (version.aChoix ? [] : chapitresLus(version)), [version]);
@@ -264,7 +274,7 @@ export function LecteurEnLigne({
   }, [feuilleOuverte]);
 
   if (!debut) {
-    return <p className="lecteur__vide">Ce livre n’a pas encore de passage à lire.</p>;
+    return <p className="lecteur__vide">{t("enLigne.vide")}</p>;
   }
 
   const lancer = (l: LectureGardee) => {
@@ -275,7 +285,7 @@ export function LecteurEnLigne({
     const ancienne = g ?? retenue.lecture;
     lancer(neuve()!);
     setRetenue({ lecture: null, perdue: false });
-    if (ancienne && ancienne.parcours.etapes.length > 1) dire({ texte: "La lecture reprend au début.", annuler: () => lancer(ancienne) });
+    if (ancienne && ancienne.parcours.etapes.length > 1) dire({ texte: t("commun.repriseAuDebut"), annuler: () => lancer(ancienne) });
   };
   const aller = (vers: string, renvoi?: string) =>
     setG((x) => (x ? { ...x, parcours: suivre(x.parcours, vers), deja: renvoi && !x.deja.includes(renvoi) ? [...x.deja, renvoi] : x.deja } : x));
@@ -309,19 +319,22 @@ export function LecteurEnLigne({
   const reprise = enCours && enCours.parcours.etapes.length > 1 ? enCours : null;
   const ouReprendre = (l: LectureGardee) => {
     const pid = l.parcours.etapes[l.parcours.position];
-    if (version.aChoix) return `Continuer au passage ${version.passages.find((p) => p.id === pid)?.numero ?? ""}`;
-    return `Continuer au chapitre ${chapitres.find((c) => c.passages[0].id === pid)?.numero ?? ""}`;
+    if (version.aChoix) return t("enLigne.continuerAuPassage", { numero: String(version.passages.find((p) => p.id === pid)?.numero ?? "") });
+    return t("enLigne.continuerAuChapitre", { numero: String(chapitres.find((c) => c.passages[0].id === pid)?.numero ?? "") });
   };
   const nomDe = (pid: string) => {
     const p = version.passages.find((x) => x.id === pid);
-    if (!p) return "Passage";
+    if (!p) return t("commun.passage");
     if (!version.aChoix) {
       const c = chapitres.find((x) => x.passages[0].id === pid);
-      return c ? `Chapitre ${c.numero}${c.titre ? ` · ${c.titre}` : ""}` : "Chapitre";
+      if (!c) return t("enLigne.chapitreSeul");
+      return c.titre ? t("enLigne.chapitreEtTitre", { numero: String(c.numero), titre: c.titre }) : t("enLigne.chapitre", { numero: String(c.numero) });
     }
     return `${p.numero ?? ""} · ${premiersMots(p)}`;
   };
 
+  // « Retour à la bibliothèque » : le nom en minuscules, sauf en allemand, où un nom garde sa majuscule
+  const retourA = retour ? t("enLigne.retourA", { nom: langue === "de" ? retour.nom : retour.nom.toLowerCase() }) : "";
   // La liste où se notent les objets nommés par une action (F04-AC44)
   const liste = listeDesObjets(livre.feuille);
   const inventaire = liste && g
@@ -353,11 +366,11 @@ export function LecteurEnLigne({
               du livre, qui reste le nom de la barre (demandé par le porteur le 23 octobre 2026) */}
           {retour ? (
             // À la place du dragon, dans la même case, séparée du titre par le même filet : la flèche seule
-            <Link href={retour.href} className="lecteur__site lecteur__vers-bibliotheque" aria-label={`Retour à la ${retour.nom.toLowerCase()}`} title={`Retour à la ${retour.nom.toLowerCase()}`}>
+            <Link href={retour.href} className="lecteur__site lecteur__vers-bibliotheque" aria-label={retourA} title={retourA}>
               <Icone nom="fleche-g" />
             </Link>
           ) : mention ? (
-            <Link href="/" className="lecteur__site" aria-label="Il était une classe, accueil du site" title="Il était une classe">
+            <Link href="/" className="lecteur__site" aria-label={t("enLigne.accueilDuSite", { site: NOM_DU_SITE[langue] })} title={NOM_DU_SITE[langue]}>
               <Dragon className="lecteur__dragon" />
             </Link>
           ) : null}
@@ -365,34 +378,34 @@ export function LecteurEnLigne({
           {ecran.sorte === "accueil" ? (
             <span className="lecteur__nom recit">{version.titre}</span>
           ) : (
-            <button type="button" className="lecteur__nom recit" title="Revenir à la page de titre" onClick={() => setEcran({ sorte: "accueil" })}>
+            <button type="button" className="lecteur__nom recit" title={t("enLigne.pageDeTitre")} onClick={() => setEcran({ sorte: "accueil" })}>
               {version.titre}
             </button>
           )}
-          <nav className="lecteur__outils" aria-label="Outils de lecture">
+          <nav className="lecteur__outils" aria-label={t("enLigne.outils")}>
             {commentLire ? (
               <button type="button" className="lecteur__outil" aria-pressed={ecran.sorte === "comment"} onClick={() => setEcran(ecran.sorte === "comment" ? { sorte: g ? "lecture" : "accueil" } : { sorte: "comment" })}>
                 <Icone nom="aide" />
-                <span>Comment lire</span>
+                <span>{t("enLigne.commentLire")}</span>
               </button>
             ) : null}
             {livre.feuille && g && ecran.sorte === "lecture" ? (
               <button type="button" className="lecteur__outil lecteur__feuille-b" aria-expanded={feuilleOuverte} aria-controls="feuille-aventure" onClick={() => (feuilleOuverte ? setFeuilleOuverte(false) : ouvrirFeuille())}>
                 <Icone nom="feuille" />
-                <span>Ma feuille</span>
+                <span>{t("commun.maFeuille")}</span>
               </button>
             ) : null}
             {g && ecran.sorte === "lecture" ? (
               <div className="lecteur__parcours">
                 <button type="button" className="lecteur__outil" aria-expanded={parcoursOuvert} onClick={() => setParcoursOuvert((o) => !o)}>
                   <Icone nom={version.aChoix ? "chemins" : "cahier"} />
-                  <span>{version.aChoix ? "Parcours" : "Sommaire"}</span>
+                  <span>{version.aChoix ? t("commun.parcours") : t("enLigne.sommaire")}</span>
                   {version.aChoix ? <span className="lecteur__compte">{g.parcours.position + 1}</span> : null}
                 </button>
                 {parcoursOuvert ? (
                   <div className="lecteur__menu">
                   {version.aChoix ? <AllerAuPassage trouver={parNumero} onAller={sauter} /> : null}
-                  <ol className="lecteur__etapes" aria-label={version.aChoix ? "Passages lus" : "Sommaire"}>
+                  <ol className="lecteur__etapes" aria-label={version.aChoix ? t("enLigne.passagesLus") : t("enLigne.sommaire")}>
                     {version.aChoix
                       ? g.parcours.etapes.map((e, i) => (
                           <li key={`${i}-${e}`}>
@@ -418,7 +431,7 @@ export function LecteurEnLigne({
                                 setParcoursOuvert(false);
                               }}
                             >
-                              <b>{c.numero}</b> {c.titre || `Chapitre ${c.numero}`}
+                              <b>{c.numero}</b> {c.titre || t("enLigne.chapitre", { numero: String(c.numero) })}
                             </button>
                           </li>
                         ))}
@@ -456,7 +469,7 @@ export function LecteurEnLigne({
                 )}
                 <div className="lecteur__depart">
                   {/* Dit avant le bouton : le lecteur sait pourquoi il repart du début (F12-AC25) */}
-                  {pret && retenue.perdue && !g ? <p className="lecteur__perdue">Le livre a été mis à jour : la lecture reprend au début.</p> : null}
+                  {pret && retenue.perdue && !g ? <p className="lecteur__perdue">{t("enLigne.misAJour")}</p> : null}
                   {!pret ? null : reprise ? (
                     <>
                       <button type="button" className="btn btn--primaire btn--grand" onClick={() => lancer(reprise)}>
@@ -465,18 +478,18 @@ export function LecteurEnLigne({
                       </button>
                       <button type="button" className="btn" onClick={recommencer}>
                         <Icone nom="refaire" />
-                        Recommencer au début
+                        {t("commun.recommencerAuDebut")}
                       </button>
                     </>
                   ) : (
                     <button type="button" className="btn btn--primaire btn--grand" onClick={() => lancer(neuve()!)}>
                       <Icone nom="fleche" />
-                      Commencer la lecture
+                      {t("enLigne.commencer")}
                     </button>
                   )}
                   {commentLire ? (
                     <button type="button" className="lien" onClick={() => setEcran({ sorte: "comment" })}>
-                      Comment lire ce livre
+                      {t("enLigne.comment.titre")}
                     </button>
                   ) : null}
                   {pret && version.aChoix ? (
@@ -484,7 +497,7 @@ export function LecteurEnLigne({
                       <AllerAuPassage trouver={parNumero} onAller={sauter} focus />
                     ) : (
                       <button type="button" className="lien" onClick={() => setAllerOuvert(true)}>
-                        Aller à un passage
+                        {t("enLigne.allerAUnPassage")}
                       </button>
                     )
                   ) : null}
@@ -499,13 +512,13 @@ export function LecteurEnLigne({
               retour={
                 <button type="button" className="btn" onClick={() => setEcran({ sorte: g ? "lecture" : "accueil" })}>
                   <Icone nom="fleche-g" />
-                  {g && id ? `Reprendre au passage ${version.passages.find((p) => p.id === id)?.numero ?? ""}` : "Retour à la première page"}
+                  {g && id ? t("enLigne.reprendreAuPassage", { numero: String(version.passages.find((p) => p.id === id)?.numero ?? "") }) : t("enLigne.premierePage")}
                 </button>
               }
             />
           ) : passage ? (
             <>
-              <article className="lecteur__page" aria-label={`Passage ${passage.numero ?? ""}`}>
+              <article className="lecteur__page" aria-label={t("commun.numeroDuPassage", { numero: String(passage.numero ?? "") })}>
                 {passage.partie ? <p className="lecteur__partie recit">{passage.partie}</p> : null}
                 {passage.numero ? <p className="lu-numero-passage">{passage.numero}</p> : null}
                 <Passage
@@ -524,7 +537,7 @@ export function LecteurEnLigne({
                     <p className="lu-fin__marque">{version.marqueFin}</p>
                     <button type="button" className="btn" onClick={recommencer}>
                       <Icone nom="refaire" />
-                      Recommencer
+                      {t("commun.recommencer")}
                     </button>
                   </div>
                 ) : null}
@@ -537,18 +550,18 @@ export function LecteurEnLigne({
                 <p className="lecteur__precedent">
                   <button type="button" className="lien" onClick={precedent}>
                     <Icone nom="fleche-g" />
-                    Revenir au passage précédent
+                    {t("commun.precedent")}
                   </button>
                 </p>
               ) : null}
             </>
           ) : chapitre ? (
             <>
-              <article className="lecteur__page" aria-label={chapitre.titre || `Chapitre ${chapitre.numero}`}>
+              <article className="lecteur__page" aria-label={chapitre.titre || t("enLigne.chapitre", { numero: String(chapitre.numero) })}>
                 {chapitre.partie ? <p className="lecteur__partie recit">{chapitre.partie}</p> : null}
                 {chapitre.imprime ? (
                   <h2 className="lecteur__chapitre recit">
-                    <span>Chapitre {chapitre.numero}</span>
+                    <span>{t("enLigne.chapitre", { numero: String(chapitre.numero) })}</span>
                     {chapitre.titre}
                   </h2>
                 ) : null}
@@ -577,20 +590,20 @@ export function LecteurEnLigne({
                 {rangChapitre > 0 ? (
                   <button type="button" className="btn" onClick={() => aller(chapitres[rangChapitre - 1].passages[0].id)}>
                     <Icone nom="fleche-g" />
-                    Chapitre précédent
+                    {t("enLigne.chapitrePrecedent")}
                   </button>
                 ) : (
                   <span />
                 )}
                 {rangChapitre < chapitres.length - 1 ? (
                   <button type="button" className="btn btn--primaire" onClick={() => aller(chapitres[rangChapitre + 1].passages[0].id)}>
-                    Chapitre suivant
+                    {t("enLigne.chapitreSuivant")}
                     <Icone nom="fleche" />
                   </button>
                 ) : (
                   <button type="button" className="btn" onClick={recommencer}>
                     <Icone nom="refaire" />
-                    Relire depuis le début
+                    {t("enLigne.relire")}
                   </button>
                 )}
               </p>
@@ -599,12 +612,12 @@ export function LecteurEnLigne({
         </main>
 
         {feuille && ecran.sorte === "lecture" ? (
-          <aside ref={aside} id="feuille-aventure" className={`lecteur__feuille${feuilleOuverte ? " est-ouverte" : ""}`} aria-label="Feuille d’aventure">
+          <aside ref={aside} id="feuille-aventure" className={`lecteur__feuille${feuilleOuverte ? " est-ouverte" : ""}`} aria-label={t("commun.feuilleDAventure")}>
             <header>
-              <h2 className="recit">Feuille d’aventure</h2>
+              <h2 className="recit">{t("commun.feuilleDAventure")}</h2>
               <button type="button" className="lien lecture__ranger" onClick={() => setFeuilleOuverte(false)}>
                 <Icone nom="fermer" />
-                Ranger
+                {t("commun.ranger")}
               </button>
             </header>
             {feuille}

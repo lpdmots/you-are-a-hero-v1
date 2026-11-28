@@ -1,11 +1,12 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { TexteLu } from "@/composants/copie/Blocs";
 import type { Livre } from "@/composants/copie/contexte";
 import { avantDePartir } from "@/composants/copie/sortie";
 import { Panneau } from "@/composants/Panneau";
-import { heureEnMots, jourEnMots } from "@/domaine/dates";
+import { heureEnMots, jourEnMots } from "@/langues/formats";
 import { nomPourEleves } from "@/domaine/eleves";
 import type { ElevePlan } from "@/domaine/recit";
 import { de } from "@/domaine/texte";
@@ -13,13 +14,20 @@ import type { TexteDeScene, VersionPrecedente } from "@/serveur/copie";
 import { lireVersions, remettreVersion } from "../../../actions-texte";
 
 /** « Avant les modifications d'Alice, mardi 6 octobre » : la personne et le jour (F08.2). */
-export function nomDeVersion(v: VersionPrecedente, eleves: readonly ElevePlan[], deClasse: boolean): string {
-  if (v.sorte === "remplace") return `Texte remplacé ${jourEnMots(v.creeLe)} à ${heureEnMots(v.creeLe)}`;
-  const jour = jourEnMots(v.jour);
-  if (!deClasse) return `Avant les modifications du ${jour}`;
-  if (v.deLAdulte) return `Avant vos modifications, ${jour}`;
-  const eleve = eleves.find((e) => e.id === v.eleveId);
-  return eleve ? `Avant les modifications ${de(nomPourEleves(eleve, eleves))}, ${jour}` : `Avant les modifications d’un élève, ${jour}`;
+function useNomDeVersion(eleves: readonly ElevePlan[], deClasse: boolean): (v: VersionPrecedente) => string {
+  const t = useTranslations("scene.versions");
+  const langue = useLocale();
+  return (v) => {
+    if (v.sorte === "remplace") return t("remplace", { jour: jourEnMots(langue, v.creeLe), heure: heureEnMots(langue, v.creeLe) });
+    const jour = jourEnMots(langue, v.jour);
+    if (!deClasse) return t("personnel", { jour });
+    if (v.deLAdulte) return t("adulte", { jour });
+    const eleve = eleves.find((e) => e.id === v.eleveId);
+    if (!eleve) return t("unEleve", { jour });
+    const prenom = nomPourEleves(eleve, eleves);
+    // « de Bilal », « d’Inès » en français ; le prénom seul ailleurs
+    return t("eleve", { dePrenom: langue === "fr" ? de(prenom) : prenom, jour });
+  };
 }
 
 /**
@@ -33,6 +41,9 @@ export function VersionsPrecedentes({
 }: {
   sceneId: string; eleves: ElevePlan[]; deClasse: boolean; livre: Livre; onFermer: () => void; onRemis: (scene: TexteDeScene) => void;
 }) {
+  const t = useTranslations("scene.versions");
+  const ts = useTranslations("scene");
+  const nomDeVersion = useNomDeVersion(eleves, deClasse);
   const [versions, setVersions] = useState<VersionPrecedente[] | null>(null);
   const [choisie, setChoisie] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -59,7 +70,7 @@ export function VersionsPrecedentes({
     // Ce qui vient d'être tapé dans la scène s'enregistre d'abord : c'est ce texte qui sera gardé
     if (!(await avantDePartir())) {
       setEnCours(false);
-      return setErreur("Vos dernières corrections ne sont pas encore enregistrées : réessayez dans un instant.");
+      return setErreur(ts("pasEnregistre"));
     }
     const fait = await remettreVersion(lue.id, sceneId);
     setEnCours(false);
@@ -69,18 +80,18 @@ export function VersionsPrecedentes({
 
   return (
     <Panneau
-      titre="Versions précédentes"
-      sous="Le texte tel qu’il était avant d’être modifié, une fois par personne et par jour."
+      titre={t("titre")}
+      sous={t("sous")}
       onFermer={onFermer}
       pied={
         <>
           {lue ? (
             <button type="button" className="btn btn--primaire btn--grand" disabled={enCours} aria-busy={enCours || undefined} onClick={() => void remettre()}>
-              Mettre ce texte dans la scène
+              {ts("mettreDansLaScene")}
             </button>
           ) : null}
           <button type="button" className="btn btn--grand" onClick={onFermer}>
-            Fermer
+            {ts("fermer")}
           </button>
         </>
       }
@@ -90,24 +101,24 @@ export function VersionsPrecedentes({
           {erreur}
         </p>
       ) : null}
-      {versions === null && !erreur ? <p role="status">Chargement…</p> : null}
+      {versions === null && !erreur ? <p role="status">{t("chargement")}</p> : null}
       {versions?.length === 0 ? (
-        <p>Aucune version précédente pour cette scène. Il s’en garde une dès qu’un texte déjà écrit est modifié.</p>
+        <p>{t("aucune")}</p>
       ) : null}
       {versions?.length ? (
         <>
-          <ul className="versions" aria-label="Versions précédentes">
+          <ul className="versions" aria-label={t("titre")}>
             {versions.map((v) => (
               <li key={v.id}>
                 <button type="button" aria-pressed={v.id === choisie} onClick={() => setChoisie(v.id)}>
-                  {nomDeVersion(v, eleves, deClasse)}
+                  {nomDeVersion(v)}
                 </button>
               </li>
             ))}
           </ul>
           {lue ? (
             <div className="version-lue">
-              <TexteLu texte={lue.texte} libelle={nomDeVersion(lue, eleves, deClasse)} livre={livre} />
+              <TexteLu texte={lue.texte} libelle={nomDeVersion(lue)} livre={livre} />
             </div>
           ) : null}
         </>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { Gommette, PlacesVides } from "@/composants/Gommette";
@@ -10,15 +11,16 @@ import { Panneau } from "@/composants/Panneau";
 import { formerIdentifiant, identifiantPourClasse } from "@/domaine/acces";
 import { libelleAnnee } from "@/domaine/annee";
 import { trier } from "@/domaine/eleves";
-import { textePlage } from "@/domaine/horaires";
-import { pluriel } from "@/domaine/texte";
+import { textePlageEn } from "@/domaine/horaires";
+import type { Langue } from "@/langues/langues";
 import type { Classe } from "@/serveur/lectures";
 import { AideClasses } from "./AideClasses";
 import { creerClasse } from "./actions";
 import styles from "./classes.module.css";
 
-export const horairesEnTexte = (c: Pick<Classe, "horairesLimites" | "plages">): string[] =>
-  c.horairesLimites && c.plages.length ? c.plages.map(textePlage) : ["Pas de limite d’horaire"];
+/** Les horaires d'une classe, une ligne par plage ; `sansLimite` dit « Pas de limite d'horaire » dans la langue de l'écran. */
+export const horairesEnTexte = (c: Pick<Classe, "horairesLimites" | "plages">, langue: Langue, sansLimite: string): string[] =>
+  c.horairesLimites && c.plages.length ? c.plages.map((p) => textePlageEn(langue, p)) : [sansLimite];
 
 export function MesClasses({
   classes, annees, aideMasquee, aideVue, nouvelle, message,
@@ -30,6 +32,9 @@ export function MesClasses({
   nouvelle: boolean;
   message: string | null;
 }) {
+  const t = useTranslations("classes");
+  const te = useTranslations("classes.erreurs");
+  const langue = useLocale();
   const routeur = useRouter();
   const [aide, setAide] = useState(!aideMasquee && !aideVue && !nouvelle && !message);
   const [vue, setVue] = useState(aideVue);
@@ -46,7 +51,7 @@ export function MesClasses({
   if (aide) {
     return (
       <div className="page">
-        <h1 className="vh">Mes classes</h1>
+        <h1 className="vh">{t("titre")}</h1>
         <AideClasses dejaVue={vue} masquee={aideMasquee} onCommencer={() => { setVue(true); setAide(false); }} />
       </div>
     );
@@ -55,7 +60,7 @@ export function MesClasses({
   const creer = () => {
     if (enCours) return;
     if (!nom.trim()) {
-      setErreur("Donnez un nom à la classe.");
+      setErreur(te("nomManquant"));
       return;
     }
     setErreur(null);
@@ -74,9 +79,9 @@ export function MesClasses({
   };
 
   const boutonAide = (
-    <button type="button" className="aide-bouton" onClick={() => setAide(true)} title="Que fait-on ici ?">
+    <button type="button" className="aide-bouton" onClick={() => setAide(true)} title={t("aideQuestion")}>
       <Icone nom="aide" />
-      Aide
+      {t("aideBouton")}
     </button>
   );
   const cours = classes.filter((c) => c.enCours);
@@ -86,13 +91,13 @@ export function MesClasses({
     <div className="page">
       {message ? <MessageAuChargement texte={message} /> : null}
       <header className="page-tete">
-        <h1>Mes classes</h1>
+        <h1>{t("titre")}</h1>
         <div className="page-tete__cmd">
           {boutonAide}
           {classes.length ? (
             <button type="button" className="btn" onClick={() => setPanneau(true)}>
               <Icone nom="plus" />
-              Nouvelle classe
+              {t("liste.nouvelle")}
             </button>
           ) : null}
         </div>
@@ -103,11 +108,11 @@ export function MesClasses({
           <div className={styles.places} aria-hidden="true">
             <PlacesVides nombre={7} />
           </div>
-          <h2 id="vide-t">Pas encore de classe</h2>
-          <p>Créez-la dès maintenant ou plus tard : votre histoire peut se préparer sans elle.</p>
+          <h2 id="vide-t">{t("liste.videTitre")}</h2>
+          <p>{t("liste.videTexte")}</p>
           <button type="button" className="btn btn--primaire btn--grand" onClick={() => setPanneau(true)}>
             <Icone nom="plus" />
-            Créer ma classe
+            {t("liste.creerMa")}
           </button>
         </section>
       ) : (
@@ -124,7 +129,7 @@ export function MesClasses({
                         <p className={styles.annee}>{libelleAnnee(c.anneeDebut)}</p>
                         <ul className={styles.faits}>
                           <li>
-                            <b>{n ? `${n} élève${pluriel(n)}` : "Aucun élève inscrit"}</b>
+                            <b>{t("liste.eleves", { n })}</b>
                           </li>
                           {/* Le projet s'ouvre depuis sa classe (F06-AC102), au-dessus du lien de la carte */}
                           <li className={styles.projetsDeLaClasse}>
@@ -137,9 +142,9 @@ export function MesClasses({
                                     </Link>
                                   </span>
                                 ))
-                              : "Aucun projet"}
+                              : t("liste.aucunProjet")}
                           </li>
-                          <li>{horairesEnTexte(c).join(" ; ")}</li>
+                          <li>{horairesEnTexte(c, langue, t("sansLimite")).join(t("separateurHoraires"))}</li>
                         </ul>
                       </div>
                       <div className={styles.gommettes} aria-hidden="true">
@@ -149,9 +154,9 @@ export function MesClasses({
                       <Link
                         className={`btn ${i ? "" : "btn--primaire"} ${styles.ouvrir}`}
                         href={`/classes/${c.id}`}
-                        aria-label={`Ouvrir ${c.nom} ${libelleAnnee(c.anneeDebut)}`}
+                        aria-label={t("liste.ouvrirLaClasse", { nom: c.nom, annee: libelleAnnee(c.anneeDebut) })}
                       >
-                        Ouvrir
+                        {t("liste.ouvrir")}
                       </Link>
                     </article>
                   </li>
@@ -159,22 +164,20 @@ export function MesClasses({
               })}
             </ul>
           ) : (
-            <p className={styles.aucune}>Aucune classe en cours.</p>
+            <p className={styles.aucune}>{t("liste.aucuneEnCours")}</p>
           )}
           {passees.length ? (
             <>
-              <h2 className={styles.titre2}>Années passées</h2>
+              <h2 className={styles.titre2}>{t("liste.passees")}</h2>
               <ul className={styles.passees}>
                 {passees.map((c) => (
                   <li key={c.id}>
                     <Link className={styles.passee} href={`/classes/${c.id}`}>
                       <b>{c.nom}</b>
                       <span>{libelleAnnee(c.anneeDebut)}</span>
-                      <span>
-                        {c.eleves.length} élève{pluriel(c.eleves.length)} · {c.projets.length} projet{pluriel(c.projets.length)}
-                      </span>
+                      <span>{t("liste.passee", { eleves: c.eleves.length, projets: c.projets.length })}</span>
                       <span className={styles.passeeOuvrir}>
-                        Ouvrir
+                        {t("liste.ouvrir")}
                         <Icone nom="fleche" />
                       </span>
                     </Link>
@@ -188,17 +191,17 @@ export function MesClasses({
 
       {panneau ? (
         <Panneau
-          titre="Nouvelle classe"
+          titre={t("liste.nouvelle")}
           onFermer={() => setPanneau(false)}
           pied={
             <button type="button" className="btn btn--primaire btn--grand" disabled={enCours} aria-busy={enCours || undefined} onClick={creer}>
-              Créer la classe
+              {t("nouvelle.creer")}
             </button>
           }
         >
           <section>
             <h3>
-              <label htmlFor="classe-nom">Nom de la classe</label>
+              <label htmlFor="classe-nom">{t("nouvelle.nom")}</label>
             </h3>
             <input
               className="pchamp"
@@ -206,7 +209,7 @@ export function MesClasses({
               type="text"
               value={nom}
               maxLength={60}
-              placeholder="CM1-CM2"
+              placeholder={t("nouvelle.exemple")}
               aria-invalid={erreur ? true : undefined}
               onChange={(e) => {
                 setNom(e.target.value);
@@ -225,7 +228,7 @@ export function MesClasses({
           </section>
           <section>
             <h3>
-              <label htmlFor="classe-identifiant">Identifiant</label>
+              <label htmlFor="classe-identifiant">{t("nouvelle.identifiant")}</label>
             </h3>
             <input
               className={`pchamp ${styles.champIdentifiant}`}
@@ -247,10 +250,10 @@ export function MesClasses({
                 <span>{erreurIdentifiant}</span>
               </p>
             ) : null}
-            <p id="classe-identifiant-aide">Les élèves le tapent pour ouvrir la classe. Vous pouvez en écrire un autre.</p>
+            <p id="classe-identifiant-aide">{t("nouvelle.identifiantAide")}</p>
           </section>
           <section>
-            <h3 id="classe-annee">Année scolaire</h3>
+            <h3 id="classe-annee">{t("nouvelle.annee")}</h3>
             <div className={styles.jours} role="radiogroup" aria-labelledby="classe-annee">
               {annees.map((a) => (
                 <label key={a} className={`${styles.jour} ${styles.jourLarge}`}>
@@ -261,7 +264,7 @@ export function MesClasses({
             </div>
           </section>
           <section>
-            <p>Le mot de passe de la classe est proposé à la création. Vous pourrez le relire et le changer.</p>
+            <p>{t("nouvelle.motDePasse")}</p>
           </section>
         </Panneau>
       ) : null}

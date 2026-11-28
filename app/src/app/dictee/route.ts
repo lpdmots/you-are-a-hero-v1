@@ -1,6 +1,7 @@
 import { messageDeLaDictee } from "@/domaine/dictee";
 import { enseignantCourant } from "@/serveur/adulte";
 import { dicteePossible, transcrire } from "@/serveur/dictee";
+import { messageDeReconnexion } from "@/serveur/ia/demander";
 
 /**
  * La dictée de l'adulte (F07.4). GET : la dictée est-elle possible, avant d'enregistrer ?
@@ -12,9 +13,9 @@ export const maxDuration = 90;
 const sansCache = { "Cache-Control": "no-store" };
 const refuse = (r: Parameters<typeof messageDeLaDictee>[0]) => Response.json({ ok: false, refus: r, message: messageDeLaDictee(r) }, { headers: sansCache });
 
-export async function GET(): Promise<Response> {
+export async function GET(requete: Request): Promise<Response> {
   const e = await enseignantCourant();
-  if (!e) return Response.json({ ok: false, message: "Connectez-vous de nouveau." }, { status: 401 });
+  if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   try {
     const r = await dicteePossible(e);
     return r ? refuse(r) : Response.json({ ok: true }, { headers: sansCache });
@@ -28,7 +29,7 @@ export async function POST(requete: Request): Promise<Response> {
   const origine = requete.headers.get("origin");
   if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
-  if (!e) return Response.json({ ok: false, message: "Connectez-vous de nouveau." }, { status: 401 });
+  if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let audio: FormDataEntryValue | null;
   let projet: FormDataEntryValue | null;
   try {

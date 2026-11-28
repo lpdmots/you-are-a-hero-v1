@@ -5,6 +5,7 @@ import { closestCenter, DndContext, DragOverlay, type DragEndEvent } from "@dnd-
 import { arrayMove, rectSortingStrategy, SortableContext, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Bulle } from "@/composants/Bulle";
@@ -19,12 +20,12 @@ import { SuiviDesImages } from "@/composants/ImagesALAjout";
 import { ImageRepere } from "@/composants/ImageRepere";
 import { Menu } from "@/composants/Menu";
 import { useMessage } from "@/composants/Messages";
-import { annonces, CONSIGNES_CLAVIER, Prise, useCapteurs } from "@/composants/Tirer";
+import { Prise, useAnnoncesDuTirer, useCapteurs } from "@/composants/Tirer";
 import { cheminsDuPlan } from "@/domaine/chemins";
-import { raisonDuReperage } from "@/domaine/illustration";
+import { cleDeLaRaisonDuReperage } from "@/domaine/illustration";
 import { nomPourEleves } from "@/domaine/eleves";
-import { chapitresDe, compteScenes, departDe, ecritParLEnseignant, nomScene, referenceScene, type ElevePlan, type Plan, type Scene } from "@/domaine/recit";
-import { cle, pluriel } from "@/domaine/texte";
+import { chapitresDe, departDe, ecritParLEnseignant, entreGuillemets, nomSceneDans, referenceScene, type ElevePlan, type Plan, type Scene } from "@/domaine/recit";
+import { cle } from "@/domaine/texte";
 import {
   ajouterBlocDepuisLeSchema, ajouterSceneDepuisLeSchema, annulerAjoutDuSchema, annulerBlocDuSchema, cacherChoixDuSchema, lireChoixDuSchema, modifierChoixDuSchema, proposerLiaisonDuSchema,
   reglerLeBloc, relierChoixDuSchema, relierDepuisLeSchema, remettreChoixDuSchema, remettreLiaisonDuSchema, retirerLiaisonDuSchema, supprimerChoixDuSchema,
@@ -34,14 +35,14 @@ import { numerosDuPlan } from "@/domaine/numeros";
 import { scenesDe } from "@/domaine/recit";
 import type { ServicesDuChoix } from "@/composants/chemins/Choix";
 import { useAidesIa } from "@/composants/AidesIa";
-import { ceQuiSAjoute, type ReglagesBloc } from "@/domaine/bloc-de-scenes";
+import type { ReglagesBloc } from "@/domaine/bloc-de-scenes";
+import { leChoixTraduit, supprimeDitTraduit } from "@/domaine/copie";
 import { choisirRepere, creerScene, exclureDuLivre, placerScene, reglerScene, restaurer, supprimer } from "../../../actions-recit";
 import { useCommandesScene } from "../../_plan/commandes";
 import { useConfirmerSuppression } from "../../_plan/suppression";
 import { AttribuerEleves, ChoisirDepart, ReglagesChapitre } from "../../_plan/Panneaux";
 import { QuiSenOccupe } from "../../_plan/QuiSenOccupe";
 import { varsCouleur, type ProjetDuPlan } from "../../_plan/Plan";
-import { leChoix, supprimeDit } from "@/domaine/copie";
 
 type Ouvert = "reglages" | "image" | "attribuer" | "exclure" | "depart" | null;
 
@@ -65,6 +66,22 @@ export function PageChapitre({
   blocAuDepart?: boolean;
 }) {
   const aides = useAidesIa();
+  const t = useTranslations("plan.chapitre");
+  const tc = useTranslations("plan.commun");
+  const ti = useTranslations("images.choisir");
+  const tr = useTranslations("images.reperage");
+  /** Pourquoi l'image ne se crée pas encore (pas de résumé), dans la langue de l'écran (`raisonDuReperage`) */
+  const raisonDuReperageDite = (element: Parameters<typeof cleDeLaRaisonDuReperage>[0]) => {
+    const cle = cleDeLaRaisonDuReperage(element);
+    return cle ? tr(cle) : null;
+  };
+  const langue = useLocale();
+  const nomScene = (s: { reference: number; titre: string | null }) => nomSceneDans(langue, s);
+  const tcopie = useTranslations("copie");
+  /** « Le choix « Traverser » mène à S004 », « La suite mène à S004 » */
+  const meneA = (l: { libelle: string }, scene: string) => t("meneA", { leChoix: leChoixTraduit(l, tcopie), scene });
+  const supprimeDit = (l: { libelle: string }) => supprimeDitTraduit(l, tcopie);
+  const tirer = useAnnoncesDuTirer();
   const dire = useMessage();
   const routeur = useRouter();
   const capteurs = useCapteurs();
@@ -85,7 +102,7 @@ export function PageChapitre({
   const [tiree, setTiree] = useState<string | null>(null);
   const commandes = useCommandesScene({ projetId: projet.id, plan, eleves, onChoisirDepart: () => setOuvert("depart") });
   // Les chemins ne se recalculent pas à chaque geste : le schéma se redessinerait
-  const chemins = useMemo(() => (vue === "chemins" ? cheminsDuPlan(plan, chapitreId, projet.id, eleves) : null), [vue, plan, chapitreId, projet.id, eleves]);
+  const chemins = useMemo(() => (vue === "chemins" ? cheminsDuPlan(plan, chapitreId, projet.id, eleves, langue) : null), [vue, plan, chapitreId, projet.id, eleves, langue]);
 
   const chapitre = chapitresDe(plan).find((c) => c.id === chapitreId)!;
   const partie = plan.parties.find((p) => p.id === chapitre.partieId)!;
@@ -113,11 +130,11 @@ export function PageChapitre({
     setMontree(fait.id);
     aAmener.current = fait.id;
     // La première scène d'un chapitre à choix arrive dans « Chemins », qui s'ouvre en premier : on y clique sa carte
-    if (vue === "chemins") return dire({ texte: `${referenceScene(fait.reference)} est ajoutée. Cliquez-la pour lui donner un titre.` });
+    if (vue === "chemins") return dire({ texte: t("ajouteeChemins", { ref: referenceScene(fait.reference) }) });
     // « Ouvrir » dans le message : la carte est en bas de la grille, la page de la scène donne son titre (révision de novembre 2026)
     dire({
-      texte: `${referenceScene(fait.reference)} est ajoutée à la fin du chapitre.`,
-      autre: { libelle: "Ouvrir", faire: () => routeur.push(`/projet/${projet.id}/scene/${fait.id}`) },
+      texte: t("ajouteeFin", { ref: referenceScene(fait.reference) }),
+      autre: { libelle: tc("ouvrir"), faire: () => routeur.push(`/projet/${projet.id}/scene/${fait.id}`) },
     });
   };
 
@@ -143,7 +160,7 @@ export function PageChapitre({
   );
   const nomDe = (sceneId: string | null): string => {
     const s = scenesDe(plan).find((x) => x.id === sceneId);
-    return s ? nomScene(s) : "La scène";
+    return s ? nomScene(s) : t("laScene");
   };
   const defaire = (annulation: Promise<{ ok: true } | { ok: false; erreur: string }>) => void annulation.then((defait) => defait.ok || dire({ texte: defait.erreur }));
   const choixDuSchema: ServicesDuChoix | undefined = livre
@@ -189,7 +206,7 @@ export function PageChapitre({
           }
           dire({
             // Court : le message passe sur le bas du schéma
-            texte: `Le choix devient un lien caché : ${nomDe(cible)} garde le n° ${fait.numero ?? "…"}.`,
+            texte: t("devientCache", { scene: nomDe(cible), numero: fait.numero ? String(fait.numero) : "…" }),
             annuler: () => defaire(remettreChoixDuSchema(sceneId, fait.bloc, fait.place, fait.liaison)),
           });
           return { ok: true };
@@ -200,7 +217,7 @@ export function PageChapitre({
             dire({ texte: fait.erreur });
             return fait;
           }
-          dire({ texte: "Le lien caché est devenu une phrase de choix, à la fin du texte.", annuler: () => defaire(remettreLiaisonDuSchema(sceneId, fait.liaison, fait.choix)) });
+          dire({ texte: t("devenuPhrase"), annuler: () => defaire(remettreLiaisonDuSchema(sceneId, fait.liaison, fait.choix)) });
           return { ok: true };
         },
         retirerLiaison: async (sceneId, liaison) => {
@@ -212,7 +229,7 @@ export function PageChapitre({
           // La scène garde son numéro : une énigme peut rester dans un texte (F11-AC98)
           const fixe = liaison.cible ? livre.fixes[liaison.cible] : undefined;
           dire({
-            texte: fixe ? `Lien caché retiré. ${nomDe(liaison.cible)} garde le n° ${fixe} fixé.` : "Lien caché retiré.",
+            texte: fixe ? t("cacheRetireFixe", { scene: nomDe(liaison.cible), numero: String(fixe) }) : t("cacheRetire"),
             annuler: () => defaire(remettreLiaisonDuSchema(sceneId, fait.liaison)),
           });
           return { ok: true };
@@ -229,7 +246,7 @@ export function PageChapitre({
           const fait = await ajouterSceneDepuisLeSchema(chapitre.id, de, libelle, titre);
           if (!fait.ok && fait.limite) ouvrirOffreDuPass(projet.id, fait.limite);
           if (!fait.ok) return fait;
-          dire({ texte: `${nomScene(fait.scene)} est ajoutée.`, annuler: () => void annulerAjoutDuSchema([fait.choix], [fait.scene.id]).then((defait) => defait.ok || dire({ texte: defait.erreur })) });
+          dire({ texte: t("ajoutee", { scene: nomScene(fait.scene) }), annuler: () => void annulerAjoutDuSchema([fait.choix], [fait.scene.id]).then((defait) => defait.ok || dire({ texte: defait.erreur })) });
           return { ok: true };
         },
         relier: async (de, vers, libelle) => {
@@ -237,7 +254,7 @@ export function PageChapitre({
           if (!fait.ok) return fait;
           const cible = chapitre.scenes.find((s) => s.id === vers);
           dire({
-            texte: `${leChoix({ libelle })} mène à ${cible ? nomScene(cible) : "la scène"}.`,
+            texte: meneA({ libelle }, cible ? nomScene(cible) : t("laSceneDansUnePhrase")),
             annuler: () => void annulerAjoutDuSchema([fait.choix], []).then((defait) => defait.ok || dire({ texte: defait.erreur })),
           });
           return { ok: true };
@@ -252,7 +269,7 @@ export function PageChapitre({
           }
           const cible = chapitre.scenes.find((s) => s.id === vers);
           dire({
-            texte: `${leChoix(lien)} mène à ${cible ? nomScene(cible) : "la scène"}.`,
+            texte: meneA(lien, cible ? nomScene(cible) : t("laSceneDansUnePhrase")),
             annuler: () => void relierChoixDuSchema(lien.de, lien.id, null).then((defait) => defait.ok || dire({ texte: defait.erreur })),
           });
           return { ok: true };
@@ -289,9 +306,10 @@ export function PageChapitre({
             if (!fait.ok && fait.limite) ouvrirOffreDuPass(projet.id, fait.limite);
             if (!fait.ok) return fait;
             const consigne = fait.consignePrise && p.origine ? { scene: p.origine, texte: fait.consignePrise } : undefined;
-            const ajoute = ceQuiSAjoute({ scenes: fait.scenes, choix: fait.choix });
+            // « 4 scènes et 3 choix ajoutés » (`ceQuiSAjoute`, dans la langue de l'écran)
+            const valeurs = { scenes: fait.scenes.length, nbChoix: fait.choix.length, consigne: consigne ? t("blocConsigne") : "" };
             dire({
-              texte: `${ajoute.charAt(0).toLocaleUpperCase("fr")}${ajoute.slice(1)} ajouté${fait.scenes.length + fait.choix.length > 1 ? "s" : ""}${consigne ? ", et la consigne de la scène d’origine" : ""}.`,
+              texte: t(valeurs.scenes && valeurs.nbChoix ? "blocScenesEtChoix" : valeurs.scenes ? "blocScenes" : "blocChoix", valeurs),
               annuler: () => void annulerBlocDuSchema(fait.choix, fait.scenes.map((x) => x.id), consigne).then((defait) => defait.ok || dire({ texte: defait.erreur })),
             });
             // Le début d'un chapitre vide : la page quitte son adresse d'arrivée, le bloc ne se rouvre pas d'office
@@ -302,16 +320,14 @@ export function PageChapitre({
       };
 
   const suppression = useConfirmerSuppression({ plan, eleves });
-  const supprimerChapitre = () => suppression.demander("chapitre", chapitre.id, `« ${chapitre.titre} »`, () => void retirerChapitre());
+  const supprimerChapitre = () => suppression.demander("chapitre", chapitre.id, entreGuillemets(langue, chapitre.titre), () => void retirerChapitre());
   const retirerChapitre = async () => {
     const emporteLeDepart = depart?.chapitreId === chapitre.id;
     const fait = await supprimer("chapitre", chapitre.id);
     if (!fait.ok) return dire({ texte: fait.erreur });
     routeur.push(`/projet/${projet.id}/plan`);
     dire({
-      texte: emporteLeDepart
-        ? `« ${chapitre.titre} » est supprimé. Le livre n’aura plus de départ.`
-        : `« ${chapitre.titre} » est supprimé. Vous le retrouvez dans la corbeille du projet.`,
+      texte: tc(emporteLeDepart ? "chapitreSupprimeSansDepart" : "chapitreSupprime", { titre: chapitre.titre }),
       annuler: () => void restaurer("chapitre", chapitre.id),
     });
   };
@@ -321,15 +337,15 @@ export function PageChapitre({
     const fait = await exclureDuLivre("chapitre", chapitre.id, true);
     setAttente(null);
     setOuvert(null);
-    dire(fait.ok ? { texte: `« ${chapitre.titre} » est hors du livre.`, annuler: () => void exclureDuLivre("chapitre", chapitre.id, false, true) } : { texte: fait.erreur });
+    dire(fait.ok ? { texte: tc("chapitreExclu", { titre: chapitre.titre }), annuler: () => void exclureDuLivre("chapitre", chapitre.id, false, true) } : { texte: fait.erreur });
   };
   const reintegrer = async () => {
     const fait = await exclureDuLivre("chapitre", chapitre.id, false);
-    dire({ texte: fait.ok ? `« ${chapitre.titre} » est de nouveau dans le livre${fait.aLaSuite ? " ; ses passages prennent la suite de leur partie" : ""}.` : fait.erreur });
+    dire({ texte: fait.ok ? tc(fait.aLaSuite ? "chapitreReintegreALaSuite" : "chapitreReintegre", { titre: chapitre.titre }) : fait.erreur });
   };
 
   const choisirImage = async (choix: ChoixImage): Promise<string | null> => {
-    if ("locale" in choix) return "Cette image n’a pas pu être importée.";
+    if ("locale" in choix) return tc("imageNonImportee");
     const fait = await choisirRepere("chapitre", chapitre.id, choix);
     return fait.ok ? null : fait.erreur;
   };
@@ -351,8 +367,8 @@ export function PageChapitre({
       const apres = suite[vers + 1];
       dire({
         texte: apres
-          ? `${referenceScene(scene.reference)} est placée avant ${referenceScene(apres.reference)}.`
-          : `${referenceScene(scene.reference)} est placée à la fin du chapitre.`,
+          ? t("placeeAvant", { ref: referenceScene(scene.reference), apres: referenceScene(apres.reference) })
+          : t("placeeFin", { ref: referenceScene(scene.reference) }),
         annuler: () => void placerScene(scene.id, de),
       });
     });
@@ -360,25 +376,25 @@ export function PageChapitre({
 
   const sceneTiree = tiree ? scenes.find((s) => s.id === tiree) : undefined;
   const menuScene = (s: Scene) => (
-    <Menu libelle={`Autres commandes de la scène ${referenceScene(s.reference)}`} discret>
+    <Menu libelle={t("autresCommandesScene", { ref: referenceScene(s.reference) })} discret>
       {(fermer) => (
         <>
           {projet.aChoix ? (
             <>
               <button type="button" onClick={() => { fermer(); if (depart?.id === s.id) commandes.retirerDepart(); else commandes.designer(s); }}>
-                {depart?.id === s.id ? "Retirer le départ du livre" : "Départ du livre"}
+                {depart?.id === s.id ? t("retirerDepart") : tc("departDuLivre")}
               </button>
               <button type="button" onClick={() => { fermer(); commandes.basculerFin(s); }}>
-                {s.fin ? "Retirer le repère de fin" : "Fin de l’histoire"}
+                {s.fin ? t("retirerFin") : tc("finDeLHistoire")}
               </button>
               <hr />
             </>
           ) : null}
           <button type="button" onClick={() => { fermer(); commandes.basculerHorsLivre(s); }}>
-            {s.horsLivre ? "Réintégrer dans le livre" : "Exclure du livre"}
+            {s.horsLivre ? tc("reintegrer") : tc("exclure")}
           </button>
           <button type="button" onClick={() => { fermer(); commandes.supprimerScene(s); }}>
-            Supprimer
+            {tc("supprimer")}
           </button>
         </>
       )}
@@ -389,10 +405,10 @@ export function PageChapitre({
     <div className="sur-chapitre" style={varsCouleur(chapitre.couleur)}>
       <SuiviDesImages projetId={projet.id} />
       {/* Un seul retour, de la même forme que celui de la scène (F06.5, 8 novembre 2026) */}
-      <nav className="fil" aria-label="Fil d’Ariane">
+      <nav className="fil" aria-label={t("filAriane")}>
         <Link href={venuDuLivre ? `/projet/${projet.id}/livre` : `/projet/${projet.id}/plan`}>
           <Icone nom="fleche-g" />
-          {venuDuLivre ? "Retour au Livre" : "Retour à Parties et chapitres"}
+          {venuDuLivre ? t("retourLivre") : t("retourPlan")}
         </Link>
       </nav>
 
@@ -407,10 +423,10 @@ export function PageChapitre({
         <div className="chap-bandeau__texte">
           <h1>{chapitre.titre}</h1>
           <p className="chap-meta">
-            {partie.titre} · {compteScenes(chapitre.scenes.length).toLocaleLowerCase("fr")}
+            {partie.titre} · {langue === "de" ? tc("compteScenes", { n: chapitre.scenes.length }) : tc("compteScenes", { n: chapitre.scenes.length }).toLocaleLowerCase(langue)}
             {/* Où en est le chapitre, avec les mots de sa carte et du Suivi (révision de novembre 2026) */}
-            {etatsDuChapitre(chapitre.scenes).map((t) => ` · ${t}`)}
-            {chapitre.horsLivre ? " · hors du livre" : ""}
+            {etatsDuChapitre(tc, chapitre.scenes).map((etat) => ` · ${etat}`)}
+            {chapitre.horsLivre ? ` · ${tc("horsDuLivre")}` : ""}
           </p>
           {attribues.length ? (
             // Les prénoms ouvrent « Attribuer des élèves », qui reste aussi dans le menu « … »
@@ -419,10 +435,10 @@ export function PageChapitre({
             <button
               type="button"
               className={`chap-eleves chap-eleves--bouton${attribues.length > 5 ? " chap-eleves--groupe" : ""}`}
-              title={attribues.length > 5 ? `${attribues.map(({ eleve }) => nomPourEleves(eleve, eleves)).join(", ")}. Attribuer des élèves` : "Attribuer des élèves"}
+              title={attribues.length > 5 ? t("elevesEtAttribuer", { noms: attribues.map(({ eleve }) => nomPourEleves(eleve, eleves)).join(", ") }) : tc("attribuer")}
               onClick={() => setOuvert("attribuer")}
             >
-              <span className="vh">Élèves du chapitre : </span>
+              <span className="vh">{t("elevesDuChapitre")}</span>
               {attribues.length > 5 ? (
                 <>
                   <span className="chap-eleves__gommettes" aria-hidden="true">
@@ -433,7 +449,7 @@ export function PageChapitre({
                   </span>
                   <span className="vh">{attribues.map(({ eleve }) => nomPourEleves(eleve, eleves)).join(", ")}</span>
                   <span className="chap-eleves__nombre" aria-hidden="true">
-                    {attribues.length} élèves
+                    {t("nombreEleves", { n: attribues.length })}
                   </span>
                 </>
               ) : (
@@ -444,14 +460,14 @@ export function PageChapitre({
                   </span>
                 ))
               )}
-              <span className="vh">. Attribuer des élèves</span>
+              <span className="vh">{t("attribuerSuite")}</span>
               <Icone nom="crayon" />
             </button>
           ) : projet.deClasse ? (
             <p className="chap-meta">
-              {ecritParLEnseignant(chapitre) ? "Vous écrivez ce chapitre vous-même." : "Aucun élève n’écrit encore dans ce chapitre."}{" "}
+              {ecritParLEnseignant(chapitre) ? t("vousEcrivez") : t("aucunEleve")}{" "}
               <button type="button" className="lien" onClick={() => setOuvert("attribuer")}>
-                Attribuer des élèves
+                {tc("attribuer")}
               </button>
             </p>
           ) : null}
@@ -459,45 +475,42 @@ export function PageChapitre({
         <div className="chap-actions">
           {projet.aChoix && chapitre.scenes.length ? (
             <>
-              <div className="bascule" role="group" aria-label="Vue du chapitre">
+              <div className="bascule" role="group" aria-label={t("vue")}>
                 <button type="button" aria-pressed={vue === "chemins"} onClick={() => routeur.replace(adresse("chemins"), { scroll: false })}>
                   <Icone nom="chemins" />
-                  Chemins
+                  {t("chemins")}
                 </button>
                 <button type="button" aria-pressed={vue === "scenes"} onClick={() => routeur.replace(adresse("scenes"), { scroll: false })}>
                   <Icone nom="feuille" />
-                  Scènes
+                  {t("scenes")}
                 </button>
               </div>
               {vue === "chemins" ? (
                 <AideDesChemins construit />
               ) : (
-                <Bulle question="Que change l’ordre des cartes ?">
-                  L’ordre des cartes ne sert qu’à ranger le chapitre. Dans le livre, ce sont les choix écrits dans les scènes qui mènent d’une scène
-                  à l’autre.
-                </Bulle>
+                <Bulle question={t("ordreQuestion")}>{t("ordreReponse")}</Bulle>
               )}
             </>
           ) : null}
-          <Menu libelle={`Autres commandes du chapitre ${chapitre.titre}`}>
+          <Menu libelle={tc("autresCommandesChapitre", { titre: chapitre.titre })}>
             {(fermer) => (
               <>
                 <button type="button" onClick={() => { fermer(); setOuvert("reglages"); }}>
-                  Réglages
+                  {tc("reglages")}
                 </button>
                 {projet.deClasse ? (
                   <button type="button" onClick={() => { fermer(); setOuvert("attribuer"); }}>
-                    Attribuer des élèves
+                    {tc("attribuer")}
                   </button>
                 ) : null}
                 <button type="button" onClick={() => { fermer(); if (chapitre.horsLivre) void reintegrer(); else setOuvert("exclure"); }}>
-                  {chapitre.horsLivre ? "Réintégrer dans le livre" : "Exclure du livre"}
+                  {chapitre.horsLivre ? tc("reintegrer") : tc("exclure")}
                 </button>
                 <hr />
                 <button type="button" disabled={seul} onClick={() => { fermer(); void supprimerChapitre(); }}>
-                  Supprimer
+                  {tc("supprimer")}
                 </button>
-                {seul ? <p className="menu__note">C’est le seul chapitre de sa partie : supprimez la partie.</p> : null}
+                {seul ? <p className="menu__note">{tc("seulChapitre")}</p> : null}
               </>
             )}
           </Menu>
@@ -509,17 +522,17 @@ export function PageChapitre({
         <Chemins key={chapitre.id} {...chemins} construire={construire} />
       ) : chapitre.scenes.length === 0 ? (
         <div className="vide-chap">
-          <p>Ce chapitre n’a pas encore de scène. Ajoutez une première scène.</p>
+          <p>{t("vide")}</p>
           <span className="vide-chap__gestes">
             <button type="button" className="btn btn--primaire" disabled={attente === "scene"} aria-busy={attente === "scene" || undefined} onClick={() => void ajouter()}>
               <Icone nom="plus" />
-              Ajouter une scène
+              {t("ajouterScene")}
             </button>
             {/* Plusieurs scènes d'un coup, en récit à choix : par l'IA seule (F13.7) */}
             {projet.aChoix && aides.proposer ? (
               <button type="button" className="btn btn--ia" onClick={() => routeur.replace(`/projet/${projet.id}/chapitre/${chapitre.id}?bloc=debut`, { scroll: false })}>
                 <Icone nom="ia" />
-                Construire avec l’IA
+                {t("construireIa")}
               </button>
             ) : null}
           </span>
@@ -532,16 +545,16 @@ export function PageChapitre({
             <div className="chap-outils">
               {projet.deClasse ? (
                 <Link className="chap-suivi" href={`/projet/${projet.id}/suivi?chapitre=${chapitre.id}&direct=1`}>
-                  Voir dans le Suivi
+                  {t("voirSuivi")}
                   <Icone nom="fleche" />
                 </Link>
               ) : null}
-              {projet.aChoix ? null : <p>Les scènes se lisent dans cet ordre.</p>}
+              {projet.aChoix ? null : <p>{t("ordreLecture")}</p>}
               {chapitre.scenes.length > 3 ? (
                 <label className="recherche" style={{ marginLeft: "auto" }}>
-                  <span className="vh">Chercher une scène par son titre</span>
+                  <span className="vh">{t("chercherTitre")}</span>
                   <Icone nom="loupe" />
-                  <input type="search" placeholder="Chercher un titre" value={demande} onChange={(e) => setDemande(e.target.value)} />
+                  <input type="search" placeholder={t("chercherExemple")} value={demande} onChange={(e) => setDemande(e.target.value)} />
                 </label>
               ) : null}
             </div>
@@ -550,9 +563,9 @@ export function PageChapitre({
             <Chemins key={chapitre.id} {...chemins} designee={designee} construire={construire} />
           ) : montrees.length === 0 ? (
             <p className="aucun" aria-live="polite">
-              Aucune scène de ce chapitre n’a « {demande.trim()} » dans son titre.{" "}
+              {t("aucuneTitre", { demande: demande.trim() })}{" "}
               <button type="button" className="lien" onClick={() => setDemande("")}>
-                Effacer la recherche
+                {tc("effacerRecherche")}
               </button>
             </p>
           ) : (
@@ -561,11 +574,11 @@ export function PageChapitre({
               sensors={capteurs}
               collisionDetection={closestCenter}
               accessibility={{
-                announcements: annonces((id) => {
+                announcements: tirer.annonces((id) => {
                   const s = scenes.find((x) => x.id === id);
-                  return s ? referenceScene(s.reference) : "la scène";
+                  return s ? referenceScene(s.reference) : t("laSceneDansUnePhrase");
                 }),
-                screenReaderInstructions: CONSIGNES_CLAVIER,
+                screenReaderInstructions: tirer.consignes,
               }}
               onDragStart={({ active }) => setTiree(String(active.id))}
               onDragEnd={finDeplacement}
@@ -593,7 +606,7 @@ export function PageChapitre({
                     <li>
                       <button type="button" className="fiche-ajout" disabled={attente === "scene"} aria-busy={attente === "scene" || undefined} onClick={() => void ajouter()}>
                         <Icone nom="plus" />
-                        Nouvelle scène
+                        {t("nouvelleScene")}
                       </button>
                     </li>
                   )}
@@ -618,8 +631,8 @@ export function PageChapitre({
         <ChoisirImage
           projetId={projet.id}
           actuel={chapitre}
-          pour={`de « ${chapitre.titre} »`}
-          creer={{ sorte: "chapitre", id: chapitre.id, raison: raisonDuReperage(chapitre) }}
+          pour={ti("pourLElement", { titre: chapitre.titre })}
+          creer={{ sorte: "chapitre", id: chapitre.id, raison: raisonDuReperageDite(chapitre) }}
           onChoisir={choisirImage}
           onFermer={() => setOuvert("reglages")}
         />
@@ -638,20 +651,18 @@ export function PageChapitre({
       ) : null}
       {ouvert === "exclure" ? (
         <Dialogue
-          titre={`Exclure « ${chapitre.titre} » du livre ?`}
+          titre={tc("exclureTitre", { titre: chapitre.titre })}
           onFermer={() => setOuvert(null)}
           boutons={
             <button type="button" className="btn btn--primaire" disabled={attente === "exclure"} aria-busy={attente === "exclure" || undefined} onClick={() => void exclure()}>
-              Exclure du livre
+              {tc("exclure")}
             </button>
           }
         >
           <ul className="dialogue__faits">
-            <li>
-              Ses {chapitre.scenes.length} scène{pluriel(chapitre.scenes.length)} {chapitre.scenes.length > 1 ? "seront" : "sera"} hors du livre. Elles restent dans le projet.
-            </li>
-            {projet.deClasse ? <li>Les élèves continuent d’y écrire.</li> : null}
-            <li>Vous le remettez dans le livre depuis ce même menu.</li>
+            <li>{t("exclureScenes", { n: chapitre.scenes.length })}</li>
+            {projet.deClasse ? <li>{tc("exclureEleves")}</li> : null}
+            <li>{tc("exclureRemettre")}</li>
           </ul>
         </Dialogue>
       ) : null}
@@ -679,39 +690,41 @@ export function FicheScene({
   qui?: ReactNode;
 }) {
   const ref = referenceScene(scene.reference);
+  const t = useTranslations("plan.chapitre");
+  const tc = useTranslations("plan.commun");
   return (
     <article className={`fiche${lien ? " fiche--ouvrable" : ""}${prise ? " se-tire" : ""}${montree ? " est-montree" : ""}`}>
-      {lien ? <Link className="fiche__cible" href={lien} aria-label={`Ouvrir ${ref}${scene.titre ? ` — ${scene.titre}` : ""}`} draggable={false} /> : null}
+      {lien ? <Link className="fiche__cible" href={lien} aria-label={scene.titre ? tc("ouvrirSceneTitre", { ref, titre: scene.titre }) : tc("ouvrirScene", { ref })} draggable={false} /> : null}
       <div className="fiche__tete">
         {prise}
         <span className="fiche__ref">{ref}</span>
         <TamponScene etat={scene.etat} vide={scene.texteVide} />
         {menu}
       </div>
-      <p className={`fiche__titre${scene.titre ? "" : " fiche__titre--vide"}`}>{scene.titre ?? "sans titre"}</p>
+      <p className={`fiche__titre${scene.titre ? "" : " fiche__titre--vide"}`}>{scene.titre ?? tc("sansTitre")}</p>
       <p className="fiche__meta">
         {depart ? (
           <span className="repere repere--depart">
             <Icone nom="drapeau" />
-            Départ du livre
+            {tc("departDuLivre")}
           </span>
         ) : null}
         {scene.fin ? (
           <span className="repere repere--fin">
             <Icone nom="fin" />
-            Fin de l’histoire
+            {tc("finDeLHistoire")}
           </span>
         ) : null}
-        {scene.horsLivre ? <span className="repere">hors du livre</span> : null}
+        {scene.horsLivre ? <span className="repere">{tc("horsDuLivre")}</span> : null}
         {/* Seulement avant l'écriture : la consigne sert à qui commence la scène ; une fois le récit écrit,
             son absence ne compte plus (révision de novembre 2026). Choix, actions et images ne sont pas du texte. */}
-        {scene.consigne || !scene.texteVide ? null : <span className="sans-consigne">sans consigne</span>}
+        {scene.consigne || !scene.texteVide ? null : <span className="sans-consigne">{t("sansConsigne")}</span>}
       </p>
       {lien ? (
         <div className="fiche__pied">
           {qui ?? <span />}
           <span className="fiche__ouvrir" aria-hidden="true">
-            Ouvrir
+            {tc("ouvrir")}
             <Icone nom="fleche" />
           </span>
         </div>
@@ -721,13 +734,13 @@ export function FicheScene({
 }
 
 /** « 2 validées · 1 prête · 1 à valider · 1 à reprendre » : seulement ce qui existe. */
-function etatsDuChapitre(scenes: Scene[]): string[] {
+function etatsDuChapitre(tc: ReturnType<typeof useTranslations<"plan.commun">>, scenes: Scene[]): string[] {
   const compte = (etat: string) => scenes.filter((s) => s.etat === etat).length;
   const [validees, pretes, aValider, aReprendre] = [compte("valide"), compte("prete"), compte("valider"), compte("reprendre")];
   return [
-    validees ? `${validees} validée${pluriel(validees)}` : null,
-    pretes ? `${pretes} prête${pluriel(pretes)}` : null,
-    aValider ? `${aValider} à valider` : null,
-    aReprendre ? `${aReprendre} à reprendre` : null,
+    validees ? tc("validees", { n: validees }) : null,
+    pretes ? tc("pretes", { n: pretes }) : null,
+    aValider ? tc("aValider", { n: aValider }) : null,
+    aReprendre ? tc("aReprendre", { n: aReprendre }) : null,
   ].filter((t): t is string => t !== null);
 }

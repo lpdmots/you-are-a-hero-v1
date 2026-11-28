@@ -8,13 +8,44 @@ import { it } from "./messages/it";
 /** Les textes de l'outil dans les cinq langues (F16.3) : le même catalogue, la même forme. */
 export const CATALOGUES: Record<Langue, Catalogue> = { fr, en, de, es, it };
 
+export type Espace = keyof Catalogue;
+
 /**
  * Les parties du catalogue que lisent les composants du navigateur : elles seules partent avec la page,
- * le reste ne quittant pas le serveur. Un composant client qui traduit ajoute ici son espace.
+ * le reste ne quittant pas le serveur. Les pages publiques, gardées en cache et légères, n'emportent que
+ * celles-ci, et les textes des composants communs qu'elles affichent (dont les tutos, rangés dans `colonne`).
  */
-export const ESPACES_DU_NAVIGATEUR = ["commun", "incident"] as const satisfies readonly (keyof Catalogue)[];
+export const ESPACES_DU_NAVIGATEUR = ["commun", "incident", "composants", "metier", "colonne"] as const satisfies readonly Espace[];
 
-export function textesDuNavigateur(langue: Langue): Pick<Catalogue, (typeof ESPACES_DU_NAVIGATEUR)[number]> {
+/**
+ * Les écrans de l'application (lot 2 du plan, 28 novembre 2026) : l'adulte, et ce que les élèves partagent
+ * avec lui (la copie, « Chemins », la lecture). Ils partent tous avec les pages de l'application, une seule
+ * fois par visite : la colonne de l'adulte ne se recharge pas d'une page à l'autre.
+ */
+export const ESPACES_DES_ECRANS = [
+  ...ESPACES_DU_NAVIGATEUR,
+  "base",
+  "compte",
+  "etoiles",
+  "entree",
+  "projets",
+  "projet",
+  "copie",
+  "blocs",
+  "images",
+  "chemins",
+  "scene",
+  "livre",
+  "partage",
+  "lecture",
+  "plan",
+  "preparation",
+  "suivi",
+  "fiches",
+  "classes",
+] as const satisfies readonly Espace[];
+
+export function textesDuNavigateur<E extends Espace>(langue: Langue, espaces: readonly E[] = ESPACES_DU_NAVIGATEUR as unknown as readonly E[]): Pick<Catalogue, E> {
   const catalogue = CATALOGUES[langue];
-  return Object.fromEntries(ESPACES_DU_NAVIGATEUR.map((espace) => [espace, catalogue[espace]])) as Pick<Catalogue, (typeof ESPACES_DU_NAVIGATEUR)[number]>;
+  return Object.fromEntries(espaces.map((espace) => [espace, catalogue[espace]])) as Pick<Catalogue, E>;
 }

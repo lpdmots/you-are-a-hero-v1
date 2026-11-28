@@ -1,11 +1,11 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
-import { enumerer } from "@/composants/copie/noms";
 import { Dialogue } from "@/composants/Dialogue";
 import { nomPourEleves } from "@/domaine/eleves";
 import { fautConfirmer, referenceScene, travailDans, type ElevePlan, type Plan } from "@/domaine/recit";
-import { pluriel } from "@/domaine/texte";
+import { formaterListe } from "@/langues/formats";
 
 type Sorte = "partie" | "chapitre" | "scene";
 type Demande = { nom: string; faits: string[]; faire: () => void };
@@ -25,35 +25,41 @@ export function useConfirmerSuppression({ plan, eleves }: { plan: Plan; eleves: 
   demander: (sorte: Sorte, id: string, nom: string, faire: () => void, sansTexteSansDemander?: boolean) => void;
   dialogue: ReactNode;
 } {
+  const t = useTranslations("plan.suppression");
+  const tc = useTranslations("plan.commun");
+  const langue = useLocale();
   const [demande, setDemande] = useState<Demande | null>(null);
   return {
     demander: (sorte, id, nom, faire, sansTexteSansDemander = false) => {
-      const t = travailDans(plan, sorte, id);
+      const w = travailDans(plan, sorte, id);
       // Sans texte et sans choix qui y mène, rien à annoncer : la suppression part tout de suite
-      if (fautConfirmer(t, sansTexteSansDemander) === false) return faire();
-      const auteurs = t.auteurs.flatMap((a) => {
+      if (fautConfirmer(w, sansTexteSansDemander) === false) return faire();
+      const auteurs = w.auteurs.flatMap((a) => {
         const e = eleves.find((x) => x.id === a);
         return e ? [nomPourEleves(e, eleves)] : [];
       });
       const faits: string[] = [];
       if (sorte === "scene") {
-        if (t.ecrites) faits.push("Cette scène a un texte.");
-      } else if (t.ecrites) {
-        const contenu = sorte === "partie" ? `${t.chapitres} chapitre${pluriel(t.chapitres)} et ${t.scenes} scène${pluriel(t.scenes)}` : `${t.scenes} scène${pluriel(t.scenes)}`;
-        faits.push(`${contenu}, dont ${t.ecrites} ${t.ecrites > 1 ? "ont un texte" : "a un texte"}.`);
+        if (w.ecrites) faits.push(t("sceneAUnTexte"));
+      } else if (w.ecrites) {
+        faits.push(
+          sorte === "partie"
+            ? t("partieContenu", { nbChapitres: w.chapitres, scenes: w.scenes, ecrites: w.ecrites })
+            : t("chapitreContenu", { scenes: w.scenes, ecrites: w.ecrites }),
+        );
       }
-      if (auteurs.length) faits.push(`${enumerer(auteurs)} y ${auteurs.length > 1 ? "ont" : "a"} écrit.`);
+      if (auteurs.length) faits.push(t("auteurs", { auteurs: formaterListe(langue, auteurs), n: auteurs.length }));
       // Le lien affecté est annoncé, et ne sera redirigé vers aucune autre scène (F03-AC13, AC14)
-      if (t.menentIci.length) {
-        const depuis = enumerer(t.menentIci.map((s) => referenceScene(s.reference)));
-        faits.push(`${t.menentIci.length > 1 ? "Des choix y mènent" : "Un choix y mène"}, depuis ${depuis} : ${t.menentIci.length > 1 ? "ils ne seront redirigés" : "il ne sera redirigé"} nulle part.`);
+      if (w.menentIci.length) {
+        const depuis = formaterListe(langue, w.menentIci.map((s) => referenceScene(s.reference)));
+        faits.push(t("menentIci", { n: w.menentIci.length, depuis }));
       }
-      faits.push("Rien n’est effacé : vous retrouvez tout dans la corbeille du projet.");
+      faits.push(t("rienEfface"));
       setDemande({ nom, faits, faire });
     },
     dialogue: demande ? (
       <Dialogue
-        titre={`Supprimer ${demande.nom} ?`}
+        titre={t("titre", { nom: demande.nom })}
         onFermer={() => setDemande(null)}
         boutons={
           <button
@@ -65,7 +71,7 @@ export function useConfirmerSuppression({ plan, eleves }: { plan: Plan; eleves: 
               faire();
             }}
           >
-            Supprimer
+            {tc("supprimer")}
           </button>
         }
       >

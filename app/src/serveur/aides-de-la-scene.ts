@@ -1,6 +1,6 @@
 import "server-only";
 import { consigneEtListe } from "@/domaine/verification";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
+import { traducteur } from "@/langues/serveur";
 import { paragraphesACorriger } from "@/domaine/correction";
 import { lettresDe, sansRecit, type Texte } from "@/domaine/copie";
 import type { Enseignant } from "./adulte";
@@ -44,6 +44,9 @@ type Lieu = {
   /** L'élève qui s'occupe de la scène, s'il y en a un */
   eleveId: string | null;
 };
+
+/** Les refus, dans la langue de l'adulte (F16) */
+const textes = (e: Enseignant) => ({ t: traducteur(e.langue, "scene"), tm: traducteur(e.langue, "metier") });
 
 export async function lieuDeLaScene(e: Enseignant, sceneId: string): Promise<Lieu | null> {
   if (!estUuid(sceneId)) return null;
@@ -108,7 +111,7 @@ export type ReponseConsigne = { ok: true; consigne: string; liste: string[]; res
  */
 export async function demanderUneConsigne(e: Enseignant, sceneId: string): Promise<ReponseConsigne> {
   const lieu = await lieuDeLaScene(e, sceneId);
-  if (!lieu) return { ok: false, message: "Cette scène n’existe plus." };
+  if (!lieu) return { ok: false, message: textes(e).t("erreurs.existePlus") };
   // Jamais de refus faute de texte (F13, 27 octobre 2026) : sans indication, le titre et les choix qui mènent ici
   const indication = lieu.scene.indication;
   const [preparation, menent] = await Promise.all([preparationDe(e, lieu.projetId), choixQuiMenentIci(e, lieu)]);
@@ -137,7 +140,7 @@ export type ReponseTitres = { ok: true; titres: string[]; reste: string | null }
  */
 export async function demanderDesTitres(e: Enseignant, sceneId: string): Promise<ReponseTitres> {
   const lieu = await lieuDeLaScene(e, sceneId);
-  if (!lieu) return { ok: false, message: "Cette scène n’existe plus." };
+  if (!lieu) return { ok: false, message: textes(e).t("erreurs.existePlus") };
   const texte = await texteDeScene(e, sceneId);
   const debut = texte ? debutDuTexte(paragraphesACorriger(texte.texte).map((p) => p.texte)) : null;
   const consigne = lieu.scene.consigne?.slice(0, 1500) ?? null;
@@ -152,7 +155,7 @@ export async function demanderDesTitres(e: Enseignant, sceneId: string): Promise
     titreActuel: lieu.scene.titre ?? undefined,
   });
   if (!r.ok) return { ok: false, message: r.message };
-  return r.valeur.titres.length ? { ok: true, titres: r.valeur.titres, reste: r.reste } : { ok: false, message: MESSAGES_IA.pasDeReponse };
+  return r.valeur.titres.length ? { ok: true, titres: r.valeur.titres, reste: r.reste } : { ok: false, message: textes(e).tm("ia.pasDeReponse") };
 }
 
 /** « ✦ Écrire » : 150 mots par défaut, entre 30 et 1 500 (F13.6). */
@@ -169,6 +172,7 @@ export type ReponseEcriture =
   | { ok: true; version: number; paragraphes: string[]; reste: string | null }
   | { ok: false; change?: boolean; message: string };
 
+/** Le refus en français ; l'adulte le lit dans sa langue (`scene.erreurs.dejaEcrite`) */
 export const DEJA_ECRITE = "La scène a déjà un texte.";
 
 /** Les phrases des choix qui mènent à la scène, en récit à choix : de quoi proposer sans indication (F13, 27 octobre 2026). */
@@ -212,11 +216,11 @@ async function ceQuiMeneIci(e: Enseignant, lieu: Lieu): Promise<{ fin: string; c
  */
 export async function demanderUneEcriture(e: Enseignant, sceneId: string, version: number, mots: unknown): Promise<ReponseEcriture> {
   const lieu = await lieuDeLaScene(e, sceneId);
-  if (!lieu) return { ok: false, message: "Cette scène n’existe plus." };
+  if (!lieu) return { ok: false, message: textes(e).t("erreurs.existePlus") };
   const texte = await texteDeScene(e, sceneId);
-  if (!texte) return { ok: false, message: "Cette scène n’existe plus." };
-  if (texte.version !== version) return { ok: false, change: true, message: MESSAGES_IA.texteChange };
-  if (!sansRecit(texte.texte)) return { ok: false, message: DEJA_ECRITE };
+  if (!texte) return { ok: false, message: textes(e).t("erreurs.existePlus") };
+  if (texte.version !== version) return { ok: false, change: true, message: textes(e).tm("ia.texteChange") };
+  if (!sansRecit(texte.texte)) return { ok: false, message: textes(e).t("erreurs.dejaEcrite") };
   const [preparation, avant] = await Promise.all([preparationDe(e, lieu.projetId), ceQuiMeneIci(e, lieu)]);
   const r = await demanderUneAide(e, aideEcriture, {
     histoire: lieu.histoire,
@@ -232,7 +236,7 @@ export async function demanderUneEcriture(e: Enseignant, sceneId: string, versio
   });
   if (!r.ok) return { ok: false, message: r.message };
   const { data: apres } = await e.supabase.from("scenes").select("version").eq("id", sceneId).maybeSingle();
-  if (apres?.version !== version) return { ok: false, change: true, message: MESSAGES_IA.texteChange };
+  if (apres?.version !== version) return { ok: false, change: true, message: textes(e).tm("ia.texteChange") };
   return { ok: true, version, paragraphes: r.valeur.paragraphes, reste: r.reste };
 }
 
@@ -262,11 +266,11 @@ export async function mettreUneEcriture(e: Enseignant, sceneId: string, version:
   const paragraphes = Array.isArray(brut) && brut.length > 0 && brut.length <= 40
     ? brut.map((p) => (typeof p === "string" ? p.replace(/\s+/g, " ").trim().slice(0, 6000) : "")).filter(Boolean)
     : [];
-  if (!paragraphes.length) return { ok: false, change: false, message: "Ce texte n’a pas pu être mis dans la scène." };
+  if (!paragraphes.length) return { ok: false, change: false, message: textes(e).t("erreurs.pasMis") };
   const lieu = await lieuDeLaScene(e, sceneId);
   const actuel = await texteDeScene(e, sceneId);
-  if (!lieu || !actuel) return { ok: false, change: false, message: "Cette scène n’existe plus." };
-  if (actuel.version !== version || !sansRecit(actuel.texte)) return { ok: false, change: true, message: MESSAGES_IA.texteChange };
+  if (!lieu || !actuel) return { ok: false, change: false, message: textes(e).t("erreurs.existePlus") };
+  if (actuel.version !== version || !sansRecit(actuel.texte)) return { ok: false, change: true, message: textes(e).tm("ia.texteChange") };
   const fait = await remplacerSiInchange(e, sceneId, version, texteEcrit(paragraphes, actuel.texte));
   if (!fait.ok) return fait;
   if (lieu.eleveId) {
@@ -278,7 +282,7 @@ export async function mettreUneEcriture(e: Enseignant, sceneId: string, version:
 /** « Annuler », juste après : la scène retrouve son texte d'avant, choix compris, et l'élève qui s'en occupait la retrouve. */
 export async function annulerUneEcriture(e: Enseignant, sceneId: string, version: number, texte: unknown, eleve: unknown): Promise<Remplacement> {
   const fait = await remplacerSiInchange(e, sceneId, version, texte);
-  if (!fait.ok) return fait.change ? { ...fait, message: "Le texte a changé entre-temps : rien n’a été annulé." } : fait;
+  if (!fait.ok) return fait.change ? { ...fait, message: textes(e).t("changeEntreTemps") } : fait;
   if (estUuid(eleve)) {
     await e.supabase.from("scenes").update({ prise_par_enseignant: false, prise_par_eleve: eleve }).eq("id", sceneId).eq("prise_par_enseignant", true);
   }

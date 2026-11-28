@@ -229,7 +229,13 @@ export const classeDe = cache(async (e: Enseignant, id: string): Promise<Classe 
  * avoir écrit, qu'on réinscrit avec le même code (F01-AC22). Un élève inscrit par erreur,
  * retiré sans texte ni remise, n'est plus proposé (F01-AC23).
  */
-export function profilsConnus(classe: Classe, toutes: Classe[], ontEcrit: ReadonlySet<string> = new Set()): ProfilConnu[] {
+export function profilsConnus(
+  classe: Classe,
+  toutes: Classe[],
+  ontEcrit: ReadonlySet<string> = new Set(),
+  /** « retiré de CM2 » dans la langue de l'écran (F16) ; le français par défaut */
+  retireDe: (classe: string) => string = (nom) => `retiré de ${nom}`,
+): ProfilConnu[] {
   const ici = new Set(classe.eleves.map((x) => x.id));
   const vus = new Set<string>();
   const connus: ProfilConnu[] = [];
@@ -246,7 +252,7 @@ export function profilsConnus(classe: Classe, toutes: Classe[], ontEcrit: Readon
     for (const eleve of autre.retires) {
       if (ici.has(eleve.id) || vus.has(eleve.id) || !ontEcrit.has(eleve.id)) continue;
       vus.add(eleve.id);
-      connus.push({ id: eleve.id, prenom: eleve.prenom, nom: eleve.nom, couleur: eleve.couleur, de: `retiré de ${autre.nom} · ${libelleAnnee(autre.anneeDebut)}` });
+      connus.push({ id: eleve.id, prenom: eleve.prenom, nom: eleve.nom, couleur: eleve.couleur, de: `${retireDe(autre.nom)} · ${libelleAnnee(autre.anneeDebut)}` });
     }
   }
   return connus;

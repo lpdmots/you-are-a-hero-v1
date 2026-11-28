@@ -70,6 +70,32 @@ export function ligneEtat(etat: Etat, sorte: SorteDeScene, vide: boolean): strin
   }
 }
 
+/**
+ * Les mêmes phrases par leur clé dans `metier.lignesEtat` et `metier.messagesEtat` (F16) : les écrans traduits
+ * les lisent ainsi, `ligneEtat` et `messageEtat` restant celles du français.
+ */
+export type CleLigneEtat = "coursVideSeul" | "coursVide" | "coursSeul" | "cours" | "reprendre" | "valider" | "valideSeul" | "valide" | "prete";
+export function cleLigneEtat(etat: Etat, sorte: SorteDeScene, vide: boolean): CleLigneEtat {
+  const seul = sorte !== "eleve";
+  switch (etat) {
+    case "cours":
+      if (vide) return seul ? "coursVideSeul" : "coursVide";
+      return seul ? "coursSeul" : "cours";
+    case "valide":
+      return seul ? "valideSeul" : "valide";
+    default:
+      return etat;
+  }
+}
+
+export type CleMessageEtat = "coursEleves" | "cours" | "validerEleves" | "valider" | "reprendre" | "valide" | "prete";
+export function cleMessageEtat(etat: Etat, sorte: SorteDeScene): CleMessageEtat {
+  const eleves = sorte === "eleve";
+  if (etat === "cours") return eleves ? "coursEleves" : "cours";
+  if (etat === "valider") return eleves ? "validerEleves" : "valider";
+  return etat;
+}
+
 /** Le message qui suit un changement d'état : il dit le nouvel état et où en changer. */
 export function messageEtat(etat: Etat, nom: string, sorte: SorteDeScene): string {
   const eleves = sorte === "eleve";
@@ -92,17 +118,31 @@ export function messageEtat(etat: Etat, nom: string, sorte: SorteDeScene): strin
  * (F09.2, F11.1) : texte vide ; dans un récit à choix, ni choix ni fin, ou un choix sans
  * destination. Une liaison cachée compte pour une suite.
  */
-export function defautsDEcriture(scene: {
+export function defautsDEcriture(scene: SceneAVerifier): string[] {
+  return codesDesDefauts(scene).map((code) => PHRASE_DU_DEFAUT[code]);
+}
+
+type SceneAVerifier = {
   vide: boolean; aChoix: boolean; fin: boolean;
   /** Les liens qui partent de la scène, avec leur destination */
   liens: { cibleId: string | null; cache: boolean }[];
-}): string[] {
-  const defauts: string[] = [];
-  if (scene.vide) defauts.push("Le texte est vide.");
+};
+
+/** Les défauts d'écriture par leur clé dans `metier.defauts` (F16) : les écrans traduits les lisent ainsi. */
+export type CodeDefaut = "vide" | "niChoixNiFin" | "choixSansDestination";
+const PHRASE_DU_DEFAUT: Record<CodeDefaut, string> = {
+  vide: "Le texte est vide.",
+  niChoixNiFin: "Cette scène n’a ni choix ni fin.",
+  choixSansDestination: "Un choix n’a pas de destination.",
+};
+
+export function codesDesDefauts(scene: SceneAVerifier): CodeDefaut[] {
+  const defauts: CodeDefaut[] = [];
+  if (scene.vide) defauts.push("vide");
   if (scene.aChoix) {
     const choix = scene.liens.filter((l) => !l.cache);
-    if (scene.liens.length === 0 && !scene.fin) defauts.push("Cette scène n’a ni choix ni fin.");
-    else if (choix.some((l) => !l.cibleId)) defauts.push("Un choix n’a pas de destination.");
+    if (scene.liens.length === 0 && !scene.fin) defauts.push("niChoixNiFin");
+    else if (choix.some((l) => !l.cibleId)) defauts.push("choixSansDestination");
   }
   return defauts;
 }

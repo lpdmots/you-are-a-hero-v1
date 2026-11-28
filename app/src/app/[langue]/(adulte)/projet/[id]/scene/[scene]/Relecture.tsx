@@ -1,10 +1,12 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { Icone } from "@/composants/Icone";
 import { useMessage } from "@/composants/Messages";
 import type { ReponsePistes } from "@/serveur/correction";
-import { heureEnMots, jourCourt, jourEnMots } from "@/domaine/dates";
+import { heureEnMots, jourCourt, jourEnMots } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
 import type { Etat, SorteDeScene } from "@/domaine/etats";
 import { de } from "@/domaine/texte";
 import type { Remarque, Remise } from "@/serveur/relecture";
@@ -48,13 +50,14 @@ export function FicheDecision({
   onPasMaintenant: () => void;
   onTexteDeLaScene: () => void;
 }) {
+  const t = useTranslations("scene.relecture");
+  const langue = useLocale();
   const seul = sorte !== "eleve";
   const pourLivre = seul || etat === "valide" || etat === "prete";
-  const ceQuiCompte = aChoix ? "le texte, l’image et les choix" : "le texte et l’image";
   const prete = (
     <button type="button" className={`btn${vide ? "" : " btn--primaire"} btn--large`} disabled={occupe} onClick={() => onEtat("prete")}>
       <Icone nom="livre" />
-      Prête pour le livre
+      {t("pretePourLivre")}
     </button>
   );
 
@@ -63,7 +66,7 @@ export function FicheDecision({
     corps = (
       <p className="decision__attente">
         <Icone nom="horloge" />
-        Vos corrections ne sont pas enregistrées. L’état se choisira ensuite.
+        {t("nonEnregistre")}
       </p>
     );
   } else if (ailleurs?.correction) {
@@ -77,11 +80,11 @@ export function FicheDecision({
     corps = (
       <>
         <p>
-          {ailleurs.phrase} Pour {sorte === "personnel" ? "choisir" : "décider de"} l’état, revenez au texte de la scène.
+          {ailleurs.phrase} {sorte === "personnel" ? t("revenirChoisir") : t("revenirDecider")}
         </p>
         <button type="button" className="btn btn--large" onClick={onTexteDeLaScene}>
           <Icone nom="fleche-g" />
-          Texte de la scène
+          {t("texteDeLaScene")}
         </button>
       </>
     );
@@ -91,14 +94,14 @@ export function FicheDecision({
         <p className="decision__rappel" role="alert">
           <Icone nom="alerte" />
           <span>
-            <b>{rappel.join(" ")}</b> La déclarer prête quand même ?
+            <b>{rappel.join(" ")}</b> {t("quandMeme")}
           </span>
         </p>
         <button type="button" className="btn btn--large" disabled={occupe} onClick={() => onEtat("prete", { confirme: true })}>
-          Déclarer prête
+          {t("declarer")}
         </button>
         <button type="button" className="btn btn--discret btn--large" onClick={onPasMaintenant}>
-          Pas maintenant
+          {t("pasMaintenant")}
         </button>
       </>
     );
@@ -109,9 +112,9 @@ export function FicheDecision({
       <>
         <p className="decision__fait">
           <Icone nom="livre" />
-          Prête pour le livre.
+          {t("prete")}
         </p>
-        <p>Vos retouches gardent cet état.</p>
+        <p>{t("retouches")}</p>
       </>
     );
   } else if (seul) {
@@ -119,10 +122,10 @@ export function FicheDecision({
       <>
         <p>
           {etat === "valide"
-            ? `Le texte est fini. Quand ${aChoix ? "l’image et les choix vous conviennent" : "l’image vous convient"} aussi :`
+            ? t(aChoix ? "finiChoix" : "finiSans")
             : vide
-              ? "Le texte est encore vide."
-              : `Quand ${ceQuiCompte} vous conviennent :`}
+              ? t("encoreVide")
+              : t(aChoix ? "quandChoix" : "quandSans")}
         </p>
         {prete}
       </>
@@ -131,25 +134,18 @@ export function FicheDecision({
     corps = (
       <>
         <p>
-          {derniere ? (
-            <>
-              Remis par <b>{derniere.par ?? "un élève"}</b> le {jourEnMots(derniere.le)}.
-            </>
-          ) : (
-            "Cette scène attend votre relecture."
-          )}{" "}
-          <Bulle question="Que change « Valider » ?">
-            Vous pouvez d’abord corriger le texte vous-même. Une fois validée, la scène est finie pour l’élève : il ne l’écrit plus. Il
-            vous restera à la déclarer prête pour le livre.
-          </Bulle>
+          {derniere
+            ? t.rich("remisPar", { par: derniere.par ?? t("unEleve"), jour: jourEnMots(langue, derniere.le), b: (m) => <b>{m}</b> })
+            : t("attendRelecture")}{" "}
+          <Bulle question={t("validerQuestion")}>{t("validerReponse")}</Bulle>
         </p>
         <button type="button" className="btn btn--primaire btn--large" disabled={occupe} onClick={() => onEtat("valide")}>
           <Icone nom="coche" />
-          Valider le travail élève
+          {t("valider")}
         </button>
         <button type="button" className="btn btn--large" disabled={occupe} onClick={() => onEtat("reprendre")}>
           <Icone nom="demi-tour" />
-          Demander une reprise…
+          {t("demanderReprise")}
         </button>
       </>
     );
@@ -157,23 +153,19 @@ export function FicheDecision({
     corps = (
       <p className="decision__attente">
         <Icone nom="horloge" />
-        En attente d’une nouvelle remise {qui ? de(qui) : "des élèves"}.
+        {qui ? t("attenteDe", { deQui: langue === "fr" ? de(qui) : qui }) : t("attenteDes")}
       </p>
     );
   } else if (etat === "valide") {
     corps = (
       <>
-        <p>
-          Validé : {qui ?? "l’élève"} a fini. Quand {ceQuiCompte} vous conviennent :
-        </p>
+        <p>{t(aChoix ? "valideChoix" : "valideSans", { qui: qui ?? t("lEleve") })}</p>
         {prete}
       </>
     );
   } else {
     corps = (
-      <p>
-        {vide ? "Le texte est vide." : `${qui ?? "L’élève"} n’a pas encore remis ce texte.`} Vous pouvez l’écrire ou le corriger vous-même.
-      </p>
+      <p>{vide ? t("videEcrire") : qui ? t("pasRemis", { qui }) : t("pasRemisEleve")}</p>
     );
   }
 
@@ -181,7 +173,7 @@ export function FicheDecision({
     <section className="carnet-fiche carnet-fiche--decision" aria-labelledby="decision-t">
       <header>
         <Icone nom={pourLivre ? "livre" : "oeil"} />
-        <h2 id="decision-t">{pourLivre ? "Pour le livre" : "Votre relecture"}</h2>
+        <h2 id="decision-t">{pourLivre ? t("pourLeLivre") : t("votreRelecture")}</h2>
       </header>
       <div className="carnet-fiche__corps decision">
         {corps}
@@ -198,6 +190,9 @@ export function FicheDecision({
 function Reprise({
   qui, occupe, pistes, onDemander, onAnnuler,
 }: { qui: string | null; occupe: boolean; pistes: string | null; onDemander: (remarque: string) => void; onAnnuler: () => void }) {
+  const t = useTranslations("scene.relecture");
+  const ts = useTranslations("scene");
+  const tm = useTranslations("metier");
   const [remarque, setRemarque] = useState("");
   const [demande, setDemande] = useState(false);
   const dire = useMessage();
@@ -208,9 +203,9 @@ function Reprise({
     let r: ReponsePistes;
     try {
       const reponse = await appelerUneAide("/ia/pistes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ scene: pistes }) });
-      r = reponse.status === 401 ? { ok: false, message: "Connectez-vous de nouveau." } : ((await reponse.json()) as ReponsePistes);
+      r = reponse.status === 401 ? { ok: false, message: tm("ia.reconnecter") } : ((await reponse.json()) as ReponsePistes);
     } catch {
-      r = { ok: false, message: "L’aide n’a pas répondu. Le texte n’a pas changé." };
+      r = { ok: false, message: ts("aideMuette") };
     }
     setDemande(false);
     if (!r.ok) return dire({ texte: r.message });
@@ -220,21 +215,21 @@ function Reprise({
   return (
     <>
       <label htmlFor="remarque" className="decision__label">
-        Remarque{qui ? ` pour ${qui}` : ""} <span>facultative · lisible par les élèves du chapitre</span>
+        {qui ? t("remarquePour", { qui }) : t("remarque")} <span>{t("remarqueAide")}</span>
       </label>
       <ChampTexte id="remarque" className="pchamp" rows={5} maxLength={2000} value={remarque} autoFocus onChange={(e) => setRemarque(e.target.value)} />
       {pistes ? (
-        <button type="button" className="btn btn--petit btn--ia decision__pistes" title="Demander à l’IA des pistes de reprise" disabled={demande} aria-busy={demande} onClick={() => void proposer()}>
+        <button type="button" className="btn btn--petit btn--ia decision__pistes" title={t("pistesTitre")} disabled={demande} aria-busy={demande} onClick={() => void proposer()}>
           <Icone nom="ia" />
-          {demande ? "Pistes…" : "Proposer des pistes"}
+          {demande ? t("pistesEnCours") : t("pistes")}
         </button>
       ) : null}
       <button type="button" className="btn btn--primaire btn--large" disabled={occupe} onClick={() => onDemander(remarque)}>
         <Icone nom="demi-tour" />
-        Demander la reprise
+        {t("demanderLaReprise")}
       </button>
       <button type="button" className="btn btn--discret btn--large" onClick={onAnnuler}>
-        Annuler
+        {ts("annuler")}
       </button>
     </>
   );
@@ -242,25 +237,34 @@ function Reprise({
 
 /** La dernière reprise demandée, tant que la scène est « À reprendre » : ce que les élèves du chapitre lisent (F07.3). */
 export function FicheRemarque({ remarque, qui }: { remarque: Remarque; qui: string | null }) {
+  const t = useTranslations("scene.relecture");
+  const langue = useLocale();
   return (
     <section className="carnet-fiche carnet-fiche--retour" aria-labelledby="remarque-t">
       <header>
         <Icone nom="demi-tour" />
-        <h2 id="remarque-t">Votre remarque{qui ? ` pour ${qui}` : ""}</h2>
-        <span className="fiche-tete__fin">{jourCourt(remarque.creeLe)}</span>
+        <h2 id="remarque-t">{qui ? t("votreRemarquePour", { qui }) : t("votreRemarque")}</h2>
+        <span className="fiche-tete__fin">{jourCourt(langue, remarque.creeLe)}</span>
       </header>
       <div className="carnet-fiche__corps">
-        {remarque.texte ? <p className="remarque__texte">{remarque.texte}</p> : <p className="sans-consigne">Reprise demandée, sans remarque écrite.</p>}
+        {remarque.texte ? <p className="remarque__texte">{remarque.texte}</p> : <p className="sans-consigne">{t("sansRemarqueEcrite")}</p>}
       </div>
     </section>
   );
 }
 
-/** Ce qu'un onglet ou une ligne dit d'une remise : « Remis le 29 septembre », avec l'heure quand deux remises sont du même jour. */
-export function nomDeRemise(remise: Remise, toutes: Remise[]): string {
-  const jour = jourCourt(remise.remisLe);
-  const memeJour = toutes.filter((r) => jourCourt(r.remisLe) === jour).length > 1;
-  return `Remis le ${jour}${memeJour ? `, ${heureEnMots(remise.remisLe)}` : ""}`;
+/** Quand une remise a été faite : « 29 septembre », avec l'heure quand deux remises sont du même jour. */
+export function quandDeRemise(remise: Remise, toutes: Remise[], langue: Langue): string {
+  const jour = jourCourt(langue, remise.remisLe);
+  const memeJour = toutes.filter((r) => jourCourt(langue, r.remisLe) === jour).length > 1;
+  return `${jour}${memeJour ? `, ${heureEnMots(langue, remise.remisLe)}` : ""}`;
+}
+
+/** Ce qu'un onglet ou une ligne dit d'une remise : « Remis le 29 septembre ». */
+export function useNomDeRemise(): (remise: Remise, toutes: Remise[]) => string {
+  const t = useTranslations("scene.relecture");
+  const langue = useLocale();
+  return (remise, toutes) => t("remisLe", { quand: quandDeRemise(remise, toutes, langue) });
 }
 
 /**
@@ -276,13 +280,16 @@ export function FicheRemises({
   montree: string | null;
   onVoir: (remiseId: string) => void;
 }) {
+  const t = useTranslations("scene.relecture");
+  const langue = useLocale();
+  const nomDeRemise = useNomDeRemise();
   if (remises.length === 0) return null;
   return (
     <details className="carnet-fiche carnet-fiche--pli">
       <summary>
         <header>
           <Icone nom="papier" />
-          <h2>Remises</h2>
+          <h2>{t("remises")}</h2>
           <span className="fiche-tete__fin">{remises.length}</span>
         </header>
       </summary>
@@ -297,12 +304,12 @@ export function FicheRemises({
                 </button>{" "}
                 · {nomEleve(r.eleveId)}
                 <p className="historique__date">
-                  {jourEnMots(r.remisLe)}, {heureEnMots(r.remisLe)}
+                  {jourEnMots(langue, r.remisLe)}, {heureEnMots(langue, r.remisLe)}
                 </p>
                 {suivies.map((x) => (
                   <p key={x.id} className="historique__retour">
                     <Icone nom="demi-tour" />
-                    {x.texte ? (x.texte.length > 90 ? `${x.texte.slice(0, 90).trimEnd()}…` : x.texte) : "Reprise demandée, sans remarque."}
+                    {x.texte ? (x.texte.length > 90 ? `${x.texte.slice(0, 90).trimEnd()}…` : x.texte) : t("sansRemarque")}
                   </p>
                 ))}
               </li>

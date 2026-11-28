@@ -1,4 +1,5 @@
-import { NOM_CATEGORIE, type Categorie } from "@/domaine/encouragements";
+import { useTranslations } from "next-intl";
+import type { Categorie } from "@/domaine/encouragements";
 import { Icone, type NomIcone } from "./Icone";
 
 /** L'effort, des marches montées ; la fine plume ; la créativité, une idée. */
@@ -26,13 +27,16 @@ export function SigneEncouragement({ categorie }: { categorie: Categorie }) {
 
 /** Les tampons reçus sur une scène, nommés pour qui ne les voit pas. Rien quand il n'y en a pas (F07-AC80). */
 export function TamponsRecus({ categories }: { categories: Categorie[] }) {
+  const t = useTranslations("scene.tampons");
+  const tm = useTranslations("metier");
   if (categories.length === 0) return null;
+  const liste = categories.map((c) => tm(`categories.${c}`)).join(", ");
   return (
     <span
       className="encres"
       role="img"
-      aria-label={`Encouragement${categories.length > 1 ? "s" : ""} : ${categories.map((c) => NOM_CATEGORIE[c]).join(", ")}`}
-      title={categories.map((c) => NOM_CATEGORIE[c]).join(", ")}
+      aria-label={t("recus", { n: categories.length, liste })}
+      title={liste}
     >
       {categories.map((c) => (
         <TamponEncouragement key={c} categorie={c} />
@@ -60,6 +64,8 @@ export type ColonneDeClassement = {
  * une ligne de plus. Une catégorie où personne n'a de tampon n'a pas de colonne.
  */
 export function Classement({ colonnes }: { colonnes: ColonneDeClassement[] }) {
+  const t = useTranslations("scene.tampons");
+  const tm = useTranslations("metier");
   const pleines = colonnes.filter((c) => c.marches.length > 0);
   if (pleines.length === 0) return null;
   const ligne = (m: MarcheNommee, cle: string, enPlus = false) => (
@@ -78,13 +84,13 @@ export function Classement({ colonnes }: { colonnes: ColonneDeClassement[] }) {
   return (
     <div className="classement">
       {pleines.map((c) => (
-        <section key={c.categorie} className="classement__col" aria-label={`Classement, ${NOM_CATEGORIE[c.categorie]}`}>
+        <section key={c.categorie} className="classement__col" aria-label={t("classement", { categorie: tm(`categories.${c.categorie}`) })}>
           <h3>
             <SigneEncouragement categorie={c.categorie} />
-            <span>{NOM_CATEGORIE[c.categorie]}</span>
+            <span>{tm(`categories.${c.categorie}`)}</span>
             {c.monTotal ? (
               <span className="classement__toi">
-                toi <b className="chiffres">{c.monTotal}</b>
+                {t("toi")} <b className="chiffres">{c.monTotal}</b>
               </span>
             ) : null}
           </h3>

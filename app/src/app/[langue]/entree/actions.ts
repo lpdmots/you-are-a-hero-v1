@@ -2,7 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { sessionDeRecuperation } from "@/serveur/adulte";
 import { siteDeLaRequete } from "@/serveur/langues";
 import { clientAdulte } from "@/serveur/supabase";
@@ -15,16 +15,17 @@ export type EtatFormulaire = { erreur?: string; fait?: boolean; adresse?: string
 export async function seConnecter(_avant: EtatFormulaire, formulaire: FormData): Promise<EtatFormulaire> {
   const adresse = String(formulaire.get("email") ?? "").trim();
   const motDePasse = String(formulaire.get("password") ?? "");
-  if (!adresse || !motDePasse) return { erreur: "Écrivez votre adresse et votre mot de passe." };
+  const t = await getTranslations("entree.erreurs");
+  if (!adresse || !motDePasse) return { erreur: t("ecrireTout") };
   const supabase = await clientAdulte();
   const { error } = await supabase.auth.signInWithPassword({ email: adresse, password: motDePasse });
   if (error) {
-    if (error.status === 429) return { erreur: "Trop d’essais. Attendez quelques minutes.", adresse };
+    if (error.status === 429) return { erreur: t("tropDEssais"), adresse };
     // Le bon mot de passe, mais l'adresse pas encore confirmée : seul son titulaire l'apprend
     if (error.code === "email_not_confirmed") {
-      return { erreur: "Votre adresse n’est pas encore confirmée : ouvrez le lien du courriel reçu.", adresse, nonConfirmee: true };
+      return { erreur: t("nonConfirmee"), adresse, nonConfirmee: true };
     }
-    return { erreur: "L’adresse ou le mot de passe n’est pas le bon.", adresse };
+    return { erreur: t("mauvais"), adresse };
   }
   redirect("/");
 }
@@ -38,8 +39,9 @@ export async function seConnecter(_avant: EtatFormulaire, formulaire: FormData):
 export async function sInscrire(_avant: EtatFormulaire, formulaire: FormData): Promise<EtatFormulaire> {
   const adresse = String(formulaire.get("email") ?? "").trim();
   const motDePasse = String(formulaire.get("password") ?? "");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse)) return { erreur: "Écrivez votre adresse électronique.", adresse };
-  if (motDePasse.length < 8) return { erreur: "Choisissez un mot de passe d’au moins huit caractères.", adresse };
+  const t = await getTranslations("entree.erreurs");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse)) return { erreur: t("adresse"), adresse };
+  if (motDePasse.length < 8) return { erreur: t("huit"), adresse };
   const supabase = await clientAdulte();
   const site = siteDeLaRequete((await headers()).get("host"));
   // La langue de l'adresse où l'on s'inscrit devient celle du compte (F16-AC01) : la base la reprend des métadonnées
@@ -55,9 +57,9 @@ export async function sInscrire(_avant: EtatFormulaire, formulaire: FormData): P
   if (dejaPrise) {
     await supabase.auth.signInWithOtp({ email: adresse, options: { shouldCreateUser: false, emailRedirectTo: `${site}/entree` } });
   } else if (error) {
-    if (error.status === 429) return { erreur: "Trop d’essais. Attendez quelques minutes.", adresse };
-    if (error.code === "weak_password") return { erreur: "Ce mot de passe n’a pas été accepté. Essayez-en un autre.", adresse };
-    return { erreur: "Le compte n’a pas pu être créé. Réessayez.", adresse };
+    if (error.status === 429) return { erreur: t("tropDEssais"), adresse };
+    if (error.code === "weak_password") return { erreur: t("refuse"), adresse };
+    return { erreur: t("pasCree"), adresse };
   }
   return { fait: true, adresse };
 }
@@ -65,18 +67,19 @@ export async function sInscrire(_avant: EtatFormulaire, formulaire: FormData): P
 /** « Renvoyer le courriel » de confirmation, depuis l'entrée ou l'inscription. */
 export async function renvoyerConfirmation(_avant: EtatFormulaire, formulaire: FormData): Promise<EtatFormulaire> {
   const adresse = String(formulaire.get("email") ?? "").trim();
-  if (!adresse.includes("@")) return { erreur: "Écrivez votre adresse électronique." };
+  const t = await getTranslations("entree.erreurs");
+  if (!adresse.includes("@")) return { erreur: t("adresse") };
   const supabase = await clientAdulte();
   const site = siteDeLaRequete((await headers()).get("host"));
   const { error } = await supabase.auth.resend({ type: "signup", email: adresse, options: { emailRedirectTo: `${site}/entree/confirmer` } });
-  if (error?.status === 429) return { erreur: "Un courriel vient déjà de partir. Attendez une minute.", adresse };
+  if (error?.status === 429) return { erreur: t("dejaParti"), adresse };
   return { fait: true, adresse };
 }
 
 /** « Mot de passe oublié » (F01-AC29) : la même phrase, que l'adresse soit connue ou non. */
 export async function demanderNouveauMotDePasse(_avant: EtatFormulaire, formulaire: FormData): Promise<EtatFormulaire> {
   const adresse = String(formulaire.get("email") ?? "").trim();
-  if (!adresse.includes("@")) return { erreur: "Écrivez votre adresse électronique." };
+  if (!adresse.includes("@")) return { erreur: (await getTranslations("entree.erreurs"))("adresse") };
   const supabase = await clientAdulte();
   const site = siteDeLaRequete((await headers()).get("host"));
   await supabase.auth.resetPasswordForEmail(adresse, { redirectTo: `${site}/entree/confirmer` });
@@ -86,12 +89,13 @@ export async function demanderNouveauMotDePasse(_avant: EtatFormulaire, formulai
 /** Le nouveau mot de passe, choisi après le lien reçu par courriel. */
 export async function choisirMotDePasse(_avant: EtatFormulaire, formulaire: FormData): Promise<EtatFormulaire> {
   const motDePasse = String(formulaire.get("password") ?? "");
-  if (motDePasse.length < 8) return { erreur: "Choisissez un mot de passe d’au moins huit caractères." };
-  if (!(await sessionDeRecuperation())) return { erreur: "Ce lien n’est plus valable. Demandez-en un nouveau." };
+  const t = await getTranslations("entree.erreurs");
+  if (motDePasse.length < 8) return { erreur: t("huit") };
+  if (!(await sessionDeRecuperation())) return { erreur: t("lienPerime") };
   const supabase = await clientAdulte();
   const { error } = await supabase.auth.updateUser({ password: motDePasse });
   if (error) {
-    return { erreur: error.code === "same_password" ? "Choisissez un mot de passe différent de l’ancien." : "Ce mot de passe n’a pas été accepté. Essayez-en un autre." };
+    return { erreur: t(error.code === "same_password" ? "different" : "refuse") };
   }
   redirect("/");
 }

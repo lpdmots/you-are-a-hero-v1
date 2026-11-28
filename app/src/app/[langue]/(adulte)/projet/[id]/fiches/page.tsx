@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { horsFiche, lireReglages } from "@/domaine/fiches";
 import { filtrer, filtresDepuis, lignesDuPlan } from "@/domaine/suivi";
 import { exigerEnseignant } from "@/serveur/adulte";
@@ -9,7 +10,9 @@ import { projetDe } from "@/serveur/lectures";
 import { elevesDeLaClasse, planDe } from "@/serveur/recit";
 import { Fiches } from "./Fiches";
 
-export const metadata: Metadata = { title: "Fiches de rédaction" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("fiches"))("titre") };
+}
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ suivi?: string }> };
 

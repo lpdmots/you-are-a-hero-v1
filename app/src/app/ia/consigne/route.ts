@@ -1,6 +1,7 @@
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { enseignantCourant } from "@/serveur/adulte";
 import { demanderUneConsigne } from "@/serveur/aides-de-la-scene";
+import { messageDeReconnexion } from "@/serveur/ia/demander";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * « ✦ Formuler », sous la consigne de la scène (F13.2). Une adresse plutôt qu'une action
@@ -13,7 +14,7 @@ export async function POST(requete: Request): Promise<Response> {
   const origine = requete.headers.get("origin");
   if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
-  if (!e) return Response.json({ ok: false, message: "Connectez-vous de nouveau." }, { status: 401 });
+  if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: { scene?: unknown };
   try {
     corps = await requete.json();
@@ -25,6 +26,6 @@ export async function POST(requete: Request): Promise<Response> {
     return Response.json(await demanderUneConsigne(e, corps.scene), { headers: { "Cache-Control": "no-store" } });
   } catch (erreur) {
     console.error("Consigne", erreur);
-    return Response.json({ ok: false, message: MESSAGES_IA.pasDeReponse }, { status: 500 });
+    return Response.json({ ok: false, message: traducteur(e.langue, "metier")("ia.pasDeReponse") }, { status: 500 });
   }
 }

@@ -1,19 +1,21 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { Icone } from "@/composants/Icone";
 import { Panneau, PiedFermer } from "@/composants/Panneau";
 import { libelleAnnee } from "@/domaine/annee";
-import { ecrireHeure, JOURS_COURTS, lireHeure, PLAGE_PAR_DEFAUT, plageValide, type Plage } from "@/domaine/horaires";
+import { ecrireHeureEn, joursCourts, lireHeure, PLAGE_PAR_DEFAUT, plageValide, type Plage } from "@/domaine/horaires";
 import { majuscule } from "@/domaine/texte";
+import type { Langue } from "@/langues/langues";
 import type { Classe } from "@/serveur/lectures";
 import { reglerHoraires } from "../actions";
 import styles from "../classes.module.css";
 
-type Saisie = { jours: number[]; de: string; a: string }; // heures telles qu'on les écrit : « 8 h 30 »
+type Saisie = { jours: number[]; de: string; a: string }; // heures telles qu'on les écrit : « 8 h 30 », « 08:30 »
 
-const enSaisie = (p: Plage): Saisie => ({ jours: p.jours, de: ecrireHeure(p.de), a: ecrireHeure(p.a) });
+const enSaisie = (langue: Langue, p: Plage): Saisie => ({ jours: p.jours, de: ecrireHeureEn(langue, p.de), a: ecrireHeureEn(langue, p.a) });
 
 /** Horaires : un interrupteur, des jours en pastilles, « De … à … » (F06.4, 7 octobre 2026). */
 /**
@@ -21,10 +23,13 @@ const enSaisie = (p: Plage): Saisie => ({ jours: p.jours, de: ecrireHeure(p.de),
  * proposés déjà gardés : le bouton a dit ce qu'il fait (révision de « Mes classes », novembre 2026).
  */
 export function PanneauHoraires({ classe, allumer = false, onFermer }: { classe: Classe; allumer?: boolean; onFermer: () => void }) {
+  const t = useTranslations("classes.horaires");
+  const te = useTranslations("classes.erreurs");
+  const langue = useLocale();
   const routeur = useRouter();
   const [enCours, lancer] = useTransition();
   const [limites, setLimites] = useState(classe.horairesLimites || allumer);
-  const [plages, setPlages] = useState<Saisie[]>((classe.plages.length ? classe.plages : [PLAGE_PAR_DEFAUT]).map(enSaisie));
+  const [plages, setPlages] = useState<Saisie[]>((classe.plages.length ? classe.plages : [PLAGE_PAR_DEFAUT]).map((p) => enSaisie(langue, p)));
   const [enregistre, setEnregistre] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
 
@@ -32,12 +37,12 @@ export function PanneauHoraires({ classe, allumer = false, onFermer }: { classe:
     setEnregistre(false);
     const lues = saisies.map((s) => ({ jours: s.jours, de: lireHeure(s.de), a: lireHeure(s.a) }));
     if (l && lues.some((p) => !p.de || !p.a)) {
-      setErreur("Écrivez les heures comme « 8 h 30 ».");
+      setErreur(t("commeCeci"));
       return;
     }
     const propres = lues as Plage[];
     if (l && !propres.every(plageValide)) {
-      setErreur("Cochez au moins un jour, et écrivez une heure de début avant l’heure de fin.");
+      setErreur(te("plage"));
       return;
     }
     setErreur(null);
@@ -70,7 +75,7 @@ export function PanneauHoraires({ classe, allumer = false, onFermer }: { classe:
 
   return (
     <Panneau
-      titre="Horaires"
+      titre={t("titre")}
       sous={`${classe.nom} · ${libelleAnnee(classe.anneeDebut)}`}
       onFermer={onFermer}
       pied={<PiedFermer enregistre={enregistre} enCours={enCours} onFermer={onFermer} />}
@@ -84,21 +89,21 @@ export function PanneauHoraires({ classe, allumer = false, onFermer }: { classe:
             onChange={(e) => { setLimites(e.target.checked); enregistrer(e.target.checked, plages); }}
           />
           <span className="inter__piste" aria-hidden="true" />
-          <span>Limiter les horaires</span>
+          <span>{t("limiter")}</span>
         </label>
         <p>
           {limites
-            ? "Hors de ces horaires, les élèves ne peuvent ni lire ni écrire. À l’heure de fin, leur texte est enregistré."
-            : "Sans horaires, les élèves travaillent quand ils veulent, à l’école comme à la maison."}
+            ? t("limites")
+            : t("libres")}
         </p>
       </section>
       {limites ? (
         <section className={styles.plages}>
           {plages.map((p, i) => (
             <fieldset key={i} className={styles.plage}>
-              <legend className="vh">Horaires {i + 1}</legend>
-              <div className={styles.jours} role="group" aria-label="Jours">
-                {JOURS_COURTS.map((j, k) => (
+              <legend className="vh">{t("plage", { n: i + 1 })}</legend>
+              <div className={styles.jours} role="group" aria-label={t("jours")}>
+                {joursCourts(langue).map((j, k) => (
                   <label key={j} className={styles.jour}>
                     <input
                       type="checkbox"
@@ -111,15 +116,15 @@ export function PanneauHoraires({ classe, allumer = false, onFermer }: { classe:
               </div>
               <div className={styles.heures}>
                 <label>
-                  De{" "}
+                  {t("de")}{" "}
                   <input className="pchamp" type="text" value={p.de} aria-invalid={erreur && !lireHeure(p.de) ? true : undefined} onChange={(e) => changer(plage(i, { de: e.target.value }), false)} onBlur={() => enregistrer(limites, plages)} />
                 </label>
                 <label>
-                  à{" "}
+                  {t("a")}{" "}
                   <input className="pchamp" type="text" value={p.a} aria-invalid={erreur && !lireHeure(p.a) ? true : undefined} onChange={(e) => changer(plage(i, { a: e.target.value }), false)} onBlur={() => enregistrer(limites, plages)} />
                 </label>
                 {i ? (
-                  <button type="button" className="btn btn--discret" aria-label="Retirer ces horaires" onClick={() => changer(plages.filter((_, k) => k !== i))}>
+                  <button type="button" className="btn btn--discret" aria-label={t("retirer")} onClick={() => changer(plages.filter((_, k) => k !== i))}>
                     <Icone nom="fermer" />
                   </button>
                 ) : null}
@@ -132,13 +137,13 @@ export function PanneauHoraires({ classe, allumer = false, onFermer }: { classe:
               <span>{erreur}</span>
             </p>
           ) : null}
-          <button type="button" className="lien" onClick={() => changer([...plages, { jours: [3], de: "8 h 30", a: "11 h 30" }])}>
-            Ajouter d’autres horaires
+          <button type="button" className="lien" onClick={() => changer([...plages, { jours: [3], de: ecrireHeureEn(langue, "08:30"), a: ecrireHeureEn(langue, "11:30") }])}>
+            {t("ajouter")}
           </button>
         </section>
       ) : null}
       <section>
-        <p>Ces horaires valent pour tous les projets de la classe. Vous gardez toujours votre accès.</p>
+        <p>{t("tousLesProjets")}</p>
       </section>
     </Panneau>
   );

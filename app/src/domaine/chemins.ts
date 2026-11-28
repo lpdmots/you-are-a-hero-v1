@@ -5,7 +5,8 @@
 
 import { nomPourEleves } from "./eleves";
 import type { Etat } from "./etats";
-import { chapitresDe, departDe, nomScene, referenceScene, type ElevePlan, type Plan } from "./recit";
+import { chapitresDe, departDe, nomSceneDans, referenceScene, type ElevePlan, type Plan } from "./recit";
+import type { Langue } from "@/langues/langues";
 import { pluriel } from "./texte";
 
 export type NoeudDeChemin = {
@@ -22,6 +23,8 @@ export type NoeudDeChemin = {
    * qui s'en occupe, « Vous » ou « Toi ». On lit seulement qui écrit : rien ne s'attribue d'ici.
    */
   qui?: string;
+  /** C'est l'adulte qui écrit la scène (`qui` vaut « Vous ») : l'écran le dit dans sa langue (F16, lot 2) */
+  quiVous?: boolean;
   /** La page de la scène */
   lien: string;
   /** Une scène du bloc proposé par l'IA, pas encore ajoutée : dessinée en pointillé (F13.7) */
@@ -38,7 +41,9 @@ export type LienDeChemin = {
   /** Vers un autre chapitre : son titre, et la scène visée si la personne peut la nommer (F03-AC25) */
   ailleurs?: { chapitre: string; nom?: string; lien?: string;
     /** Près d'un choix, dans « Ses choix » : le titre seul, la référence en secours (27 novembre 2026) */
-    titre?: string };
+    titre?: string;
+    /** La scène visée n'a pas de titre : sa référence, que l'écran écrit « S004, sans titre » dans sa langue (F16, lot 2) */
+    reference?: string };
   /** Sans destination encore, ou vers une scène supprimée */
   manque?: "sans" | "supprimee";
   /** Un choix du bloc proposé par l'IA, pas encore ajouté (F13.7) */
@@ -59,7 +64,7 @@ export const vueDuChapitre = (demandee: string | undefined, aChoix: boolean): "s
  * Les chemins d'un chapitre tels que l'adulte les lit, d'après le plan et ses liens. `eleves` : la
  * classe, pour dire sur chaque carte qui écrit la scène (F03-AC66).
  */
-export function cheminsDuPlan(plan: Plan, chapitreId: string, projetId: string, eleves: readonly ElevePlan[] = []): Chemins {
+export function cheminsDuPlan(plan: Plan, chapitreId: string, projetId: string, eleves: readonly ElevePlan[] = [], langue: Langue = "fr"): Chemins {
   const chapitres = chapitresDe(plan);
   const chapitre = chapitres.find((c) => c.id === chapitreId);
   if (!chapitre) return { noeuds: [], liens: [], entrees: [] };
@@ -78,7 +83,7 @@ export function cheminsDuPlan(plan: Plan, chapitreId: string, projetId: string, 
   return {
     noeuds: chapitre.scenes.map((s) => ({
       id: s.id, reference: s.reference, titre: s.titre, etat: s.etat, vide: s.texteVide, depart: depart?.id === s.id, fin: s.fin,
-      qui: quiEcrit(s), consigne: s.consigne, verification: s.verification ?? [], cochees: s.cochees ?? [],
+      qui: quiEcrit(s), ...(s.priseParEnseignant ? { quiVous: true } : {}), consigne: s.consigne, verification: s.verification ?? [], cochees: s.cochees ?? [],
       lien: `/projet/${projetId}/scene/${s.id}?de=chemins`,
     })),
     liens: plan.liens
@@ -91,8 +96,9 @@ export function cheminsDuPlan(plan: Plan, chapitreId: string, projetId: string, 
         if (!cible) return { ...base, vers: null, manque: "supprimee" };
         if (cible.chapitre.id === chapitreId) return { ...base, vers: l.cibleId };
         return { ...base, vers: null, ailleurs: {
-            chapitre: cible.chapitre.titre, nom: nomScene(cible.scene), lien: vueChemins(cible.chapitre.id, cible.scene.id),
+            chapitre: cible.chapitre.titre, nom: nomSceneDans(langue, cible.scene), lien: vueChemins(cible.chapitre.id, cible.scene.id),
             titre: cible.scene.titre ?? `${referenceScene(cible.scene.reference)}, sans titre`,
+            ...(cible.scene.titre ? {} : { reference: referenceScene(cible.scene.reference) }),
           },
         };
       }),

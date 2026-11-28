@@ -1,6 +1,7 @@
+import { getTranslations } from "next-intl/server";
 import { SuiviDesImages } from "@/composants/ImagesALAjout";
 import { ProjetOuvert } from "@/composants/ProjetCourant";
-import { NOM_ONGLET, type Onglet } from "@/domaine/projets";
+import type { Onglet } from "@/domaine/projets";
 import type { Enseignant } from "@/serveur/adulte";
 import { projetDeLaColonne, type Projet } from "@/serveur/lectures";
 
@@ -30,11 +31,12 @@ export async function ColonneDuProjet({
  * à gauche et, à droite, la place de son bouton « Aide » (F06-AC98, 8 novembre 2026).
  */
 export async function EnteteProjet({ enseignant, projet, onglet }: { enseignant: Enseignant; projet: Projet; onglet: Onglet | null }) {
+  const [t, tm] = await Promise.all([getTranslations("projet"), getTranslations("metier")]);
   return (
     <>
       <ColonneDuProjet enseignant={enseignant} projet={projet} actif={onglet} />
       <header className="page-tete page-tete--onglet">
-        <h1>{onglet ? NOM_ONGLET[onglet] : "Réglages du projet"}</h1>
+        <h1>{onglet ? tm(`onglets.${onglet}`) : t("reglages")}</h1>
         <div className="page-tete__cmd" id="tete-de-page" />
       </header>
     </>

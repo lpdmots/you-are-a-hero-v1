@@ -1,4 +1,25 @@
 import type { Catalogue } from "./fr";
+import { metier } from "./it/metier";
+import { composants } from "./it/composants";
+import { compte } from "./it/compte";
+import { colonne } from "./it/colonne";
+import { etoiles } from "./it/etoiles";
+import { entree } from "./it/entree";
+import { projets } from "./it/projets";
+import { projet } from "./it/projet";
+import { copie } from "./it/copie";
+import { blocs } from "./it/blocs";
+import { images } from "./it/images";
+import { chemins } from "./it/chemins";
+import { scene } from "./it/scene";
+import { livre } from "./it/livre";
+import { partage } from "./it/partage";
+import { lecture } from "./it/lecture";
+import { plan } from "./it/plan";
+import { preparation } from "./it/preparation";
+import { suivi } from "./it/suivi";
+import { fiches } from "./it/fiches";
+import { classes } from "./it/classes";
 
 /** Les textes de l'outil en italien (F16.3), traduits par Claude d'après `fr.ts` : l'adulte et l'élève tutoyés. */
 export const it: Catalogue = {
@@ -65,11 +86,11 @@ export const it: Catalogue = {
     projet_modes_fixes: "L’organizzazione e il tipo di racconto di un progetto non si possono cambiare.",
     reference_et_auteur_fixes: "Il riferimento di una scena e il suo autore non si possono cambiare.",
     depart_numero_un: "L’inizio del libro porta sempre il n. 1.",
-    personne_sur_la_scene: "Nessuno si occupa di questa scena: è «In corso», «Convalidata» o «Pronta».",
+    personne_sur_la_scene: "Nessuno si occupa di questa scena: è «In corso», «Approvata» o «Pronta».",
     rangs_illisibles: "Posizioni illeggibili.",
     restaurer_la_partie: "Ripristina prima la parte di questo capitolo.",
     restaurer_le_chapitre: "Ripristina prima il capitolo di questa scena.",
-    depart_du_recit_a_choix: "Solo un librogame ha una scena di partenza.",
+    depart_du_recit_a_choix: "Solo un librogame ha una scena iniziale.",
     seule_classe_passee: "Si può eliminare solo una classe passata.",
     eleve_ne_cree_pas: "Non puoi creare una scena in questo capitolo.",
     eleve_ne_deplace_pas: "Non puoi spostare questa scena.",
@@ -89,4 +110,26 @@ export const it: Catalogue = {
     numero_entre_1_et_9999: "Scrivi un numero tra 1 e 9999.",
     element_inconnu: "Elemento sconosciuto.",
   },
+  // Les écrans de l'adulte (lot 2 du plan, 28 novembre 2026), un fichier par espace dans ./it/
+  metier,
+  composants,
+  compte,
+  colonne,
+  etoiles,
+  entree,
+  projets,
+  projet,
+  copie,
+  blocs,
+  images,
+  chemins,
+  scene,
+  livre,
+  partage,
+  lecture,
+  plan,
+  preparation,
+  suivi,
+  fiches,
+  classes,
 };

@@ -1,4 +1,7 @@
+import type { useTranslations } from "next-intl";
 import { jourEnMots, heureEnMots } from "@/domaine/dates";
+import { heureEnMots as heureDansLaLangue, jourEnMots as jourDansLaLangue } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
 import { nomPourEleves, type Eleve } from "@/domaine/eleves";
 import { de } from "@/domaine/texte";
 
@@ -38,7 +41,35 @@ export function nomDeTexte(t: TexteGarde, eleves: readonly Eleve[], deClasse: bo
     : { titre: "Votre texte", sous: `gardé à part ${jour}`, mention: `tel que vous l’avez écrit à ${heure}`, arrete: null, enPhrase: "votre texte" };
 }
 
-/** « Bilal », « Bilal et Inès », « Bilal, Chloé et Inès ». */
+/** Un traducteur de l'espace « copie » (`useTranslations("copie")`), ou tout ce qui y ressemble. */
+type Traduire = ReturnType<typeof useTranslations<"copie">>;
+type Sorte = "ancien" | "eleve" | "inconnu" | "corrections" | "votre";
+
+/**
+ * `nomDeTexte` dans la langue de l'écran (F16, lot 2) : les textes de `copie.textesGardes`, le jour et l'heure
+ * par `Intl`. Le français est mot pour mot celui de `nomDeTexte`, que gardent les écrans pas encore traduits.
+ */
+export function nomDeTexteTraduit(t: Traduire, langue: Langue, texte: TexteGarde, eleves: readonly Eleve[], deClasse: boolean): NomDeTexte {
+  const jour = jourDansLaLangue(langue, texte.gardeLe);
+  const heure = heureDansLaLangue(langue, texte.gardeLe);
+  const nom = (sorte: Sorte, valeurs: Record<string, string>, arrete: string | null = null): NomDeTexte => ({
+    titre: t(`textesGardes.${sorte}Titre`, valeurs),
+    sous: t(`textesGardes.${sorte}Sous`, { jour }),
+    mention: t(`textesGardes.${sorte}Mention`, { ...valeurs, heure }),
+    arrete,
+    enPhrase: t(`textesGardes.${sorte}EnPhrase`, valeurs),
+  });
+  if (texte.sorte === "ancien") return nom("ancien", {});
+  const eleve = eleves.find((e) => e.id === texte.eleveId);
+  if (eleve) {
+    const prenom = nomPourEleves(eleve, eleves);
+    return nom("eleve", { prenom, dePrenom: de(prenom) }, prenom);
+  }
+  if (texte.eleveId) return nom("inconnu", {});
+  return nom(deClasse ? "corrections" : "votre", {});
+}
+
+/** « Bilal », « Bilal et Inès », « Bilal, Chloé et Inès ». Dans une autre langue : `formaterListe` (`@/langues/formats`). */
 export function enumerer(noms: string[]): string {
   if (noms.length <= 1) return noms[0] ?? "";
   return `${noms.slice(0, -1).join(", ")} et ${noms[noms.length - 1]}`;

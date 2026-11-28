@@ -1,3 +1,5 @@
+import { lireLAdresse } from "@/langues/adresses";
+import { traducteur } from "@/langues/serveur";
 import { enseignantCourant } from "@/serveur/adulte";
 import { produirePdfDeTravail } from "@/serveur/livre/livre";
 import { etatEnMots } from "@/serveur/livre/pdf";
@@ -15,14 +17,17 @@ export async function POST(requete: Request, { params }: { params: Promise<{ pro
   const origine = requete.headers.get("origin");
   if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
-  if (!e) return Response.json({ ok: false, erreur: "Connectez-vous de nouveau." }, { status: 401 });
+  // La langue du compte ; sans session, celle du domaine (F16)
+  const langue = e?.langue ?? lireLAdresse(requete.headers.get("host"), "/").langue;
+  if (!e) return Response.json({ ok: false, erreur: traducteur(langue, "metier")("ia.reconnecter") }, { status: 401 });
+  const t = traducteur(langue, "livre");
   const { projet } = await params;
   try {
     const fait = await produirePdfDeTravail(e, projet);
     if (!fait.ok) return Response.json(fait, { status: 404 });
-    return Response.json({ ok: true, id: fait.pdf.id, etat: etatEnMots(fait.pdf.etatDu), pages: fait.pdf.pages, adresse: `/livre/pdf/${fait.pdf.id}` });
+    return Response.json({ ok: true, id: fait.pdf.id, etat: etatEnMots(fait.pdf.etatDu), etatDu: fait.pdf.etatDu, pages: fait.pdf.pages, adresse: `/livre/pdf/${fait.pdf.id}` });
   } catch (erreur) {
     console.error("PDF de travail", erreur);
-    return Response.json({ ok: false, erreur: "Le PDF n’a pas pu être créé. Réessayez dans un instant." }, { status: 500 });
+    return Response.json({ ok: false, erreur: t("pdfRate") }, { status: 500 });
   }
 }

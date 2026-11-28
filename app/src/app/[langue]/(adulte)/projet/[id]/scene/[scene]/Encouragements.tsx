@@ -1,14 +1,12 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { SigneEncouragement, TamponEncouragement } from "@/composants/Encouragements";
-import { CATEGORIES, NOM_CATEGORIE, type Categorie, type Encouragement, type SansTampon } from "@/domaine/encouragements";
+import { CATEGORIES, type Categorie, type Encouragement, type SansTampon } from "@/domaine/encouragements";
 
-const PERSONNE: Record<SansTampon, string> = {
-  "sans-eleve": "Aucun élève ne s’occupe de cette scène.",
-  enseignant: "Aucun élève ne s’occupe de cette scène : elle est à votre nom.",
-  "texte-vide": "Pas encore de texte à encourager.",
-};
+/** Pourquoi personne n'est à encourager : sa clé dans `scene.encouragements` */
+const PERSONNE = { "sans-eleve": "sansEleve", enseignant: "enseignant", "texte-vide": "texteVide" } as const satisfies Record<SansTampon, string>;
 
 /**
  * « Encouragements pour Bilal » (F07.5) : trois tampons, « Effort », « Fine plume »,
@@ -29,6 +27,8 @@ export function FicheEncouragements({
   enCours: Categorie | null;
   onEncourager: (categorie: Categorie, donner: boolean) => void;
 }) {
+  const t = useTranslations("scene.encouragements");
+  const tm = useTranslations("metier");
   // L'appui du tampon ne se joue que pour celui qu'on vient de poser, pas à chaque ouverture de la page
   const [pose, setPose] = useState<Categorie | null>(null);
   const aLui = new Set(donnes.filter((d) => d.eleveId === eleve?.id).map((d) => d.categorie));
@@ -37,11 +37,11 @@ export function FicheEncouragements({
   return (
     <section className="carnet-fiche carnet-fiche--encre" aria-labelledby="encouragements-t">
       <header>
-        <h2 id="encouragements-t">{personne ? "Encouragements" : `Encouragements pour ${eleve.nom}`}</h2>
+        <h2 id="encouragements-t">{personne ? t("titre") : t("titrePour", { nom: eleve.nom })}</h2>
       </header>
       <div className="carnet-fiche__corps">
         {raison && !(raison === "texte-vide" && aLui.size) ? (
-          <p className="decision__aide">{PERSONNE[raison]}</p>
+          <p className="decision__aide">{t(PERSONNE[raison])}</p>
         ) : null}
         {/* Un tampon déjà donné se retire toujours, même si le texte a été vidé depuis */}
         {!personne && (!raison || aLui.size) ? (
@@ -64,18 +64,18 @@ export function FicheEncouragements({
                   }}
                 >
                   <TamponEncouragement categorie={c} taille="m" pale={!donne} />
-                  {NOM_CATEGORIE[c]}
+                  {tm(`categories.${c}`)}
                 </button>
               );
             })}
           </div>
         ) : null}
         {anciens.length ? (
-          <ul className="encres-anciennes" aria-label="Encouragements déjà donnés sur cette scène">
+          <ul className="encres-anciennes" aria-label={t("deja")}>
             {anciens.map((a) => (
               <li key={`${a.eleveId}-${a.categorie}`}>
                 <SigneEncouragement categorie={a.categorie} />
-                {NOM_CATEGORIE[a.categorie]}, pour {nomEleve(a.eleveId)}
+                {t("pour", { categorie: tm(`categories.${a.categorie}`), nom: nomEleve(a.eleveId) })}
               </li>
             ))}
           </ul>

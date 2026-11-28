@@ -1,4 +1,6 @@
 import { revaliderPartout } from "@/langues/revalider";
+import { lireLAdresse } from "@/langues/adresses";
+import { traducteur } from "@/langues/serveur";
 import { enseignantCourant } from "@/serveur/adulte";
 import { estUuid } from "@/serveur/recit";
 import { reordonnerLeLivre } from "@/serveur/livre/ordre";
@@ -16,15 +18,18 @@ export async function POST(requete: Request, { params }: { params: Promise<{ pro
   const origine = requete.headers.get("origin");
   if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
-  if (!e) return Response.json({ ok: false, erreur: "Connectez-vous de nouveau." }, { status: 401 });
+  // La langue du compte ; sans session, celle du domaine (F16)
+  const langue = e?.langue ?? lireLAdresse(requete.headers.get("host"), "/").langue;
+  if (!e) return Response.json({ ok: false, erreur: traducteur(langue, "metier")("ia.reconnecter") }, { status: 401 });
+  const t = traducteur(langue, "livre");
   const { projet } = await params;
-  if (!estUuid(projet)) return Response.json({ ok: false, erreur: "Projet inconnu." }, { status: 404 });
+  if (!estUuid(projet)) return Response.json({ ok: false, erreur: t("erreurs.projetInconnu") }, { status: 404 });
   try {
     const r = await reordonnerLeLivre(e, projet);
     if (r.ok) revaliderPartout(`/projet/${projet}`, "layout");
     return Response.json(r);
   } catch (erreur) {
     console.error("Réordonner les passages", erreur);
-    return Response.json({ ok: false, erreur: "L’ordre n’a pas pu être changé. Réessayez dans un instant." }, { status: 500 });
+    return Response.json({ ok: false, erreur: t("ordre.rate") }, { status: 500 });
   }
 }

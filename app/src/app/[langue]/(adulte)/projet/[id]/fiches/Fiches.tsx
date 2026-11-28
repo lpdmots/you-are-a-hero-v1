@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { TITRE_ELEVE } from "@/domaine/verification";
+import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Bulle } from "@/composants/Bulle";
 import { poser } from "@/composants/flottant";
@@ -11,10 +11,10 @@ import { useMessage } from "@/composants/Messages";
 import { TamponScene } from "@/composants/TamponScene";
 import { nomPourEleves } from "@/domaine/eleves";
 import {
-  completer, decompte, elevesACompleter, feuilles, horsFiche, repartir, surAucuneFeuille, type Feuille, type HorsFiche, type Partage, type ReglagesFiches,
+  compteDesFeuilles, completer, elevesACompleter, feuilles, horsFiche, repartir, surAucuneFeuille, type Feuille, type HorsFiche, type Partage, type ReglagesFiches,
 } from "@/domaine/fiches";
-import { couleurDeChapitre, nomScene, referenceScene, type Chapitre, type ElevePlan, type Plan, type Scene } from "@/domaine/recit";
-import { de, pluriel } from "@/domaine/texte";
+import { couleurDeChapitre, referenceScene, type Chapitre, type ElevePlan, type Plan, type Scene } from "@/domaine/recit";
+import { de } from "@/domaine/texte";
 import type { ContenuDeFiche } from "@/serveur/fiches";
 import { annulerRepartition, reglerFiches, repartirScenes, type SceneDonnee } from "../../actions-fiches";
 
@@ -22,17 +22,18 @@ const vars = (rang: number): CSSProperties => {
   const c = couleurDeChapitre(rang);
   return { "--dos": c.dos, "--bandeau": c.bandeau, "--teinte": c.teinte } as CSSProperties;
 };
-const POURQUOI: Record<HorsFiche, string> = {
-  "sans-consigne": "sans consigne : pas imprimée",
-  enseignant: "à votre nom : pas de fiche",
-  "ne-s-ecrit-plus": "plus rien à écrire",
+/** La clé de `fiches.pourquoi` et `fiches.hors` de chaque raison */
+const POURQUOI: Record<HorsFiche, "sansConsigne" | "enseignant" | "rienAEcrire"> = {
+  "sans-consigne": "sansConsigne",
+  enseignant: "enseignant",
+  "ne-s-ecrit-plus": "rienAEcrire",
 };
 const SANS_PARTAGE: Partage = { propositions: new Map(), sansEleve: [] };
 /** Ce qui s'ajoute d'un geste à la sélection : chaque scène qui peut être choisie est dans une de ces trois sortes. */
-const SORTES: { nom: string; de: (s: Scene) => boolean }[] = [
-  { nom: "en cours", de: (s) => s.etat === "cours" && !s.texteVide },
-  { nom: "les textes vides", de: (s) => s.etat === "cours" && s.texteVide },
-  { nom: "à reprendre", de: (s) => s.etat === "reprendre" },
+const SORTES: { nom: "cours" | "vides" | "reprendre"; de: (s: Scene) => boolean }[] = [
+  { nom: "cours", de: (s) => s.etat === "cours" && !s.texteVide },
+  { nom: "vides", de: (s) => s.etat === "cours" && s.texteVide },
+  { nom: "reprendre", de: (s) => s.etat === "reprendre" },
 ];
 
 /** La case d'un groupe de scènes — tout le livre, ou un chapitre : cochée, vide, ou en partie. Un clic coche tout, le suivant décoche tout. */
@@ -73,6 +74,7 @@ export function Fiches({
   /** L'adresse du Suivi d'où l'on vient, avec ses filtres */
   retour: string;
 }) {
+  const t = useTranslations("fiches");
   const dire = useMessage();
   const [choisies, setChoisies] = useState(() => new Set(depart.choisies));
   const [eleveId, setEleveId] = useState(depart.eleve);
@@ -141,7 +143,10 @@ export function Fiches({
   const nProp = partage.propositions.size;
   const feuille = lesFeuilles[Math.min(vue, Math.max(0, lesFeuilles.length - 1))] ?? null;
   const nomDeFeuille = (f: Feuille): string => (f.eleve ? nom(f.eleve) : f.chapitres[0].chapitre.titre);
-  const nScenes = lesFeuilles.reduce((n, f) => n + f.chapitres.reduce((m, c) => m + c.scenes.length, 0), 0);
+  const { scenes: nScenes, feuilles: nFeuilles } = compteDesFeuilles(lesFeuilles);
+  // « 4 scènes sur 3 feuilles », « 4 scènes en 3 parties à découper », « Aucune feuille » (`decompte` du domaine)
+  const decompteDesFeuilles =
+    nScenes === 0 ? t("decompte.aucune") : t(suite && nFeuilles > 1 ? "decompte.aDecouper" : "decompte.feuilles", { scenes: nScenes, feuilles: nFeuilles });
 
   useEffect(() => {
     if (!confirme) return;
@@ -224,7 +229,7 @@ export function Fiches({
     setRepartit(false);
     setCompletes([]);
     const manque = nProp - fait.donnees.length;
-    if (manque) dire({ texte: `${manque} scène${pluriel(manque)} ${manque > 1 ? "venaient d’être prises : elles restent" : "venait d’être prise : elle reste"} à l’élève qui s’en occupe.` });
+    if (manque) dire({ texte: t("messages.dejaPrises", { n: manque }) });
     // La fenêtre d'impression s'ouvre une fois les feuilles à jour
     window.setTimeout(() => window.print(), 150);
   };
@@ -235,11 +240,7 @@ export function Fiches({
     if (!fait.ok) return dire({ texte: fait.erreur });
     const gardees = faites.length - fait.rendues;
     setFaites([]);
-    dire({
-      texte: `${fait.rendues} scène${pluriel(fait.rendues)} ${fait.rendues > 1 ? "sont de nouveau" : "est de nouveau"} « Pas encore prise ».${
-        gardees ? ` ${gardees} ${gardees > 1 ? "ont été prises" : "a été prise"} entre-temps par un autre élève.` : ""
-      }`,
-    });
+    dire({ texte: `${t("messages.rendues", { n: fait.rendues })}${gardees ? ` ${t("messages.gardees", { n: gardees })}` : ""}` });
   };
 
   // ——— La liste : par partie et chapitre, ce qui se choisit et ce qui ne se choisit pas ———
@@ -253,25 +254,25 @@ export function Fiches({
         <input
           type="checkbox"
           className="case"
-          aria-label={`${ref}${s.titre ? ` ${s.titre}` : ""}${raison ? `, ${POURQUOI[raison]}` : ""}`}
+          aria-label={`${ref}${s.titre ? ` ${s.titre}` : ""}${raison ? `, ${t(`pourquoi.${POURQUOI[raison]}`)}` : ""}`}
           checked={!raison && choisies.has(s.id)}
           disabled={!!raison}
           onChange={(e) => cocher([s.id], e.target.checked)}
         />
         <span className="fiche__ref">{ref}</span>
         <span className="lot-scene__titre">
-          {s.titre ?? <span className="sans-consigne">sans titre</span>}
-          {raison ? <span className="sans-consigne">{POURQUOI[raison]}</span> : null}
+          {s.titre ?? <span className="sans-consigne">{t("sansTitre")}</span>}
+          {raison ? <span className="sans-consigne">{t(`pourquoi.${POURQUOI[raison]}`)}</span> : null}
         </span>
         {tenue ? (
-          <span className="lot-scene__qui" title={`${nom(tenue)} s’en occupe`}>
+          <span className="lot-scene__qui" title={t("sEnOccupe", { eleve: nom(tenue) })}>
             <Gommette prenom={tenue.prenom} couleur={tenue.couleur} taille="s" />
           </span>
         ) : proposee ? (
           // L'élève proposé, en pointillé : rien ne lui est donné avant l'impression
-          <span className="lot-scene__qui lot-scene__qui--propose" title={`Proposée à ${nom(proposee)}`}>
+          <span className="lot-scene__qui lot-scene__qui--propose" title={t("proposee", { eleve: nom(proposee) })}>
             <Gommette prenom={proposee.prenom} couleur={proposee.couleur} taille="s" />
-            <span className="vh">proposée à {nom(proposee)}</span>
+            <span className="vh">{t("proposeeVh", { eleve: nom(proposee) })}</span>
           </span>
         ) : null}
         <TamponScene etat={s.etat} vide={s.texteVide} />
@@ -284,13 +285,7 @@ export function Fiches({
     const n = scenes.length;
     const raisons = new Set(scenes.map((x) => horsFiche(x)));
     const une = raisons.size === 1 ? [...raisons][0] : null;
-    return une === "sans-consigne"
-      ? `${n} scène${pluriel(n)} sans consigne : pas imprimée${pluriel(n)}`
-      : une === "enseignant"
-        ? `${n} scène${pluriel(n)} à votre nom : pas de fiche`
-        : une === "ne-s-ecrit-plus"
-          ? `${n} scène${pluriel(n)} où il ne reste rien à écrire`
-          : `${n} scènes sans fiche`;
+    return une ? t(`hors.${POURQUOI[une]}`, { n }) : t("hors.melees", { n });
   };
   const liste = plan.parties.flatMap((p) => {
     const lesChapitres = p.chapitres.filter((c) => c.scenes.some(montree));
@@ -303,12 +298,12 @@ export function Fiches({
                 <legend>
                   {/* Le chapitre se coche d'un geste : c'est souvent lui qu'on travaille pendant une séance */}
                   <label>
-                    <CaseDeGroupe scenes={cochables.filter((x) => x.chapitreId === c.id)} choisies={choisies} nom={`Toutes les scènes de ${c.titre}`} onCocher={cocher} />
+                    <CaseDeGroupe scenes={cochables.filter((x) => x.chapitreId === c.id)} choisies={choisies} nom={t("toutesLesScenesDe", { nom: c.titre })} onCocher={cocher} />
                     {c.titre}
                   </label>
                   {cochables.some((x) => x.chapitreId === c.id) ? (
                     <small>
-                      {cochables.filter((x) => x.chapitreId === c.id && choisies.has(x.id)).length} sur {cochables.filter((x) => x.chapitreId === c.id).length}
+                      {t("surTotal", { n: cochables.filter((x) => x.chapitreId === c.id && choisies.has(x.id)).length, total: cochables.filter((x) => x.chapitreId === c.id).length })}
                     </small>
                   ) : null}
                 </legend>
@@ -329,25 +324,25 @@ export function Fiches({
   // ——— Ce que la page dit du tirage, à la place où le message de demande s'ouvrira ———
   const versChapitre = (
     <button type="button" className="lien" onClick={() => changerDeTirage("chapitre")}>
-      Passer par chapitre
+      {t("versChapitre")}
     </button>
   );
   const lesRepartir = aRepartir ? (
     <>
       <button type="button" className="lien" onClick={() => { setRepartit(true); setCompletes([]); setVue(0); }}>
-        {aRepartir > 1 ? "Les répartir" : "La répartir"} entre les élèves du chapitre
+        {t("repartir", { n: aRepartir })}
       </button>
     </>
   ) : null;
   const une = nProp === 1 ? [...partage.propositions][0] : null;
   const nomDe = (id: string) => {
     const e = eleves.find((x) => x.id === id);
-    return e ? nom(e) : "un élève";
+    return e ? nom(e) : t("unEleve");
   };
   const refDe = (id: string) => referenceScene(toutes.find((s) => s.id === id)?.reference ?? 0);
   const nomDeScene = (id: string) => {
     const laScene = toutes.find((x) => x.id === id);
-    return laScene ? nomScene(laScene) : refDe(id);
+    return laScene?.titre ? t("nomScene", { ref: referenceScene(laScene.reference), titre: laScene.titre }) : refDe(id);
   };
   // Pourquoi des scènes restent sans élève après un partage : le nombre fixé, quand leur chapitre a des élèves
   const aucunePlafond = repartit && plafond !== null && aucune.length > 0 && aucune.every(attribuable);
@@ -363,15 +358,15 @@ export function Fiches({
         }}
       >
         <p id="lot-confirme-t" tabIndex={-1} ref={titreMessage}>
-          <b>{une ? `${nomDe(une[1])} s’occupe de ${nomDeScene(une[0])} ?` : `Les élèves proposés s’occupent de ces ${nProp} scènes ?`}</b>
+          <b>{une ? t("demande.une", { eleve: nomDe(une[1]), scene: nomDeScene(une[0]) }) : t("demande.plusieurs", { n: nProp })}</b>
         </p>
-        <p>{une ? "Elle sera à son nom" : "Elles seront à leur nom"}, comme les scènes déjà prises. Vous pourrez encore changer d’élève.</p>
+        <p>{une ? t("demande.uneSuite") : t("demande.plusieursSuite")}</p>
         <div>
           <button type="button" className="btn btn--primaire" disabled={occupe} aria-busy={occupe || undefined} onClick={() => void repartirEtImprimer()}>
-            Répartir et imprimer
+            {t("demande.repartir")}
           </button>
           <button type="button" className="btn" disabled={occupe} onClick={refermer}>
-            Annuler
+            {t("demande.annuler")}
           </button>
         </div>
       </div>
@@ -379,7 +374,7 @@ export function Fiches({
 
   const nePasRepartir = repartit ? (
     <button type="button" className="lien" onClick={() => { setRepartit(false); setVue(0); }}>
-      Ne pas répartir
+      {t("nePasRepartir")}
     </button>
   ) : null;
   let note = null;
@@ -387,13 +382,12 @@ export function Fiches({
     note = (
       <p className="lot-note lot-note--prop" role="status">
         {une
-          ? `${refDe(une[0])} est proposée à ${nomDe(une[1])} : elle sera à son nom à l’impression.`
-          : `${nProp} scènes sans élève sont ${repartit ? "réparties entre les élèves de leur chapitre" : "proposées"} : elles seront à leur nom à l’impression.`}
+          ? t("note.une", { scene: refDe(une[0]), eleve: nomDe(une[1]) })
+          : t(repartit ? "note.reparties" : "note.proposees", { n: nProp })}
         {aucune.length ? (
           <span className="lot-note__reste">
             {" "}
-            {aucune.length} {aucune.length > 1 ? "restent" : "reste"} sans élève, sur aucune feuille
-            {aucunePlafond ? ` : chaque élève du chapitre a déjà ${plafond} scène${pluriel(plafond ?? 0)} à écrire.` : "."}
+            {aucunePlafond ? t("note.restePlafond", { n: aucune.length, plafond: plafond ?? 0 }) : t("note.reste", { n: aucune.length })}
           </span>
         ) : null}{" "}
         {nePasRepartir}
@@ -403,56 +397,54 @@ export function Fiches({
     // Le partage demandé ne donne rien : le nombre fixé, ou un chapitre sans élève
     note = (
       <p className="lot-note">
-        {aucunePlafond
-          ? `Aucune scène n’a pu être répartie : chaque élève du chapitre a déjà ${plafond} scène${pluriel(plafond ?? 0)} à écrire.`
-          : "Aucune scène n’a pu être répartie."}{" "}
+        {aucunePlafond ? t("note.aucunePlafond", { plafond: plafond ?? 0 }) : t("note.aucune")}{" "}
         {nePasRepartir}
       </p>
     );
   } else if (aucune.length) {
     note = (
       <p className="lot-note">
-        {aucune.length} des {nScenes + aucune.length} scènes choisies {aucune.length > 1 ? "n’ont" : "n’a"} pas d’élève : sur aucune feuille. {lesRepartir}
+        {t("note.sansEleve", { n: aucune.length, total: nScenes + aucune.length })} {lesRepartir}
       </p>
     );
   }
   // Ce que la barre en dit, en deux mots, et qui mène aux réglages
   const mention = !partageable
     ? ""
-    : [nProp ? `${nProp} proposée${pluriel(nProp)}` : "", aucune.length && lesFeuilles.length ? `${aucune.length} sans élève, pas imprimée${pluriel(aucune.length)}` : ""].filter(Boolean).join(" · ");
+    : [nProp ? t("mention.proposees", { n: nProp }) : "", aucune.length && lesFeuilles.length ? t("mention.sansEleve", { n: aucune.length }) : ""].filter(Boolean).join(" · ");
 
   const rien = eleve && liste.length === 0
     ? null
     : aucune.length && !lesFeuilles.length
       ? (
         <>
-          Aucune scène choisie n’a encore d’élève : rien à imprimer par élève. {lesRepartir}
+          {t("rien.sansEleve")} {lesRepartir}
           {lesRepartir ? " · " : ""}
           {versChapitre}
         </>
       )
       : eleve
-        ? `Rien à imprimer pour ${nom(eleve)}.`
+        ? t("rien.pourEleve", { eleve: nom(eleve) })
         : depart.choisies.length === 0 && choisies.size === 0
-          ? "Rien à écrire ni à reprendre dans les scènes listées. Cochez des scènes dans la liste."
-          : "Aucune scène choisie. Cochez des scènes dans la liste.";
+          ? t("rien.rienAEcrire")
+          : t("rien.aucuneChoisie");
 
   return (
     <div className="page--fiches">
-      <nav className="fil hors-impression" aria-label="Fil d’Ariane">
+      <nav className="fil hors-impression" aria-label={t("filDAriane")}>
         <Link href={retour}>
           <Icone nom="fleche-g" />
-          Retour au Suivi
+          {t("retour")}
         </Link>
       </nav>
       {/* La ligne de titre des onglets du projet, à la même taille (révision de novembre 2026) */}
       <header className="page-tete page-tete--onglet hors-impression">
         <div>
-          <h1>Fiches de rédaction</h1>
+          <h1>{t("titre")}</h1>
           <p className="lot-intro">
-            Choisissez les scènes à travailler sur papier.
-            <Bulle question="Que change l’impression des fiches ?">
-              <span>Une scène sans consigne n’est pas imprimée. Imprimer ne remet aucun texte et ne donne aucun accès aux élèves.</span>
+            {t("intro")}
+            <Bulle question={t("question")}>
+              <span>{t("reponse")}</span>
             </Bulle>
           </p>
         </div>
@@ -461,11 +453,11 @@ export function Fiches({
       <div className="lot">
         <div className="lot-liste hors-impression">
           <h2 className="lot-titre">
-            {eleve ? `Les scènes ${de(nom(eleve))}` : "Les scènes"}
+            {eleve ? t("liste.titreDe", { eleve: nom(eleve), deEleve: de(nom(eleve)) }) : t("liste.titre")}
             {/* La liste est réduite à l'élève choisi dans le tirage : elle le dit, et s'en défait ici */}
             {eleve ? (
               <button type="button" className="lien" onClick={() => choisirEleve(null)}>
-                Toutes les scènes du livre
+                {t("liste.toutLeLivre")}
               </button>
             ) : null}
           </h2>
@@ -473,19 +465,17 @@ export function Fiches({
           <div className="lot-choix">
             <label className="lot-tout">
               {/* La liste réduite à un élève : la case ne coche que les siennes, et le dit */}
-              <CaseDeGroupe scenes={cochables} choisies={choisies} nom={eleve ? "Toutes ses scènes" : "Toutes les scènes"} onCocher={cocher} />
-              <span>{eleve ? "Toutes ses scènes" : "Toutes les scènes"}</span>
-              <small role="status">
-                {nCochees} cochée{pluriel(nCochees)} sur {cochables.length}
-              </small>
+              <CaseDeGroupe scenes={cochables} choisies={choisies} nom={eleve ? t("liste.toutesSes") : t("liste.toutes")} onCocher={cocher} />
+              <span>{eleve ? t("liste.toutesSes") : t("liste.toutes")}</span>
+              <small role="status">{t("liste.cochees", { n: nCochees, total: cochables.length })}</small>
             </label>
             <p className="lot-raccourcis">
-              Ajouter :
+              {t("liste.ajouter")}
               {SORTES.map(({ nom: sorte, de }) => {
                 const aAjouter = cochables.filter((x) => !choisies.has(x.id) && de(x));
                 return (
                   <button key={sorte} type="button" className="lien" disabled={aAjouter.length === 0} onClick={() => cocher(aAjouter.map((x) => x.id), true)}>
-                    {sorte}
+                    {t(`sortes.${sorte}`)}
                     {aAjouter.length ? <b> +{aAjouter.length}</b> : null}
                   </button>
                 );
@@ -496,45 +486,45 @@ export function Fiches({
             liste
           ) : eleve ? (
             <p className="suivi-aucun">
-              {nom(eleve)} {chapitres.some((c) => c.attributions.some((a) => a.eleveId === eleve.id)) ? "ne s’occupe d’aucune scène" : "n’a aucun chapitre"}.{" "}
+              {t(chapitres.some((c) => c.attributions.some((a) => a.eleveId === eleve.id)) ? "liste.aucuneScene" : "liste.aucunChapitre", { eleve: nom(eleve) })}{" "}
               <button type="button" className="lien" onClick={() => choisirEleve(null)}>
-                Tous les élèves
+                {t("liste.tousLesEleves")}
               </button>
             </p>
           ) : (
-            <p className="suivi-aucun">Ce projet n’a pas encore de scène.</p>
+            <p className="suivi-aucun">{t("liste.sansScene")}</p>
           )}
         </div>
 
         <div className="lot-apercu">
           {/* Ce qui sortira, la feuille montrée, « Imprimer » : le cas courant n'a rien à régler. Le reste est derrière « Réglages », à côté du titre */}
           <div className="lot-entete hors-impression">
-            <h2 className="lot-titre">Les feuilles</h2>
+            <h2 className="lot-titre">{t("reglages.titre")}</h2>
             <span className="lot-reglages" ref={cadreReglages}>
               <button type="button" className="btn" aria-expanded={reglages} aria-controls="lot-reglages" onClick={() => setReglages((o) => !o)}>
                 <Icone nom="reglages" />
-                <span>Réglages des feuilles</span>
+                <span>{t("reglages.bouton")}</span>
               </button>
               {reglages ? (
-                <div id="lot-reglages" className="lot-reglages__panneau flottant" role="dialog" aria-label="Réglages des feuilles" ref={panneauReglages}>
+                <div id="lot-reglages" className="lot-reglages__panneau flottant" role="dialog" aria-label={t("reglages.bouton")} ref={panneauReglages}>
                   <div className="lot-reglage">
-                    <span id="lot-reglage">Une feuille</span>
+                    <span id="lot-reglage">{t("reglages.uneFeuille")}</span>
                     <div className="seg-mini" role="group" aria-labelledby="lot-reglage">
                       <button type="button" aria-pressed={!parEleve} onClick={() => changerDeTirage("chapitre")}>
-                        par chapitre
+                        {t("reglages.parChapitre")}
                       </button>
                       <button type="button" aria-pressed={parEleve} onClick={() => changerDeTirage("eleve")}>
-                        par élève
+                        {t("reglages.parEleve")}
                       </button>
                     </div>
                   </div>
                   {/* Tous les élèves, ou un seul : sa feuille, et ses scènes dans la liste (F07-AC56) */}
                   {parEleve ? (
                     <label className="lot-reglage">
-                      <span>Pour</span>
+                      <span>{t("reglages.pour")}</span>
                       <span className="suivi-champ__select lot-qui">
-                        <select aria-label="Élève" value={eleveId ?? ""} onChange={(e) => choisirEleve(e.target.value || null)}>
-                          <option value="">Tous les élèves</option>
+                        <select aria-label={t("reglages.eleve")} value={eleveId ?? ""} onChange={(e) => choisirEleve(e.target.value || null)}>
+                          <option value="">{t("reglages.tousLesEleves")}</option>
                           {eleves.map((e) => (
                             <option key={e.id} value={e.id}>
                               {nom(e)}
@@ -555,22 +545,22 @@ export function Fiches({
                         garder({ suite: e.target.checked });
                       }}
                     />
-                    À la suite, à découper
+                    {t("reglages.suite")}
                   </label>
                   {/* Les scènes cochées que personne n'a prises : les répartir, sous un nombre, ou compléter un élève (F07-AC74, AC75) */}
                   {partageable && (aucune.length > 0 || nProp > 0) ? (
                     <div className="lot-sans-eleve">
-                      <p className="lot-reglages__st">Scènes sans élève</p>
+                      <p className="lot-reglages__st">{t("reglages.sansEleve")}</p>
                       {note}
                       <div className="lot-plafond">
                         <label className="lot-plafond__phrase">
-                          Au plus
+                          {t("reglages.auPlus")}
                           <input
                             type="number"
                             inputMode="numeric"
                             min={1}
                             max={99}
-                            aria-label="Nombre de scènes à écrire par élève, au plus"
+                            aria-label={t("reglages.auPlusNom")}
                             value={plafond ?? ""}
                             onChange={(e) => {
                               const n = Math.floor(Number(e.target.value));
@@ -581,18 +571,18 @@ export function Fiches({
                               setConfirme(false);
                             }}
                           />
-                          scène{pluriel(plafond ?? 2)} à écrire par élève
+                          {t("reglages.aEcrire", { n: plafond ?? 2 })}
                         </label>
-                        <Bulle question="Que compte ce nombre ?">
-                          <span>Ce qu’il reste à écrire à l’élève dans tout le projet, scènes déjà à son nom comprises. Un élève qui en a déjà autant ne reçoit rien de plus.</span>
-                          <span>Il sert quand vous répartissez les scènes ou complétez un élève. Videz la case pour ne fixer aucun nombre.</span>
+                        <Bulle question={t("reglages.question")}>
+                          <span>{t("reglages.reponse1")}</span>
+                          <span>{t("reglages.reponse2")}</span>
                         </Bulle>
                       </div>
             {/* Compléter un élève, à la suite de « répartir » : la même question, les scènes sans élève (F07-AC75) */}
                       {plafond !== null && aCompleter.length ? (
                         <div className="lot-completer" role="group" aria-labelledby="lot-completer-t">
                           <span id="lot-completer-t">
-                            {aRepartir && !nProp ? "ou compléter" : "Compléter"} jusqu’à {plafond} scène{pluriel(plafond)} :
+                            {t(aRepartir && !nProp ? "reglages.ouCompleter" : "reglages.completer", { n: plafond })}
                           </span>
                           {aCompleter.map(({ eleve: e, reste }) => {
                             const complete = completes.includes(e.id);
@@ -604,7 +594,7 @@ export function Fiches({
                                 type="button"
                                 className="lot-eleve"
                                 aria-pressed={complete}
-                                aria-label={`${nom(e)} : ${reste} scène${pluriel(reste)} à écrire${complete ? `, ${recu} de plus proposée${pluriel(recu)}` : ""}`}
+                                aria-label={complete ? t("reglages.eleveNomPlus", { eleve: nom(e), n: reste, recu }) : t("reglages.eleveNom", { eleve: nom(e), n: reste })}
                                 disabled={!possible || confirme}
                                 onClick={() => {
                                   setCompletes((avant) => (complete ? avant.filter((id) => id !== e.id) : [...avant, e.id]));
@@ -620,7 +610,7 @@ export function Fiches({
                               </button>
                             );
                           })}
-                          {aCompleter.some(({ eleve: e }) => !completes.includes(e.id) && !recevrait(e.id)) ? <small>Plus de scène libre cochée.</small> : null}
+                          {aCompleter.some(({ eleve: e }) => !completes.includes(e.id) && !recevrait(e.id)) ? <small>{t("reglages.plusDeLibre")}</small> : null}
                         </div>
                       ) : null}
                     </div>
@@ -631,7 +621,7 @@ export function Fiches({
           </div>
           <div className="lot-apercu__barre hors-impression" ref={barre}>
             <div className="lot-apercu__quoi">
-              <p role="status">{decompte(lesFeuilles, suite, null)}</p>
+              <p role="status">{decompteDesFeuilles}</p>
               {mention ? (
                 <button
                   type="button"
@@ -651,7 +641,7 @@ export function Fiches({
             {/* Le message de demande porte alors le seul bouton plein de l'écran */}
             <button type="button" ref={boutonImprimer} className={`btn${confirme ? "" : " btn--primaire"} lot-imprimer`} disabled={!lesFeuilles.length || confirme || occupe} onClick={imprimer}>
               <Icone nom="imprimer" />
-              {!lesFeuilles.length ? "Imprimer" : suite && lesFeuilles.length > 1 ? "Imprimer à la suite" : `Imprimer ${lesFeuilles.length} feuille${pluriel(lesFeuilles.length)}`}
+              {!lesFeuilles.length ? t("imprimer") : suite && lesFeuilles.length > 1 ? t("imprimerALaSuite") : t("imprimerN", { n: lesFeuilles.length })}
             </button>
           </div>
 
@@ -660,13 +650,11 @@ export function Fiches({
             {faites.length && !confirme ? (
               <p className="lot-note lot-note--fait" role="status">
                 <Icone nom="coche" />
-                <span>
-                  {faites.length} scène{pluriel(faites.length)} répartie{pluriel(faites.length)}.
-                </span>
+                <span>{t("reparties", { n: faites.length })}</span>
                 <button type="button" className="lien" disabled={occupe} onClick={() => void annuler()}>
-                  Annuler la répartition
+                  {t("annulerRepartition")}
                 </button>
-                <small>tant que vous restez sur cette page</small>
+                <small>{t("tantQue")}</small>
               </p>
             ) : null}
           </div>
@@ -674,7 +662,7 @@ export function Fiches({
           {/* Les flèches tiennent à l'aperçu, et non à la barre : leur place ne dépend pas de la longueur d'un titre */}
           {lesFeuilles.length > 1 && !suite ? (
             <div className="lot-pager hors-impression" ref={fleches}>
-              <button type="button" className="btn btn--petit" aria-label="Feuille précédente" disabled={vue === 0} onClick={() => setVue((v) => Math.max(0, v - 1))}>
+              <button type="button" className="btn btn--petit" aria-label={t("precedente")} disabled={vue === 0} onClick={() => setVue((v) => Math.max(0, v - 1))}>
                 <Icone nom="fleche-g" />
               </button>
               <span className="lot-pager__ou" title={feuille ? nomDeFeuille(feuille) : undefined}>
@@ -682,7 +670,7 @@ export function Fiches({
                 {feuille ? " · " : ""}
                 {Math.min(vue, lesFeuilles.length - 1) + 1} / {lesFeuilles.length}
               </span>
-              <button type="button" className="btn btn--petit" aria-label="Feuille suivante" disabled={vue >= lesFeuilles.length - 1} onClick={() => setVue((v) => Math.min(lesFeuilles.length - 1, v + 1))}>
+              <button type="button" className="btn btn--petit" aria-label={t("suivante")} disabled={vue >= lesFeuilles.length - 1} onClick={() => setVue((v) => Math.min(lesFeuilles.length - 1, v + 1))}>
                 <Icone nom="fleche" />
               </button>
             </div>
@@ -690,18 +678,18 @@ export function Fiches({
           {!feuille ? (
             rien ? <p className="suivi-aucun hors-impression">{rien}</p> : null
           ) : suite ? (
-            <article className="fr-feuille fr-feuille--suite" aria-label="Aperçu des fiches à la suite, à découper">
+            <article className="fr-feuille fr-feuille--suite" aria-label={t("apercuSuite")}>
               {lesFeuilles.map((f, i) => (
                 <div key={f.cle}>
                   {i > 0 ? (
                     <p className="fr-coupe">
-                      <span>à découper</span>
+                      <span>{t("feuille.decouper")}</span>
                     </p>
                   ) : null}
                   <PartieDeFeuille projet={projet.titre} feuille={f} contenus={contenus} plan={plan} nom={nom} />
                 </div>
               ))}
-              <p className="fr-pied">Fiches de rédaction · à recopier dans l’application</p>
+              <p className="fr-pied">{t("piedSuite")}</p>
             </article>
           ) : (
             lesFeuilles.map((f) => (
@@ -709,10 +697,10 @@ export function Fiches({
                 key={f.cle}
                 className="fr-feuille"
                 data-vue={f === feuille ? "oui" : "non"}
-                aria-label={`Aperçu de la feuille ${f.eleve ? `de ${nom(f.eleve)}` : `du chapitre ${f.chapitres[0].chapitre.titre}`}`}
+                aria-label={f.eleve ? t("apercuEleve", { eleve: nom(f.eleve) }) : t("apercuChapitre", { nom: f.chapitres[0].chapitre.titre })}
               >
                 <PartieDeFeuille projet={projet.titre} feuille={f} contenus={contenus} plan={plan} nom={nom} />
-                <p className="fr-pied">Fiche de rédaction · à recopier dans l’application</p>
+                <p className="fr-pied">{t("pied")}</p>
               </article>
             ))
           )}
@@ -733,6 +721,8 @@ function PartieDeFeuille({
 }: {
   projet: string; feuille: Feuille; contenus: Record<string, ContenuDeFiche>; plan: Plan; nom: (e: ElevePlan) => string;
 }) {
+  const t = useTranslations("fiches.feuille");
+  const tc = useTranslations("composants");
   const premiere = feuille.chapitres[0];
   const choixDe = (s: Scene): string[] => plan.liens.filter((l) => l.sceneId === s.id && !l.cache && l.libelle.trim()).map((l) => l.libelle);
   const scene = (s: Scene, chapitre: Chapitre) => {
@@ -747,7 +737,7 @@ function PartieDeFeuille({
           {/* La liste de vérification, avec une case à cocher sur le papier en se relisant (F07.4, 9 novembre 2026) */}
           {s.verification?.length ? (
             <>
-              <p className="fr-lib">{TITRE_ELEVE.replace(/\s*:$/, "")}</p>
+              <p className="fr-lib">{tc("verification.titreEleve").replace(/\s*:$/, "")}</p>
               <ul className="fr-verif">
                 {s.verification.map((v) => (
                   <li key={v}>
@@ -760,7 +750,7 @@ function PartieDeFeuille({
           ) : null}
           {c?.texte.length ? (
             <>
-              <p className="fr-lib">Déjà écrit</p>
+              <p className="fr-lib">{t("dejaEcrit")}</p>
               <div className="fr-texte">
                 {c.texte.map((p, i) => (
                   <p key={i}>{p}</p>
@@ -770,11 +760,11 @@ function PartieDeFeuille({
           ) : null}
           {c?.remarque !== null && c?.remarque !== undefined ? (
             <>
-              <p className="fr-lib">À reprendre</p>
-              <p className="fr-reprise">{c.remarque || "Reprise demandée, sans remarque écrite."}</p>
+              <p className="fr-lib">{t("aReprendre")}</p>
+              <p className="fr-reprise">{c.remarque || t("sansRemarque")}</p>
             </>
           ) : null}
-          {choix.length ? <p className="fr-choix">À la fin, le lecteur pourra : {choix.join(" · ")}</p> : null}
+          {choix.length ? <p className="fr-choix">{t("choix", { phrases: choix.join(" · ") })}</p> : null}
         </div>
         {c?.image ? (
           <span className="fr-image">
@@ -791,9 +781,11 @@ function PartieDeFeuille({
         <p>
           {projet} · <b>{feuille.chapitres.map((x) => x.chapitre.titre).join(", ")}</b>
         </p>
-        <p>Prénom : {feuille.eleve ? <b>{nom(feuille.eleve)}</b> : "______________"}</p>
+        <p>
+          {t("prenom")} {feuille.eleve ? <b>{nom(feuille.eleve)}</b> : "______________"}
+        </p>
       </header>
-      <p className="fr-mode">Sur ton cahier, recopie le repère de la scène ({referenceScene(premiere.scenes[0].reference)}), puis écris ton texte.</p>
+      <p className="fr-mode">{t("mode", { reference: referenceScene(premiere.scenes[0].reference) })}</p>
       {feuille.chapitres.map(({ chapitre, scenes }) => (
         <div key={chapitre.id}>
           {/* Un élève de plusieurs chapitres : ses scènes rangées par chapitre (F07-AC72) */}

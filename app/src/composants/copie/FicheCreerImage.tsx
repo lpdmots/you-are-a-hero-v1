@@ -1,5 +1,6 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { Agrandissable } from "@/composants/Agrandissable";
 import { useAidesIa } from "@/composants/AidesIa";
@@ -9,11 +10,12 @@ import { Menu } from "@/composants/Menu";
 import { useMessage } from "@/composants/Messages";
 import { qualiteDeLImage } from "@/domaine/aides-ia";
 import {
-  CADRAGES, DESCRIPTION_IMAGE_MAX, IDEE_MAX, NOMS_DES_CADRAGES, REFERENCES_MAX, badgesDOffice, type Cadrage, type Candidat,
+  CADRAGES, CLES_DES_CADRAGES, DESCRIPTION_IMAGE_MAX, IDEE_MAX, REFERENCES_MAX, badgesDOffice, type Cadrage, type Candidat,
 } from "@/domaine/illustration";
 import { ALT_MAX } from "@/domaine/copie";
 import type { DemandeImageLue, OuvertureImage, ServicesImage } from "./contexte";
-import { enumerer } from "./noms";
+import { formaterListe } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
 
 /**
  * Créer l'image d'une scène (F10.2 ; docs/design.md, « Étape 8 construite », lot 8), dans le
@@ -45,6 +47,8 @@ export function FicheCreerImage({
   onFermer: () => void;
 }) {
   const dire = useMessage();
+  const t = useTranslations("images");
+  const langue = useLocale() as Langue;
   const reglages = useAidesIa();
   const id = useId();
   const [ouverture, setOuverture] = useState<OuvertureImage | null>(null);
@@ -109,7 +113,7 @@ export function FicheCreerImage({
         if (!d || d.etat === "en_route") return;
         if (d.etat === "echec") {
           setDemande(null);
-          setErreur(d.message ?? "L’image n’a pas pu être créée. Rien n’a changé.");
+          setErreur(d.message ?? t("creer.pasCreee"));
         } else setDemande(d);
       });
     }, 2500);
@@ -141,7 +145,7 @@ export function FicheCreerImage({
     setAttente("description");
     if (!(await enregistrer())) {
       setAttente("");
-      return setErreur("L’idée n’a pas pu être enregistrée. Réessayez.");
+      return setErreur(t("creer.ideePasEnregistree"));
     }
     const r = await services.proposer(demandeDeScene());
     setAttente("");
@@ -154,7 +158,7 @@ export function FicheCreerImage({
     notes.current.description = r.description;
     setReste(r.reste);
     dire({
-      texte: avantDecrit ? "Description remplacée." : "Description proposée : l’idée de départ reste gardée.",
+      texte: avantDecrit ? t("creer.descriptionRemplacee") : t("creer.descriptionProposee"),
       annuler: () => {
         setDescription(avant);
         setDecrit(avantDecrit);
@@ -172,7 +176,7 @@ export function FicheCreerImage({
     setAttente("image");
     if (!(await enregistrer())) {
       setAttente("");
-      return setErreur("La description n’a pas pu être enregistrée. Réessayez.");
+      return setErreur(t("creer.descriptionPasEnregistree"));
     }
     const r = await services.creer({ ...demandeDeScene(), apresBloc: apres, alt: alt() });
     setAttente("");
@@ -191,9 +195,9 @@ export function FicheCreerImage({
       await navigator.clipboard.writeText(r.prompt);
       setCopie(true);
       setTimeout(() => setCopie(false), 1800);
-      dire({ texte: "Prompt copié : la description, les personnages et le style du projet." });
+      dire({ texte: t("creer.promptCopie") });
     } catch {
-      setErreur("Le prompt n’a pas pu être copié. Réessayez.");
+      setErreur(t("creer.promptPasCopie"));
     }
   };
 
@@ -224,7 +228,7 @@ export function FicheCreerImage({
   return (
     <section
       className="cx cx--image cx--creer"
-      aria-label="Créer une image"
+      aria-label={t("creer.titre")}
       onKeyDown={(e) => {
         if (e.key !== "Escape") return;
         e.preventDefault();
@@ -234,29 +238,29 @@ export function FicheCreerImage({
     >
       <header className="cx__tete">
         <Icone nom={services.ia ? "ia" : "image"} />
-        <h3>{services.ia ? "Créer une image" : "Prompt d’une image"}</h3>
-        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label="Fermer la fiche">
+        <h3>{services.ia ? t("creer.titre") : t("creer.titreSansIa")}</h3>
+        <button type="button" className="btn btn--discret cx__fermer" onClick={onFermer} aria-label={t("fermerLaFiche")}>
           <Icone nom="fermer" />
         </button>
       </header>
       <div className="cx__corps ci">
         <button type="button" className="lien cx-discret ci__retour" onClick={onRetour}>
           <Icone nom="chevron" />
-          Importer ou choisir une image
+          {t("creer.retour")}
         </button>
         {perdue ? (
           <p className="erreur" role="alert">
-            Cette scène n’existe plus.
+            {t("creer.sceneDisparue")}
           </p>
         ) : !ouverture ? (
           <p className="cx-aide" role="status">
-            Ouverture…
+            {t("creer.ouverture")}
           </p>
         ) : (
           <>
             <div className="ci__champ">
               <p className="ci__libelle">
-                <label htmlFor={`${id}-ce`}>Ce que montre l’image</label>
+                <label htmlFor={`${id}-ce`}>{t("creer.ceQueMontre")}</label>
                 {services.ia ? (
                   <button
                     type="button"
@@ -264,8 +268,8 @@ export function FicheCreerImage({
                     disabled={occupe}
                     aria-busy={attente === "description" || undefined}
                     onClick={() => void proposer()}
-                    aria-label={decrit ? "Proposer une autre description avec l’IA" : "Proposer la description avec l’IA"}
-                    title="Demander à l’IA"
+                    aria-label={decrit ? t("creer.proposerUneAutre") : t("creer.proposer")}
+                    title={t("creer.demander")}
                   >
                     <Icone nom="ia" />
                   </button>
@@ -280,12 +284,12 @@ export function FicheCreerImage({
                   value={attente === "description" ? "" : champ}
                   readOnly={attente === "description"}
                   data-focus=""
-                  placeholder={attente === "description" ? "" : "Un lieu, un moment, un détail"}
+                  placeholder={attente === "description" ? "" : t("creer.exemple")}
                   onChange={(e) => (decrit ? setDescription(e.target.value) : setIdee(e.target.value))}
                   onBlur={() => void enregistrer()}
                 />
                 {attente === "description" ? (
-                  <span className="ci__points" role="status" aria-label="L’IA décrit l’image">
+                  <span className="ci__points" role="status" aria-label={t("creer.decrit")}>
                     <i />
                     <i />
                     <i />
@@ -297,8 +301,8 @@ export function FicheCreerImage({
                   className="ci__copier"
                   disabled={occupe || !decrite}
                   onClick={() => void copier()}
-                  aria-label="Copier le prompt, pour un autre outil d’images"
-                  title={decrite ? "Copier le prompt" : "Décrivez d’abord ce que montre l’image"}
+                  aria-label={t("creer.copier")}
+                  title={decrite ? t("creer.copierCourt") : t("creer.decrireDAbord")}
                 >
                   <Icone nom={copie ? "coche" : "copier"} />
                 </button>
@@ -313,49 +317,53 @@ export function FicheCreerImage({
                     void services.noter({ description: "" }).then(() => (notes.current.description = ""));
                   }}
                 >
-                  Revenir à l’idée de départ
+                  {t("creer.revenir")}
                 </button>
               ) : null}
             </div>
 
             <fieldset className="ci__cadrages">
-              <legend>Cadrage</legend>
-              <div className="ci__cadres" role="radiogroup" aria-label="Cadrage">
+              <legend>{t("creer.cadrage")}</legend>
+              <div className="ci__cadres" role="radiogroup" aria-label={t("creer.cadrage")}>
                 {CADRAGES.map((c) => (
                   <label key={c} className="ci__cadre">
                     <input type="radio" name={`${id}-cadrage`} checked={cadrage === c} onChange={() => setCadrage(c)} />
                     <span className="ci__dessin" aria-hidden="true">
                       <i className={detouree ? "ci__damier" : undefined} style={{ aspectRatio: PROPORTIONS[c] }} />
                     </span>
-                    <span className="ci__nom">{NOMS_DES_CADRAGES[c]}</span>
+                    <span className="ci__nom">{t(`cadrages.${CLES_DES_CADRAGES[c]}`)}</span>
                   </label>
                 ))}
               </div>
               {services.ia ? (
                 <p className="cx-aide">
-                  {qualite === "haute" ? "Haute qualité" : "Qualité normale"}
-                  {reglages.qualite === "auto" ? " (automatique)" : ""}
-                  {qualite === "haute" ? " : environ quatre fois plus chère." : "."}
+                  {qualite === "haute"
+                    ? reglages.qualite === "auto"
+                      ? t("creer.qualiteHauteAuto")
+                      : t("creer.qualiteHaute")
+                    : reglages.qualite === "auto"
+                      ? t("creer.qualiteNormaleAuto")
+                      : t("creer.qualiteNormale")}
                 </p>
               ) : null}
               <label className="ci__detouree">
                 <input className="case" type="checkbox" checked={detouree} onChange={(e) => setDetouree(e.target.checked)} />
                 {/* Le nom et sa précision sur une même ligne de base : une seule phrase */}
                 <span>
-                  <b>Détourée</b> <span className="ci__detouree-aide">· le sujet seul, sur fond transparent</span>
+                  <b>{t("creer.detouree")}</b> <span className="ci__detouree-aide">{t("creer.detoureeAide")}</span>
                 </span>
               </label>
             </fieldset>
 
             <div className="ci__badges" role="group" aria-labelledby={`${id}-badges`}>
               <p className="cx-titre" id={`${id}-badges`}>
-                Dans l’image
+                {t("creer.dansLImage")}
               </p>
               <ul>
                 {retenus.map((r) => (
                   <li key={r.id}>
                     <Badge candidat={r} />
-                    <button type="button" className="ci__retirer" onClick={() => setBadges((b) => b.filter((x) => x !== r.id))} aria-label={`Retirer ${r.nom} de l’image`} title="Retirer">
+                    <button type="button" className="ci__retirer" onClick={() => setBadges((b) => b.filter((x) => x !== r.id))} aria-label={t("creer.retirerDe", { nom: r.nom })} title={t("creer.retirer")}>
                       <Icone nom="fermer" />
                     </button>
                   </li>
@@ -363,14 +371,14 @@ export function FicheCreerImage({
                 {ajoutables.length ? (
                   <li className={`ci__ajout${retenus.length ? "" : " ci__ajout--mots"}`}>
                     <Menu
-                      libelle="Ajouter un personnage ou un objet à l’image"
+                      libelle={t("creer.ajouter")}
                       bouton={
                         retenus.length ? (
                           <Icone nom="plus" />
                         ) : (
                           <>
                             <Icone nom="plus" />
-                            Personnage ou objet
+                            {t("creer.personnageOuObjet")}
                           </>
                         )
                       }
@@ -395,24 +403,24 @@ export function FicheCreerImage({
                   </li>
                 ) : null}
               </ul>
-              {!candidats.length ? <p className="cx-aide">Les personnages et les objets de la Préparation se proposent ici.</p> : null}
+              {!candidats.length ? <p className="cx-aide">{t("creer.sansCandidat")}</p> : null}
               {ouverture.herosNonDessines.length ? (
                 <p className="cx-aide">
-                  {enumerer(ouverture.herosNonDessines)} {ouverture.herosNonDessines.length > 1 ? "ne sont pas dessinés" : "n’est pas dessiné"} : au plus des mains (réglages du projet).
+                  {t("creer.nonDessines", { n: ouverture.herosNonDessines.length, noms: formaterListe(langue, ouverture.herosNonDessines) })}
                 </p>
               ) : null}
-              {services.ia && joints > REFERENCES_MAX ? <p className="cx-aide">Les {REFERENCES_MAX} premiers portraits seulement sont joints à l’image.</p> : null}
+              {services.ia && joints > REFERENCES_MAX ? <p className="cx-aide">{t("creer.portraitsJoints", { max: REFERENCES_MAX })}</p> : null}
             </div>
 
             {enRoute || attente === "image" ? (
-              <div className="ci__dessine" role="status" aria-label="L’IA dessine l’image" ref={attenteVue}>
+              <div className="ci__dessine" role="status" aria-label={t("creer.dessine")} ref={attenteVue}>
                 <span className="ci__attente" style={{ aspectRatio: PROPORTIONS[demande?.cadrage ?? cadrage] }}>
                   <Icone nom="ia" />
                 </span>
                 <span className="cx-aide">
-                  L’IA dessine… {qualite === "haute" ? "Une minute environ." : "Une demi-minute environ."}
+                  {qualite === "haute" ? t("creer.dessineHaute") : t("creer.dessineNormale")}
                   <br />
-                  Vous pouvez continuer : l’image vous attendra dans cette scène.
+                  {t("creer.continuer")}
                 </span>
               </div>
             ) : null}
@@ -423,25 +431,25 @@ export function FicheCreerImage({
                   <Icone nom="ia" />
                   {demande?.imagePosee ? (
                     <>
-                      Une autre proposition <span>· la première est posée dans le texte</span>
+                      {t("creer.uneAutre")} <span>{t("creer.premierePosee")}</span>
                     </>
                   ) : (
                     <>
-                      {propositions.length > 1 ? "Deux propositions" : "Proposition"}{" "}
-                      <span>· {propositions.length > 1 ? "gardez celle qui convient" : "gardez-la ou laissez-la"}</span>
+                      {propositions.length > 1 ? t("creer.deuxPropositions") : t("creer.proposition")}{" "}
+                      <span>{propositions.length > 1 ? t("creer.gardezCelle") : t("creer.gardezLa")}</span>
                     </>
                   )}
                 </p>
                 <ul>
                   {propositions.map((pr, i) => (
                     <li key={pr}>
-                      <Agrandissable src={services.adresse(pr)} nom={`Proposition ${i + 1}`} fichier={`Proposition ${i + 1}.jpg`}>
+                      <Agrandissable src={services.adresse(pr)} nom={t("creer.propositionN", { n: i + 1 })} fichier={t("creer.fichierProposition", { n: i + 1 })}>
                         {/* eslint-disable-next-line @next/next/no-img-element -- image créée, en attente, servie par l'application */}
-                        <img src={services.adresse(pr)} alt={`Proposition ${i + 1}`} style={{ aspectRatio: PROPORTIONS[demande?.cadrage ?? cadrage] }} draggable={false} />
+                        <img src={services.adresse(pr)} alt={t("creer.propositionN", { n: i + 1 })} style={{ aspectRatio: PROPORTIONS[demande?.cadrage ?? cadrage] }} draggable={false} />
                       </Agrandissable>
                       <button type="button" className="btn btn--petit" disabled={garde !== null} aria-busy={garde === pr || undefined} onClick={() => void garder(pr)}>
                         <Icone nom="coche" />
-                        {demande?.imagePosee ? "Mettre celle-ci à la place" : propositions.length > 1 ? "Garder celle-ci" : "Garder"}
+                        {demande?.imagePosee ? t("creer.aLaPlace") : propositions.length > 1 ? t("creer.garderCelle") : t("creer.garder")}
                       </button>
                     </li>
                   ))}
@@ -453,7 +461,7 @@ export function FicheCreerImage({
                     disabled={garde !== null}
                     onClick={() => void laisser()}
                   >
-                    Laisser
+                    {t("creer.laisser")}
                   </button>
                 </span>
               </div>
@@ -472,11 +480,11 @@ export function FicheCreerImage({
           {services.ia ? (
             <button type="button" className="btn btn--primaire" disabled={occupe || !decrite} aria-busy={attente === "image" || enRoute || undefined} onClick={() => void creer()}>
               <Icone nom="ia" />
-              {propositions ? "En créer d’autres" : "Créer l’image"}
+              {propositions ? t("creer.enCreerDAutres") : t("creer.creerLImage")}
             </button>
           ) : null}
           {!decrite ? (
-            <p className="cx-aide ci__raison">{services.ia ? "Décrivez ce que montre l’image, ou faites-la proposer (✦)." : "Décrivez ce que montre l’image, puis copiez le prompt (au coin du champ)."}</p>
+            <p className="cx-aide ci__raison">{services.ia ? t("creer.raison") : t("creer.raisonSansIa")}</p>
           ) : reste ? (
             <p className="cx-aide ci__raison">{reste}</p>
           ) : null}
@@ -488,8 +496,9 @@ export function FicheCreerImage({
 
 /** Un badge : la vignette du portrait ou de l'image de référence, ou un rond vide, et le nom. */
 function Badge({ candidat: c }: { candidat: Candidat }) {
+  const t = useTranslations("images.creer");
   return (
-    <span className="ci__badge" title={c.referenceId ? undefined : c.sorte === "personnage" ? "Sans portrait : sa fiche seule" : "Sans image : sa fiche seule"}>
+    <span className="ci__badge" title={c.referenceId ? undefined : c.sorte === "personnage" ? t("sansPortrait") : t("sansImage")}>
       <span className={`ci__vignette${c.referenceId ? "" : " ci__vignette--vide"}`} aria-hidden="true">
         {c.referenceId ? (
           // eslint-disable-next-line @next/next/no-img-element -- images servies par l'application, déjà réduites
@@ -499,7 +508,7 @@ function Badge({ candidat: c }: { candidat: Candidat }) {
         )}
       </span>
       {c.nom}
-      {c.heros ? <span className="ci__heros">héros</span> : null}
+      {c.heros ? <span className="ci__heros">{t("heros")}</span> : null}
     </span>
   );
 }

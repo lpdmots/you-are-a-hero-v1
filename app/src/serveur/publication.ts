@@ -6,12 +6,12 @@ import { carnetDe, histoireDuProjet } from "./ia/aides/contexte";
 import { instantaneDuLivre } from "./livre/livre";
 import { projetDe } from "./lectures";
 import { planPourLesAides } from "./plan-ia";
-import { livreAPartager, partageDuProjet, versionsDe, type Refus } from "./partage";
+import { livreAPartager, partageDuProjet, refus, versionsDe, type Refus } from "./partage";
 import { estUuid, planDe, preparationDe } from "./recit";
 import { clientService } from "./supabase";
 import { etatDeLaPublication, peutProposer, presentationPropre, texteDuPassage, type Attestation, type EtatPublication, type LignePublication } from "@/domaine/bibliotheque";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { NOMS_COMME_LE_LIVRE, versionDuLivre, type VersionPartagee } from "@/domaine/partage";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * Proposer un livre à la bibliothèque, côté adulte (F15) : une copie figée à part de la version
@@ -44,7 +44,6 @@ export async function publicationDuProjet(e: Enseignant, projetId: string): Prom
 }
 
 type Fait = { ok: true } | Refus;
-const INTROUVABLE: Refus = { ok: false, erreur: "Ce projet est introuvable." };
 
 /**
  * « Proposer à la bibliothèque » et « Proposer la mise à jour » (F15-AC01, AC07) : le livre est
@@ -55,22 +54,20 @@ const INTROUVABLE: Refus = { ok: false, erreur: "Ce projet est introuvable." };
 export async function proposerALaBibliotheque(
   e: Enseignant, projetId: string, demande: { presentation: unknown; attestation: unknown },
 ): Promise<Fait> {
-  if (!estUuid(projetId)) return INTROUVABLE;
+  if (!estUuid(projetId)) return refus(e, "introuvable");
   const projet = await projetDe(e, projetId);
-  if (!projet) return INTROUVABLE;
+  if (!projet) return refus(e, "introuvable");
   const attendue: Attestation = projet.organisation === "classe" ? "classe" : "auteur";
-  if (demande.attestation !== true) {
-    return { ok: false, erreur: attendue === "classe" ? "Cochez d’abord l’autorisation des familles." : "Cochez d’abord que vous êtes l’auteur du livre." };
-  }
+  if (demande.attestation !== true) return refus(e, attendue === "classe" ? "autorisationDesFamilles" : "auteurDuLivre");
   const presentation = presentationPropre(demande.presentation);
-  if (!presentation) return { ok: false, erreur: "Écrivez la présentation du livre, en deux ou trois phrases." };
+  if (!presentation) return refus(e, "presentationAEcrire");
 
   const actuelle = await publicationDuProjet(e, projetId);
-  if (actuelle && !peutProposer(actuelle.etat)) return { ok: false, erreur: "Une proposition attend déjà sa relecture." };
+  if (actuelle && !peutProposer(actuelle.etat)) return refus(e, "dejaEnAttente");
 
   const livre = await livreAPartager(e, projetId);
-  if (!livre) return INTROUVABLE;
-  if (livre.raisons.length) return { ok: false, erreur: "Le livre ne peut pas encore être proposé.", raisons: livre.raisons };
+  if (!livre) return refus(e, "introuvable");
+  if (livre.raisons.length) return refus(e, "pasEncorePropose", livre.raisons);
   const partage = await partageDuProjet(e, projetId);
   const { version, empreinte } = versionsDe(livre.instantane, partage?.noms ?? NOMS_COMME_LE_LIVRE);
 
@@ -84,11 +81,11 @@ export async function proposerALaBibliotheque(
   const base = clientService();
   // La règle « une seule en attente » tient aussi contre deux envois simultanés : la ligne ne change que sans proposition
   const { error } = await base.from("publications").upsert({ projet_id: projetId, enseignant_id: e.id }, { onConflict: "projet_id", ignoreDuplicates: true });
-  if (error) return { ok: false, erreur: "La proposition n’a pas pu être enregistrée." };
+  if (error) return refus(e, "propositionPasEnregistree");
   const { data: ecrite, error: erreur } = await base
     .from("publications").update(proposee).eq("projet_id", projetId).eq("enseignant_id", e.id).is("proposee", null).select("projet_id");
-  if (erreur) return { ok: false, erreur: "La proposition n’a pas pu être enregistrée." };
-  if (!ecrite?.length) return { ok: false, erreur: "Une proposition attend déjà sa relecture." };
+  if (erreur) return refus(e, "propositionPasEnregistree");
+  if (!ecrite?.length) return refus(e, "dejaEnAttente");
   return { ok: true };
 }
 
@@ -109,16 +106,17 @@ export type ReponsePresentation = { ok: true; presentation: string; reste: strin
  * une autre tournure si l'adulte en a déjà une. Payée en étoiles comme les autres aides.
  */
 export async function demanderUnePresentation(e: Enseignant, projetId: string, actuelle: unknown): Promise<ReponsePresentation> {
-  if (!estUuid(projetId)) return { ok: false, message: "Ce projet n’existe plus." };
+  const disparu = { ok: false as const, message: traducteur(e.langue, "partage")("erreurs.projetDisparu") };
+  if (!estUuid(projetId)) return disparu;
   const [projet, preparation, plan, instantane] = await Promise.all([projetDe(e, projetId), preparationDe(e, projetId), planDe(e, projetId), instantaneDuLivre(e, projetId)]);
-  if (!projet || !instantane) return { ok: false, message: "Ce projet n’existe plus." };
+  if (!projet || !instantane) return disparu;
   const version = versionDuLivre(instantane.livre, NOMS_COMME_LE_LIVRE, instantane.chapitres);
   const r = await demanderUneAide(e, aidePresentation, {
     histoire: histoireDuProjet(projet), carnet: carnetDe(preparation), plan: planPourLesAides(plan), debut: debutDuLivre(version),
     actuelle: presentationPropre(actuelle) ?? undefined,
   });
   if (!r.ok) return { ok: false, message: r.message };
-  return r.valeur.presentation ? { ok: true, presentation: r.valeur.presentation, reste: r.reste } : { ok: false, message: MESSAGES_IA.pasDeReponse };
+  return r.valeur.presentation ? { ok: true, presentation: r.valeur.presentation, reste: r.reste } : { ok: false, message: traducteur(e.langue, "metier")("ia.pasDeReponse") };
 }
 
 /**
@@ -127,7 +125,7 @@ export async function demanderUnePresentation(e: Enseignant, projetId: string, a
  * livre proposé de nouveau. Avant toute publication, le même geste retire la proposition.
  */
 export async function retirerDeLaBibliotheque(e: Enseignant, projetId: string): Promise<Fait> {
-  if (!estUuid(projetId) || !(await projetDe(e, projetId))) return INTROUVABLE;
+  if (!estUuid(projetId) || !(await projetDe(e, projetId))) return refus(e, "introuvable");
   const base = clientService();
   const { data: l } = await base.from("publications").select("version, proposee").eq("projet_id", projetId).eq("enseignant_id", e.id).maybeSingle();
   if (!l?.version && !l?.proposee) return { ok: true };
@@ -142,5 +140,5 @@ export async function retirerDeLaBibliotheque(e: Enseignant, projetId: string): 
       ? { ...sansProposition, version: null, presentation: null, age: null, empreinte: null, refus_motif: null, refusee_le: null, retiree_le: maintenant, retrait_par: "adulte", retrait_motif: null }
       : sansProposition)
     .eq("projet_id", projetId).eq("enseignant_id", e.id);
-  return error ? { ok: false, erreur: "Le livre n’a pas pu être retiré." } : { ok: true };
+  return error ? refus(e, "pasRetire") : { ok: true };
 }

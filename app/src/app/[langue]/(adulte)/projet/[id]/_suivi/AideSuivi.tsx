@@ -1,56 +1,49 @@
 "use client";
 
-import { useTransition } from "react";
+import { useTranslations } from "next-intl";
+import { useTransition, type ReactNode } from "react";
 import { EcranAide, type QuestionAide } from "@/composants/EcranAide";
 import { TamponScene } from "@/composants/TamponScene";
 import { tutosDeLEcran } from "@/domaine/tutos";
 import { reglerAide } from "../../../actions-compte";
-
-/** Ce que veut dire « Qui s'en occupe », dans l'aide comme dans la bulle de la colonne. */
-export const QUI_S_EN_OCCUPE =
-  "L’élève qui a pris la scène, ou qui a remis son texte. Les élèves d’un chapitre se répartissent ses scènes. « Pas encore prise » : elle attend un élève.";
 
 /**
  * La légende des états : chaque tampon, et à qui est le tour (F06.5). Sans elle, « Validé »
  * et « Prête » se confondaient. Un projet personnel n'en a que trois (F06-AC91).
  */
 export function LegendeDesEtats({ deClasse }: { deClasse: boolean }) {
+  const t = useTranslations("suivi.legende");
+  const b = (m: ReactNode) => <b>{m}</b>;
   return (
     // Dans l'ordre du chemin d'une scène, comme la rangée des tampons (révision de novembre 2026)
     <ul className="legende-etats">
       <li>
         <TamponScene etat="cours" vide />
-        <span>Rien n’est saisi. Le travail peut être sur papier.</span>
+        <span>{t("vide")}</span>
       </li>
       <li>
         <TamponScene etat="cours" vide={false} />
-        <span>{deClasse ? "L’élève écrit, ou vous écrivez." : "Vous écrivez."}</span>
+        <span>{deClasse ? t("coursClasse") : t("coursSeul")}</span>
       </li>
       {deClasse ? (
         <>
           <li>
             <TamponScene etat="valider" vide={false} />
-            <span>
-              L’élève a remis son texte. <b>À vous</b> de le relire.
-            </span>
+            <span>{t.rich("valider", { b })}</span>
           </li>
           <li>
             <TamponScene etat="reprendre" vide={false} />
-            <span>
-              Vous avez demandé une reprise. <b>À l’élève</b> de retravailler.
-            </span>
+            <span>{t.rich("reprendre", { b })}</span>
           </li>
           <li>
             <TamponScene etat="valide" vide={false} />
-            <span>
-              Travail de l’élève terminé. <b>À vous</b> de finir la scène pour le livre.
-            </span>
+            <span>{t.rich("valide", { b })}</span>
           </li>
         </>
       ) : null}
       <li>
         <TamponScene etat="prete" vide={false} />
-        <span>Bonne pour le livre.</span>
+        <span>{t("prete")}</span>
       </li>
     </ul>
   );
@@ -62,41 +55,35 @@ export function LegendeDesEtats({ deClasse }: { deClasse: boolean }) {
  */
 export function AideSuivi({ deClasse, dejaVue, masquee, onCommencer }: { deClasse: boolean; dejaVue: boolean; masquee: boolean; onCommencer: () => void }) {
   const [, lancer] = useTransition();
+  const t = useTranslations("suivi");
+  const tm = useTranslations("metier");
   const questions: QuestionAide[] = [
     {
-      question: "Que fait-on ici ?",
+      question: t("aide.ici"),
       reponse: deClasse ? (
         <>
-          <p>On voit où en est chaque scène, et on ouvre celles qui attendent une relecture.</p>
+          <p>{t("aide.iciClasse")}</p>
           <ul className="aide-etape__taches">
-            <li>Relire les scènes « À valider »</li>
-            <li>Voir ce que fait chaque élève, dans la vue « Élèves »</li>
-            <li>Imprimer les fiches de rédaction</li>
+            <li>{t("aide.relire", { etat: tm("etats.valider") })}</li>
+            <li>{t("aide.voir", { vue: t("vueEleves") })}</li>
+            <li>{t("aide.imprimer")}</li>
           </ul>
         </>
       ) : (
-        <p>On voit où en est chaque scène du livre, et celles qu’il reste à écrire ou à finir.</p>
+        <p>{t("aide.iciSeul")}</p>
       ),
     },
-    { question: "Que veulent dire les états ?", reponse: <LegendeDesEtats deClasse={deClasse} /> },
+    { question: t("aide.etats"), reponse: <LegendeDesEtats deClasse={deClasse} /> },
     ...(deClasse
       ? [
-          { question: "Qui s’occupe d’une scène ?", reponse: <p>{QUI_S_EN_OCCUPE}</p> },
-          {
-            question: "Que sont les fiches de rédaction ?",
-            reponse: (
-              <p>
-                Une feuille par chapitre ou par élève : les scènes à écrire ou à reprendre, sous leur référence, avec leur consigne. Les élèves écrivent sur leur
-                cahier, puis recopient. Une scène sans consigne n’est pas imprimée.
-              </p>
-            ),
-          },
+          { question: t("aide.qui"), reponse: <p>{t("quiSEnOccupe")}</p> },
+          { question: t("aide.fiches"), reponse: <p>{t("aide.fichesReponse")}</p> },
         ]
       : []),
   ];
   return (
     <EcranAide
-      titre="Suivi"
+      titre={tm("onglets.suivi")}
       tutos={tutosDeLEcran("suivi", { aChoix: true, deClasse })}
       dejaVue={dejaVue}
       masquee={masquee}

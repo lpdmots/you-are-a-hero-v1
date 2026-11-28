@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { Messages } from "@/composants/Messages";
 import { NOMS_COMME_LE_LIVRE } from "@/domaine/partage";
 import { exigerEnseignant } from "@/serveur/adulte";
@@ -7,7 +8,9 @@ import { instantaneDuLivre } from "@/serveur/livre/livre";
 import { partageDuProjet, versionsDe } from "@/serveur/partage";
 import { Previsualisation } from "./Previsualisation";
 
-export const metadata: Metadata = { title: "Prévisualisation" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("partage.previsualisation"))("titre") };
+}
 
 type Props = { params: Promise<{ projet: string }> };
 

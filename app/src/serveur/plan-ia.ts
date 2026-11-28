@@ -1,5 +1,5 @@
 import "server-only";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
+import { traducteur } from "@/langues/serveur";
 import { chapitresDe, type Plan as PlanDuRecit } from "@/domaine/recit";
 import type { Enseignant } from "./adulte";
 import { chapitres as aideChapitres, parties as aideParties, resume as aideResume, type ChapitrePropose, type Ensemble, type EntreePlan } from "./ia/aides/plan";
@@ -28,7 +28,12 @@ export type ReponsePlan =
   | { ok: true; sorte: "resume"; resume: string; reste: string | null }
   | { ok: false; message: string };
 
-const INTROUVABLE = "Ce projet n’existe plus.";
+/** Les refus montrés à l'adulte, dans sa langue (F16, lot 2) : cette adresse n'a pas de page */
+const refusDe = (e: Enseignant) => {
+  const t = traducteur(e.langue, "plan");
+  const tm = traducteur(e.langue, "metier");
+  return { projet: t("actions.projetDisparu"), partie: t("actions.partieDisparue"), chapitre: t("actions.chapitreDisparu"), pasDeReponse: tm("ia.pasDeReponse") };
+};
 const cle = (t: string) => t.replace(/\s+/g, " ").trim().toLocaleLowerCase("fr");
 
 /** Le plan tel que les aides le lisent : titres et résumés, sans élève ni état. */
@@ -55,7 +60,7 @@ async function entreeDuProjet(e: Enseignant, projetId: string): Promise<{ entree
  */
 export async function demanderDesParties(e: Enseignant, projetId: string, options: { orientation?: unknown; dejaMontres?: unknown } = {}): Promise<ReponsePlan> {
   const lu = await entreeDuProjet(e, projetId);
-  if (!lu) return { ok: false, message: INTROUVABLE };
+  if (!lu) return { ok: false, message: refusDe(e).projet };
   const dejaMontres = lireDejaMontrees(options.dejaMontres);
   const r = await demanderUneAide(e, aideParties, { ...lu.entree, orientation: lireOrientation(options.orientation), dejaMontres });
   if (!r.ok) return { ok: false, message: r.message };
@@ -66,7 +71,7 @@ export async function demanderDesParties(e: Enseignant, projetId: string, option
     pris.add(k);
     return true;
   });
-  if (!ensembles.length) return { ok: false, message: MESSAGES_IA.pasDeReponse };
+  if (!ensembles.length) return { ok: false, message: refusDe(e).pasDeReponse };
   return { ok: true, sorte: "parties", ensembles, reste: r.reste };
 }
 
@@ -75,11 +80,11 @@ export async function demanderDesParties(e: Enseignant, projetId: string, option
  * partie, ses chapitres et l'orientation. Un titre déjà dans la partie n'est pas reproposé.
  */
 export async function demanderDesChapitres(e: Enseignant, partieId: string, options: { orientation?: unknown; dejaMontres?: unknown } = {}): Promise<ReponsePlan> {
-  if (!estUuid(partieId)) return { ok: false, message: "Cette partie n’existe plus." };
+  if (!estUuid(partieId)) return { ok: false, message: refusDe(e).partie };
   const { data } = await e.supabase.from("parties").select("projet_id").eq("id", partieId).is("supprime_le", null).maybeSingle();
   const lu = data ? await entreeDuProjet(e, data.projet_id as string) : null;
   const partie = lu?.plan.parties.find((p) => p.id === partieId);
-  if (!lu || !partie) return { ok: false, message: "Cette partie n’existe plus." };
+  if (!lu || !partie) return { ok: false, message: refusDe(e).partie };
   const dejaMontres = lireDejaMontrees(options.dejaMontres);
   const r = await demanderUneAide(e, aideChapitres, { ...lu.entree, partie: partie.titre, orientation: lireOrientation(options.orientation), dejaMontres });
   if (!r.ok) return { ok: false, message: r.message };
@@ -90,7 +95,7 @@ export async function demanderDesChapitres(e: Enseignant, partieId: string, opti
     pris.add(k);
     return true;
   });
-  if (!chapitres.length) return { ok: false, message: MESSAGES_IA.pasDeReponse };
+  if (!chapitres.length) return { ok: false, message: refusDe(e).pasDeReponse };
   return { ok: true, sorte: "chapitres", chapitres, reste: r.reste };
 }
 
@@ -99,12 +104,12 @@ export async function demanderDesChapitres(e: Enseignant, partieId: string, opti
  * la place du chapitre dans le plan, et les titres et consignes de ses scènes.
  */
 export async function demanderUnResume(e: Enseignant, chapitreId: string): Promise<ReponsePlan> {
-  if (!estUuid(chapitreId)) return { ok: false, message: "Ce chapitre n’existe plus." };
+  if (!estUuid(chapitreId)) return { ok: false, message: refusDe(e).chapitre };
   const { data } = await e.supabase.from("chapitres").select("projet_id").eq("id", chapitreId).is("supprime_le", null).maybeSingle();
   const lu = data ? await entreeDuProjet(e, data.projet_id as string) : null;
   const chapitre = lu ? chapitresDe(lu.plan).find((c) => c.id === chapitreId) : undefined;
   const partie = chapitre ? lu?.plan.parties.find((p) => p.id === chapitre.partieId) : undefined;
-  if (!lu || !chapitre || !partie) return { ok: false, message: "Ce chapitre n’existe plus." };
+  if (!lu || !chapitre || !partie) return { ok: false, message: refusDe(e).chapitre };
   const r = await demanderUneAide(e, aideResume, {
     ...lu.entree,
     partie: partie.titre,

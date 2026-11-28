@@ -2,10 +2,11 @@
 
 import { ouvrirOffreDuPass } from "@/composants/OffreDuPass";
 import { ListeAModifier } from "@/composants/verification/Liste";
-import { decompteDesCoches } from "@/domaine/verification";
+import { cocheesValides } from "@/domaine/verification";
 import { imagePossible } from "../../../actions-offre";
 import { useColonneCollee } from "@/composants/colonneCollee";
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Bulle } from "@/composants/Bulle";
@@ -13,9 +14,9 @@ import { ChampQuiGrandit } from "@/composants/ChampQuiGrandit";
 import { TexteLu } from "@/composants/copie/Blocs";
 import { Copie, DROITS_ADULTE, type AutreTexte } from "@/composants/copie/Copie";
 import { SANS_VOISINES, type ImageAPoser, type Jeu, type Livre, type Services, type Voisines } from "@/composants/copie/contexte";
-import { deposer, reduire, REFUS_IMPORT } from "@/composants/importer";
+import { deposer, reduire, useTextesDesImages } from "@/composants/importer";
 import { listerImages } from "../../../actions-images";
-import { enumerer, nomDeTexte } from "@/composants/copie/noms";
+import { nomDeTexteTraduit } from "@/composants/copie/noms";
 import { avantDePartir } from "@/composants/copie/sortie";
 import type { EtatTexte } from "@/composants/copie/useEnregistrementTexte";
 import { Icone } from "@/composants/Icone";
@@ -23,12 +24,12 @@ import { Menu } from "@/composants/Menu";
 import { EtatScene } from "@/composants/EtatScene";
 import { useMessage } from "@/composants/Messages";
 import { estVide } from "@/domaine/copie";
-import { heureEnMots, jourEnMots } from "@/domaine/dates";
+import { formaterListe, heureEnMots, jourEnMots } from "@/langues/formats";
 import { nomPourEleves } from "@/domaine/eleves";
-import { messageEtat, NOM_ETAT, sEcrit, sorteDeScene, type Etat } from "@/domaine/etats";
+import { cleMessageEtat, sEcrit, sorteDeScene, type Etat } from "@/domaine/etats";
 import { chapitresDe, departDe, referenceScene, scenesDe, type ElevePlan, type Plan } from "@/domaine/recit";
 import { filtrerHorsEtat, filtresDepuis, lignesDuPlan, SANS_FILTRE, suivanteAValider } from "@/domaine/suivi";
-import { de, majuscule } from "@/domaine/texte";
+import { de } from "@/domaine/texte";
 import type { CopieGardee, TexteDeScene } from "@/serveur/copie";
 import { pourquoiSansTampon, type Categorie, type Encouragement } from "@/domaine/encouragements";
 import type { Relecture } from "@/serveur/relecture";
@@ -45,12 +46,12 @@ import { QuiSenOccupe } from "../../_plan/QuiSenOccupe";
 import { varsCouleur } from "../../_plan/Plan";
 import { useAidesIa } from "@/composants/AidesIa";
 import { compterMots, paragraphesACorriger } from "@/domaine/correction";
-import { demanderDesIdees, imageDeScene, poserLaPremiere, useConsigneIa, useImageDemandee, useTitreIa } from "./AidesDeScene";
+import { demanderDesIdees, imageDeScene, poserLaPremiere, useConsigneIa, useImageDemandee, useMessagesDeLAide, useTitreIa } from "./AidesDeScene";
 import { useCorrection } from "./Correction";
 import { useEcriture } from "./Ecriture";
 import { FicheNumero } from "./FicheNumero";
 import { FicheEncouragements } from "./Encouragements";
-import { FicheDecision, FicheRemarque, FicheRemises, nomDeRemise } from "./Relecture";
+import { FicheDecision, FicheRemarque, FicheRemises, quandDeRemise, useNomDeRemise } from "./Relecture";
 import { VersionsPrecedentes } from "./VersionsPrecedentes";
 import styles from "./scene.module.css";
 
@@ -60,7 +61,8 @@ type Fait =
   | { sorte: "retire"; copie: CopieGardee }
   | { sorte: "echange"; phrase: string; ancienId: string | null };
 
-const PAS_ENREGISTRE = "Vos dernières corrections ne sont pas encore enregistrées : réessayez dans un instant.";
+/** Qui a écrit un texte gardé à part, pour le nommer (F08.1) : le texte d'avant, un élève, un élève parti, l'adulte */
+type Auteur = "ancien" | "eleve" | "unEleve" | "corrections" | "votre";
 /** Un second clic au même endroit, juste après une décision, est ignoré : valider puis déclarer prête d'un double-clic (F11.1) */
 const DOUBLE_CLIC_MS = 700;
 /** Le champ du titre : la liste des titres proposés s'ouvre dessous (F05) */
@@ -115,6 +117,15 @@ export function PageScene({
     dessus?: ReactNode;
   };
 }) {
+  const t = useTranslations("scene.page");
+  const ts = useTranslations("scene");
+  const tm = useTranslations("metier");
+  const tc = useTranslations("composants");
+  const tcopie = useTranslations("copie");
+  const langue = useLocale();
+  const nomDeRemise = useNomDeRemise();
+  const messagesIa = useMessagesDeLAide();
+  const textesDesImages = useTextesDesImages();
   const routeur = useRouter();
   const dire = useMessage();
   const colonneCollee = useColonneCollee();
@@ -156,7 +167,15 @@ export function PageScene({
   // La consigne se replie quand la scène ne s'écrit plus : la décision passe devant
   const [consigneOuverte, setConsigneOuverte] = useState(() => sEcrit(relectureRecue.etat));
   const montree = copies.find((c) => c.id === onglet) ?? null;
-  const nom = (c: CopieGardee) => nomDeTexte(c, eleves, projet.deClasse);
+  /** Comment se nomme un texte gardé à part : « Texte de Bilal », « gardé à part mardi 6 octobre »… (F08.1) */
+  const nom = (c: CopieGardee) => {
+    const n = nomDeTexteTraduit(tcopie, langue, c, eleves, projet.deClasse);
+    const prenom = n.arrete;
+    // Qui l'a écrit, pour les phrases de la page, qui s'accordent avec lui
+    const auteur: Auteur = c.sorte === "ancien" ? "ancien" : prenom ? "eleve" : c.eleveId ? "unEleve" : projet.deClasse ? "corrections" : "votre";
+    // « de Bilal », « d’Inès » en français ; le prénom seul ailleurs, où la phrase porte sa préposition
+    return { ...n, auteur, v: { prenom: prenom ?? "", dePrenom: prenom ? (langue === "fr" ? de(prenom) : prenom) : "", sous: n.sous } };
+  };
 
   // L'état de la scène et sa relecture (F07.1) : la page les tient à jour d'après ce que le serveur répond
   const [relecture, setRelecture] = useState(relectureRecue);
@@ -181,7 +200,7 @@ export function PageScene({
   const qui = scene.ancien ? scene.ancien.prenom : eleveDeLaScene ? nomPourEleves(eleveDeLaScene, eleves) : null;
   const nomEleve = (id: string | null): string => {
     const eleve = eleves.find((e) => e.id === id);
-    return eleve ? nomPourEleves(eleve, eleves) : scene.ancien?.id === id ? scene.ancien.prenom : "Un élève";
+    return eleve ? nomPourEleves(eleve, eleves) : scene.ancien?.id === id ? scene.ancien.prenom : t("unEleve");
   };
   const remiseMontree = onglet.startsWith("r:") ? (remises.find((r) => `r:${r.id}` === onglet) ?? null) : null;
   const derniereRemise = remises[remises.length - 1] ?? null;
@@ -259,6 +278,7 @@ export function PageScene({
   const [creationOuverte, setCreationOuverte] = useState(false);
   const [aPoser, setAPoser] = useState<ImageAPoser | undefined>(undefined);
   const enPose = useRef<string | null>(null);
+  const imagePosee = t("imagePosee");
   useEffect(() => {
     const d = imageDemandee;
     if (!d || d.etat !== "prete" || d.imagePosee || creationOuverte || enPose.current === d.id) return;
@@ -269,10 +289,10 @@ export function PageScene({
         return;
       }
       setAPoser((avant) => ({ jeton: (avant?.jeton ?? 0) + 1, image: r.image, cadrage: d.cadrage, detouree: d.detouree, alt: d.alt, apresBloc: d.apresBloc }));
-      dire({ texte: "L’image demandée est posée dans la scène." });
+      dire({ texte: imagePosee });
       window.dispatchEvent(new Event("image-de-scene"));
     });
-  }, [imageDemandee, creationOuverte, projet.id, dire]);
+  }, [imageDemandee, creationOuverte, projet.id, dire, imagePosee]);
   // Ce que la copie demande au serveur : chercher une destination, créer une scène depuis un choix
   const services: Services = {
     chercher: (demande) => chercherDestinations(projet.id, demande),
@@ -300,8 +320,8 @@ export function PageScene({
     // Une image posée dans une scène garde son fond transparent (F10-AC31)
     importerImage: async (fichier) => {
       const reduite = await reduire(fichier, true);
-      if (!reduite) return { ok: false, erreur: REFUS_IMPORT };
-      const depot = await deposer(projet.id, reduite);
+      if (!reduite) return { ok: false, erreur: textesDesImages.refus };
+      const depot = await deposer(projet.id, reduite, textesDesImages);
       URL.revokeObjectURL(reduite.apercu);
       return depot;
     },
@@ -310,9 +330,9 @@ export function PageScene({
     // À côté de l'aperçu, pas de scènes voisines à relire
     relireVoisines: aCote ? undefined : () => relireVoisines(scene.id),
     // Les idées de choix (F13.3) : sur la page de la scène, pas à côté de l'aperçu ; rien quand les aides sont éteintes
-    demanderIdees: aides.proposer && !aCote ? (demande) => demanderDesIdees(scene.id, demande) : undefined,
+    demanderIdees: aides.proposer && !aCote ? (demande) => demanderDesIdees(scene.id, demande, messagesIa) : undefined,
     // L'image d'une scène (F10.2) : le prompt se copie toujours, l'image se crée avec les aides
-    imageDeScene: imageDeScene(projet.id, scene.id, aides.proposer),
+    imageDeScene: imageDeScene(projet.id, scene.id, aides.proposer, { dejaPosee: ts("aides.dejaPosee"), images: textesDesImages }),
   };
 
   // À côté de l'aperçu : « Tout annuler » rend la scène telle qu'à l'ouverture de l'éditeur (F11-AC47)
@@ -323,7 +343,7 @@ export function PageScene({
     setGeste(true);
     if (!(await avantDePartir())) {
       setGeste(false);
-      return dire({ texte: PAS_ENREGISTRE });
+      return dire({ texte: ts("pasEnregistre") });
     }
     const fait = await retablirTexte(scene.id, versionLue.current, recu.texte);
     setGeste(false);
@@ -331,7 +351,7 @@ export function PageScene({
     remplacer(fait.scene);
     setModifiee(false);
     aCote?.onModifie();
-    dire({ texte: `${referenceScene(scene.reference)} a retrouvé le texte qu’elle avait à l’ouverture.` });
+    dire({ texte: t("toutAnnule", { ref: referenceScene(scene.reference) }) });
   };
 
   const remplacer = (suite: TexteDeScene) => {
@@ -430,7 +450,7 @@ export function PageScene({
     // Ce que l'adulte vient de taper dans la scène s'enregistre d'abord : c'est ce texte qui sera gardé à part
     if (!(await avantDePartir())) {
       setGeste(false);
-      return dire({ texte: PAS_ENREGISTRE });
+      return dire({ texte: ts("pasEnregistre") });
     }
     const reponse = await mettreDansLaScene(c.id, scene.id);
     setGeste(false);
@@ -443,10 +463,13 @@ export function PageScene({
       ancienId: reponse.ancien,
       phrase:
         c.sorte === "ancien"
-          ? `L’ancien texte est de nouveau le texte de la scène.${reponse.ancien ? " Celui qu’il remplace est gardé à part." : ""}`
-          : `${majuscule(n.enPhrase)} ${n.enPhrase === "vos corrections" ? "sont" : "est"} maintenant le texte de la scène.${
-              reponse.ancien ? ` L’ancien est gardé à part${n.arrete ? `, et ${n.arrete} peut de nouveau écrire` : ""}.` : n.arrete ? ` ${n.arrete} peut de nouveau écrire.` : ""
-            }`,
+          ? t(reponse.ancien ? "remis.ancienGarde" : "remis.ancien")
+          : [
+              t(`remis.${n.auteur}`, n.v),
+              reponse.ancien ? (n.arrete ? t("remis.gardeArrete", n.v) : t("remis.garde")) : n.arrete ? t("remis.arrete", n.v) : "",
+            ]
+              .filter(Boolean)
+              .join(" "),
     });
   };
 
@@ -473,7 +496,7 @@ export function PageScene({
   const choisirEtat = async (voulu: Etat, depuis: "tampon" | "fiche", options: { confirme?: boolean; remarque?: string } = {}) => {
     if (depuis === "fiche" && instant() - dernierePose.current < DOUBLE_CLIC_MS) return;
     if (voulu === etatScene && !rappel) return;
-    if (sauvegarde === "echec") return dire({ texte: "Vos corrections ne sont pas encore enregistrées : l’état changera ensuite." });
+    if (sauvegarde === "echec") return dire({ texte: t("etatAttend") });
     // Demander une reprise ouvre d'abord la remarque, facultative (F07.3)
     if (voulu === "reprendre" && options.remarque === undefined) {
       setRappel(null);
@@ -485,14 +508,14 @@ export function PageScene({
       aRelire.current = false;
       setRappel(null);
       setOnglet("scene");
-      setSuspendue("Validation suspendue : le texte a changé pendant que vous le corrigiez. Relisez-le avant de choisir l’état.");
+      setSuspendue(t("suspendueTexteCorrige"));
       window.scrollTo(0, 0);
       return;
     }
     setGeste(true);
     if (!(await avantDePartir())) {
       setGeste(false);
-      return dire({ texte: "Vos corrections ne sont pas encore enregistrées : l’état changera ensuite." });
+      return dire({ texte: t("etatAttend") });
     }
     const suite = await changerEtat(scene.id, voulu, { version: versionLue.current, tour: relecture.tour }, options);
     setGeste(false);
@@ -510,9 +533,7 @@ export function PageScene({
       setRelecture(suite.relecture);
       setRappel(null);
       setOnglet("scene");
-      setSuspendue(
-        `Validation suspendue : ${change ? `la scène est maintenant « ${NOM_ETAT[suite.relecture.etat]} »` : "le texte a changé"} depuis votre lecture. Relisez le texte avant de choisir l’état.`,
-      );
+      setSuspendue(change ? t("suspendueEtat", { etat: tm(`etats.${suite.relecture.etat}`) }) : t("suspendueTexte"));
       window.scrollTo(0, 0);
       return;
     }
@@ -528,10 +549,10 @@ export function PageScene({
       texte:
         // L'élève indiqué n'est plus dans le chapitre : la scène renvoyée n'est plus à personne (F01-AC25)
         suite.relecture.etat === "cours" && scene.ancien
-          ? `${ref} est de nouveau en cours, sans élève : ${scene.ancien.prenom} n’est plus dans ce chapitre.`
+          ? t("sansEleve", { ref, prenom: scene.ancien.prenom })
           : voulu === "reprendre"
-          ? `Reprise demandée${qui ? ` : ${qui} la retrouvera dans « Mon travail »` : ""}.${options.remarque?.trim() ? " Les élèves du chapitre peuvent lire la remarque." : ""}`
-          : messageEtat(voulu, ref, sorte),
+          ? [qui ? t("repriseDemandeePour", { qui }) : t("repriseDemandee"), options.remarque?.trim() ? t("repriseRemarque") : ""].filter(Boolean).join(" ")
+          : tm(`messagesEtat.${cleMessageEtat(voulu, sorte)}`, { nom: ref }),
     });
   };
 
@@ -549,9 +570,9 @@ export function PageScene({
   const remisesEnOnglet = remises.filter((r) => r === derniereRemise || r === remiseMontree);
   const onglets =
     copies.length > 0 || remisesEnOnglet.length > 0 ? (
-      <div className="copie__onglets" role="tablist" aria-label="Textes de la scène">
+      <div className="copie__onglets" role="tablist" aria-label={t("textesDeLaScene")}>
         <button type="button" role="tab" aria-selected={onglet === "scene"} onClick={() => setOnglet("scene")}>
-          Texte de la scène
+          {t("texteDeLaScene")}
         </button>
         {remisesEnOnglet.map((r) => (
           <button key={r.id} type="button" role="tab" aria-selected={onglet === `r:${r.id}`} onClick={() => setOnglet(`r:${r.id}`)}>
@@ -570,16 +591,16 @@ export function PageScene({
             </button>
           );
         })}
-        <Bulle question="Que montrent ces onglets ?">
+        <Bulle question={t("ongletsQuestion")}>
           <span>
-            {projet.deClasse ? "Vous corrigez" : "Vous écrivez dans"} le texte de la scène.
-            {remises.length ? " Ce que l’élève a remis reste conservé tel quel, dans son onglet." : ""}
-            {copies.length ? " Un texte gardé à part attend votre décision dans le sien." : ""}
+            {[projet.deClasse ? t("ongletsCorrigez") : t("ongletsEcrivez"), remises.length ? t("ongletsRemis") : "", copies.length ? t("ongletsGarde") : ""]
+              .filter(Boolean)
+              .join(" ")}
           </span>
         </Bulle>
       </div>
     ) : (
-      <span className="copie__titre">Texte de la scène</span>
+      <span className="copie__titre">{t("texteDeLaScene")}</span>
     );
 
   const autre: AutreTexte | null = remiseMontree
@@ -587,36 +608,36 @@ export function PageScene({
         barre: (
           <span className="copie__lecture">
             <Icone nom="oeil" />
-            Remis par {nomEleve(remiseMontree.eleveId)} · {jourEnMots(remiseMontree.remisLe)}, {heureEnMots(remiseMontree.remisLe)} · conservé tel quel
+            {t("remisPar", { nom: nomEleve(remiseMontree.eleveId), jour: jourEnMots(langue, remiseMontree.remisLe), heure: heureEnMots(langue, remiseMontree.remisLe) })}
           </span>
         ),
-        corps: <TexteLu texte={remiseMontree.texte} libelle={`Texte remis le ${jourEnMots(remiseMontree.remisLe)}`} livre={livre} />,
+        corps: <TexteLu texte={remiseMontree.texte} libelle={t("texteRemisLe", { jour: jourEnMots(langue, remiseMontree.remisLe) })} livre={livre} />,
       }
     : montree
     ? {
         barre: (
           <span className="copie__lecture">
             <Icone nom="oeil" />
-            En lecture · {nom(montree).mention}
+            {t("enLecture", { mention: nom(montree).mention })}
           </span>
         ),
         corps: <TexteLu texte={montree.texte} libelle={`${nom(montree).titre}, ${nom(montree).sous}`} livre={livre} />,
         pied: (
           <>
             <p className="ga-pied">
-              Que faire de ce texte ?
-              <Bulle question="Que font ces deux commandes ?">
-                <span>« Ne plus garder ce texte » l’efface : le texte de la scène ne change pas.</span>
-                <span>« Mettre ce texte dans la scène » échange les deux : le texte de la scène est gardé à part à son tour.</span>
-                <span>Vous pouvez aussi copier un passage ici et le coller dans la scène.</span>
+              {t("queFaire")}
+              <Bulle question={t("commandesQuestion")}>
+                <span>{t("commandesNePlus")}</span>
+                <span>{t("commandesMettre")}</span>
+                <span>{t("commandesCopier")}</span>
               </Bulle>
             </p>
             <div className="ga-cmd">
               <button type="button" className="btn btn--danger" disabled={geste} onClick={() => void retirer(montree)}>
-                Ne plus garder ce texte
+                {t("nePlusGarder")}
               </button>
               <button type="button" className="btn" disabled={geste} onClick={() => void mettre(montree)}>
-                Mettre ce texte dans la scène
+                {ts("mettreDansLaScene")}
               </button>
             </div>
           </>
@@ -625,16 +646,16 @@ export function PageScene({
     : null;
 
   const menu = (
-  <Menu libelle={`Autres commandes de la scène ${ref}`} discret>
+  <Menu libelle={t("autresCommandes", { ref })} discret>
     {(fermer) => (
       <>
         {projet.aChoix ? (
           <>
             <button type="button" onClick={() => { fermer(); if (depart?.id === scene.id) commandes.retirerDepart(); else commandes.designer(scene); }}>
-              {depart?.id === scene.id ? "Retirer le départ du livre" : "Départ du livre"}
+              {depart?.id === scene.id ? t("retirerDepart") : t("depart")}
             </button>
             <button type="button" onClick={() => { fermer(); commandes.basculerFin(scene); }}>
-              {scene.fin ? "Retirer le repère de fin" : "Fin de l’histoire"}
+              {scene.fin ? t("retirerFin") : t("fin")}
             </button>
             {/* Le départ porte toujours le n° 1 : il ne se fixe pas (F11-AC97) */}
             {depart?.id === scene.id ? null : scene.numeroFixe ? (
@@ -643,33 +664,33 @@ export function PageScene({
                 onClick={() => {
                   fermer();
                   void libererNumero(scene.id).then((fait) =>
-                    dire({ texte: fait.ok ? `${ref} n’a plus de numéro fixé : le passage prend place à la suite des autres.` : fait.erreur }),
+                    dire({ texte: fait.ok ? t("numeroLibere", { ref }) : fait.erreur }),
                   );
                 }}
               >
-                Libérer le numéro
+                {t("libererNumero")}
               </button>
             ) : (
               <button type="button" onClick={() => { fermer(); setNumero(true); }}>
-                Fixer son numéro…
+                {t("fixerNumero")}
               </button>
             )}
             <hr />
           </>
         ) : null}
         <Link href={`/projet/${projet.id}/lecture?depart=${scene.id}&de=scene&scene=${scene.id}`} onClick={() => fermer()}>
-          Lire à l’essai d’ici
+          {t("lireAlEssai")}
         </Link>
         <button type="button" onClick={() => { fermer(); setVersions(true); }}>
-          Versions précédentes
+          {t("versions")}
         </button>
         <button type="button" onClick={() => { fermer(); commandes.basculerHorsLivre(scene); }}>
-          {scene.horsLivre ? "Réintégrer dans le livre" : "Exclure du livre"}
+          {scene.horsLivre ? t("reintegrer") : t("exclure")}
         </button>
         {/* « Supprimer » à part, comme dans le menu d'un chapitre */}
         <hr />
         <button type="button" onClick={() => { fermer(); commandes.supprimerScene(scene); }}>
-          Supprimer
+          {t("supprimer")}
         </button>
       </>
     )}
@@ -687,13 +708,11 @@ export function PageScene({
       <div className="note note--attend" role="status">
         <Icone nom="apart" />
         <p>
-          {projet.deClasse
-            ? "Quelqu’un a modifié cette scène pendant que vous la corrigiez. Vos corrections sont gardées à part ; la scène montre le texte à jour. "
-            : "Vous avez modifié cette scène dans une autre fenêtre. Ce que vous veniez d’écrire ici est gardé à part ; la scène montre le texte à jour. "}
+          {projet.deClasse ? t("conflitClasse") : t("conflitPersonnel")}{" "}
           {copies
             .filter((c) => c.id === fait.copieId)
             .map((c) => (
-              <span key={c.id}>{voir(c, projet.deClasse ? "Voir vos corrections" : "Voir ce texte")}</span>
+              <span key={c.id}>{voir(c, projet.deClasse ? t("voirCorrections") : t("voirTexte"))}</span>
             ))}
         </p>
       </div>
@@ -701,15 +720,12 @@ export function PageScene({
     {fait?.sorte === "retire" ? (
       <div className="note note--ok" role="status">
         <Icone nom="coche" />
-        <p>
-          {majuscule(nom(fait.copie).enPhrase)} {nom(fait.copie).enPhrase === "vos corrections" ? "ne sont plus gardées" : "n’est plus gardé"}
-          {nom(fait.copie).arrete ? ` : ${nom(fait.copie).arrete} peut de nouveau écrire dans cette scène.` : "."}
-        </p>
+        <p>{t(`retire.${nom(fait.copie).auteur}`, nom(fait.copie).v)}</p>
         <span className="note__cmd">
           <button type="button" className="btn btn--petit" disabled={geste} onClick={() => void annulerRetrait(fait.copie)}>
-            Annuler
+            {ts("annuler")}
           </button>
-          <small className="ga-tant">tant que vous restez sur cette page</small>
+          <small className="ga-tant">{t("tantQue")}</small>
         </span>
       </div>
     ) : null}
@@ -721,7 +737,7 @@ export function PageScene({
           {copies
             .filter((c) => c.id === fait.ancienId)
             .map((c) => (
-              <span key={c.id}>{voir(c, "Voir l’ancien texte")}</span>
+              <span key={c.id}>{voir(c, t("voirAncien"))}</span>
             ))}
         </p>
       </div>
@@ -731,23 +747,24 @@ export function PageScene({
         <Icone nom="apart" />
         <p>
           {aDire[0].sorte === "ancien"
-            ? "L’ancien texte de la scène est gardé à part. "
+            ? t("gardeAncien")
             : nom(aDire[0]).arrete
-              ? `Un texte ${de(nom(aDire[0]).arrete!)} est gardé à part : tant qu’il attend, ${nom(aDire[0]).arrete} ne peut pas écrire dans cette scène. `
+              ? t("gardeArrete", nom(aDire[0]).v)
               : aDire[0].eleveId
-                ? "Le texte d’un élève est gardé à part. "
+                ? t("gardeUnEleve")
                 : projet.deClasse
-                  ? `Vos corrections du ${jourEnMots(aDire[0].gardeLe)} sont gardées à part. `
-                  : `Votre texte du ${jourEnMots(aDire[0].gardeLe)} est gardé à part. `}
-          {voir(aDire[0], !aDire[0].eleveId && aDire[0].sorte === "refus" && projet.deClasse ? "Voir vos corrections" : "Voir ce texte")}
+                  ? t("gardeCorrections", { jour: jourEnMots(langue, aDire[0].gardeLe) })
+                  : t("gardeVotre", { jour: jourEnMots(langue, aDire[0].gardeLe) })}{" "}
+          {voir(aDire[0], !aDire[0].eleveId && aDire[0].sorte === "refus" && projet.deClasse ? t("voirCorrections") : t("voirTexte"))}
         </p>
       </div>
     ) : aDire.length > 1 ? (
       <div className="note note--attend">
         <Icone nom="apart" />
         <p>
-          {aDire.length} textes sont gardés à part
-          {arretes.length ? ` : tant qu’ils attendent, ${enumerer(arretes)} ne ${arretes.length > 1 ? "peuvent" : "peut"} pas écrire dans cette scène. ` : ". "}
+          {arretes.length
+            ? t("gardesArretes", { n: aDire.length, noms: formaterListe(langue, arretes), nombre: arretes.length })
+            : t("gardesPlusieurs", { n: aDire.length })}{" "}
           {aDire.map((c) => (
             <span key={c.id}>{voir(c, nom(c).titre)} </span>
           ))}
@@ -780,7 +797,7 @@ export function PageScene({
       onPosee={() => setAPoser(undefined)}
       onCreationDImage={setCreationOuverte}
       marques
-      libelle={`Texte de la scène ${ref}`}
+      libelle={t("libelleCopie", { ref })}
       tete={onglets}
       autre={aide?.autre ?? autre}
       aides={aide && !aide.autre ? aide.barre : undefined}
@@ -802,19 +819,19 @@ export function PageScene({
           aCote.onModifie();
         }
       }}
-      apresRetour={() => dire({ texte: "Vos corrections sont enregistrées." })}
+      apresRetour={() => dire({ texte: t("correctionsEnregistrees") })}
       dessus={({ etat: e, reessayer }) =>
         e.etat !== "echec" && (imageDemandee?.etat === "en_route" || (imageDemandee?.etat === "prete" && imageDemandee.imagePosee)) && !creationOuverte ? (
           <div className="note note--ia" role="status">
             <Icone nom="ia" />
             {imageDemandee.etat === "en_route" ? (
-              <p>Image en création…</p>
+              <p>{t("imageEnCreation")}</p>
             ) : (
               <>
-                <p>Image posée. Une autre proposition attend.</p>
+                <p>{t("imageAttend")}</p>
                 <span className="note__cmd">
                   <button type="button" className="btn btn--petit" onClick={() => setOuvrirImage((n) => n + 1)}>
-                    La voir
+                    {t("laVoir")}
                   </button>
                 </span>
               </>
@@ -823,10 +840,10 @@ export function PageScene({
         ) : e.etat === "echec" ? (
           <div className="note note--bloque" role="alert">
             <Icone nom="alerte" />
-            <p>Vos dernières corrections ne sont pas encore enregistrées. Nouvel essai dans 10 s : gardez cette page ouverte.</p>
+            <p>{t("echec")}</p>
             <span className="note__cmd">
               <button type="button" className="btn btn--petit" onClick={reessayer}>
-                Réessayer maintenant
+                {t("reessayer")}
               </button>
             </span>
           </div>
@@ -837,32 +854,32 @@ export function PageScene({
           {e.etat === "enregistre" ? (
             <p className="sauv" role="status">
               <Icone nom="coche" />
-              Enregistré
+              {t("enregistre")}
             </p>
           ) : (
             <p className={`sauv ${e.etat === "echec" ? "sauv--echec" : "sauv--attente"}`} role="status">
-              Pas encore enregistré
+              {t("pasEncore")}
             </p>
           )}
           {aCote ? (
             <span className="a-cote__annuler">
               <button type="button" className="btn btn--petit" disabled={!peutAnnuler} onClick={annuler}>
                 <Icone nom="refaire" />
-                Annuler
+                {ts("annuler")}
               </button>
               {confirmeTout ? (
-                <span className="a-cote__confirme" role="group" aria-label="Tout annuler">
-                  <span>Revenir au texte de l’ouverture ?</span>
+                <span className="a-cote__confirme" role="group" aria-label={t("toutAnnuler")}>
+                  <span>{t("revenir")}</span>
                   <button type="button" className="btn btn--petit" disabled={geste} onClick={() => void toutAnnuler()}>
-                    Tout annuler
+                    {t("toutAnnuler")}
                   </button>
                   <button type="button" className="lien" onClick={() => setConfirmeTout(false)}>
-                    Garder
+                    {t("garder")}
                   </button>
                 </span>
               ) : (
                 <button type="button" className="lien" disabled={!modifiee} onClick={() => setConfirmeTout(true)}>
-                  Tout annuler
+                  {t("toutAnnuler")}
                 </button>
               )}
             </span>
@@ -882,9 +899,9 @@ export function PageScene({
       echec={sauvegarde === "echec"}
       ailleurs={
         remiseMontree
-          ? { phrase: `Vous lisez le texte ${nomDeRemise(remiseMontree, remises).toLowerCase()}.` }
+          ? { phrase: t("lisez.remise", { quand: quandDeRemise(remiseMontree, remises, langue) }) }
           : montree
-            ? { phrase: `Vous lisez ${nom(montree).enPhrase}, ${nom(montree).sous}.` }
+            ? { phrase: t(`lisez.${nom(montree).auteur}`, nom(montree).v) }
             : null
       }
       rappel={rappel}
@@ -899,11 +916,11 @@ export function PageScene({
         decidee && projet.deClasse ? (
           suivante ? (
             <Link className="btn btn--large decision__suite" href={`/projet/${projet.id}/scene/${suivante.scene.id}${venuDuSuivi ? `?de=suivi${suivi ? `&suivi=${encodeURIComponent(suivi)}` : ""}` : ""}`}>
-              Suivante à valider : {referenceScene(suivante.scene.reference)}
+              {t("suivante", { ref: referenceScene(suivante.scene.reference) })}
               <Icone nom="fleche" />
             </Link>
           ) : (
-            <p className="decision__aide">Plus de scène à valider{venuDuSuivi ? " dans cette liste" : ""}.</p>
+            <p className="decision__aide">{venuDuSuivi ? t("plusAValiderListe") : t("plusAValider")}</p>
           )
         ) : null
       }
@@ -924,7 +941,7 @@ export function PageScene({
             setFait(null);
             setVersions(false);
             aCote?.onModifie();
-            dire({ texte: "Ce texte est maintenant le texte de la scène. Celui qu’il remplace est dans les versions précédentes." });
+            dire({ texte: t("versionRemise") });
           }}
         />
       ) : null}
@@ -947,7 +964,7 @@ export function PageScene({
             onFermer={() => setNumero(false)}
             onFixe={(n) => {
               setNumero(false);
-              dire({ texte: `${ref} garde le n° ${n}.` });
+              dire({ texte: t("numeroGarde", { ref, numero: String(n) }) });
             }}
           />
         </div>
@@ -962,20 +979,18 @@ export function PageScene({
       <div className="a-cote sur-chapitre" style={varsCouleur(chapitre.couleur)}>
         <header className="a-cote__tete">
           <span className="fiche__ref">{ref}</span>
-          <h2 className="a-cote__titre">{titre.trim() || "Sans titre"}</h2>
+          <h2 className="a-cote__titre">{titre.trim() || t("sansTitre")}</h2>
           <EtatScene etat={etatScene} vide={vide} sorte={sorte} nom={ref} onChoisir={(e) => void choisirEtat(e, "tampon")} />
           {menu}
           <button type="button" className="btn btn--petit a-cote__fermer" onClick={aCote.onFermer}>
             <Icone nom="fermer" />
-            Fermer
+            {ts("fermer")}
           </button>
         </header>
         <p className="a-cote__sous">
           <span className="a-cote__chapitre">{chapitre.titre}</span>
-          {scene.horsLivre ? <span className="repere">hors du livre</span> : null}
-          <span>
-            Consigne, remises et relecture : <Link href={`/projet/${projet.id}/scene/${scene.id}?de=livre`}>page de la scène</Link>
-          </span>
+          {scene.horsLivre ? <span className="repere">{t("horsDuLivre")}</span> : null}
+          <span>{t.rich("pageDeLaScene", { lien: (m) => <Link href={`/projet/${projet.id}/scene/${scene.id}?de=livre`}>{m}</Link> })}</span>
         </p>
         {aCote.dessus}
         {rappel || reprise || suspendue ? decision : null}
@@ -988,16 +1003,16 @@ export function PageScene({
 
   return (
     <div className="sur-chapitre" style={varsCouleur(chapitre.couleur)}>
-      <nav className="fil" aria-label="Fil d’Ariane">
+      <nav className="fil" aria-label={t("fil")}>
         <Link href={retour}>
           <Icone nom="fleche-g" />
           {lecture
-            ? "Retour à la lecture d’essai"
+            ? t("retourLecture")
             : venuDuLivre
-              ? "Retour au Livre"
+              ? t("retourLivre")
               : venuDuSuivi
-                ? /(^|&)livre=finir(&|$)/.test(suivi) ? "Retour aux scènes à finir" : "Retour au Suivi"
-                : `Retour à ${chapitre.titre}`}
+                ? /(^|&)livre=finir(&|$)/.test(suivi) ? t("retourFinir") : t("retourSuivi")
+                : t("retourChapitre", { titre: chapitre.titre })}
         </Link>
       </nav>
 
@@ -1005,10 +1020,10 @@ export function PageScene({
         <span className="fiche__ref">{ref}</span>
         <h1>
           <label className="vh" htmlFor="scene-titre">
-            Titre de la scène
+            {t("titre")}
           </label>
           {/* Le champ prend la largeur de son titre : le ✦ se pose juste après (F05) */}
-          <span className={styles.champTitre} data-valeur={titre || "Titre de la scène"}>
+          <span className={styles.champTitre} data-valeur={titre || t("titre")}>
             <input
               id="scene-titre"
               className={styles.titre}
@@ -1017,7 +1032,7 @@ export function PageScene({
               size={1}
               value={titre}
               maxLength={120}
-              placeholder="Titre de la scène"
+              placeholder={t("titre")}
               onChange={(e) => {
                 setTitre(e.target.value);
                 enregistrer({ titre: e.target.value });
@@ -1039,29 +1054,29 @@ export function PageScene({
         {depart?.id === scene.id ? (
           <span className="repere repere--depart">
             <Icone nom="drapeau" />
-            Départ du livre
+            {t("depart")}
           </span>
         ) : null}
         {scene.fin ? (
           <span className="repere repere--fin">
             <Icone nom="fin" />
-            Fin de l’histoire
+            {t("fin")}
           </span>
         ) : null}
-        {scene.horsLivre ? <span className="repere">hors du livre</span> : null}
+        {scene.horsLivre ? <span className="repere">{t("horsDuLivre")}</span> : null}
         {projet.aChoix && scene.numeroFixe ? (
           <span className="repere">
             <Icone nom="cadenas" />
-            n° {scene.numeroFixe} fixé
+            {t("numeroFixe", { numero: String(scene.numeroFixe) })}
           </span>
         ) : null}
         <span className={styles.etat} role="status">
-          {etat === "attente" ? "Enregistrement…" : etat === "enregistre" ? "Enregistré" : etat === "erreur" ? "Cela n’a pas pu être enregistré." : ""}
+          {etat === "attente" ? t("enregistrement") : etat === "enregistre" ? t("enregistre") : etat === "erreur" ? t("pasPuEnregistrer") : ""}
         </span>
       </div>
 
       <div className={`${styles.colonnes}${corrige && correction.large ? ` ${styles.large}` : ""}`}>
-        <section className={styles.texte} aria-label="Texte de la scène">
+        <section className={styles.texte} aria-label={t("texteDeLaScene")}>
           {notes}
           {aide?.note ?? null}
           {copieEl}
@@ -1075,7 +1090,7 @@ export function PageScene({
                 onFermer={() => setNumero(false)}
                 onFixe={(n) => {
                   setNumero(false);
-                  dire({ texte: `${ref} garde le n° ${n}.` });
+                  dire({ texte: t("numeroGarde", { ref, numero: String(n) }) });
                 }}
               />
             ) : null}
@@ -1092,11 +1107,11 @@ export function PageScene({
                 echec={sauvegarde === "echec"}
                 ailleurs={
                   aide?.autre
-                    ? { correction: true, phrase: corrige ? "Gardez ou laissez la correction proposée : l’état se choisira ensuite." : "Gardez ou laissez le texte proposé : l’état se choisira ensuite." }
+                    ? { correction: true, phrase: corrige ? t("lisez.correction") : t("lisez.ecriture") }
                     : remiseMontree
-                    ? { phrase: `Vous lisez le texte ${nomDeRemise(remiseMontree, remises).toLowerCase()}.` }
+                    ? { phrase: t("lisez.remise", { quand: quandDeRemise(remiseMontree, remises, langue) }) }
                     : montree
-                      ? { phrase: `Vous lisez ${nom(montree).enPhrase}, ${nom(montree).sous}.` }
+                      ? { phrase: t(`lisez.${nom(montree).auteur}`, nom(montree).v) }
                       : null
                 }
                 rappel={rappel}
@@ -1112,11 +1127,11 @@ export function PageScene({
                   decidee && projet.deClasse ? (
                     suivante ? (
                       <Link className="btn btn--large decision__suite" href={`/projet/${projet.id}/scene/${suivante.scene.id}${venuDuSuivi ? `?de=suivi${suivi ? `&suivi=${encodeURIComponent(suivi)}` : ""}` : ""}`}>
-                        Suivante à valider : {referenceScene(suivante.scene.reference)}
+                        {t("suivante", { ref: referenceScene(suivante.scene.reference) })}
                         <Icone nom="fleche" />
                       </Link>
                     ) : (
-                      <p className="decision__aide">Plus de scène à valider{venuDuSuivi ? " dans cette liste" : ""}.</p>
+                      <p className="decision__aide">{venuDuSuivi ? t("plusAValiderListe") : t("plusAValider")}</p>
                     )
                   ) : null
                 }
@@ -1126,12 +1141,12 @@ export function PageScene({
               <summary>
                 <header>
                   <h2 id="scene-consigne-t">
-                    Consigne <span className="facultatif">facultative</span>
+                    {t("consigne")} <span className="facultatif">{t("facultative")}</span>
                   </h2>
-                  {!consigneOuverte && !consigne.trim() ? <span className="fiche-tete__fin">sans consigne</span> : null}
+                  {!consigneOuverte && !consigne.trim() ? <span className="fiche-tete__fin">{t("sansConsigne")}</span> : null}
                   {/* La consigne repliée pendant la relecture : ce que l'élève a coché se lit d'un coup d'œil (F07.2) */}
                   {!consigneOuverte && projet.deClasse && qui && verification.length ? (
-                    <span className="fiche-tete__coches">{decompteDesCoches(verification, scene.cochees ?? [])}</span>
+                    <span className="fiche-tete__coches">{tc("verification.decompte", { coches: cocheesValides(verification, scene.cochees ?? []).length, total: verification.length })}</span>
                   ) : null}
                 </header>
               </summary>
@@ -1139,12 +1154,12 @@ export function PageScene({
                 {/* Toute la consigne se lit sans faire défiler le champ */}
                 <ChampQuiGrandit
                   id="scene-consigne"
-                  aria-label="Consigne"
+                  aria-label={t("consigne")}
                   className="pchamp"
                   rows={4}
                   maxLength={4000}
                   value={consigne}
-                  placeholder={consigneIa.bouton ? "Ce que la scène doit raconter, même en quelques mots." : "Ce que la scène doit raconter."}
+                  placeholder={consigneIa.bouton ? t("consigneExempleIa") : t("consigneExemple")}
                   onChange={(e) => {
                     setConsigne(e.target.value);
                     enregistrer({ consigne: e.target.value });
@@ -1166,9 +1181,7 @@ export function PageScene({
                   />
                 ) : null}
                 <p className={styles.aide}>
-                  {projet.deClasse
-                    ? "Les élèves du chapitre la lisent dans la scène."
-                    : "Un rappel de ce que la scène doit raconter."}
+                  {projet.deClasse ? t("consigneClasse") : t("consignePersonnel")}
                 </p>
               </div>
             </details>
@@ -1207,7 +1220,7 @@ export function PageScene({
             setOnglet("scene");
             setFait(null);
             setVersions(false);
-            dire({ texte: "Ce texte est maintenant le texte de la scène. Celui qu’il remplace est dans les versions précédentes." });
+            dire({ texte: t("versionRemise") });
           }}
         />
       ) : null}

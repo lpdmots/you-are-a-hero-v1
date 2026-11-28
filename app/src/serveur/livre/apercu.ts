@@ -14,8 +14,10 @@ import { cheminDeLApercu, etatEnMots, SEAU } from "./pdf";
 
 export type Apercu = {
   empreinte: string;
-  /** « état du 15 octobre, 10 h 02 » */
+  /** « état du 15 octobre, 10 h 02 », en français */
   etat: string;
+  /** L'heure de l'état composé, que l'écran dit dans sa langue ; absente d'un aperçu gardé d'avant les langues (F16) */
+  etatDu?: string;
   /** L'adresse signée du PDF de l'aperçu, valable dix minutes */
   adresse: string;
   /** Pages du livre ; celles d'avant (récapitulatif) ne s'affichent pas */
@@ -61,7 +63,7 @@ export async function apercuDuLivre(e: Enseignant, projetId: string): Promise<Ap
     const c = await composerLInstantane(instantane, true, true);
     garde = {
       version: VERSION_DE_LA_MESURE,
-      etat: etatEnMots(instantane.etatDu), pages: c.rapport.pages, horsPagination: c.rapport.horsPagination, carte: c.rapport.carte, pageDe: c.rapport.pageDe,
+      etat: etatEnMots(instantane.etatDu), etatDu: instantane.etatDu, pages: c.rapport.pages, horsPagination: c.rapport.horsPagination, carte: c.rapport.carte, pageDe: c.rapport.pageDe,
       numeros: Object.fromEntries(instantane.livre.passages.map((p) => [p.sceneId, p.numero])), passages: instantane.livre.passages.length,
       debordements: c.rapport.debordements.map((d) => ({ page: d.page, sceneId: d.scene })),
       premierePageDuRecit: c.rapport.premierePageDuRecit,

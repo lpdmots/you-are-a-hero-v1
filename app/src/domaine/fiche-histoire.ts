@@ -56,20 +56,47 @@ export type ProjetDeLaFiche = { titre: string; organisation: Organisation; recit
 const plein = (t: string | null | undefined): string => (t ?? "").replace(/\r\n/g, "\n").trim();
 
 /**
+ * Un texte de `preparation.fiche.rubriques` dans la langue de l'adulte (F16, lot 2), que le serveur passe :
+ * le domaine reste sans catalogue ; sans lui, le français d'origine. En méthode, pour qu'un `t` de next-intl
+ * s'y passe tel quel.
+ */
+export type TraduireFiche = { traduire(cle: string, valeurs?: Record<string, string | number>): string }["traduire"];
+
+/** Les titres et les phrases de la fiche en français, la langue source. */
+const FRANCAIS: Record<string, string> = {
+  univers: "L’univers",
+  enjeu: "L’enjeu",
+  leHeros: "Le héros",
+  lesHeros: "Les héros",
+  personnages: "Les personnages",
+  autres: "Les autres personnages",
+  parties: "Les parties de l’aventure",
+  objets: "Les objets",
+  ecritureClasse: "Notre façon d’écrire",
+  ecritureSeul: "Ma façon d’écrire",
+  feuille: "La feuille d’aventure",
+  unDe: "Un dé",
+  deuxDes: "Deux dés",
+  videClasse: "Cette fiche se remplit avec ce que la classe retient dans la Préparation.",
+  videSeul: "Cette fiche se remplit avec ce que vous retenez dans la Préparation.",
+};
+const enFrancais: TraduireFiche = (cle, valeurs) => (cle === "compteur" ? `${valeurs?.nom} : ${valeurs?.depart} au départ` : FRANCAIS[cle]);
+
+/**
  * Ce que la feuille d'aventure demande au lecteur, en lignes : « Volonté : 5 au départ »,
  * « Inventaire », « Deux dés ». Seulement si elle est imprimée dans le livre (F04.2).
  */
-export function lignesDeLaFeuille(feuille: Feuille): string[] {
+export function lignesDeLaFeuille(feuille: Feuille, t: TraduireFiche = enFrancais): string[] {
   if (!feuille.on) return [];
   const lignes = feuille.sections.flatMap((s): string[] => {
     if (s.type === "compteurs") {
-      const compteurs = s.compteurs.filter((c) => c.nom.trim()).map((c) => `${c.nom.trim()} : ${c.depart} au départ`);
+      const compteurs = s.compteurs.filter((c) => c.nom.trim()).map((c) => t("compteur", { nom: c.nom.trim(), depart: String(c.depart) }));
       return s.titre.trim() && compteurs.length ? [`${s.titre.trim()} — ${compteurs.join(" · ")}`] : compteurs;
     }
     return s.titre.trim() ? [s.titre.trim()] : [];
   });
-  if (feuille.des === 1) lignes.push("Un dé");
-  if (feuille.des === 2) lignes.push("Deux dés");
+  if (feuille.des === 1) lignes.push(t("unDe"));
+  if (feuille.des === 2) lignes.push(t("deuxDes"));
   return lignes;
 }
 
@@ -80,6 +107,8 @@ export function lignesDeLaFeuille(feuille: Feuille): string[] {
 export function composerLaFiche(
   projet: ProjetDeLaFiche, p: Preparation,
   parties: readonly (Pick<Partie, "id" | "titre" | "description"> & Partial<Pick<Partie, "imageId" | "visuelChoisi" | "visuelDefaut">>)[] = [],
+  /** Les titres dans la langue de l'adulte (F16, lot 2) ; le contenu écrit ne se traduit pas */
+  t: TraduireFiche = enFrancais,
 ): FicheDeLHistoire {
   const deClasse = projet.organisation === "classe";
   const r: RubriqueDeFiche[] = [];
@@ -92,15 +121,15 @@ export function composerLaFiche(
   // Une carte de héros encore vide (« Le héros », sans texte ni portrait) n'apprend rien à l'élève
   const parle = (c: PersonnageDeFiche) => c.description !== "" || c.portraitId !== null || c.autresNoms.length > 0 || c.nom !== HEROS_SANS_NOM;
 
-  texte("univers", "L’univers", p.univers);
-  texte("enjeu", "L’enjeu", p.enjeu);
+  texte("univers", t("univers"), p.univers);
+  texte("enjeu", t("enjeu"), p.enjeu);
 
   const heros = p.personnagesDeLHistoire.filter((c) => c.heros).map(versFiche).filter(parle);
-  if (heros.length) r.push({ sorte: "heros", titre: heros.length > 1 ? "Les héros" : "Le héros", personnages: heros });
-  else if (plein(p.personnages)) r.push({ sorte: "personnages", titre: "Les personnages", texte: plein(p.personnages) });
+  if (heros.length) r.push({ sorte: "heros", titre: heros.length > 1 ? t("lesHeros") : t("leHeros"), personnages: heros });
+  else if (plein(p.personnages)) r.push({ sorte: "personnages", titre: t("personnages"), texte: plein(p.personnages) });
 
   const autres = p.personnagesDeLHistoire.filter((c) => !c.heros).map(versFiche).filter((c) => c.nom !== "");
-  if (autres.length) r.push({ sorte: "autres", titre: "Les autres personnages", personnages: autres });
+  if (autres.length) r.push({ sorte: "autres", titre: t("autres"), personnages: autres });
 
   // Toutes les parties, dans l'ordre du livre, avec leur image ; sans leurs chapitres (porteur, 19 novembre 2026)
   const lesParties = parties.filter((x) => x.titre.trim()).map((x): PartieDeFiche => ({
@@ -109,15 +138,15 @@ export function composerLaFiche(
       ? { imageId: x.imageId ?? null, visuelChoisi: x.visuelChoisi ?? null, visuelDefaut: x.visuelDefaut ?? null }
       : undefined,
   }));
-  if (lesParties.length) r.push({ sorte: "parties", titre: "Les parties de l’aventure", parties: lesParties });
+  if (lesParties.length) r.push({ sorte: "parties", titre: t("parties"), parties: lesParties });
 
   const objets = p.objets.filter((o) => o.nom.trim()).map((o) => ({ id: o.id, nom: o.nom.trim(), description: plein(o.description), imageId: o.imageId ?? null }));
-  if (objets.length) r.push({ sorte: "objets", titre: "Les objets", objets });
+  if (objets.length) r.push({ sorte: "objets", titre: t("objets"), objets });
 
-  texte("ecriture", deClasse ? "Notre façon d’écrire" : "Ma façon d’écrire", projet.consigneEcriture);
+  texte("ecriture", deClasse ? t("ecritureClasse") : t("ecritureSeul"), projet.consigneEcriture);
   if (projet.recit === "choix") {
-    const feuille = lignesDeLaFeuille(p.feuille);
-    if (feuille.length) r.push({ sorte: "feuille", titre: "La feuille d’aventure", lignes: feuille });
+    const feuille = lignesDeLaFeuille(p.feuille, t);
+    if (feuille.length) r.push({ sorte: "feuille", titre: t("feuille"), lignes: feuille });
   }
 
   return {
@@ -126,8 +155,8 @@ export function composerLaFiche(
     vide: r.length
       ? null
       : deClasse
-        ? "Cette fiche se remplit avec ce que la classe retient dans la Préparation."
-        : "Cette fiche se remplit avec ce que vous retenez dans la Préparation.",
+        ? t("videClasse")
+        : t("videSeul"),
   };
 }
 

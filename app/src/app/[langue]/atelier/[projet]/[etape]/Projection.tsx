@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { EtapeHistoire, type ProjetDuCarnet } from "@/app/[langue]/(adulte)/projet/[id]/_preparation/Etape";
 import { Icone } from "@/composants/Icone";
-import { etapeFaite, NOM_RUBRIQUE, RUBRIQUES, type Preparation, type Rubrique } from "@/domaine/preparation";
+import { etapeFaite, RUBRIQUES, type Preparation, type Rubrique } from "@/domaine/preparation";
 import type { Plan } from "@/domaine/recit";
 import styles from "@/app/[langue]/(adulte)/projet/[id]/_preparation/preparation.module.css";
 
@@ -17,6 +18,9 @@ import styles from "@/app/[langue]/(adulte)/projet/[id]/_preparation/preparation
 export function Projection({
   projet, etape, onglet, preparation, plan,
 }: { projet: ProjetDuCarnet; etape: Rubrique; onglet: string | null; preparation: Preparation; plan: Plan }) {
+  const t = useTranslations("preparation.projection");
+  const tp = useTranslations("preparation.page");
+  const te = useTranslations("preparation.etapes");
   const rang = RUBRIQUES.indexOf(etape);
   const suivante = RUBRIQUES[rang + 1];
   // Plein écran : demandé par « Projeter » ; ici, si l'on est arrivé autrement, un bouton le propose
@@ -44,7 +48,7 @@ export function Projection({
     <div className={styles.projection}>
       <header className={styles.projection__barre}>
         <p className={styles.projection__titre}>{projet.titre}</p>
-        <nav className={`temps ${styles.ligne}`} aria-label="Étapes de la préparation">
+        <nav className={`temps ${styles.ligne}`} aria-label={tp("etapesDeLaPreparation")}>
           <ol>
             {RUBRIQUES.map((x, i) => {
               const faite = etapeFaite(x, preparation, plan.parties.length);
@@ -52,8 +56,8 @@ export function Projection({
                 <li key={x} className="temps__etape">
                   <Link href={`/atelier/${projet.id}/${x}`} className={`temps__lien${x === etape ? " est-en-cours" : ""}`} aria-current={x === etape ? "step" : undefined}>
                     <span className={`temps__num${faite ? " temps__num--faite" : ""}`}>{faite ? <Icone nom="coche" /> : i + 1}</span>
-                    <span className="temps__nom">{NOM_RUBRIQUE[x]}</span>
-                    <span className="vh">{faite ? " — fait" : ""}</span>
+                    <span className="temps__nom">{te(x)}</span>
+                    <span className="vh">{faite ? tp("fait") : ""}</span>
                   </Link>
                 </li>
               );
@@ -63,12 +67,12 @@ export function Projection({
         {pleinEcran ? null : (
           <button type="button" className="btn" onClick={() => void document.documentElement.requestFullscreen?.().catch(() => undefined)}>
             <Icone nom="oeil" />
-            Plein écran
+            {t("pleinEcran")}
           </button>
         )}
         <Link className="btn" href={retour} onClick={quitter}>
           <Icone nom="fermer" />
-          Quitter la projection
+          {t("quitter")}
         </Link>
       </header>
       <main className={styles.page}>
@@ -86,12 +90,12 @@ export function Projection({
           <span />
           {suivante ? (
             <Link className="btn btn--primaire btn--grand" href={`/atelier/${projet.id}/${suivante}`}>
-              Étape suivante : {NOM_RUBRIQUE[suivante]}
+              {tp("suivante", { nom: te(suivante) })}
               <Icone nom="fleche" />
             </Link>
           ) : (
             <Link className="btn btn--primaire btn--grand" href={`/projet/${projet.id}/preparation?etape=etapes`} onClick={quitter}>
-              Quitter la projection
+              {t("quitter")}
               <Icone nom="fleche" />
             </Link>
           )}

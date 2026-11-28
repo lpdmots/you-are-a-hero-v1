@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Bulle } from "@/composants/Bulle";
 import { SigneEncouragement } from "@/composants/Encouragements";
@@ -10,24 +11,23 @@ import { Icone } from "@/composants/Icone";
 import { Menu } from "@/composants/Menu";
 import { TamponScene } from "@/composants/TamponScene";
 import { nomPourEleves } from "@/domaine/eleves";
-import { CATEGORIES, NOM_CATEGORIE, totauxParEleve, type Encouragement } from "@/domaine/encouragements";
-import { NOM_TAMPON, SIGNE_TAMPON, type Tampon } from "@/domaine/etats";
-import { couleurDeChapitre, motSansEleve, referenceScene, type Chapitre, type ElevePlan, type Plan, type Scene } from "@/domaine/recit";
+import { CATEGORIES, totauxParEleve, type Encouragement } from "@/domaine/encouragements";
+import { SIGNE_TAMPON } from "@/domaine/etats";
+import { couleurDeChapitre, referenceScene, type Chapitre, type ElevePlan, type Plan, type Scene } from "@/domaine/recit";
 import {
   adresseDesFiltres, bilanDesEleves, compterEtats, filtrer, filtrerHorsEtat, grouper, lignesDuPlan, SANS_FILTRE, TAMPONS_DU_SUIVI, TAMPONS_PERSONNELS,
   type FiltresSuivi,
 } from "@/domaine/suivi";
-import { de, pluriel } from "@/domaine/texte";
+import { de } from "@/domaine/texte";
 import type { RappelTextes as Rappel } from "@/serveur/copie";
 import { RappelTextes } from "../_commun/RappelTextes";
-import { AideSuivi, LegendeDesEtats, QUI_S_EN_OCCUPE } from "./AideSuivi";
+import { AideSuivi, LegendeDesEtats } from "./AideSuivi";
 import { ClassementDuSuivi } from "./ClassementSuivi";
 
 const vars = (rang: number): CSSProperties => {
   const c = couleurDeChapitre(rang);
   return { "--dos": c.dos, "--bandeau": c.bandeau, "--teinte": c.teinte } as CSSProperties;
 };
-const MINI: Record<Tampon, string> = { valider: "à valider", reprendre: "à reprendre", cours: "en cours", vide: "texte vide", valide: "validé", prete: "prête" };
 
 /**
  * Suivi d'un projet (F06.5 ; docs/design.md, « Suivi repris après critique ») : où en est
@@ -54,6 +54,8 @@ export function Suivi({
   /** Revenu d'une scène par « Retour au Suivi » : la liste retrouve l'endroit quitté (F06-AC54) */
   revenu: boolean;
 }) {
+  const t = useTranslations("suivi");
+  const tm = useTranslations("metier");
   const [filtres, setFiltres] = useState(recus);
   const [vue, setVue] = useState<"scenes" | "eleves">(projet.deClasse ? vueRecue : "scenes");
   const [aide, setAide] = useState(!aideMasquee && !aideVue && !direct && !revenu);
@@ -130,19 +132,19 @@ export function Suivi({
   const eleve = eleves.find((e) => e.id === filtres.eleve) ?? null;
   const nom = (e: ElevePlan) => nomPourEleves(e, eleves);
   const sesChapitres = eleve ? chapitres.filter((c) => c.attributions.some((a) => a.eleveId === eleve.id)) : [];
-  const toutSonChapitre = sesChapitres.length > 1 ? "Tous ses chapitres" : "Tout son chapitre";
+  const toutSonChapitre = sesChapitres.length > 1 ? t("tousSesChapitres") : t("toutSonChapitre");
   const sansChapitre = projet.deClasse && chapitres.length > 0 ? eleves.filter((e) => !chapitres.some((c) => c.attributions.some((a) => a.eleveId === e.id))).length : 0;
 
   const lienScene = (s: Scene) => `/projet/${projet.id}/scene/${s.id}?de=suivi${adresse ? `&suivi=${encodeURIComponent(adresse)}` : ""}`;
   const quitter = () => window.sessionStorage.setItem(`suivi:${projet.id}`, String(window.scrollY));
 
   const qui = (s: Scene, c: Chapitre): ReactNode => {
-    if (s.priseParEnseignant) return <span className="suivi-qui">Vous</span>;
+    if (s.priseParEnseignant) return <span className="suivi-qui">{t("vous")}</span>;
     if (s.ancien) {
       return (
         <span className="suivi-qui">
           <Gommette prenom={s.ancien.prenom} couleur={s.ancien.couleur} taille="s" />
-          {s.ancien.prenom} s’en occupait
+          {t("sEnOccupait", { eleve: s.ancien.prenom })}
         </span>
       );
     }
@@ -153,7 +155,7 @@ export function Suivi({
         {nom(e)}
       </span>
     ) : (
-      <span className="suivi-qui suivi-qui--libre">{motSansEleve(c)}</span>
+      <span className="suivi-qui suivi-qui--libre">{c.attributions.length ? t("pasEncorePrise") : t("aucunEleve")}</span>
     );
   };
 
@@ -161,15 +163,15 @@ export function Suivi({
   const aucune = (): ReactNode => {
     const tout = (
       <button type="button" className="lien" onClick={() => montrer(SANS_FILTRE, "scenes")}>
-        Tout afficher
+        {t("toutAfficher")}
       </button>
     );
     if (eleve && sesChapitres.length === 0) {
       return (
         <p className="suivi-aucun">
-          {nom(eleve)} n’a aucun chapitre. Le travail sur papier reste possible.{" "}
+          {t("sansChapitreDe", { eleve: nom(eleve) })}{" "}
           <Link className="lien" href={`/projet/${projet.id}/plan`}>
-            Attribuer un chapitre
+            {t("attribuer")}
           </Link>{" "}
           · {tout}
         </p>
@@ -177,15 +179,15 @@ export function Suivi({
     }
     const actifs = [
       filtres.chapitre ? chapitres.find((c) => c.id === filtres.chapitre)?.titre : null,
-      filtres.eleve === "moi" ? "vos scènes" : eleve ? (filtres.mode === "occupe" ? nom(eleve) : `tout le chapitre ${de(nom(eleve))}`) : null,
-      filtres.etat !== "tous" ? NOM_TAMPON[filtres.etat] : null,
+      filtres.eleve === "moi" ? t("vosScenes") : eleve ? (filtres.mode === "occupe" ? nom(eleve) : t("toutLeChapitreDe", { eleve: nom(eleve), deEleve: de(nom(eleve)) })) : null,
+      filtres.etat !== "tous" ? tm(`etats.${filtres.etat}`) : null,
     ].filter(Boolean);
     return (
       <p className="suivi-aucun">
-        {toutes.length === 0 ? "Ce projet n’a pas encore de scène." : `Aucune scène${actifs.length ? ` pour : ${actifs.join(" · ")}` : ""}.`}{" "}
+        {toutes.length === 0 ? t("sansScene") : actifs.length ? t("aucuneScenePour", { filtres: actifs.join(" · ") }) : t("aucuneScene")}{" "}
         {toutes.length === 0 ? (
           <Link className="btn btn--primaire btn--petit" href={`/projet/${projet.id}/plan`}>
-            Ouvrir « Parties et chapitres »
+            {t("ouvrirPlan", { onglet: tm("onglets.plan") })}
           </Link>
         ) : (
           tout
@@ -200,10 +202,10 @@ export function Suivi({
     <Menu
       agauche
       className="suivi-filtre"
-      libelle={`Chapitre : ${chapitreChoisi?.titre ?? "Tous les chapitres"}. Changer`}
+      libelle={t("filtres.chapitre", { nom: chapitreChoisi?.titre ?? t("filtres.tousLesChapitres") })}
       bouton={
         <>
-          <span className="suivi-filtre__valeur">{chapitreChoisi?.titre ?? "Tous les chapitres"}</span>
+          <span className="suivi-filtre__valeur">{chapitreChoisi?.titre ?? t("filtres.tousLesChapitres")}</span>
           <Icone nom="chevron-bas" />
         </>
       }
@@ -211,7 +213,7 @@ export function Suivi({
       {(fermer) => (
         <>
           <button type="button" className="suivi-filtre__choix" aria-pressed={!filtres.chapitre} onClick={() => { fermer(); montrer({ ...filtres, chapitre: null }); }}>
-            <span>Tous les chapitres</span>
+            <span>{t("filtres.tousLesChapitres")}</span>
             {coche(!filtres.chapitre)}
           </button>
           {plan.parties.map((p) => {
@@ -238,11 +240,11 @@ export function Suivi({
     <Menu
       agauche
       className="suivi-filtre suivi-filtre--eleves"
-      libelle={`Élève : ${eleve ? nom(eleve) : filtres.eleve === "moi" ? "Moi" : "Tous les élèves"}. Changer`}
+      libelle={t("filtres.eleve", { eleve: eleve ? nom(eleve) : filtres.eleve === "moi" ? t("filtres.moi") : t("filtres.tousLesEleves") })}
       bouton={
         <>
           {eleve ? <Gommette prenom={eleve.prenom} couleur={eleve.couleur} taille="s" /> : null}
-          <span className="suivi-filtre__valeur">{eleve ? nom(eleve) : filtres.eleve === "moi" ? "Moi" : "Tous les élèves"}</span>
+          <span className="suivi-filtre__valeur">{eleve ? nom(eleve) : filtres.eleve === "moi" ? t("filtres.moi") : t("filtres.tousLesEleves")}</span>
           <Icone nom="chevron-bas" />
         </>
       }
@@ -250,7 +252,7 @@ export function Suivi({
       {(fermer) => (
         <>
           <button type="button" className="suivi-filtre__choix" aria-pressed={!filtres.eleve} onClick={() => { fermer(); choisirEleve(null); }}>
-            <span>Tous les élèves</span>
+            <span>{t("filtres.tousLesEleves")}</span>
             {coche(!filtres.eleve)}
           </button>
           <hr />
@@ -265,7 +267,7 @@ export function Suivi({
           <hr />
           {/* « Moi », après les élèves, comme dans le menu « qui s'en occupe » (F06-AC93) */}
           <button type="button" className="suivi-filtre__choix" aria-pressed={filtres.eleve === "moi"} onClick={() => { fermer(); choisirEleve("moi"); }}>
-            <span>Moi</span>
+            <span>{t("filtres.moi")}</span>
             {coche(filtres.eleve === "moi")}
           </button>
         </>
@@ -279,29 +281,29 @@ export function Suivi({
       {filtres.aFinir || toutes.length === 0 ? null : (
         <div className="suivi-etats">
         <span className="suivi-etats__lib" aria-hidden="true">
-          État
+          {t("filtres.etat")}
         </span>
-        <div className="suivi-etats__tampons" role="group" aria-label="Filtrer par état" ref={rangee}>
+        <div className="suivi-etats__tampons" role="group" aria-label={t("filtres.parEtat")} ref={rangee}>
           <button type="button" className="tampon tampon--filtre" data-e="tous" aria-pressed={filtres.etat === "tous"} onClick={() => montrer({ ...filtres, etat: "tous" })}>
-            Toutes <b>{horsEtat.length}</b>
+            {t("filtres.toutes")} <b>{horsEtat.length}</b>
           </button>
-          {tampons.map((t) => (
+          {tampons.map((e) => (
             <button
-              key={t}
+              key={e}
               type="button"
               className="tampon tampon--filtre"
-              data-e={t}
-              aria-pressed={filtres.etat === t}
+              data-e={e}
+              aria-pressed={filtres.etat === e}
               // Celui qui ne compte aucune scène est éteint, et garde sa place
-              disabled={comptes[t] === 0 && filtres.etat !== t}
-              onClick={() => montrer({ ...filtres, etat: t })}
+              disabled={comptes[e] === 0 && filtres.etat !== e}
+              onClick={() => montrer({ ...filtres, etat: e })}
             >
-              <Icone nom={SIGNE_TAMPON[t]} />
-              {NOM_TAMPON[t]} <b>{comptes[t]}</b>
+              <Icone nom={SIGNE_TAMPON[e]} />
+              {tm(`etats.${e}`)} <b>{comptes[e]}</b>
             </button>
           ))}
         </div>
-        <Bulle question="Que veulent dire ces états ?">
+        <Bulle question={t("filtres.etats")}>
           <LegendeDesEtats deClasse={projet.deClasse} />
         </Bulle>
       </div>
@@ -311,14 +313,14 @@ export function Suivi({
       ) : (
         <>
           <div className={`suivi-colonnes${projet.deClasse ? "" : " suivi-colonnes--seul"}`}>
-            <span aria-hidden="true">Réf.</span>
-            <span aria-hidden="true">Scène</span>
-            <span aria-hidden="true">État</span>
+            <span aria-hidden="true">{t("colonnes.reference")}</span>
+            <span aria-hidden="true">{t("colonnes.scene")}</span>
+            <span aria-hidden="true">{t("colonnes.etat")}</span>
             {projet.deClasse ? (
               <span>
-                <span aria-hidden="true">Qui s’en occupe</span>
-                <Bulle question="Que veut dire « Qui s’en occupe » ?">
-                  <span>{QUI_S_EN_OCCUPE}</span>
+                <span aria-hidden="true">{t("colonnes.qui")}</span>
+                <Bulle question={t("colonnes.quiQuestion")}>
+                  <span>{t("quiSEnOccupe")}</span>
                 </Bulle>
               </span>
             ) : null}
@@ -341,27 +343,27 @@ export function Suivi({
                       {projet.deClasse ? (
                         duChapitre.length ? (
                           // Côte à côte, comme dans le bandeau du chapitre : au-delà de cinq, huit au plus et leur nombre
-                          <span className="suivi-groupe__eleves" role="img" aria-label={`Élèves du chapitre : ${duChapitre.map(nom).join(", ")}`} title={duChapitre.map(nom).join(", ")}>
+                          <span className="suivi-groupe__eleves" role="img" aria-label={t("chapitre.eleves", { noms: duChapitre.map(nom).join(", ") })} title={duChapitre.map(nom).join(", ")}>
                             {duChapitre.slice(0, 8).map((e) => (
                               <Gommette key={e.id} prenom={e.prenom} couleur={e.couleur} taille="s" />
                             ))}
-                            {duChapitre.length > 5 ? <span className="suivi-groupe__nombre">{duChapitre.length} élèves</span> : null}
+                            {duChapitre.length > 5 ? <span className="suivi-groupe__nombre">{t("chapitre.nombre", { n: duChapitre.length })}</span> : null}
                           </span>
                         ) : (
-                          <span className="suivi-groupe__eleves">Chapitre non attribué</span>
+                          <span className="suivi-groupe__eleves">{t("chapitre.nonAttribue")}</span>
                         )
                       ) : null}
                       <span className="suivi-groupe__compte">
-                        {scenes.length} scène{pluriel(scenes.length)}
-                        {validees ? <span className="suivi-groupe__plus"> · {validees} validée{pluriel(validees)}</span> : null}
-                        {pretes ? <span className="suivi-groupe__plus"> · {pretes} prête{pluriel(pretes)}</span> : null}
+                        {t("chapitre.scenes", { n: scenes.length })}
+                        {validees ? <span className="suivi-groupe__plus"> · {t("chapitre.validees", { n: validees })}</span> : null}
+                        {pretes ? <span className="suivi-groupe__plus"> · {t("chapitre.pretes", { n: pretes })}</span> : null}
                         {aValider ? (
                           <>
                             {" "}
-                            · <b>{aValider} à valider</b>
+                            · <b>{t("chapitre.aValider", { n: aValider })}</b>
                           </>
                         ) : null}
-                        {aReprendre ? <span className="suivi-groupe__plus"> · {aReprendre} à reprendre</span> : null}
+                        {aReprendre ? <span className="suivi-groupe__plus"> · {t("chapitre.aReprendre", { n: aReprendre })}</span> : null}
                       </span>
                     </span>
                     <Icone nom="chevron-bas" className="suivi-groupe__chevron" />
@@ -376,11 +378,11 @@ export function Suivi({
                     </colgroup>
                     <thead>
                       <tr>
-                        <th scope="col">Réf.</th>
-                        <th scope="col">Scène</th>
-                        <th scope="col">État</th>
-                        {projet.deClasse ? <th scope="col">Qui s’en occupe</th> : null}
-                        <th scope="col">Action</th>
+                        <th scope="col">{t("colonnes.reference")}</th>
+                        <th scope="col">{t("colonnes.scene")}</th>
+                        <th scope="col">{t("colonnes.etat")}</th>
+                        {projet.deClasse ? <th scope="col">{t("colonnes.qui")}</th> : null}
+                        <th scope="col">{t("colonnes.action")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -393,17 +395,17 @@ export function Suivi({
                             <td className="table-suivi__titre">
                               {/* Le titre ouvre la scène, comme le bouton de sa ligne */}
                               <Link className="table-suivi__lien" href={lienScene(s)} tabIndex={-1} onClick={quitter}>
-                                {s.titre ?? <span className="sans-consigne sans-titre">sans titre</span>}
+                                {s.titre ?? <span className="sans-consigne sans-titre">{t("sansTitre")}</span>}
                               </Link>
-                              {!s.consigne.trim() && projet.deClasse ? <span className="sans-consigne">sans consigne</span> : null}
+                              {!s.consigne.trim() && projet.deClasse ? <span className="sans-consigne">{t("sansConsigne")}</span> : null}
                             </td>
                             <td>
                               <TamponScene etat={s.etat} vide={s.texteVide} />
                             </td>
                             {projet.deClasse ? <td>{qui(s, chapitre)}</td> : null}
                             <td>
-                              <Link className={`btn btn--petit ${relire ? "suivi-relire" : "suivi-ouvrir"}`} href={lienScene(s)} aria-label={`${relire ? "Relire" : "Ouvrir"} ${ref}`} onClick={quitter}>
-                                {relire ? "Relire" : "Ouvrir"}
+                              <Link className={`btn btn--petit ${relire ? "suivi-relire" : "suivi-ouvrir"}`} href={lienScene(s)} aria-label={t(relire ? "relireRef" : "ouvrirRef", { ref })} onClick={quitter}>
+                                {relire ? t("relire") : t("ouvrir")}
                               </Link>
                             </td>
                           </tr>
@@ -428,22 +430,22 @@ export function Suivi({
       <table className="table-suivi table-eleves">
         <thead>
           <tr>
-            <th scope="col">Élève</th>
-            <th scope="col">Chapitres</th>
-            <th scope="col">S’en occupe</th>
+            <th scope="col">{t("eleves.eleve")}</th>
+            <th scope="col">{t("eleves.chapitres")}</th>
+            <th scope="col">{t("eleves.sEnOccupe")}</th>
             <th scope="col">
-              Encouragements
+              {t("eleves.encouragements")}
               {encouragements ? (
                 <span className="enc-totaux enc-totaux--tete" aria-hidden="true">
                   {CATEGORIES.map((c) => (
-                    <span key={c} title={NOM_CATEGORIE[c]}>
+                    <span key={c} title={tm(`categories.${c}`)}>
                       <SigneEncouragement categorie={c} />
                     </span>
                   ))}
                 </span>
               ) : null}
             </th>
-            <th scope="col">À régler</th>
+            <th scope="col">{t("eleves.aRegler")}</th>
           </tr>
         </thead>
         <tbody>
@@ -465,8 +467,8 @@ export function Suivi({
                       type="button"
                       className="chap-puce"
                       style={vars(c.couleur)}
-                      title={`${c.titre} : voir les scènes ${b.chapitres.length > 1 ? "de ses chapitres" : "de son chapitre"}`}
-                      aria-label={`${c.titre} : voir les ${b.accessibles} scène${pluriel(b.accessibles)} ${b.chapitres.length > 1 ? "de ses chapitres" : "de son chapitre"}`}
+                      title={t(b.chapitres.length > 1 ? "eleves.voirSesChapitres" : "eleves.voirSonChapitre", { nom: c.titre })}
+                      aria-label={t(b.chapitres.length > 1 ? "eleves.voirSesChapitresN" : "eleves.voirSonChapitreN", { nom: c.titre, n: b.accessibles })}
                       onClick={() => montrer({ ...SANS_FILTRE, eleve: b.eleve.id, mode: "chapitre" }, "scenes")}
                     >
                       <span>{c.titre}</span>
@@ -474,28 +476,28 @@ export function Suivi({
                   ))
                 ) : (
                   <Link className="lien" href={`/projet/${projet.id}/plan`}>
-                    Attribuer un chapitre
+                    {t("attribuer")}
                   </Link>
                 )}
               </td>
-              <td data-lib="S’en occupe">
+              <td data-lib={t("eleves.sEnOccupe")}>
                 {b.occupe ? (
                   <button type="button" className="lien" onClick={() => montrer({ ...SANS_FILTRE, eleve: b.eleve.id, mode: "occupe" }, "scenes")}>
-                    {b.occupe} scène{pluriel(b.occupe)}
+                    {t("eleves.scenes", { n: b.occupe })}
                   </button>
                 ) : (
-                  <span className="suivi-qui--libre">Aucune</span>
+                  <span className="suivi-qui--libre">{t("eleves.aucune")}</span>
                 )}{" "}
-                {TAMPONS_DU_SUIVI.filter((t) => b.parEtat[t]).map((t) => (
+                {TAMPONS_DU_SUIVI.filter((e) => b.parEtat[e]).map((e) => (
                   // « à valider » en ambre, comme dans l'en-tête des chapitres : c'est ce qui vous attend
-                  <span key={t} className="mini-etat" data-e={t}>
-                    {b.parEtat[t]} {MINI[t]}
+                  <span key={e} className="mini-etat" data-e={e}>
+                    {t(`mini.${e}`, { n: b.parEtat[e] ?? 0 })}
                   </span>
                 ))}
               </td>
-              <td data-lib="Encouragements">
+              <td data-lib={t("eleves.encouragements")}>
                 {totaux.has(b.eleve.id) ? (
-                  <span className="enc-totaux" role="img" aria-label={CATEGORIES.map((c) => `${NOM_CATEGORIE[c]} ${totaux.get(b.eleve.id)![c]}`).join(", ")}>
+                  <span className="enc-totaux" role="img" aria-label={CATEGORIES.map((c) => `${tm(`categories.${c}`)} ${totaux.get(b.eleve.id)![c]}`).join(", ")}>
                     {CATEGORIES.map((c) => (
                       <span key={c} data-zero={totaux.get(b.eleve.id)![c] ? undefined : ""}>
                         <SigneEncouragement categorie={c} />
@@ -509,12 +511,12 @@ export function Suivi({
                 {b.aRegler === "sans-chapitre" ? (
                   <span className="signal">
                     <Icone nom="alerte" />
-                    Sans chapitre
+                    {t("eleves.sansChapitre")}
                   </span>
                 ) : b.aRegler === "aucune-scene-modifiable" ? (
                   <span className="signal">
                     <Icone nom="alerte" />
-                    Aucune scène modifiable
+                    {t("eleves.aucuneModifiable")}
                   </span>
                 ) : null}
               </td>
@@ -534,20 +536,18 @@ export function Suivi({
         <div className="suivi-finir" role="status">
           <Icone nom="livre" />
           <p>
-            {listees.length
-              ? "Ouvrez une scène pour la finir et la déclarer prête, ou pour l’exclure du livre (menu ⋯ de la scène)."
-              : "Plus de scène à finir pour le livre."}
+            {listees.length ? t("aFinir.ouvrez") : t("aFinir.plusRien")}
           </p>
-          <Bulle question="Une scène validée est-elle finie ?">
-            <span>Non : elle reste à finir tant qu’elle n’est pas déclarée prête pour le livre, par exemple parce que son image manque encore.</span>
+          <Bulle question={t("aFinir.question")}>
+            <span>{t("aFinir.reponse")}</span>
           </Bulle>
           <span className="suivi-finir__cmd">
             <Link className={listees.length ? "lien" : "btn btn--primaire btn--petit"} href={`/projet/${projet.id}/livre?etape=relire`}>
               <Icone nom="fleche-g" />
-              Retour au Livre
+              {t("aFinir.retour")}
             </Link>
             <button type="button" className="lien" onClick={() => montrer(SANS_FILTRE, "scenes")}>
-              Tout afficher
+              {t("toutAfficher")}
             </button>
           </span>
         </div>
@@ -569,12 +569,10 @@ export function Suivi({
       {sansChapitre ? (
         <p className="suivi-rappel">
           <Icone nom="eleves" />
-          <span>
-            {sansChapitre} élève{pluriel(sansChapitre)} sans chapitre
-          </span>
+          <span>{t("sansChapitreRappel", { n: sansChapitre })}</span>
           {vue === "eleves" ? null : (
             <button type="button" className="lien" onClick={() => montrer(filtres, "eleves")}>
-              Voir
+              {t("voir")}
             </button>
           )}
         </p>
@@ -582,14 +580,14 @@ export function Suivi({
       <RappelTextes projetId={projet.id} scenes={gardes} />
       <div className="suivi-outils">
         {projet.deClasse ? (
-          <div className="bascule" role="group" aria-label="Vue du suivi">
+          <div className="bascule" role="group" aria-label={t("vue")}>
             <button type="button" aria-pressed={vue === "scenes"} onClick={() => montrer(filtres, "scenes")}>
               <Icone nom="feuille" />
-              Scènes
+              {t("vueScenes")}
             </button>
             <button type="button" aria-pressed={vue === "eleves"} onClick={() => montrer(filtres, "eleves")}>
               <Icone nom="eleves" />
-              Élèves
+              {t("vueEleves")}
             </button>
           </div>
         ) : null}
@@ -601,29 +599,23 @@ export function Suivi({
             {projet.deClasse ? filtreEleve : null}
             {eleve ? (
               <div className="suivi-selections">
-                <div className="seg-mini" role="group" aria-label={`Scènes ${de(nom(eleve))}`}>
+                <div className="seg-mini" role="group" aria-label={t("scenesDe", { eleve: nom(eleve), deEleve: de(nom(eleve)) })}>
                   <button type="button" aria-pressed={filtres.mode === "occupe"} onClick={() => montrer({ ...filtres, mode: "occupe" })}>
-                    Dont {nom(eleve)} s’occupe <span>{filtrerHorsEtat(toutes, { ...filtres, mode: "occupe" }).length}</span>
+                    {t("dont", { eleve: nom(eleve) })} <span>{filtrerHorsEtat(toutes, { ...filtres, mode: "occupe" }).length}</span>
                   </button>
                   <button type="button" aria-pressed={filtres.mode === "chapitre"} onClick={() => montrer({ ...filtres, mode: "chapitre" })}>
                     {toutSonChapitre} <span>{filtrerHorsEtat(toutes, { ...filtres, mode: "chapitre" }).length}</span>
                   </button>
                 </div>
-                <Bulle question="Quelle différence entre ces deux sélections ?">
-                  <span>
-                    « Dont {nom(eleve)} s’occupe » : les scènes à son nom, à écrire ou à corriger. « {toutSonChapitre} » : toutes les scènes{" "}
-                    {sesChapitres.length > 1 ? "de ses chapitres" : "de son chapitre"}, celles de ses camarades comprises.
-                  </span>
+                <Bulle question={t("difference")}>
+                  <span>{t(sesChapitres.length > 1 ? "differencePlusieurs" : "differenceUn", { eleve: nom(eleve) })}</span>
                 </Bulle>
               </div>
             ) : null}
           </div>
         ) : (
-          <Bulle question="Que comptent ces nombres ?">
-            <span>
-              « S’en occupe » compte les scènes à son nom, à écrire ou à corriger. Ces nombres ne mesurent pas ce que l’élève a écrit. Son chapitre ouvre toutes les
-              scènes qu’il peut lire, celles de ses camarades comprises. Un élève sans chapitre peut toujours travailler sur papier.
-            </span>
+          <Bulle question={t("nombres")}>
+            <span>{t("nombresReponse")}</span>
           </Bulle>
         )}
         {/* À droite du titre de la page, comme sur chaque onglet (F06.5, 8 novembre 2026) : les fiches des scènes
@@ -632,25 +624,21 @@ export function Suivi({
         <DansLaTete>
           {projet.deClasse && toutes.length ? (
             <span className="suivi-fiches">
-              <Link className="btn btn--petit" aria-label="Imprimer les fiches de rédaction" href={`/projet/${projet.id}/fiches${adresse ? `?suivi=${encodeURIComponent(adresse)}` : ""}`}>
+              <Link className="btn btn--petit" aria-label={t("fiches.imprimer")} href={`/projet/${projet.id}/fiches${adresse ? `?suivi=${encodeURIComponent(adresse)}` : ""}`}>
                 <Icone nom="imprimer" />
-                <span className="suivi-fiches__long">Imprimer les fiches de rédaction</span>
+                <span className="suivi-fiches__long">{t("fiches.imprimer")}</span>
                 <span className="suivi-fiches__court" aria-hidden="true">
-                  Fiches
+                  {t("fiches.court")}
                 </span>
               </Link>
-              <Bulle question="Que sont les fiches de rédaction ?">
-                <span>
-                  Ce sont des feuilles à imprimer, une par élève ou par chapitre. Elles donnent les scènes à écrire ou à reprendre, avec leur consigne. Les
-                  élèves écrivent sur leur cahier, puis recopient leur texte. Une scène sans consigne n’est pas imprimée. Vous choisirez les scènes avant
-                  d’imprimer.
-                </span>
+              <Bulle question={t("fiches.question")}>
+                <span>{t("fiches.reponse")}</span>
               </Bulle>
             </span>
           ) : null}
-          <button type="button" className="aide-bouton" title="Que fait-on ici ?" onClick={() => setAide(true)}>
+          <button type="button" className="aide-bouton" title={t("aide.ici")} onClick={() => setAide(true)}>
             <Icone nom="aide" />
-            Aide
+            {t("aide.bouton")}
           </button>
         </DansLaTete>
       </div>

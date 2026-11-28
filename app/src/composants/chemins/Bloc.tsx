@@ -1,24 +1,24 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ToucheReact, type ReactNode } from "react";
 import { closestCenter, DndContext, type DragEndEvent } from "@dnd-kit/core";
 import { rectSortingStrategy, SortableContext, useSortable } from "@dnd-kit/sortable";
 import { CSS as CSSDuTire } from "@dnd-kit/utilities";
 import {
-  BLOC, ceQuiSAjoute, EXEMPLES, estNouvelle, libelleDAjout, ordonnerLesChoix, retirerChoix, retirerScene, totalDuChapitre,
+  BLOC, estNouvelle, ordonnerLesChoix, retirerChoix, retirerScene,
   type ChoixPropose, type Proposition, type ReglagesBloc, type SceneProposee,
 } from "@/domaine/bloc-de-scenes";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import type { Chemins } from "@/domaine/chemins";
 import { LIBELLE_MAX } from "@/domaine/copie";
-import { nomScene } from "@/domaine/recit";
 import type { ReponseBloc } from "@/serveur/bloc-de-scenes";
 import { ChampQuiGrandit } from "../ChampQuiGrandit";
 import { Icone } from "../Icone";
 import { useMessage } from "../Messages";
 import { appelerUneAide } from "../PlusDEtoiles";
 import { ListeAModifier } from "../verification/Liste";
-import { annonces, CONSIGNES_CLAVIER, Prise, useCapteurs } from "../Tirer";
+import { Prise, useAnnoncesDuTirer, useCapteurs } from "../Tirer";
+import { nomDeScene } from "./Construire";
 
 /**
  * Le bloc de scènes (F13.7), dans le panneau à droite de « Chemins » : la demande, écrite ou
@@ -82,14 +82,27 @@ export function useEtatDuBloc(chapitreId: string | undefined, auDepart: boolean)
   return [etat, setEtat] as const;
 }
 
-async function demanderLeBloc(corps: Record<string, unknown>): Promise<ReponseBloc> {
+/** `messages` : ce qu'on dit, dans la langue de l'écran, quand la demande n'aboutit pas */
+async function demanderLeBloc(corps: Record<string, unknown>, messages: { reconnecter: string; pasDeReponse: string }): Promise<ReponseBloc> {
   try {
     const r = await appelerUneAide("/ia/bloc-de-scenes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
-    if (r.status === 401) return { ok: false, message: "Connectez-vous de nouveau." };
+    if (r.status === 401) return { ok: false, message: messages.reconnecter };
     return (await r.json()) as ReponseBloc;
   } catch {
-    return { ok: false, message: MESSAGES_IA.pasDeReponse };
+    return { ok: false, message: messages.pasDeReponse };
   }
+}
+
+type Traduire = ReturnType<typeof useTranslations<"chemins">>;
+/** L'exemple du champ vide (F13.7) : un des trois, tiré au hasard ; leurs mots sont dans le catalogue (`EXEMPLES` en français) */
+const EXEMPLES_DU_CHAMP = ["foret", "pont", "tour"] as const;
+/** « 4 scènes et 3 choix », « 2 choix », « 1 scène » ; `virgule` : « 4 scènes, 3 choix », avant « et 1 consigne » (F13-AC34, AC35). */
+function ceQuiSAjouteDit(t: Traduire, p: { scenes: readonly unknown[]; choix: readonly unknown[] }, virgule = false): string {
+  const s = p.scenes.length;
+  const c = p.choix.length;
+  const scenes = t("bloc.scenes", { n: s });
+  const choix = t("bloc.nChoix", { n: c });
+  return s && c ? t(virgule ? "bloc.scenesChoix" : "bloc.scenesEtChoix", { scenes, lesChoix: choix }) : s ? scenes : choix;
 }
 
 
@@ -106,6 +119,9 @@ export function PanneauDuBloc({
   onOuvrir: (cle: string | null) => void;
   onFermer: () => void;
 }) {
+  const t = useTranslations("chemins");
+  const tm = useTranslations("metier");
+  const messagesIa = { reconnecter: tm("ia.reconnecter"), pasDeReponse: tm("ia.pasDeReponse") };
   const id = useId();
   const dire = useMessage();
   const [attente, setAttente] = useState<"proposer" | "ajouter" | null>(null);
@@ -114,7 +130,7 @@ export function PanneauDuBloc({
   const [voirReglages, setVoirReglages] = useState(false);
   const corps = useRef<HTMLDivElement>(null);
   // L'exemple du champ vide change d'une ouverture à l'autre : trois chemins, des chemins qui se rejoignent, une fin
-  const [exemple] = useState(() => EXEMPLES[Math.floor(Math.random() * EXEMPLES.length)]);
+  const [exemple] = useState(() => EXEMPLES_DU_CHAMP[Math.floor(Math.random() * EXEMPLES_DU_CHAMP.length)]);
   const p = etat.proposition;
   const origine = etat.origine ? chemins.noeuds.find((n) => n.id === etat.origine) : undefined;
   const sansOrigine = !etat.origine && chemins.noeuds.some((n) => !n.propose);
@@ -135,7 +151,7 @@ export function PanneauDuBloc({
     if (!demande || attente || sansOrigine) return;
     setAttente("proposer");
     setErreur(null);
-    const r = await demanderLeBloc({ chapitre: services.chapitreId, origine: etat.origine, demande });
+    const r = await demanderLeBloc({ chapitre: services.chapitreId, origine: etat.origine, demande }, messagesIa);
     setAttente(null);
     if (!r.ok) return setErreur(r.message);
     onOuvrir(null);
@@ -151,7 +167,7 @@ export function PanneauDuBloc({
     if (!p || !peutAffiner || attente) return;
     setAttente("proposer");
     setErreur(null);
-    const r = await demanderLeBloc({ chapitre: services.chapitreId, origine: etat.origine, demande: etat.demandee, reponses: reponsesDonnees, precision, actuelle: p });
+    const r = await demanderLeBloc({ chapitre: services.chapitreId, origine: etat.origine, demande: etat.demandee, reponses: reponsesDonnees, precision, actuelle: p }, messagesIa);
     setAttente(null);
     if (!r.ok) return setErreur(r.message);
     onOuvrir(null);
@@ -191,9 +207,9 @@ export function PanneauDuBloc({
       <header className="panneau-chemin__tete panneau-bloc__tete">
         <h2 id={`${id}-nom`}>
           <Icone nom="ia" />
-          Construire avec l’IA
+          {t("construireIa")}
         </h2>
-        <button type="button" className="btn btn--discret panneau-chemin__fermer" aria-label="Fermer le panneau du bloc" onClick={onFermer}>
+        <button type="button" className="btn btn--discret panneau-chemin__fermer" aria-label={t("bloc.fermer")} onClick={onFermer}>
           <Icone nom="fermer" />
         </button>
       </header>
@@ -203,20 +219,16 @@ export function PanneauDuBloc({
         {sansOrigine ? (
           <p className="panneau-bloc__consigne-origine" role="status">
             <Icone nom="chemins" />
-            Cliquez dans le schéma la scène d’où continuer.
+            {t("bloc.cliquez")}
           </p>
         ) : null}
         <div className="panneau-chemin__champ">
           <label htmlFor={`${id}-demande`}>
-            {origine ? (
-              <>
-                La suite de <span className="panneau-bloc__origine">{nomScene(origine)}</span>
-              </>
-            ) : sansOrigine ? (
-              "La suite"
-            ) : (
-              "Le début du chapitre"
-            )}
+            {origine
+              ? t.rich("bloc.suiteDe", { nom: nomDeScene(t, origine), origine: (m) => <span className="panneau-bloc__origine">{m}</span> })
+              : sansOrigine
+                ? t("bloc.laSuite")
+                : t("bloc.debut")}
           </label>
           <ChampQuiGrandit
             id={`${id}-demande`}
@@ -225,7 +237,7 @@ export function PanneauDuBloc({
             rows={p ? 2 : 4}
             value={etat.demande}
             maxLength={BLOC.demande}
-            placeholder={`Par exemple : ${exemple}`}
+            placeholder={t("geste.parExemple", { exemple: t(`bloc.exemples.${exemple}`) })}
             onChange={(e) => setEtat((x) => ({ ...x, demande: e.target.value }))}
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) void proposer();
@@ -238,30 +250,30 @@ export function PanneauDuBloc({
           {p ? (
             <button type="button" className="lien panneau-bloc__reglages" aria-expanded={voirReglages} aria-controls={`${id}-reglages`} onClick={() => setVoirReglages(!voirReglages)}>
               <Icone nom="reglages" />
-              Réglages
+              {t("bloc.reglages")}
             </button>
           ) : (
-            <span className="panneau-bloc__promesse">Les scènes se dessinent en pointillé sur le schéma. Rien n’est ajouté avant votre accord.</span>
+            <span className="panneau-bloc__promesse">{t("bloc.promesse")}</span>
           )}
           {/* La demande inchangée, une proposition à l'écran : rien à redessiner, le bouton s'efface */}
           {p && !redessiner && attente === null ? null : (
           <button
             type="button"
             className="btn btn--petit btn--ia"
-            title={p ? "Une nouvelle proposition remplace celle-ci, et vos retouches" : undefined}
+            title={p ? t("bloc.remplace") : undefined}
             disabled={!etat.demande.trim() || attente !== null || sansOrigine}
             aria-busy={attente === "proposer" || undefined}
             onClick={() => void proposer()}
           >
             <Icone nom="ia" />
-            {attente === "proposer" ? "L’IA dessine…" : p ? "Proposer de nouveau" : "Proposer"}
+            {attente === "proposer" ? t("bloc.dessine") : p ? t("bloc.deNouveau") : t("bloc.proposer")}
           </button>
           )}
         </div>
         {p && voirReglages ? <Reglages id={`${id}-reglages`} reglages={reglages} deClasse={deClasse} onChange={regler} /> : null}
         {attente === "proposer" ? (
           <p className="panneau-bloc__attente" role="status">
-            L’IA dessine le bloc sous {origine ? "la scène" : "le chapitre"}. Cela prend une demi-minute environ.
+            {origine ? t("bloc.attenteScene") : t("bloc.attenteChapitre")}
           </p>
         ) : null}
         {erreur ? (
@@ -295,7 +307,7 @@ export function PanneauDuBloc({
             }
             avant={p?.consigneOrigine && origine ? (
           <ConsigneDOrigine
-            origine={nomScene(origine)}
+            origine={nomDeScene(t, origine)}
             consigne={p.consigneOrigine}
             deClasse={deClasse}
             prendre={etat.prendre}
@@ -304,14 +316,14 @@ export function PanneauDuBloc({
           />
         ) : null}
             retirerScene={(cle) => {
-              const titre = p.scenes.find((x) => x.cle === cle)?.titre || "La scène";
+              const titre = p.scenes.find((x) => x.cle === cle)?.titre || t("bloc.laScene");
               changer(retirerScene(p, cle));
-              dire({ texte: `« ${titre} » est retirée de la proposition.`, annuler: () => changer(p) });
+              dire({ texte: t("bloc.sceneRetiree", { titre }), annuler: () => changer(p) });
             }}
             ordonner={(de, cles) => changer(ordonnerLesChoix(p, de, cles))}
             retirerChoix={(cle) => {
               changer(retirerChoix(p, cle));
-              dire({ texte: "Le choix est retiré de la proposition.", annuler: () => changer(p) });
+              dire({ texte: t("bloc.choixRetire"), annuler: () => changer(p) });
             }}
           />
         ) : null}
@@ -320,7 +332,7 @@ export function PanneauDuBloc({
       {p ? (
         <footer className="panneau-chemin__pied panneau-bloc__pied">
           <span className="panneau-bloc__ligne">
-            <span className="panneau-bloc__total">{totalDuChapitre(services.nombreDeScenes, p)}</span>
+            <span className="panneau-bloc__total">{t("bloc.total", { n: services.nombreDeScenes + p.scenes.length })}</span>
             <button
               type="button"
               className="btn btn--petit btn--discret"
@@ -328,20 +340,20 @@ export function PanneauDuBloc({
               onClick={() => {
                 const avant = etat;
                 setEtat((e) => ({ ...e, proposition: null, demandee: "" }));
-                dire({ texte: "Proposition abandonnée.", annuler: () => setEtat(() => avant) });
+                dire({ texte: t("bloc.abandonnee"), annuler: () => setEtat(() => avant) });
               }}
             >
-              Abandonner
+              {t("bloc.abandonner")}
             </button>
           </span>
           {/* Deux gestes : ajouter, ou affiner quand la proposition ne convient pas (F13.7, « Ajouter ou affiner ») */}
           <span className="panneau-bloc__gestes">
             <button type="button" className="btn btn--petit btn--ia" aria-expanded={!!etat.affiner} disabled={attente !== null} onClick={() => ouvrirAffiner(!etat.affiner)}>
               <Icone nom="ia" />
-              Affiner
+              {t("bloc.affiner")}
             </button>
             <button type="button" className="btn btn--petit btn--primaire panneau-bloc__ajouter" disabled={!pret || attente !== null} aria-busy={attente === "ajouter" || undefined} onClick={() => void ajouter()}>
-              {libelleDAjout(p, etat.prendre && !!p.consigneOrigine)}
+              {etat.prendre && !!p.consigneOrigine ? t("bloc.ajouterConsigne", { quoi: ceQuiSAjouteDit(t, p, true) }) : t("bloc.ajouter", { quoi: ceQuiSAjouteDit(t, p) })}
             </button>
           </span>
         </footer>
@@ -351,18 +363,19 @@ export function PanneauDuBloc({
 }
 
 function Reglages({ id, reglages, deClasse, onChange }: { id: string; reglages: ReglagesBloc; deClasse: boolean; onChange: (r: ReglagesBloc) => void }) {
+  const t = useTranslations("chemins.bloc");
   const nom = useId();
   return (
     <div className="panneau-bloc__reglages-corps" id={id}>
       <fieldset>
-        <legend>Consignes</legend>
+        <legend>{t("consignes")}</legend>
         <label>
           <input type="radio" name={`${nom}-consignes`} checked={reglages.consignes} onChange={() => onChange({ ...reglages, consignes: true })} />
-          {deClasse ? "Avec leur liste de vérification" : "Avec"}
+          {deClasse ? t("avecListe") : t("avec")}
         </label>
         <label>
           <input type="radio" name={`${nom}-consignes`} checked={!reglages.consignes} onChange={() => onChange({ ...reglages, consignes: false })} />
-          Sans : les titres seuls
+          {t("sans")}
         </label>
       </fieldset>
     </div>
@@ -390,6 +403,8 @@ function Arbre({
   retirerScene: (cle: string) => void;
   retirerChoix: (cle: string) => void;
 }) {
+  const t = useTranslations("chemins");
+  const tirer = useAnnoncesDuTirer();
   const parCle = new Map(p.scenes.map((s) => [s.cle, s]));
   const capteurs = useCapteurs();
   const racine = p.origine ? null : (p.scenes.find((s) => !p.choix.some((c) => c.vers === s.cle)) ?? null);
@@ -405,7 +420,7 @@ function Arbre({
     vues.add(de);
     // Dans l'ordre où ils entreront dans le texte, celui où le schéma pose leurs scènes
     const choix = p.choix.filter((c) => c.de === de);
-    if (choix.length) rangees.push({ de, nom: de === p.origine && origine ? nomScene(origine) : `« ${parCle.get(de)?.titre || "sans titre"} »`, choix });
+    if (choix.length) rangees.push({ de, nom: de === p.origine && origine ? nomDeScene(t, origine) : t("guillemets", { titre: parCle.get(de)?.titre || t("sansTitre") }), choix });
     for (const c of choix) if (parCle.has(c.vers)) file.push(c.vers);
   }
   const montrees = new Set<string>(racine ? [racine.cle] : []);
@@ -417,12 +432,12 @@ function Arbre({
         <Icone nom="fleche" />
         <ChampQuiGrandit
           className="bloc-ligne__libelle"
-          aria-label="Ce que fait le lecteur"
+          aria-label={t("geste.ceQueFait")}
           rows={1}
           dictee={false}
           value={c.libelle}
           maxLength={LIBELLE_MAX}
-          placeholder="Suite : aucune action"
+          placeholder={t("bloc.suiteAucune")}
           onKeyDown={sansRetour}
           onChange={(e) => changerChoix(c.cle, e.target.value.replace(/\s*\n\s*/g, " "))}
         />
@@ -451,8 +466,14 @@ function Arbre({
             {libelle(prise)}
             <span className="bloc-ligne__rejoint">
               <Icone nom="entree" />
-              {existante ? nomScene(existante) : `« ${nouvelle?.titre || "sans titre"} »`}
-              <button type="button" className="btn btn--discret panneau-chemin__retirer" aria-label={`Retirer ${c.libelle.trim() ? `le choix « ${c.libelle.trim()} »` : "la suite"}`} title="Retirer ce choix" onClick={() => retirerChoix(c.cle)}>
+              {existante ? nomDeScene(t, existante) : t("guillemets", { titre: nouvelle?.titre || t("sansTitre") })}
+              <button
+                type="button"
+                className="btn btn--discret panneau-chemin__retirer"
+                aria-label={c.libelle.trim() ? t("bloc.retirerLeChoix", { libelle: c.libelle.trim() }) : t("bloc.retirerLaSuite")}
+                title={t("bloc.retirerCeChoix")}
+                onClick={() => retirerChoix(c.cle)}
+              >
                 <Icone nom="corbeille" />
               </button>
             </span>
@@ -464,21 +485,21 @@ function Arbre({
   // Le nom d'une fiche, pour ce que dit le lecteur d'écran pendant qu'on la tire
   const nomDuChoix = (cle: string | number) => {
     const dit = p.choix.find((c) => c.cle === cle)?.libelle.trim();
-    return dit ? `le choix « ${dit} »` : "la suite";
+    return dit ? t("bloc.leChoix", { libelle: dit }) : t("bloc.laSuiteMin");
   };
 
   return (
     <section className="panneau-bloc__propose" aria-labelledby="bloc-propose">
       <p className="panneau-bloc__propose-tete" id="bloc-propose">
         <span className="panneau-bloc__pointille" aria-hidden="true" />
-        {ceQuiSAjoute(p)} proposés
-        <span>Retouchez si besoin, puis ajoutez.</span>
+        {t("bloc.proposes", { quoi: ceQuiSAjouteDit(t, p) })}
+        <span>{t("bloc.retouchez")}</span>
       </p>
       {questions}
       {avant}
       {racine ? (
         <div className="bloc-rangee">
-          <p className="bloc-rangee__de">Le début du chapitre</p>
+          <p className="bloc-rangee__de">{t("bloc.debut")}</p>
           <ul className="bloc-fiches">
             <li className={`bloc-fiche${ouverte === racine.cle ? " est-ouverte" : ""}`} data-bloc={racine.cle}>
               <SceneDuBloc s={racine} deClasse={deClasse} onChange={(m) => changerScene(racine.cle, m)} onRetirer={() => retirerScene(racine.cle)} />
@@ -488,13 +509,11 @@ function Arbre({
       ) : null}
       {rangees.map((r) => (
         <div key={r.de} className="bloc-rangee">
-          <p className="bloc-rangee__de">
-            Depuis <b>{r.nom}</b>
-          </p>
+          <p className="bloc-rangee__de">{t.rich("bloc.depuis", { nom: r.nom, b: (m) => <b>{m}</b> })}</p>
           <DndContext
             sensors={capteurs}
             collisionDetection={closestCenter}
-            accessibility={{ announcements: annonces(nomDuChoix), screenReaderInstructions: CONSIGNES_CLAVIER }}
+            accessibility={{ announcements: tirer.annonces(nomDuChoix), screenReaderInstructions: tirer.consignes }}
             onDragEnd={({ active, over }: DragEndEvent) => {
               const cles = r.choix.map((c) => c.cle);
               const [de, vers] = [cles.indexOf(String(active.id)), cles.indexOf(String(over?.id))];
@@ -520,10 +539,11 @@ function Arbre({
 function FicheTiree({
   cle, plusieurs, className, children, ...reste
 }: { cle: string; plusieurs: boolean; className: string; children: (prise: ReactNode) => ReactNode; "data-bloc"?: string }) {
+  const t = useTranslations("chemins.bloc");
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id: cle, disabled: !plusieurs });
   return (
     <li ref={setNodeRef} className={`${className}${isDragging ? " est-tiree" : ""}`} style={{ transform: CSSDuTire.Translate.toString(transform), transition }} {...reste}>
-      {children(plusieurs ? <Prise nom="ce choix" ref={setActivatorNodeRef} {...attributes} {...listeners} /> : null)}
+      {children(plusieurs ? <Prise nom={t("ceChoix")} ref={setActivatorNodeRef} {...attributes} {...listeners} /> : null)}
     </li>
   );
 }
@@ -539,35 +559,36 @@ function SceneDuBloc({
   s: SceneProposee; deClasse: boolean;
   onChange: (m: Partial<SceneProposee>) => void; onRetirer: () => void;
 }) {
+  const t = useTranslations("chemins");
   return (
     <div className="bloc-fiche__scene">
       <span className="bloc-fiche__titre">
         <ChampQuiGrandit
           className="bloc-ligne__titre"
-          aria-label="Titre de la nouvelle scène"
+          aria-label={t("bloc.titreNouvelle")}
           rows={1}
           dictee={false}
           value={s.titre}
           maxLength={120}
-          placeholder="Son titre"
+          placeholder={t("geste.sonTitre")}
           onKeyDown={sansRetour}
           onChange={(e) => onChange({ titre: e.target.value.replace(/\s*\n\s*/g, " ") })}
         />
-        <button type="button" className="btn btn--discret panneau-chemin__retirer" aria-label={`Retirer la scène « ${s.titre || "sans titre"} »`} title="Retirer cette scène" onClick={onRetirer}>
+        <button type="button" className="btn btn--discret panneau-chemin__retirer" aria-label={t("bloc.retirerLaScene", { titre: s.titre || t("sansTitre") })} title={t("bloc.retirerCetteScene")} onClick={onRetirer}>
           <Icone nom="corbeille" />
         </button>
       </span>
       {s.inventee ? (
         <span className="bloc-ligne__imaginee">
           <Icone nom="ia" />
-          Imaginée par l’IA, à vérifier
+          {t("bloc.imaginee")}
         </span>
       ) : null}
       {/* Les consignes se lisent d'emblée : c'est le texte qu'on relit ici ; « Consignes » éteint, le titre seul */}
       {s.consigne || s.liste.length ? (
         <div className="bloc-ligne__consigne">
-          <ChampQuiGrandit className="pchamp" aria-label="Consigne proposée" rows={2} maxLength={4000} value={s.consigne} placeholder="Consigne facultative" onChange={(e) => onChange({ consigne: e.target.value })} />
-          {deClasse ? <ListeAModifier depart={s.liste} onChange={(liste) => onChange({ liste })} titre="Liste proposée" etiquette="Élément proposé" cases={false} /> : null}
+          <ChampQuiGrandit className="pchamp" aria-label={t("bloc.consigneProposee")} rows={2} maxLength={4000} value={s.consigne} placeholder={t("bloc.consigneFacultative")} onChange={(e) => onChange({ consigne: e.target.value })} />
+          {deClasse ? <ListeAModifier depart={s.liste} onChange={(liste) => onChange({ liste })} titre={t("bloc.listeProposee")} etiquette={t("bloc.elementPropose")} cases={false} /> : null}
         </div>
       ) : null}
     </div>
@@ -580,19 +601,18 @@ function ConsigneDOrigine({
   origine: string; consigne: { consigne: string; liste: string[] }; deClasse: boolean; prendre: boolean;
   onPrendre: (oui: boolean) => void; onChange: (c: { consigne: string; liste: string[] }) => void;
 }) {
+  const t = useTranslations("chemins.bloc");
   const id = useId();
   return (
     <section className="panneau-bloc__origine-consigne">
       <label className="panneau-bloc__prendre">
         <input type="checkbox" checked={prendre} onChange={(e) => onPrendre(e.target.checked)} aria-controls={`${id}-c`} />
-        <span>
-          Donner aussi une consigne à <b>{origine}</b>
-        </span>
+        <span>{t.rich("donnerConsigne", { origine, b: (m) => <b>{m}</b> })}</span>
       </label>
       {prendre ? (
         <div id={`${id}-c`} className="bloc-ligne__consigne">
-          <ChampQuiGrandit className="pchamp" aria-label={`Consigne proposée pour ${origine}`} rows={2} maxLength={4000} value={consigne.consigne} onChange={(e) => onChange({ ...consigne, consigne: e.target.value })} />
-          {deClasse ? <ListeAModifier depart={consigne.liste} onChange={(liste) => onChange({ ...consigne, liste })} titre="Liste proposée" etiquette="Élément proposé" cases={false} /> : null}
+          <ChampQuiGrandit className="pchamp" aria-label={t("consignePour", { origine })} rows={2} maxLength={4000} value={consigne.consigne} onChange={(e) => onChange({ ...consigne, consigne: e.target.value })} />
+          {deClasse ? <ListeAModifier depart={consigne.liste} onChange={(liste) => onChange({ ...consigne, liste })} titre={t("listeProposee")} etiquette={t("elementPropose")} cases={false} /> : null}
         </div>
       ) : null}
     </section>
@@ -613,6 +633,7 @@ function Precisions({
   reponses: Record<string, string>; onRepondre: (question: string, reponse: string) => void;
   attente: boolean; peutAffiner: boolean; onAffiner: () => void; onFermer: () => void;
 }) {
+  const t = useTranslations("chemins.bloc");
   const id = useId();
   return (
     <>
@@ -626,14 +647,14 @@ function Precisions({
       {precisees.length ? (
         <p className="panneau-bloc__precisees">
           <Icone nom="coche" />
-          <span>Vos précisions : {precisees.map((x) => x.reponse).join(" ; ")}</span>
+          <span>{t("precisions", { liste: precisees.map((x) => x.reponse).join(t("separateur")) })}</span>
         </p>
       ) : null}
       {affiner ? (
         <section className="panneau-bloc__affiner" aria-labelledby={`${id}-titre`}>
           <div className="panneau-chemin__champ">
             <label id={`${id}-titre`} htmlFor={`${id}-precision`}>
-              Qu’est-ce qui ne va pas, ou que voulez-vous en plus ?
+              {t("quEstCe")}
             </label>
             <ChampQuiGrandit
               id={`${id}-precision`}
@@ -641,7 +662,7 @@ function Precisions({
               rows={2}
               maxLength={BLOC.precision}
               value={precision}
-              placeholder="Par exemple : le ruisseau doit être dangereux."
+              placeholder={t("exemplePrecision")}
               onChange={(e) => onPreciser(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) onAffiner();
@@ -651,7 +672,7 @@ function Precisions({
           {p.questions.length ? (
             <div className="panneau-bloc__questions">
               <p className="panneau-bloc__questions-tete">
-                Et les questions de l’IA <span>facultatif</span>
+                {t("questions")} <span>{t("facultatif")}</span>
               </p>
               {p.questions.map((q, i) => {
                 const valeur = reponses[q.question] ?? "";
@@ -673,8 +694,8 @@ function Precisions({
                       rows={1}
                       dictee={false}
                       maxLength={BLOC.reponse}
-                      aria-label={q.reponses.length ? `Autre réponse : ${q.question}` : q.question}
-                      placeholder={q.reponses.length ? "Ou une autre réponse" : "Votre réponse"}
+                      aria-label={q.reponses.length ? t("autreReponse", { question: q.question }) : q.question}
+                      placeholder={q.reponses.length ? t("ouAutre") : t("votreReponse")}
                       value={libre}
                       onChange={(e) => onRepondre(q.question, e.target.value)}
                     />
@@ -686,10 +707,10 @@ function Precisions({
           <span className="panneau-bloc__affiner-pied">
             <button type="button" className="btn btn--petit btn--ia" disabled={!peutAffiner || attente} aria-busy={attente || undefined} onClick={onAffiner}>
               <Icone nom="ia" />
-              Refaire la proposition
+              {t("refaire")}
             </button>
             <button type="button" className="btn btn--petit btn--discret" onClick={onFermer}>
-              Fermer
+              {t("fermerAffiner")}
             </button>
           </span>
         </section>

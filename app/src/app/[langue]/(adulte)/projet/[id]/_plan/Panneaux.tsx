@@ -2,6 +2,7 @@
 
 import { Dialogue } from "@/composants/Dialogue";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Agrandissable } from "@/composants/Agrandissable";
@@ -14,12 +15,11 @@ import { ImageRepere } from "@/composants/ImageRepere";
 import { useEnregistrement } from "@/composants/Enregistrement";
 import { useMessage } from "@/composants/Messages";
 import { Panneau, PiedFermer } from "@/composants/Panneau";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { nomPourEleves } from "@/domaine/eleves";
 import { nomDeFichier } from "@/domaine/illustration";
 import { adresseRepereEnGrand } from "@/domaine/visuels";
 import {
-  chapitresDe, chercherScenes, COULEURS, departDe, DESCRIPTION_PARTIE_MAX, EXEMPLE_DESCRIPTION_PARTIE, referenceScene, scenesDe, type Chapitre, type ElevePlan, type Partie, type Plan,
+  chapitresDe, chercherScenes, COULEURS, departDe, DESCRIPTION_PARTIE_MAX, referenceScene, scenesDe, type Chapitre, type ElevePlan, type Partie, type Plan,
   type Profil, type Supprime,
 } from "@/domaine/recit";
 import { attribuerChapitre, reglerChapitre, reglerPartie } from "../../actions-recit";
@@ -44,6 +44,9 @@ export function ReglagesChapitre({
   entrer?: string;
   onImage: () => void; onFermer: () => void;
 }) {
+  const t = useTranslations("plan.panneaux.chapitre");
+  const tc = useTranslations("plan.commun");
+  const tcl = useTranslations("plan.panneaux.couleurs");
   const routeur = useRouter();
   const [titre, setTitre] = useState(chapitre.titre);
   const [resume, setResume] = useState(chapitre.resume);
@@ -55,7 +58,7 @@ export function ReglagesChapitre({
   const resumeIa = useResumeIa(chapitre.id, resume, () => e.partir(), (v) => changerResume(v, 0));
   return (
     <Panneau
-      titre="Réglages du chapitre"
+      titre={t("titre")}
       sous={chapitre.titre}
       onFermer={onFermer}
       pied={
@@ -63,7 +66,7 @@ export function ReglagesChapitre({
           {entrer ? (
             // Ce qui vient d'être tapé s'enregistre avant d'entrer
             <button type="button" className="btn btn--primaire btn--grand" onClick={() => void e.partir().then(() => routeur.push(entrer))}>
-              Entrer dans le chapitre
+              {t("entrer")}
               <Icone nom="fleche" />
             </button>
           ) : null}
@@ -73,7 +76,7 @@ export function ReglagesChapitre({
     >
       <section>
         <h3>
-          <label htmlFor="chap-titre">Titre</label>
+          <label htmlFor="chap-titre">{t("titreChamp")}</label>
         </h3>
         <ChampTitre
           id="chap-titre"
@@ -94,7 +97,7 @@ export function ReglagesChapitre({
       <section>
         <h3 className="reg-resume__tete">
           <span>
-            <label htmlFor="chap-resume">Résumé</label> <span className="facultatif">facultatif</span>
+            <label htmlFor="chap-resume">{t("resume")}</label> <span className="facultatif">{tc("facultatif")}</span>
           </span>
           {resumeIa.proposer ? (
             <button
@@ -103,8 +106,8 @@ export function ReglagesChapitre({
               disabled={resumeIa.attente}
               aria-busy={resumeIa.attente || undefined}
               onClick={() => void resumeIa.demander()}
-              aria-label={resume.trim() ? "Proposer un autre résumé avec l’IA" : "Proposer un résumé avec l’IA"}
-              title="Demander à l’IA"
+              aria-label={resume.trim() ? t("autreResumeIa") : t("resumeIa")}
+              title={tc("demanderIa")}
             >
               <Icone nom="ia" />
             </button>
@@ -122,7 +125,7 @@ export function ReglagesChapitre({
             onBlur={() => void e.partir()}
           />
           {resumeIa.attente ? (
-            <span className="ci__points" role="status" aria-label="L’IA rédige un résumé">
+            <span className="ci__points" role="status" aria-label={t("redige")}>
               <i />
               <i />
               <i />
@@ -130,44 +133,42 @@ export function ReglagesChapitre({
           ) : null}
         </span>
         <p>
-          {lisibleParLesEleves
-            ? "Le lieu et son ambiance, en une ou deux phrases. Les élèves du chapitre peuvent le lire."
-            : "Le lieu et son ambiance, en une ou deux phrases, pour vous en souvenir."}
+          {lisibleParLesEleves ? t("aideEleves") : t("aideSeul")}
         </p>
       </section>
       <section>
         <h3>
-          Image <span className="facultatif">facultative</span>
+          {t("image")} <span className="facultatif">{tc("facultative")}</span>
         </h3>
         <div className="reg-image">
-          <Agrandissable className="reg-image__vue" src={adresseRepereEnGrand(chapitre, chapitre.id)} nom={`l’image de « ${chapitre.titre} »`} fichier={nomDeFichier("Image de", chapitre.titre)}>
+          <Agrandissable className="reg-image__vue" src={adresseRepereEnGrand(chapitre, chapitre.id)} nom={tc("nomImage", { titre: chapitre.titre })} fichier={nomDeFichier(tc("fichierImage"), chapitre.titre)}>
             <ImageRepere repere={chapitre} graine={chapitre.id} />
           </Agrandissable>
           {/* Le résumé tapé s'enregistre d'abord : l'image se crée d'après lui (F10.1) */}
           <span className="reg-image__gestes">
             <button type="button" className="btn btn--petit" onClick={() => void e.partir().then(onImage)}>
-              Choisir une image
+              {t("choisirImage")}
             </button>
             {chapitre.imageId ? (
-              <a className="lien cx-discret" href={`/images/${chapitre.imageId}`} download={nomDeFichier("Image de", chapitre.titre)}>
+              <a className="lien cx-discret" href={`/images/${chapitre.imageId}`} download={nomDeFichier(tc("fichierImage"), chapitre.titre)}>
                 <Icone nom="telecharger" />
-                Télécharger
+                {t("telecharger")}
               </a>
             ) : null}
           </span>
         </div>
       </section>
       <section>
-        <h3 id="chap-couleur">Couleur</h3>
+        <h3 id="chap-couleur">{t("couleur")}</h3>
         <fieldset className="palette" aria-labelledby="chap-couleur">
           {COULEURS.map((c, i) => (
-            <label key={c.cle} title={c.nom}>
+            <label key={c.cle} title={tcl(c.cle)}>
               <input
                 type="radio"
                 name="chap-couleur"
                 value={i}
                 checked={chapitre.couleur === i}
-                aria-label={c.nom}
+                aria-label={tcl(c.cle)}
                 onChange={() => e.prevoir(() => reglerChapitre(chapitre.id, { couleur: i }), 0, "couleur")}
               />
               <span style={{ "--c": c.dos } as CSSProperties} />
@@ -188,21 +189,23 @@ export function ReglagesChapitre({
  */
 function useResumeIa(chapitreId: string, resume: string, avantDeDemander: () => Promise<void>, utiliser: (v: string) => void) {
   const { proposer } = useAidesIa();
+  const t = useTranslations("plan.panneaux.chapitre");
+  const tm = useTranslations("metier");
   const dire = useMessage();
   const [attente, setAttente] = useState(false);
   const demander = async () => {
     if (attente) return;
     setAttente(true);
     await avantDeDemander();
-    const r = await demanderAuPlan({ sorte: "resume", chapitre: chapitreId });
+    const r = await demanderAuPlan({ sorte: "resume", chapitre: chapitreId }, tm("ia.pasDeReponse"));
     setAttente(false);
     if (!r.ok) return dire({ texte: r.message });
-    if (r.sorte !== "resume") return dire({ texte: MESSAGES_IA.pasDeReponse });
+    if (r.sorte !== "resume") return dire({ texte: tm("ia.pasDeReponse") });
     // Rien de nouveau : le dire, plutôt qu'un résumé qui semble ne rien changer
-    if (r.resume.trim() === resume.trim()) return dire({ texte: "L’IA n’a rien à changer à ce résumé." });
+    if (r.resume.trim() === resume.trim()) return dire({ texte: t("rienAChanger") });
     const avant = resume;
     utiliser(r.resume);
-    dire({ texte: avant.trim() ? "Résumé remplacé." : "Résumé ajouté.", annuler: () => utiliser(avant) });
+    dire({ texte: avant.trim() ? t("resumeRemplace") : t("resumeAjoute"), annuler: () => utiliser(avant) });
   };
   return { proposer, attente, demander };
 }
@@ -212,11 +215,14 @@ export function ReglagesPartie({ partie, neuf, onImage, onFermer }: { partie: Pa
   const [titre, setTitre] = useState(partie.titre);
   const [description, setDescription] = useState(partie.description ?? "");
   const e = useEnregistrement();
+  const t = useTranslations("plan.panneaux.partie");
+  const tch = useTranslations("plan.panneaux.chapitre");
+  const tc = useTranslations("plan.commun");
   return (
-    <Panneau titre="Réglages de la partie" sous={partie.titre} onFermer={onFermer} pied={<PiedFermer enregistre={e.enregistre} enCours={e.enCours} onFermer={onFermer} />}>
+    <Panneau titre={t("titre")} sous={partie.titre} onFermer={onFermer} pied={<PiedFermer enregistre={e.enregistre} enCours={e.enCours} onFermer={onFermer} />}>
       <section>
         <h3>
-          <label htmlFor="partie-titre">Titre</label>
+          <label htmlFor="partie-titre">{tch("titreChamp")}</label>
         </h3>
         <ChampTitre
           id="partie-titre"
@@ -237,17 +243,15 @@ export function ReglagesPartie({ partie, neuf, onImage, onFermer }: { partie: Pa
       {/* L'endroit et l'ambiance, pour la fiche de l'histoire et l'IA ; ce qui s'y passe reste au résumé du chapitre (F02.1) */}
       <section>
         <h3>
-          <label htmlFor="partie-description">Description</label> <span className="facultatif">facultative</span>
-          <Bulle question="À quoi sert la description ?">
-            Elle s’imprime sur la fiche de l’histoire et guide l’IA dans les scènes de cette partie. Ce qui s’y passe s’écrit dans le résumé de chaque chapitre.
-          </Bulle>
+          <label htmlFor="partie-description">{t("description")}</label> <span className="facultatif">{tc("facultative")}</span>
+          <Bulle question={t("descriptionQuestion")}>{t("descriptionReponse")}</Bulle>
         </h3>
         <ChampQuiGrandit
           id="partie-description"
           className="pchamp"
           rows={2}
           maxLength={DESCRIPTION_PARTIE_MAX}
-          placeholder={EXEMPLE_DESCRIPTION_PARTIE}
+          placeholder={t("exemple")}
           value={description}
           onChange={(ev) => {
             const v = ev.target.value.replace(/\s*\n\s*/g, " ");
@@ -259,20 +263,20 @@ export function ReglagesPartie({ partie, neuf, onImage, onFermer }: { partie: Pa
       </section>
       <section>
         <h3>
-          Image <span className="facultatif">facultative</span>
+          {tch("image")} <span className="facultatif">{tc("facultative")}</span>
         </h3>
         <div className="reg-image">
-          <Agrandissable className="reg-image__vue" src={adresseRepereEnGrand(partie, partie.id)} nom={`l’image de « ${partie.titre} »`} fichier={nomDeFichier("Image de", partie.titre)}>
+          <Agrandissable className="reg-image__vue" src={adresseRepereEnGrand(partie, partie.id)} nom={tc("nomImage", { titre: partie.titre })} fichier={nomDeFichier(tc("fichierImage"), partie.titre)}>
             <ImageRepere repere={partie} graine={partie.id} />
           </Agrandissable>
           <span className="reg-image__gestes">
             <button type="button" className="btn btn--petit" onClick={onImage}>
-              Choisir une image
+              {tch("choisirImage")}
             </button>
             {partie.imageId ? (
-              <a className="lien cx-discret" href={`/images/${partie.imageId}`} download={nomDeFichier("Image de", partie.titre)}>
+              <a className="lien cx-discret" href={`/images/${partie.imageId}`} download={nomDeFichier(tc("fichierImage"), partie.titre)}>
                 <Icone nom="telecharger" />
-                Télécharger
+                {tch("telecharger")}
               </a>
             ) : null}
           </span>
@@ -291,6 +295,8 @@ export function AttribuerEleves({
 }: {
   chapitre: Chapitre; plan: Plan; eleves: ElevePlan[]; classe: { id: string; nom: string } | null; onFermer: () => void;
 }) {
+  const t = useTranslations("plan.panneaux.attribuer");
+  const tc = useTranslations("plan.commun");
   const [choisis, setChoisis] = useState<Map<string, Profil>>(() => new Map(chapitre.attributions.map((a) => [a.eleveId, a.profil])));
   const e = useEnregistrement();
 
@@ -317,24 +323,24 @@ export function AttribuerEleves({
   };
   const profiler = (id: string, organise: boolean) => changer(new Map(choisis).set(id, organise ? "organisation" : "propositions"));
 
-  const titres = ["Dans ce chapitre", "Sans chapitre", "Dans un autre chapitre"];
+  const titres = [t("ceChapitre"), t("sansChapitre"), t("autreChapitre")];
   return (
-    <Panneau titre="Attribuer des élèves" sous={chapitre.titre} onFermer={onFermer} pied={<PiedFermer enregistre={e.enregistre} enCours={e.enCours} onFermer={onFermer} />}>
+    <Panneau titre={tc("attribuer")} sous={chapitre.titre} onFermer={onFermer} pied={<PiedFermer enregistre={e.enregistre} enCours={e.enCours} onFermer={onFermer} />}>
       {!classe ? (
         <section>
-          <p>Ce projet n’a pas encore de classe. Choisissez-la sous le titre du projet, puis revenez attribuer ce chapitre.</p>
+          <p>{t("sansClasse")}</p>
         </section>
       ) : eleves.length === 0 ? (
         <section>
-          <p>Aucun élève n’est inscrit dans la classe {classe.nom}.</p>
+          <p>{t("aucunInscrit", { nomClasse: classe.nom })}</p>
           <Link className="btn" href={`/classes/${classe.id}/inscrire`}>
             <Icone nom="plus" />
-            Inscrire des élèves
+            {t("inscrire")}
           </Link>
         </section>
       ) : (
         <section>
-          <p>Un élève coché lit et écrit dans ce chapitre, tout de suite.</p>
+          <p>{t("aide")}</p>
           {e.erreur ? (
             <p className="erreur" role="alert">
               {e.erreur}
@@ -356,7 +362,7 @@ export function AttribuerEleves({
                   {coche ? (
                     <label className="eleve-profil">
                       <input type="checkbox" className="case" checked={choisis.get(eleve.id) === "organisation"} onChange={(ev) => profiler(eleve.id, ev.target.checked)} />
-                      <span>peut créer des scènes et des choix</span>
+                      <span>{t("organise")}</span>
                     </label>
                   ) : null}
                 </li>
@@ -369,8 +375,6 @@ export function AttribuerEleves({
   );
 }
 
-const SORTE: Record<Supprime["sorte"], string> = { partie: "Partie", chapitre: "Chapitre", scene: "Scène" };
-
 /**
  * « Corbeille du projet » (F03.1) : ce qui a été supprimé, « Restaurer » qui le remet à sa place,
  * et, sans retour, « Supprimer pour de bon » un élément ou « Vider la corbeille », après
@@ -382,28 +386,30 @@ export function Corbeille({
   corbeille: Supprime[]; attente: string | null; onRestaurer: (element: Supprime) => void;
   onSupprimer: (element: Supprime) => void; onVider: () => void; onFermer: () => void;
 }) {
+  const t = useTranslations("plan.panneaux.corbeille");
+  const tc = useTranslations("plan.commun");
   const [aConfirmer, setAConfirmer] = useState<Supprime | "tout" | null>(null);
   return (
     <Panneau
-      titre="Corbeille du projet"
-      sous="Ce que vous supprimez attend ici, avec ses textes."
+      titre={tc("corbeille")}
+      sous={t("sous")}
       onFermer={onFermer}
       pied={
         <span className="corbeille__pied">
           {corbeille.length ? (
             <button type="button" className="btn btn--danger" disabled={attente !== null} onClick={() => setAConfirmer("tout")}>
-              Vider la corbeille
+              {t("vider")}
             </button>
           ) : null}
           <button type="button" className="btn btn--grand" onClick={onFermer}>
-            Fermer
+            {tc("fermer")}
           </button>
         </span>
       }
     >
       <section>
         {corbeille.length === 0 ? (
-          <p>La corbeille est vide.</p>
+          <p>{tc("corbeilleVide")}</p>
         ) : (
           <ul className="corbeille">
             {corbeille.map((x) => (
@@ -415,25 +421,25 @@ export function Corbeille({
                     className="btn btn--petit"
                     disabled={attente !== null}
                     aria-busy={attente === x.id || undefined}
-                    aria-label={`Restaurer ${x.nom}`}
+                    aria-label={t("restaurerNom", { nom: x.nom })}
                     onClick={() => onRestaurer(x)}
                   >
-                    Restaurer
+                    {t("restaurer")}
                   </button>
                 )}
                 <span className="corbeille__ou">
-                  {SORTE[x.sorte]}
-                  {x.dans ? ` · était dans « ${x.dans} »` : ""}
+                  {t(x.sorte)}
+                  {x.dans ? ` · ${t("etaitDans", { lieu: x.dans })}` : ""}
                 </span>
-                {x.parentSupprime ? <span className="corbeille__parent">Restaurez d’abord « {x.parentSupprime} ».</span> : null}
+                {x.parentSupprime ? <span className="corbeille__parent">{t("restaurerDAbord", { parent: x.parentSupprime })}</span> : null}
                 <button
                   type="button"
                   className="lien lien--danger corbeille__pour-de-bon"
                   disabled={attente !== null}
-                  aria-label={`Supprimer pour de bon ${x.nom}`}
+                  aria-label={t("pourDeBonNom", { nom: x.nom })}
                   onClick={() => setAConfirmer(x)}
                 >
-                  Supprimer pour de bon
+                  {t("pourDeBon")}
                 </button>
               </li>
             ))}
@@ -442,7 +448,7 @@ export function Corbeille({
       </section>
       {aConfirmer ? (
         <Dialogue
-          titre={aConfirmer === "tout" ? "Vider la corbeille ?" : `Supprimer pour de bon « ${aConfirmer.nom} » ?`}
+          titre={aConfirmer === "tout" ? t("viderQuestion") : t("pourDeBonQuestion", { nom: aConfirmer.nom })}
           onFermer={() => setAConfirmer(null)}
           boutons={
             <button
@@ -454,16 +460,18 @@ export function Corbeille({
                 setAConfirmer(null);
               }}
             >
-              {aConfirmer === "tout" ? "Vider la corbeille" : "Supprimer pour de bon"}
+              {aConfirmer === "tout" ? t("vider") : t("pourDeBon")}
             </button>
           }
         >
           <p>
             {aConfirmer === "tout"
-              ? `Les ${corbeille.length} éléments de la corbeille disparaissent, avec leurs textes. On ne pourra plus les restaurer.`
+              ? t("viderFaits", { n: String(corbeille.length) })
               : aConfirmer.sorte === "scene"
-                ? "La scène disparaît, avec son texte. On ne pourra plus la restaurer."
-                : `${aConfirmer.sorte === "partie" ? "La partie disparaît, avec ses chapitres et leurs scènes" : "Le chapitre disparaît, avec ses scènes"}. On ne pourra plus le restaurer.`}
+                ? t("sceneDisparait")
+                : aConfirmer.sorte === "partie"
+                  ? t("partieDisparait")
+                  : t("chapitreDisparait")}
           </p>
         </Dialogue>
       ) : null}
@@ -476,6 +484,8 @@ export function Corbeille({
  * choisir une la désigne. Le sélecteur ne crée pas de scène.
  */
 export function ChoisirDepart({ plan, onChoisir, onFermer }: { plan: Plan; onChoisir: (sceneId: string) => void; onFermer: () => void }) {
+  const t = useTranslations("plan.panneaux.depart");
+  const tc = useTranslations("plan.commun");
   const [demande, setDemande] = useState("");
   const depart = departDe(plan);
   const groupes = demande.trim()
@@ -485,26 +495,26 @@ export function ChoisirDepart({ plan, onChoisir, onFermer }: { plan: Plan; onCho
         .map((chapitre) => ({ chapitre, scenes: chapitre.scenes }));
   return (
     <Panneau
-      titre="Choisir le départ du livre"
-      sous="La scène par laquelle le lecteur commence. Il n’y en a qu’une."
+      titre={t("titre")}
+      sous={t("sous")}
       onFermer={onFermer}
       pied={
         <button type="button" className="btn btn--grand" onClick={onFermer}>
-          Fermer
+          {tc("fermer")}
         </button>
       }
     >
       <section>
         {scenesDe(plan).length === 0 ? (
-          <p>Le livre n’a pas encore de scène. Ajoutez-en une dans un chapitre, puis revenez la désigner.</p>
+          <p>{t("aucuneScene")}</p>
         ) : (
           <>
             <label className="recherche">
-              <span className="vh">Rechercher une scène</span>
+              <span className="vh">{tc("rechercherScene")}</span>
               <Icone nom="loupe" />
-              <input type="search" placeholder="Rechercher une scène" value={demande} data-focus onChange={(e) => setDemande(e.target.value)} />
+              <input type="search" placeholder={tc("rechercherScene")} value={demande} data-focus onChange={(e) => setDemande(e.target.value)} />
             </label>
-            {groupes.length === 0 ? <p>Aucune scène trouvée pour « {demande.trim()} ».</p> : null}
+            {groupes.length === 0 ? <p>{t("aucuneTrouvee", { demande: demande.trim() })}</p> : null}
             {groupes.map(({ chapitre, scenes }) => (
               <div key={chapitre.id} style={{ width: "100%" }}>
                 <p className="liste-eleves__titre">{chapitre.titre}</p>
@@ -512,16 +522,16 @@ export function ChoisirDepart({ plan, onChoisir, onFermer }: { plan: Plan; onCho
                   {scenes.map((s) => (
                     <li key={s.id}>
                       <span className="corbeille__nom">
-                        <span className="fiche__ref">{referenceScene(s.reference)}</span> {s.titre ?? "sans titre"}
+                        <span className="fiche__ref">{referenceScene(s.reference)}</span> {s.titre ?? tc("sansTitre")}
                       </span>
                       {depart?.id === s.id ? (
                         <span className="repere repere--depart">
                           <Icone nom="drapeau" />
-                          Départ du livre
+                          {tc("departDuLivre")}
                         </span>
                       ) : (
-                        <button type="button" className="btn btn--petit" aria-label={`Choisir ${referenceScene(s.reference)}`} onClick={() => onChoisir(s.id)}>
-                          Choisir
+                        <button type="button" className="btn btn--petit" aria-label={t("choisirRef", { ref: referenceScene(s.reference) })} onClick={() => onChoisir(s.id)}>
+                          {t("choisir")}
                         </button>
                       )}
                     </li>

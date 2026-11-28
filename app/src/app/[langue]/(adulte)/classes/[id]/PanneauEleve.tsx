@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAttente } from "@/composants/Attente";
@@ -31,6 +32,7 @@ export function PanneauEleve({
   /** Classe passée : le code et l'étiquette, sans rien changer (F01-AC26, 27 novembre 2026) */
   lecture?: boolean;
 }) {
+  const t = useTranslations("classes.eleve");
   const routeur = useRouter();
   const dire = useMessage();
   const { attente, lancer } = useAttente();
@@ -73,7 +75,7 @@ export function PanneauEleve({
       onCodeChange(neuf);
       setNeuf(null);
       setEnregistre(true);
-      dire({ texte: `Le code ${de(eleve.prenom)} est changé. Pensez à réimprimer son étiquette.` });
+      dire({ texte: t("codeChange", { prenom: eleve.prenom, dePrenom: de(eleve.prenom) }) });
     });
   };
 
@@ -104,7 +106,7 @@ export function PanneauEleve({
       pied={<PiedFermer enregistre={enregistre} enCours={attente === "nom"} onFermer={onFermer} />}
     >
       <section>
-        <h3>{neuf !== null ? <label htmlFor="code-neuf">Nouveau code</label> : "Son code"}</h3>
+        <h3>{neuf !== null ? <label htmlFor="code-neuf">{t("nouveauCode")}</label> : t("sonCode")}</h3>
         {neuf !== null ? (
           <div className={styles.changement}>
             <input
@@ -119,38 +121,36 @@ export function PanneauEleve({
               onKeyDown={(e) => { if (e.key === "Enter") enregistrerCode(); }}
               autoFocus
             />
-            <p id="code-neuf-aide">
-              Code proposé : vous pouvez en taper un autre.{code ? ` L’ancien, ${code}, ne marchera plus.` : ""}
-            </p>
+            <p id="code-neuf-aide">{code ? t("proposeAncien", { code }) : t("propose")}</p>
             {erreurCode ? (
               <p className="erreur" role="alert">
                 <Icone nom="alerte" />
-                Un code a quatre chiffres.
+                {t("quatreChiffres")}
               </p>
             ) : null}
             <div className={styles.rang}>
               <button type="button" className="btn btn--primaire" disabled={attente === "code"} aria-busy={attente === "code" || undefined} onClick={enregistrerCode}>
-                Enregistrer ce code
+                {t("enregistrerCode")}
               </button>
               <button type="button" className="btn" onClick={() => setNeuf(null)}>
-                Annuler
+                {t("annuler")}
               </button>
             </div>
           </div>
         ) : (
           <>
-            <p className={styles.codeGrand} aria-label={code ? `Code : ${chiffresEspaces(code)}` : "Code en cours de lecture"}>
+            <p className={styles.codeGrand} aria-label={code ? t("code", { code: chiffresEspaces(code) }) : t("lecture")}>
               {code ? chiffresEspaces(code) : "· · · ·"}
             </p>
             <div className={styles.rang}>
               {lecture ? null : (
                 <button type="button" className="btn" disabled={attente === "proposer"} aria-busy={attente === "proposer" || undefined} onClick={proposer}>
-                  Changer le code
+                  {t("changerCode")}
                 </button>
               )}
               <Link className="btn" href={`/classes/${classe.id}/imprimer?qui=${eleve.id}`}>
                 <Icone nom="imprimer" />
-                Imprimer son étiquette
+                {t("imprimerEtiquette")}
               </Link>
             </div>
           </>
@@ -158,28 +158,28 @@ export function PanneauEleve({
       </section>
       {lecture ? (
         <section>
-          <p>L’année est terminée : rouvrez la classe pour changer son code ou son nom.</p>
+          <p>{t("terminee")}</p>
         </section>
       ) : (
         <>
         <section>
           <h3>
-            <label htmlFor="eleve-prenom">Prénom</label>
+            <label htmlFor="eleve-prenom">{t("prenom")}</label>
           </h3>
           <input className="pchamp" id="eleve-prenom" type="text" value={prenom} maxLength={40} onChange={(e) => { setPrenom(e.target.value); setEnregistre(false); }} onBlur={enregistrerNom} />
           {erreurNom && !prenom.trim() ? erreurDuNom(erreurNom) : null}
           <h3 className={styles.champSuivant}>
-            <label htmlFor="eleve-nom">Nom</label> <span className="facultatif">facultatif</span>
+            <label htmlFor="eleve-nom">{t("nom")}</label> <span className="facultatif">{t("facultatif")}</span>
           </h3>
           <input className="pchamp" id="eleve-nom" type="text" value={nom} maxLength={60} onChange={(e) => { setNom(e.target.value); setEnregistre(false); }} onBlur={enregistrerNom} />
           {erreurNom && prenom.trim() ? erreurDuNom(erreurNom) : null}
-          <p>Les élèves ne voient que le prénom, et l’initiale du nom si deux élèves portent le même.</p>
+          <p>{t("prenomSeul")}</p>
         </section>
         <section>
           <button type="button" className="btn btn--danger" disabled={retraitEnCours} aria-busy={retraitEnCours || undefined} onClick={onRetirer}>
-            Retirer de la classe
+            {t("retirer")}
           </button>
-          <p>Ses textes restent dans les projets, à son prénom.</p>
+          <p>{t("textesGardes")}</p>
         </section>
         </>
       )}

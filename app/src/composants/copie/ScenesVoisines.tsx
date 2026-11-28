@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState } from "react";
 import { Icone } from "@/composants/Icone";
@@ -22,19 +23,20 @@ export function ScenesVoisines({
   /** La page d'une scène voisine que la personne peut ouvrir */
   lienDeScene: (id: string) => string;
 }) {
+  const t = useTranslations("copie.voisines");
   // La première voisine rédigée est montrée d'abord
   const [choisie, setChoisie] = useState(() => Math.max(0, voisines.findIndex((v) => v.extrait)));
   if (voisines.length === 0) return null;
   const v = voisines[Math.min(choisie, voisines.length - 1)];
   const nom = (x: Voisine): string =>
-    x.lisible ? `${pourEleve || x.reference === null ? "" : `${referenceScene(x.reference)} `}${x.titre ?? (pourEleve ? "scène sans titre" : "")}`.trim() : "Autre chapitre";
-  const titre = sens === "avant" ? "Juste avant" : "Juste après";
+    x.lisible ? `${pourEleve || x.reference === null ? "" : `${referenceScene(x.reference)} `}${x.titre ?? (pourEleve ? t("sansTitre") : "")}`.trim() : t("autreChapitre");
+  const titre = sens === "avant" ? t("avant") : t("apres");
 
   const outil = (
     <div className="voisine__outil">
       <span className="voisine__sens">{titre}</span>
       {voisines.length > 1 ? (
-        <div className="voisine__onglets" role="tablist" aria-label={`${titre} : ${voisines.length} scènes`}>
+        <div className="voisine__onglets" role="tablist" aria-label={t("onglets", { titre, n: voisines.length })}>
           {voisines.map((x, i) => (
             <button key={x.id} type="button" role="tab" aria-selected={i === choisie} onClick={() => setChoisie(i)}>
               {nom(x)}
@@ -48,14 +50,14 @@ export function ScenesVoisines({
       {v.cache ? (
         <span className="repere">
           <Icone nom="cle" />
-          lien caché
+          {t("lienCache")}
         </span>
       ) : sens === "apres" && v.libelle ? (
-        <span className="voisine__choix">si le lecteur choisit « {v.libelle} »</span>
+        <span className="voisine__choix">{t("siLeLecteur", { libelle: v.libelle })}</span>
       ) : null}
       {v.lisible ? (
-        <Link className="voisine__ouvrir" href={lienDeScene(v.id)} aria-label={`Ouvrir ${nom(v) || "la scène"}`}>
-          Ouvrir
+        <Link className="voisine__ouvrir" href={lienDeScene(v.id)} aria-label={nom(v) ? t("ouvrirLaquelle", { nom: nom(v) }) : t("ouvrirLaScene")}>
+          {t("ouvrir")}
           <Icone nom="fleche" />
         </Link>
       ) : null}

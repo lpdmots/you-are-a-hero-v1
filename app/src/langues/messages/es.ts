@@ -1,4 +1,25 @@
 import type { Catalogue } from "./fr";
+import { metier } from "./es/metier";
+import { composants } from "./es/composants";
+import { compte } from "./es/compte";
+import { colonne } from "./es/colonne";
+import { etoiles } from "./es/etoiles";
+import { entree } from "./es/entree";
+import { projets } from "./es/projets";
+import { projet } from "./es/projet";
+import { copie } from "./es/copie";
+import { blocs } from "./es/blocs";
+import { images } from "./es/images";
+import { chemins } from "./es/chemins";
+import { scene } from "./es/scene";
+import { livre } from "./es/livre";
+import { partage } from "./es/partage";
+import { lecture } from "./es/lecture";
+import { plan } from "./es/plan";
+import { preparation } from "./es/preparation";
+import { suivi } from "./es/suivi";
+import { fiches } from "./es/fiches";
+import { classes } from "./es/classes";
 
 /**
  * Les textes de l'outil en espagnol d'Espagne (F16.3), traduits par Claude d'après `fr.ts` : l'adulte et
@@ -25,7 +46,7 @@ export const es: Catalogue = {
     choisir: "Idioma del sitio",
   },
   base: {
-    aucun_eleve_sur_la_scene: "Ningún alumno se ocupa de esta escena.",
+    aucun_eleve_sur_la_scene: "Ningún alumno escribe esta escena.",
     seul_chapitre_de_la_partie: "Es el único capítulo de su parte: elimina la parte.",
     chapitre_inexistant: "Este capítulo no existe.",
     chapitre_ou_partie_inexistant: "Este capítulo o esta parte no existe.",
@@ -40,7 +61,7 @@ export const es: Catalogue = {
     plus_annulable: "Esto ya no se puede deshacer.",
     choix_non_ajoutes: "Estas opciones no se pueden añadir.",
     ajout_impossible: "Esto no se puede añadir.",
-    encouragement_inexistant: "Este ánimo no existe.",
+    encouragement_inexistant: "Este sello no existe.",
     eleve_hors_du_chapitre: "Este alumno no está asignado al capítulo de esta escena.",
     eleve_hors_de_la_classe_du_projet: "Este alumno no está inscrito en la clase del proyecto.",
     eleve_plus_inscrit: "Este alumno ya no está inscrito en esta clase.",
@@ -82,7 +103,7 @@ export const es: Catalogue = {
     eleve_ne_supprime_pas: "No puedes eliminar esta escena.",
     eleve_n_ecrit_pas: "No puedes escribir en esta escena.",
     projet_garde_son_enseignant: "Un proyecto conserva a su docente responsable.",
-    projet_personnel_sans_encouragements: "Un proyecto personal no tiene ánimos.",
+    projet_personnel_sans_encouragements: "Un proyecto personal no tiene sellos.",
     classe_terminee_sans_projet: "Una clase cuyo curso ha terminado no recibe proyectos.",
     classe_occupee: "Una clase que tiene alumnos o un proyecto no se puede eliminar.",
     partie_garde_un_chapitre: "Una parte conserva al menos un capítulo: este es el único de la suya.",
@@ -92,4 +113,26 @@ export const es: Catalogue = {
     numero_entre_1_et_9999: "Escribe un número entre 1 y 9999.",
     element_inconnu: "Elemento desconocido.",
   },
+  // Les écrans de l'adulte (lot 2 du plan, 28 novembre 2026), un fichier par espace dans ./es/
+  metier,
+  composants,
+  compte,
+  colonne,
+  etoiles,
+  entree,
+  projets,
+  projet,
+  copie,
+  blocs,
+  images,
+  chemins,
+  scene,
+  livre,
+  partage,
+  lecture,
+  plan,
+  preparation,
+  suivi,
+  fiches,
+  classes,
 };

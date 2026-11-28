@@ -1,5 +1,6 @@
 "use server";
 
+import { getTranslations } from "next-intl/server";
 import { revaliderPartout } from "@/langues/revalider";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { annulerUneEcriture, mettreUneEcriture, type EcritureMise } from "@/serveur/aides-de-la-scene";
@@ -27,7 +28,7 @@ export async function garderLaCorrection(sceneId: string, version: number, propo
 export async function annulerLaCorrection(sceneId: string, version: number, texte: unknown): Promise<Remplacement> {
   const e = await exigerEnseignant();
   const fait = await remplacerSiInchange(e, sceneId, version, texte);
-  return rafraichir(e, sceneId, fait.ok || !fait.change ? fait : { ...fait, message: "Le texte a changé entre-temps : rien n’a été annulé." });
+  return rafraichir(e, sceneId, fait.ok || !fait.change ? fait : { ...fait, message: (await getTranslations("scene"))("changeEntreTemps") });
 }
 
 /** « Mettre ce texte dans la scène », après « ✦ Écrire » (F13.6). */

@@ -1,6 +1,5 @@
 import "server-only";
 import { carnetDe } from "./ia/aides/contexte";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { paragraphesACorriger } from "@/domaine/correction";
 import { ciblesDe, estChoix } from "@/domaine/copie";
 import { referenceScene } from "@/domaine/recit";
@@ -10,6 +9,7 @@ import { texteDeScene } from "./copie";
 import { ideesChoix as aideIdees } from "./ia/aides/idees-choix";
 import { demanderUneAide } from "./ia/demander";
 import { estUuid, preparationDe } from "./recit";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * Les idées de choix (F13.3), côté serveur. Comme pour les autres aides de la scène, le serveur
@@ -35,6 +35,7 @@ export type IdeeProposee = {
 
 export type ReponseIdees = { ok: true; idees: IdeeProposee[]; reste: string | null } | { ok: false; message: string };
 
+/** En français, pour le bloc de scènes ; ici, dans la langue de l'adulte (`blocs.serveur.pasDeChoix`) */
 export const PAS_DE_CHOIX = "Ce récit se lit du début à la fin : il n’a pas de choix.";
 
 /** La fin d'un texte, en paragraphes entiers, `max` lettres environ. */
@@ -75,14 +76,15 @@ export async function demanderDesIdees(
   sceneId: string,
   options: { orientation?: unknown; dejaMontrees?: unknown } = {},
 ): Promise<ReponseIdees> {
-  if (!estUuid(sceneId)) return { ok: false, message: "Cette scène n’existe plus." };
+  const t = traducteur(e.langue, "blocs");
+  if (!estUuid(sceneId)) return { ok: false, message: t("serveur.sceneDisparue") };
   const [lieu, texte, chapitre] = await Promise.all([
     lieuDeLaScene(e, sceneId),
     texteDeScene(e, sceneId),
     e.supabase.from("scenes").select("chapitre_id").eq("id", sceneId).maybeSingle(),
   ]);
-  if (!lieu || !texte || !chapitre.data) return { ok: false, message: "Cette scène n’existe plus." };
-  if (lieu.recit !== "choix") return { ok: false, message: PAS_DE_CHOIX };
+  if (!lieu || !texte || !chapitre.data) return { ok: false, message: t("serveur.sceneDisparue") };
+  if (lieu.recit !== "choix") return { ok: false, message: t("serveur.pasDeChoix") };
   const paragraphes = finPourLesIdees(paragraphesACorriger(texte.texte).map((p) => p.texte));
   const consigne = lieu.scene.consigne?.slice(0, 1500) ?? null;
   // Sans consigne ni texte, le titre de la scène, le chapitre et la Préparation suffisent (F13, 27 octobre 2026)
@@ -114,5 +116,5 @@ export async function demanderDesIdees(
     const id = parRef.get(i.destination.ref);
     return id && !deja.has(id) ? [{ libelle: i.libelle, intention: i.intention, destination: { sorte: "existante", sceneId: id } }] : [];
   });
-  return idees.length ? { ok: true, idees, reste: r.reste } : { ok: false, message: MESSAGES_IA.pasDeReponse };
+  return idees.length ? { ok: true, idees, reste: r.reste } : { ok: false, message: traducteur(e.langue, "metier")("ia.pasDeReponse") };
 }

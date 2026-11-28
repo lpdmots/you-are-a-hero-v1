@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { createContext, use, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { avantDePartir } from "@/composants/copie/sortie";
@@ -12,19 +13,21 @@ import { tutosDeLEcran } from "@/domaine/tutos";
 import { DansLaTete } from "@/composants/DansLaTete";
 import { Icone } from "@/composants/Icone";
 import { useMessage } from "@/composants/Messages";
-import { ETAPES_DU_LIVRE, MOT_DE_MARQUE, type EtapeLivre, type MarqueEtape } from "@/domaine/livre";
-import { pluriel } from "@/domaine/texte";
+import { ETAPES_DU_LIVRE, type EtapeLivre, type MarqueEtape } from "@/domaine/livre";
 import { reglerAide } from "../../../actions-compte";
 import { accepterAvertissement, annulerPlacement, declarerChemins, declarerMiseEnPage, declarerRelu, deplacerPassage, noterEtapeDuLivre, ouvrirSceneDuLivre, retirerAcceptation } from "../../actions-livre";
 import type { PassageOrdonne } from "@/domaine/agencement";
 import { marquerFin } from "../../actions-recit";
 import { PageScene } from "../scene/[scene]/PageScene";
-import { Apercu, useApercu } from "./Apercu";
+import { Apercu, useApercu, useDateDuPdf } from "./Apercu";
 import { CePassage } from "./CePassage";
 import { EtapeImprimer } from "./Imprimer";
 import { Bulle } from "@/composants/Bulle";
 import { VoletReglages } from "./Reglages";
 import type { CheminsAffiches, PointAffiche, RelireAffiche, TacheAffichee, TacheRelireAffichee } from "./points";
+
+/** La clé d'une tâche dans `livre.taches` et `livre.fait` */
+const cleDeTache = <T extends TacheAffichee["id"] | TacheRelireAffichee["id"]>(id: T) => (id === "depart-fins" ? "departFins" : id) as T extends "depart-fins" ? "departFins" : T;
 
 /**
  * La destination Livre (F11.6) : la ligne d'étapes et l'étape ouverte. Aux deux premières
@@ -64,6 +67,9 @@ export function Livre({
 }) {
   const routeur = useRouter();
   const dire = useMessage();
+  const t = useTranslations("livre");
+  const tl = useTranslations("livre.livre");
+  const tm = useTranslations("metier");
   const etapes = ETAPES_DU_LIVRE.filter((x) => projet.aChoix || x.id !== "chemins");
   const avecAide = etape === "relire" || (etape === "chemins" && Boolean(chemins));
   const masquee = etape === "relire" ? aideMasquee.relire : aideMasquee.chemins;
@@ -91,7 +97,7 @@ export function Livre({
   const placer = (sceneId: string) => setAller({ sceneId, jeton: nouveauJeton() });
 
   const ouvrir = async (sceneId: string, o: { choix?: string; point?: PointAffiche; depuis?: string[] } = {}) => {
-    if (!(await avantDePartir())) return dire({ texte: "Vos corrections ne sont pas encore enregistrées : réessayez dans un instant." });
+    if (!(await avantDePartir())) return dire({ texte: tl("pasEnregistrees") });
     setChargement(true);
     const r = await ouvrirSceneDuLivre(projet.id, sceneId);
     setChargement(false);
@@ -101,7 +107,7 @@ export function Livre({
     placer(sceneId);
   };
   const fermer = async () => {
-    if (!(await avantDePartir())) return dire({ texte: "Vos corrections ne sont pas encore enregistrées : réessayez dans un instant." });
+    if (!(await avantDePartir())) return dire({ texte: tl("pasEnregistrees") });
     setOuverte(null);
     routeur.refresh();
   };
@@ -161,8 +167,8 @@ export function Livre({
 
   return (
     <OuvrirScene value={(sceneId, choix, point) => void ouvrir(sceneId, { choix, point })}>
-      <section className="livre" aria-label="Livre">
-        <nav className="temps" aria-label="Étapes du livre">
+      <section className="livre" aria-label={tm("onglets.livre")}>
+        <nav className="temps" aria-label={tl("etapesDuLivre")}>
           <ol>
             {etapes.map((x, i) => {
               const marque = marques[x.id];
@@ -182,14 +188,14 @@ export function Livre({
                     <span className={`temps__num${marque === "coche" ? " temps__num--faite" : ""}${marque === "fermee" ? " temps__num--fermee" : ""}`}>
                       {marque === "coche" ? <Icone nom="coche" /> : i + 1}
                     </span>
-                    <span className="temps__nom">{x.nom}</span>
+                    <span className="temps__nom">{t(`etapes.${x.id}`)}</span>
                     {marque && marque !== "coche" ? (
-                      <span className={`temps__marque temps__marque--${marque}`} title={MOT_DE_MARQUE[marque]}>
+                      <span className={`temps__marque temps__marque--${marque}`} title={t(`marques.${marque}`)}>
                         <Icone nom={marque === "reste" ? "alerte" : marque === "attente" ? "horloge" : "cadenas"} />
-                        <span className="vh"> — {MOT_DE_MARQUE[marque]}</span>
+                        <span className="vh"> — {t(`marques.${marque}`)}</span>
                       </span>
                     ) : marque === "coche" ? (
-                      <span className="vh"> — {MOT_DE_MARQUE.coche}</span>
+                      <span className="vh"> — {t("marques.coche")}</span>
                     ) : null}
                   </Link>
                 </li>
@@ -199,9 +205,9 @@ export function Livre({
           {/* À droite du titre de la page, comme sur chaque onglet (F06.5, 8 novembre 2026) */}
           {avecAide ? (
             <DansLaTete>
-              <button type="button" className="aide-bouton" title="Que fait-on maintenant ?" onClick={() => setAide(true)}>
+              <button type="button" className="aide-bouton" title={tl("aideTitre")} onClick={() => setAide(true)}>
                 <Icone nom="aide" />
-                Aide
+                {tl("aide")}
               </button>
             </DansLaTete>
           ) : etape === "page" || etape === "sortie" ? (
@@ -213,17 +219,17 @@ export function Livre({
         </nav>
 
         {enPage ? (
-          <div className="volets" role="tablist" aria-label="Mettre en page">
+          <div className="volets" role="tablist" aria-label={t("etapes.page")}>
             <div className="bascule">
               {(["reglages", "apercu"] as const).map((v) => (
                 <button key={v} type="button" role="tab" aria-selected={volet === v} data-choisi={volet === v || undefined} onClick={() => changerDeVolet(v)}>
                   <Icone nom={v === "reglages" ? "reglages" : "livre"} />
                   {/* Un nom propre à chaque « Réglages » : ceux du projet sont dans la colonne (F06.5, 8 novembre 2026) */}
-                  {v === "reglages" ? "Réglages du livre" : "Aperçu"}
+                  {v === "reglages" ? tl("reglagesDuLivre") : tl("apercu")}
                   {v === "reglages" && douteOrdre ? (
-                    <span className="volets__marque" title="Ordre des passages à confirmer">
+                    <span className="volets__marque" title={tl("ordreAConfirmer")}>
                       <Icone nom="alerte" />
-                      <span className="vh"> — ordre des passages à confirmer</span>
+                      <span className="vh"> — {tl("ordreAConfirmerBas")}</span>
                     </span>
                   ) : null}
                 </button>
@@ -240,35 +246,35 @@ export function Livre({
                   }}
                 >
                   <Icone nom="alerte" />
-                  Ordre des passages à confirmer
+                  {tl("ordreAConfirmer")}
                 </button>
                 <button type="button" className="btn btn--primaire" disabled>
                   <Icone nom="coche" />
-                  La mise en page me convient
+                  {tl("convient")}
                 </button>
               </p>
             ) : convient ? (
               <p className="volets__fait">
                 <span className="volets__coche">
                   <Icone nom="coche" />
-                  Mise en page terminée
+                  {tl("terminee")}
                 </span>
                 <button type="button" className="lien" disabled={declaration} onClick={() => void declarer(false)}>
-                  Reprendre
+                  {tl("reprendre")}
                 </button>
                 <Link className="btn btn--primaire" href={`/projet/${projet.id}/livre?etape=sortie`} scroll={false}>
-                  Imprimer et partager
+                  {t("etapes.sortie")}
                   <Icone nom="fleche" />
                 </Link>
               </p>
             ) : (
               <p className="volets__fait">
-                <Bulle question="Que se passe-t-il ensuite ?">
-                  <span>« Imprimer et partager » s’ouvre : le PDF définitif pourra être créé. Vous pourrez reprendre la mise en page.</span>
+                <Bulle question={tl("ensuiteQuestion")}>
+                  <span>{tl("ensuiteReponse")}</span>
                 </Bulle>
                 <button type="button" className="btn btn--primaire" disabled={declaration} aria-busy={declaration || undefined} onClick={() => void declarer(true)}>
                   <Icone nom="coche" />
-                  La mise en page me convient
+                  {tl("convient")}
                 </button>
               </p>
             )}
@@ -296,12 +302,12 @@ export function Livre({
         ) : avecApercu ? (
           <div className={`livre-plan${ouverte ? " livre-plan--scene" : enPage ? " livre-plan--seul" : ""}${enPage ? " livre-plan--page" : ""} livre-plan--vue-${vue}`}>
             {ouverte ? (
-              <div className="livre-plan__onglets" role="tablist" aria-label="Scène et livre">
+              <div className="livre-plan__onglets" role="tablist" aria-label={tl("sceneEtLivre")}>
                 <button type="button" role="tab" aria-selected={vue === "scene"} onClick={() => setVue("scene")}>
-                  Scène {noms[ouverte.sceneId]?.split(" · ").pop() ?? ""}
+                  {tl("ongletScene", { ref: noms[ouverte.sceneId]?.split(" · ").pop() ?? "" })}
                 </button>
                 <button type="button" role="tab" aria-selected={vue === "livre"} onClick={() => setVue("livre")}>
-                  Dans le livre
+                  {t("dansLeLivre")}
                 </button>
               </div>
             ) : null}
@@ -343,7 +349,7 @@ export function Livre({
                               }}
                             >
                               <Icone nom="fleche-g" />
-                              Revenir au {noms[ouverte.depuis[ouverte.depuis.length - 1]]?.split(" · ")[0] ?? "passage précédent"}
+                              {tl("revenir", { nom: noms[ouverte.depuis[ouverte.depuis.length - 1]]?.split(" · ")[0] ?? tl("passagePrecedent") })}
                             </button>
                           </p>
                         ) : null}
@@ -359,7 +365,7 @@ export function Livre({
               ) : (
                 fiche
               )}
-              {chargement ? <p className="livre-plan__chargement" role="status">Ouverture de la scène…</p> : null}
+              {chargement ? <p className="livre-plan__chargement" role="status">{tl("ouverture")}</p> : null}
             </div>
             <div className="livre-plan__droite">
               <div ref={setPanneau} className="livre-plan__panneau" />
@@ -369,7 +375,7 @@ export function Livre({
                 modeParDefaut={enPage ? "double" : "agrandie"}
                 choisie={ouverte?.sceneId ?? null}
                 aller={aller}
-                nommer={(id) => noms[id] ?? "ce passage"}
+                nommer={(id) => noms[id] ?? tl("cePassage")}
                 peuRemplies={enPage}
                 suggerer={
                   enPage && passages
@@ -378,7 +384,7 @@ export function Livre({
                         placer: async (sceneId, apres) => {
                           const r = await deplacerPassage(projet.id, sceneId, { sorte: "apres", numero: apres });
                           if (!r.ok) return dire({ texte: r.erreur });
-                          setDerniere({ texte: `Passé du n° ${r.avant} au n° ${r.apres} · les renvois suivent.`, annuler: () => annulerPlacement(projet.id, r.annuler), jeton: nouveauJeton() });
+                          setDerniere({ texte: t("deplace", { avant: String(r.avant), apres: String(r.apres) }), annuler: () => annulerPlacement(projet.id, r.annuler), jeton: nouveauJeton() });
                         },
                       }
                     : undefined
@@ -387,7 +393,7 @@ export function Livre({
                   enPage ? (
                     <p className="apercu__consigne">
                       <Icone nom="main" />
-                      Cliquez sur un passage pour régler sa place dans le livre.
+                      {tl("consignePage")}
                     </p>
                   ) : null
                 }
@@ -401,12 +407,12 @@ export function Livre({
                         className="btn btn--petit"
                         onClick={async () => {
                           const r = await derniere.annuler();
-                          if (!r.ok) return dire({ texte: "L’annulation n’a pas pu se faire." });
+                          if (!r.ok) return dire({ texte: t("erreurs.annulationRatee") });
                           setDerniere(null);
                           routeur.refresh();
                         }}
                       >
-                        Annuler
+                        {t("annuler")}
                       </button>
                     </div>
                   ) : null
@@ -416,16 +422,15 @@ export function Livre({
                 barre={
                   aParcourir.length ? (
                     // Le triangle prend la couleur du point le plus grave : ambre s'il n'y a qu'à confirmer (septembre sans alerte, F11-AC89)
-                    <span className={`parcours${aParcourir.some((p) => p.gravite === "bloque") ? "" : " parcours--avert"}`} role="group" aria-label="Parcourir les problèmes">
+                    <span className={`parcours${aParcourir.some((p) => p.gravite === "bloque") ? "" : " parcours--avert"}`} role="group" aria-label={tl("parcourir")}>
                       <span className="parcours__nom">
                         <Icone nom="alerte" />
-                        Problèmes {rangProbleme >= 0 ? `${rangProbleme + 1} / ` : ""}
-                        {aParcourir.length}
+                        {rangProbleme >= 0 ? tl("problemesRang", { rang: rangProbleme + 1, total: aParcourir.length }) : tl("problemes", { total: aParcourir.length })}
                       </span>
-                      <button type="button" className="parcours__b" aria-label="Problème précédent" onClick={() => parcourir(-1)}>
+                      <button type="button" className="parcours__b" aria-label={tl("problemePrecedent")} onClick={() => parcourir(-1)}>
                         <Icone nom="chevron-haut" />
                       </button>
-                      <button type="button" className="parcours__b" aria-label="Problème suivant" onClick={() => parcourir(1)}>
+                      <button type="button" className="parcours__b" aria-label={tl("problemeSuivant")} onClick={() => parcourir(1)}>
                         <Icone nom="chevron-bas" />
                       </button>
                     </span>
@@ -460,89 +465,59 @@ const OuvrirScene = createContext<((sceneId: string, choix?: string, point?: Poi
 
 // ——— Aide à l'ouverture de l'étape (F11-AC79) ———
 
-const AIDES: Record<"relire" | "chemins", { titre: string; questions: (aChoix: boolean) => { question: string; reponse: ReactNode }[] }> = {
-  relire: {
-    titre: "Relire",
-    questions: () => [
+/** Les questions de l'écran d'aide d'une étape, dans la langue de l'écran */
+function questionsDeLAide(etape: "relire" | "chemins", t: ReturnType<typeof useTranslations<"livre">>): { question: string; reponse: ReactNode }[] {
+  if (etape === "relire") {
+    return [
       {
-        question: "Que fait-on maintenant ?",
+        question: t("aide.relire.faireQuestion"),
         reponse: (
           <>
-            <p>On lit le livre tel qu’il sera imprimé, et on corrige ce qu’on voit, directement dans la scène.</p>
+            <p>{t("aide.relire.faireReponse")}</p>
             <ol className="aide-etape__taches">
-              <li>Ce qui reste à écrire</li>
-              <li>Erreurs graves</li>
-              <li>À confirmer</li>
-              <li>Lire et corriger</li>
+              <li>{t("taches.ecrire")}</li>
+              <li>{t("taches.graves")}</li>
+              <li>{t("taches.confirmer")}</li>
+              <li>{t("taches.lire")}</li>
             </ol>
           </>
         ),
       },
-      {
-        question: "Comment corriger une coquille ?",
-        reponse: <p>Cliquez sur le passage dans l’aperçu : sa scène s’ouvre à côté. Ce que vous écrivez entre dans la scène, et l’aperçu se met à jour.</p>,
-      },
-      {
-        question: "Et les scènes à finir ?",
-        reponse: (
-          <p>
-            Elles se terminent dans le Suivi. Une scène qui ne sera pas finie peut être exclue du livre, depuis son menu ⋯ : elle reste dans le
-            projet.
-          </p>
-        ),
-      },
-      {
-        question: "À quoi sert le PDF de travail ?",
-        reponse: <p>À relire sur papier. Il porte la référence de chaque scène, pour retrouver vos annotations, et ne peut pas servir de livre.</p>,
-      },
-    ],
-  },
-  chemins: {
-    titre: "Vérifier les chemins",
-    questions: () => [
-      {
-        question: "Que fait-on maintenant ?",
-        reponse: (
-          <>
-            <p>On vérifie que chaque choix mène quelque part et que chaque chemin a une fin.</p>
-            <ol className="aide-etape__taches">
-              <li>Départ et fins</li>
-              <li>Choix à relier</li>
-              <li>Passages à confirmer</li>
-              <li>Tester la lecture, si vous le souhaitez</li>
-            </ol>
-          </>
-        ),
-      },
-      {
-        question: "Que veut dire « Aucun chemin n’y mène » ?",
-        reponse: <p>Aucun choix ne conduit à ce passage depuis le départ. C’est peut-être voulu, comme un passage caché, ou c’est un oubli.</p>,
-      },
-      {
-        question: "Que veut dire « C’est voulu » ?",
-        reponse: (
-          <p>
-            Vous gardez le passage tel quel : il ne compte plus parmi ce qui reste à faire. Si ses chemins changent, la question vous est posée de nouveau. Un
-            problème qui bloque le livre, lui, se corrige.
-          </p>
-        ),
-      },
-      {
-        question: "Et les scènes à finir ?",
-        reponse: <p>Leurs choix seront vérifiés une fois qu’elles seront prêtes pour le livre. En attendant, elles ne sont pas signalées ici.</p>,
-      },
-    ],
-  },
-};
+      { question: t("aide.relire.coquilleQuestion"), reponse: <p>{t("aide.relire.coquilleReponse")}</p> },
+      { question: t("aide.relire.finirQuestion"), reponse: <p>{t("aide.relire.finirReponse")}</p> },
+      { question: t("aide.relire.pdfQuestion"), reponse: <p>{t("aide.relire.pdfReponse")}</p> },
+    ];
+  }
+  return [
+    {
+      question: t("aide.chemins.faireQuestion"),
+      reponse: (
+        <>
+          <p>{t("aide.chemins.faireReponse")}</p>
+          <ol className="aide-etape__taches">
+            <li>{t("taches.departFins")}</li>
+            <li>{t("taches.choix")}</li>
+            <li>{t("taches.passages")}</li>
+            <li>{t("aide.chemins.essai")}</li>
+          </ol>
+        </>
+      ),
+    },
+    { question: t("aide.chemins.aucunQuestion"), reponse: <p>{t("aide.chemins.aucunReponse")}</p> },
+    { question: t("aide.chemins.vouluQuestion"), reponse: <p>{t("aide.chemins.vouluReponse")}</p> },
+    { question: t("aide.chemins.finirQuestion"), reponse: <p>{t("aide.chemins.finirReponse")}</p> },
+  ];
+}
 
 function AideEtape({
   etape, aChoix, rang, dejaVue, masquee, onCommencer,
 }: { etape: "relire" | "chemins"; aChoix: boolean; rang: number; dejaVue: boolean; masquee: boolean; onCommencer: () => void }) {
+  const t = useTranslations("livre");
   const [, lancer] = useTransition();
   return (
     <EcranAide
-      rang={`Étape ${rang}`}
-      titre={AIDES[etape].titre}
+      rang={t("aide.etape", { rang })}
+      titre={t(`etapes.${etape}`)}
       dejaVue={dejaVue}
       masquee={masquee}
       onCommencer={() => {
@@ -551,7 +526,7 @@ function AideEtape({
         onCommencer();
       }}
       onMasquer={(m) => lancer(() => reglerAide(`livre-${etape}`, m))}
-      questions={AIDES[etape].questions(aChoix)}
+      questions={questionsDeLAide(etape, t)}
       tutos={tutosDeLEcran(etape === "relire" ? "livre-relire" : "livre-chemins", { aChoix, deClasse: true })}
     />
   );
@@ -559,14 +534,9 @@ function AideEtape({
 
 // ——— « Vérifier les chemins » ———
 
-const FAIT: Record<TacheAffichee["id"], string> = {
-  "depart-fins": "Le départ et les fins sont en place.",
-  choix: "Tous les choix mènent quelque part.",
-  passages: "Rien à confirmer.",
-  essai: "",
-};
-
 function FicheChemins({ projetId, chemins, fermee }: { projetId: string; chemins: CheminsAffiches; fermee: boolean }) {
+  const t = useTranslations("livre");
+  const tl = useTranslations("livre.livre");
   const { taches } = chemins;
   const [choisie, setChoisie] = useState<TacheAffichee["id"]>(() => (taches.find((t) => t.points.length) ?? taches[taches.length - 1]).id);
   const cour = taches.find((t) => t.id === choisie) ?? taches[0];
@@ -577,29 +547,29 @@ function FicheChemins({ projetId, chemins, fermee }: { projetId: string; chemins
     <section className="carnet-fiche carnet-fiche--decision controles" aria-labelledby="controles-t">
       <header>
         <Icone nom="chemins" />
-        <h2 id="controles-t">Vérifier les chemins</h2>
+        <h2 id="controles-t">{t("etapes.chemins")}</h2>
       </header>
       <div className="carnet-fiche__corps">
-        <ol className="fil-taches" aria-label="Tâches de l’étape">
-          {taches.map((t, k) => (
-            <li key={t.id}>
-              <button type="button" className="fil__b" aria-current={t === cour ? "step" : undefined} onClick={() => setChoisie(t.id)}>
-                <span className={`fil__n${t.faite ? " fil__n--faite" : ""}`} aria-hidden="true">
-                  {t.faite ? <Icone nom="coche" /> : k + 1}
+        <ol className="fil-taches" aria-label={tl("tachesDeLEtape")}>
+          {taches.map((x, k) => (
+            <li key={x.id}>
+              <button type="button" className="fil__b" aria-current={x === cour ? "step" : undefined} onClick={() => setChoisie(x.id)}>
+                <span className={`fil__n${x.faite ? " fil__n--faite" : ""}`} aria-hidden="true">
+                  {x.faite ? <Icone nom="coche" /> : k + 1}
                 </span>
                 <span className="fil__nom">
-                  {t.nom}
-                  {t.faite ? <span className="vh"> — fait</span> : null}
+                  {t(`taches.${cleDeTache(x.id)}`)}
+                  {x.faite ? <span className="vh"> — {tl("faite")}</span> : null}
                 </span>
-                {t.points.length ? (
-                  <span className={`compte compte--${t.avert ? "avert" : "bloque"}`}>
-                    {t.points.length}
-                    <span className="vh"> {t.avert ? "à confirmer" : "à corriger"}</span>
+                {x.points.length ? (
+                  <span className={`compte compte--${x.avert ? "avert" : "bloque"}`}>
+                    {x.points.length}
+                    <span className="vh"> {x.avert ? tl("aConfirmer") : tl("aCorriger")}</span>
                   </span>
-                ) : t.attente ? (
-                  <span className="fil__marque" title="En attente de l’écriture">
+                ) : x.attente ? (
+                  <span className="fil__marque" title={tl("enAttente")}>
                     <Icone nom="horloge" />
-                    <span className="vh"> — en attente de l’écriture</span>
+                    <span className="vh"> — {t("marques.attente")}</span>
                   </span>
                 ) : null}
               </button>
@@ -609,7 +579,7 @@ function FicheChemins({ projetId, chemins, fermee }: { projetId: string; chemins
 
         <div className="tache-panneau" role="group" aria-labelledby="tache-t">
           <h3 className="vh" id="tache-t">
-            {cour.nom}
+            {t(`taches.${cleDeTache(cour.id)}`)}
           </h3>
           {cour.id === "essai" ? (
             <Declaration projetId={projetId} chemins={chemins} />
@@ -622,11 +592,11 @@ function FicheChemins({ projetId, chemins, fermee }: { projetId: string; chemins
                   ))}
                 </ul>
               ) : cour.attente ? (
-                <p className="tache__aide">Rien pour l’instant.</p>
+                <p className="tache__aide">{tl("rienPourLInstant")}</p>
               ) : (
                 <p className="tache__ok">
                   <Icone nom="coche" />
-                  {cour.id === "passages" && cour.acceptes.length ? "Tout est confirmé." : FAIT[cour.id]}
+                  {cour.id === "passages" && cour.acceptes.length ? tl("toutConfirme") : t(`fait.${cleDeTache(cour.id)}`)}
                 </p>
               )}
               {cour.acceptes.length ? <Acceptes projetId={projetId} points={cour.acceptes} /> : null}
@@ -637,7 +607,7 @@ function FicheChemins({ projetId, chemins, fermee }: { projetId: string; chemins
         {chemins.aSavoir.length ? (
           <details className="asavoir">
             <summary>
-              <Icone nom="info" />À savoir <span className="compte">{chemins.aSavoir.length}</span>
+              <Icone nom="info" />{tl("aSavoir")} <span className="compte">{chemins.aSavoir.length}</span>
             </summary>
             <ul className="points">
               {chemins.aSavoir.map((p) => (
@@ -650,22 +620,20 @@ function FicheChemins({ projetId, chemins, fermee }: { projetId: string; chemins
         {chemins.finir ? (
           <p className="fiche-note">
             <Icone nom="horloge" />
-            <span>
-              {chemins.finir} scène{pluriel(chemins.finir)} à finir : {chemins.finir > 1 ? "leurs choix seront vérifiés" : "ses choix seront vérifiés"} ensuite.
-            </span>
+            <span>{tl("finirChemins", { n: chemins.finir })}</span>
           </p>
         ) : null}
 
         <p className="tache__suite">
           {suivante ? (
             <button type="button" className="btn btn--petit" onClick={() => setChoisie(suivante.id)}>
-              Continuer
+              {t("continuer")}
               <Icone nom="fleche" />
             </button>
           ) : (
             <Link className={`controles__suite${fermee ? "" : " controles__suite--prete"}`} href={`/projet/${projetId}/livre?etape=page`} scroll={false}>
               {fermee ? <Icone nom="cadenas" /> : null}
-              Étape suivante : Mettre en page
+              {tl("etapeSuivante", { nom: t("etapes.page") })}
               {fermee ? null : <Icone nom="fleche" />}
             </Link>
           )}
@@ -681,58 +649,60 @@ function FicheChemins({ projetId, chemins, fermee }: { projetId: string; chemins
  * ligne, n'est proposé qu'à « Vérifier les chemins » : chaque temps n'a que ses commandes (F11.6, révision de novembre 2026).
  */
 function CartePoint({ projetId, point, sansOuvrir, sansChemins }: { projetId: string; point: PointAffiche; sansOuvrir?: boolean; sansChemins?: boolean }) {
+  const t = useTranslations("livre");
+  const tl = useTranslations("livre.livre");
   const dire = useMessage();
   const ouvrirACote = use(OuvrirScene);
   const [occupe, lancer] = useTransition();
   const accepter = () =>
     lancer(async () => {
       const r = await accepterAvertissement(projetId, point.cle);
-      dire({ texte: r.ok ? (point.accepterLibelle ? "C’est noté : l’image reste telle quelle." : "C’est noté : ce passage reste tel quel.") : r.erreur });
+      dire({ texte: r.ok ? (point.garderAinsi ? tl("noteImage") : tl("notePassage")) : r.erreur });
     });
   const fin = (sceneId: string) =>
     lancer(async () => {
       const r = await marquerFin(sceneId, true);
-      dire({ texte: r.ok ? `${point.ref ?? "La scène"} est une fin du livre.` : r.erreur });
+      dire({ texte: r.ok ? tl("estUneFin", { nom: point.ref ?? tl("laScene") }) : r.erreur });
     });
   return (
     <li className={`point point--${point.gravite}`}>
       {point.ref ? (
         <p className="point__scene">
-          <span className="code">{point.ref}</span> {point.titre ?? ""}
+          <span className="code">{point.ref}</span> {titreDuPoint(point, t)}
         </p>
       ) : null}
-      <p className="point__quoi">{point.quoi}</p>
-      {point.suite ? <p className="point__suite">{point.suite}</p> : null}
+      <p className="point__quoi">{t(`points.${point.quoi.cle}`, point.quoi.valeurs)}</p>
+      {point.suite ? <p className="point__suite">{t(`points.${point.suite.cle}`, point.suite.valeurs)}</p> : null}
       <p className="point__actions">
         {point.accepter ? (
           <button type="button" className="btn btn--petit" aria-busy={occupe || undefined} disabled={occupe} onClick={accepter}>
             <Icone nom="coche" />
-            {point.accepterLibelle ?? "C’est voulu"}
+            {point.garderAinsi ? tl("garderAinsi") : tl("cestVoulu")}
           </button>
         ) : null}
         {point.fin ? (
           <button type="button" className="btn btn--petit" aria-busy={occupe || undefined} disabled={occupe} onClick={() => fin(point.fin!)}>
             <Icone nom="fin" />
-            Marquer comme fin
+            {tl("marquerFin")}
           </button>
         ) : null}
         {sansOuvrir ? null : ouvrirACote && point.sceneId ? (
           <button type="button" className="lien" onClick={() => ouvrirACote(point.sceneId!, point.choix, point)}>
-            Ouvrir la scène
+            {tl("ouvrirLaScene")}
           </button>
         ) : point.ouvrir ? (
           <Link className="lien" href={point.ouvrir}>
-            Ouvrir la scène
+            {tl("ouvrirLaScene")}
           </Link>
         ) : null}
         {point.chemins && !sansChemins ? (
-          <Link className="point__chemins" href={point.chemins} title="Voir dans les chemins" aria-label="Voir dans les chemins">
+          <Link className="point__chemins" href={point.chemins} title={tl("voirChemins")} aria-label={tl("voirChemins")}>
             <Icone nom="chemins" />
           </Link>
         ) : null}
         {point.lien ? (
           <Link className="lien" href={point.lien.href}>
-            {point.lien.texte}
+            {tl(point.lien.texte)}
           </Link>
         ) : null}
       </p>
@@ -740,20 +710,25 @@ function CartePoint({ projetId, point, sansOuvrir, sansChemins }: { projetId: st
   );
 }
 
+/** Le titre d'un point : celui de sa scène, ou le nom de sa page de présentation dans la langue de l'écran. */
+const titreDuPoint = (point: PointAffiche, t: ReturnType<typeof useTranslations<"livre">>): string => (point.page ? t(`pages.${point.page}`) : (point.titre ?? ""));
+
 /** Les avertissements acceptés, repliés : ils restent consultables, et l'acceptation se retire. */
 function Acceptes({ projetId, points }: { projetId: string; points: PointAffiche[] }) {
+  const t = useTranslations("livre");
+  const tl = useTranslations("livre.livre");
   const dire = useMessage();
   const [occupe, lancer] = useTransition();
   return (
     <details className="acceptes">
       <summary>
-        {points.length} accepté{pluriel(points.length)} · Revoir
+        {tl("acceptes", { n: points.length })}
       </summary>
       <ul>
         {points.map((p) => (
           <li key={p.cle}>
             <span>
-              {p.ref ? <span className="code">{p.ref}</span> : null} {p.titre ?? ""} — {p.quoi}
+              {p.ref ? <span className="code">{p.ref}</span> : null} {titreDuPoint(p, t)} — {t(`points.${p.quoi.cle}`, p.quoi.valeurs)}
             </span>
             <button
               type="button"
@@ -763,11 +738,11 @@ function Acceptes({ projetId, points }: { projetId: string; points: PointAffiche
               onClick={() =>
                 lancer(async () => {
                   const r = await retirerAcceptation(projetId, p.cle);
-                  dire({ texte: r.ok ? "Ce passage est de nouveau à confirmer." : r.erreur });
+                  dire({ texte: r.ok ? tl("deNouveauAConfirmer") : r.erreur });
                 })
               }
             >
-              Revoir
+              {t("revoir")}
             </button>
           </li>
         ))}
@@ -778,6 +753,8 @@ function Acceptes({ projetId, points }: { projetId: string; points: PointAffiche
 
 /** « J'ai vérifié les chemins » : la dernière tâche, quand il ne reste rien (F11.6). */
 function Declaration({ projetId, chemins }: { projetId: string; chemins: CheminsAffiches }) {
+  const t = useTranslations("livre");
+  const tl = useTranslations("livre.livre");
   const dire = useMessage();
   const [occupe, lancer] = useTransition();
   const declarer = (oui: boolean) =>
@@ -787,22 +764,22 @@ function Declaration({ projetId, chemins }: { projetId: string; chemins: Chemins
     });
   return (
     <>
-      <p className="tache__aide">Lisez le livre comme un lecteur, en suivant ses choix : c’est facultatif.</p>
+      <p className="tache__aide">{tl("lisezCommeUnLecteur")}</p>
       <p className="tache__cmd">
         <Link className="btn btn--petit" href={`/projet/${projetId}/lecture?de=livre`}>
           <Icone nom="livre" />
-          Tester la lecture
+          {t("taches.essai")}
         </Link>
       </p>
       {chemins.terminee ? (
         <>
           <p className="tache__ok">
             <Icone nom="coche" />
-            Chemins vérifiés.
+            {tl("cheminsVerifies")}
           </p>
           <p className="tache__cmd">
             <button type="button" className="lien" disabled={occupe} onClick={() => declarer(false)}>
-              Revenir sur cette déclaration
+              {tl("revenirDeclaration")}
             </button>
           </p>
         </>
@@ -810,11 +787,11 @@ function Declaration({ projetId, chemins }: { projetId: string; chemins: Chemins
         <>
           <p className="tache__aide">
             <Icone nom="horloge" />
-            Vous l’avez déclaré. La coche reviendra quand il ne restera plus rien à faire.
+            {tl("declare")}
           </p>
           <p className="tache__cmd">
             <button type="button" className="lien" disabled={occupe} onClick={() => declarer(false)}>
-              Revenir sur cette déclaration
+              {tl("revenirDeclaration")}
             </button>
           </p>
         </>
@@ -823,11 +800,11 @@ function Declaration({ projetId, chemins }: { projetId: string; chemins: Chemins
           <p className="tache__cmd">
             <button type="button" className="btn btn--primaire" disabled={!chemins.declarable || occupe} aria-busy={occupe || undefined} onClick={() => declarer(true)}>
               <Icone nom="coche" />
-              J’ai vérifié les chemins
+              {tl("jaiVerifie")}
             </button>
           </p>
           {/* Avec des scènes à finir, la ligne à l'horloge du pied de la fiche le dit déjà */}
-          {chemins.declarable || chemins.finir ? null : <p className="tache__aide">Possible quand les tâches précédentes sont terminées.</p>}
+          {chemins.declarable || chemins.finir ? null : <p className="tache__aide">{tl("possibleTaches")}</p>}
         </>
       )}
     </>
@@ -835,13 +812,6 @@ function Declaration({ projetId, chemins }: { projetId: string; chemins: Chemins
 }
 
 // ——— « Relire » ———
-
-const FAIT_RELIRE: Record<TacheRelireAffichee["id"], string> = {
-  ecrire: "Toutes les scènes sont prêtes pour le livre.",
-  graves: "Aucune erreur grave.",
-  confirmer: "Rien à confirmer.",
-  lire: "",
-};
 
 /** « Relire » (F11.6) : quatre tâches, en colonne à côté de l'aperçu. */
 function FicheRelire({
@@ -853,6 +823,8 @@ function FicheRelire({
   fermee: boolean;
   suivante: "chemins" | "page";
 }) {
+  const t = useTranslations("livre");
+  const tl = useTranslations("livre.livre");
   const { taches } = relire;
   const [choisie, setChoisie] = useState<TacheRelireAffichee["id"]>(() => (taches.find((t) => t.points.length) ?? (relire.finir ? taches[0] : taches[taches.length - 1])).id);
   const cour = taches.find((t) => t.id === choisie) ?? taches[0];
@@ -862,34 +834,34 @@ function FicheRelire({
     <section className="carnet-fiche carnet-fiche--decision controles" aria-labelledby="relire-t">
       <header>
         <Icone nom="loupe" />
-        <h2 id="relire-t">Relire</h2>
+        <h2 id="relire-t">{t("etapes.relire")}</h2>
       </header>
       <div className="carnet-fiche__corps">
-        <ol className="fil-taches" aria-label="Tâches de l’étape">
-          {taches.map((t, k) => (
-            <li key={t.id}>
-              <button type="button" className="fil__b" aria-current={t === cour ? "step" : undefined} onClick={() => setChoisie(t.id)}>
-                <span className={`fil__n${t.faite ? " fil__n--faite" : ""}`} aria-hidden="true">
-                  {t.faite ? <Icone nom="coche" /> : k + 1}
+        <ol className="fil-taches" aria-label={tl("tachesDeLEtape")}>
+          {taches.map((x, k) => (
+            <li key={x.id}>
+              <button type="button" className="fil__b" aria-current={x === cour ? "step" : undefined} onClick={() => setChoisie(x.id)}>
+                <span className={`fil__n${x.faite ? " fil__n--faite" : ""}`} aria-hidden="true">
+                  {x.faite ? <Icone nom="coche" /> : k + 1}
                 </span>
                 <span className="fil__nom">
-                  {t.nom}
-                  {t.faite ? <span className="vh"> — fait</span> : null}
+                  {t(`taches.${x.id}`)}
+                  {x.faite ? <span className="vh"> — {tl("faite")}</span> : null}
                 </span>
-                {t.id === "ecrire" && relire.finir ? (
-                  <span className="fil__marque" title="En attente de l’écriture">
+                {x.id === "ecrire" && relire.finir ? (
+                  <span className="fil__marque" title={tl("enAttente")}>
                     <Icone nom="horloge" />
-                    <span className="vh"> — en attente de l’écriture</span>
+                    <span className="vh"> — {t("marques.attente")}</span>
                   </span>
-                ) : t.points.length ? (
-                  <span className={`compte compte--${t.avert ? "avert" : "bloque"}`}>
-                    {t.points.length}
-                    <span className="vh"> {t.avert ? "à confirmer" : "à corriger"}</span>
+                ) : x.points.length ? (
+                  <span className={`compte compte--${x.avert ? "avert" : "bloque"}`}>
+                    {x.points.length}
+                    <span className="vh"> {x.avert ? tl("aConfirmer") : tl("aCorriger")}</span>
                   </span>
-                ) : t.attente ? (
-                  <span className="fil__marque" title="En attente de l’écriture">
+                ) : x.attente ? (
+                  <span className="fil__marque" title={tl("enAttente")}>
                     <Icone nom="horloge" />
-                    <span className="vh"> — en attente de l’écriture</span>
+                    <span className="vh"> — {t("marques.attente")}</span>
                   </span>
                 ) : null}
               </button>
@@ -899,22 +871,20 @@ function FicheRelire({
 
         <div className="tache-panneau" role="group" aria-labelledby="tache-relire-t">
           <h3 className="vh" id="tache-relire-t">
-            {cour.nom}
+            {t(`taches.${cour.id}`)}
           </h3>
           {cour.id === "ecrire" ? (
             relire.finir ? (
               <p className="tache__cmd">
-                <span className="tache__chiffre">
-                  <b>{relire.finir}</b> scène{pluriel(relire.finir)} à finir
-                </span>
+                <span className="tache__chiffre">{tl.rich("scenesAFinir", { n: relire.finir, b: (m) => <b>{m}</b> })}</span>
                 <Link className="btn btn--petit" href={`/projet/${projet.id}/suivi?livre=finir&direct=1`}>
-                  Voir dans le Suivi
+                  {tl("voirSuivi")}
                 </Link>
               </p>
             ) : (
               <p className="tache__ok">
                 <Icone nom="coche" />
-                {FAIT_RELIRE.ecrire}
+                {t("fait.ecrire")}
               </p>
             )
           ) : cour.id === "lire" ? (
@@ -928,11 +898,11 @@ function FicheRelire({
                   ))}
                 </ul>
               ) : cour.attente ? (
-                <p className="tache__aide">Rien pour l’instant.</p>
+                <p className="tache__aide">{tl("rienPourLInstant")}</p>
               ) : (
                 <p className="tache__ok">
                   <Icone nom="coche" />
-                  {cour.id === "confirmer" && cour.acceptes.length ? "Tout est confirmé." : FAIT_RELIRE[cour.id]}
+                  {cour.id === "confirmer" && cour.acceptes.length ? tl("toutConfirme") : t(`fait.${cour.id}`)}
                 </p>
               )}
               {cour.acceptes.length ? <Acceptes projetId={projet.id} points={cour.acceptes} /> : null}
@@ -943,7 +913,7 @@ function FicheRelire({
         {relire.aSavoir.length ? (
           <details className="asavoir">
             <summary>
-              <Icone nom="info" />À savoir <span className="compte">{relire.aSavoir.length}</span>
+              <Icone nom="info" />{tl("aSavoir")} <span className="compte">{relire.aSavoir.length}</span>
             </summary>
             <ul className="points">
               {relire.aSavoir.map((p) => (
@@ -956,18 +926,18 @@ function FicheRelire({
         <p className="tache__suite">
           {apres ? (
             <button type="button" className="btn btn--petit" onClick={() => setChoisie(apres.id)}>
-              Continuer
+              {t("continuer")}
               <Icone nom="fleche" />
             </button>
           ) : suivante === "chemins" ? (
             <Link className="controles__suite controles__suite--prete" href={`/projet/${projet.id}/livre?etape=chemins`} scroll={false}>
-              Étape suivante : Vérifier les chemins
+              {tl("etapeSuivante", { nom: t("etapes.chemins") })}
               <Icone nom="fleche" />
             </Link>
           ) : (
             <Link className={`controles__suite${fermee ? "" : " controles__suite--prete"}`} href={`/projet/${projet.id}/livre?etape=page`} scroll={false}>
               {fermee ? <Icone nom="cadenas" /> : null}
-              Étape suivante : Mettre en page
+              {tl("etapeSuivante", { nom: t("etapes.page") })}
               {fermee ? null : <Icone nom="fleche" />}
             </Link>
           )}
@@ -979,6 +949,7 @@ function FicheRelire({
 
 /** « Lire et corriger » : la lecture continue dans l'aperçu, le PDF de travail, puis « J'ai relu le livre » (F11-AC88). */
 function LireEtCorriger({ projet, relire, pdfDeTravail }: { projet: { id: string; aChoix: boolean }; relire: RelireAffiche; pdfDeTravail: PdfAffiche | null }) {
+  const tl = useTranslations("livre.livre");
   const dire = useMessage();
   const [occupe, lancer] = useTransition();
   const declarer = (oui: boolean) =>
@@ -988,11 +959,11 @@ function LireEtCorriger({ projet, relire, pdfDeTravail }: { projet: { id: string
     });
   return (
     <>
-      <p className="tache__aide">Lisez le livre dans l’aperçu. Un clic sur un passage ouvre sa scène à côté, pour la corriger sur place.</p>
+      <p className="tache__aide">{tl("lisezApercu")}</p>
       {projet.aChoix ? null : (
         <p className="tache__cmd">
           <Link className="lien" href={`/projet/${projet.id}/lecture?de=livre`}>
-            Lire comme un lecteur
+            {tl("lireCommeLecteur")}
           </Link>
         </p>
       )}
@@ -1001,11 +972,11 @@ function LireEtCorriger({ projet, relire, pdfDeTravail }: { projet: { id: string
           <>
             <p className="tache__ok">
               <Icone nom="coche" />
-              Livre relu.
+              {tl("livreRelu")}
             </p>
             <p className="tache__cmd">
               <button type="button" className="lien" disabled={occupe} onClick={() => declarer(false)}>
-                Revenir sur cette déclaration
+                {tl("revenirDeclaration")}
               </button>
             </p>
           </>
@@ -1013,11 +984,11 @@ function LireEtCorriger({ projet, relire, pdfDeTravail }: { projet: { id: string
           <>
             <p className="tache__aide">
               <Icone nom="horloge" />
-              Vous l’avez déclaré. La coche reviendra quand il ne restera plus rien à faire.
+              {tl("declare")}
             </p>
             <p className="tache__cmd">
               <button type="button" className="lien" disabled={occupe} onClick={() => declarer(false)}>
-                Revenir sur cette déclaration
+                {tl("revenirDeclaration")}
               </button>
             </p>
           </>
@@ -1026,12 +997,12 @@ function LireEtCorriger({ projet, relire, pdfDeTravail }: { projet: { id: string
             <p className="tache__cmd">
               <button type="button" className="btn btn--primaire" disabled={!relire.declarable || occupe} aria-busy={occupe || undefined} onClick={() => declarer(true)}>
                 <Icone nom="coche" />
-                J’ai relu le livre
+                {tl("jaiRelu")}
               </button>
             </p>
             {relire.declarable ? null : (
               <p className="tache__aide">
-                {relire.finir ? "Possible quand toutes les scènes seront prêtes pour le livre." : "Possible quand les tâches précédentes sont terminées."}
+                {relire.finir ? tl("possibleScenes") : tl("possibleTaches")}
               </p>
             )}
           </>
@@ -1043,14 +1014,20 @@ function LireEtCorriger({ projet, relire, pdfDeTravail }: { projet: { id: string
   );
 }
 
-/** Un PDF du livre tel que l'écran le nomme. */
-export type PdfAffiche = { id: string; etat: string; pages: number };
+/**
+ * Un PDF du livre tel que l'écran le nomme : `etat`, « état du 13 novembre, 17 h 50 », en français ; avec
+ * `etatDu`, l'heure de l'état, la date se dit dans la langue de l'écran (F16).
+ */
+export type PdfAffiche = { id: string; etat: string; pages: number; etatDu?: string };
 
 /**
  * Le PDF de travail (F11.2), pour relire sur papier : composé sur le serveur en quelques
  * secondes, puis téléchargé. Seul le dernier est gardé.
  */
 function PdfDeTravail({ projetId, dernier }: { projetId: string; dernier: PdfAffiche | null }) {
+  const t = useTranslations("livre");
+  const tl = useTranslations("livre.livre");
+  const dateDuPdf = useDateDuPdf();
   const [pdf, setPdf] = useState(dernier);
   const [calcul, setCalcul] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -1059,15 +1036,15 @@ function PdfDeTravail({ projetId, dernier }: { projetId: string; dernier: PdfAff
     setErreur(null);
     try {
       const reponse = await fetch(`/livre/${projetId}/pdf`, { method: "POST" });
-      const r = (await reponse.json()) as { ok: true; id: string; etat: string; pages: number; adresse: string } | { ok: false; erreur: string };
+      const r = (await reponse.json()) as { ok: true; id: string; etat: string; etatDu?: string; pages: number; adresse: string } | { ok: false; erreur: string };
       if (!r.ok) {
         setErreur(r.erreur);
         return;
       }
-      setPdf({ id: r.id, etat: r.etat, pages: r.pages });
+      setPdf({ id: r.id, etat: r.etat, etatDu: r.etatDu, pages: r.pages });
       window.location.assign(r.adresse);
     } catch {
-      setErreur("Le PDF n’a pas pu être créé. Réessayez dans un instant.");
+      setErreur(t("pdfRate"));
     } finally {
       setCalcul(false);
     }
@@ -1075,24 +1052,24 @@ function PdfDeTravail({ projetId, dernier }: { projetId: string; dernier: PdfAff
   return (
     <div className="pdf-travail">
       <h4 className="pdf-travail__titre">
-        PDF de travail
-        <Bulle question="À quoi sert le PDF de travail ?">
-          <span>À relire sur papier : le livre entier, avec les références des scènes et les points à corriger.</span>
+        {tl("pdfDeTravail")}
+        <Bulle question={tl("pdfQuestion")}>
+          <span>{tl("pdfReponse")}</span>
         </Bulle>
       </h4>
       <p className="pdf-travail__cmd">
         <button type="button" className="btn" onClick={creer} disabled={calcul} aria-describedby={calcul ? "pdf-travail-etat" : undefined}>
           <Icone nom="papier" />
-          {calcul ? "Création du PDF…" : "Créer le PDF de travail"}
+          {calcul ? t("creationPdf") : tl("creerPdfTravail")}
         </button>
         {pdf && !calcul ? (
           <a className="lien" href={`/livre/pdf/${pdf.id}`}>
-            Télécharger celui du {pdf.etat.replace(/^état du /, "")}
+            {tl("telechargerCeluiDu", { date: dateDuPdf(pdf) })}
           </a>
         ) : null}
       </p>
       <p id="pdf-travail-etat" className="pdf-travail__etat" role="status">
-        {calcul ? "Quelques secondes : le livre est mis en pages sur le serveur." : erreur ?? ""}
+        {calcul ? t("quelquesSecondes") : erreur ?? ""}
       </p>
     </div>
   );
@@ -1107,7 +1084,9 @@ function EtapeFermee({
   chemins: CheminsAffiches | null;
   relire: RelireAffiche;
 }) {
-  const nom = ETAPES_DU_LIVRE.find((x) => x.id === etape)!.nom;
+  const t = useTranslations("livre");
+  const tf = useTranslations("livre.fermee");
+  const nom = t(`etapes.${etape}`);
   const resteRelire = relire.taches.reduce((n, t) => n + t.points.length, 0);
   const reste = chemins
     ? [chemins.taches.reduce((n, t) => n + (t.avert ? 0 : t.points.length), 0), chemins.taches.reduce((n, t) => n + (t.avert ? t.points.length : 0), 0)]
@@ -1118,44 +1097,48 @@ function EtapeFermee({
         <Icone nom="cadenas" />
       </p>
       <h2 id="fermee-t" tabIndex={-1}>
-        « {nom} » n’est pas encore ouverte
+        {tf("titre", { nom })}
       </h2>
-      <p className="porte__phrase">
-        {etape === "page"
-          ? `Elle s’ouvre quand « Relire »${projet.aChoix ? " et « Vérifier les chemins » sont terminées" : " est terminée"}.`
-          : "Elle s’ouvre quand la mise en page vous convient."}
-      </p>
+      <p className="porte__phrase">{etape === "page" ? (projet.aChoix ? tf("pageChoix") : tf("page")) : tf("sortie")}</p>
       <ul className="porte__reste">
         <li>
-          <Link href={`/projet/${projet.id}/livre?etape=relire`} scroll={false}>
-            Relire
-          </Link>{" "}
- :{" "}
-          {relire.terminee
-            ? "terminée."
-            : [
-                relire.finir ? `${relire.finir} scène${pluriel(relire.finir)} à finir` : "",
-                resteRelire ? `${resteRelire} point${pluriel(resteRelire)} à traiter` : "",
-                !relire.finir && !resteRelire && !relire.declaree ? "« J’ai relu le livre » à déclarer" : "",
-              ]
-                .filter(Boolean)
-                .join(" · ") || "en attente."}
+          {tf.rich("ligne", {
+            nom: t("etapes.relire"),
+            reste: relire.terminee
+              ? tf("terminee")
+              : [
+                  relire.finir ? tf("finir", { n: relire.finir }) : "",
+                  resteRelire ? tf("points", { n: resteRelire }) : "",
+                  !relire.finir && !resteRelire && !relire.declaree ? tf("relu") : "",
+                ]
+                  .filter(Boolean)
+                  .join(" · ") || tf("enAttente"),
+            lien: (m) => (
+              <Link href={`/projet/${projet.id}/livre?etape=relire`} scroll={false}>
+                {m}
+              </Link>
+            ),
+          })}
         </li>
         {chemins ? (
           <li>
-            <Link href={`/projet/${projet.id}/livre?etape=chemins`} scroll={false}>
-              Vérifier les chemins
-            </Link>{" "}
-            :{" "}
-            {chemins.terminee
-              ? "terminée."
-              : [reste[0] ? `${reste[0]} à corriger` : "", reste[1] ? `${reste[1]} à confirmer` : "", !reste[0] && !reste[1] && !chemins.declaree && !chemins.finir ? "« J’ai vérifié les chemins » à déclarer" : ""]
-                  .filter(Boolean)
-                  .join(" · ") || "en attente de l’écriture."}
+            {tf.rich("ligne", {
+              nom: t("etapes.chemins"),
+              reste: chemins.terminee
+                ? tf("terminee")
+                : [reste[0] ? tf("aCorriger", { n: reste[0] }) : "", reste[1] ? tf("aConfirmer", { n: reste[1] }) : "", !reste[0] && !reste[1] && !chemins.declaree && !chemins.finir ? tf("verifie") : ""]
+                    .filter(Boolean)
+                    .join(" · ") || tf("attenteEcriture"),
+              lien: (m) => (
+                <Link href={`/projet/${projet.id}/livre?etape=chemins`} scroll={false}>
+                  {m}
+                </Link>
+              ),
+            })}
           </li>
         ) : null}
       </ul>
-      {relire.finir ? <p className="tache__aide">Une scène qui ne sera pas finie peut être exclue du livre, depuis son menu ⋯.</p> : null}
+      {relire.finir ? <p className="tache__aide">{t("livre.exclure")}</p> : null}
     </section>
   );
 }

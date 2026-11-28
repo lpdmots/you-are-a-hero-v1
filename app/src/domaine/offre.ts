@@ -1,3 +1,4 @@
+import { BALISES, type Langue } from "@/langues/langues";
 /**
  * L'offre (F14) : l'outil gratuit, les aides IA payantes en étoiles, vendues en recharges dès que
  * « Paiement ouvert » est allumé ; « Livre payant », en plus, met deux limites aux projets sans pass
@@ -67,8 +68,10 @@ export function avecParametre(page: string, cle: string, valeur: string): string
 }
 
 /** « 20 € », « 4,50 € » : un prix en centimes, dit en euros. */
-export function enEuros(centimes: number): string {
+export function enEuros(centimes: number, langue: Langue = "fr"): string {
   const euros = centimes / 100;
+  // Hors du français, la forme du pays (« €5 », « 5 € », « 5,50 € ») ; le français garde la sienne
+  if (langue !== "fr") return new Intl.NumberFormat(BALISES[langue], { style: "currency", currency: "EUR", minimumFractionDigits: Number.isInteger(euros) ? 0 : 2 }).format(euros);
   // Une espace insécable : le prix ne se coupe pas en fin de ligne
   return `${Number.isInteger(euros) ? euros : euros.toFixed(2).replace(".", ",")}\u00a0€`;
 }

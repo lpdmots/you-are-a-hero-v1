@@ -1,11 +1,11 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { useAidesIa } from "@/composants/AidesIa";
 import { ChampQuiGrandit } from "@/composants/ChampQuiGrandit";
 import { Icone } from "@/composants/Icone";
 import { MentionImageALAjout } from "@/composants/ImagesALAjout";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { ORIENTATION_MAX } from "@/domaine/preparation";
 import type { Partie } from "@/domaine/recit";
 import { demanderAuPlan } from "./IdeesDeParties";
@@ -22,6 +22,7 @@ const cle = (t: string) => t.replace(/\s+/g, " ").trim().toLocaleLowerCase("fr")
  * la page : refermer l'espace ne les perd pas.
  */
 function useChapitresProposes(partie: Partie) {
+  const tm = useTranslations("metier");
   const [liste, setListe] = useState<Proposition[]>([]);
   const [rang, setRang] = useState(0);
   const [orientation, setOrientation] = useState("");
@@ -39,9 +40,9 @@ function useChapitresProposes(partie: Partie) {
     if (attente) return;
     setAttente(true);
     setErreur(null);
-    const r = await demanderAuPlan({ sorte: "chapitres", partie: partie.id, orientation, dejaMontres: vus.current });
+    const r = await demanderAuPlan({ sorte: "chapitres", partie: partie.id, orientation, dejaMontres: vus.current }, tm("ia.pasDeReponse"));
     setAttente(false);
-    if (!r.ok || r.sorte !== "chapitres") return setErreur(r.ok ? MESSAGES_IA.pasDeReponse : r.message);
+    if (!r.ok || r.sorte !== "chapitres") return setErreur(r.ok ? tm("ia.pasDeReponse") : r.message);
     vus.current = [...vus.current, ...r.chapitres.map((c) => c.titre)].slice(-40);
     setReste(r.reste);
     setListe(r.chapitres.map((c) => ({ ...c, id: crypto.randomUUID() })));
@@ -88,6 +89,8 @@ export function AjoutChapitre({
   onAjouterPropose: (c: ChapitrePropose, remettre: () => void) => Promise<boolean>;
 }) {
   const { proposer } = useAidesIa();
+  const t = useTranslations("plan.ajoutChapitre");
+  const tc = useTranslations("plan.commun");
   const [ouvert, setOuvert] = useState(false);
   const [orienter, setOrienter] = useState(false);
   const [ajout, setAjout] = useState(false);
@@ -145,13 +148,13 @@ export function AjoutChapitre({
     <li ref={place} className={`cahier-ajout-place${proposer ? " cahier-ajout-place--ia" : ""}${ouvert ? " est-ouvert" : ""}`}>
       <button type="button" className="cahier-ajout" disabled={enCours} aria-busy={enCours || undefined} onClick={onAjouter} inert={ouvert || undefined}>
         <Icone nom="plus" />
-        <span>Ajouter un chapitre</span>
+        <span>{t("ajouter")}</span>
       </button>
       {proposer ? (
         <div
           className="ajout-ia"
           role={ouvert ? "group" : undefined}
-          aria-label={ouvert ? `Chapitres proposés pour « ${partie.titre} »` : undefined}
+          aria-label={ouvert ? t("groupe", { nomPartie: partie.titre }) : undefined}
           aria-busy={p.attente || undefined}
         >
           {ouvert ? (
@@ -160,15 +163,15 @@ export function AjoutChapitre({
                 <p className="ajout-ia__tete">
                   {avecChamp ? (
                     <label htmlFor={id}>
-                      Orienter l’IA <span className="ix__facultatif">facultatif</span>
+                      {tc("orienter")} <span className="ix__facultatif">{tc("facultatif")}</span>
                     </label>
                   ) : (
                     <span className="ajout-ia__titre">
                       <Icone nom="ia" />
-                      Chapitre proposé
+                      {t("propose")}
                     </span>
                   )}
-                  <button type="button" className="ajout-ia__fermer" onClick={fermer} aria-label="Fermer l’aide de l’IA" title="Fermer">
+                  <button type="button" className="ajout-ia__fermer" onClick={fermer} aria-label={t("fermer")} title={tc("fermer")}>
                     <Icone nom="fermer" />
                   </button>
                 </p>
@@ -179,7 +182,7 @@ export function AjoutChapitre({
                     rows={3}
                     maxLength={ORIENTATION_MAX}
                     value={p.orientation}
-                    placeholder="Pour cette partie, par exemple : une rencontre au bord de l’eau"
+                    placeholder={t("exemple")}
                     onChange={(e) => p.orienter(e.target.value)}
                   />
                 ) : c ? (
@@ -191,7 +194,7 @@ export function AjoutChapitre({
                       rows={1}
                       maxLength={120}
                       value={c.titre}
-                      aria-label="Titre du chapitre proposé"
+                      aria-label={t("titreChamp")}
                       onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
                       onChange={(e) => p.modifier(c.id, { titre: e.target.value.replace(/\n/g, " ") })}
                     />
@@ -200,7 +203,7 @@ export function AjoutChapitre({
                       className="ix-intention ajout-ia__resume"
                       maxLength={4000}
                       value={c.resume}
-                      aria-label="Résumé du chapitre proposé"
+                      aria-label={t("resumeChamp")}
                       onChange={(e) => p.modifier(c.id, { resume: e.target.value })}
                     />
                   </div>
@@ -215,7 +218,7 @@ export function AjoutChapitre({
                 {!avecChamp && c ? (
                   <>
                     <p className="ajout-ia__defile">
-                      <button type="button" className="ajout-ia__fleche ajout-ia__fleche--avant" onClick={() => p.aller(p.rang - 1)} disabled={p.rang === 0} aria-label="Proposition précédente">
+                      <button type="button" className="ajout-ia__fleche ajout-ia__fleche--avant" onClick={() => p.aller(p.rang - 1)} disabled={p.rang === 0} aria-label={t("precedente")}>
                         <Icone nom="fleche" />
                       </button>
                       <span aria-live="polite">
@@ -226,7 +229,7 @@ export function AjoutChapitre({
                         className="ajout-ia__fleche"
                         onClick={() => p.aller(p.rang + 1)}
                         disabled={p.rang >= p.visibles.length - 1}
-                        aria-label="Proposition suivante"
+                        aria-label={t("suivante")}
                       >
                         <Icone nom="fleche" />
                       </button>
@@ -234,10 +237,10 @@ export function AjoutChapitre({
                     <p className="ajout-ia__liens">
                       <button type="button" className="lien cx-discret" onClick={() => void p.demander()} disabled={p.attente}>
                         <Icone nom="ia" />
-                        D’autres idées
+                        {tc("autresIdees")}
                       </button>
                       <button type="button" className="lien cx-discret" onClick={() => setOrienter(true)}>
-                        Orienter l’IA
+                        {tc("orienter")}
                       </button>
                     </p>
                     <MentionImageALAjout className="ajout-ia__mention" />
@@ -247,7 +250,7 @@ export function AjoutChapitre({
               {avecChamp ? (
                 <button type="button" className="ajout-ia__bouton" onClick={() => void proposerDesChapitres()} disabled={p.attente} aria-busy={p.attente || undefined}>
                   <Icone nom="ia" />
-                  <span>{p.attente ? "L’IA cherche…" : "Proposer des chapitres"}</span>
+                  <span>{p.attente ? t("cherche") : t("proposer")}</span>
                 </button>
               ) : (
                 <button
@@ -258,7 +261,7 @@ export function AjoutChapitre({
                   aria-busy={ajout || p.attente || undefined}
                 >
                   <Icone nom={p.attente ? "ia" : "plus"} />
-                  <span>{p.attente ? "L’IA cherche…" : "Ajouter ce chapitre"}</span>
+                  <span>{p.attente ? t("cherche") : t("ajouterCe")}</span>
                 </button>
               )}
             </div>
@@ -268,8 +271,8 @@ export function AjoutChapitre({
               type="button"
               className="ajout-ia__bouton"
               onClick={() => setOuvert(true)}
-              aria-label={`Demander des chapitres à l’IA pour « ${partie.titre} »`}
-              title="Demander à l’IA"
+              aria-label={t("demander", { nomPartie: partie.titre })}
+              title={tc("demanderIa")}
             >
               <Icone nom="ia" />
             </button>

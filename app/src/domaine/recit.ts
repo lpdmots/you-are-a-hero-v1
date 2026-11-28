@@ -1,5 +1,6 @@
 /** Plan du récit : parties, chapitres, scènes (F03), attributions (F06.1), repères du livre à choix (F03.2). */
 
+import type { Langue } from "@/langues/langues";
 import type { Etat } from "./etats";
 import { cle, pluriel } from "./texte";
 
@@ -29,6 +30,14 @@ export const referenceScene = (numero: number): string => `S${String(numero).pad
 /** Dans un dialogue ou un message, une scène se nomme par sa référence suivie de son titre (F03.1). */
 export const nomScene = (s: { reference: number; titre: string | null }): string =>
   s.titre ? `${referenceScene(s.reference)} « ${s.titre} »` : referenceScene(s.reference);
+
+/** Les guillemets d'un titre dans chaque langue des écrans (F16.3) : « » en français, en espagnol et en italien, “ ” en anglais, „ “ en allemand. */
+const GUILLEMETS: Record<Langue, readonly [string, string]> = { fr: ["« ", " »"], en: ["“", "”"], de: ["„", "“"], es: ["«", "»"], it: ["«", "»"] };
+export const entreGuillemets = (langue: Langue, texte: string): string => `${GUILLEMETS[langue][0]}${texte}${GUILLEMETS[langue][1]}`;
+
+/** `nomScene` dans la langue de l'écran (F16, lot 2) : « S004 « La forêt » », “S004 “The forest”” ; le français est celui de `nomScene`. */
+export const nomSceneDans = (langue: Langue, s: { reference: number; titre: string | null }): string =>
+  s.titre ? `${referenceScene(s.reference)} ${entreGuillemets(langue, s.titre)}` : referenceScene(s.reference);
 
 export const TITRE_PARTIE = "Nouvelle partie";
 export const TITRE_CHAPITRE = "Nouveau chapitre";

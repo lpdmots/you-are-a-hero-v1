@@ -1,9 +1,10 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { Dialogue } from "@/composants/Dialogue";
 import { useMessage } from "@/composants/Messages";
-import { departDe, nomScene, type ElevePlan, type Plan, type Scene } from "@/domaine/recit";
+import { departDe, nomSceneDans, type ElevePlan, type Plan, type Scene } from "@/domaine/recit";
 import { designerDepart, exclureDuLivre, marquerFin, restaurer, supprimer } from "../../actions-recit";
 import { useConfirmerSuppression } from "./suppression";
 
@@ -24,6 +25,9 @@ export function useCommandesScene({
   supprimerScene: (scene: Scene, depuisLeSchema?: boolean) => void;
   dialogue: ReactNode;
 } {
+  const t = useTranslations("plan.commandes");
+  const tc = useTranslations("plan.commun");
+  const langue = useLocale();
   const dire = useMessage();
   const [aConfirmer, setAConfirmer] = useState<Scene | null>(null);
   const [enCours, setEnCours] = useState(false);
@@ -36,7 +40,7 @@ export function useCommandesScene({
     setEnCours(false);
     setAConfirmer(null);
     if (!fait.ok) return dire({ texte: fait.erreur });
-    dire({ texte: `${nomScene(scene)} est le départ du livre.`, annuler: () => void designerDepart(projetId, fait.ancien?.id ?? null) });
+    dire({ texte: tc("estLeDepart", { nom: nomSceneDans(langue, scene) }), annuler: () => void designerDepart(projetId, fait.ancien?.id ?? null) });
   };
 
   return {
@@ -45,14 +49,14 @@ export function useCommandesScene({
     retirerDepart: () => {
       if (!depart) return;
       void designerDepart(projetId, null).then((fait) =>
-        dire(fait.ok ? { texte: "Le livre n’a plus de départ.", annuler: () => void designerDepart(projetId, depart.id) } : { texte: fait.erreur }),
+        dire(fait.ok ? { texte: t("plusDeDepart"), annuler: () => void designerDepart(projetId, depart.id) } : { texte: fait.erreur }),
       );
     },
     basculerFin: (scene) => {
       void marquerFin(scene.id, !scene.fin).then((fait) =>
         dire(
           fait.ok
-            ? { texte: scene.fin ? `${nomScene(scene)} n’est plus une fin de l’histoire.` : `${nomScene(scene)} est une fin de l’histoire.`, annuler: () => void marquerFin(scene.id, scene.fin) }
+            ? { texte: t(scene.fin ? "plusUneFin" : "uneFin", { nom: nomSceneDans(langue, scene) }), annuler: () => void marquerFin(scene.id, scene.fin) }
             : { texte: fait.erreur },
         ),
       );
@@ -63,8 +67,10 @@ export function useCommandesScene({
           fait.ok
             ? {
                 texte: scene.horsLivre
-                  ? `${nomScene(scene)} est de nouveau dans le livre${fait.numero ? `, à la suite de sa partie : n° ${fait.numero}` : ""}.`
-                  : `${nomScene(scene)} est hors du livre. Elle reste dans le projet.`,
+                  ? fait.numero
+                    ? t("reintegreeNumero", { nom: nomSceneDans(langue, scene), numero: String(fait.numero) })
+                    : t("reintegree", { nom: nomSceneDans(langue, scene) })
+                  : t("exclue", { nom: nomSceneDans(langue, scene) }),
                 annuler: () => void exclureDuLivre("scene", scene.id, scene.horsLivre, true),
               }
             : { texte: fait.erreur },
@@ -73,33 +79,31 @@ export function useCommandesScene({
     },
     // Une scène sans texte se supprime sans confirmation, avec « Annuler » ; celle qui a un
     // texte demande d'abord confirmation (F03.1)
-    supprimerScene: (scene, depuisLeSchema = false) => suppression.demander("scene", scene.id, nomScene(scene), () => {
+    supprimerScene: (scene, depuisLeSchema = false) => suppression.demander("scene", scene.id, nomSceneDans(langue, scene), () => {
       const etaitDepart = depart?.id === scene.id;
       void supprimer("scene", scene.id).then((fait) => {
         if (!fait.ok) return dire({ texte: fait.erreur });
         dire({
-          texte: etaitDepart
-            ? `${nomScene(scene)} est supprimée. Le livre n’aura plus de départ.`
-            : `${nomScene(scene)} est supprimée. Vous la retrouvez dans la corbeille du projet.`,
+          texte: t(etaitDepart ? "supprimeeSansDepart" : "supprimee", { nom: nomSceneDans(langue, scene) }),
           annuler: () => void restaurer("scene", scene.id),
-          autre: etaitDepart ? { libelle: "Choisir un autre départ", faire: onChoisirDepart } : undefined,
+          autre: etaitDepart ? { libelle: tc("autreDepart"), faire: onChoisirDepart } : undefined,
         });
         apresSuppression?.();
       });
     }, depuisLeSchema),
     dialogue: suppression.dialogue ?? (aConfirmer ? (
       <Dialogue
-        titre="Changer le départ du livre ?"
+        titre={t("changerTitre")}
         onFermer={() => setAConfirmer(null)}
         boutons={
           <button type="button" className="btn btn--primaire" disabled={enCours} aria-busy={enCours || undefined} onClick={() => void poserDepart(aConfirmer)}>
-            Changer le départ
+            {t("changer")}
           </button>
         }
       >
         <ul className="dialogue__faits">
-          <li>{nomScene(aConfirmer)} devient le départ du livre.</li>
-          {depart ? <li>{nomScene(depart)} ne l’est plus : un livre n’a qu’un départ.</li> : null}
+          <li>{t("devient", { nom: nomSceneDans(langue, aConfirmer) })}</li>
+          {depart ? <li>{t("plusLeDepart", { nom: nomSceneDans(langue, depart) })}</li> : null}
         </ul>
       </Dialogue>
     ) : null),

@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { ChoisirImage, type ChoixImage } from "@/composants/ChoisirImage";
 import { DansLaTete } from "@/composants/DansLaTete";
 import { Icone } from "@/composants/Icone";
 import { useMessage } from "@/composants/Messages";
 import {
-  estEtapeDeLHistoire, etapeFaite, etapesDe, ETAPES_FACULTATIVES, nomEtape, questionDeLEtape, type EtapePreparation, type Preparation,
+  estEtapeDeLHistoire, etapeFaite, etapesDe, ETAPES_FACULTATIVES, questionDeLEtape, type EtapePreparation, type Preparation,
 } from "@/domaine/preparation";
 import { raisonDuReperage } from "@/domaine/illustration";
 import type { ElevePlan, Partie, Plan } from "@/domaine/recit";
@@ -38,8 +39,14 @@ export function PagePreparation({
   aideMasquee: boolean;
   aideVue: boolean;
 }) {
+  const t = useTranslations("preparation.page");
+  const te = useTranslations("preparation.etapes");
+  const tg = useTranslations("preparation.guidage");
+  const tm = useTranslations("metier");
   const dire = useMessage();
   const deClasse = projet.organisation === "classe";
+  // « Le jeu » ne réunit que les objets en récit classique : il s'y appelle « Les objets »
+  const nomEtape = (x: EtapePreparation) => te(x === "jeu" && projet.recit !== "choix" ? "objets" : x);
   const [aide, setAide] = useState(!aideMasquee && !aideVue);
   const [vue, setVue] = useState(aideVue);
   const [reglee, setReglee] = useState<{ id: string; image: boolean } | null>(null);
@@ -67,18 +74,18 @@ export function PagePreparation({
   const supprimerPartie = async (p: Partie) => {
     const fait = await supprimer("partie", p.id);
     if (!fait.ok) return dire({ texte: fait.erreur });
-    dire({ texte: `« ${p.titre} » est supprimée. Vous la retrouvez dans la corbeille du projet, dans « Parties et chapitres ».`, annuler: () => void restaurer("partie", p.id) });
+    dire({ texte: t("partieSupprimee", { titre: p.titre }), annuler: () => void restaurer("partie", p.id) });
   };
   const choisirImage = async (id: string, choix: ChoixImage): Promise<string | null> => {
-    if ("locale" in choix) return "Cette image n’a pas pu être importée.";
+    if ("locale" in choix) return t("imageNonImportee");
     const fait = await choisirRepere("partie", id, choix);
     return fait.ok ? null : fait.erreur;
   };
   const partieReglee = reglee ? plan.parties.find((p) => p.id === reglee.id) : undefined;
 
   return (
-    <section className={styles.preparation} aria-label="Préparation">
-      <nav className={`temps ${styles.ligne}`} aria-label="Étapes de la préparation">
+    <section className={styles.preparation} aria-label={tm("onglets.preparation")}>
+      <nav className={`temps ${styles.ligne}`} aria-label={t("etapesDeLaPreparation")}>
         <ol>
           {etapes.map((x, i) => {
             const enCours = x === etape;
@@ -90,8 +97,8 @@ export function PagePreparation({
                   <span className={`temps__num${faite ? " temps__num--faite" : ""}${facultative ? ` ${styles.num_facultative}` : ""}`}>
                     {faite ? <Icone nom="coche" /> : i + 1}
                   </span>
-                  <span className="temps__nom">{nomEtape(x, projet.recit)}</span>
-                  <span className="vh">{faite ? " — fait" : facultative ? " — facultative" : ""}</span>
+                  <span className="temps__nom">{nomEtape(x)}</span>
+                  <span className="vh">{faite ? t("fait") : facultative ? t("facultative") : ""}</span>
                 </Link>
               </li>
             );
@@ -103,19 +110,19 @@ export function PagePreparation({
           <button
             type="button"
             className="aide-bouton"
-            title="Que fait-on ici ?"
+            title={t("aideTitre")}
             onClick={() => {
               setVue(true);
               setAide(true);
             }}
           >
             <Icone nom="aide" />
-            Aide
+            {t("aide")}
           </button>
           {/* À toutes les étapes, pour l'adulte seul : la fiche que chaque élève garde près de lui (F02.1) */}
           <Link className="btn" href={`/projet/${projet.id}/fiche-de-l-histoire`}>
             <Icone nom="imprimer" />
-            Imprimer la fiche de l’histoire
+            {t("imprimerLaFiche")}
           </Link>
           {deClasse ? (
             <Link
@@ -125,7 +132,7 @@ export function PagePreparation({
               onClick={() => void document.documentElement.requestFullscreen?.().catch(() => undefined)}
             >
               <Icone nom="oeil" />
-              Projeter
+              {t("projeter")}
             </Link>
           ) : null}
         </DansLaTete>
@@ -142,27 +149,27 @@ export function PagePreparation({
             plan={plan}
             parties={{
               regler: (p) => setReglee({ id: p.id, image: false }),
-              supprimer: (p) => confirmer.demander("partie", p.id, `« ${p.titre} »`, () => void supprimerPartie(p)),
+              supprimer: (p) => confirmer.demander("partie", p.id, t("cite", { titre: p.titre }), () => void supprimerPartie(p)),
             }}
           />
         ) : (
           <div className={styles.etape}>
-            <Question question={questionDeLEtape(etape, projet.organisation, projet.recit)} />
+            <Question question={questionDeLEtape(etape, projet.organisation, projet.recit, tg)} />
             {etape === "choix" ? <RubriquePhrases projetId={projet.id} preparation={preparation} /> : <RubriqueJeu projet={projet} preparation={preparation} />}
           </div>
         )}
 
         <footer className={styles.pied}>
-          {ETAPES_FACULTATIVES.includes(etape) ? <span className={styles.pied__note}>Facultatif : à préciser au fil de l’écriture.</span> : <span />}
+          {ETAPES_FACULTATIVES.includes(etape) ? <span className={styles.pied__note}>{t("facultatif")}</span> : <span />}
           {suivante ? (
             <Link className="btn btn--primaire" href={adresse(suivante)}>
-              Étape suivante : {nomEtape(suivante, projet.recit)}
-              {ETAPES_FACULTATIVES.includes(suivante) ? <span className={styles.pied__facultative}>(facultative)</span> : null}
+              {t("suivante", { nom: nomEtape(suivante) })}
+              {ETAPES_FACULTATIVES.includes(suivante) ? <span className={styles.pied__facultative}>{t("suivanteFacultative")}</span> : null}
               <Icone nom="fleche" />
             </Link>
           ) : (
             <Link className="btn btn--primaire" href={`/projet/${projet.id}/plan`}>
-              Aller à Parties et chapitres
+              {t("versLePlan")}
               <Icone nom="fleche" />
             </Link>
           )}
@@ -177,7 +184,7 @@ export function PagePreparation({
         <ChoisirImage
           projetId={projet.id}
           actuel={partieReglee}
-          pour={`de « ${partieReglee.titre} »`}
+          pour={t("imageDe", { titre: partieReglee.titre })}
           creer={{ sorte: "partie", id: partieReglee.id, raison: raisonDuReperage(partieReglee) }}
           onChoisir={(choix) => choisirImage(partieReglee.id, choix)}
           onFermer={() => setReglee({ id: partieReglee.id, image: false })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, type ReactNode } from "react";
 import { VignettesDeTuto } from "@/composants/Tutos";
 import type { Tuto } from "@/domaine/tutos";
@@ -25,6 +26,7 @@ export function EcranAide({
   onCommencer: () => void;
   onMasquer: (masquee: boolean) => void;
 }) {
+  const t = useTranslations("composants.aide");
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     ref.current?.focus();
@@ -46,11 +48,11 @@ export function EcranAide({
       </div>
       <p className="aide-etape__cmd">
         <button type="button" className="btn btn--primaire btn--grand" onClick={onCommencer}>
-          {dejaVue ? "Fermer l’aide" : "Commencer"}
+          {dejaVue ? t("fermer") : t("commencer")}
         </button>
         <label className="aide-etape__plus">
           <input type="checkbox" defaultChecked={masquee} onChange={(e) => onMasquer(e.target.checked)} />
-          <span>Ne plus afficher</span>
+          <span>{t("nePlusAfficher")}</span>
         </label>
       </p>
     </section>

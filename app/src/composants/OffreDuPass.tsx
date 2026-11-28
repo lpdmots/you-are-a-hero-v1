@@ -1,21 +1,22 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { offreDuProjet, type OffreDuProjet } from "@/app/[langue]/(adulte)/projet/actions-offre";
 import { acheterLePass } from "@/app/[langue]/(adulte)/projet/actions-paiement";
 import { enEuros, type Limite, type Limites, type Offre } from "@/domaine/offre";
 import { adresseRepereEnGrand } from "@/domaine/visuels";
+import { formaterDate } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
 import { Bulle } from "./Bulle";
 import { Dialogue } from "./Dialogue";
 import { Icone } from "./Icone";
 import styles from "./OffreDuPass.module.css";
 
-/** « 20 octobre 2026 » */
-const jourEnMots = (iso: string): string =>
-  new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(iso));
+/** « 20 octobre 2026 », « 20 October 2026 » */
+const jourEnMots = (langue: string, iso: string): string => formaterDate(langue as Langue, iso, { day: "numeric", month: "long", year: "numeric" });
 
-/** Ce qui ne compte pas dans les limites, dit d'une phrase (F14, « Ce que la formule lève »). */
-export const NE_COMPTE_PAS = "Les scènes de la corbeille ne comptent pas, ni les images de repérage et les portraits.";
+// Ce qui ne compte pas dans les limites, dit d'une phrase (F14, « Ce que la formule lève ») : `etoiles.pass.neComptePas`
 
 /**
  * Le pass d'un livre (F14-AC13, AC14, AC16) : une étiquette de livre, comme un ex-libris collé
@@ -24,31 +25,26 @@ export const NE_COMPTE_PAS = "Les scènes de la corbeille ne comptent pas, ni le
  * `enTete` : la limite qui vient d'arrêter l'adulte, dite d'abord.
  */
 export function CarteDuPass({ titre, offre, enTete = "scenes", recuLe = null }: { titre: string; offre: Offre; enTete?: Limite; recuLe?: string | null }) {
-  const leve = { scenes: "Scènes sans limite", images: "Images sans limite" };
+  const t = useTranslations("etoiles.pass");
+  const langue = useLocale();
   return (
     <div className={`${styles.carte} ${recuLe ? styles.recue : ""}`}>
-      <p className={styles.nom}>Pass du livre</p>
-      <p className={styles.titre}>« {titre} »</p>
+      <p className={styles.nom}>{t("nom")}</p>
+      <p className={styles.titre}>{t("titre", { titre })}</p>
       <ul className={styles.leve}>
         {(enTete === "images" ? (["images", "scenes"] as const) : (["scenes", "images"] as const)).map((l) => (
           <li key={l}>
-            <Icone nom="coche" /> {leve[l]}
+            <Icone nom="coche" /> {t(l)}
           </li>
         ))}
         {offre.etoilesDuPass > 0 ? (
           <li>
-            <Icone nom="coche" /> {offre.etoilesDuPass} étoiles ✦ pour les aides IA
+            <Icone nom="coche" /> {t("etoiles", { n: offre.etoilesDuPass })}
           </li>
         ) : null}
       </ul>
       <p className={styles.prix}>
-        {recuLe ? (
-          <>Reçu le {jourEnMots(recuLe)}</>
-        ) : (
-          <>
-            <strong>{enEuros(offre.prixDuPass)}</strong> une fois, pour ce livre
-          </>
-        )}
+        {recuLe ? t("recuLe", { date: jourEnMots(langue, recuLe) }) : t.rich("prix", { prix: enEuros(offre.prixDuPass, langue), strong: (m) => <strong>{m}</strong> })}
       </p>
     </div>
   );
@@ -56,6 +52,8 @@ export function CarteDuPass({ titre, offre, enTete = "scenes", recuLe = null }: 
 
 /** Le bouton qui ouvre le paiement du pass ; l'erreur s'affiche dessous. Le prix, quand l'étiquette n'est pas à côté. */
 export function AcheterLePass({ projetId, offre, plein = true, avecPrix = true }: { projetId: string; offre: Offre; plein?: boolean; avecPrix?: boolean }) {
+  const t = useTranslations("etoiles.pass");
+  const langue = useLocale();
   const [enCours, lancer] = useTransition();
   const [erreur, setErreur] = useState<string | null>(null);
   const acheter = () =>
@@ -69,7 +67,7 @@ export function AcheterLePass({ projetId, offre, plein = true, avecPrix = true }
   return (
     <>
       <button type="button" className={`btn ${plein ? "btn--primaire" : ""}`} onClick={acheter} disabled={enCours} aria-busy={enCours || undefined}>
-        {avecPrix ? `Acheter le pass · ${enEuros(offre.prixDuPass)}` : "Acheter le pass"}
+        {avecPrix ? t("acheterPour", { prix: enEuros(offre.prixDuPass, langue) }) : t("acheter")}
       </button>
       {erreur ? (
         <span className={styles.erreur} role="alert">
@@ -87,13 +85,17 @@ export function AcheterLePass({ projetId, offre, plein = true, avecPrix = true }
  * limite atteinte, qui s'ouvre seul quand une limite bloque.
  */
 export function LivreGratuit({ projetId, offre, limites }: { projetId: string; titre: string; offre: Offre; limites: Limites }) {
+  const t = useTranslations("etoiles.livre");
+  const tp = useTranslations("etoiles.pass");
+  const langue = useLocale();
+  const strong = (m: ReactNode) => <strong>{m}</strong>;
   if (limites.pass) {
     return (
       <section className={styles.etat}>
-        <h3>Pass du livre</h3>
+        <h3>{tp("nom")}</h3>
         <p className={styles.recu}>
           <Icone nom="coche" />
-          {limites.passLe ? `Reçu le ${jourEnMots(limites.passLe)} : ` : "Reçu : "}scènes et images sans limite pour ce livre.
+          {limites.passLe ? t("recuLe", { date: jourEnMots(langue, limites.passLe) }) : t("recu")}
         </p>
       </section>
     );
@@ -103,19 +105,18 @@ export function LivreGratuit({ projetId, offre, limites }: { projetId: string; t
   return (
     <section className={styles.etat} id="pass-du-livre">
       <span className="reg-ligne">
-        <h3>Pass du livre</h3>
-        <Bulle question="Que donne le pass ?">
-          Payé une fois, pour ce livre : scènes et images sans limite
-          {offre.etoilesDuPass > 0 ? `, et ${offre.etoilesDuPass} étoiles ✦ pour les aides IA` : ""}. {NE_COMPTE_PAS}
+        <h3>{tp("nom")}</h3>
+        <Bulle question={t("question")}>
+          {offre.etoilesDuPass > 0 ? t("reponseEtoiles", { n: offre.etoilesDuPass }) : t("reponse")} {tp("neComptePas")}
         </Bulle>
       </span>
       <p className={styles.compte}>
         <span className={plein(limites.scenes, limites.scenesGratuites)}>
-          <strong>{limites.scenes}</strong> scène{limites.scenes > 1 ? "s" : ""} sur {limites.scenesGratuites}
+          {t.rich("scenes", { n: limites.scenes, max: limites.scenesGratuites, strong })}
         </span>
         {" · "}
         <span className={plein(limites.images, limites.imagesGratuites)}>
-          <strong>{limites.images}</strong> image{limites.images > 1 ? "s" : ""} sur {limites.imagesGratuites}
+          {t.rich("images", { n: limites.images, max: limites.imagesGratuites, strong })}
         </span>
       </p>
       <p className={styles.commandes}>
@@ -124,11 +125,6 @@ export function LivreGratuit({ projetId, offre, limites }: { projetId: string; t
     </section>
   );
 }
-
-const TITRES: Record<Limite, (o: Offre) => string> = {
-  scenes: (o) => `Ce livre a atteint ses ${o.scenesGratuites} scènes gratuites`,
-  images: (o) => `Ce livre a atteint ses ${o.imagesGratuites} images gratuites`,
-};
 
 /**
  * Demande, d'où qu'on soit dans un projet, le dialogue du pass. `limite` : celle qui vient d'arrêter
@@ -172,33 +168,41 @@ export function OffreDuPass() {
     window.addEventListener("offre-du-pass", ouvrir);
     return () => window.removeEventListener("offre-du-pass", ouvrir);
   }, []);
+  const t = useTranslations("etoiles");
+  const langue = useLocale();
   if (!ouvert) return null;
   const { offre: o, limite, rappel } = ouvert;
   const { offre, limites } = o;
-  const refuse = rappel || !limite ? "" : limite === "scenes" ? "La scène n’a pas été ajoutée. " : "L’image n’a pas été posée. ";
-  const leve = limite === "images" ? ["Images sans limite", "Scènes sans limite"] : ["Scènes sans limite", "Images sans limite"];
+  const rien = !limite ? "avant" : rappel ? "rappel" : limite === "scenes" ? "scene" : "image";
+  const leve = limite === "images" ? (["images", "scenes"] as const) : (["scenes", "images"] as const);
   return (
     <Dialogue
       className={styles.dialogue}
-      titre={limite ? TITRES[limite](offre) : `Ce livre est gratuit jusqu’à ${offre.scenesGratuites} scènes et ${offre.imagesGratuites} images`}
-      fermer="Plus tard"
+      titre={
+        limite === "scenes"
+          ? t("limite.titreScenes", { n: offre.scenesGratuites })
+          : limite === "images"
+            ? t("limite.titreImages", { n: offre.imagesGratuites })
+            : t("limite.titreGratuit", { scenes: offre.scenesGratuites, images: offre.imagesGratuites })
+      }
+      fermer={t("plusTard")}
       onFermer={() => setOuvert(null)}
       boutons={
         <>
           <AcheterLePass projetId={o.projetId} offre={offre} />
           <span className={styles.sur}>
-            <Icone nom="cadenas" /> Paiement par Stripe · facture par courriel
+            <Icone nom="cadenas" /> {t("stripe")}
           </span>
         </>
       }
     >
       <p className={styles.rien}>
-        {limite ? `${refuse}Tout le reste continue : écrire, faire le PDF, partager.` : "Le pass les lève pour toujours, quand vous voulez. Le PDF et le partage restent gratuits."}{" "}
-        <Bulle question="Qu’est-ce qui compte ?">{NE_COMPTE_PAS}</Bulle>
+        {t(`limite.${rien}`)}{" "}
+        <Bulle question={t("limite.question")}>{t("pass.neComptePas")}</Bulle>
       </p>
       <div className={styles.jauges}>
-        <Jauge nom="Scènes" n={limites.scenes} max={limites.scenesGratuites} />
-        <Jauge nom="Images" n={limites.images} max={limites.imagesGratuites} />
+        <Jauge nom={t("limite.jaugeScenes")} n={limites.scenes} max={limites.scenesGratuites} />
+        <Jauge nom={t("limite.jaugeImages")} n={limites.images} max={limites.imagesGratuites} />
       </div>
       <div className={styles.offre}>
         <div className={styles.couverture} aria-hidden="true">
@@ -206,23 +210,21 @@ export function OffreDuPass() {
           <img src={adresseRepereEnGrand(o.repere, o.projetId)} alt="" decoding="async" />
         </div>
         <div className={styles.offreTexte}>
-          <p className={styles.nom}>Pass du livre</p>
-          <p className={styles.offreTitre}>« {o.titre} »</p>
+          <p className={styles.nom}>{t("pass.nom")}</p>
+          <p className={styles.offreTitre}>{t("pass.titre", { titre: o.titre })}</p>
           <ul className={styles.offreLeve}>
             {leve.map((l) => (
               <li key={l}>
-                <Icone nom="coche" /> {l}
+                <Icone nom="coche" /> {t(`pass.${l}`)}
               </li>
             ))}
             {offre.etoilesDuPass > 0 ? (
               <li>
-                <Icone nom="coche" /> {offre.etoilesDuPass} étoiles ✦ pour les aides IA
+                <Icone nom="coche" /> {t("pass.etoiles", { n: offre.etoilesDuPass })}
               </li>
             ) : null}
           </ul>
-          <p className={styles.offrePrix}>
-            <strong>{enEuros(offre.prixDuPass)}</strong> une fois, pour ce livre
-          </p>
+          <p className={styles.offrePrix}>{t.rich("pass.prix", { prix: enEuros(offre.prixDuPass, langue), strong: (m) => <strong>{m}</strong> })}</p>
         </div>
       </div>
     </Dialogue>
@@ -243,6 +245,7 @@ export function MerciDuPass({
   recuLe: string;
   solde: number | null;
 }) {
+  const t = useTranslations("etoiles");
   const [ouvert, setOuvert] = useState(true);
   // L'adresse se nettoie sans relire la page : relue sans « message », elle retirerait ce merci
   useEffect(() => {
@@ -252,12 +255,12 @@ export function MerciDuPass({
   const fermer = () => setOuvert(false);
   return (
     <Dialogue
-      titre="Merci ! Votre livre a son pass"
+      titre={t("merciPass.titre")}
       fermer={null}
       onFermer={fermer}
       boutons={
         <button type="button" className="btn btn--primaire" onClick={fermer}>
-          Continuer l’écriture
+          {t("merciPass.continuer")}
         </button>
       }
     >
@@ -267,12 +270,12 @@ export function MerciDuPass({
       {solde !== null && offre.etoilesDuPass > 0 ? (
         <div className={styles.etoiles}>
           <p>
-            <span className={styles.gain}>+{offre.etoilesDuPass} ✦</span> Votre solde : <strong>{solde} ✦</strong>
+            <span className={styles.gain}>+{offre.etoilesDuPass} ✦</span> {t.rich("solde", { solde: String(solde), strong: (m) => <strong>{m}</strong> })}
           </p>
-          <p className={styles.usage}>Les étoiles paient les aides IA : correction, idées, images. Chacune en use quelques-unes ; le solde se lit dans « Mon compte ».</p>
+          <p className={styles.usage}>{t("merciPass.usage")}</p>
         </div>
       ) : null}
-      <p className={styles.rien}>La facture vous arrive par courriel. Belle écriture !</p>
+      <p className={styles.rien}>{t("merciPass.facture")}</p>
     </Dialogue>
   );
 }

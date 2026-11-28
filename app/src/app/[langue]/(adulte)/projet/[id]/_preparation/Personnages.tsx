@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { Agrandissable } from "@/composants/Agrandissable";
@@ -12,18 +13,15 @@ import { Icone } from "@/composants/Icone";
 import { deposer, reduire } from "@/composants/importer";
 import { useMessage } from "@/composants/Messages";
 import { Panneau, PiedFermer } from "@/composants/Panneau";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { nomDeFichier } from "@/domaine/illustration";
 import { autresNomsEnTexte, DESCRIPTION_COURTE_MAX, DESCRIPTION_MAX, FICHE_MAX, lireAutresNoms, NOM_MAX, type Personnage } from "@/domaine/personnages";
-import { AUTRES_PERSONNAGES, HEROS_SANS_NOM } from "@/domaine/preparation";
+import { AUTRES_PERSONNAGES } from "@/domaine/preparation";
 import type { PersonnageConnu } from "@/serveur/ia/aides/images";
 import type { DemandeDImage } from "@/serveur/images-creees";
 import type { ReponseFiche, ReponseReperage, SorteDeCarte } from "@/serveur/personnages";
 import { suivreDesImages } from "@/composants/ImagesALAjout";
 import { demandeDImage, fermerUneDemande, suivreLaDemande } from "../../actions-images-creees";
 
-/** Sans fiche visuelle, l'image de référence ne se crée pas (la même phrase que le serveur). */
-const SANS_FICHE = "Décrivez d’abord son apparence.";
 import {
   ajouterDesPersonnages, poserLaReference, reglerPersonnage, remettreDesPersonnages, supprimerDesPersonnages, type CarteSaisie, type CarteSupprimee,
 } from "../../actions-personnages";
@@ -38,14 +36,15 @@ import { appelerUneAide } from "@/composants/PlusDEtoiles";
  * « Repérer les personnages » propose des cartes d'après le texte retenu, sans rien créer.
  */
 
-async function demanderAuxPersonnages<R>(corps: Record<string, unknown>, image = false): Promise<R | { ok: false; message: string }> {
-  const panne = { ok: false as const, message: image ? MESSAGES_IA.pasDImage : MESSAGES_IA.pasDeReponse };
+/** `panne` : ce qui se dit quand l'adresse ne répond pas, dans la langue de l'écran. */
+async function demanderAuxPersonnages<R>(corps: Record<string, unknown>, panne: string): Promise<R | { ok: false; message: string }> {
+  const refus = { ok: false as const, message: panne };
   try {
     const r = await appelerUneAide("/ia/personnages", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
-    if (!r.ok && r.status !== 401 && r.status !== 500) return panne;
+    if (!r.ok && r.status !== 401 && r.status !== 500) return refus;
     return (await r.json()) as R;
   } catch {
-    return panne;
+    return refus;
   }
 }
 
@@ -63,6 +62,8 @@ export function CartesDesPersonnages({
   avantDeDemander: () => Promise<void>;
 }) {
   const { proposer } = useAidesIa();
+  const t = useTranslations("preparation.personnages");
+  const tm = useTranslations("metier");
   const dire = useMessage();
   const router = useRouter();
   const titreId = useId();
@@ -93,7 +94,7 @@ export function CartesDesPersonnages({
     setAttente(true);
     setErreur(null);
     await avantDeDemander();
-    const r = await demanderAuxPersonnages<ReponseReperage>({ demande: "reperer", projet: projetId });
+    const r = await demanderAuxPersonnages<ReponseReperage>({ demande: "reperer", projet: projetId }, tm("ia.pasDeReponse"));
     setAttente(false);
     if (!r.ok) return setErreur(r.message);
     setReperes(r.personnages.map((p) => ({ ...p, coche: true })));
@@ -110,7 +111,7 @@ export function CartesDesPersonnages({
     if (!fait.ok) return dire({ texte: fait.erreur });
     setReperes(null);
     dire({
-      texte: choisis.length > 1 ? `${choisis.length} personnages ajoutés.` : `« ${choisis[0].nom} » est ajouté.`,
+      texte: choisis.length > 1 ? t("ajoutes", { n: choisis.length }) : t("ajoute", { nom: choisis[0].nom }),
       annuler: () => void supprimerDesPersonnages(projetId, fait.ids),
     });
   };
@@ -123,7 +124,7 @@ export function CartesDesPersonnages({
   return (
     <section className={styles.personnages} aria-labelledby={titreId}>
       <h3 id={titreId} className="vh">
-        Autres personnages
+        {t("autres")}
       </h3>
       {personnages.length ? (
         <>
@@ -134,16 +135,16 @@ export function CartesDesPersonnages({
                   type="button"
                   className={styles.carte}
                   onClick={() => setOuvert(p.id)}
-                  aria-label={`Ouvrir la carte de ${p.nom}`}
+                  aria-label={t("ouvrirCarte", { nom: p.nom })}
                 >
                   <Portrait id={p.portraitId} />
                   <span className={styles.carte__texte}>
                     <span className={styles.carte__nom}>
                       <b className="recit">{p.nom}</b>
-                      {p.heros ? <span className={styles.heros}>héros</span> : null}
+                      {p.heros ? <span className={styles.heros}>{t("heros")}</span> : null}
                     </span>
-                    {p.autresNoms.length ? <span className={styles.carte__autres}>aussi : {autresNomsEnTexte(p)}</span> : null}
-                    {p.description ? <span className={styles.carte__desc}>{p.description}</span> : <span className={styles.carte__vide}>Sans description</span>}
+                    {p.autresNoms.length ? <span className={styles.carte__autres}>{t("aussi", { noms: autresNomsEnTexte(p) })}</span> : null}
+                    {p.description ? <span className={styles.carte__desc}>{p.description}</span> : <span className={styles.carte__vide}>{t("sansDescription")}</span>}
                   </span>
                   {projection ? null : <Icone nom="fleche" className={styles.carte__ouvrir} />}
                 </button>
@@ -152,7 +153,7 @@ export function CartesDesPersonnages({
           </ul>
         </>
       ) : (
-        <p className={styles.vide}>Alliés, adversaires, proches : un nom, un rôle dans l’histoire, un portrait si utile.</p>
+        <p className={styles.vide}>{t("vide")}</p>
       )}
 
       {ajout ? (
@@ -174,7 +175,7 @@ export function CartesDesPersonnages({
         {attente ? (
           <p className={styles.noteIa} role="status">
             <Icone nom="ia" />
-            L’IA lit ce que vous retenez…
+            {t("lit")}
           </p>
         ) : erreur ? (
           <p className={styles.noteIa_erreur} role="alert">
@@ -185,25 +186,25 @@ export function CartesDesPersonnages({
           <div ref={cadre} className={`ia-propose ${styles.reperes}`} role="group" aria-labelledby="reperes-t">
             <p className="ia-propose__tete" id="reperes-t">
               <Icone nom="ia" />
-              Personnages repérés <span>· cochez ceux à ajouter ; un clic sur un texte le retouche</span>
+              {t("reperes")} <span>{t("reperesAide")}</span>
             </p>
             <ul className={styles.reperes__liste}>
               {reperes.map((p, i) => (
                 <li key={i} className={p.coche ? styles.repere_coche : undefined}>
-                  <input type="checkbox" checked={p.coche} aria-label={`Ajouter ${p.nom || "ce personnage"}`} onChange={(ev) => changerRepere(i, { coche: ev.target.checked })} />
+                  <input type="checkbox" checked={p.coche} aria-label={p.nom ? t("ajouterNom", { nom: p.nom }) : t("ajouterCoches", { n: 1 })} onChange={(ev) => changerRepere(i, { coche: ev.target.checked })} />
                   <span className={styles.repere__corps}>
                     <span className={styles.repere__ligne}>
-                      <input className={`${styles.enLigne} ${styles.repere__nom}`} value={p.nom} maxLength={NOM_MAX} aria-label="Nom" onChange={(ev) => changerRepere(i, { nom: ev.target.value })} />
+                      <input className={`${styles.enLigne} ${styles.repere__nom}`} value={p.nom} maxLength={NOM_MAX} aria-label={t("nom")} onChange={(ev) => changerRepere(i, { nom: ev.target.value })} />
                       <label className={styles.repere__heros}>
                         <input type="checkbox" checked={p.heros} onChange={(ev) => changerRepere(i, { heros: ev.target.checked })} />
-                        Héros
+                        {t("herosCase")}
                       </label>
                     </span>
                     <input
                       className={`${styles.enLigne} ${styles.repere__autres}`}
                       value={p.autresNoms.join(", ")}
-                      placeholder="Autres noms"
-                      aria-label="Autres noms, séparés par des virgules"
+                      placeholder={t("autresNoms")}
+                      aria-label={t("autresNomsLibelle")}
                       onChange={(ev) => changerRepere(i, { autresNoms: ev.target.value.split(",").map((t) => t.trimStart()) })}
                     />
                     <ChampQuiGrandit
@@ -211,7 +212,7 @@ export function CartesDesPersonnages({
                       rows={1}
                       maxLength={DESCRIPTION_MAX}
                       value={p.description}
-                      aria-label="Description"
+                      aria-label={t("description")}
                       onChange={(ev) => changerRepere(i, { description: ev.target.value })}
                     />
                   </span>
@@ -221,10 +222,10 @@ export function CartesDesPersonnages({
             <span className="ia-propose__gestes">
               <button type="button" className="btn btn--petit" disabled={!cochees || ajoutEnCours} aria-busy={ajoutEnCours || undefined} onClick={() => void ajouterReperes()}>
                 <Icone nom="plus" />
-                {cochees > 1 ? `Ajouter ${cochees} personnages` : "Ajouter ce personnage"}
+                {t("ajouterCoches", { n: cochees })}
               </button>
               <button type="button" className="btn btn--petit btn--discret" onClick={() => setReperes(null)}>
-                Laisser
+                {t("laisser")}
               </button>
             </span>
             {reste ? <p className={styles.noteIa}>{reste}</p> : null}
@@ -232,8 +233,8 @@ export function CartesDesPersonnages({
         ) : null}
         <p className={styles.gestes}>
           <BoutonDouble
-            libelle="Ajouter un personnage"
-            nomIa="Repérer les personnages d’après le texte retenu"
+            libelle={t("ajouterPersonnage")}
+            nomIa={t("reperer")}
             onMain={() => setAjout(true)}
             onIa={() => void reperer()}
             attente={attente}
@@ -251,7 +252,7 @@ export function CartesDesPersonnages({
           onFermer={() => setOuvert(null)}
           onSupprime={(carte) => {
             setOuvert(null);
-            dire({ texte: `La carte de « ${courant.nom} » est supprimée.`, annuler: () => void remettreDesPersonnages(projetId, [carte]) });
+            dire({ texte: t("carteSupprimee", { nom: courant.nom }), annuler: () => void remettreDesPersonnages(projetId, [carte]) });
           }}
           onHeros={(heros) => {
             // Devenu héros, il a son onglet : on le suit
@@ -279,6 +280,7 @@ export function OngletsDesPersonnages({
   adresse: (onglet: string) => string;
   projection?: boolean;
 }) {
+  const t = useTranslations("preparation.personnages");
   const router = useRouter();
   const dire = useMessage();
   const [ajout, setAjout] = useState(false);
@@ -300,7 +302,7 @@ export function OngletsDesPersonnages({
     </Link>
   );
   return (
-    <nav className={styles.onglets} aria-label="Les héros et les autres personnages">
+    <nav className={styles.onglets} aria-label={t("onglets")}>
       <div className={styles.onglets__liste}>
         {heros.length
           ? heros.map((h) =>
@@ -316,7 +318,7 @@ export function OngletsDesPersonnages({
           : (
             <span className={`${styles.onglet} ${styles.onglet_ouvert}`} aria-current={ouvert !== AUTRES_PERSONNAGES ? "page" : undefined}>
               <Vignette id={null} />
-              <span>{HEROS_SANS_NOM}</span>
+              <span>{t("herosSansNom")}</span>
             </span>
           )}
         {!projection && heros.length ? (
@@ -332,8 +334,8 @@ export function OngletsDesPersonnages({
                 className="pchamp"
                 autoFocus
                 maxLength={NOM_MAX}
-                aria-label="Nom du nouveau héros"
-                placeholder="Son nom"
+                aria-label={t("nomDuHeros")}
+                placeholder={t("sonNom")}
                 value={nom}
                 onChange={(ev) => setNom(ev.target.value)}
                 onKeyDown={(ev) => {
@@ -344,13 +346,13 @@ export function OngletsDesPersonnages({
                 }}
               />
               <button type="submit" className="btn btn--petit" disabled={!nom.trim() || enCours} aria-busy={enCours || undefined}>
-                Ajouter
+                {t("ajouter")}
               </button>
             </form>
           ) : (
             <button type="button" className={styles.onglets__plus} onClick={() => setAjout(true)}>
               <Icone nom="plus" />
-              Un autre héros
+              {t("autreHeros")}
             </button>
           )
         ) : null}
@@ -358,7 +360,7 @@ export function OngletsDesPersonnages({
         {lien(
           AUTRES_PERSONNAGES,
           <>
-            Autres personnages
+            {t("autres")}
             {autres ? <span className={styles.compte}>{autres}</span> : null}
           </>,
           ouvert === AUTRES_PERSONNAGES,
@@ -395,6 +397,7 @@ export function CarteDuHeros({
   creer: () => Promise<string | null>;
 }) {
   const { proposer } = useAidesIa();
+  const t = useTranslations("preparation.personnages");
   const dire = useMessage();
   const router = useRouter();
   const [ouvert, setOuvert] = useState(false);
@@ -414,24 +417,24 @@ export function CarteDuHeros({
           }}
         >
           <Icone nom="personnage" />
-          Donner un nom au héros
+          {t("nommerHeros")}
         </button>
       </p>
     );
   }
   return (
-    <section className={styles.carteHeros} aria-label={`La carte de ${heros.nom}`}>
+    <section className={styles.carteHeros} aria-label={t("carteDe", { nom: heros.nom })}>
       {/* Devant la classe aussi, la carte s'ouvre : les élèves décrivent le héros et choisissent son portrait */}
-      <button type="button" className={styles.carte} onClick={() => setOuvert(true)} aria-label={`Ouvrir la carte de ${heros.nom}`}>
+      <button type="button" className={styles.carte} onClick={() => setOuvert(true)} aria-label={t("ouvrirCarte", { nom: heros.nom })}>
         <Portrait id={heros.portraitId} />
         <span className={styles.carte__texte}>
           <span className={styles.carte__nom}>
             <b className="recit">{heros.nom}</b>
-            <span className={styles.heros}>héros</span>
+            <span className={styles.heros}>{t("heros")}</span>
           </span>
-          {heros.autresNoms.length ? <span className={styles.carte__autres}>aussi : {autresNomsEnTexte(heros)}</span> : null}
+          {heros.autresNoms.length ? <span className={styles.carte__autres}>{t("aussi", { noms: autresNomsEnTexte(heros) })}</span> : null}
           {projection ? null : (
-            <span className={styles.carte__desc}>{heros.fiche.trim() ? "Fiche visuelle écrite" : "Sans fiche visuelle"} · {heros.portraitId ? "portrait gardé" : "sans portrait"}</span>
+            <span className={styles.carte__desc}>{heros.fiche.trim() ? t("ficheEcrite") : t("sansFicheVisuelle")} · {heros.portraitId ? t("portraitGarde") : t("sansPortrait")}</span>
           )}
         </span>
         <Icone nom="fleche" className={styles.carte__ouvrir} />
@@ -446,7 +449,7 @@ export function CarteDuHeros({
           onFermer={() => setOuvert(false)}
           onSupprime={(carte) => {
             setOuvert(false);
-            dire({ texte: `« ${heros.nom} » et son onglet sont supprimés.`, annuler: () => void remettreDesPersonnages(projetId, [carte]) });
+            dire({ texte: t("herosSupprime", { nom: heros.nom }), annuler: () => void remettreDesPersonnages(projetId, [carte]) });
             router.push(adresse(""), { scroll: false });
           }}
           onHeros={(estHeros) => {
@@ -467,19 +470,20 @@ export function CarteDuHeros({
  * onglet, ses questions et ses idées ; « Annuler » les rend (porteur, 18 octobre 2026).
  */
 export function SupprimerHeros({ projetId, heros, adresse }: { projetId: string; heros: Personnage; adresse: (onglet: string) => string }) {
+  const t = useTranslations("preparation.personnages");
   const dire = useMessage();
   const router = useRouter();
   return (
     <button
       type="button"
       className={styles.carteHeros__supprimer}
-      aria-label={`Supprimer ${heros.nom} et son onglet`}
-      title={`Supprimer ${heros.nom} et son onglet`}
+      aria-label={t("supprimerHeros", { nom: heros.nom })}
+      title={t("supprimerHeros", { nom: heros.nom })}
       onClick={async () => {
         const fait = await supprimerDesPersonnages(projetId, [heros.id]);
         if (!fait.ok) return dire({ texte: fait.erreur });
         dire({
-          texte: `« ${heros.nom} » et son onglet sont supprimés.`,
+          texte: t("herosSupprime", { nom: heros.nom }),
           annuler: () => void remettreDesPersonnages(projetId, fait.cartes).then(() => router.push(adresse(heros.id), { scroll: false })),
         });
         router.push(adresse(""), { scroll: false });
@@ -505,6 +509,7 @@ function Portrait({ id, grand }: { id: string | null; grand?: boolean }) {
 }
 
 function AjoutPersonnage({ onAjouter, onFermer }: { onAjouter: (nom: string) => Promise<{ ok: boolean; erreur?: string }>; onFermer: () => void }) {
+  const t = useTranslations("preparation.personnages");
   const [nom, setNom] = useState("");
   const [enCours, setEnCours] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -517,7 +522,7 @@ function AjoutPersonnage({ onAjouter, onFermer }: { onAjouter: (nom: string) => 
         setEnCours(true);
         const fait = await onAjouter(nom);
         setEnCours(false);
-        if (!fait.ok) setErreur(fait.erreur ?? "Cela n’a pas pu être enregistré. Réessayez.");
+        if (!fait.ok) setErreur(fait.erreur ?? t("nonEnregistre"));
       }}
     >
       <input
@@ -525,8 +530,8 @@ function AjoutPersonnage({ onAjouter, onFermer }: { onAjouter: (nom: string) => 
         type="text"
         maxLength={NOM_MAX}
         autoFocus
-        aria-label="Nom du personnage"
-        placeholder="Son nom : Lou, la chouette…"
+        aria-label={t("nomDuPersonnage")}
+        placeholder={t("nomExemple")}
         value={nom}
         onChange={(ev) => setNom(ev.target.value)}
         onKeyDown={(ev) => {
@@ -537,7 +542,7 @@ function AjoutPersonnage({ onAjouter, onFermer }: { onAjouter: (nom: string) => 
         }}
       />
       <button type="submit" className="btn btn--petit" disabled={!nom.trim() || enCours} aria-busy={enCours || undefined}>
-        Ajouter
+        {t("ajouter")}
       </button>
       {erreur ? (
         <p className="erreur" role="alert">
@@ -564,6 +569,7 @@ function PanneauPersonnage({
   /** Le personnage devient héros, ou ne l'est plus : la page ouvre l'onglet où il va */
   onHeros?: (heros: boolean) => void;
 }) {
+  const t = useTranslations("preparation.personnages");
   const e = useEnregistrement();
   const dire = useMessage();
   const [nom, setNom] = useState(p.nom);
@@ -585,7 +591,7 @@ function PanneauPersonnage({
   return (
     <Panneau
       titre={nom.trim() || p.nom}
-      sous={heros ? "Héros de l’histoire" : "Personnage de l’histoire"}
+      sous={heros ? t("herosDeLHistoire") : t("personnageDeLHistoire")}
       onFermer={() => {
         void e.partir();
         onFermer();
@@ -603,7 +609,7 @@ function PanneauPersonnage({
     >
       <section>
         <h3>
-          <label htmlFor="perso-nom">Nom</label>
+          <label htmlFor="perso-nom">{t("nom")}</label>
         </h3>
         <input
           className="pchamp"
@@ -617,7 +623,7 @@ function PanneauPersonnage({
             if (ev.target.value.trim()) {
               setErreurNom(null);
               regler({ nom: ev.target.value }, "nom");
-            } else setErreurNom("Donnez un nom au personnage.");
+            } else setErreurNom(t("donnerUnNom"));
           }}
           onBlur={() => void e.partir()}
         />
@@ -629,7 +635,7 @@ function PanneauPersonnage({
       </section>
       <section>
         <h3>
-          <label htmlFor="perso-autres">Autres noms</label>
+          <label htmlFor="perso-autres">{t("autresNoms")}</label>
         </h3>
         <input
           className="pchamp"
@@ -637,7 +643,7 @@ function PanneauPersonnage({
           type="text"
           maxLength={330}
           value={autres}
-          placeholder="Séparés par des virgules"
+          placeholder={t("separes")}
           onChange={(ev) => {
             setAutres(ev.target.value);
             regler({ autresNoms: lireAutresNoms(ev.target.value, nom) }, "autres");
@@ -660,23 +666,23 @@ function PanneauPersonnage({
             }}
           />
           <span className="inter__piste" aria-hidden="true" />
-          <span>Héros</span>
+          <span>{t("herosCase")}</span>
         </label>
         <p>
           {p.heros
             ? heros
-              ? "Le personnage que le lecteur suit ou incarne."
-              : "Éteint, il rejoint les autres personnages ; son onglet se ferme, ses questions et ses idées restent avec lui."
+              ? t("herosSuivi")
+              : t("herosEteint")
             : heros
-              ? "Il aura son onglet : questions, idées et « Nous retenons »."
-              : "Un héros a son onglet, avec ses questions et ses idées."}
+              ? t("herosAllume")
+              : t("herosOnglet")}
         </p>
       </section>
       {/* Ce qu'on retient d'un héros s'écrit dans « Nous retenons » de son onglet (18 octobre 2026) */}
       {p.heros ? null : (
         <section>
           <h3>
-            <label htmlFor="perso-desc">Description</label>
+            <label htmlFor="perso-desc">{t("description")}</label>
           </h3>
           <ChampQuiGrandit
             className="pchamp"
@@ -684,7 +690,7 @@ function PanneauPersonnage({
             rows={2}
             maxLength={heros ? DESCRIPTION_MAX : DESCRIPTION_COURTE_MAX}
             value={description}
-            placeholder="Son rôle auprès du héros."
+            placeholder={t("role")}
             onChange={(ev) => {
               setDescription(ev.target.value);
               regler({ description: ev.target.value }, "description");
@@ -701,7 +707,7 @@ function PanneauPersonnage({
         fiche={fiche}
         referenceId={p.portraitId}
         proposer={proposer}
-        note={heros && herosAbsent ? "Le héros n’est pas dessiné dans les images de scène (Réglages du projet)." : undefined}
+        note={heros && herosAbsent ? t("herosAbsent") : undefined}
         avantDeDemander={() => e.partir()}
         onFiche={(v) => {
           setFiche(v);
@@ -711,7 +717,7 @@ function PanneauPersonnage({
       <p className={styles.finDuPanneau}>
         <button type="button" className={`lien ${styles.supprimerCarte}`} onClick={() => void supprimer()}>
           <Icone nom="corbeille" />
-          {p.heros ? "Supprimer le héros et son onglet" : "Supprimer la carte"}
+          {p.heros ? t("supprimerLeHeros") : t("supprimerLaCarte")}
         </button>
       </p>
     </Panneau>
@@ -740,6 +746,9 @@ export function PourLesImages({
   avantDeDemander: () => Promise<void>;
   onFiche: (v: string) => void;
 }) {
+  const t = useTranslations("preparation.images");
+  const tp = useTranslations("preparation.personnages");
+  const tm = useTranslations("metier");
   const dire = useMessage();
   const ficheId = useId();
   const [ficheProposee, setFicheProposee] = useState<string | null>(null);
@@ -773,13 +782,13 @@ export function PourLesImages({
         .then((d) => {
           if (!vivant || !d || d.etat === "en_route") return;
           setDemande(d);
-          if (d.etat === "echec") return setErreurImages(d.message ?? MESSAGES_IA.pasDImage);
+          if (d.etat === "echec") return setErreurImages(d.message ?? tm("ia.pasDImage"));
           routeur.refresh();
           const avant = referenceAvant.current;
           if (d.message) dire({ texte: d.message });
           else
             dire({
-              texte: sorte === "personnage" ? `Portrait de « ${nom} » posé.` : `Image de « ${nom} » posée.`,
+              texte: sorte === "personnage" ? t("portraitPose", { nom }) : t("imagePosee", { nom }),
               annuler: () => void poserLaReference(sorte, id, avant).then(() => routeur.refresh()),
             });
         })
@@ -789,15 +798,15 @@ export function PourLesImages({
       vivant = false;
       clearInterval(minuterie);
     };
-  }, [enRoute, demande, routeur, dire, sorte, id, nom]);
+  }, [enRoute, demande, routeur, dire, sorte, id, nom, t, tm]);
 
-  const creerLibelle = sorte === "personnage" ? (referenceId ? "Créer un autre portrait" : "Créer son portrait") : referenceId ? "Créer une autre image" : "Créer son image";
+  const creerLibelle = sorte === "personnage" ? (referenceId ? t("autrePortrait") : t("sonPortrait")) : referenceId ? t("autreImage") : t("sonImage");
 
   const preciser = async () => {
     setAttenteFiche(true);
     setErreurFiche(null);
     await avantDeDemander();
-    const r = await demanderAuxPersonnages<ReponseFiche>({ demande: "fiche", sorte, id });
+    const r = await demanderAuxPersonnages<ReponseFiche>({ demande: "fiche", sorte, id }, tm("ia.pasDeReponse"));
     setAttenteFiche(false);
     if (!r.ok) return setErreurFiche(r.message);
     setFicheProposee(r.fiche);
@@ -808,7 +817,7 @@ export function PourLesImages({
     setDemande(null);
     setErreurImages(null);
     await avantDeDemander();
-    const r = await demanderAuxPersonnages<{ ok: true; demande: string } | { ok: false; message: string }>({ demande: "images", sorte, id }, true);
+    const r = await demanderAuxPersonnages<{ ok: true; demande: string } | { ok: false; message: string }>({ demande: "images", sorte, id }, tm("ia.pasDImage"));
     if (!r.ok) return setErreurImages(r.message);
     referenceAvant.current = referenceId;
     suivreDesImages([id]);
@@ -823,7 +832,7 @@ export function PourLesImages({
     setErreurImages(null);
     const echec = () => {
       setGarde(null);
-      setErreurImages("L’image n’a pas pu être gardée. Réessayez.");
+      setErreurImages(t("nonGardee"));
     };
     try {
       const reponse = await fetch(`/images/proposition/${projetId}/${proposition}`);
@@ -841,7 +850,7 @@ export function PourLesImages({
       setGarde(null);
       routeur.refresh();
       dire({
-        texte: sorte === "personnage" ? `Portrait de « ${nom} » gardé.` : `Image de « ${nom} » gardée.`,
+        texte: sorte === "personnage" ? t("portraitGarde", { nom }) : t("imageGardee", { nom }),
         annuler: () => void poserLaReference(sorte, id, avant).then(() => routeur.refresh()),
       });
     } catch {
@@ -855,10 +864,10 @@ export function PourLesImages({
   };
 
   return (
-    <section className={styles.images} aria-label="Pour les images">
+    <section className={styles.images} aria-label={t("pourLesImages")}>
       <div className={styles.images__champ}>
         <div className={styles.images__tete}>
-          <label htmlFor={ficheId}>À quoi ressemble {nom} ?</label>
+          <label htmlFor={ficheId}>{t("ressemble", { nom })}</label>
           {proposer ? (
             <button
               type="button"
@@ -866,8 +875,8 @@ export function PourLesImages({
               onClick={() => void preciser()}
               disabled={attenteFiche}
               aria-busy={attenteFiche || undefined}
-              aria-label={fiche.trim() ? "Préciser son apparence avec l’IA" : "Proposer son apparence avec l’IA"}
-              title="Demander à l’IA"
+              aria-label={fiche.trim() ? t("preciser") : t("proposer")}
+              title={t("demander")}
             >
               <Icone nom="ia" />
             </button>
@@ -879,14 +888,14 @@ export function PourLesImages({
           rows={3}
           maxLength={FICHE_MAX}
           value={fiche}
-          placeholder={sorte === "personnage" ? "Âge, silhouette, visage, cheveux, vêtements et leurs couleurs…" : "Forme, taille, matière, couleurs…"}
+          placeholder={sorte === "personnage" ? t("apparencePersonnage") : t("apparenceObjet")}
           onChange={(ev) => onFiche(ev.target.value)}
           onBlur={() => void avantDeDemander()}
         />
         {attenteFiche ? (
           <p className={styles.noteIa} role="status">
             <Icone nom="ia" />
-            L’IA décrit son apparence…
+            {t("decrit")}
           </p>
         ) : erreurFiche ? (
           <p className={styles.noteIa_erreur} role="alert">
@@ -897,9 +906,9 @@ export function PourLesImages({
           <div className="ia-propose ia-propose--consigne" role="group" aria-labelledby={`${ficheId}-p`}>
             <p className="ia-propose__tete" id={`${ficheId}-p`}>
               <Icone nom="ia" />
-              Apparence proposée · modifiable
+              {t("proposee")}
             </p>
-            <ChampQuiGrandit className="pchamp" rows={3} maxLength={FICHE_MAX} value={ficheProposee} aria-label="Apparence proposée" onChange={(ev) => setFicheProposee(ev.target.value)} />
+            <ChampQuiGrandit className="pchamp" rows={3} maxLength={FICHE_MAX} value={ficheProposee} aria-label={t("proposeeLibelle")} onChange={(ev) => setFicheProposee(ev.target.value)} />
             <span className="ia-propose__gestes">
               <button
                 type="button"
@@ -910,14 +919,14 @@ export function PourLesImages({
                   onFiche(ficheProposee);
                   void avantDeDemander();
                   setFicheProposee(null);
-                  dire({ texte: avant.trim() ? "Son apparence est remplacée." : "Son apparence est écrite.", annuler: () => onFiche(avant) });
+                  dire({ texte: avant.trim() ? t("remplacee") : t("ecrite"), annuler: () => onFiche(avant) });
                 }}
               >
                 <Icone nom="coche" />
-                Utiliser ce texte
+                {t("utiliser")}
               </button>
               <button type="button" className="btn btn--petit btn--discret" onClick={() => setFicheProposee(null)}>
-                Laisser
+                {t("laisser")}
               </button>
             </span>
           </div>
@@ -925,17 +934,17 @@ export function PourLesImages({
       </div>
 
       <div className={styles.reference}>
-        <p className={styles.reference__titre}>{sorte === "personnage" ? "Son portrait" : "Son image"}</p>
+        <p className={styles.reference__titre}>{sorte === "personnage" ? t("titrePortrait") : t("titreImage")}</p>
         {note ? <p className={styles.reference__aide}>{note}</p> : null}
         <div className={styles.reference__gardee}>
           {enRoute ? (
-            <span className={`${styles.dessine__cadre}${sorte === "objet" ? ` ${styles.portrait_carre}` : ""}`} role="status" aria-label={sorte === "personnage" ? "L’IA dessine le portrait" : "L’IA dessine l’image"}>
+            <span className={`${styles.dessine__cadre}${sorte === "objet" ? ` ${styles.portrait_carre}` : ""}`} role="status" aria-label={sorte === "personnage" ? t("dessinePortrait") : t("dessineImage")}>
               <Icone nom="ia" />
             </span>
           ) : (
             <span className={sorte === "objet" ? styles.reference__carre : undefined}>
               {referenceId ? (
-                <Agrandissable src={`/images/${referenceId}`} nom={sorte === "personnage" ? `Portrait de ${nom}` : `Image de ${nom}`}>
+                <Agrandissable src={`/images/${referenceId}`} nom={sorte === "personnage" ? t("portraitDe", { nom }) : t("imageDe", { nom })}>
                   <Portrait id={referenceId} grand />
                 </Agrandissable>
               ) : (
@@ -947,9 +956,9 @@ export function PourLesImages({
             {proposer ? (
               enRoute ? (
                 <span className={styles.reference__aide}>
-                  L’IA dessine…
+                  {t("dessine")}
                   <br />
-                  Vous pouvez continuer : le portrait se posera de lui-même.
+                  {t("continuer")}
                 </span>
               ) : (
                 <>
@@ -957,16 +966,16 @@ export function PourLesImages({
                     <Icone nom="ia" />
                     {creerLibelle}
                   </button>
-                  {!fiche.trim() ? <span className={styles.reference__aide}>{SANS_FICHE}</span> : reste ? <span className={styles.reference__aide}>{reste}</span> : null}
+                  {!fiche.trim() ? <span className={styles.reference__aide}>{tp("sansFiche")}</span> : reste ? <span className={styles.reference__aide}>{reste}</span> : null}
                 </>
               )
             ) : !referenceId ? (
-              <span className={styles.reference__aide}>Les portraits se créent avec les aides IA, à allumer dans « Mon compte ».</span>
+              <span className={styles.reference__aide}>{t("sansIa")}</span>
             ) : null}
             {referenceId ? (
-              <a className="lien" href={`/images/${referenceId}`} download={nomDeFichier(sorte === "personnage" ? "Portrait de" : "Image de", nom)} title="Pour le donner à un autre outil d’images">
+              <a className="lien" href={`/images/${referenceId}`} download={nomDeFichier(sorte === "personnage" ? t("fichierPortrait") : t("fichierImage"), nom)} title={t("autreOutil")}>
                 <Icone nom="telecharger" />
-                Télécharger
+                {t("telecharger")}
               </a>
             ) : null}
           </span>
@@ -976,27 +985,27 @@ export function PourLesImages({
           <div className={`ia-propose ${styles.propositions}`} role="group" aria-labelledby={`${ficheId}-i`}>
             <p className="ia-propose__tete" id={`${ficheId}-i`}>
               <Icone nom="ia" />
-              Une autre proposition
+              {t("autreProposition")}
             </p>
             <ul className={styles.propositions__liste}>
               {propositions.map((pr, i) => (
                 <li key={pr}>
-                  <Agrandissable src={`/images/proposition/${projetId}/${pr}`} nom={`Proposition ${i + 2}`} fichier={nomDeFichier(`Proposition ${i + 2},`, nom)}>
+                  <Agrandissable src={`/images/proposition/${projetId}/${pr}`} nom={t("proposition", { n: i + 2 })} fichier={nomDeFichier(t("fichierProposition", { n: i + 2 }), nom)}>
                     <span className={`${styles.portrait} ${styles.portrait_grand}${sorte === "objet" ? ` ${styles.portrait_carre}` : ""}`}>
                       {/* eslint-disable-next-line @next/next/no-img-element -- image créée, en attente, servie par l'application */}
-                      <img src={`/images/proposition/${projetId}/${pr}`} alt={`Proposition ${i + 2}`} draggable={false} />
+                      <img src={`/images/proposition/${projetId}/${pr}`} alt={t("proposition", { n: i + 2 })} draggable={false} />
                     </span>
                   </Agrandissable>
                   <button type="button" className="btn btn--petit" disabled={garde !== null} aria-busy={garde === pr || undefined} onClick={() => void garder(pr)}>
                     <Icone nom="coche" />
-                    Mettre celle-ci à la place
+                    {t("mettre")}
                   </button>
                 </li>
               ))}
             </ul>
             <span className="ia-propose__gestes">
               <button type="button" className="btn btn--petit btn--discret" disabled={garde !== null} onClick={() => void laisser()}>
-                Laisser
+                {t("laisser")}
               </button>
             </span>
           </div>

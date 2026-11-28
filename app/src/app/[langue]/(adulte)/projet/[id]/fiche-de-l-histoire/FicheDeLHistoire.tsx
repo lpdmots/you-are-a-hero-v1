@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { poser } from "@/composants/flottant";
 import { useMessage } from "@/composants/Messages";
 import { Icone } from "@/composants/Icone";
 import {
-  caseDe, messageDeLongueur, paginer, rubriquesMontrees, type CaseDeFiche, type FicheDeLHistoire as Fiche, type MorceauMesure, type PersonnageDeFiche, type RubriqueDeFiche,
+  caseDe, paginer, PAGES_DE_LA_FICHE, rubriquesMontrees, type CaseDeFiche, type FicheDeLHistoire as Fiche, type MorceauMesure, type PersonnageDeFiche, type RubriqueDeFiche,
 } from "@/domaine/fiche-histoire";
 import { adresseRepere } from "@/domaine/visuels";
+import { NOM_DU_SITE } from "@/langues/langues";
 import { reglerLesRubriques } from "../../actions-fiche";
 import styles from "./fiche.module.css";
 
@@ -29,6 +31,8 @@ type Mesure = { coupures: number[]; plusLongue: string | null };
 export function FicheDeLHistoire({
   projetId, fiche, masquees: masqueesGardees, retour, aJourDu,
 }: { projetId: string; fiche: Fiche; masquees: CaseDeFiche[]; retour: string; aJourDu: string }) {
+  const t = useTranslations("preparation.fiche");
+  const langue = useLocale();
   // Les rubriques décochées sous « Réglages » : la fiche suit à mesure, le projet les garde (19 novembre 2026)
   const [masquees, setMasquees] = useState(masqueesGardees);
   const montrees = rubriquesMontrees(fiche, masquees);
@@ -72,32 +76,38 @@ export function FicheDeLHistoire({
   }, []);
 
   const pages = mesure ? mesure.coupures.length + 1 : null;
-  const message = pages === null ? null : messageDeLongueur(pages, mesure?.plusLongue);
+  // Au-delà d'un recto verso, un message le dit, sans rien couper, et nomme la rubrique la plus longue (F02-AC23)
+  const message =
+    pages === null || pages <= PAGES_DE_LA_FICHE
+      ? null
+      : mesure?.plusLongue
+        ? t("tropAvec", { pages, rubrique: mesure.plusLongue })
+        : t("trop", { pages });
 
   return (
     <div className={styles.ecran}>
-      <nav className="fil hors-impression" aria-label="Fil d’Ariane">
+      <nav className="fil hors-impression" aria-label={t("fil")}>
         <Link href={retour}>
           <Icone nom="fleche-g" />
-          Retour à la Préparation
+          {t("retour")}
         </Link>
       </nav>
       <header className="page-tete page-tete--onglet hors-impression">
         <div>
-          <h1>Fiche de l’histoire</h1>
-          <p className={styles.intro}>Ce que retient la Préparation, pour que chaque élève ait les mêmes noms sous les yeux. Elle se corrige dans la Préparation.</p>
+          <h1>{t("titre")}</h1>
+          <p className={styles.intro}>{t("intro")}</p>
         </div>
       </header>
 
       <div className={`${styles.barre} hors-impression`}>
         <p className={styles.pages} role="status">
-          {fiche.vide ? "Rien à imprimer pour l’instant" : rien ? "Toutes les rubriques sont décochées" : pages === null ? " " : pages === 1 ? "1 page" : pages === 2 ? "2 pages : imprimez en recto verso" : `${pages} pages`}
+          {fiche.vide ? t("rien") : rien ? t("toutDecoche") : pages === null ? " " : pages === 1 ? t("unePage") : pages === 2 ? t("deuxPages") : t("pages", { n: pages })}
         </p>
         <span className={styles.commandes}>
           {fiche.vide ? null : <Reglages projetId={projetId} fiche={fiche} masquees={masquees} onChange={setMasquees} />}
           <button type="button" className="btn btn--primaire" disabled={Boolean(fiche.vide) || rien} onClick={() => window.print()}>
             <Icone nom="imprimer" />
-            Imprimer
+            {t("imprimer")}
           </button>
         </span>
       </div>
@@ -113,7 +123,7 @@ export function FicheDeLHistoire({
           ref={feuille}
           className={styles.feuille}
           style={echelle.k < 1 ? { transform: `scale(${echelle.k})` } : undefined}
-          aria-label="Aperçu de la fiche de l’histoire"
+          aria-label={t("apercu")}
         >
           <div ref={contenu} className={styles.contenu}>
             <header className={styles.tete} data-morceau="insecable">
@@ -129,12 +139,12 @@ export function FicheDeLHistoire({
               montrees.map((r) => <Rubrique key={r.sorte} rubrique={r} />)
             )}
             <p className={styles.pied} data-morceau="insecable">
-              Fiche de l’histoire · à jour du {aJourDu} · Il était une classe
+              {t("pied", { date: aJourDu, site: NOM_DU_SITE[langue] })}
             </p>
             {/* Où l'impression coupera : à l'écran seulement */}
             {mesure?.coupures.map((c, i) => (
               <p key={c} className={`${styles.coupure} hors-impression`} style={{ top: `${c}mm` }} aria-hidden="true">
-                <span>page {i + 2}</span>
+                <span>{t("page", { n: i + 2 })}</span>
               </p>
             ))}
           </div>
@@ -151,6 +161,7 @@ export function FicheDeLHistoire({
 function Reglages({
   projetId, fiche, masquees, onChange,
 }: { projetId: string; fiche: Fiche; masquees: CaseDeFiche[]; onChange: (m: CaseDeFiche[]) => void }) {
+  const t = useTranslations("preparation.fiche");
   const dire = useMessage();
   const [ouvert, setOuvert] = useState(false);
   const cadre = useRef<HTMLSpanElement>(null);
@@ -191,11 +202,11 @@ function Reglages({
     <span className="lot-reglages" ref={cadre}>
       <button type="button" className="btn" aria-expanded={ouvert} aria-controls="fiche-reglages" onClick={() => setOuvert((o) => !o)}>
         <Icone nom="reglages" />
-        <span>Réglages</span>
+        <span>{t("reglages")}</span>
       </button>
       {ouvert ? (
-        <div id="fiche-reglages" className={`lot-reglages__panneau flottant ${styles.reglages}`} role="dialog" aria-label="Réglages de la fiche" ref={panneau}>
-          <p className="lot-reglages__st">Rubriques imprimées</p>
+        <div id="fiche-reglages" className={`lot-reglages__panneau flottant ${styles.reglages}`} role="dialog" aria-label={t("reglagesLibelle")} ref={panneau}>
+          <p className="lot-reglages__st">{t("rubriquesImprimees")}</p>
           <ul className={styles.cases}>
             {fiche.rubriques.map((r) => {
               const c = caseDe(r.sorte);
@@ -281,6 +292,7 @@ function Rubrique({ rubrique: r }: { rubrique: RubriqueDeFiche }) {
 
 /** Un personnage : son portrait s'il en a un, son nom tel qu'il s'écrit, ses autres noms, sa description entière. */
 function Personnage({ p, grand }: { p: PersonnageDeFiche; grand?: boolean }) {
+  const t = useTranslations("preparation.fiche");
   return (
     <div className={`${grand ? styles.unHeros : styles.element}${p.portraitId ? ` ${styles.element_image}` : ""}`} data-morceau="insecable">
       {p.portraitId ? (
@@ -289,7 +301,7 @@ function Personnage({ p, grand }: { p: PersonnageDeFiche; grand?: boolean }) {
       ) : null}
       <div className={styles.identite}>
         <p className={grand ? styles.nomHeros : styles.nom}>{p.nom}</p>
-        {p.autresNoms.length ? <p className={styles.aussi}>On l’appelle aussi : {p.autresNoms.join(", ")}</p> : null}
+        {p.autresNoms.length ? <p className={styles.aussi}>{t("aussi", { noms: p.autresNoms.join(", ") })}</p> : null}
         {p.description ? <p className={grand ? styles.texte : styles.phrase}>{p.description}</p> : null}
       </div>
     </div>

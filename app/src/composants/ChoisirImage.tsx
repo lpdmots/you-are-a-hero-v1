@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { chercherDesImages, listerImages, prendreUneImage } from "@/app/[langue]/(adulte)/projet/actions-images";
@@ -12,7 +13,7 @@ import { Icone } from "./Icone";
 import { demandeDImage, fermerUneDemande, suivreLaDemande } from "@/app/[langue]/(adulte)/projet/actions-images-creees";
 import { demanderAuxImages, garderLaProposition } from "./imagesCreees";
 import { suivreDesImages } from "./ImagesALAjout";
-import { deposer, reduire, REFUS_IMPORT, type ImageReduite } from "./importer";
+import { deposer, reduire, useTextesDesImages, type ImageReduite } from "./importer";
 import { Panneau } from "./Panneau";
 
 /** Sans accents ni majuscules : « foret » trouve « Forêt ». */
@@ -36,11 +37,13 @@ export function ChoisirImage({
   /** null pendant la création d'un projet : l'image importée attend que le projet existe */
   projetId: string | null;
   actuel: { imageId: string | null; visuelChoisi: string | null; locale?: boolean };
-  /** « du projet », « de « La lisière » » */
+  /** « du projet », « de « La lisière » » : `images.choisir.pourLeProjet` ou `pourLElement` */
   pour: string;
   onChoisir: (choix: ChoixImage) => Promise<string | null> | string | null;
   onFermer: () => void;
 }) {
+  const t = useTranslations("images");
+  const textes = useTextesDesImages();
   const [images, setImages] = useState<string[]>([]);
   const [attente, setAttente] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -96,11 +99,11 @@ export function ChoisirImage({
     const reduite = await reduire(choisi);
     if (!reduite) {
       setAttente(false);
-      setErreur(REFUS_IMPORT);
+      setErreur(textes.refus);
       return;
     }
     if (!projetId) return choisir({ locale: reduite });
-    const depot = await deposer(projetId, reduite);
+    const depot = await deposer(projetId, reduite, textes);
     URL.revokeObjectURL(reduite.apercu);
     if (!depot.ok) {
       setAttente(false);
@@ -125,23 +128,24 @@ export function ChoisirImage({
   };
 
   const motCherche = simple(terme);
-  const visuels = VISUELS.filter((v) => !motCherche || simple(v.nom).includes(motCherche) || simple(v.cle).includes(motCherche));
+  const nomDuVisuel = (cle: (typeof VISUELS)[number]["cle"]) => t(`visuels.${cle}`);
+  const visuels = VISUELS.filter((v) => !motCherche || simple(nomDuVisuel(v.cle)).includes(motCherche) || simple(v.cle).includes(motCherche));
   const choisie = actuel.imageId !== null || actuel.locale === true || estVisuel(actuel.visuelChoisi);
   const aides = useAidesIa();
   return (
     <Panneau
-      titre="Choisir une image"
-      sous={`Image ${pour}. Elle sert de repère à l’écran : elle n’entre pas dans le livre.`}
+      titre={t("choisir.titre")}
+      sous={t("choisir.sous", { element: pour })}
       onFermer={onFermer}
       pied={
         <>
           {choisie ? (
             <button type="button" className="btn btn--grand" disabled={attente} onClick={() => choisir({ defaut: true })}>
-              Revenir au visuel par défaut
+              {t("choisir.revenirAuDefaut")}
             </button>
           ) : null}
           <button type="button" className="btn btn--grand" onClick={onFermer}>
-            Fermer
+            {t("choisir.fermer")}
           </button>
         </>
       }
@@ -152,7 +156,7 @@ export function ChoisirImage({
           type="file"
           accept="image/jpeg,image/png,image/webp"
           hidden
-          aria-label="Fichier de l’image"
+          aria-label={t("importer.fichier")}
           onChange={(e) => {
             const choisi = e.target.files?.[0];
             e.target.value = "";
@@ -161,9 +165,9 @@ export function ChoisirImage({
         />
         <button type="button" className="btn btn--primaire" data-focus disabled={attente} aria-busy={attente || undefined} onClick={() => fichier.current?.click()}>
           <Icone nom="importer" />
-          Importer une image
+          {t("importer.bouton")}
         </button>
-        <p>JPEG, PNG ou WebP, 20 Mo au plus.</p>
+        <p>{t("importer.formats")}</p>
         {erreur ? (
           <p className="erreur" role="alert">
             {erreur}
@@ -183,7 +187,7 @@ export function ChoisirImage({
       ) : null}
       {images.length ? (
         <section aria-labelledby="ci-projet">
-          <h3 id="ci-projet">Images du projet</h3>
+          <h3 id="ci-projet">{t("fiche.imagesDuProjet")}</h3>
           <ul className="vignettes">
             {images.map((id, i) => (
               <li key={id}>
@@ -191,7 +195,7 @@ export function ChoisirImage({
                   type="button"
                   className="vignette-choix"
                   aria-pressed={actuel.imageId === id}
-                  aria-label={`Image ${i + 1} du projet`}
+                  aria-label={t("fiche.imageDuProjet", { n: i + 1 })}
                   disabled={attente}
                   onClick={() => choisir({ image: id })}
                 >
@@ -204,17 +208,17 @@ export function ChoisirImage({
         </section>
       ) : null}
       <section aria-labelledby="ci-visuels">
-        <h3 id="ci-visuels">Visuels proposés</h3>
+        <h3 id="ci-visuels">{t("choisir.visuels")}</h3>
         <input
           className="pchamp ci-chercher"
           type="search"
-          aria-label="Chercher un visuel"
-          placeholder="Chercher : forêt, mer, château…"
+          aria-label={t("choisir.chercherUnVisuel")}
+          placeholder={t("choisir.exempleDeRecherche")}
           value={terme}
           maxLength={60}
           onChange={(e) => setTerme(e.target.value)}
         />
-        {terme.trim() && (cherche || !projetId) && !visuels.length && !bibliotheque.length ? <p>Aucun visuel pour « {terme.trim()} ».</p> : null}
+        {terme.trim() && (cherche || !projetId) && !visuels.length && !bibliotheque.length ? <p>{t("choisir.aucunVisuel", { terme: terme.trim() })}</p> : null}
         <ul className="vignettes">
           {visuels.map((v) => (
             <li key={v.cle}>
@@ -222,8 +226,8 @@ export function ChoisirImage({
                 type="button"
                 className="vignette-choix"
                 aria-pressed={actuel.imageId === null && !actuel.locale && actuel.visuelChoisi === v.cle}
-                aria-label={v.nom}
-                title={v.nom}
+                aria-label={nomDuVisuel(v.cle)}
+                title={nomDuVisuel(v.cle)}
                 disabled={attente}
                 onClick={() => choisir({ visuel: v.cle })}
               >
@@ -238,7 +242,7 @@ export function ChoisirImage({
               <button
                 type="button"
                 className="vignette-choix"
-                aria-label={b.mots.length ? `Image de la bibliothèque : ${b.mots.slice(0, 3).join(", ")}` : "Image de la bibliothèque"}
+                aria-label={b.mots.length ? t("choisir.deLaBibliothequeMots", { mots: b.mots.slice(0, 3).join(", ") }) : t("choisir.deLaBibliotheque")}
                 title={b.mots.slice(0, 4).join(", ") || undefined}
                 disabled={attente}
                 onClick={() => void prendre(b.id)}
@@ -269,6 +273,8 @@ function CreerDApresLeResume({
   onGarder: (image: string) => Promise<void> | void;
 }) {
   const routeur = useRouter();
+  const t = useTranslations("images.choisir");
+  const textes = useTextesDesImages();
   const [demande, setDemande] = useState<DemandeDImage | null>(null);
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -301,25 +307,25 @@ function CreerDApresLeResume({
         if (!d || d.etat === "en_route") return;
         if (d.etat === "echec") {
           setDemande(null);
-          setErreur(d.message ?? "L’image n’a pas pu être créée. Rien n’a changé.");
+          setErreur(d.message ?? t("pasCreee"));
           return;
         }
         setDemande(d.etat === "prete" ? d : null);
         setPosee(d.imagePosee);
-        setArrivee(d.message ? null : "Image posée.");
+        setArrivee(d.message ? null : t("posee"));
         if (d.message) setErreur(null);
         routeur.refresh();
       });
     }, 2500);
     return () => clearInterval(minuterie);
-  }, [suivie, routeur]);
+  }, [suivie, routeur, t]);
 
   const demander = async () => {
     setErreur(null);
     setArrivee(null);
     setPosee(null);
     setEnvoi(true);
-    const r = await demanderAuxImages<{ ok: true; demande: string } | { ok: false; message: string }>({ demande: "reperage", sorte: creer.sorte, id: creer.id }, true);
+    const r = await demanderAuxImages<{ ok: true; demande: string } | { ok: false; message: string }>({ demande: "reperage", sorte: creer.sorte, id: creer.id }, true, textes);
     setEnvoi(false);
     if (!r.ok) return setErreur(r.message);
     suivreDesImages([creer.id]);
@@ -331,7 +337,7 @@ function CreerDApresLeResume({
     if (!demande) return;
     setGarde(proposition);
     setErreur(null);
-    const fait = await garderLaProposition(projetId, proposition, []);
+    const fait = await garderLaProposition(projetId, proposition, [], textes);
     if (!fait.ok) {
       setGarde(null);
       return setErreur(fait.erreur);
@@ -350,31 +356,31 @@ function CreerDApresLeResume({
   return (
     <section className="cree" aria-labelledby="ci-creer">
       <h3 id="ci-creer" className="vh">
-        Créer une image
+        {t("creer")}
       </h3>
       {enRoute ? (
-        <div className="cree__dessine" role="status" aria-label="L’IA dessine l’image">
+        <div className="cree__dessine" role="status" aria-label={t("dessineLImage")}>
           <span className="cree__attente">
             <Icone nom="ia" />
           </span>
           <span className="cree__aide">
-            L’IA dessine un lieu d’après le résumé…
+            {t("dessine")}
             <br />
-            Vous pouvez fermer : elle se posera d’elle-même.
+            {t("fermerPosera")}
           </span>
         </div>
       ) : (
         <p className="cree__cmd">
           <button type="button" className="btn btn--ia" disabled={envoi || garde !== null || occupe || !!creer.raison} aria-busy={envoi || undefined} onClick={() => void demander()}>
             <Icone nom="ia" />
-            {demande || arrivee ? "En créer une autre" : "Créer une image d’après le résumé"}
+            {demande || arrivee ? t("enCreerUneAutre") : t("dApresLeResume")}
           </button>
           {creer.raison ? <span className="cree__aide">{creer.raison}</span> : null}
         </p>
       )}
       {posee && !enRoute ? (
         <div className="cree__posee">
-          <Agrandissable className="cree__vignette" src={`/images/${posee}`} nom="L’image créée" fichier="Image créée.jpg">
+          <Agrandissable className="cree__vignette" src={`/images/${posee}`} nom={t("imageCreee")} fichier={t("fichierCree")}>
             {/* eslint-disable-next-line @next/next/no-img-element -- image du projet, servie par l'application */}
             <img src={`/images/${posee}?v=1`} alt="" draggable={false} />
           </Agrandissable>
@@ -386,23 +392,23 @@ function CreerDApresLeResume({
         <div className="ia-propose cree__propositions" role="group" aria-labelledby="ci-props">
           <p className="ia-propose__tete" id="ci-props">
             <Icone nom="ia" />
-            Une autre proposition <span>· la première est posée</span>
+            {t("uneAutre")} <span>{t("premierePosee")}</span>
           </p>
           <ul>
             <li>
-              <Agrandissable src={`/images/proposition/${projetId}/${autre}`} nom="L’autre proposition" fichier="Proposition.jpg">
+              <Agrandissable src={`/images/proposition/${projetId}/${autre}`} nom={t("lAutre")} fichier={t("fichierProposition")}>
                 {/* eslint-disable-next-line @next/next/no-img-element -- image créée, en attente, servie par l'application */}
-                <img src={`/images/proposition/${projetId}/${autre}`} alt="L’autre proposition" draggable={false} />
+                <img src={`/images/proposition/${projetId}/${autre}`} alt={t("lAutre")} draggable={false} />
               </Agrandissable>
               <button type="button" className="btn btn--petit" disabled={garde !== null} aria-busy={garde === autre || undefined} onClick={() => void garder(autre)}>
                 <Icone nom="coche" />
-                Garder celle-ci
+                {t("garderCelle")}
               </button>
             </li>
           </ul>
           <span className="ia-propose__gestes">
             <button type="button" className="btn btn--petit btn--discret" disabled={garde !== null} onClick={() => void laisser()}>
-              Laisser
+              {t("laisser")}
             </button>
           </span>
         </div>

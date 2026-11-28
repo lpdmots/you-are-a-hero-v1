@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import { pageDuSite } from "@/domaine/offre";
 import { EDITEUR } from "@/domaine/textes-publics";
 import { adresseRepere } from "@/domaine/visuels";
@@ -20,9 +21,8 @@ import { clientService } from "@/serveur/supabase";
  */
 type Reponse = { ok: true; adresse: string } | { ok: false; erreur: string };
 
-const FERME = "Les achats ne sont pas ouverts.";
-const PAS_OUVERT = "Le paiement n’a pas pu s’ouvrir. Réessayez dans un moment.";
-
+// Les refus, dans la langue de la page (`etoiles.paiement`). Le libellé et la description partent chez
+// Stripe, dont la page reste en français jusqu'au lot 7 (F16) : ils ne se traduisent pas ici.
 
 /**
  * L'image du projet sur la page de Stripe, qui doit pouvoir la lire : l'image importée, par un
@@ -46,15 +46,16 @@ async function imageDuProjet(
 
 export async function acheterLePass(projetId: string, retour?: string): Promise<Reponse> {
   const e = await exigerEnseignant();
-  if (!estUuid(projetId)) return { ok: false, erreur: "Projet inconnu." };
+  const t = await getTranslations("etoiles.paiement");
+  if (!estUuid(projetId)) return { ok: false, erreur: t("projetInconnu") };
   const [offre, { data: projet }, { data: pass }] = await Promise.all([
     offreActuelle(),
     e.supabase.from("projets").select("id, titre, image_id, visuel_choisi, visuel_defaut").eq("id", projetId).maybeSingle(),
     e.supabase.from("passes").select("projet_id").eq("projet_id", projetId).maybeSingle(),
   ]);
-  if (!projet) return { ok: false, erreur: "Projet inconnu." };
-  if (!offre.livrePayant || e.createur || !paiementInstalle()) return { ok: false, erreur: FERME };
-  if (pass) return { ok: false, erreur: "Ce livre a déjà son pass." };
+  if (!projet) return { ok: false, erreur: t("projetInconnu") };
+  if (!offre.livrePayant || e.createur || !paiementInstalle()) return { ok: false, erreur: t("ferme") };
+  if (pass) return { ok: false, erreur: t("dejaPass") };
   const site = adresseDuSite((await headers()).get("host"));
   const adresse = await ouvrirLePaiement({
     achat: "pass", projetId, enseignantId: e.id, courriel: e.courriel, montant: offre.prixDuPass,
@@ -64,7 +65,7 @@ export async function acheterLePass(projetId: string, retour?: string): Promise<
     merci: `${site}/paiement/merci`,
     abandon: `${site}${pageDuSite(retour, `/projet/${projetId}/plan`)}`,
   });
-  return adresse ? { ok: true, adresse } : { ok: false, erreur: PAS_OUVERT };
+  return adresse ? { ok: true, adresse } : { ok: false, erreur: t("pasOuvert") };
 }
 
 /** La recharge à proposer quand une aide est refusée faute d'étoiles (F14-AC38) ; null si rien ne se vend. */
@@ -77,8 +78,8 @@ export async function offreDeRecharge(): Promise<{ prix: number; etoiles: number
 
 export async function acheterUneRecharge(retour?: string): Promise<Reponse> {
   const e = await exigerEnseignant();
-  const offre = await offreActuelle();
-  if (!offre.paiementOuvert || e.createur || !paiementInstalle()) return { ok: false, erreur: FERME };
+  const [offre, t] = await Promise.all([offreActuelle(), getTranslations("etoiles.paiement")]);
+  if (!offre.paiementOuvert || e.createur || !paiementInstalle()) return { ok: false, erreur: t("ferme") };
   const site = adresseDuSite((await headers()).get("host"));
   // Payée, elle ramène où l'on était, avec son merci (F14-AC38, AC44) ; abandonnée, là aussi
   const page = pageDuSite(retour, "/compte");
@@ -89,5 +90,5 @@ export async function acheterUneRecharge(retour?: string): Promise<Reponse> {
     merci: `${site}/paiement/merci?retour=${encodeURIComponent(page)}`,
     abandon: `${site}${page}`,
   });
-  return adresse ? { ok: true, adresse } : { ok: false, erreur: PAS_OUVERT };
+  return adresse ? { ok: true, adresse } : { ok: false, erreur: t("pasOuvert") };
 }

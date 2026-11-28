@@ -1,10 +1,11 @@
 import { after } from "next/server";
-import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { estUsageDeLaCouverture } from "@/domaine/couverture";
 import { enseignantCourant } from "@/serveur/adulte";
 import {
   demanderLaCouverture, demanderLeReperage, demanderLesImagesALAjout, demanderLImageDeScene, lireDemandeDeScene, proposerLaCouverture, proposerLaDescription, type Lancee,
 } from "@/serveur/images-creees";
+import { messageDeReconnexion } from "@/serveur/ia/demander";
+import { traducteur } from "@/langues/serveur";
 
 /**
  * Les images créées (F10.1, F10.2, F11.4) : l'image de repérage d'après le résumé, celle créée
@@ -36,7 +37,7 @@ export async function POST(requete: Request): Promise<Response> {
   const origine = requete.headers.get("origin");
   if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
-  if (!e) return Response.json({ ok: false, message: "Connectez-vous de nouveau." }, { status: 401 });
+  if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: Record<string, unknown>;
   try {
     corps = await requete.json();
@@ -69,6 +70,6 @@ export async function POST(requete: Request): Promise<Response> {
   } catch (erreur) {
     console.error("Images créées", erreur);
     const texte = demande === "description" || demande === "couverture";
-    return Response.json({ ok: false, message: texte ? MESSAGES_IA.pasDeReponse : MESSAGES_IA.pasDImage }, { status: 500 });
+    return Response.json({ ok: false, message: texte ? traducteur(e.langue, "metier")("ia.pasDeReponse") : traducteur(e.langue, "metier")("ia.pasDImage") }, { status: 500 });
   }
 }
