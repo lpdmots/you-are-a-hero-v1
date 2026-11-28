@@ -39,7 +39,7 @@ export const plan: Catalogue["plan"] = {
     validees: "{n} approved",
     pretes: "{n} ready",
     aValider: "{n} to approve",
-    aReprendre: "{n} to revise",
+    aReprendre: "{n} to improve",
     partieSupprimeeSansDepart: "“{titre}” has been deleted. The book no longer has an opening scene.",
     chapitreSupprimeSansDepart: "“{titre}” has been deleted. The book no longer has an opening scene.",
     partieSupprimee: "“{titre}” has been deleted. You’ll find it in the project bin.",

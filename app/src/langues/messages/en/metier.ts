@@ -3,7 +3,7 @@ import type { Catalogue } from "../fr";
 export const metier: Catalogue["metier"] = {
   etats: {
     cours: "In progress",
-    reprendre: "To revise",
+    reprendre: "To improve",
     valider: "To approve",
     valide: "Approved",
     prete: "Ready",
@@ -14,7 +14,7 @@ export const metier: Catalogue["metier"] = {
     coursVide: "Pupils can write. The text is still empty.",
     coursSeul: "The text isn’t finished.",
     cours: "Pupils can write.",
-    reprendre: "Pupils are revising, with your comment.",
+    reprendre: "Pupils are improving their text, with your comment.",
     valider: "Your turn to read it. Pupils can no longer write.",
     valideSeul: "The text is finished. The scene still needs finishing.",
     valide: "The pupil has finished. Add your finishing touches to the scene.",
@@ -25,7 +25,7 @@ export const metier: Catalogue["metier"] = {
     cours: "{nom} is in progress again.",
     validerEleves: "{nom} is to approve. Pupils can no longer write in it.",
     valider: "{nom} is to approve.",
-    reprendre: "Revision requested for {nom}.",
+    reprendre: "Improvements requested for {nom}.",
     valide: "{nom} is approved. To change its status: the stamp, at the top.",
     prete: "{nom} is ready for the book. To change its status: the stamp, at the top.",
   },

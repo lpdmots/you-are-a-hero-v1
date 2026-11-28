@@ -38,7 +38,10 @@
   /* Trois voix : l'outil, le récit, la main de l'élève */
   --f-ui: var(--police-outil), "Atkinson Hyperlegible", system-ui, sans-serif;
   --f-code: var(--police-code), ui-monospace, "SF Mono", monospace;
-  --f-main: var(--police-main), "Segoe Script", cursive;
+  /* La main de l'identité (logo, titres du site), la même dans toutes les langues (F16.4) ; celle des prénoms la
+     suit, sauf là où la classe donne la cursive de son pays (polices/cursives.ts) */
+  --f-identite: var(--police-main), "Segoe Script", cursive;
+  --f-main: var(--f-identite);
   --f-recit: var(--police-recit), Georgia, serif;
   /* Chiffres que l'élève lit ou tape : un zéro sans barre (F06.4) */
   --f-chiffres: var(--police-chiffres), var(--f-ui);

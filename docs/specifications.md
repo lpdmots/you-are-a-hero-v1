@@ -14756,7 +14756,8 @@ objection :
   dés et les signes) ; l'adulte les modifie comme aujourd'hui.
 - **Cursive :** Playwrite FR Trad reste celle de l'identité (logo, titres du
   site) dans toutes les langues. Les documents des élèves (fiches, étiquettes,
-  affiche) prennent la cursive scolaire du pays de la classe : Playwrite DE
+  affiche) et, depuis le 28 novembre 2026 sur sa décision (lot 3), leurs
+  prénoms à l'écran prennent la cursive scolaire du pays de la classe : Playwrite DE
   Grund, Playwrite ES, Playwrite IT Trad, Playwrite GB J, Playwrite US Trad ;
   à défaut, FR Trad.
 - **Papier** (Q10) : A4 ou Letter selon le pays, proposé d'après le
@@ -14954,8 +14955,8 @@ la maestra Rossi à Bologne.
   alors ses formules de renvoi et ses pages de présentation sont en catalan,
   et les écrans de l'adulte restent dans sa langue.
 - **F16-AC16 — Cursive des élèves :** étant donné la classe de Frau Becker,
-  alors les étiquettes des élèves sont en Playwrite DE Grund, et le logo du
-  site reste en Playwrite FR Trad.
+  alors les étiquettes des élèves et leurs prénoms à l'écran sont en Playwrite
+  DE Grund, et le logo du site reste en Playwrite FR Trad.
 - **F16-AC17 — Papier :** étant donné un compte réglé en Letter, lorsque
   l'adulte imprime les fiches de rédaction, alors elles sont au format
   Letter ; le PDF du livre garde le sien.

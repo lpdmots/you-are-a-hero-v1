@@ -6452,7 +6452,9 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      38 captures : allemand 8, anglais 7,5, espagnol 8, italien 7,5 sur 10 ;
      points corrigés, sauf ceux ci-dessous. Parcours Playwright non lancés,
      selon sa règle.
-   - **Précisions prises en construisant, à faire confirmer par le porteur :**
+   - **Précisions prises en construisant, confirmées en bloc par le porteur
+     le 28 novembre 2026** (« Ok pour tes précisions ») — ne plus les lui
+     soumettre :
      1. *Fuseau du compte* pris du navigateur sans rien demander, et suivi s'il
         change ; aucun réglage dans « Mon compte ».
      2. *Année civile* d'après une liste de fuseaux (Amérique du Sud, Australie,
@@ -6472,11 +6474,13 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      7. *Mots retenus après relecture :* « Improve » côté élève en anglais,
         « Deine Szene », « Your scene » pour « Tu t'en occupes », « Dein Code »,
         « Bei Frau Becker abgeben », « Try it out » pour la lecture à l'essai.
-   - **Laissé à son avis, avec une recommandation :** les prénoms à l'écran des
-     élèves restent en Playwrite FR Trad, que les relecteurs lisent mal (« Sofia »
-     se lit « Pofia ») : leur donner aussi la cursive du pays (F16.4 ne le dit que
-     des documents imprimés) ; en anglais, l'état « To revise » veut dire
-     « réviser pour un contrôle » : « To improve », partout, adulte compris.
+   - **Ses deux recommandations acceptées par lui le même jour** (« ok pour tes
+     recommandations »), construites dans un second commit local, sans
+     migration : les prénoms des élèves, à l'écran, dans la cursive du pays de
+     leur classe, le logo gardant la sienne (`--f-identite`) ; en anglais, la
+     reprise se dit « improve » partout, adulte compris (« To improve », « Ask
+     for improvements »), « revise » voulant dire réviser pour un contrôle.
+     Vérification (618 tests) verte, les quatre classes rejouées à l'écran.
    - *Vu, laissé à son lot :* la bibliothèque montre des livres français à une
      classe étrangère (lot 11) ; l'adulte et l'élève lisent les phrases de choix
      en français (lot 4).

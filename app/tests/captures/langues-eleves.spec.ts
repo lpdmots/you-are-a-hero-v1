@@ -187,6 +187,9 @@ for (const langue of A_JOUER) {
     await p.getByRole("button", { name: prenom, exact: true }).click();
     await p.getByLabel(t("eleves.qui.chiffre", { n: 1 })).pressSequentially(code);
     await p.waitForURL(/\/travail$/);
+    // Le prénom dans la cursive du pays, le logo dans celle de l'identité (F16-AC16)
+    const police = (el: Element) => getComputedStyle(el).fontFamily;
+    expect(await p.locator("header span.main").first().evaluate(police)).toMatch({ en: /GB J/, de: /DE Grund/, es: /Playwrite ES/, it: /IT Trad/ }[langue]);
     await capturer(p, "mon-travail", { toute: true });
     const ici = (chemin: string) => aller(p, `${SITE}${chemin}`);
     await ici(`/travail/chapitre/${chapitres[0].id}?vue=scenes`);

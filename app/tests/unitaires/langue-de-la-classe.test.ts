@@ -63,7 +63,9 @@ describe("F16-AC16 — Cursive des élèves", () => {
     const cursives = readFileSync(join(racine, "src/polices/cursives.ts"), "utf8");
     for (const police of ["Playwrite_DE_Grund", "Playwrite_ES", "Playwrite_IT_Trad", "Playwrite_GB_J", "Playwrite_US_Trad"]) expect(cursives).toContain(`${police}({`);
     expect(readFileSync(join(racine, "src/app/[langue]/layout.tsx"), "utf8")).toContain("playwrite-fr-trad.woff2");
-    // Le changement de main ne sort pas des feuilles imprimées
+    // Les écrans d'une classe ouverte la prennent aussi pour les prénoms ; le logo et l'entrée gardent l'identité
+    for (const d of ["travail", "classe"]) expect(readFileSync(join(racine, `src/app/[langue]/${d}/layout.tsx`), "utf8")).toContain("styleDeLaCursive(cursiveDeLaClasse(poste.langue, poste.fuseau))");
+    for (const c of ["Logo", "EntreeIllustree"]) expect(readFileSync(join(racine, `src/composants/${c}.module.css`), "utf8")).not.toContain("--f-main");
     expect(readFileSync(join(racine, "src/app/[langue]/(adulte)/classes/[id]/imprimer/Imprimer.tsx"), "utf8")).toContain("styleDeLaCursive(cursiveDeLaClasse(langueDeLaClasse, fuseauDeLaClasse))");
   });
 });
@@ -132,6 +134,11 @@ describe("F16-AC23 — Langue de la classe", () => {
     expect(nomApresLeMot("4b", "de")).toBe("4b");
     expect(nomApresLeMot("Klassenzimmer", "de")).toBe("Klassenzimmer");
     expect(nomApresLeMot("Classe de CM1", "fr")).toBe("Classe de CM1");
+  });
+
+  it("l'anglais dit « improve » pour une reprise, « revise » voulant dire réviser pour un contrôle", () => {
+    expect(JSON.stringify(CATALOGUES.en)).not.toMatch(/\brevis(e|ed|ing|ion)\b/i);
+    expect(CATALOGUES.en.metier.etats.reprendre).toBe("To improve");
   });
 
   it("une préposition se soude à l'article du nom de l'enseignant, en italien et en espagnol", () => {

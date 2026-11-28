@@ -7,7 +7,7 @@ export const suivi: Catalogue["suivi"] = {
     coursClasse: "The pupil is writing, or you are.",
     coursSeul: "You are writing.",
     valider: "The pupil has handed in their text. <b>Your turn</b> to read it.",
-    reprendre: "You asked for a revision. <b>The pupil’s turn</b> to rework it.",
+    reprendre: "You asked for improvements. <b>The pupil’s turn</b> to work on it.",
     valide: "The pupil’s work is done. <b>You</b> add the finishing touches to the scene for the book.",
     prete: "Good to go in the book.",
   },
@@ -21,7 +21,7 @@ export const suivi: Catalogue["suivi"] = {
     etats: "What do the statuses mean?",
     qui: "Who is writing a scene?",
     fiches: "What are writing sheets?",
-    fichesReponse: "One sheet per chapter or per pupil: the scenes to write or revise, under their reference, with their prompt. Pupils draft in their exercise books, then type their text into the app. A scene with no prompt is not printed.",
+    fichesReponse: "One sheet per chapter or per pupil: the scenes to write or improve, under their reference, with their prompt. Pupils draft in their exercise books, then type their text into the app. A scene with no prompt is not printed.",
     bouton: "Help",
   },
   classement: {
@@ -38,7 +38,7 @@ export const suivi: Catalogue["suivi"] = {
   },
   mini: {
     valider: "{n} to approve",
-    reprendre: "{n} to revise",
+    reprendre: "{n} to improve",
     cours: "{n} in progress",
     vide: "{n} not started",
     valide: "{n} approved",
@@ -86,7 +86,7 @@ export const suivi: Catalogue["suivi"] = {
     validees: "{n} approved",
     pretes: "{n} ready",
     aValider: "{n} to approve",
-    aReprendre: "{n} to revise",
+    aReprendre: "{n} to improve",
   },
   sansTitre: "untitled",
   sansConsigne: "no prompt",
@@ -132,6 +132,6 @@ export const suivi: Catalogue["suivi"] = {
     imprimer: "Print the writing sheets",
     court: "Sheets",
     question: "What are writing sheets?",
-    reponse: "They are sheets to print, one per pupil or per chapter. They list the scenes to write or revise, with their prompt. Pupils draft in their exercise books, then type their text into the app. A scene with no prompt is not printed. You will choose the scenes before printing.",
+    reponse: "They are sheets to print, one per pupil or per chapter. They list the scenes to write or improve, with their prompt. Pupils draft in their exercise books, then type their text into the app. A scene with no prompt is not printed. You will choose the scenes before printing.",
   },
 };

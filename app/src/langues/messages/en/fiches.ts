@@ -21,7 +21,7 @@ export const fiches: Catalogue["fiches"] = {
   sortes: {
     cours: "in progress",
     vides: "not started",
-    reprendre: "to revise",
+    reprendre: "to improve",
   },
   sansTitre: "untitled",
   sEnOccupe: "Written by {eleve}",
@@ -64,7 +64,7 @@ export const fiches: Catalogue["fiches"] = {
   rien: {
     sansEleve: "None of the chosen scenes has a pupil yet: nothing to print per pupil.",
     pourEleve: "Nothing to print for {eleve}.",
-    rienAEcrire: "Nothing to write or revise in the listed scenes. Tick scenes in the list.",
+    rienAEcrire: "Nothing to write or improve in the listed scenes. Tick scenes in the list.",
     aucuneChoisie: "No scenes chosen. Tick scenes in the list.",
   },
   liste: {
@@ -126,8 +126,8 @@ export const fiches: Catalogue["fiches"] = {
     prenom: "Name:",
     mode: "In your exercise book, copy the scene’s reference ({reference}), then write your text.",
     dejaEcrit: "Already written",
-    aReprendre: "To revise",
-    sansRemarque: "Revision asked for, with no written comment.",
+    aReprendre: "To improve",
+    sansRemarque: "Improvements asked for, with no written comment.",
     choix: "At the end, the reader will be able to: {phrases}",
   },
   erreurs: {

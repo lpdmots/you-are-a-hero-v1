@@ -6,7 +6,7 @@
   gap: 8px;
   color: var(--graphite);
   text-decoration: none;
-  font-family: var(--f-main);
+  font-family: var(--f-identite);
   font-weight: 400;
   font-size: 1.3rem;
   -webkit-text-stroke: 0.035em currentColor;

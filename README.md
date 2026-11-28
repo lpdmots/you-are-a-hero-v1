@@ -37,8 +37,8 @@ classe, écrans des élèves, affiche et étiquettes dans la langue de la classe
 cursive du pays, format du papier, mots de passe par langue, heure du compte
 pour les quotas, migration `langue_et_fuseau_des_classes` en base locale
 seulement, une classe jouée dans chaque langue, relecture indépendante 8, 7,5,
-8 et 7,5 sur 10, points corrigés, rien poussé ; ses précisions attendent sa
-confirmation) ; les autres lots attendent son instruction.
+8 et 7,5 sur 10, points corrigés, rien poussé ; ses précisions confirmées par le
+porteur et ses deux recommandations construites le même jour) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

@@ -175,7 +175,7 @@ export const GLOSSAIRE: readonly Terme[] = [
   // Les états de la scène (F07.1), tels que les tampons les écrivent
   { nom: "En cours", formes: { fr: ["en cours"], en: ["in progress"], de: ["in arbeit"], es: ["en curso"], it: ["in corso"] } },
   { nom: "À valider", formes: { fr: ["à valider"], en: ["to approve"], de: ["zu prüfen"], es: ["por validar"], it: ["da approvare"] } },
-  { nom: "À reprendre", formes: { fr: ["à reprendre"], en: ["to revise"], de: ["zu überarbeiten"], es: ["por retocar"], it: ["da rivedere"] } },
+  { nom: "À reprendre", formes: { fr: ["à reprendre"], en: ["to improve"], de: ["zu überarbeiten"], es: ["por retocar"], it: ["da rivedere"] } },
   { nom: "Validé", formes: { fr: ["validé", "validée", "validées"], en: ["approved"], de: ["freigegeben"], es: ["validada", "validadas"], it: ["approvata", "approvate"] } },
   { nom: "Prête", formes: { fr: ["prête", "prêtes"], en: ["ready"], de: ["druckfertig"], es: ["lista", "listas"], it: ["pronta", "pronte"] } },
   { nom: "Texte vide", formes: { fr: ["texte vide"], en: ["not started"], de: ["noch leer"], es: ["texto vacío"], it: ["testo vuoto"] } },
