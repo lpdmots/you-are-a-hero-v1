@@ -14642,7 +14642,9 @@ des élèves qui lisent leurs écrans en français.
   fait ses écrans et ses courriels. Les comptes existants sont en français.
 - **Langue du livre :** choisie dans « Nouveau projet », proposée dans la
   langue de l'adulte, modifiable dans les réglages du projet. La changer ne
-  retraduit rien de ce qui est écrit : elle vaut pour ce qui vient ensuite.
+  retraduit rien de ce qui est écrit — récits, libellés des choix, phrases
+  écrites à la main — et recompose les phrases de choix automatiques déjà
+  posées (confirmé par le porteur le 28 novembre 2026, « Oui, recomposer »).
   Elle commande les formules de renvoi, les textes que l'application pose
   dans le livre (pages de présentation, « Fin », héros par défaut, feuille
   d'aventure par défaut), la césure, la typographie, la langue des aides de
@@ -14945,8 +14947,9 @@ la maestra Rossi à Bologne.
 - **F16-AC09 — Changer la langue du livre :** étant donné un projet en
   anglais avec dix scènes écrites, lorsque l'adulte le passe en espagnol,
   alors les dix textes ne changent pas, et un nouveau choix se compose en
-  espagnol. Une phrase automatique, jamais gardée en texte, se compose dans la
-  langue du livre, comme elle suit la formule.
+  espagnol. Les phrases automatiques déjà posées se recomposent en espagnol
+  autour de leur libellé, resté en anglais ; une phrase écrite à la main ne
+  change pas (confirmé par le porteur le 28 novembre 2026).
 - **F16-AC10 — Élision italienne :** étant donné un livre en italien dont un
   choix mène au passage 11, alors la phrase se termine par « all'11 » ; vers
   le passage 12, par « al 12 ».

@@ -6524,8 +6524,9 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      anglais 8, allemand 8, espagnol 8, italien 8,5, catalan 9 sur 10, et une
      relecture linguistique des sept autres langues ; leurs points corrigés, sauf
      ceux ci-dessous. Parcours Playwright non lancés, selon sa règle.
-   - **Précisions prises en construisant, à confirmer par le porteur :**
-     1. *Changer de langue* recompose les phrases automatiques, comme un
+   - **Précisions prises en construisant, la première confirmée par le porteur
+     le 28 novembre 2026 (« Oui, recomposer »), les six autres à confirmer :**
+     1. *(Confirmée.)* *Changer de langue* recompose les phrases automatiques, comme un
         changement de formule ; récits, libellés et phrases écrites à la main ne
         bougent pas.
      2. *Textes de départ non retouchés* (« Comment lire ce livre », auteurs, ligne
