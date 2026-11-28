@@ -44,8 +44,8 @@ du livre à la création et dans les réglages, quatorze choix, formules de renv
 et leur grammaire, césure et typographie, textes posés dans le livre, notes de
 marge dans la langue de l'écran, migration `langue_du_livre` en base locale
 seulement, sept PDF définitifs relus, relecture indépendante de 8 à 9 sur 10,
-livres en français inchangés, rien poussé ; ses précisions à confirmer par le
-porteur) ; les autres lots attendent son instruction.
+livres en français inchangés, rien poussé ; ses sept précisions
+confirmées par le porteur le même jour) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

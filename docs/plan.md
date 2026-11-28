@@ -6524,9 +6524,10 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      anglais 8, allemand 8, espagnol 8, italien 8,5, catalan 9 sur 10, et une
      relecture linguistique des sept autres langues ; leurs points corrigés, sauf
      ceux ci-dessous. Parcours Playwright non lancés, selon sa règle.
-   - **Précisions prises en construisant, la première confirmée par le porteur
-     le 28 novembre 2026 (« Oui, recomposer »), les six autres à confirmer :**
-     1. *(Confirmée.)* *Changer de langue* recompose les phrases automatiques, comme un
+   - **Précisions prises en construisant, confirmées par le porteur le
+     28 novembre 2026** (la première par « Oui, recomposer », les six autres par
+     « Oui, aux deux ») — ne plus les lui soumettre :
+     1. *Changer de langue* recompose les phrases automatiques, comme un
         changement de formule ; récits, libellés et phrases écrites à la main ne
         bougent pas.
      2. *Textes de départ non retouchés* (« Comment lire ce livre », auteurs, ligne
@@ -6542,7 +6543,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
         français.
      6. *Lecteurs :* le texte, « Comment lire ce livre », la feuille et le titre de
         chapitre sont dans la langue du livre ; les commandes gardent celle de la
-        page. **Recommandé, non construit :** pour le lien des familles, afficher
+        page. **Recommandé, non construit, sans décision de sa part :** pour le lien des familles, afficher
         aussi les commandes dans la langue du livre quand c'est une langue de
         l'outil — aujourd'hui une famille espagnole les lit en anglais, l'adresse
         n'ayant pas de préfixe.
