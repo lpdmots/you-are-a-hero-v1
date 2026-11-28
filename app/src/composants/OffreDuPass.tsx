@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
-import { offreDuProjet, type OffreDuProjet } from "@/app/(adulte)/projet/actions-offre";
-import { acheterLePass } from "@/app/(adulte)/projet/actions-paiement";
+import { offreDuProjet, type OffreDuProjet } from "@/app/[langue]/(adulte)/projet/actions-offre";
+import { acheterLePass } from "@/app/[langue]/(adulte)/projet/actions-paiement";
 import { enEuros, type Limite, type Limites, type Offre } from "@/domaine/offre";
 import { adresseRepereEnGrand } from "@/domaine/visuels";
 import { Bulle } from "./Bulle";

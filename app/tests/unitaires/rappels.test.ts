@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rappelDe } from "@/app/(adulte)/projet/[id]/_livre/points";
+import { rappelDe } from "@/app/[langue]/(adulte)/projet/[id]/_livre/points";
 import type { Probleme } from "@/domaine/controles";
 
 /**

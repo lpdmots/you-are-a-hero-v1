@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { Icone } from "./Icone";
 import { Logo } from "./Logo";
@@ -50,6 +51,7 @@ export function EntreeIllustree({
   retourAccueil?: boolean;
 }) {
   const image = ILLUSTRATIONS[illustration];
+  const t = useTranslations("commun");
   return (
     <div className={styles.table}>
       <header className={styles.tete}>
@@ -59,7 +61,7 @@ export function EntreeIllustree({
         {retourAccueil ? (
           <Link href="/" className={styles.retour}>
             <Icone nom="fleche-g" />
-            Retour à l’accueil
+            {t("retourAccueil")}
           </Link>
         ) : null}
       </header>

@@ -2273,6 +2273,38 @@ et dans le navigateur, deux pages ouvertes : la copie de celui qui écrit
 reçoit la phrase modifiée, perd le choix supprimé et le retrouve à sa place
 après « Annuler » (`tests/captures/modifier-un-choix.spec.ts`).
 
+## Socle des langues (28 novembre 2026)
+
+Lot 1 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
+[F16](specifications.md#f16--langues).
+
+- **`next-intl` 4.15.1, sans son proxy.** Chaque page vit sous un segment
+  interne `src/app/[langue]/`, dont la mise en page racine donne
+  `generateStaticParams` (les cinq langues), `setRequestLocale` et
+  `<html lang>`. C'est la forme que `next-intl` recommande pour garder les
+  pages publiques gardées en cache dans chaque langue ; un en-tête lu par la
+  mise en page racine aurait rendu tout le site dynamique, accueil compris
+  (F14-AC47).
+- **`proxy.ts` réécrit, il ne renvoie pas.** Il lit l'hôte, le préfixe et les
+  mots traduits (`src/langues/adresses.ts`), choisit la langue (adresse pour
+  une page publique, `user_metadata.langue` du jeton pour une page de
+  l'application) et réécrit vers `/{langue}/…` en posant l'en-tête
+  `X-NEXT-INTL-LOCALE`. `usePathname` lit l'adresse vue, côté serveur comme
+  dans le navigateur (vérifié : lien marqué de l'en-tête rendu tel quel). Les
+  fichiers de `public/` (toute adresse avec une extension) et les routes sans
+  page ne sont jamais réécrits.
+- **`revaliderPartout`** (`src/langues/revalider.ts`) remplace
+  `revalidatePath` pour un chemin précis : le chemin interne porte la langue.
+  `revalidatePath("/", "layout")` reste tel quel.
+- **Catalogues en TypeScript** (`src/langues/messages/*.ts`) plutôt qu'en
+  JSON : les quatre traductions ont le type du français, si bien qu'un texte
+  sans ses traductions ne compile pas (F16-AC37). Seuls les espaces listés dans
+  `ESPACES_DU_NAVIGATEUR` partent avec la page.
+- **Messages de la base :** la phrase française sert de code
+  (`src/langues/base.ts`), les fonctions SQL ne sont pas réécrites.
+- **Domaine des langues en local :** `onceuponaclassroom.localhost:4840`, que
+  le navigateur et `curl` mènent à la machine.
+
 ## Vérifications avant décision technique
 
 - **Développement :** compatibilité de l'éditeur et des choix, accès adulte

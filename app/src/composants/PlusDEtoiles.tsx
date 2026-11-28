@@ -2,7 +2,7 @@
 
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
-import { acheterUneRecharge, offreDeRecharge } from "@/app/(adulte)/projet/actions-paiement";
+import { acheterUneRecharge, offreDeRecharge } from "@/app/[langue]/(adulte)/projet/actions-paiement";
 import { AIDE_UTILISEE, MESSAGES_IA } from "@/domaine/aides-ia";
 import { enEuros } from "@/domaine/offre";
 import { Dialogue } from "./Dialogue";

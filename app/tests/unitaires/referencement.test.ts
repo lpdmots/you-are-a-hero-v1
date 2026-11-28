@@ -80,9 +80,10 @@ describe("l'accueil en cache", () => {
     const { proxy } = await import("@/proxy");
     const demande = (cookie?: string) => new NextRequest("https://iletaituneclasse.com/?ref=x", cookie ? { headers: { cookie } } : undefined);
     const reecrite = (r: Response) => r.headers.get("x-middleware-rewrite");
-    expect(reecrite(await proxy(demande()))).toBe("https://iletaituneclasse.com/vitrine?ref=x");
-    expect(reecrite(await proxy(demande("poste=jeton")))).toBeNull();
-    expect(reecrite(await proxy(demande("sb-abc-auth-token.0=x")))).toBeNull();
+    // Chaque page se rend sous sa langue (F16, `/fr/…`) : la copie en cache, ou l'accueil qui renvoie
+    expect(reecrite(await proxy(demande()))).toBe("https://iletaituneclasse.com/fr/vitrine?ref=x");
+    expect(reecrite(await proxy(demande("poste=jeton")))).toBe("https://iletaituneclasse.com/fr?ref=x");
+    expect(reecrite(await proxy(demande("sb-abc-auth-token.0=x")))).toBe("https://iletaituneclasse.com/fr?ref=x");
   });
 });
 

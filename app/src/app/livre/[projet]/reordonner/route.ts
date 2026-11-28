@@ -1,4 +1,4 @@
-import { revalidatePath } from "next/cache";
+import { revaliderPartout } from "@/langues/revalider";
 import { enseignantCourant } from "@/serveur/adulte";
 import { estUuid } from "@/serveur/recit";
 import { reordonnerLeLivre } from "@/serveur/livre/ordre";
@@ -21,7 +21,7 @@ export async function POST(requete: Request, { params }: { params: Promise<{ pro
   if (!estUuid(projet)) return Response.json({ ok: false, erreur: "Projet inconnu." }, { status: 404 });
   try {
     const r = await reordonnerLeLivre(e, projet);
-    if (r.ok) revalidatePath(`/projet/${projet}`, "layout");
+    if (r.ok) revaliderPartout(`/projet/${projet}`, "layout");
     return Response.json(r);
   } catch (erreur) {
     console.error("Réordonner les passages", erreur);

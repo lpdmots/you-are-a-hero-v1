@@ -68,6 +68,7 @@
     "hyphen": "1.14.1",
     "jose": "6.2.12",
     "next": "16.4.5",
+    "next-intl": "4.15.1",
     "nodemailer": "10.1.7",
     "openai": "7.36.0",
     "pagedjs": "0.4.3",

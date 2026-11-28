@@ -2,14 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { chercherDesImages, listerImages, prendreUneImage } from "@/app/(adulte)/projet/actions-images";
+import { chercherDesImages, listerImages, prendreUneImage } from "@/app/[langue]/(adulte)/projet/actions-images";
 import type { Repere } from "@/domaine/illustration";
 import { adresseVisuel, estVisuel, VISUELS } from "@/domaine/visuels";
 import type { DemandeDImage } from "@/serveur/images-creees";
 import { Agrandissable } from "./Agrandissable";
 import { useAidesIa } from "./AidesIa";
 import { Icone } from "./Icone";
-import { demandeDImage, fermerUneDemande, suivreLaDemande } from "@/app/(adulte)/projet/actions-images-creees";
+import { demandeDImage, fermerUneDemande, suivreLaDemande } from "@/app/[langue]/(adulte)/projet/actions-images-creees";
 import { demanderAuxImages, garderLaProposition } from "./imagesCreees";
 import { suivreDesImages } from "./ImagesALAjout";
 import { deposer, reduire, REFUS_IMPORT, type ImageReduite } from "./importer";

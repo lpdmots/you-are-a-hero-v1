@@ -6238,7 +6238,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  aucun lot n'est autorisé.**
+  lot 1 autorisé le même jour, pour lui seul, et construit en local (plus bas) ; les autres attendent
+  son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
   chez un fournisseur (Stripe Managed Payments, Paddle, SES, Search Console,
@@ -6264,6 +6265,67 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    compte, codes des messages). *Preuve :* l'application française inchangée
    (vérification et tests verts) ; une page de test rendue en anglais sans
    aucun mot français repère.
+   **Construit en local le 28 novembre 2026** (autorisé le même jour pour ce
+   lot seul), un commit, rien poussé ni appliqué à la vraie base :
+   - *Structure :* `next-intl` 4.15.1. Toutes les pages passent sous un
+     segment interne `src/app/[langue]/` (`git mv`, sans autre changement de
+     leur code) ; `proxy.ts` le pose sans changer l'adresse vue : la langue de
+     l'adresse pour une page publique (domaine, préfixe `/de`, `/es`, `/it`,
+     mots traduits), celle du compte, lue dans le jeton, pour une page de
+     l'application. Les pages publiques restent gardées en cache dans chaque
+     langue. Les routes sans page (`ia`, `images`, `livre`…) restent à la
+     racine, sans langue. Code dans `app/src/langues/` (langues, adresses,
+     glossaire, catalogues `messages/*.ts`, formats, messages de la base,
+     mots repères).
+   - *Migration `langues`* (base locale seulement) : `enseignants.langue`
+     (`fr` par défaut, cinq valeurs), reprise des métadonnées à l'inscription,
+     recopiée dans `raw_user_meta_data.langue` à chaque changement, comptes
+     existants en français dans les deux. `signUp` passe la langue de la page
+     (F16-AC01) ; `choisirLaLangue` (action de « Mon compte », sans écran
+     avant le lot 2) la change et renouvelle le jeton (F16-AC02).
+   - *Preuve :* la page introuvable et l'incident traduits, rendus dans les
+     quatre langues sans aucun mot repère (`tests/unitaires/langues.test.ts`) ;
+     vus aussi dans le navigateur sur `onceuponaclassroom.localhost:4840`.
+     Tests : `langues.test.ts` et `proxy-langues.test.ts` (unitaires),
+     `tests/base/langues.test.ts` (F16-AC01 à AC03), un test par critère.
+   - **Précisions prises en construisant, à faire confirmer par le
+     porteur :**
+     1. *Messages de la base :* aucune fonction réécrite. La phrase
+        française de chaque `raise exception` sert de code ; l'application
+        la reconnaît et la traduit (`src/langues/base.ts`). Un test refuse
+        un message de migration absent du catalogue ; une migration future
+        envoie directement un code. Réécrire la quarantaine de fonctions
+        aurait fait courir un risque à l'application française.
+     2. *Interrupteur `LANGUES_OUVERTES` :* éteint dans une application
+        compilée (production, parcours), allumé en développement. Éteint, le
+        site reste celui d'aujourd'hui : ni domaine des langues, ni
+        `hreflang`, ni choix au pied, même si une retouche part en ligne entre
+        deux lots. À allumer chez Vercel à l'ouverture (lot 12).
+     3. *Adresses :* les mots traduits valent pour les pages publiques, les
+        entrées de l'adulte (`/sign-up`, `/registrieren`…) et l'entrée des
+        élèves seule ; l'espace des élèves, `/lire` et les pages de l'adulte
+        gardent leurs mots. Une page de l'application sous un préfixe renvoie
+        à son adresse unique (`/de/projets` → `/projets`) ; une page publique
+        en mots français sur le domaine des langues, à ses mots (`/aide` →
+        `/help`). Les mots du guide et de la page de l'auteur seul pourront
+        être affinés au lot 8 (`src/langues/adresses.ts`).
+     4. *Choix de la langue au pied :* les cinq noms, chacun dans sa langue,
+        dans la barre basse ; il mène à la même page dans l'autre langue.
+     5. *Compte Google :* un compte que Google crée prend la langue de la
+        page d'où l'on part, au retour (`/entree/confirmer?langue=`) ; le
+        français garde l'adresse de retour d'avant. L'adresse de retour des
+        autres langues est à déclarer chez Supabase au lot 6.
+     6. *Pluriels et dates :* `src/langues/formats.ts` (`Intl`) remplace les
+        dates de `domaine/dates.ts`, à l'identique en français ; les 113
+        pluriels et les dates écrites dans les écrans passent en ICU avec
+        leurs écrans, au lot 2.
+     7. *Glossaire :* `src/langues/glossaire.ts`, avec les mots refusés
+        (« Punkte », « Credits », « student »…) et le tutoiement ; « pupil »
+        pour l'élève en anglais britannique, « section » et « paragrafo » pour
+        le passage imprimé.
+     8. *Parcours Playwright :* non lancés, selon sa règle. Le déplacement des
+        pages touche tout l'arbre : la suite complète (21 minutes) est
+        recommandée avant toute mise en ligne, sur sa demande.
 2. **Écrans de l'adulte traduits.** Les quelque 170 fichiers d'écran, les
    messages d'erreur et les libellés d'accessibilité, dans les quatre langues,
    avec le tutoiement du glossaire et les variantes des écrans (F16.3) ;

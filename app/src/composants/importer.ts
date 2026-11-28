@@ -1,4 +1,4 @@
-import { enregistrerImage, preparerImport } from "@/app/(adulte)/projet/actions-images";
+import { enregistrerImage, preparerImport } from "@/app/[langue]/(adulte)/projet/actions-images";
 
 /**
  * Import d'une image de repérage, côté navigateur (F10.1) : le fichier est vérifié, réduit

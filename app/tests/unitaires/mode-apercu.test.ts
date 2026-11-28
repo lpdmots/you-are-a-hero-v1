@@ -13,7 +13,7 @@ const charger = async (stockage: Partial<Storage> | "bloque") => {
       return stockage;
     },
   });
-  return import("@/app/(adulte)/projet/[id]/_livre/modeApercu");
+  return import("@/app/[langue]/(adulte)/projet/[id]/_livre/modeApercu");
 };
 const stockageVide = () => {
   const m = new Map<string, string>();

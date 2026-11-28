@@ -3,6 +3,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { lireReglagesIa, type ReglagesIa } from "@/domaine/aides-ia";
+import { langueOuSource, type Langue } from "@/langues/langues";
 import { clientAdulte, clientService } from "./supabase";
 
 export type Enseignant = {
@@ -17,6 +18,8 @@ export type Enseignant = {
   etoiles: number | null;
   /** Le compte du porteur : ni solde ni limite, et l'administration (F14) */
   createur: boolean;
+  /** Sa langue (F16.1) : ses écrans et ses courriels */
+  langue: Langue;
   supabase: SupabaseClient;
 };
 
@@ -28,7 +31,7 @@ export const enseignantCourant = cache(async (): Promise<Enseignant | null> => {
   if (error || !claims?.sub || claims.role !== "authenticated" || claims.is_anonymous) return null;
   const { data: ligne } = await supabase
     .from("enseignants")
-    .select("id, nom_affiche, dernier_projet_id, aides_masquees, reglages_ia, etoiles, createur, vu_le")
+    .select("id, nom_affiche, dernier_projet_id, aides_masquees, reglages_ia, etoiles, createur, vu_le, langue")
     .eq("id", claims.sub)
     .maybeSingle();
   if (!ligne) return null;
@@ -45,6 +48,7 @@ export const enseignantCourant = cache(async (): Promise<Enseignant | null> => {
     reglagesIa: lireReglagesIa(ligne.reglages_ia),
     etoiles: ligne.createur ? null : ligne.etoiles,
     createur: ligne.createur === true,
+    langue: langueOuSource(ligne.langue),
     supabase,
   };
 });

@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { ordreDeLecture, retoursEnArriere, type Chemins, type LienDeChemin, type NoeudDeChemin } from "@/domaine/chemins";
 import { LIBELLE_MAX, nomDuChoix } from "@/domaine/copie";
 import { nomScene, referenceScene } from "@/domaine/recit";
-import { useConsigneIa } from "@/app/(adulte)/projet/[id]/scene/[scene]/AidesDeScene";
+import { useConsigneIa } from "@/app/[langue]/(adulte)/projet/[id]/scene/[scene]/AidesDeScene";
 import { ChampQuiGrandit } from "../ChampQuiGrandit";
 import { ListeAModifier } from "../verification/Liste";
 import { useEnregistrement } from "../Enregistrement";

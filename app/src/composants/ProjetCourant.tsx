@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useEffectEvent, useState, type ReactNode } from "react";
-import { noterProjetOuvert } from "@/app/(adulte)/projets/actions";
+import { noterProjetOuvert } from "@/app/[langue]/(adulte)/projets/actions";
 import type { Onglet, ProjetDeLaColonne } from "@/domaine/projets";
 
 export type ProjetDeLaBarre = ProjetDeLaColonne | null;

@@ -1,6 +1,6 @@
 "use client";
 
-import { laisserLesPropositions } from "@/app/(adulte)/projet/actions-personnages";
+import { laisserLesPropositions } from "@/app/[langue]/(adulte)/projet/actions-personnages";
 import { MESSAGES_IA } from "@/domaine/aides-ia";
 import { deposer, reduire } from "./importer";
 import { appelerUneAide } from "@/composants/PlusDEtoiles";

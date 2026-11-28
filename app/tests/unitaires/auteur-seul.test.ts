@@ -73,7 +73,7 @@ describe("la page de l'auteur seul", () => {
   });
 
   it("F14-AC76 — jamais mise en avant : un lien au pied, dans « Commencer », et un sous la question de l'« Aide », rien d'autre", () => {
-    const pied = source("app/(public)/layout.tsx");
+    const pied = source("app/[langue]/(public)/layout.tsx");
     const tete = pied.slice(pied.indexOf("<header"), pied.indexOf("</header>"));
     const commencer = pied.slice(pied.indexOf(">Commencer<"), pied.indexOf(">Lire<"));
     expect(LIEN_DE_L_AUTEUR_SEUL).toBe("Écrire seul un livre-jeu");
@@ -81,7 +81,7 @@ describe("la page de l'auteur seul", () => {
     expect(tete).not.toContain("AUTEUR_SEUL");
     expect(pied.match(/ADRESSE_DE_L_AUTEUR_SEUL\}/g)).toHaveLength(1);
     // Ni l'accueil ni sa vidéo n'y mènent
-    expect(source("app/(public)/Accueil.tsx")).not.toMatch(/AUTEUR_SEUL|creer-un-livre-dont-vous-etes-le-heros/);
+    expect(source("app/[langue]/(public)/Accueil.tsx")).not.toMatch(/AUTEUR_SEUL|creer-un-livre-dont-vous-etes-le-heros/);
     // L'« Aide » y mène depuis la seule question qui la pose
     expect(QUESTIONS.filter((q) => q.seul).map((q) => q.question)).toEqual(["Peut-on écrire seul, sans classe ?"]);
   });

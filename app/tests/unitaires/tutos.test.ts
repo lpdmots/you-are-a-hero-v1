@@ -137,9 +137,9 @@ describe("Tutos vidéo de l'« Aide » (F14)", () => {
 
   it("F14-AC69 — « Mon compte » et l'aparté de l'accueil montrent la vidéo, l'accueil par un lien seulement", () => {
     const source = (f: string) => fs.readFileSync(path.join(process.cwd(), "src", f), "utf8");
-    const compte = source("app/(adulte)/compte/MonCompte.tsx");
+    const compte = source("app/[langue]/(adulte)/compte/MonCompte.tsx");
     expect(compte).toContain("<VignettesDeTuto tutos={[VIDEO_IA]} />");
-    const accueil = source("app/(public)/Accueil.tsx");
+    const accueil = source("app/[langue]/(public)/Accueil.tsx");
     // Un lien sous l'aparté, rien de plus : ni affiche ni carte de la vidéo sur l'accueil
     expect(accueil.match(/VIDEO_IA\}/g)).toHaveLength(1);
     expect(accueil).toContain('<BoutonTuto tuto={VIDEO_IA} forme="lien"');

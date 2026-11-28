@@ -2,8 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore, useTransition } from "react";
-import { reglerAidesIa } from "@/app/(adulte)/actions-compte";
-import { enRoute } from "@/app/(adulte)/projet/actions-images-creees";
+import { reglerAidesIa } from "@/app/[langue]/(adulte)/actions-compte";
+import { enRoute } from "@/app/[langue]/(adulte)/projet/actions-images-creees";
 import { useAidesIa } from "./AidesIa";
 import { Icone } from "./Icone";
 import { demanderAuxImages } from "./imagesCreees";

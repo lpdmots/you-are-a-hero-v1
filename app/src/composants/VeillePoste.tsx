@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { veiller, type EtatVeille } from "@/app/classe/actions";
+import { veiller, type EtatVeille } from "@/app/[langue]/classe/actions";
 import { avantDePartir, texteQuitte } from "./copie/sortie";
 
 const PERIODE = 60_000;

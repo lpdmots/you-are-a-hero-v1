@@ -18,7 +18,14 @@ par langue), vingt parcours courts sur sa demande. Règles en
 [F16](docs/specifications.md#f16--langues) (F16-AC01 à AC38), douze lots
 proposés au [plan](docs/plan.md#langues-f16-28-novembre-2026) ; F12, F14 et
 F15 accordés. **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-aucun lot n'est autorisé.**
+lot 1 « Socle des langues » autorisé et construit en local le même jour**
+(`next-intl`, pages sous un segment interne `[langue]` posé par le proxy,
+langue du compte, adresses traduites, `hreflang` et choix de la langue au pied
+derrière l'interrupteur `LANGUES_OUVERTES`, glossaire, formats `Intl`, messages
+de la base traduits, migration `langues` en base locale seulement, rien
+poussé ; ses précisions sont à faire confirmer,
+[plan](docs/plan.md#langues-f16-28-novembre-2026)) ; les autres lots attendent
+son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

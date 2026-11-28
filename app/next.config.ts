@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+// Les textes de l'outil dans ses cinq langues (F16) : la langue de chaque requête, et son catalogue
+const avecLesLangues = createNextIntlPlugin("./src/langues/requete.ts");
 
 // Chaque page dépend de la personne connectée et de l'état de ses accès, qui
 // doivent se lire à l'instant : pas de composants mis en cache (voir
@@ -91,4 +95,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default avecLesLangues(nextConfig);

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { reglerAide } from "@/app/(adulte)/actions-compte";
+import { reglerAide } from "@/app/[langue]/(adulte)/actions-compte";
 import { AIDE_UTILISEE, enEtoiles } from "@/domaine/aides-ia";
 import { afficheDe, CLE_INVITATION_IA, dureeLisible, VIDEO_IA } from "@/domaine/tutos";
 import { Icone } from "./Icone";
