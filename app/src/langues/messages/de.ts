@@ -20,6 +20,9 @@ import { preparation } from "./de/preparation";
 import { suivi } from "./de/suivi";
 import { fiches } from "./de/fiches";
 import { classes } from "./de/classes";
+import { eleves } from "./de/eleves";
+import { eleveScene } from "./de/eleveScene";
+import { affiche } from "./de/affiche";
 
 /**
  * Les textes de l'outil en allemand (F16.3), traduits par Claude d'après `fr.ts` : l'adulte vouvoyé
@@ -34,7 +37,7 @@ export const de: Catalogue = {
   },
   introuvable: {
     titre: "Diese Seite gibt es nicht",
-    aide: "Vielleicht hat sich die Adresse geändert, oder das Gesuchte gehört nicht Ihnen.",
+    aide: "Vielleicht hat sich die Adresse geändert, oder diese Seite ist für jemand anderen.",
     retour: "Zur Startseite",
   },
   incident: {
@@ -79,6 +82,7 @@ export const de: Catalogue = {
     scene_hors_du_chapitre: "Diese Szene ist nicht mehr im Kapitel.",
     scene_inexistante: "Diese Szene gibt es nicht.",
     scene_disparue: "Diese Szene gibt es nicht mehr.",
+    fuseau_inconnu: "Diese Zeitzone ist nicht bekannt.",
     version_disparue: "Diese Version gibt es nicht mehr.",
     projet_personnel_vos_scenes: "In einem persönlichen Projekt sind alle Szenen Ihre eigenen.",
     projet_personnel_deux_etats: "In einem persönlichen Projekt ist eine Szene „In Arbeit“ oder „Druckfertig“.",
@@ -135,4 +139,7 @@ export const de: Catalogue = {
   suivi,
   fiches,
   classes,
+  eleves,
+  eleveScene,
+  affiche,
 };

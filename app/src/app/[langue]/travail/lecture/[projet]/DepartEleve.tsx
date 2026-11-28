@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Icone } from "@/composants/Icone";
 import { ImageRepere } from "@/composants/ImageRepere";
@@ -33,6 +34,7 @@ export function DepartEleve({
   /** Les scènes que la lecture peut ouvrir : une scène trouvée hors d'elles ne se propose pas */
   lisibles: string[];
 }) {
+  const t = useTranslations("eleves.depart");
   const lire = (scene: string) => `/travail/lecture/${projet}?depart=${scene}`;
   const [demande, setDemande] = useState("");
   const [trouves, setTrouves] = useState<{ pour: string; chapitres: ChapitreTrouve[] } | null>(null);
@@ -60,19 +62,17 @@ export function DepartEleve({
     <main className={`page page--eleve ${styles.page}`}>
       <header className={styles.tete}>
         {/* Le même retour que la page d'un chapitre (« Retour à Mon travail ») ; dans l'en-tête, sans l'écart de la page */}
-        <nav className="fil" aria-label="Fil d’Ariane" style={{ padding: "0 0 4px" }}>
+        <nav className="fil" aria-label={t("fil")} style={{ padding: "0 0 4px" }}>
           <Link href="/travail/lecture">
             <Icone nom="fleche-g" />
-            Retour à Lire
+            {t("retour")}
           </Link>
         </nav>
         <h1 className={styles.titre}>
           <Icone nom="livre" />
-          Lire à l’essai
+          {t("titre")}
         </h1>
-        <p className={styles.chapo}>
-          <b>{titre}</b> : lis l’histoire comme un lecteur, en suivant les choix.
-        </p>
+        <p className={styles.chapo}>{t.rich("chapo", { titre, b: (m) => <b>{m}</b> })}</p>
       </header>
 
       {departDuLivre ? (
@@ -81,11 +81,11 @@ export function DepartEleve({
             <ImageRepere repere={departDuLivre.repere} graine={projet} grande />
           </div>
           <div className={styles.livre__texte}>
-            <h2 id="depart-livre">Depuis le départ du livre</h2>
-            <p>Tout le livre est ouvert : lis-le depuis sa première page.</p>
+            <h2 id="depart-livre">{t("departTitre")}</h2>
+            <p>{t("departAide")}</p>
             <p>
               <Link className="btn btn--primaire btn--grand" href={lire(departDuLivre.id)}>
-                Commencer le livre
+                {t("commencerLivre")}
                 <Icone nom="fleche" />
               </Link>
             </p>
@@ -95,12 +95,12 @@ export function DepartEleve({
 
       {cahiers.length ? (
         <section className={styles.bloc} aria-labelledby="mes-chapitres">
-          <h2 id="mes-chapitres">{cahiers.length > 1 ? "Depuis le début d’un de tes chapitres" : "Depuis le début de ton chapitre"}</h2>
+          <h2 id="mes-chapitres">{t("mesChapitres", { plusieurs: cahiers.length > 1 ? "oui" : "non" })}</h2>
           <ul className={`cahiers ${styles.cahiers}`}>
             {cahiers.map((c) => (
               <li key={c.id}>
                 <article className="cahier cahier--ouvrable cahier--mien" style={teinte(c.couleur)}>
-                  <Link className="cahier__cible" href={lire(c.debut)} aria-label={`Commencer au début de ${c.titre}`} />
+                  <Link className="cahier__cible" href={lire(c.debut)} aria-label={t("commencerAria", { titre: c.titre })} />
                   <div className="cahier__couv">
                     <div className="cahier__vignette">
                       <ImageRepere repere={c.repere} graine={c.id} />
@@ -112,7 +112,7 @@ export function DepartEleve({
                   </div>
                   <div className={`cahier__pied ${styles.pied}`}>
                     <span className={styles.commencer} aria-hidden="true">
-                      Commencer au début
+                      {t("commencer")}
                       <Icone nom="fleche" />
                     </span>
                   </div>
@@ -123,15 +123,15 @@ export function DepartEleve({
         </section>
       ) : departDuLivre ? null : (
         <div className={styles.vide}>
-          <p>Tu n’as pas encore de chapitre : il n’y a rien à lire pour l’instant.</p>
+          <p>{t("rien")}</p>
           <p className={styles.vide__aide}>
             <Icone nom="main" />
-            Demande à {prof} de t’en donner un.
+            {t("demande", { prof })}
           </p>
           <p>
             <Link className="btn" href="/travail">
               <Icone nom="fleche-g" />
-              Retour à Mon travail
+              {t("retourTravail")}
             </Link>
           </p>
         </div>
@@ -139,11 +139,11 @@ export function DepartEleve({
 
       {cahiers.length || departDuLivre ? (
         <section className={styles.bloc} aria-labelledby="une-scene">
-          <h2 id="une-scene">Depuis une scène</h2>
+          <h2 id="une-scene">{t("uneScene")}</h2>
           <label className={`recherche ${styles.recherche}`}>
-            <span className="vh">Chercher une scène à lire</span>
+            <span className="vh">{t("chercher")}</span>
             <Icone nom="loupe" />
-            <input type="search" placeholder="Chercher une scène à lire" value={demande} onChange={(e) => setDemande(e.target.value)} />
+            <input type="search" placeholder={t("chercher")} value={demande} onChange={(e) => setDemande(e.target.value)} />
           </label>
           {montres ? (
             montres.length ? (
@@ -159,11 +159,11 @@ export function DepartEleve({
                         <li key={s.id}>
                           <Link href={lire(s.id)}>
                             <span className={styles.trouve}>
-                              {s.titre ?? "Scène sans titre"}
+                              {s.titre ?? t("sansTitre")}
                               {s.extrait ? <small>{s.extrait}</small> : null}
                             </span>
                             <span className={styles.lire}>
-                              Lire d’ici
+                              {t("lireDIci")}
                               <Icone nom="fleche" />
                             </span>
                           </Link>
@@ -175,7 +175,7 @@ export function DepartEleve({
               </ul>
             ) : (
               <p className={styles.aucune} aria-live="polite">
-                Aucune scène à lire ne contient « {voulu} ».
+                {t("aucune", { demande: voulu })}
               </p>
             )
           ) : null}

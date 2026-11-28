@@ -3,18 +3,20 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { Gommette, PlacesVides } from "@/composants/Gommette";
 import { Icone } from "@/composants/Icone";
 import { MessageAuChargement } from "@/composants/MessageAuChargement";
 import { Panneau } from "@/composants/Panneau";
 import { formerIdentifiant, identifiantPourClasse } from "@/domaine/acces";
-import { libelleAnnee } from "@/domaine/annee";
+import { anneesOffertes, libelleAnnee } from "@/domaine/annee";
+import { anneeCivileDuFuseau, fuseauDuNavigateur } from "@/domaine/fuseaux";
 import { trier } from "@/domaine/eleves";
 import { textePlageEn } from "@/domaine/horaires";
 import type { Langue } from "@/langues/langues";
 import type { Classe } from "@/serveur/lectures";
 import { AideClasses } from "./AideClasses";
+import { LangueEtFuseau, useLigneLangueEtFuseau } from "./LangueEtFuseau";
 import { creerClasse } from "./actions";
 import styles from "./classes.module.css";
 
@@ -23,10 +25,15 @@ export const horairesEnTexte = (c: Pick<Classe, "horairesLimites" | "plages">, l
   c.horairesLimites && c.plages.length ? c.plages.map((p) => textePlageEn(langue, p)) : [sansLimite];
 
 export function MesClasses({
-  classes, annees, aideMasquee, aideVue, nouvelle, message,
+  classes, langueDuCompte, fuseauDuCompte, aujourdhui, aideMasquee, aideVue, nouvelle, message,
 }: {
   classes: Classe[];
-  annees: number[];
+  /** La langue proposée pour les élèves, celle de l'adulte (F16.1) */
+  langueDuCompte: Langue;
+  /** Le fuseau proposé tant que le navigateur n'a pas dit le sien (F16.6) */
+  fuseauDuCompte: string;
+  /** L'instant de la page, pour que le serveur et le navigateur proposent les mêmes années */
+  aujourdhui: string;
   aideMasquee: boolean;
   aideVue: boolean;
   nouvelle: boolean;
@@ -40,7 +47,24 @@ export function MesClasses({
   const [vue, setVue] = useState(aideVue);
   const [panneau, setPanneau] = useState(nouvelle);
   const [nom, setNom] = useState("");
-  const [annee, setAnnee] = useState(annees[0]);
+  // La langue et l'heure de la classe, proposées (F16-AC23, AC24) : celle de l'adulte, celle de son navigateur
+  const [langueClasse, setLangueClasse] = useState<Langue>(langueDuCompte);
+  const [fuseau, setFuseau] = useState(fuseauDuCompte);
+  const [fuseauChoisi, setFuseauChoisi] = useState(false);
+  const [reglages, setReglages] = useState(false);
+  // Les années suivent le fuseau : « 2026-2027 », ou « 2027 » dans l'hémisphère sud (F16-AC25)
+  const civile = anneeCivileDuFuseau(fuseau);
+  const annees = anneesOffertes(new Date(aujourdhui), fuseau);
+  const [anneeChoisie, setAnnee] = useState<number | null>(null);
+  const annee = anneeChoisie !== null && annees.includes(anneeChoisie) ? anneeChoisie : annees[0];
+  const ligne = useLigneLangueEtFuseau(langueClasse, fuseau);
+  // Le fuseau du navigateur, lu une fois la page ouverte, tant que l'adulte n'en a pas choisi un autre
+  useEffect(() => {
+    if (fuseauChoisi) return;
+    const propose = fuseauDuNavigateur();
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- lu dans le navigateur seulement, après l'hydratation
+    if (propose) setFuseau(propose);
+  }, [fuseauChoisi]);
   // L'identifiant suit le nom tant que l'enseignant ne l'a pas écrit lui-même (F06-AC85)
   const [identifiant, setIdentifiant] = useState("");
   const [identifiantEcrit, setIdentifiantEcrit] = useState(false);
@@ -66,7 +90,7 @@ export function MesClasses({
     setErreur(null);
     setErreurIdentifiant(null);
     lancer(async () => {
-      const resultat = await creerClasse(nom, annee, identifiant);
+      const resultat = await creerClasse(nom, annee, identifiant, langueClasse, fuseau);
       if (!resultat.ok) {
         if (resultat.champ === "identifiant") setErreurIdentifiant(resultat.erreur);
         else setErreur(resultat.erreur);
@@ -126,7 +150,7 @@ export function MesClasses({
                     <article className={styles.carte}>
                       <div className={styles.carteTexte}>
                         <h2>{c.nom}</h2>
-                        <p className={styles.annee}>{libelleAnnee(c.anneeDebut)}</p>
+                        <p className={styles.annee}>{libelleAnnee(c.anneeDebut, c.anneeCivile)}</p>
                         <ul className={styles.faits}>
                           <li>
                             <b>{t("liste.eleves", { n })}</b>
@@ -154,7 +178,7 @@ export function MesClasses({
                       <Link
                         className={`btn ${i ? "" : "btn--primaire"} ${styles.ouvrir}`}
                         href={`/classes/${c.id}`}
-                        aria-label={t("liste.ouvrirLaClasse", { nom: c.nom, annee: libelleAnnee(c.anneeDebut) })}
+                        aria-label={t("liste.ouvrirLaClasse", { nom: c.nom, annee: libelleAnnee(c.anneeDebut, c.anneeCivile) })}
                       >
                         {t("liste.ouvrir")}
                       </Link>
@@ -174,7 +198,7 @@ export function MesClasses({
                   <li key={c.id}>
                     <Link className={styles.passee} href={`/classes/${c.id}`}>
                       <b>{c.nom}</b>
-                      <span>{libelleAnnee(c.anneeDebut)}</span>
+                      <span>{libelleAnnee(c.anneeDebut, c.anneeCivile)}</span>
                       <span>{t("liste.passee", { eleves: c.eleves.length, projets: c.projets.length })}</span>
                       <span className={styles.passeeOuvrir}>
                         {t("liste.ouvrir")}
@@ -214,7 +238,7 @@ export function MesClasses({
               onChange={(e) => {
                 setNom(e.target.value);
                 if (e.target.value.trim()) setErreur(null);
-                if (!identifiantEcrit) setIdentifiant(e.target.value.trim() ? identifiantPourClasse(e.target.value) : "");
+                if (!identifiantEcrit) setIdentifiant(e.target.value.trim() ? identifiantPourClasse(e.target.value, langueClasse) : "");
               }}
               onKeyDown={(e) => { if (e.key === "Enter") creer(); }}
               data-focus
@@ -258,11 +282,30 @@ export function MesClasses({
               {annees.map((a) => (
                 <label key={a} className={`${styles.jour} ${styles.jourLarge}`}>
                   <input type="radio" name="annee" value={a} checked={annee === a} onChange={() => setAnnee(a)} />
-                  <span>{libelleAnnee(a)}</span>
+                  <span>{libelleAnnee(a, civile)}</span>
                 </label>
               ))}
             </div>
           </section>
+          {/* La langue et l'heure, proposées ; derrière « Modifier », pour ne pas alourdir le cas courant (F16.6) */}
+          {reglages ? (
+            <LangueEtFuseau
+              id="classe"
+              langue={langueClasse}
+              fuseau={fuseau}
+              onLangue={(l) => { setLangueClasse(l); if (!identifiantEcrit && nom.trim()) setIdentifiant(identifiantPourClasse(nom, l)); }}
+              onFuseau={(f) => { setFuseauChoisi(true); setFuseau(f); }}
+            />
+          ) : (
+            <section>
+              <p>
+                {ligne}{" "}
+                <button type="button" className="lien" onClick={() => setReglages(true)}>
+                  {t("langueEtFuseau.modifier")}
+                </button>
+              </p>
+            </section>
+          )}
           <section>
             <p>{t("nouvelle.motDePasse")}</p>
           </section>

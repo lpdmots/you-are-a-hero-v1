@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import {
   changerDEleve, clientDuPoste, entrerLeCode, etatDuPoste, noterActivite, ouvrirLaClasse, quitterLaClasse, type ResultatCode,
 } from "@/serveur/poste";
@@ -16,14 +17,15 @@ export type EtatOuverture = { erreur?: string; saisie?: { identifiant: string; m
 export async function ouvrir(_avant: EtatOuverture, formulaire: FormData): Promise<EtatOuverture> {
   const identifiant = String(formulaire.get("identifiant") ?? "");
   const motDePasse = String(formulaire.get("mot-de-passe") ?? "");
-  if (!identifiant.trim() || !motDePasse.trim()) return { erreur: "Écris l’identifiant et le mot de passe de la classe." };
+  const t = await getTranslations("eleves.entree.erreurs");
+  if (!identifiant.trim() || !motDePasse.trim()) return { erreur: t("vide") };
   const resultat = await ouvrirLaClasse(identifiant.slice(0, 100), motDePasse.slice(0, 100));
   if (resultat.ok) redirect("/classe/qui");
   const saisie = { identifiant: identifiant.slice(0, 100), motDePasse: motDePasse.slice(0, 100) };
   if (resultat.raison === "attente") {
-    return { erreur: `Trop d’essais. Attends ${resultat.minutes > 1 ? `${resultat.minutes === 2 ? "deux" : resultat.minutes} minutes` : "une minute"}, ou demande de l’aide.`, saisie };
+    return { erreur: t("attente", { minutes: resultat.minutes }), saisie };
   }
-  return { erreur: "Ce n’est pas le bon identifiant ou le bon mot de passe. Regarde bien l’affiche.", saisie };
+  return { erreur: t("faux"), saisie };
 }
 
 export async function entrer(inscriptionId: string, code: string): Promise<ResultatCode> {

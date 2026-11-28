@@ -8,6 +8,7 @@ import localFont from "next/font/local";
 import { Mesure } from "@/composants/Mesure";
 import { MarquePret } from "@/composants/Pret";
 import { textesDuNavigateur } from "@/langues/catalogues";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
 import { LANGUES, NOM_DU_SITE, estLangue } from "@/langues/langues";
 import "@/styles/jetons.css";
 import "@/styles/base.css";
@@ -61,7 +62,7 @@ export default async function Racine({ children, params }: Parametres & { childr
   return (
     <html lang={langue} className={`${outil.variable} ${code.variable} ${recit.variable} ${main.variable} ${chiffres.variable}`}>
       <body>
-        <NextIntlClientProvider locale={langue} messages={textesDuNavigateur(langue)} timeZone="Europe/Paris">
+        <NextIntlClientProvider locale={langue} messages={textesDuNavigateur(langue)} timeZone={FUSEAU_PAR_DEFAUT}>
           {children}
         </NextIntlClientProvider>
         <MarquePret />

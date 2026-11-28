@@ -55,7 +55,7 @@ export const contexteEleve = cache(async (): Promise<ContexteEleve> => {
   return {
     poste,
     classe: { nom: classe.nom, horairesLimites: classe.horaires_limites },
-    prof: nomPourLesEleves(enseignant?.nom_affiche),
+    prof: nomPourLesEleves(enseignant?.nom_affiche, poste.langue),
     nomAffiche: enseignant?.nom_affiche ?? null,
     eleves,
     moi,

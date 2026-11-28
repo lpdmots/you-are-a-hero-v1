@@ -19,6 +19,9 @@ import { preparation } from "./fr/preparation";
 import { suivi } from "./fr/suivi";
 import { fiches } from "./fr/fiches";
 import { classes } from "./fr/classes";
+import { eleves } from "./fr/eleves";
+import { eleveScene } from "./fr/eleveScene";
+import { affiche } from "./fr/affiche";
 /**
  * Les textes de l'outil en français, langue source (F16.3). Chaque texte s'écrit ici d'abord, puis dans
  * `en.ts`, `de.ts`, `es.ts` et `it.ts`, qui ont le même type : un texte sans ses quatre traductions ne
@@ -87,6 +90,7 @@ export const fr = {
     scene_hors_du_chapitre: "Cette scène n'est plus dans le chapitre.",
     scene_inexistante: "Cette scène n'existe pas.",
     scene_disparue: "Cette scène n'existe plus.",
+    fuseau_inconnu: "Ce fuseau horaire n'est pas connu.",
     version_disparue: "Cette version n'existe plus.",
     projet_personnel_vos_scenes: "Dans un projet personnel, toutes les scènes sont les vôtres.",
     projet_personnel_deux_etats: "Dans un projet personnel, une scène est « En cours » ou « Prête ».",
@@ -143,6 +147,9 @@ export const fr = {
   suivi,
   fiches,
   classes,
+  eleves,
+  eleveScene,
+  affiche,
 };
 
 /** Le type commun aux cinq langues : les mêmes clés, des textes. */

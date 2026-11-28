@@ -8,11 +8,12 @@ import { offrirEtoiles, offrirPass, retirerPartage } from "../../actions";
 import { regrouperLesAides } from "@/domaine/etoiles";
 import styles from "../../admin.module.css";
 import { LignesDAides } from "./LignesDAides";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
 
 export const metadata: Metadata = { title: "Un compte — Administration" };
 
 const jour = (iso: string | null) =>
-  iso ? new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }).format(new Date(iso)) : "jamais";
+  iso ? new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", timeZone: FUSEAU_PAR_DEFAUT }).format(new Date(iso)) : "jamais";
 
 const MOTIFS: Record<string, string> = { bienvenue: "Offertes à l’inscription", aide: "Aide IA", pass: "Pass", recharge: "Recharge", cadeau: "Offertes par vous" };
 const FAITS: Record<string, string> = {

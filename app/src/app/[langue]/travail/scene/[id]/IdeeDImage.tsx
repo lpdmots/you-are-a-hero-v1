@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useId, useRef, useState } from "react";
 import { ChampQuiGrandit } from "@/composants/ChampQuiGrandit";
 import { Icone } from "@/composants/Icone";
@@ -14,6 +15,7 @@ import styles from "../../travail.module.css";
  * l'adulte retrouve l'idée en créant l'image. Une scène qui ne s'écrit plus la montre sans champ.
  */
 export function IdeeDImage({ sceneId, idee: recue, modifiable }: { sceneId: string; idee: string; modifiable: boolean }) {
+  const t = useTranslations("eleveScene.idee");
   const id = useId();
   const [idee, setIdee] = useState(recue);
   const [etat, setEtat] = useState<"" | "attente" | "fait" | "erreur">("");
@@ -33,15 +35,15 @@ export function IdeeDImage({ sceneId, idee: recue, modifiable }: { sceneId: stri
       <summary>
         <header>
           <Icone nom="image" />
-          <h2>Mon idée d’image</h2>
-          {recue.trim() ? <span className="fiche-tete__fin">écrite</span> : null}
+          <h2>{t("titre")}</h2>
+          {recue.trim() ? <span className="fiche-tete__fin">{t("ecrite")}</span> : null}
         </header>
       </summary>
       <div className="carnet-fiche__corps">
         {modifiable ? (
           <>
             <label htmlFor={id} className={styles.ideeAide}>
-              Décris l’image que tu imagines pour cette scène : le lieu, ce qu’on voit, la lumière.
+              {t("aide")}
             </label>
             <ChampQuiGrandit
               id={id}
@@ -49,7 +51,7 @@ export function IdeeDImage({ sceneId, idee: recue, modifiable }: { sceneId: stri
               rows={3}
               maxLength={IDEE_MAX}
               value={idee}
-              placeholder="Une grotte pleine de cristaux bleus qui brillent dans le noir"
+              placeholder={t("exemple")}
               onChange={(e) => {
                 setIdee(e.target.value);
                 if (etat === "fait") setEtat("");
@@ -57,7 +59,7 @@ export function IdeeDImage({ sceneId, idee: recue, modifiable }: { sceneId: stri
               onBlur={() => void enregistrer()}
             />
             <p className={styles.ideeEtat} role="status">
-              {etat === "attente" ? "Enregistrement…" : etat === "fait" ? "Enregistrée." : etat === "erreur" ? "Ton idée n’a pas été enregistrée. Réessaie." : ""}
+              {etat === "attente" ? t("enregistrement") : etat === "fait" ? t("enregistree") : etat === "erreur" ? t("erreur") : ""}
             </p>
           </>
         ) : (

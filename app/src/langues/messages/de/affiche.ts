@@ -1,0 +1,38 @@
+import type { Catalogue } from "../fr";
+
+export const affiche: Catalogue["affiche"] = {
+  page: {
+    titre: "Drucken",
+    retour: "Zurück zu {nom}",
+    ceQuOnImprime: "Was gedruckt wird",
+    etiquettes: "Kärtchen der Schüler",
+    affiche: "Klassenplakat",
+    eleves: "Schüler",
+    touteLaClasse: "Die ganze Klasse",
+    maison: "Mit Benutzername und Passwort der Klasse",
+    maisonAide: "Für die Arbeit zu Hause. Ändert sich das Passwort, müssen diese Kärtchen neu gedruckt werden.",
+    compteEtiquettes: "<b>{n, plural, one {# Kärtchen} other {# Kärtchen}}</b> auf {nf, plural, one {# Blatt} other {# Blättern}}",
+    aucunEleve: "Keine Schüler eingetragen: nichts zu drucken.",
+    imprimer: "Drucken",
+    imprimerFeuilles: "{nf, plural, one {# Blatt} other {# Blätter}} drucken",
+    aDecouper: "Zum Ausschneiden: Jeder Schüler behält seins.",
+    uneFeuille: "<b>1 Blatt</b>, zum Aufhängen neben den Computern.",
+    imprimerAffiche: "Plakat drucken",
+    afficheAide: "Es zeigt das Passwort der Klasse, nicht die Codes der Schüler.",
+    feuilleEtiquettes: "Blatt mit Kärtchen {i} von {nf}",
+    feuilleNumero: "Blatt {i} von {nf}",
+    apercuAffiche: "Vorschau auf das Klassenplakat",
+  },
+  feuilles: {
+    tonCode: "Dein Code",
+    identifiant: "Benutzername: <b>{identifiant}</b>",
+    motDePasse: "Passwort: <b>{motDePasse}</b>",
+    titre: "So öffnest du die Klasse",
+    adresse: "Öffne diese Adresse",
+    ecrisIdentifiant: "Schreib den Benutzernamen der Klasse",
+    ecrisMotDePasse: "Schreib das Passwort der Klasse",
+    prenomEtCode: "Klick auf deinen Vornamen und tipp dann deinen Code ein",
+    codeSurEtiquette: "Dein Code steht auf deinem Kärtchen.",
+    souci: "Ein Problem? Frag {enseignant}.",
+  },
+};

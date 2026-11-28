@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { Bulle } from "@/composants/Bulle";
 import { Icone } from "@/composants/Icone";
 import { ImageRepere } from "@/composants/ImageRepere";
 import { coeursMontres } from "@/domaine/bibliotheque-publique";
-import { prochaineOuverture } from "@/domaine/horaires";
 import { de, majuscule } from "@/domaine/texte";
+import { ouvertureProchaine, valeursDOuverture } from "@/domaine/travail";
+import { nomPourLesEleves } from "@/serveur/adulte";
 import { bibliothequeDuPoste, livresDuPoste, type LivreDeLaBibliotheque, type LivrePropose } from "@/serveur/livres-eleve";
 import { contexteEleve, histoiresDuPoste } from "@/serveur/recit-eleve";
 import { EnteteEleve } from "../EnteteEleve";
 import styles from "./lecture.module.css";
 
-export const metadata: Metadata = { title: "Lire" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("eleves.lire"))("titre") };
+}
 
 /**
  * « Lire », l'unique entrée de lecture de l'élève (étape 7, 16 octobre 2026). En haut, l'histoire
@@ -21,12 +26,15 @@ export const metadata: Metadata = { title: "Lire" };
  */
 export default async function Page() {
   const contexte = await contexteEleve();
+  const { langue, fuseau } = contexte.poste;
+  const t = await getTranslations("eleves.lire");
+  const prof = nomPourLesEleves(contexte.nomAffiche, langue);
   const [histoires, livres, bibliotheque] = await Promise.all([
     contexte.ouvert ? histoiresDuPoste(contexte).then((h) => h.filter((x) => x.parties.some((p) => p.chapitres.some((c) => c.lisible)))) : Promise.resolve([]),
     livresDuPoste(contexte),
     bibliothequeDuPoste(contexte),
   ]);
-  const rouvre = contexte.ouvert ? null : prochaineOuverture(contexte.plages, new Date());
+  const rouvre = contexte.ouvert ? null : ouvertureProchaine(contexte.plages, new Date(), fuseau);
   const [premier, ...autres] = livres;
   const enGrand = premier?.deMaClasse ? premier : null;
   const suite = enGrand ? autres : livres;
@@ -37,24 +45,22 @@ export default async function Page() {
       <main className={`page page--eleve ${styles.page}`}>
         <h1 className={styles.titre}>
           <Icone nom="livre" />
-          Lire
+          {t("titre")}
         </h1>
         {/* L'année terminée : la page le dit, pour que rien ne paraisse en panne (F15-AC16) */}
-        {contexte.lectureSeule ? <p className={styles.finDAnnee}>L’année est finie : tu peux encore lire vos livres, ici ou chez toi.</p> : null}
+        {contexte.lectureSeule ? <p className={styles.finDAnnee}>{t("finDAnnee")}</p> : null}
 
         {/* L'année terminée, rien ne s'écrit : l'histoire en cours n'a plus lieu d'être (F15-AC16) */}
         {contexte.lectureSeule ? null : (
         <section className={styles.bloc} aria-labelledby="en-cours-t">
-          <h2 id="en-cours-t">{histoires.length > 1 ? "Nos histoires en cours" : "Notre histoire en cours"}</h2>
+          <h2 id="en-cours-t">{t("enCours", { plusieurs: histoires.length > 1 ? "oui" : "non" })}</h2>
           {!contexte.ouvert ? (
             <p className={styles.ferme}>
               <Icone nom="horloge" />
               {rouvre ? (
-                <span>
-                  La lecture à l’essai rouvre <span className="chiffres">{rouvre}</span>, avec le travail.
-                </span>
+                <span>{t.rich("rouvre", { ...valeursDOuverture(langue, rouvre), chiffres: (m) => <span className="chiffres">{m}</span> })}</span>
               ) : (
-                "La lecture à l’essai est fermée pour le moment, comme le travail."
+                t("fermee")
               )}
             </p>
           ) : histoires.length ? (
@@ -66,16 +72,16 @@ export default async function Page() {
                 </div>
                 <div className={styles.enCours__texte}>
                   <h3>{h.titre}</h3>
-                  <p>Pas encore fini : lis-le à l’essai, pour voir si tout s’enchaîne.</p>
+                  <p>{t("pasFini")}</p>
                 </div>
                 <Link className="btn" href={`/travail/lecture/${h.id}`}>
                   <Icone nom="livre" />
-                  Lire à l’essai
+                  {t("lireALEssai")}
                 </Link>
               </article>
             ))
           ) : (
-            <p className={styles.rien}>Tu n’as pas encore de chapitre : il n’y a rien à lire à l’essai pour l’instant.</p>
+            <p className={styles.rien}>{t("rien")}</p>
           )}
         </section>
         )}
@@ -83,13 +89,13 @@ export default async function Page() {
         <section className={styles.bloc} aria-labelledby="a-lire-t">
           <h2 id="a-lire-t" className={styles.titreAvecBulle}>
             {/* Par leur source, pour les distinguer de la bibliothèque (critique du 26 octobre 2026) */}
-            Les livres {de(contexte.prof)}
-            <Bulle question="Quels livres trouve-t-on ici ?">
-              <span>Des livres terminés que {contexte.prof} te propose. Ici, tu lis pour le plaisir : rien à écrire, rien à corriger.</span>
+            {t("livresDe", { prof, deProf: de(prof) })}
+            <Bulle question={t("question")}>
+              <span>{t("bulle", { prof })}</span>
             </Bulle>
           </h2>
           {livres.length === 0 ? (
-            <p className={styles.rien}>Pas encore de livre. Quand {contexte.prof} en proposera un, il sera ici.</p>
+            <p className={styles.rien}>{t("aucunLivre", { prof })}</p>
           ) : (
             <>
               {enGrand ? <Livre livre={enGrand} grand /> : null}
@@ -109,8 +115,8 @@ export default async function Page() {
         {/* Après les livres de l'enseignant, ceux de la bibliothèque, de l'âge de la classe (F15-AC20) */}
         {bibliotheque.length ? (
           <section className={styles.bloc} aria-labelledby="bibliotheque-t">
-            <h2 id="bibliotheque-t">La bibliothèque</h2>
-            <p className={styles.sousTitre}>Des livres écrits par d’autres classes, choisis pour ton âge.</p>
+            <h2 id="bibliotheque-t">{t("bibliotheque")}</h2>
+            <p className={styles.sousTitre}>{t("bibliothequeAide")}</p>
             <ul className={styles.livres}>
               {bibliotheque.map((l) => (
                 <li key={l.adresse}>
@@ -127,7 +133,8 @@ export default async function Page() {
 
 /** Un livre proposé : un objet-livre typographique, son titre, ce qu'il contient, « Lire ». */
 function Livre({ livre, grand = false }: { livre: LivrePropose; grand?: boolean }) {
-  const contenu = livre.aChoix ? `Livre à choix · ${livre.passages} passages` : `Récit · ${livre.chapitres} chapitre${livre.chapitres > 1 ? "s" : ""}`;
+  const t = useTranslations("eleves.lire");
+  const contenu = livre.aChoix ? t("aChoix", { n: livre.passages, passages: String(livre.passages) }) : t("recit", { n: livre.chapitres });
   return (
     <Link className={`${styles.propose}${grand ? ` ${styles.proposeGrand}` : ""}`} href={`/travail/lire/${livre.projetId}`}>
       {livre.couverture ? (
@@ -153,7 +160,7 @@ function Livre({ livre, grand = false }: { livre: LivrePropose; grand?: boolean 
         {livre.deMaClasse ? (
           <span className={styles.tampon}>
             <Icone nom="crayon" />
-            Écrit par ta classe
+            {t("deTaClasse")}
           </span>
         ) : null}
         <span className={styles.propose__titre}>{livre.titre}</span>
@@ -162,7 +169,7 @@ function Livre({ livre, grand = false }: { livre: LivrePropose; grand?: boolean 
         <span className={styles.propose__meta}>{contenu}</span>
         <span className={`btn ${grand ? "btn--primaire btn--grand" : ""} ${styles.propose__lire}`}>
           <Icone nom="livre" />
-          Lire
+          {t("lire")}
         </span>
       </span>
     </Link>
@@ -171,7 +178,8 @@ function Livre({ livre, grand = false }: { livre: LivrePropose; grand?: boolean 
 
 /** Un livre de la bibliothèque, comme un livre proposé : sa page de titre, ce qu'il contient, ses cœurs, « Lire ». */
 function LivrePublie({ livre }: { livre: LivreDeLaBibliotheque }) {
-  const contenu = livre.aChoix ? `Livre à choix${livre.passages ? ` · ${livre.passages} passages` : ""}` : "Récit";
+  const t = useTranslations("eleves.lire");
+  const contenu = !livre.aChoix ? t("recitSeul") : livre.passages ? t("aChoix", { n: livre.passages, passages: String(livre.passages) }) : t("aChoixSeul");
   return (
     <Link className={styles.propose} href={`/travail/lire/bibliotheque/${livre.adresse}`}>
       {livre.couverture ? (
@@ -199,7 +207,7 @@ function LivrePublie({ livre }: { livre: LivreDeLaBibliotheque }) {
         <span className={styles.propose__meta}>
           {contenu}
           {coeursMontres(livre.coeurs) ? (
-            <span className={styles.coeurs} aria-label={`${livre.coeurs} cœur${livre.coeurs > 1 ? "s" : ""}`}>
+            <span className={styles.coeurs} aria-label={t("coeurs", { n: livre.coeurs, nombre: String(livre.coeurs) })}>
               {" · "}
               <Icone nom="coeur" />
               {livre.coeurs}
@@ -208,7 +216,7 @@ function LivrePublie({ livre }: { livre: LivreDeLaBibliotheque }) {
         </span>
         <span className={`btn ${styles.propose__lire}`}>
           <Icone nom="livre" />
-          Lire
+          {t("lire")}
         </span>
       </span>
     </Link>

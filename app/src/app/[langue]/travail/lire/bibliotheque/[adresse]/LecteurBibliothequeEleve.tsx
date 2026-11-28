@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef } from "react";
 import { Coeur } from "@/composants/Coeur";
 import { Icone } from "@/composants/Icone";
@@ -17,6 +18,7 @@ import { coeurDeLEleve, garderLectureBibliotheque } from "../../actions";
 export function LecteurBibliothequeEleve({ adresse, version, lecture, coeurs, donne }: {
   adresse: string; version: VersionPartagee; lecture: unknown; coeurs: number; donne: boolean;
 }) {
+  const t = useTranslations("eleves.lecteur");
   const attente = useRef<{ minuteur: ReturnType<typeof setTimeout>; lecture: LectureGardee } | null>(null);
   const envoyer = () => {
     if (!attente.current) return;
@@ -58,7 +60,7 @@ export function LecteurBibliothequeEleve({ adresse, version, lecture, coeurs, do
         <p className="lecteur__bandeau lecteur__bandeau--eleve">
           <Link className="lien" href="/travail/lecture">
             <Icone nom="fleche-g" />
-            Retour à Lire
+            {t("retour")}
           </Link>
         </p>
       }

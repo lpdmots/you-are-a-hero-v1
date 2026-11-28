@@ -49,9 +49,9 @@ type Sorte = "ancien" | "eleve" | "inconnu" | "corrections" | "votre";
  * `nomDeTexte` dans la langue de l'écran (F16, lot 2) : les textes de `copie.textesGardes`, le jour et l'heure
  * par `Intl`. Le français est mot pour mot celui de `nomDeTexte`, que gardent les écrans pas encore traduits.
  */
-export function nomDeTexteTraduit(t: Traduire, langue: Langue, texte: TexteGarde, eleves: readonly Eleve[], deClasse: boolean): NomDeTexte {
-  const jour = jourDansLaLangue(langue, texte.gardeLe);
-  const heure = heureDansLaLangue(langue, texte.gardeLe);
+export function nomDeTexteTraduit(t: Traduire, langue: Langue, texte: TexteGarde, eleves: readonly Eleve[], deClasse: boolean, fuseau?: string): NomDeTexte {
+  const jour = jourDansLaLangue(langue, texte.gardeLe, fuseau);
+  const heure = heureDansLaLangue(langue, texte.gardeLe, fuseau);
   const nom = (sorte: Sorte, valeurs: Record<string, string>, arrete: string | null = null): NomDeTexte => ({
     titre: t(`textesGardes.${sorte}Titre`, valeurs),
     sous: t(`textesGardes.${sorte}Sous`, { jour }),

@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Gommette } from "@/composants/Gommette";
 import { Icone } from "@/composants/Icone";
 import { Logo } from "@/composants/Logo";
 import { VeillePoste } from "@/composants/VeillePoste";
+import { nomApresLeMot } from "@/domaine/acces";
 import { nomPourEleves } from "@/domaine/eleves";
 import { de } from "@/domaine/texte";
 import type { ContexteEleve } from "@/serveur/recit-eleve";
@@ -17,26 +19,27 @@ export function EnteteEleve({ contexte, auTravail, ici = "travail" }: {
   /** La page montre le récit : elle se quitte quand la plage horaire se termine */
   auTravail?: boolean;
 }) {
+  const t = useTranslations("eleves");
+  const nom = contexte.nomAffiche;
   return (
     <>
       <VeillePoste attendu="eleve" auTravail={auTravail} />
       <header className={styles.barre}>
         <Logo href={contexte.lectureSeule ? "/travail/lecture" : "/travail"} />
-        <nav className={styles.nav} aria-label="Espace élève">
+        <nav className={styles.nav} aria-label={t("entete.nav")}>
           {/* L'année terminée : « Lire » seul (F15-AC16) */}
           {contexte.lectureSeule ? null : (
             <Link href="/travail" aria-current={ici === "travail" ? "page" : undefined}>
-              Mon travail
+              {t("entete.travail")}
             </Link>
           )}
           <Link href="/travail/lecture" aria-current={ici === "lecture" ? "page" : undefined}>
-            Lire
+            {t("entete.lire")}
           </Link>
         </nav>
         <span className={styles.classe}>
           <Icone nom="eleves" />
-          Classe {contexte.classe.nom}
-          {contexte.nomAffiche ? ` ${de(contexte.nomAffiche)}` : ""}
+          {t("classe", { nomDonne: nom ? "oui" : "non", classe: nomApresLeMot(contexte.classe.nom, contexte.poste.langue), prof: nom ?? "", deProf: nom ? de(nom) : "" })}
         </span>
         <div className={styles.droite}>
           <span className={styles.identite}>
@@ -45,7 +48,7 @@ export function EnteteEleve({ contexte, auTravail, ici = "travail" }: {
           </span>
           <form action={changer}>
             <button type="submit" className="btn btn--discret">
-              Changer d’élève
+              {t("entete.changer")}
             </button>
           </form>
         </div>

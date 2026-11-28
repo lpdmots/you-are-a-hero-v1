@@ -77,7 +77,7 @@ async function connecter(): Promise<Enseignant> {
   const reglagesIa = { ...lireReglagesIa(ligne.reglages_ia), proposer: true, imagesParCreation: 1 as const };
   return {
     id: ligne.id, courriel, nomAffiche: ligne.nom_affiche, dernierProjetId: ligne.dernier_projet_id, aidesMasquees: ligne.aides_masquees ?? [],
-    reglagesIa, etoiles: ligne.etoiles, createur: ligne.createur, langue: "fr", papier: null, supabase,
+    reglagesIa, etoiles: ligne.etoiles, createur: ligne.createur, langue: "fr", papier: null, fuseau: "Europe/Paris", supabase,
   };
 }
 

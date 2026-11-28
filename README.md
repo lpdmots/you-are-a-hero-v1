@@ -31,8 +31,14 @@ français identique au caractère près, « Langue et papier » dans « Mon comp
 migration `format_du_papier` en base locale seulement, relecture indépendante
 par langue sur captures, 7, 6,5, 7 et 7 sur 10, points corrigés ; ses huit
 précisions confirmées en bloc par lui le même jour, les fautes du français
-existant corrigées à sa demande, rien poussé) ; les autres lots attendent son
-instruction.
+existant corrigées à sa demande, rien poussé) ; **lot 3 « La classe et les
+élèves » autorisé et construit en local le même jour** (langue et fuseau de la
+classe, écrans des élèves, affiche et étiquettes dans la langue de la classe,
+cursive du pays, format du papier, mots de passe par langue, heure du compte
+pour les quotas, migration `langue_et_fuseau_des_classes` en base locale
+seulement, une classe jouée dans chaque langue, relecture indépendante 8, 7,5,
+8 et 7,5 sur 10, points corrigés, rien poussé ; ses précisions attendent sa
+confirmation) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

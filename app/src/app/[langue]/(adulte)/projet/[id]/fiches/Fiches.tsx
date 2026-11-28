@@ -5,10 +5,12 @@ import { useTranslations } from "next-intl";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { Bulle } from "@/composants/Bulle";
 import { poser } from "@/composants/flottant";
+import { PageImprimee, usePapier } from "@/composants/Papier";
 import { Gommette } from "@/composants/Gommette";
 import { Icone } from "@/composants/Icone";
 import { useMessage } from "@/composants/Messages";
 import { TamponScene } from "@/composants/TamponScene";
+import type { Papier } from "@/domaine/papier";
 import { nomPourEleves } from "@/domaine/eleves";
 import {
   compteDesFeuilles, completer, elevesACompleter, feuilles, horsFiche, repartir, surAucuneFeuille, type Feuille, type HorsFiche, type Partage, type ReglagesFiches,
@@ -62,7 +64,7 @@ function CaseDeGroupe({ scenes, choisies, nom, onCocher }: { scenes: Scene[]; ch
  * de leur chapitre : ce n'est qu'une proposition, donnée à l'impression, après un message.
  */
 export function Fiches({
-  projet, plan, eleves, contenus, reglages: habitude, depart, retour,
+  projet, plan, eleves, contenus, reglages: habitude, depart, retour, papier: papierDuCompte,
 }: {
   projet: { id: string; titre: string };
   plan: Plan; eleves: ElevePlan[];
@@ -73,8 +75,11 @@ export function Fiches({
   depart: { choisies: string[]; eleve: string | null; par?: "chapitre" | null };
   /** L'adresse du Suivi d'où l'on vient, avec ses filtres */
   retour: string;
+  /** Le papier du compte (F16-AC17) ; null, celui du navigateur */
+  papier: Papier | null;
 }) {
   const t = useTranslations("fiches");
+  const papier = usePapier(papierDuCompte);
   const dire = useMessage();
   const [choisies, setChoisies] = useState(() => new Set(depart.choisies));
   const [eleveId, setEleveId] = useState(depart.eleve);
@@ -675,6 +680,7 @@ export function Fiches({
               </button>
             </div>
           ) : null}
+          <PageImprimee papier={papier} />
           {!feuille ? (
             rien ? <p className="suivi-aucun hors-impression">{rien}</p> : null
           ) : suite ? (

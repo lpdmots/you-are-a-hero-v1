@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef } from "react";
 import { Icone } from "@/composants/Icone";
 import { LecteurEnLigne, type Memoire } from "@/composants/lecture/LecteurEnLigne";
@@ -14,6 +15,7 @@ import { garderLecture } from "../actions";
  * après le dernier geste, et au départ de la page ; « Retour à Lire » en tête.
  */
 export function LecteurDeLEleve({ projetId, version, lecture }: { projetId: string; version: VersionPartagee; lecture: unknown }) {
+  const t = useTranslations("eleves.lecteur");
   const attente = useRef<{ minuteur: ReturnType<typeof setTimeout>; lecture: LectureGardee } | null>(null);
   const envoyer = () => {
     if (!attente.current) return;
@@ -54,7 +56,7 @@ export function LecteurDeLEleve({ projetId, version, lecture }: { projetId: stri
         <p className="lecteur__bandeau lecteur__bandeau--eleve">
           <Link className="lien" href="/travail/lecture">
             <Icone nom="fleche-g" />
-            Retour à Lire
+            {t("retour")}
           </Link>
         </p>
       }

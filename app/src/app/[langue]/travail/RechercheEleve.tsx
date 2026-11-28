@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Icone } from "@/composants/Icone";
 import { couleurDeChapitre, referenceScene } from "@/domaine/recit";
-import { pluriel } from "@/domaine/texte";
 import type { ChapitreTrouve } from "@/serveur/recit-eleve";
 import { chercherScenes } from "./actions";
 
@@ -14,6 +14,7 @@ import { chercherScenes } from "./actions";
  * se rangent sous leur chapitre, et chacun ouvre sa scène.
  */
 export function RechercheEleve() {
+  const t = useTranslations("eleves.recherche");
   const [demande, setDemande] = useState("");
   const [trouves, setTrouves] = useState<{ pour: string; chapitres: ChapitreTrouve[] } | null>(null);
   const voulu = demande.trim();
@@ -35,18 +36,18 @@ export function RechercheEleve() {
   const montres = voulu.length >= 2 && trouves?.pour === voulu ? trouves.chapitres : null;
   const nombre = montres?.reduce((n, c) => n + c.scenes.length, 0) ?? 0;
   return (
-    <section aria-label="Rechercher une scène">
+    <section aria-label={t("titre")}>
       <label className="recherche">
-        <span className="vh">Rechercher une scène</span>
+        <span className="vh">{t("titre")}</span>
         <Icone nom="loupe" />
-        <input type="search" placeholder="Rechercher une scène" value={demande} onChange={(e) => setDemande(e.target.value)} />
+        <input type="search" placeholder={t("titre")} value={demande} onChange={(e) => setDemande(e.target.value)} />
       </label>
       {montres ? (
         <div className="trouves" aria-live="polite">
           <p className="trouves__compte">
-            {nombre === 0 ? `Aucune scène ne contient « ${voulu} ».` : `${nombre} scène${pluriel(nombre)} trouvée${pluriel(nombre)}`}{" "}
+            {nombre === 0 ? t("aucune", { demande: voulu }) : t("trouvees", { n: nombre })}{" "}
             <button type="button" className="lien" onClick={() => setDemande("")}>
-              Effacer la recherche
+              {t("effacer")}
             </button>
           </p>
           {montres.map((chapitre) => {
@@ -61,14 +62,14 @@ export function RechercheEleve() {
                     <li key={s.id} className="trouve">
                       <span className="fiche__ref">{referenceScene(s.reference)}</span>
                       <span className="trouve__titre">
-                        {s.titre ?? <span className="sans-consigne">sans titre</span>}
+                        {s.titre ?? <span className="sans-consigne">{t("sansTitre")}</span>}
                         {s.extrait ? <small className="trouve__extrait">{s.extrait}</small> : null}
                       </span>
                       <span className="trouve__ouvrir" aria-hidden="true">
-                        Ouvrir
+                        {t("ouvrir")}
                         <Icone nom="fleche" />
                       </span>
-                      <Link className="trouve__cible" href={`/travail/scene/${s.id}`} aria-label={`Ouvrir ${referenceScene(s.reference)}${s.titre ? ` — ${s.titre}` : ""}`} />
+                      <Link className="trouve__cible" href={`/travail/scene/${s.id}`} aria-label={s.titre ? t("ouvrirAriaTitre", { ref: referenceScene(s.reference), titre: s.titre }) : t("ouvrirAria", { ref: referenceScene(s.reference) })} />
                     </li>
                   ))}
                 </ul>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode, type RefObject } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { Bulle } from "@/composants/Bulle";
@@ -9,7 +9,7 @@ import type { Apercu as DonneesApercu } from "@/serveur/livre/apercu";
 import type { BlocPlace } from "@/serveur/livre/dans-la-page";
 import { candidats, mesuresDuModele, type PassageOrdonne } from "@/domaine/agencement";
 import { abonnerAuMode, garderLeMode, modeGarde, type ModeApercu } from "./modeApercu";
-import { heureEnMots, jourCourt } from "@/langues/formats";
+import { FUSEAU_PAR_DEFAUT, heureEnMots, jourCourt } from "@/langues/formats";
 
 /**
  * L'aperçu du livre (F11.2) : les pages que le Chromium du serveur a composées, affichées telles
@@ -21,7 +21,7 @@ import { heureEnMots, jourCourt } from "@/langues/formats";
 export type { ModeApercu };
 /** « état du 13 novembre, 17 h 50 » devient « état de 17 h 50 » le jour même : la ligne reste courte (étape 6, « état de 16 h 40 »). */
 const duJour = (etat: string): string => {
-  const aujourdhui = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "Europe/Paris" });
+  const aujourdhui = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: FUSEAU_PAR_DEFAUT });
   return etat.replace(`état du ${aujourdhui}, `, "état de ");
 };
 
@@ -29,7 +29,8 @@ const duJour = (etat: string): string => {
 export function useDateDuPdf(): (pdf: { etat: string; etatDu?: string }) => string {
   const t = useTranslations("livre");
   const langue = useLocale();
-  return (pdf) => (pdf.etatDu ? t("date", { jour: jourCourt(langue, pdf.etatDu), heure: heureEnMots(langue, pdf.etatDu) }) : pdf.etat.replace(/^état du /, ""));
+  const fuseau = useTimeZone();
+  return (pdf) => (pdf.etatDu ? t("date", { jour: jourCourt(langue, pdf.etatDu, fuseau), heure: heureEnMots(langue, pdf.etatDu, fuseau) }) : pdf.etat.replace(/^état du /, ""));
 }
 
 const LARGEUR_MM = 148;
@@ -129,11 +130,12 @@ export function Apercu({
   const t = useTranslations("livre");
   const ta = useTranslations("livre.apercu");
   const langue = useLocale();
+  const fuseau = useTimeZone();
   // « état de 17 h 50 » le jour même, « état du 13 novembre, 17 h 50 » sinon ; un aperçu gardé d'avant les langues n'a que son texte français
   const etatMontre = (a: DonneesApercu): string => {
     if (!a.etatDu) return duJour(a.etat);
-    const heure = heureEnMots(langue, a.etatDu);
-    return jourCourt(langue, a.etatDu) === jourCourt(langue, new Date()) ? ta("etatDe", { heure }) : ta("etatDu", { jour: jourCourt(langue, a.etatDu), heure });
+    const heure = heureEnMots(langue, a.etatDu, fuseau);
+    return jourCourt(langue, a.etatDu, fuseau) === jourCourt(langue, new Date(), fuseau) ? ta("etatDe", { heure }) : ta("etatDu", { jour: jourCourt(langue, a.etatDu, fuseau), heure });
   };
   // Le serveur rend la présentation par défaut ; le navigateur reprend ensuite celle qu'on avait choisie
   const mode = useSyncExternalStore(abonnerAuMode, () => modeGarde(modeParDefaut), () => modeParDefaut);

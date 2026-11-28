@@ -9,6 +9,8 @@ import type { Eleve, ProfilConnu } from "@/domaine/eleves";
 import type { Plage } from "@/domaine/horaires";
 import type { Onglet, Organisation, Recit } from "@/domaine/projets";
 import { libelleAnnee } from "@/domaine/annee";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
+import { langueOuSource, type Langue } from "@/langues/langues";
 
 /**
  * Ce que lit l'adulte. Toutes ces lectures passent par son propre accès : la base ne
@@ -165,16 +167,23 @@ export type Classe = {
   ageDeLaBibliotheque: AgeDesLecteurs;
   /** Le projet qui donne cet âge, nommé dans la fiche « Lire » */
   projetDeLAge: string | null;
+  /** La langue de la classe (F16.1) : écrans des élèves, affiche, étiquettes, mots de passe proposés */
+  langue: Langue;
+  /** Son fuseau (F16.6) : horaires, fermeture de la nuit, dates des élèves */
+  fuseau: string;
+  /** Son année est une année civile (« 2027 ») plutôt que de septembre à août (F16-AC25) */
+  anneeCivile: boolean;
 };
 
 const SELECT_CLASSE =
-  "id, nom, annee_debut, terminee_le, identifiant, horaires_limites, bibliotheque_dans_lire, cree_le, " +
+  "id, nom, annee_debut, terminee_le, identifiant, horaires_limites, bibliotheque_dans_lire, cree_le, langue, fuseau, annee_civile, " +
   "horaires(jours, de, a, rang), " +
   "inscriptions(id, retire_le, eleves(id, prenom, nom, couleur)), " +
   "projets(id, titre, recit, cree_le, age_des_lecteurs)";
 
 type LigneClasse = {
   id: string; nom: string; annee_debut: number; terminee_le: string | null; identifiant: string; horaires_limites: boolean; bibliotheque_dans_lire: boolean;
+  langue: string; fuseau: string; annee_civile: boolean;
   horaires: { jours: number[]; de: string; a: string; rang: number }[];
   inscriptions: { id: string; retire_le: string | null; eleves: { id: string; prenom: string; nom: string | null; couleur: number } | null }[];
   projets: { id: string; titre: string; recit: Recit; cree_le: string; age_des_lecteurs: AgeDesLecteurs }[];
@@ -201,6 +210,9 @@ function classeDepuis(c: LigneClasse): Classe {
     // Comme la base : le projet le plus récent, sinon « 8 à 10 ans »
     ageDeLaBibliotheque: [...(c.projets ?? [])].sort((x, y) => y.cree_le.localeCompare(x.cree_le))[0]?.age_des_lecteurs ?? "8-10",
     projetDeLAge: [...(c.projets ?? [])].sort((x, y) => y.cree_le.localeCompare(x.cree_le))[0]?.titre ?? null,
+    langue: langueOuSource(c.langue),
+    fuseau: c.fuseau || FUSEAU_PAR_DEFAUT,
+    anneeCivile: c.annee_civile === true,
   };
 }
 
@@ -244,7 +256,7 @@ export function profilsConnus(
     for (const eleve of autre.eleves) {
       if (ici.has(eleve.id) || vus.has(eleve.id)) continue;
       vus.add(eleve.id);
-      connus.push({ id: eleve.id, prenom: eleve.prenom, nom: eleve.nom, couleur: eleve.couleur, de: `${autre.nom} · ${libelleAnnee(autre.anneeDebut)}` });
+      connus.push({ id: eleve.id, prenom: eleve.prenom, nom: eleve.nom, couleur: eleve.couleur, de: `${autre.nom} · ${libelleAnnee(autre.anneeDebut, autre.anneeCivile)}` });
     }
   }
   // Retirés, de cette classe d'abord : celui qui a écrit garde son profil
@@ -252,7 +264,7 @@ export function profilsConnus(
     for (const eleve of autre.retires) {
       if (ici.has(eleve.id) || vus.has(eleve.id) || !ontEcrit.has(eleve.id)) continue;
       vus.add(eleve.id);
-      connus.push({ id: eleve.id, prenom: eleve.prenom, nom: eleve.nom, couleur: eleve.couleur, de: `${retireDe(autre.nom)} · ${libelleAnnee(autre.anneeDebut)}` });
+      connus.push({ id: eleve.id, prenom: eleve.prenom, nom: eleve.nom, couleur: eleve.couleur, de: `${retireDe(autre.nom)} · ${libelleAnnee(autre.anneeDebut, autre.anneeCivile)}` });
     }
   }
   return connus;

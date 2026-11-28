@@ -15,6 +15,18 @@ import { LANGUES, type Langue } from "./langues";
  * les pages publiques restent ainsi gardées en cache dans chaque langue, et `<html lang>` dit la bonne.
  */
 
+/** L'en-tête par lequel le proxy dit le chemin vu à la page (F16, lot 3) : une mise en page ne le connaît pas. */
+export const ENTETE_DU_CHEMIN = "X-CHEMIN-VU";
+
+/** Le témoin de la langue de la classe ouverte sur ce poste (F16.1), que le proxy lit pour les pages des élèves. */
+export const TEMOIN_LANGUE_DU_POSTE = "langue-classe";
+
+/**
+ * Les pages d'une classe ouverte : elles suivent la langue de la classe. L'entrée (`/classe`, `/klasse`…) garde
+ * celle de son adresse, et le lien de lecture des familles la sienne.
+ */
+export const PAGE_D_UNE_CLASSE_OUVERTE = /^\/(?:travail|classe\/qui)(?:\/|$)/;
+
 /** Les langues qui ont leur préfixe sur le domaine des langues ; l'anglais y est à la racine. */
 export const LANGUES_PREFIXEES: readonly Langue[] = ["de", "es", "it"];
 

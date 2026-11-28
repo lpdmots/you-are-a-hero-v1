@@ -5,8 +5,9 @@ import { Icone } from "@/composants/Icone";
 import type { Mouvement } from "@/domaine/etoiles";
 import admin from "../../admin.module.css";
 import styles from "./etoiles.module.css";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
 
-const format = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("fr-FR", { ...o, timeZone: "Europe/Paris" });
+const format = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("fr-FR", { ...o, timeZone: FUSEAU_PAR_DEFAUT });
 const jourEtHeure = format({ day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const jourSeul = format({ day: "numeric", month: "short", year: "numeric" });
 const heure = format({ hour: "2-digit", minute: "2-digit" });

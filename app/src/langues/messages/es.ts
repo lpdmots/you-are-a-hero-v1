@@ -20,6 +20,9 @@ import { preparation } from "./es/preparation";
 import { suivi } from "./es/suivi";
 import { fiches } from "./es/fiches";
 import { classes } from "./es/classes";
+import { eleves } from "./es/eleves";
+import { eleveScene } from "./es/eleveScene";
+import { affiche } from "./es/affiche";
 
 /**
  * Les textes de l'outil en espagnol d'Espagne (F16.3), traduits par Claude d'après `fr.ts` : l'adulte et
@@ -79,6 +82,7 @@ export const es: Catalogue = {
     scene_hors_du_chapitre: "Esta escena ya no está en el capítulo.",
     scene_inexistante: "Esta escena no existe.",
     scene_disparue: "Esta escena ya no existe.",
+    fuseau_inconnu: "Esta zona horaria no se reconoce.",
     version_disparue: "Esta versión ya no existe.",
     projet_personnel_vos_scenes: "En un proyecto personal, todas las escenas son tuyas.",
     projet_personnel_deux_etats: "En un proyecto personal, una escena está «En curso» o «Lista».",
@@ -135,4 +139,7 @@ export const es: Catalogue = {
   suivi,
   fiches,
   classes,
+  eleves,
+  eleveScene,
+  affiche,
 };

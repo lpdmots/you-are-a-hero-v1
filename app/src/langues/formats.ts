@@ -2,13 +2,15 @@ import { BALISES, type Langue } from "./langues";
 
 /**
  * Dates, nombres, pluriels et listes dans chaque langue, par `Intl` (F16.3) : la forme du pays, sans rien
- * écrire à la main. Le fuseau reste celui de Paris tant que le lot de la classe (F16.6) ne le prend pas de la
- * classe ou du compte ; chaque fonction le reçoit déjà.
+ * écrire à la main. Le fuseau est celui de qui lit (F16.6), la classe pour un élève, le compte pour l'adulte, que
+ * chaque appel passe ; l'heure du site, seule écrite ici, vaut pour les pages publiques et l'administration, et
+ * quand personne ne dit la sienne.
  */
 export const FUSEAU_PAR_DEFAUT = "Europe/Paris";
 
-// Un jour sans heure (« 2026-10-06 ») se lit à midi : aucun fuseau ne le fait changer de date
-const instant = (date: string | Date): Date => (date instanceof Date ? date : new Date(/^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T12:00:00Z` : date));
+// Un jour sans heure (« 2026-10-06 ») n'a pas de fuseau : il se lit à midi UTC, en UTC, et ne change jamais de date
+const sansHeure = (date: string | Date): boolean => typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date);
+const instant = (date: string | Date): Date => (date instanceof Date ? date : new Date(sansHeure(date) ? `${date}T12:00:00Z` : date));
 
 const formats = new Map<string, Intl.DateTimeFormat>();
 function formatDeDate(langue: Langue, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
@@ -23,14 +25,16 @@ function formatDeDate(langue: Langue, options: Intl.DateTimeFormatOptions): Intl
 
 /** Une date dans la langue, avec les options d'`Intl.DateTimeFormat` ; le fuseau de Paris si aucun n'est dit. */
 export function formaterDate(langue: Langue, date: string | Date, options: Intl.DateTimeFormatOptions, fuseau = FUSEAU_PAR_DEFAUT): string {
-  return formatDeDate(langue, { timeZone: fuseau, ...options }).format(instant(date));
+  return formatDeDate(langue, { timeZone: sansHeure(date) ? "UTC" : fuseau, ...options }).format(instant(date));
 }
 
 /** « mardi 6 octobre », « jeudi 1er octobre » ; « Tuesday 6 October », « Dienstag, 6. Oktober »… */
 export function jourEnMots(langue: Langue, date: string | Date, fuseau = FUSEAU_PAR_DEFAUT): string {
   const texte = formaterDate(langue, date, { weekday: "long", day: "numeric", month: "long" }, fuseau);
   // Le premier du mois s'écrit « 1er » en français
-  return langue === "fr" ? texte.replace(/ 1 /, " 1er ") : texte;
+  if (langue === "fr") return texte.replace(/ 1 /, " 1er ");
+  // « el viernes 27 de noviembre » : sans la virgule d'Intl, fautive après l'article
+  return langue === "es" ? texte.replace(", ", " ") : texte;
 }
 
 /** « 29 septembre », « 1er octobre » : le jour sans son nom. */

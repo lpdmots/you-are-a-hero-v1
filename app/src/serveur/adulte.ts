@@ -3,6 +3,7 @@ import { cache } from "react";
 import { redirect } from "next/navigation";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { lireReglagesIa, type ReglagesIa } from "@/domaine/aides-ia";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
 import { langueOuSource, type Langue } from "@/langues/langues";
 import { estPapier, type Papier } from "@/domaine/papier";
 import { clientAdulte, clientService } from "./supabase";
@@ -23,6 +24,8 @@ export type Enseignant = {
   langue: Langue;
   /** Son papier (F16-AC17) ; null tant qu'il ne l'a pas choisi, le navigateur le propose alors */
   papier: Papier | null;
+  /** Son fuseau (F16.6), pris de son navigateur : ses quotas du jour et du mois, ses dates */
+  fuseau: string;
   supabase: SupabaseClient;
 };
 
@@ -34,7 +37,7 @@ export const enseignantCourant = cache(async (): Promise<Enseignant | null> => {
   if (error || !claims?.sub || claims.role !== "authenticated" || claims.is_anonymous) return null;
   const { data: ligne } = await supabase
     .from("enseignants")
-    .select("id, nom_affiche, dernier_projet_id, aides_masquees, reglages_ia, etoiles, createur, vu_le, langue, papier")
+    .select("id, nom_affiche, dernier_projet_id, aides_masquees, reglages_ia, etoiles, createur, vu_le, langue, papier, fuseau")
     .eq("id", claims.sub)
     .maybeSingle();
   if (!ligne) return null;
@@ -53,6 +56,7 @@ export const enseignantCourant = cache(async (): Promise<Enseignant | null> => {
     createur: ligne.createur === true,
     langue: langueOuSource(ligne.langue),
     papier: estPapier(ligne.papier) ? ligne.papier : null,
+    fuseau: typeof ligne.fuseau === "string" && ligne.fuseau ? ligne.fuseau : FUSEAU_PAR_DEFAUT,
     supabase,
   };
 });
@@ -73,9 +77,18 @@ export async function aUtiliseUneAide(enseignant: Enseignant): Promise<boolean> 
   return !!error || !!data?.length;
 }
 
-/** Nom que lisent les élèves (F01-AC13). */
-export const nomPourLesEleves = (nomAffiche: string | null | undefined): string =>
-  nomAffiche?.trim() || "ton enseignant(e)";
+/** Ce que lisent les élèves quand l'adulte n'a pas écrit de nom, dans la langue de la classe (F16.6). */
+const ENSEIGNANT_SANS_NOM: Record<Langue, string> = {
+  fr: "ton enseignant(e)",
+  en: "your teacher",
+  de: "deine Lehrkraft",
+  es: "tu docente",
+  it: "il tuo insegnante",
+};
+
+/** Nom que lisent les élèves (F01-AC13), dans la langue de leur classe. */
+export const nomPourLesEleves = (nomAffiche: string | null | undefined, langue: Langue = "fr"): string =>
+  nomAffiche?.trim() || ENSEIGNANT_SANS_NOM[langue];
 
 /**
  * La session vient-elle du lien « Mot de passe oublié » ? Le mot de passe ne se choisit

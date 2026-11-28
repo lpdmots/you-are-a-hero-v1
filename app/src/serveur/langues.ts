@@ -1,6 +1,6 @@
 import "server-only";
 import type { Metadata } from "next";
-import { adresseDansLaLangue, estHoteDesLangues, languesOuvertes, siteDesLangues, soeursDeLaPage, type Sites } from "@/langues/adresses";
+import { adresseDansLaLangue, cheminDansLaLangue, estHoteDesLangues, languesOuvertes, siteDesLangues, soeursDeLaPage, type Sites } from "@/langues/adresses";
 import { langueOuSource, type Langue } from "@/langues/langues";
 import { adresseDuSite } from "./env";
 
@@ -34,4 +34,18 @@ export async function avecSesSoeurs(metadata: Metadata, params: Promise<{ langue
 export function siteDeLaRequete(hote: string | null): string {
   if (languesOuvertes() && estHoteDesLangues(hote)) return lesDeuxSites().langues;
   return adresseDuSite(hote);
+}
+
+/**
+ * L'adresse que tapent les élèves (F16-AC04), dans la langue de leur classe : `onceuponaclassroom.com/de/klasse`
+ * pour une classe allemande, `iletaituneclasse.com/classe` pour une française ; sans `https://`, telle qu'elle
+ * s'imprime sur l'affiche. Tant que les langues ne sont pas ouvertes, l'adresse française, seule servie.
+ */
+export function adresseDeLaClasse(langue: Langue, hote: string | null): string {
+  // En local, le domaine des langues se tire du port du serveur, quel que soit le nom d'hôte demandé
+  const port = /:(\d+)$/.exec(hote ?? "")?.[1];
+  const fr = adresseDuSite(estHoteDesLangues(hote) ? `localhost${port ? `:${port}` : ""}` : hote);
+  const langues = process.env.ADRESSE_SITE_LANGUES?.replace(/\/$/, "") ?? siteDesLangues(fr);
+  const complete = langue === "fr" || !languesOuvertes() ? `${fr}/classe` : `${langues}${cheminDansLaLangue(langue, "/classe")}`;
+  return complete.replace(/^https?:\/\//, "");
 }

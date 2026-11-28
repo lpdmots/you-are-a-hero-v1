@@ -1,10 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useMemo, useState } from "react";
+import { createTranslator, useTranslations } from "next-intl";
 import { Gommette } from "@/composants/Gommette";
 import { Icone } from "@/composants/Icone";
+import { PageImprimee, styleDuPapier, usePapier } from "@/composants/Papier";
 import { chiffresEspaces } from "@/domaine/acces";
-import { pluriel } from "@/domaine/texte";
+import { cursiveDeLaClasse } from "@/domaine/fuseaux";
+import type { Papier } from "@/domaine/papier";
+import type { Langue } from "@/langues/langues";
+import { souder } from "@/langues/souder";
+import type { Catalogue } from "@/langues/messages/fr";
+import { styleDeLaCursive } from "@/polices/cursives";
 import styles from "./imprimer.module.css";
 
 type EleveImprime = { id: string; prenom: string; nom: string | null; couleur: number; affiche: string; code: string };
@@ -13,18 +20,41 @@ type Quoi = "etiquettes" | "affiche";
 const decouper = <T,>(liste: T[], taille: number): T[][] =>
   Array.from({ length: Math.max(1, Math.ceil(liste.length / taille)) }, (_, i) => liste.slice(i * taille, (i + 1) * taille));
 
+/** Une adresse trop longue pour sa ligne se coupe avant une barre, jamais au milieu d'un mot que l'élève tape. */
+const AdresseACouper = ({ adresse }: { adresse: string }) =>
+  adresse.split("/").map((morceau, i) => (
+    <Fragment key={i}>
+      {i ? <wbr /> : null}
+      {i ? `/${morceau}` : morceau}
+    </Fragment>
+  ));
+
 /** Ce qu'on voit est ce qui s'imprime : des étiquettes à découper, ou l'affiche. */
 export function Imprimer({
-  classe, adresse, enseignant, pourLesEleves, eleves, departQuoi, departQui,
+  classe, adresse, enseignant, pourLesEleves, feuilles: textesDesFeuilles, langueDeLaClasse, fuseauDeLaClasse, papier: papierDuCompte, eleves, departQuoi, departQui,
 }: {
   classe: { nom: string; identifiant: string; motDePasse: string };
   adresse: string;
   enseignant: string | null;
   pourLesEleves: string;
+  /** Les textes imprimés, dans la langue de la classe : la page les lit dans le catalogue de cette langue */
+  feuilles: Catalogue["affiche"]["feuilles"];
+  langueDeLaClasse: Langue;
+  /** Avec la langue, il dit le pays de la classe, donc sa cursive (F16-AC16) */
+  fuseauDeLaClasse: string;
+  /** Le papier du compte (F16-AC17) ; null, celui du navigateur */
+  papier: Papier | null;
   eleves: EleveImprime[];
   departQuoi: Quoi;
   departQui: string;
 }) {
+  const t = useTranslations("affiche.page");
+  const tf = useMemo(
+    () => createTranslator({ locale: langueDeLaClasse, messages: { affiche: { feuilles: textesDesFeuilles } }, namespace: "affiche.feuilles" }),
+    [langueDeLaClasse, textesDesFeuilles],
+  );
+  const papier = usePapier(papierDuCompte);
+  const feuilleDuPays = { ...styleDuPapier(papier), ...styleDeLaCursive(cursiveDeLaClasse(langueDeLaClasse, fuseauDeLaClasse)) };
   const [quoi, setQuoi] = useState<Quoi>(departQuoi);
   const [qui, setQui] = useState(departQui);
   const [maison, setMaison] = useState(false);
@@ -38,21 +68,21 @@ export function Imprimer({
   return (
     <div className={styles.imprimer}>
       <div className={`${styles.reglages} hors-impression`}>
-        <div className="bascule" role="group" aria-label="Ce qu’on imprime">
+        <div className="bascule" role="group" aria-label={t("ceQuOnImprime")}>
           <button type="button" aria-pressed={quoi === "etiquettes"} onClick={() => setQuoi("etiquettes")}>
-            Étiquettes des élèves
+            {t("etiquettes")}
           </button>
           <button type="button" aria-pressed={quoi === "affiche"} onClick={() => setQuoi("affiche")}>
-            Affiche de la classe
+            {t("affiche")}
           </button>
         </div>
         {quoi === "etiquettes" ? (
           <>
             <label className={`champ ${styles.champ}`}>
-              <span>Élèves</span>
+              <span>{t("eleves")}</span>
               <span className="champ__select">
                 <select value={qui} onChange={(e) => setQui(e.target.value)}>
-                  <option value="">Toute la classe</option>
+                  <option value="">{t("touteLaClasse")}</option>
                   {eleves.map((e) => (
                     <option key={e.id} value={e.id}>
                       {e.prenom}
@@ -66,63 +96,55 @@ export function Imprimer({
             <label className={styles.option}>
               <input type="checkbox" className="case" checked={maison} onChange={(e) => setMaison(e.target.checked)} />
               <span>
-                <b>Avec l’identifiant et le mot de passe de la classe</b>
-                <span>Pour travailler à la maison. Si le mot de passe change, ces étiquettes sont à réimprimer.</span>
+                <b>{t("maison")}</b>
+                <span>{t("maisonAide")}</span>
               </span>
             </label>
             <p className={styles.compte}>
-              {n ? (
-                <>
-                  <b>
-                    {n} étiquette{pluriel(n)}
-                  </b>{" "}
-                  sur {nf} feuille{pluriel(nf)}
-                </>
-              ) : (
-                "Aucun élève inscrit : rien à imprimer."
-              )}
+              {n ? t.rich("compteEtiquettes", { n, nf, b: (m) => <b>{m}</b> }) : t("aucunEleve")}
             </p>
             <button type="button" className={`btn btn--primaire btn--grand ${styles.bouton}`} disabled={!n} onClick={() => window.print()}>
               <Icone nom="imprimer" />
-              Imprimer{n ? ` ${nf} feuille${pluriel(nf)}` : ""}
+              {n ? t("imprimerFeuilles", { nf }) : t("imprimer")}
             </button>
-            <p className={styles.aide}>À découper : chaque élève garde la sienne.</p>
+            <p className={styles.aide}>{t("aDecouper")}</p>
           </>
         ) : (
           <>
             <p className={styles.compte}>
-              <b>1 feuille</b>, à afficher près des ordinateurs.
+              {t.rich("uneFeuille", { b: (m) => <b>{m}</b> })}
             </p>
             <button type="button" className={`btn btn--primaire btn--grand ${styles.bouton}`} onClick={() => window.print()}>
               <Icone nom="imprimer" />
-              Imprimer l’affiche
+              {t("imprimerAffiche")}
             </button>
-            <p className={styles.aide}>Elle porte le mot de passe de la classe, pas les codes des élèves.</p>
+            <p className={styles.aide}>{t("afficheAide")}</p>
           </>
         )}
       </div>
 
-      <div className={styles.apercu}>
+      <PageImprimee papier={papier} />
+      <div className={styles.apercu} style={feuilleDuPays} lang={langueDeLaClasse}>
         {quoi === "etiquettes" ? (
           n ? (
             feuilles.map((feuille, i) => (
               <div key={i} className={styles.cadre}>
-                <div className={`feuille ${styles.planche} ${maison ? styles.plancheMaison : ""}`} role="img" aria-label={`Feuille d’étiquettes ${i + 1} sur ${nf}`}>
+                <div className={`feuille ${styles.planche} ${maison ? styles.plancheMaison : ""}`} role="img" aria-label={t("feuilleEtiquettes", { i: i + 1, nf })}>
                   {feuille.map((e) => (
                     <div key={e.id} className={styles.etiquette}>
                       <Gommette prenom={e.prenom} couleur={e.couleur} />
                       <span className={`${styles.prenom} ${e.affiche.length > 7 ? styles.prenomLong : ""}`}>{e.affiche}</span>
                       <span className={styles.code}>
-                        <span>Ton code</span>
+                        <span>{tf("tonCode")}</span>
                         {chiffresEspaces(e.code)}
                       </span>
                       {maison ? (
                         <span className={styles.classe}>
                           {adresse}
                           <br />
-                          Identifiant : <b>{classe.identifiant}</b>
+                          {tf.rich("identifiant", { identifiant: classe.identifiant, b: (m) => <b>{m}</b> })}
                           <br />
-                          Mot de passe : <b>{classe.motDePasse}</b>
+                          {tf.rich("motDePasse", { motDePasse: classe.motDePasse, b: (m) => <b>{m}</b> })}
                         </span>
                       ) : null}
                     </div>
@@ -130,7 +152,7 @@ export function Imprimer({
                 </div>
                 {nf > 1 ? (
                   <p className={`${styles.aide} hors-impression`}>
-                    Feuille {i + 1} sur {nf}
+                    {t("feuilleNumero", { i: i + 1, nf })}
                   </p>
                 ) : null}
               </div>
@@ -138,31 +160,31 @@ export function Imprimer({
           ) : null
         ) : (
           <div className={styles.cadre}>
-            <div className={`feuille ${styles.affiche}`} role="img" aria-label="Aperçu de l’affiche de la classe">
+            <div className={`feuille ${styles.affiche}`} role="img" aria-label={t("apercuAffiche")}>
               <p className={styles.afficheClasse}>
                 {classe.nom}
                 {enseignant ? ` · ${enseignant}` : ""}
               </p>
-              <h2>Pour ouvrir la classe</h2>
+              <h2>{tf("titre")}</h2>
               <ol>
                 <li>
-                  <b>Ouvre cette adresse</b>
-                  <span className={styles.valeur}>{adresse}</span>
+                  <b>{tf("adresse")}</b>
+                  <span className={styles.valeur}><AdresseACouper adresse={adresse} /></span>
                 </li>
                 <li>
-                  <b>Écris l’identifiant de la classe</b>
+                  <b>{tf("ecrisIdentifiant")}</b>
                   <span className={styles.valeur}>{classe.identifiant}</span>
                 </li>
                 <li>
-                  <b>Écris le mot de passe de la classe</b>
+                  <b>{tf("ecrisMotDePasse")}</b>
                   <span className={styles.valeur}>{classe.motDePasse}</span>
                 </li>
                 <li>
-                  <b>Clique sur ton prénom, puis tape ton code</b>
-                  <span>Ton code est sur ton étiquette.</span>
+                  <b>{tf("prenomEtCode")}</b>
+                  <span>{tf("codeSurEtiquette")}</span>
                 </li>
               </ol>
-              <p className={styles.affichePied}>Un souci ? Demande à {pourLesEleves}.</p>
+              <p className={styles.affichePied}>{souder(langueDeLaClasse, tf("souci", { enseignant: pourLesEleves }))}</p>
             </div>
           </div>
         )}

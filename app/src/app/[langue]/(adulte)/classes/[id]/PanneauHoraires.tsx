@@ -76,7 +76,7 @@ export function PanneauHoraires({ classe, allumer = false, onFermer }: { classe:
   return (
     <Panneau
       titre={t("titre")}
-      sous={`${classe.nom} · ${libelleAnnee(classe.anneeDebut)}`}
+      sous={`${classe.nom} · ${libelleAnnee(classe.anneeDebut, classe.anneeCivile)}`}
       onFermer={onFermer}
       pied={<PiedFermer enregistre={enregistre} enCours={enCours} onFermer={onFermer} />}
     >

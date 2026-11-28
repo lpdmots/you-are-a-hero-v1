@@ -5,10 +5,11 @@ import { randomInt, randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { revaliderPartout } from "@/langues/revalider";
-import { autreIdentifiant, codePropose, codeValide, formerIdentifiant, identifiantValide, motDePassePropose } from "@/domaine/acces";
+import { autreIdentifiant, codePropose, codeValide, formerIdentifiant, identifiantValide, motDePasseDeLaListe, motDePassePropose } from "@/domaine/acces";
+import { anneeCivileDuFuseau, fuseauValide } from "@/domaine/fuseaux";
+import { estLangue, type Langue } from "@/langues/langues";
 import { memePrenom, prenomEnDouble, type Personne } from "@/domaine/eleves";
 import { plageValide, type Plage } from "@/domaine/horaires";
-import { MOTS } from "@/domaine/mots";
 import { exigerEnseignant, type Enseignant } from "@/serveur/adulte";
 import { chiffrer, dechiffrer } from "@/serveur/chiffrement";
 import { classeDe } from "@/serveur/lectures";
@@ -38,28 +39,35 @@ const rafraichir = () => revalidatePath("/", "layout");
 // Les refus, dans la langue de la page
 const refus = () => getTranslations("classes.erreurs");
 type Refus = Awaited<ReturnType<typeof refus>>;
-const dejaPris = (t: Refus, identifiant: string) =>
-  echec(t("dejaPris", { identifiant, autre: autreIdentifiant(identifiant, tirer) }), "identifiant");
+const dejaPris = (t: Refus, identifiant: string, langue: Langue) =>
+  echec(t("dejaPris", { identifiant, autre: autreIdentifiant(identifiant, tirer, langue) }), "identifiant");
 
 /**
  * Une classe, c'est un nom et une année. Son identifiant est celui que l'enseignant a
  * gardé ou écrit (F06-AC85) : unique entre tous les enseignants, la base le dit. Son
- * mot de passe est proposé.
+ * mot de passe est proposé, en mots de sa langue (F16-AC26). Sa langue est proposée dans celle de
+ * l'adulte, son fuseau d'après son navigateur (F16-AC23, AC24) ; son année est civile là où le fuseau
+ * le veut (F16-AC25). Sans eux, la langue de l'adulte et l'heure de son compte.
  */
-export async function creerClasse(nom: string, anneeDebut: number, identifiant: string): Promise<Fait<{ id: string }>> {
+export async function creerClasse(
+  nom: string, anneeDebut: number, identifiant: string, langue?: string, fuseau?: string,
+): Promise<Fait<{ id: string }>> {
   const [enseignant, t] = await Promise.all([exigerEnseignant(), refus()]);
   const nomPropre = propre(nom).slice(0, 60);
   if (!nomPropre) return echec(t("nomManquant"));
   if (!Number.isInteger(anneeDebut) || anneeDebut < 2000 || anneeDebut > 2100) return echec(t("annee"));
   const choisi = formerIdentifiant(String(identifiant ?? ""));
   if (!identifiantValide(choisi)) return echec(t("identifiantMalForme"), "identifiant");
+  const laLangue: Langue = estLangue(langue) ? langue : enseignant.langue;
+  const leFuseau = fuseauValide(fuseau) ? fuseau : enseignant.fuseau;
 
   const id = randomUUID();
   const { error } = await enseignant.supabase.rpc("creer_classe", {
     p_id: id, p_nom: nomPropre, p_annee_debut: anneeDebut, p_identifiant: choisi,
-    p_mot_de_passe_chiffre: chiffrer(motDePassePropose(tirer), { sorte: "classe", id }),
+    p_mot_de_passe_chiffre: chiffrer(motDePassePropose(tirer, laLangue), { sorte: "classe", id }),
+    p_langue: laLangue, p_fuseau: leFuseau, p_annee_civile: anneeCivileDuFuseau(leFuseau),
   });
-  if (error) return error.code === "23505" ? dejaPris(t, choisi) : echec(t("pasCreee"));
+  if (error) return error.code === "23505" ? dejaPris(t, choisi, laLangue) : echec(t("pasCreee"));
   rafraichir();
   return { ok: true, id };
 }
@@ -85,9 +93,23 @@ export async function renommerClasse(classeId: string, nom: string, identifiant?
   }
   if (!identifiantValide(choisi)) return echec(t("identifiantMalForme"), "identifiant");
   const { error } = await enseignant.supabase.from("classes").update({ nom: nomPropre, identifiant: choisi }).eq("id", classeId);
-  if (error) return error.code === "23505" ? dejaPris(t, choisi) : echec(t("nomEtIdentifiant"));
+  if (error) return error.code === "23505" ? dejaPris(t, choisi, classe.langue) : echec(t("nomEtIdentifiant"));
   rafraichir();
   return { ok: true, identifiant: choisi };
+}
+
+/**
+ * La langue et le fuseau d'une classe en cours (F16.6) : ses écrans d'élèves passent à la nouvelle langue à la
+ * page suivante, ses horaires et sa fermeture de la nuit suivent le nouveau fuseau. Son année ne change pas.
+ */
+export async function reglerLangueEtFuseau(classeId: string, langue: string, fuseau: string): Promise<Fait> {
+  const [enseignant, t] = await Promise.all([exigerEnseignant(), refus()]);
+  if (!estLangue(langue) || !fuseauValide(fuseau)) return echec(t("langueEtFuseau"));
+  if (!(await classeEnCours(enseignant, classeId))) return echec(t("neSeModifiePlus"));
+  const { error } = await enseignant.supabase.from("classes").update({ langue, fuseau }).eq("id", classeId);
+  if (error) return echec(t("langueEtFuseau"));
+  rafraichir();
+  return { ok: true };
 }
 
 /** Une classe sans élève ni projet se supprime ; les autres se terminent (F01.1). */
@@ -155,10 +177,11 @@ export async function voirMotDePasse(classeId: string): Promise<Fait<{ motDePass
   return { ok: true, motDePasse: dechiffrer(data.mot_de_passe_chiffre, { sorte: "classe", id: classeId }) };
 }
 
-/** Un nouveau mot de passe, proposé avant d'être confirmé. */
-export async function proposerMotDePasse(): Promise<string> {
-  await exigerEnseignant();
-  return motDePassePropose(tirer);
+/** Un nouveau mot de passe, proposé avant d'être confirmé, en mots de la langue de la classe (F16-AC26). */
+export async function proposerMotDePasse(classeId?: string): Promise<string> {
+  const enseignant = await exigerEnseignant();
+  const classe = classeId && UUID.test(classeId) ? await classeDe(enseignant, classeId) : null;
+  return motDePassePropose(tirer, classe?.langue ?? enseignant.langue);
 }
 
 /**
@@ -167,12 +190,10 @@ export async function proposerMotDePasse(): Promise<string> {
  */
 export async function changerMotDePasse(classeId: string, nouveau: string): Promise<Fait> {
   const [enseignant, t] = await Promise.all([exigerEnseignant(), refus()]);
-  const morceaux = nouveau.split(" ");
-  const forme =
-    morceaux.length === 3 && morceaux[0] !== morceaux[1] &&
-    (MOTS as readonly string[]).includes(morceaux[0]) && (MOTS as readonly string[]).includes(morceaux[1]) && /^[1-9][0-9]$/.test(morceaux[2]);
-  if (!forme) return echec(t("motDePasseForme"));
-  if (!(await classeEnCours(enseignant, classeId))) return echec(t("neSeModifiePlus"));
+  const classe = await classeEnCours(enseignant, classeId);
+  if (!classe) return echec(t("neSeModifiePlus"));
+  // Le mot de passe se vérifie contre la liste de sa classe (F16.6)
+  if (!motDePasseDeLaListe(nouveau, classe.langue)) return echec(t("motDePasseForme"));
   const { data, error } = await enseignant.supabase
     .from("classes_secrets")
     .update({ mot_de_passe_chiffre: chiffrer(nouveau, { sorte: "classe", id: classeId }) })

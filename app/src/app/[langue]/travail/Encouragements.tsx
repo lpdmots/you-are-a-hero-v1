@@ -1,6 +1,7 @@
+import { useLocale, useTranslations } from "next-intl";
 import { Classement, TamponEncouragement, type ColonneDeClassement } from "@/composants/Encouragements";
 import { nomPourEleves, type Eleve } from "@/domaine/eleves";
-import { CATEGORIES, NOM_CATEGORIE, sansTotal, type Categorie } from "@/domaine/encouragements";
+import { CATEGORIES, sansTotal, type Categorie } from "@/domaine/encouragements";
 import type { MesEncouragements } from "@/serveur/encouragements";
 import styles from "./travail.module.css";
 
@@ -18,17 +19,20 @@ export function Encouragements({
   eleves: Eleve[];
   moi: Eleve;
 }) {
+  const t = useTranslations("eleves.encouragements");
+  const tm = useTranslations("metier");
+  const langue = useLocale();
   const eleve = new Map(eleves.map((e) => [e.id, e]));
   const blocs = histoires.flatMap((h) => {
     const miens = sansTotal();
-    for (const t of h.recu.tampons) miens[t.categorie] += 1;
+    for (const recu of h.recu.tampons) miens[recu.categorie] += 1;
     const colonnes: ColonneDeClassement[] = h.recu.classement
       ? CATEGORIES.map((c) => {
           const marches = (h.recu.classement?.[c] ?? []).map((m) => ({
             total: m.total,
             noms: m.eleves
               .flatMap((id) => (eleve.has(id) ? [eleve.get(id)!] : []))
-              .sort((a, b) => a.prenom.localeCompare(b.prenom, "fr"))
+              .sort((a, b) => a.prenom.localeCompare(b.prenom, langue))
               .map((e) => ({ nom: nomPourEleves(e, eleves), moi: e.id === moi.id })),
           }));
           return { categorie: c, marches, monTotal: miens[c] || null };
@@ -42,24 +46,24 @@ export function Encouragements({
   const plusieurs = histoires.length > 1;
   return (
     <section className={styles.encouragements} aria-labelledby="t-encouragements">
-      <h2 id="t-encouragements">{blocs.some((b) => b.aDesTampons) ? "Tes encouragements" : "Les encouragements de la classe"}</h2>
+      <h2 id="t-encouragements">{blocs.some((b) => b.aDesTampons) ? t("tiens") : t("classe")}</h2>
       {blocs.map((b) => (
         <div key={b.id} className={styles.encouragementsBloc}>
           {plusieurs ? <p className={styles.encouragementsHistoire}>{b.titre}</p> : null}
           {/* Classement montré : ses totaux sont dans l'en-tête de chaque colonne, pas répétés au-dessus */}
           {b.aDesTampons && !b.aUnClassement ? (
-            <ul className={styles.totaux} aria-label="Tes totaux">
+            <ul className={styles.totaux} aria-label={t("totaux")}>
               {CATEGORIES.filter((c) => b.miens[c]).map((c: Categorie) => (
                 <li key={c}>
                   <TamponEncouragement categorie={c} />
-                  {NOM_CATEGORIE[c]} <b className="chiffres">{b.miens[c]}</b>
+                  {tm(`categories.${c}`)} <b className="chiffres">{b.miens[c]}</b>
                 </li>
               ))}
             </ul>
           ) : null}
           {b.aUnClassement ? (
             <div className={styles.classement}>
-              <p>Ceux qui en ont le plus, dans la classe</p>
+              <p>{t("classement")}</p>
               <Classement colonnes={b.colonnes} />
             </div>
           ) : null}

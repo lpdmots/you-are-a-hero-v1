@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { Messages } from "@/composants/Messages";
 import { VeillePoste } from "@/composants/VeillePoste";
 import { livreDuPoste } from "@/serveur/livres-eleve";
@@ -10,7 +11,7 @@ type Props = { params: Promise<{ projet: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lu = await livreDuPoste(await contexteEleve(), (await params).projet);
-  return { title: lu?.version.titre ?? "Lire" };
+  return { title: lu?.version.titre ?? (await getTranslations("eleves.lecteur"))("titre") };
 }
 
 /**

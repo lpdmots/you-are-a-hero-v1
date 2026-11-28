@@ -20,6 +20,9 @@ import { preparation } from "./it/preparation";
 import { suivi } from "./it/suivi";
 import { fiches } from "./it/fiches";
 import { classes } from "./it/classes";
+import { eleves } from "./it/eleves";
+import { eleveScene } from "./it/eleveScene";
+import { affiche } from "./it/affiche";
 
 /** Les textes de l'outil en italien (F16.3), traduits par Claude d'après `fr.ts` : l'adulte et l'élève tutoyés. */
 export const it: Catalogue = {
@@ -31,7 +34,7 @@ export const it: Catalogue = {
   },
   introuvable: {
     titre: "Questa pagina non esiste",
-    aide: "Forse l’indirizzo è cambiato, oppure ciò che cerchi non è tuo.",
+    aide: "Forse l’indirizzo è cambiato, oppure questa pagina non è per te.",
     retour: "Torna alla pagina iniziale",
   },
   incident: {
@@ -76,6 +79,7 @@ export const it: Catalogue = {
     scene_hors_du_chapitre: "Questa scena non è più nel capitolo.",
     scene_inexistante: "Questa scena non esiste.",
     scene_disparue: "Questa scena non esiste più.",
+    fuseau_inconnu: "Questo fuso orario non è riconosciuto.",
     version_disparue: "Questa versione non esiste più.",
     projet_personnel_vos_scenes: "In un progetto personale, tutte le scene sono tue.",
     projet_personnel_deux_etats: "In un progetto personale, una scena è «In corso» o «Pronta».",
@@ -132,4 +136,7 @@ export const it: Catalogue = {
   suivi,
   fiches,
   classes,
+  eleves,
+  eleveScene,
+  affiche,
 };

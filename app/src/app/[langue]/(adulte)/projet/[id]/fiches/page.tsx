@@ -45,6 +45,7 @@ export default async function Page({ params, searchParams }: Props) {
       <ColonneDuProjet enseignant={enseignant} projet={projet} actif="suivi" />
       <Fiches
         projet={{ id: projet.id, titre: projet.titre }}
+        papier={enseignant.papier}
         plan={plan}
         eleves={eleves}
         contenus={contenus}

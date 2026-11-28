@@ -1,0 +1,38 @@
+import type { Catalogue } from "../fr";
+
+export const affiche: Catalogue["affiche"] = {
+  page: {
+    titre: "Print",
+    retour: "Back to {nom}",
+    ceQuOnImprime: "What to print",
+    etiquettes: "Pupils’ labels",
+    affiche: "Class poster",
+    eleves: "Pupils",
+    touteLaClasse: "Whole class",
+    maison: "With the class username and password",
+    maisonAide: "For working at home. If the password changes, these labels need reprinting.",
+    compteEtiquettes: "<b>{n, plural, one {# label} other {# labels}}</b> on {nf, plural, one {# sheet} other {# sheets}}",
+    aucunEleve: "No pupils registered: nothing to print.",
+    imprimer: "Print",
+    imprimerFeuilles: "Print {nf, plural, one {# sheet} other {# sheets}}",
+    aDecouper: "Cut them out: each pupil keeps their own.",
+    uneFeuille: "<b>1 sheet</b>, to put up near the computers.",
+    imprimerAffiche: "Print the poster",
+    afficheAide: "It shows the class password, not the pupils’ codes.",
+    feuilleEtiquettes: "Sheet of labels {i} of {nf}",
+    feuilleNumero: "Sheet {i} of {nf}",
+    apercuAffiche: "Preview of the class poster",
+  },
+  feuilles: {
+    tonCode: "Your code",
+    identifiant: "Username: <b>{identifiant}</b>",
+    motDePasse: "Password: <b>{motDePasse}</b>",
+    titre: "To open the class",
+    adresse: "Go to this address",
+    ecrisIdentifiant: "Type the class username",
+    ecrisMotDePasse: "Type the class password",
+    prenomEtCode: "Click on your name, then type your code",
+    codeSurEtiquette: "Your code is on your label.",
+    souci: "Need help? Ask {enseignant}.",
+  },
+};

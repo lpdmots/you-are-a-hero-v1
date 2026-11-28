@@ -5,6 +5,7 @@ import { envoyer } from "./courriel";
 import { adresseDuSite } from "./env";
 import { offreActuelle } from "./offre";
 import { clientService } from "./supabase";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
 
 /**
  * Les pages d'administration du porteur (F14, F14-AC22 à AC25). Tout commence par
@@ -25,11 +26,11 @@ export type CompteAdministre = {
 
 /** Le premier instant du mois, heure de Paris. */
 function debutDuMois(maintenant = new Date()): string {
-  const paris = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris", year: "numeric", month: "2-digit" }).format(maintenant);
+  const paris = new Intl.DateTimeFormat("en-CA", { timeZone: FUSEAU_PAR_DEFAUT, year: "numeric", month: "2-digit" }).format(maintenant);
   const [annee, mois] = paris.split("-").map(Number);
   // Minuit à Paris le premier du mois : une heure ou deux avant, en temps universel
   const utc = new Date(Date.UTC(annee, mois - 1, 1));
-  const decalage = new Date(utc.toLocaleString("en-US", { timeZone: "Europe/Paris" })).getTime() - new Date(utc.toLocaleString("en-US", { timeZone: "UTC" })).getTime();
+  const decalage = new Date(utc.toLocaleString("en-US", { timeZone: FUSEAU_PAR_DEFAUT })).getTime() - new Date(utc.toLocaleString("en-US", { timeZone: "UTC" })).getTime();
   return new Date(utc.getTime() - decalage).toISOString();
 }
 

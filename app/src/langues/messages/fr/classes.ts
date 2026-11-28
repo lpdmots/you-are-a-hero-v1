@@ -233,8 +233,22 @@ export const classes = {
     inscrireN: "Inscrire {n, plural, one {# élève} other {# élèves}}",
   },
   /** Les refus des commandes de « Mes classes » */
+  /** La langue et l'heure de la classe (F16-AC23, AC24) ; {langue} et {ville} sont déjà écrites, {deVille} élidée (« d’Athènes ») */
+  langueEtFuseau: {
+    ligne: "Écrans des élèves en {langue} · heure {deVille}",
+    modifier: "Modifier",
+    titre: "Langue et heure de la classe",
+    langue: "Langue des élèves",
+    langueAide: "Leurs écrans, l’affiche, les étiquettes et le mot de passe de la classe.",
+    fuseau: "Heure de la classe",
+    fuseauAide: "Les horaires et la fermeture de la nuit suivent cette heure.",
+    fait: "C’est noté : écrans des élèves en {langue}, heure {deVille}.",
+    /** « Paris (UTC+1) » */
+    fuseauOption: "{ville} ({decalage})",
+  },
   erreurs: {
     nomManquant: "Donnez un nom à la classe.",
+    langueEtFuseau: "La langue et l’heure de la classe n’ont pas pu changer. Réessayez.",
     annee: "Choisissez une année scolaire.",
     identifiantMalForme: "Un identifiant a de 3 à 30 lettres minuscules ou chiffres, sans espace.",
     /** {autre} est un identifiant voisin proposé, « cm2tigre » */

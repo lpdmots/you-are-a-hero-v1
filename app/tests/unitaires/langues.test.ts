@@ -335,7 +335,7 @@ describe("F16.3 — Dates, nombres et pluriels par Intl", () => {
   it("dans les autres langues, la forme du pays", () => {
     expect(jourEnMots("en", "2026-10-06")).toBe("Tuesday 6 October");
     expect(jourEnMots("de", "2026-10-06")).toBe("Dienstag, 6. Oktober");
-    expect(jourEnMots("es", "2026-10-06")).toBe("martes, 6 de octubre");
+    expect(jourEnMots("es", "2026-10-06")).toBe("martes 6 de octubre");
     expect(jourEnMots("it", "2026-10-06")).toBe("martedì 6 ottobre");
     expect(jourCourt("en", "2026-10-01")).toBe("1 October");
     expect(heureEnMots("de", "2026-10-06T07:05:00Z")).toBe("09:05");

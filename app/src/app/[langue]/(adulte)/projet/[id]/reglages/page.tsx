@@ -44,7 +44,7 @@ export default async function Page({ params }: Props) {
           deClasse
             ? {
                 actuelle: projet.classe && !projet.classe.supprimee ? { id: projet.classe.id, nom: projet.classe.nom, eleves: projet.classe.nombreEleves } : null,
-                offertes: classes.filter((c) => c.enCours).map((c) => ({ id: c.id, nom: c.nom, annee: libelleAnnee(c.anneeDebut), eleves: c.eleves.length })),
+                offertes: classes.filter((c) => c.enCours).map((c) => ({ id: c.id, nom: c.nom, annee: libelleAnnee(c.anneeDebut, c.anneeCivile), eleves: c.eleves.length })),
                 attribue: chapitresDe(plan).some((c) => c.attributions.length > 0),
               }
             : null

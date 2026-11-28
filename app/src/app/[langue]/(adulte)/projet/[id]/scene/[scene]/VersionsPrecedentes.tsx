@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { TexteLu } from "@/composants/copie/Blocs";
 import type { Livre } from "@/composants/copie/contexte";
@@ -17,9 +17,10 @@ import { lireVersions, remettreVersion } from "../../../actions-texte";
 function useNomDeVersion(eleves: readonly ElevePlan[], deClasse: boolean): (v: VersionPrecedente) => string {
   const t = useTranslations("scene.versions");
   const langue = useLocale();
+  const fuseau = useTimeZone();
   return (v) => {
-    if (v.sorte === "remplace") return t("remplace", { jour: jourEnMots(langue, v.creeLe), heure: heureEnMots(langue, v.creeLe) });
-    const jour = jourEnMots(langue, v.jour);
+    if (v.sorte === "remplace") return t("remplace", { jour: jourEnMots(langue, v.creeLe, fuseau), heure: heureEnMots(langue, v.creeLe, fuseau) });
+    const jour = jourEnMots(langue, v.jour, fuseau);
     if (!deClasse) return t("personnel", { jour });
     if (v.deLAdulte) return t("adulte", { jour });
     const eleve = eleves.find((e) => e.id === v.eleveId);

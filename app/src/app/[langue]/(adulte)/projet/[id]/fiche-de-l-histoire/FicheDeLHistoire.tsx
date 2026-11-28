@@ -12,12 +12,16 @@ import {
 import { adresseRepere } from "@/domaine/visuels";
 import { NOM_DU_SITE } from "@/langues/langues";
 import { reglerLesRubriques } from "../../actions-fiche";
+import { PageImprimee, styleDuPapier, usePapier } from "@/composants/Papier";
+import type { Cursive } from "@/domaine/fuseaux";
+import { DIMENSIONS_DU_PAPIER, type Papier } from "@/domaine/papier";
+import { styleDeLaCursive } from "@/polices/cursives";
 import styles from "./fiche.module.css";
 
 /** Un millimètre à l'écran, en points CSS (96 points par pouce) */
 const MM = 96 / 25.4;
-/** La largeur de la feuille A4, en points CSS */
-const LARGEUR_A4 = 210 * MM;
+/** Les marges du haut et du bas, en millimètres (fiche.module.css) */
+const MARGES_MM = 2 * 14;
 
 /** Ce que la mesure de la feuille rend : ses coupures de page et sa rubrique la plus haute. */
 type Mesure = { coupures: number[]; plusLongue: string | null };
@@ -29,8 +33,9 @@ type Mesure = { coupures: number[]; plusLongue: string | null };
  * couperont, et un message prévient au-delà d'un recto verso, sans rien couper (F02-AC23).
  */
 export function FicheDeLHistoire({
-  projetId, fiche, masquees: masqueesGardees, retour, aJourDu,
-}: { projetId: string; fiche: Fiche; masquees: CaseDeFiche[]; retour: string; aJourDu: string }) {
+  projetId, fiche, masquees: masqueesGardees, retour, aJourDu, papier: papierDuCompte, cursive,
+}: { projetId: string; fiche: Fiche; masquees: CaseDeFiche[]; retour: string; aJourDu: string; papier: Papier | null; cursive: Cursive }) {
+  const papier = usePapier(papierDuCompte);
   const t = useTranslations("preparation.fiche");
   const langue = useLocale();
   // Les rubriques décochées sous « Réglages » : la fiche suit à mesure, le projet les garde (19 novembre 2026)
@@ -41,7 +46,7 @@ export function FicheDeLHistoire({
   const feuille = useRef<HTMLElement>(null);
   const contenu = useRef<HTMLDivElement>(null);
   const [mesure, setMesure] = useState<Mesure | null>(null);
-  // Sur un écran plus étroit que l'A4, la feuille est réduite pour se voir en entier
+  // Sur un écran plus étroit que la feuille, la feuille est réduite pour se voir en entier
   const [echelle, setEchelle] = useState({ k: 1, hauteur: 0 });
 
   useEffect(() => {
@@ -63,8 +68,8 @@ export function FicheDeLHistoire({
       }));
       const rubriques = [...cadre.querySelectorAll<HTMLElement>("[data-rubrique]")];
       const plus = rubriques.reduce<HTMLElement | null>((m, r) => (!m || r.offsetHeight > m.offsetHeight ? r : m), null);
-      setMesure({ coupures: paginer(morceaux), plusLongue: plus?.dataset.rubrique ?? null });
-      const k = Math.min(1, table.clientWidth / LARGEUR_A4);
+      setMesure({ coupures: paginer(morceaux, DIMENSIONS_DU_PAPIER[papier].hauteur - MARGES_MM), plusLongue: plus?.dataset.rubrique ?? null });
+      const k = Math.min(1, table.clientWidth / (DIMENSIONS_DU_PAPIER[papier].largeur * MM));
       setEchelle({ k, hauteur: page.offsetHeight * k });
     };
     const suivre = new ResizeObserver(mesurer);
@@ -73,7 +78,7 @@ export function FicheDeLHistoire({
     // Les polices de la feuille changent sa hauteur : mesurée de nouveau une fois chargées
     void document.fonts?.ready.then(mesurer);
     return () => suivre.disconnect();
-  }, []);
+  }, [papier]);
 
   const pages = mesure ? mesure.coupures.length + 1 : null;
   // Au-delà d'un recto verso, un message le dit, sans rien couper, et nomme la rubrique la plus longue (F02-AC23)
@@ -85,7 +90,8 @@ export function FicheDeLHistoire({
         : t("trop", { pages });
 
   return (
-    <div className={styles.ecran}>
+    <div className={styles.ecran} style={{ ...styleDuPapier(papier), ...styleDeLaCursive(cursive) }}>
+      <PageImprimee papier={papier} />
       <nav className="fil hors-impression" aria-label={t("fil")}>
         <Link href={retour}>
           <Icone nom="fleche-g" />

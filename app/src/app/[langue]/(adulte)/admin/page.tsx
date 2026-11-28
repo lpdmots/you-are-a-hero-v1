@@ -11,12 +11,13 @@ import {
   basculerLeLivrePayant, basculerLePaiement, chercherLePartage, choisirPourLAccueilAdmin, echangerLesLivresAdmin, retirerPartage,
 } from "./actions";
 import styles from "./admin.module.css";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
 
 export const metadata: Metadata = { title: "Administration" };
 
 const jour = (iso: string | null) =>
-  iso ? new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(iso)) : "jamais";
-const mois = () => new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "Europe/Paris" }).format(new Date());
+  iso ? new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: FUSEAU_PAR_DEFAUT }).format(new Date(iso)) : "jamais";
+const mois = () => new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: FUSEAU_PAR_DEFAUT }).format(new Date());
 const nombre = (n: number, d = 2) => n.toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
 
 const FAITS: Record<string, string> = {

@@ -47,7 +47,7 @@ export type Adulte = { id: string; courriel: string; motDePasse: string; base: S
 
 /** L'adulte tel que le serveur le voit une fois connecté, pour appeler directement ses fonctions. */
 export const enseignantDe = (a: Adulte): Enseignant => ({
-  id: a.id, courriel: a.courriel, nomAffiche: null, dernierProjetId: null, aidesMasquees: [], reglagesIa: REGLAGES_IA_HABITUELS, etoiles: 30, createur: false, langue: "fr", papier: null, supabase: a.base,
+  id: a.id, courriel: a.courriel, nomAffiche: null, dernierProjetId: null, aidesMasquees: [], reglagesIa: REGLAGES_IA_HABITUELS, etoiles: 30, createur: false, langue: "fr", papier: null, fuseau: "Europe/Paris", supabase: a.base,
 });
 const crees: string[] = [];
 

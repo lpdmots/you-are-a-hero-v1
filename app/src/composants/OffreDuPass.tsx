@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { useEffect, useState, useTransition, type ReactNode } from "react";
 import { offreDuProjet, type OffreDuProjet } from "@/app/[langue]/(adulte)/projet/actions-offre";
 import { acheterLePass } from "@/app/[langue]/(adulte)/projet/actions-paiement";
@@ -14,7 +14,7 @@ import { Icone } from "./Icone";
 import styles from "./OffreDuPass.module.css";
 
 /** « 20 octobre 2026 », « 20 October 2026 » */
-const jourEnMots = (langue: string, iso: string): string => formaterDate(langue as Langue, iso, { day: "numeric", month: "long", year: "numeric" });
+const jourEnMots = (langue: string, iso: string, fuseau?: string): string => formaterDate(langue as Langue, iso, { day: "numeric", month: "long", year: "numeric" }, fuseau);
 
 // Ce qui ne compte pas dans les limites, dit d'une phrase (F14, « Ce que la formule lève ») : `etoiles.pass.neComptePas`
 
@@ -27,6 +27,7 @@ const jourEnMots = (langue: string, iso: string): string => formaterDate(langue 
 export function CarteDuPass({ titre, offre, enTete = "scenes", recuLe = null }: { titre: string; offre: Offre; enTete?: Limite; recuLe?: string | null }) {
   const t = useTranslations("etoiles.pass");
   const langue = useLocale();
+  const fuseau = useTimeZone();
   return (
     <div className={`${styles.carte} ${recuLe ? styles.recue : ""}`}>
       <p className={styles.nom}>{t("nom")}</p>
@@ -44,7 +45,7 @@ export function CarteDuPass({ titre, offre, enTete = "scenes", recuLe = null }: 
         ) : null}
       </ul>
       <p className={styles.prix}>
-        {recuLe ? t("recuLe", { date: jourEnMots(langue, recuLe) }) : t.rich("prix", { prix: enEuros(offre.prixDuPass, langue), strong: (m) => <strong>{m}</strong> })}
+        {recuLe ? t("recuLe", { date: jourEnMots(langue, recuLe, fuseau) }) : t.rich("prix", { prix: enEuros(offre.prixDuPass, langue), strong: (m) => <strong>{m}</strong> })}
       </p>
     </div>
   );
@@ -88,6 +89,7 @@ export function LivreGratuit({ projetId, offre, limites }: { projetId: string; t
   const t = useTranslations("etoiles.livre");
   const tp = useTranslations("etoiles.pass");
   const langue = useLocale();
+  const fuseau = useTimeZone();
   const strong = (m: ReactNode) => <strong>{m}</strong>;
   if (limites.pass) {
     return (
@@ -95,7 +97,7 @@ export function LivreGratuit({ projetId, offre, limites }: { projetId: string; t
         <h3>{tp("nom")}</h3>
         <p className={styles.recu}>
           <Icone nom="coche" />
-          {limites.passLe ? t("recuLe", { date: jourEnMots(langue, limites.passLe) }) : t("recu")}
+          {limites.passLe ? t("recuLe", { date: jourEnMots(langue, limites.passLe, fuseau) }) : t("recu")}
         </p>
       </section>
     );

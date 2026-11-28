@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { BoutonEnvoi } from "@/composants/Attente";
 import { Gommette } from "@/composants/Gommette";
@@ -11,7 +12,13 @@ import styles from "./qui.module.css";
 type Profil = { inscriptionId: string; prenom: string; couleur: number; affiche: string };
 
 /** Prénoms en étiquettes de porte-manteau ; la place du code est réservée, la grille ne bouge pas. */
-export function ChoixDuProfil({ classe, enseignant, profils }: { classe: string; enseignant: string; profils: Profil[] }) {
+export function ChoixDuProfil({ classe, prof, profils }: {
+  classe: string;
+  /** Le nom de l'enseignant, ou « ton enseignant(e) » dans la langue de la classe */
+  prof: string;
+  profils: Profil[];
+}) {
+  const t = useTranslations("eleves.qui");
   const [choisi, setChoisi] = useState<Profil | null>(null);
   const [chiffres, setChiffres] = useState(["", "", "", ""]);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -55,11 +62,11 @@ export function ChoixDuProfil({ classe, enseignant, profils }: { classe: string;
       cases.current[0]?.focus();
       if (r.raison === "attente") {
         setBloque(r.minutes * 60_000);
-        setErreur(`Trop d’essais. Attends ${r.minutes > 1 ? `${r.minutes === 2 ? "deux" : r.minutes} minutes` : "une minute"}, ou demande à ${enseignant}.`);
+        setErreur(t("erreurs.attente", { minutes: r.minutes, prof }));
       } else if (r.raison === "faux") {
-        setErreur(`Ce n’est pas le bon code. Essaie encore, ou demande à ${enseignant}.`);
+        setErreur(t("erreurs.faux", { prof }));
       } else {
-        setErreur(`Ton prénom n’est plus dans la liste. Demande à ${enseignant}.`);
+        setErreur(t("erreurs.inconnu", { prof }));
       }
     });
   };
@@ -86,23 +93,23 @@ export function ChoixDuProfil({ classe, enseignant, profils }: { classe: string;
             <Icone nom="eleves" />
             {classe}
           </p>
-          <h1>Qui utilise cet ordinateur ?</h1>
+          <h1>{t("titre")}</h1>
         </div>
         <div className={styles.quitter}>
           <button type="button" ref={boutonQuitter} className="btn btn--discret" aria-expanded={quitterOuvert} onClick={() => setQuitterOuvert(!quitterOuvert)}>
-            Quitter la classe sur cet ordinateur
+            {t("quitter")}
           </button>
           {quitterOuvert ? (
             <div ref={bulle} className={styles.bulle} role="alertdialog" aria-labelledby="titre-quitter">
               <p>
-                <b id="titre-quitter">Quitter la classe ?</b> Pour revenir, il faudra le mot de passe de la classe.
+                <b id="titre-quitter">{t("quitterTitre")}</b> {t("quitterAide")}
               </p>
               <div>
                 <form action={quitter}>
-                  <BoutonEnvoi className="btn btn--petit">Quitter</BoutonEnvoi>
+                  <BoutonEnvoi className="btn btn--petit">{t("quitterOui")}</BoutonEnvoi>
                 </form>
                 <button type="button" className="btn btn--petit btn--primaire" ref={rester} onClick={() => setQuitterOuvert(false)}>
-                  Rester
+                  {t("rester")}
                 </button>
               </div>
             </div>
@@ -112,7 +119,7 @@ export function ChoixDuProfil({ classe, enseignant, profils }: { classe: string;
 
       <div className={styles.grille}>
         {profils.length ? (
-          <ul className={styles.porteManteaux} aria-label="Élèves de la classe">
+          <ul className={styles.porteManteaux} aria-label={t("liste")}>
             {profils.map((p) => (
               <li key={p.inscriptionId}>
                 <button
@@ -128,7 +135,7 @@ export function ChoixDuProfil({ classe, enseignant, profils }: { classe: string;
             ))}
           </ul>
         ) : (
-          <p className={styles.personne}>Aucun élève n’est encore inscrit dans cette classe. Demande à {enseignant}.</p>
+          <p className={styles.personne}>{t("personne", { prof })}</p>
         )}
 
         {choisi ? (
@@ -137,8 +144,8 @@ export function ChoixDuProfil({ classe, enseignant, profils }: { classe: string;
               <Gommette prenom={choisi.prenom} couleur={choisi.couleur} taille="l" />
               <span className="main">{choisi.affiche}</span>
             </p>
-            <h2 id="titre-code">Ton code secret</h2>
-            <div className={styles.cases} role="group" aria-label="Code à quatre chiffres">
+            <h2 id="titre-code">{t("code")}</h2>
+            <div className={styles.cases} role="group" aria-label={t("cases")}>
               {chiffres.map((c, i) => (
                 <input
                   key={i}
@@ -147,7 +154,7 @@ export function ChoixDuProfil({ classe, enseignant, profils }: { classe: string;
                   inputMode="numeric"
                   autoComplete="off"
                   maxLength={4}
-                  aria-label={`Chiffre ${i + 1}`}
+                  aria-label={t("chiffre", { n: i + 1 })}
                   aria-invalid={erreur && !bloque ? true : undefined}
                   disabled={!!bloque}
                   value={c}
@@ -168,18 +175,18 @@ export function ChoixDuProfil({ classe, enseignant, profils }: { classe: string;
               </p>
             ) : null}
             <button type="button" className="btn btn--primaire btn--grand btn--large" disabled={enCours || chiffres.some((c) => !c)} aria-busy={enCours || undefined} onClick={() => valider(chiffres.join(""))}>
-              Entrer
+              {t("entrer")}
               <Icone nom="fleche" />
             </button>
             <button type="button" className="lien" onClick={() => choisir(null)}>
-              Ce n’est pas moi
+              {t("pasMoi")}
             </button>
           </section>
         ) : profils.length === 0 ? null : (
           <section className={`${styles.code} ${styles.codeVide}`}>
             <p>
               <Icone nom="main" />
-              Clique sur ton prénom.
+              {t("cliquer")}
             </p>
           </section>
         )}

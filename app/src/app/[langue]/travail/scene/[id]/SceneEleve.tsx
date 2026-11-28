@@ -1,6 +1,7 @@
 "use client";
 
 import { useColonneCollee } from "@/composants/colonneCollee";
+import { useLocale, useTranslations } from "next-intl";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
@@ -16,7 +17,7 @@ import { Menu } from "@/composants/Menu";
 import { useMessage } from "@/composants/Messages";
 import { TamponScene } from "@/composants/TamponScene";
 import { nomPourEleves, type Eleve } from "@/domaine/eleves";
-import { NOM_CATEGORIE, type Categorie } from "@/domaine/encouragements";
+import type { Categorie } from "@/domaine/encouragements";
 import { sEcrit } from "@/domaine/etats";
 import { couleurDeChapitre, referenceScene } from "@/domaine/recit";
 import { de, majuscule } from "@/domaine/texte";
@@ -26,9 +27,10 @@ import {
 } from "../../actions";
 import styles from "../../travail.module.css";
 import { ListeACocher } from "@/composants/verification/Liste";
-import { rappelARemettre, restants } from "@/domaine/verification";
+import { restants } from "@/domaine/verification";
 import { IdeeDImage } from "./IdeeDImage";
 import { FicheRemarque, RemarqueEnGrand } from "./Remarque";
+import { souder } from "@/langues/souder";
 
 /** Ce que l'élève vient de faire de « qui s'en occupe », dit sur place avec « Annuler » (F06-AC66). */
 type Geste = { sorte: "pris"; avant: Eleve | null } | { sorte: "rendu" };
@@ -40,14 +42,23 @@ type Geste = { sorte: "pris"; avant: Eleve | null } | { sorte: "rendu" };
  * (F07.1, F08-AC04, AC05). Selon l'état, la scène s'écrit ou se lit, et l'écran dit pourquoi.
  */
 export function SceneEleve({
-  scene, prof, eleves, encouragements = [], venuDesChemins = false,
+  scene, prof, nomDonne, eleves, encouragements = [], venuDesChemins = false,
 }: {
   /** Ouverte depuis « Chemins », qui s'ouvre en premier dans un chapitre à choix : on y revient ; sinon, aux cartes */
   venuDesChemins?: boolean;
   scene: SceneOuverte; prof: string; eleves: Eleve[];
+  /** L'adulte a-t-il écrit le nom que lisent les élèves ? */
+  nomDonne: "oui" | "non";
   /** Les tampons que cet élève a reçus sur cette scène ; ceux d'un camarade n'arrivent jamais ici (F07-AC80, AC82) */
   encouragements?: Categorie[];
 }) {
+  const t = useTranslations("eleveScene.scene");
+  const tc = useTranslations("eleveScene.commun");
+  const tm = useTranslations("metier.categories");
+  const tv = useTranslations("composants.verification");
+  const langue = useLocale();
+  // « d’Inès », « de Bilal » en français ; ailleurs, le nom seul
+  const deNom = (e: Eleve) => (langue === "fr" ? de(nomPourEleves(e, eleves)) : nomPourEleves(e, eleves));
   const routeur = useRouter();
   const dire = useMessage();
   const colonneCollee = useColonneCollee();
@@ -76,7 +87,7 @@ export function SceneEleve({
     const fait = await cocherElement(scene.id, element, coche);
     if (!fait.ok) {
       setCochees(avant);
-      dire({ texte: "La case n’a pas pu être enregistrée. Réessaie." });
+      dire({ texte: t("caseNonEnregistree") });
     }
   };
   // La version du texte que la page vient d'enregistrer : c'est elle que la remise présente
@@ -121,7 +132,7 @@ export function SceneEleve({
     setEnvoi("fait");
     setGeste(null);
     const avant = eleves.find((e) => e.id === fait.avant);
-    if (avant) dire({ texte: `Tu t’occupes maintenant de cette scène, à la place ${de(nomPourEleves(avant, eleves))}.` });
+    if (avant) dire({ texte: t("aLaPlaceDe", { deNom: deNom(avant) }) });
     routeur.refresh();
     window.scrollTo(0, 0);
   };
@@ -134,7 +145,7 @@ export function SceneEleve({
     if (!fait.ok) dire({ texte: fait.erreur });
     else {
       setEnvoi("");
-      dire({ texte: mien || !scene.prise ? "Tu peux de nouveau écrire." : "Ce texte peut de nouveau être modifié." });
+      dire({ texte: mien || !scene.prise ? t("peutEcrire") : t("peutEtreModifie") });
     }
     routeur.refresh();
   };
@@ -146,7 +157,7 @@ export function SceneEleve({
     setOccupe(false);
     if (!fait.ok) dire({ texte: fait.erreur });
     else if (fait.prises.length) setGeste({ sorte: "pris", avant: camarade });
-    else dire({ texte: "Cette scène vient de changer : regarde qui s’en occupe maintenant." });
+    else dire({ texte: t("vientDeChanger") });
     routeur.refresh();
   };
   /** « Je ne m'en occupe plus » : le texte reste dans la scène (F06-AC64). */
@@ -155,7 +166,7 @@ export function SceneEleve({
     // Ce qu'il vient d'écrire s'enregistre d'abord : son texte reste dans la scène
     if (!(await avantDePartir())) {
       setOccupe(false);
-      return dire({ texte: "Ton texte n’est pas encore enregistré : réessaie dans un instant." });
+      return dire({ texte: t("pasEncoreEnregistre") });
     }
     const fait = await rendreScene(scene.id);
     setOccupe(false);
@@ -184,14 +195,14 @@ export function SceneEleve({
   const lecture: string | null = scene.ecriture
     ? null
     : scene.arrete
-      ? "Tu ne peux pas écrire ici pour l’instant"
+      ? t("lecture.arrete")
       : scene.prise?.par === "enseignant"
-        ? `Tu peux lire, pas écrire : ${prof} s’en occupe`
+        ? t("lecture.enseignant", { prof })
         : scene.etat === "valider"
-          ? `Tu ne peux plus écrire : ${prof} relit`
+          ? t("lecture.valider", { prof })
           : scene.etat === "valide" || scene.etat === "prete"
-            ? "Tu ne peux plus écrire : c’est validé"
-            : "Tu peux lire, pas écrire";
+            ? t("lecture.valide")
+            : t("lecture.autre");
 
   // La note, le pied ou le message de l'arrêt disent déjà pourquoi : la mention ne le redit pas
   const dejaDit = scene.arrete || !!camarade || scene.prise?.par === "enseignant" || (duChapitre && ["valider", "valide", "prete"].includes(scene.etat));
@@ -219,9 +230,9 @@ export function SceneEleve({
         onPanneau={setReglages}
         services={services}
         marques={scene.marques}
-        libelle={`Ton texte, scène ${ref}`}
-        invite="Écris ici."
-        tete={<span className="copie__titre">{corrige ? `Ton texte, avec les corrections de ${prof}` : "Ton texte"}</span>}
+        libelle={t("libelleTexte", { ref })}
+        invite={t("invite")}
+        tete={<span className="copie__titre">{corrige ? souder(langue, t("tonTexteCorrige", { prof, nomDonne })) : t("tonTexte")}</span>}
         onEtat={setEtat}
         onVide={setVide}
         onVersion={(v) => {
@@ -234,10 +245,10 @@ export function SceneEleve({
               <p className="pied-alerte" role="alert">
                 <Icone nom="apart" />
                 {e.motif === "scene"
-                  ? `Cette scène a changé pendant que tu écrivais : tu ne peux plus y écrire. Ce que tu venais d’écrire est gardé. Appelle ${prof}.`
+                  ? t("pied.sceneChangee", { prof })
                   : e.motif === "arrete"
-                    ? `Ton texte est gardé à part. ${laProf} doit le regarder avant que tu écrives ici.`
-                    : `Quelqu’un d’autre a écrit dans cette scène en même temps que toi. Ton texte est gardé. Arrête d’écrire et appelle ${prof}.`}
+                    ? tc("arret", { prof: laProf })
+                    : t("pied.conflit", { prof })}
               </p>
             );
           }
@@ -248,22 +259,22 @@ export function SceneEleve({
               <p className="pied-alerte" role="alert">
                 <Icone nom="alerte" />
                 {envoi === "echec"
-                  ? `Ton texte n’est pas remis : il n’est pas encore enregistré. Ne ferme pas cette page et appelle ${prof}.`
-                  : "Ton texte n’est pas encore enregistré. Tu peux continuer, mais ne ferme pas cette page."}
+                  ? t("pied.pasRemis", { prof })
+                  : t("pied.pasEnregistre")}
               </p>
             );
           } else if (rappel && aVerifier > 0) {
             dit = (
               <p className="pied-alerte pied-alerte--attend" role="alert">
                 <Icone nom="alerte" />
-                {rappelARemettre(aVerifier)}
+                {tv("rappel", { n: aVerifier })}
               </p>
             );
           } else if (envoi === "attente") {
             dit = (
               <p className="sauv sauv--attente" role="status">
                 <Icone nom="horloge" />
-                Enregistrement de ta dernière phrase…
+                {t("pied.derniere")}
               </p>
             );
           } else if (sansTexte) {
@@ -271,27 +282,27 @@ export function SceneEleve({
             dit = (
               <p className="sauv sauv--attente" role="status">
                 <Icone nom="crayon" />
-                Écris d’abord ton texte.
+                {t("pied.ecrisDabord")}
               </p>
             );
           } else if (e.etat === "enregistre" && revenu) {
             dit = (
               <p className="pied-alerte pied-alerte--ok" role="status">
                 <Icone nom="coche" />
-                Ça y est, ton texte est enregistré.
+                {t("pied.caYEst")}
               </p>
             );
           } else if (e.etat === "enregistre") {
             dit = (
               <p className="sauv" role="status">
                 <Icone nom="coche" />
-                Enregistré
+                {t("pied.enregistre")}
               </p>
             );
           } else {
             dit = (
               <p className="sauv sauv--attente" role="status">
-                Enregistrement…
+                {t("pied.enregistrement")}
               </p>
             );
           }
@@ -299,7 +310,7 @@ export function SceneEleve({
             <>
               {dit}
               <button type="button" className="btn btn--primaire btn--grand" disabled={sansTexte || envoi === "attente" || occupe} onClick={() => void remettre()}>
-                {rappel && aVerifier > 0 ? "Remettre quand même" : `Remettre à ${prof}`}
+                {rappel && aVerifier > 0 ? t("pied.remettreQuandMeme") : souder(langue, t("pied.remettre", { prof, nomDonne }))}
                 <Icone nom="fleche" />
               </button>
             </>
@@ -313,7 +324,7 @@ export function SceneEleve({
       <div className="copie copie--lecture">
         <div className="copie__barre">
           <span className="copie__titre">
-            {camarade ? `Le texte ${de(nomPourEleves(camarade, eleves))}` : mien && !scene.arrete ? "Ton texte" : "Le texte de la scène"}
+            {camarade ? t("texteDe", { dePrenom: deNom(camarade) }) : mien && !scene.arrete ? t("tonTexte") : t("texteDeLaScene")}
           </span>
           {dejaDit ? null : (
             <span className="copie__lecture">
@@ -322,37 +333,37 @@ export function SceneEleve({
             </span>
           )}
         </div>
-        <TexteLu texte={scene.texte} libelle={`Texte de la scène ${ref}`} livre={scene.livre} pourEleve />
+        <TexteLu texte={scene.texte} libelle={t("libelleLu", { ref })} livre={scene.livre} pourEleve />
         {scene.arrete ? (
           <div className="copie__pied">
             <p className="pied-alerte">
               <Icone nom="apart" />
-              Ton texte est gardé à part. {laProf} doit le regarder avant que tu écrives ici.
+              {tc("arret", { prof: laProf })}
             </p>
             <Link className="btn" href="/travail">
-              Retour à Mon travail
+              {tc("retourTravail")}
             </Link>
           </div>
         ) : scene.prise?.par === "enseignant" || !duChapitre ? null : scene.etat === "valider" ? (
           <div className="copie__pied">
             <p className="copie__etat">
               <Icone nom="sablier" />
-              {laProf} relit {mien && !remisPar ? "ton" : "ce"} texte.{remisPar ? ` C’est ${remisPar} qui l’a remis.` : ""}
+              {t(mien && !remisPar ? "relitTon" : "relitCe", { prof: laProf })}
+              {remisPar ? ` ${t("remisPar", { nom: remisPar })}` : ""}
             </p>
             <button type="button" className="btn" disabled={occupe} onClick={() => void modifierEncore()}>
               <Icone nom="crayon" />
-              Modifier encore {mien ? "mon" : "ce"} texte
+              {mien ? t("modifierMon") : t("modifierCe")}
             </button>
           </div>
         ) : scene.etat === "valide" || scene.etat === "prete" ? (
           <div className="copie__pied">
             <p className="copie__etat copie__etat--valide">
               <Icone nom="coche" />
-              Validé par {prof}
-              {scene.etat === "prete" ? ", prêt pour le livre" : ""}
+              {souder(langue, t(scene.etat === "prete" ? "validePrete" : "validePar", { prof, nomDonne }))}
             </p>
             {/* Toute demande se fait à l'oral en première livraison (F07-AC66) */}
-            <p className="copie__apres">Pour changer quelque chose, demande à {prof}.</p>
+            <p className="copie__apres">{souder(langue, t("pourChanger", { prof, nomDonne }))}</p>
           </div>
         ) : null}
       </div>
@@ -365,32 +376,32 @@ export function SceneEleve({
 
   return (
     <div className="sur-chapitre" style={{ "--dos": c.dos, "--bandeau": c.bandeau, "--teinte": c.teinte } as CSSProperties}>
-      <nav className="fil" aria-label="Fil d’Ariane">
+      <nav className="fil" aria-label={tc("filAriane")}>
         <Link href={retour}>
           <Icone nom="fleche-g" />
-          Retour à {scene.chapitre.titre}
+          {t("retourA", { titre: scene.chapitre.titre })}
         </Link>
       </nav>
       <header className={styles.sceneTete}>
         <span className="fiche__ref">{ref}</span>
-        <h1>{scene.titre ?? "Scène sans titre"}</h1>
+        <h1>{scene.titre ?? t("sansTitre")}</h1>
         {mien ? (
           peutRendre ? (
             <div className={styles.sceneQui}>
-              <Menu agauche libelle="Tu t’en occupes. Changer" bouton={<><b>Tu t’en occupes</b><Icone nom="chevron-bas" /></>}>
+              <Menu agauche libelle={t("menuQui")} bouton={<><b>{tc("tuTenOccupes")}</b><Icone nom="chevron-bas" /></>}>
                 {(fermer) => (
                   <>
                     <button type="button" disabled={occupe} onClick={() => { fermer(); void rendre(); }}>
-                      Je ne m’en occupe plus
+                      {t("neMenOccupePlus")}
                     </button>
-                    <p className="menu__note">Ton texte reste dans la scène.</p>
+                    <p className="menu__note">{t("resteDans")}</p>
                   </>
                 )}
               </Menu>
             </div>
           ) : (
             <p className={styles.sceneQui}>
-              <b>Tu t’en occupes</b>
+              <b>{tc("tuTenOccupes")}</b>
             </p>
           )
         ) : null}
@@ -400,7 +411,7 @@ export function SceneEleve({
         <div className="note note--ok" role="status">
           <Icone nom="coche" />
           <p>
-            <b>C’est remis !</b> Tu ne peux plus écrire dedans pendant que {prof} le relit.
+            {t.rich("remis", { prof, b: (m) => <b>{m}</b> })}
           </p>
         </div>
       ) : null}
@@ -408,12 +419,11 @@ export function SceneEleve({
         <div className="note note--pec" role="status">
           <Icone nom="main" />
           <p>
-            <b>Tu t’occupes maintenant de cette scène</b>
-            {geste.avant ? `, à la place ${de(nomPourEleves(geste.avant, eleves))}` : ""}.
+            {geste.avant ? t.rich("prisALaPlace", { deNom: deNom(geste.avant), b: (m) => <b>{m}</b> }) : t.rich("pris", { b: (m) => <b>{m}</b> })}
           </p>
           <span className="note__cmd">
             <button type="button" className="btn btn--petit" disabled={occupe} onClick={() => void annuler()}>
-              Annuler
+              {tc("defaire")}
             </button>
           </span>
         </div>
@@ -421,11 +431,11 @@ export function SceneEleve({
         <div className="note note--pec" role="status">
           <Icone nom="main" />
           <p>
-            <b>Tu ne t’occupes plus de cette scène.</b> Ton texte reste dedans.
+            {t.rich("rendu", { b: (m) => <b>{m}</b> })}
           </p>
           <span className="note__cmd">
             <button type="button" className="btn btn--petit" disabled={occupe} onClick={() => void annuler()}>
-              Annuler
+              {tc("defaire")}
             </button>
           </span>
         </div>
@@ -436,29 +446,30 @@ export function SceneEleve({
           {duChapitre && sEcritEncore && !scene.arrete ? (
             <>
               <p>
-                {nomPourEleves(camarade, eleves)} s’occupe de cette scène. Tu peux la lire. Pour écrire dedans, parle-lui d’abord, ou à {prof}.
+                {t("camaradePrendre", { nom: nomPourEleves(camarade, eleves), prof, nomDonne })}
               </p>
               <span className="note__cmd">
                 <button type="button" className="btn btn--petit" disabled={occupe} onClick={() => void prendre()}>
                   <Icone nom="main" />
-                  M’occuper de cette scène
+                  {t("mOccuper")}
                 </button>
               </span>
             </>
           ) : (
-            <p>{nomPourEleves(camarade, eleves)} s’occupe de cette scène. Tu peux la lire.</p>
+            <p>{t("camarade", { nom: nomPourEleves(camarade, eleves) })}</p>
           )}
         </div>
       ) : scene.prise?.par === "enseignant" ? (
         <div className="note note--pec">
           <Icone nom="main" />
-          <p>{laProf} s’occupe de cette scène. Tu peux la lire.</p>
+          <p>{t("enseignant", { prof: laProf })}</p>
         </div>
       ) : null}
 
       {remarqueSeule && scene.remarque ? (
         <RemarqueEnGrand
           prof={prof}
+          nomDonne={nomDonne}
           remarque={scene.remarque}
           occupe={occupe}
           onLu={() => {
@@ -470,7 +481,7 @@ export function SceneEleve({
 
       {/* La copie reste montée sous la remarque montrée seule : rien ne s'ouvre deux fois pour écrire */}
       <div className={styles.sceneColonnes} hidden={!!remarqueSeule}>
-        <section aria-label="Texte de la scène">{copie}</section>
+        <section aria-label={t("sectionTexte")}>{copie}</section>
         {scene.consigne !== null || scene.ecriture || encouragements.length || scene.idee?.trim() ? (
           <aside className="cote-copie">
             <div className="cote-copie__colle" ref={colonneCollee}>
@@ -479,6 +490,7 @@ export function SceneEleve({
                 {scene.etat === "reprendre" && scene.remarque ? (
                   <FicheRemarque
                     prof={prof}
+                    nomDonne={nomDonne}
                     remarque={scene.remarque}
                     pour={mien ? { moi: true } : camarade ? { moi: false, prenom: nomPourEleves(camarade, eleves) } : null}
                     remis={scene.remise ? { par: scene.remise.deMoi || !scene.remise.par ? null : nomPourEleves(scene.remise.par, eleves), le: scene.remise.le, texte: scene.remise.texte } : null}
@@ -488,10 +500,10 @@ export function SceneEleve({
                 {scene.consigne !== null ? (
                   <section className={`carnet-fiche${rappel && aVerifier > 0 ? " carnet-fiche--rappel" : ""}`} aria-labelledby="consigne-t">
                     <header>
-                      <h2 id="consigne-t">La consigne</h2>
+                      <h2 id="consigne-t">{t("consigne")}</h2>
                     </header>
                     <div className="carnet-fiche__corps">
-                      {consigne(scene.consigne, prof)}
+                      {scene.consigne.trim() ? <p className={styles.consigne}>{scene.consigne}</p> : <p className="sans-consigne">{t("sansConsigne", { prof })}</p>}
                       {elements.length ? <ListeACocher elements={elements} cochees={cochees} modifiable={scene.ecriture !== null} onCocher={(e, c) => void cocher(e, c)} /> : null}
                     </div>
                   </section>
@@ -502,14 +514,14 @@ export function SceneEleve({
                   <section className="carnet-fiche carnet-fiche--encre" aria-labelledby="encouragements-t">
                     <header>
                       <h2 id="encouragements-t">
-                        {majuscule(prof)} t’encourage
+                        {t("encourage", { prof: laProf })}
                       </h2>
                     </header>
                     <ul className="carnet-fiche__corps encres-recues">
                       {encouragements.map((c) => (
                         <li key={c}>
                           <TamponEncouragement categorie={c} taille="g" />
-                          {NOM_CATEGORIE[c]}
+                          {tm(c)}
                         </li>
                       ))}
                     </ul>
@@ -517,7 +529,7 @@ export function SceneEleve({
                 ) : null}
                 {/* Après une nouvelle remise, la dernière remarque reste lisible, repliée (F07.3) */}
                 {scene.etat === "valider" && scene.remarque ? (
-                  <FicheRemarque prof={prof} remarque={scene.remarque} pour={null} remis={null} replie livre={scene.livre} />
+                  <FicheRemarque prof={prof} nomDonne={nomDonne} remarque={scene.remarque} pour={null} remis={null} replie livre={scene.livre} />
                 ) : null}
               </div>
             </div>
@@ -527,6 +539,3 @@ export function SceneEleve({
     </div>
   );
 }
-
-const consigne = (texte: string, prof: string): ReactNode =>
-  texte.trim() ? <p className={styles.consigne}>{texte}</p> : <p className="sans-consigne">Pas de consigne écrite. Suis celle que {prof} t’a donnée.</p>;

@@ -1,6 +1,6 @@
 "use server";
 
-import { LIMITE_POUR_L_ELEVE } from "@/domaine/offre";
+import { getTranslations } from "next-intl/server";
 import { revaliderPartout } from "@/langues/revalider";
 import { clientDuPoste, etatDuPoste, noterActivite } from "@/serveur/poste";
 import { estUuid } from "@/serveur/recit";
@@ -17,11 +17,12 @@ import { phraseDeLaBase } from "@/serveur/base-traduite";
  */
 
 type Fait<T = object> = ({ ok: true } & T) | { ok: false; erreur: string };
-const REFUS = "Tu ne peux pas faire cela dans ce chapitre.";
 // Le livre a atteint sa taille gratuite : l'élève ne voit ni le pass ni son prix (F14-AC13)
-const refus = async (erreur: { code?: string; message: string } | null): Promise<{ ok: false; erreur: string }> => ({
-  ok: false, erreur: erreur?.code === "P0001" ? await phraseDeLaBase(erreur.message) : erreur?.code === "LIM01" ? LIMITE_POUR_L_ELEVE : REFUS,
-});
+const refus = async (erreur: { code?: string; message: string } | null): Promise<{ ok: false; erreur: string }> => {
+  if (erreur?.code === "P0001") return { ok: false, erreur: await phraseDeLaBase(erreur.message) };
+  const t = await getTranslations("eleveScene.actions");
+  return { ok: false, erreur: t(erreur?.code === "LIM01" ? "limite" : "refus") };
+};
 
 async function base() {
   const poste = await etatDuPoste();

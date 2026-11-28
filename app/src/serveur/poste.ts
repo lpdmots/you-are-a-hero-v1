@@ -2,6 +2,9 @@ import "server-only";
 import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
+import { TEMOIN_LANGUE_DU_POSTE } from "@/langues/adresses";
+import { langueOuSource, type Langue } from "@/langues/langues";
 import { normaliserIdentifiant, normaliserMotDePasse, codeValide } from "@/domaine/acces";
 import { dechiffrer, memeSecret } from "./chiffrement";
 import { env } from "./env";
@@ -27,10 +30,22 @@ const optionsCookie = (dureeSecondes: number) => ({
   maxAge: dureeSecondes,
 });
 
+/**
+ * La langue de la classe ouverte, gardée sur le poste pour que le proxy y mette les pages des élèves (F16.1). Elle
+ * reste après « Quitter la classe » : l'entrée du domaine des langues s'y rouvre dans la même langue.
+ */
+export function poserLaLangueDuPoste(magasin: Awaited<ReturnType<typeof cookies>>, langue: Langue): void {
+  magasin.set(TEMOIN_LANGUE_DU_POSTE, langue, optionsCookie(60 * 60 * 24 * 365));
+}
+
 export type EtatPoste = {
   posteId: string; classeId: string; inscriptionId: string | null; eleveId: string | null;
   /** L'année de la classe est terminée : « Lire » seul reste ouvert, jusqu'à la suppression de la classe (F15-AC16) */
   lectureSeule: boolean;
+  /** La langue de la classe (F16.1) : les écrans des élèves */
+  langue: Langue;
+  /** Le fuseau de la classe (F16.6) : ses horaires, la fermeture de la nuit, les dates que lisent les élèves */
+  fuseau: string;
 };
 
 /** État du poste d'après son cookie ; null si la classe n'y est pas, ou plus, ouverte. */
@@ -47,6 +62,8 @@ export const etatDuPoste = cache(async (): Promise<EtatPoste | null> => {
     inscriptionId: ligne.inscription_id ?? null,
     eleveId: ligne.eleve_id ?? null,
     lectureSeule: ligne.terminee === true,
+    langue: langueOuSource(ligne.langue),
+    fuseau: typeof ligne.fuseau === "string" && ligne.fuseau ? ligne.fuseau : FUSEAU_PAR_DEFAUT,
   };
 });
 
@@ -106,7 +123,7 @@ export async function ouvrirLaClasse(identifiantSaisi: string, motDePasseSaisi: 
   const motDePasse = normaliserMotDePasse(motDePasseSaisi);
   const { data: classe } = await service
     .from("classes")
-    .select("id, supprimee_le, classes_secrets(mot_de_passe_chiffre)")
+    .select("id, langue, supprimee_le, classes_secrets(mot_de_passe_chiffre)")
     .eq("identifiant", identifiant)
     .maybeSingle();
 
@@ -141,7 +158,9 @@ export async function ouvrirLaClasse(identifiantSaisi: string, motDePasseSaisi: 
   // La classe a pu être supprimée à l'instant : elle ne s'ouvre plus
   if (!posteId) return { ok: false, raison: "faux" };
   // Le cookie dure un peu plus que l'accès : c'est la base qui ferme la classe à 3 h.
-  (await cookies()).set(COOKIE_POSTE, jeton, optionsCookie(60 * 60 * 26));
+  const magasin = await cookies();
+  magasin.set(COOKIE_POSTE, jeton, optionsCookie(60 * 60 * 26));
+  poserLaLangueDuPoste(magasin, langueOuSource(classe.langue));
   return { ok: true };
 }
 

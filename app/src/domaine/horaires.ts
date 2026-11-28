@@ -3,13 +3,12 @@
  * d'autres plages pouvant s'ajouter. Ils se lisent à l'heure de la classe, qui suit
  * seule l'heure d'été et l'heure d'hiver (F06-AC80).
  */
-import { formaterDate } from "@/langues/formats";
+import { FUSEAU_PAR_DEFAUT, formaterDate } from "@/langues/formats";
 import type { Langue } from "@/langues/langues";
 import { majuscule } from "./texte";
 
 export type Plage = { jours: number[]; de: string; a: string }; // jours : 1 = lundi … 7 = dimanche ; heures « HH:MM »
 
-export const FUSEAU = "Europe/Paris";
 export const JOURS_COURTS = ["lun.", "mar.", "mer.", "jeu.", "ven.", "sam.", "dim."] as const;
 const JOURS_LONGS = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"] as const;
 
@@ -71,7 +70,7 @@ export const plageValide = (p: Plage): boolean =>
   /^\d{2}:\d{2}$/.test(p.de) && /^\d{2}:\d{2}$/.test(p.a) && minutes(p.de) < minutes(p.a);
 
 /** Jour de la semaine et minutes écoulées, à l'horloge du fuseau. */
-export function horlogeLocale(instant: Date, fuseau: string = FUSEAU): { jour: number; minutes: number } {
+export function horlogeLocale(instant: Date, fuseau: string = FUSEAU_PAR_DEFAUT): { jour: number; minutes: number } {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: fuseau, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
   }).formatToParts(instant);
@@ -81,14 +80,14 @@ export function horlogeLocale(instant: Date, fuseau: string = FUSEAU): { jour: n
 }
 
 /** La classe est-elle ouverte au travail à cet instant ? Sans limite, toujours (F06-AC27). */
-export function travailOuvert(limites: boolean, plages: readonly Plage[], instant: Date, fuseau: string = FUSEAU): boolean {
+export function travailOuvert(limites: boolean, plages: readonly Plage[], instant: Date, fuseau: string = FUSEAU_PAR_DEFAUT): boolean {
   if (!limites) return true;
   const { jour, minutes: m } = horlogeLocale(instant, fuseau);
   return plages.some((p) => p.jours.includes(jour) && m >= minutes(p.de) && m < minutes(p.a));
 }
 
 /** Heure de fin de la plage en cours, ou null. */
-export function finDePlage(limites: boolean, plages: readonly Plage[], instant: Date, fuseau: string = FUSEAU): string | null {
+export function finDePlage(limites: boolean, plages: readonly Plage[], instant: Date, fuseau: string = FUSEAU_PAR_DEFAUT): string | null {
   if (!limites) return null;
   const { jour, minutes: m } = horlogeLocale(instant, fuseau);
   const fins = plages.filter((p) => p.jours.includes(jour) && m >= minutes(p.de) && m < minutes(p.a)).map((p) => p.a);
@@ -96,7 +95,7 @@ export function finDePlage(limites: boolean, plages: readonly Plage[], instant: 
 }
 
 /** Quand le travail rouvre : « demain, 8 h 30 », « lundi, 8 h 30 », « 13 h 30 » ; null si jamais. */
-export function prochaineOuverture(plages: readonly Plage[], instant: Date, fuseau: string = FUSEAU): string | null {
+export function prochaineOuverture(plages: readonly Plage[], instant: Date, fuseau: string = FUSEAU_PAR_DEFAUT): string | null {
   const { jour, minutes: m } = horlogeLocale(instant, fuseau);
   for (let dans = 0; dans <= 7; dans += 1) {
     const j = ((jour - 1 + dans) % 7) + 1;

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { LectureClient } from "@/composants/lecture/LectureClient";
 import type { LivreLu, PassageLu } from "@/domaine/lecture";
 
@@ -8,6 +9,7 @@ import type { LivreLu, PassageLu } from "@/domaine/lecture";
  * du passage. Ni référence, ni état, ni « Hors du livre » : rien de cela ne le concerne.
  */
 export function LectureEleve({ eleveId, projet, titre, livre, depart }: { eleveId: string; projet: string; titre: string; livre: LivreLu; depart: string }) {
+  const t = useTranslations("eleves.lecteur");
   const bandeau = (p: PassageLu) => (
     <div className="lu-bandeau">
       <span className="lu-bandeau__chapitre">
@@ -24,7 +26,7 @@ export function LectureEleve({ eleveId, projet, titre, livre, depart }: { eleveI
           pourEleve
           cle={`lecture-essai:${projet}:${eleveId}`}
           reprendre={false}
-          titre="Lire à l’essai"
+          titre={t("essai")}
           sousTitre={titre}
           quitter={`/travail/lecture/${projet}`}
           bandeau={bandeau}

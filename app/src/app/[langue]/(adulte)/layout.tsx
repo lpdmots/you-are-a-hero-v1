@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { Suspense, type ReactNode } from "react";
 import { AidesIa } from "@/composants/AidesIa";
 import { DicteeDeLAdulte } from "@/composants/dictee/Dictee";
+import { FuseauDuCompte } from "@/composants/FuseauDuCompte";
 import { EspaceAdulte } from "@/composants/EspaceAdulte";
 import { TEMOIN_COLONNE, type Repli } from "@/domaine/projets";
 import { Messages } from "@/composants/Messages";
@@ -27,7 +28,8 @@ export default async function Espace({ children, params }: { children: ReactNode
   const compte = { createur: enseignant.createur, aidesProposees: enseignant.reglagesIa.proposer, aidesMasquees: enseignant.aidesMasquees, aUnProjet: !!colonne };
   const invitation = invitationALaVideoIa({ ...compte, aideUtilisee: false }) && !(await aUtiliseUneAide(enseignant));
   return (
-    <TextesDesEcrans params={params}>
+    <TextesDesEcrans params={params} fuseau={enseignant.fuseau}>
+      <FuseauDuCompte fuseau={enseignant.fuseau} />
       <Messages>
         <ProjetCourant depart={colonne}>
           <AidesIa reglages={enseignant.reglagesIa}>

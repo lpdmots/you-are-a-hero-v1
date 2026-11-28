@@ -35,7 +35,7 @@ export default async function PageInscrire({ params }: { params: Promise<{ id: s
           <div>
             <h1>{t("titre")}</h1>
             <p>
-              {classe.nom} · {libelleAnnee(classe.anneeDebut)}
+              {classe.nom} · {libelleAnnee(classe.anneeDebut, classe.anneeCivile)}
             </p>
           </div>
         </header>

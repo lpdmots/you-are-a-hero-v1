@@ -1,13 +1,13 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { aiguiller, languesOuvertes } from "@/langues/adresses";
+import { ENTETE_DU_CHEMIN, PAGE_D_UNE_CLASSE_OUVERTE, TEMOIN_LANGUE_DU_POSTE, aiguiller, cheminDansLaLangue, languesOuvertes } from "@/langues/adresses";
 import { estLangue, type Langue } from "@/langues/langues";
 
 /**
  * Les routes qui ne sont pas des pages (fichiers, aides de l'IA, images, livre, tâches) : elles ne vivent pas
  * sous le segment de langue et ne reçoivent pas de langue. Les pages, elles, oui (F16).
  */
-const SANS_LANGUE = /^\/(?:coeurs|copie|diagnostic|dictee|ia|images|livre|llms\.txt|taches|robots\.txt|sitemap\.xml)(?:\/|$)/;
+const SANS_LANGUE = /^\/(?:coeurs|copie|diagnostic|dictee|ia|images|langue-du-poste|livre|llms\.txt|taches|robots\.txt|sitemap\.xml)(?:\/|$)/;
 
 /** L'espace des élèves et le lien de lecture n'ont pas de compte Supabase : rien à rafraîchir (F12.1). */
 const SANS_COMPTE = /^\/(?:classe|travail|lire)(?:\/|$)/;
@@ -42,8 +42,12 @@ export async function proxy(request: NextRequest) {
   const aiguillage = aiguiller(languesOuvertes() ? (request.headers.get("host") ?? request.nextUrl.host) : null, pathname);
   if ("renvoi" in aiguillage) {
     const url = request.nextUrl.clone();
-    url.pathname = aiguillage.renvoi;
-    return NextResponse.redirect(url, 308);
+    // L'entrée des élèves se rouvre dans la langue de la dernière classe de ce poste ; jamais gardé en mémoire
+    // par le navigateur, puisqu'elle peut changer
+    const duPoste = langueDuPoste(request);
+    const entree = pathname === "/classe";
+    url.pathname = entree && duPoste && duPoste !== "fr" ? cheminDansLaLangue(duPoste, "/classe") : aiguillage.renvoi;
+    return NextResponse.redirect(url, entree ? 307 : 308);
   }
 
   // Sans session ni poste de classe, l'accueil est le même pour tous : sa copie gardée en cache, à la
@@ -53,6 +57,8 @@ export async function proxy(request: NextRequest) {
   if (interne === "/" && process.env.ACCUEIL_SANS_CACHE !== "1" && !request.cookies.has("poste") && !aUneSession(request)) {
     return versLaPage(request, aiguillage.langue, "/vitrine", search);
   }
+  // Une classe ouverte se lit dans sa langue, sur l'un ou l'autre domaine (F16.1) ; l'entrée, dans celle de l'adresse
+  if (PAGE_D_UNE_CLASSE_OUVERTE.test(interne)) return versLaPage(request, langueDuPoste(request) ?? aiguillage.langue, interne, search);
   if (SANS_COMPTE.test(interne)) return versLaPage(request, aiguillage.langue, interne, search);
   interne = interne === "/" ? "" : interne;
   return rafraichir(request, (claims) => {
@@ -69,10 +75,19 @@ export function langueDeLaPage(aiguillage: { langue: Langue; publique: boolean }
   return !aiguillage.publique && estLangue(langueDuCompte) ? langueDuCompte : aiguillage.langue;
 }
 
+/** La langue de la classe ouverte sur ce poste, d'après son témoin ; null s'il n'en dit pas une que l'outil connaît. */
+function langueDuPoste(request: NextRequest): Langue | null {
+  const valeur = request.cookies.get(TEMOIN_LANGUE_DU_POSTE)?.value;
+  return estLangue(valeur) ? valeur : null;
+}
+
 /** La page interne `/[langue]/…`, rendue à l'adresse demandée, avec l'en-tête de langue posé par le seul proxy. */
 function versLaPage(request: NextRequest, langue: Langue, interne: string, search: string): NextResponse {
   const entetes = new Headers(request.headers);
   entetes.set(ENTETE_DE_LANGUE, langue);
+  const vue = new URLSearchParams(search);
+  vue.delete("_rsc");
+  entetes.set(ENTETE_DU_CHEMIN, `${request.nextUrl.pathname}${vue.size ? `?${vue}` : ""}`);
   const url = request.nextUrl.clone();
   url.pathname = `/${langue}${interne === "/" ? "" : interne}`;
   url.search = search;

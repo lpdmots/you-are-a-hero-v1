@@ -9,6 +9,7 @@ import { livresARelire, MOTIFS_DE_REFUS, type LivreARelire } from "@/serveur/rel
 import { classerSignalement, publierLeLivre, refuserLeLivre, relancerLAnalyse, retirerLeLivre } from "./actions";
 import { livresPubliesPourLePorteur, MOTIFS_DE_SIGNALEMENT, signalementsATraiter } from "@/serveur/signalements";
 import styles from "../admin.module.css";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
 
 export const metadata: Metadata = { title: "Bibliothèque — Administration" };
 
@@ -27,7 +28,7 @@ const REFUS: Record<string, string> = {
   "sans-motif-retrait": "Écrivez le motif du retrait : l’adulte le reçoit.",
 };
 
-const jour = (iso: string) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }).format(new Date(iso));
+const jour = (iso: string) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", timeZone: FUSEAU_PAR_DEFAUT }).format(new Date(iso));
 /** « P12 » : « Passage 12 » ; « S7 » : « Scène 7 » ; « I3 » : « Image 3 » ; « livre » : ce qui est autour des passages. */
 const nomDuRepere = (r: string) =>
   r === "livre" ? "Autour des passages" : `${{ P: "Passage", S: "Scène", I: "Image" }[r[0] as "P" | "S" | "I"] ?? r} ${r.slice(1)}`;

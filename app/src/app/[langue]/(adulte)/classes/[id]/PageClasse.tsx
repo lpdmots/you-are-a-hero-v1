@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAttente } from "@/composants/Attente";
@@ -13,6 +13,8 @@ import { MessageAuChargement } from "@/composants/MessageAuChargement";
 import { useMessage } from "@/composants/Messages";
 import { formerIdentifiant, identifiantConvient, identifiantPourClasse } from "@/domaine/acces";
 import { libelleAnnee } from "@/domaine/annee";
+import { villeDuFuseau } from "@/domaine/fuseaux";
+import { de } from "@/domaine/texte";
 import { trier } from "@/domaine/eleves";
 import type { AgeDesLecteurs } from "@/domaine/aides-ia";
 import { formaterDate } from "@/langues/formats";
@@ -21,10 +23,11 @@ import type { Classe } from "@/serveur/lectures";
 import { AideClasses } from "../AideClasses";
 import { horairesEnTexte } from "../MesClasses";
 import {
-  annulerRetrait, changerMotDePasse, proposerMotDePasse, renommerClasse, retirerEleve, rouvrirClasse,
+  annulerRetrait, changerMotDePasse, proposerMotDePasse, reglerLangueEtFuseau, renommerClasse, retirerEleve, rouvrirClasse,
   supprimerClasse, supprimerClassePassee, terminerAnnee, voirCodes, voirMotDePasse, reglerBibliotheque,
 } from "../actions";
 import styles from "../classes.module.css";
+import { LangueEtFuseau, nomDeLaLangue } from "../LangueEtFuseau";
 import { PanneauEleve } from "./PanneauEleve";
 import { PanneauHoraires } from "./PanneauHoraires";
 
@@ -35,11 +38,12 @@ type Ouvert =
   | { sorte: "terminer"; id: string; nom: string; annee: string; projets: number }
   | { sorte: "motDePasse"; neuf: string }
   | { sorte: "renommer" }
+  | { sorte: "langue"; langue: Langue; fuseau: string }
   | { sorte: "supprimer-passee" }
   | null;
 
-// « 6 octobre 2026 », à l'heure de Paris
-const dateLongue = (langue: Langue, iso: string): string => formaterDate(langue, new Date(iso), { day: "numeric", month: "long", year: "numeric" });
+// « 6 octobre 2026 », à l'heure du compte
+const dateLongue = (langue: Langue, iso: string, fuseau?: string): string => formaterDate(langue, new Date(iso), { day: "numeric", month: "long", year: "numeric" }, fuseau);
 
 /** Une classe : ses élèves à gauche, ses trois fiches à droite (F01.1, F06.4). */
 export function PageClasse({
@@ -51,6 +55,7 @@ export function PageClasse({
   const tc = useTranslations("classes.classe");
   const tm = useTranslations("metier");
   const langue = useLocale();
+  const fuseauDuCompte = useTimeZone();
   const routeur = useRouter();
   const dire = useMessage();
   const { attente, lancer } = useAttente();
@@ -67,7 +72,7 @@ export function PageClasse({
   const [erreurIdentifiant, setErreurIdentifiant] = useState<string | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
 
-  const annee = libelleAnnee(classe.anneeDebut);
+  const annee = libelleAnnee(classe.anneeDebut, classe.anneeCivile);
   const n = classe.eleves.length;
   const liste = trier(classe.eleves);
   const enCours = classe.enCours;
@@ -144,7 +149,7 @@ export function PageClasse({
     });
   const demanderMotDePasse = () =>
     lancer("proposer", async () => {
-      setOuvert({ sorte: "motDePasse", neuf: await proposerMotDePasse() });
+      setOuvert({ sorte: "motDePasse", neuf: await proposerMotDePasse(classe.id) });
     });
   const confirmerMotDePasse = (neuf: string) =>
     lancer("motDePasse", async () => {
@@ -163,12 +168,12 @@ export function PageClasse({
     setOuvert({ sorte: "renommer" });
   };
   // L'identifiant suit le nom s'il en était tiré ; celui que l'enseignant a choisi autrement reste
-  const tireDuNom = classe.identifiant.startsWith(identifiantPourClasse(classe.nom));
+  const tireDuNom = classe.identifiant.startsWith(identifiantPourClasse(classe.nom, classe.langue));
   const ecrireNom = (valeur: string) => {
     setNom(valeur);
     if (identifiantEcrit || !tireDuNom) return;
     setErreurIdentifiant(null);
-    setIdentifiant(valeur.trim() && !identifiantConvient(classe.identifiant, valeur) ? identifiantPourClasse(valeur) : classe.identifiant);
+    setIdentifiant(valeur.trim() && !identifiantConvient(classe.identifiant, valeur, classe.langue) ? identifiantPourClasse(valeur, classe.langue) : classe.identifiant);
   };
   const renommer = () => {
     setErreur(null);
@@ -179,6 +184,18 @@ export function PageClasse({
       setOuvert(null);
       routeur.refresh();
       if (r.identifiant) dire({ texte: tc("nouvelIdentifiant", { identifiant: r.identifiant }) });
+    });
+  };
+  // La langue et l'heure de la classe (F16-AC23, AC24)
+  const reglerLangue = (choisie: Langue, fuseau: string) => {
+    setErreur(null);
+    lancer("langue", async () => {
+      const r = await reglerLangueEtFuseau(classe.id, choisie, fuseau);
+      if (!r.ok) return setErreur(r.erreur);
+      setOuvert(null);
+      routeur.refresh();
+      const ville = villeDuFuseau(fuseau, langue);
+      dire({ texte: t("langueEtFuseau.fait", { langue: nomDeLaLangue(langue, choisie), ville, deVille: de(ville) }) });
     });
   };
   const supprimer = () =>
@@ -220,6 +237,9 @@ export function PageClasse({
                   <button type="button" onClick={() => { fermer(); ouvrirRenommer(); }}>
                     {tc("renommer")}
                   </button>
+                  <button type="button" onClick={() => { fermer(); setErreur(null); setOuvert({ sorte: "langue", langue: classe.langue, fuseau: classe.fuseau }); }}>
+                    {t("langueEtFuseau.titre")}
+                  </button>
                   {!n && !classe.projets.length ? (
                     <button type="button" onClick={() => { fermer(); supprimer(); }}>
                       {tc("supprimer")}
@@ -240,7 +260,7 @@ export function PageClasse({
         <div className={`note note--ok ${styles.bande}`}>
           <Icone nom="coche" />
           <div>
-            <p>{tc.rich("anneeTerminee", { date: dateLongue(langue, classe.termineeLe), b: (m) => <b>{m}</b> })}</p>
+            <p>{tc.rich("anneeTerminee", { date: dateLongue(langue, classe.termineeLe, fuseauDuCompte), b: (m) => <b>{m}</b> })}</p>
           </div>
           <span className={styles.bandeCmd}>
             <button type="button" className="btn" disabled={attente === "rouvrir"} aria-busy={attente === "rouvrir" || undefined} onClick={rouvrir}>
@@ -527,6 +547,31 @@ export function PageClasse({
         </Dialogue>
       ) : null}
 
+      {ouvert?.sorte === "langue" ? (
+        <Dialogue
+          titre={t("langueEtFuseau.titre")}
+          onFermer={() => setOuvert(null)}
+          boutons={
+            <button type="button" className="btn btn--primaire" disabled={attente === "langue"} aria-busy={attente === "langue" || undefined} onClick={() => reglerLangue(ouvert.langue, ouvert.fuseau)}>
+              {tc("enregistrer")}
+            </button>
+          }
+        >
+          <LangueEtFuseau
+            id="classe-reglee"
+            langue={ouvert.langue}
+            fuseau={ouvert.fuseau}
+            onLangue={(l) => setOuvert({ ...ouvert, langue: l })}
+            onFuseau={(f) => setOuvert({ ...ouvert, fuseau: f })}
+          />
+          {erreur ? (
+            <p className="erreur" role="alert">
+              <Icone nom="alerte" />
+              {erreur}
+            </p>
+          ) : null}
+        </Dialogue>
+      ) : null}
       {ouvert?.sorte === "renommer" ? (
         <Dialogue
           titre={tc("renommer")}

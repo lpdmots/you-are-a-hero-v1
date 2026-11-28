@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { debutDuChapitre } from "@/domaine/lecture";
+import { nomPourLesEleves } from "@/serveur/adulte";
 import { livreALirePourLEleve } from "@/serveur/lecture";
 import { contexteDeTravail, histoiresDuPoste } from "@/serveur/recit-eleve";
 import { Messages } from "@/composants/Messages";
@@ -8,7 +10,9 @@ import { EnteteEleve } from "../../EnteteEleve";
 import { DepartEleve, type CahierDeDepart } from "./DepartEleve";
 import { LectureEleve } from "./LectureEleve";
 
-export const metadata: Metadata = { title: "Lire à l’essai" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getTranslations("eleves.lecteur"))("essai") };
+}
 
 type Props = { params: Promise<{ projet: string }>; searchParams: Promise<{ depart?: string }> };
 
@@ -48,7 +52,7 @@ export default async function Page({ params, searchParams }: Props) {
       <DepartEleve
         projet={projet}
         titre={titre}
-        prof={contexte.prof}
+        prof={nomPourLesEleves(contexte.nomAffiche, contexte.poste.langue)}
         cahiers={cahiers}
         departDuLivre={livre.departId ? { id: livre.departId, repere: { imageId: histoire.imageId, visuelChoisi: histoire.visuelChoisi, visuelDefaut: histoire.visuelDefaut } } : null}
         lisibles={Object.keys(livre.passages)}

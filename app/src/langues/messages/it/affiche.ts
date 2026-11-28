@@ -1,0 +1,38 @@
+import type { Catalogue } from "../fr";
+
+export const affiche: Catalogue["affiche"] = {
+  page: {
+    titre: "Stampa",
+    retour: "Torna a {nom}",
+    ceQuOnImprime: "Cosa stampare",
+    etiquettes: "Etichette degli alunni",
+    affiche: "Poster della classe",
+    eleves: "Alunni",
+    touteLaClasse: "Tutta la classe",
+    maison: "Con nome utente e password della classe",
+    maisonAide: "Per lavorare a casa. Se la password cambia, queste etichette vanno ristampate.",
+    compteEtiquettes: "<b>{n, plural, one {# etichetta} other {# etichette}}</b> su {nf, plural, one {# foglio} other {# fogli}}",
+    aucunEleve: "Nessun alunno iscritto: niente da stampare.",
+    imprimer: "Stampa",
+    imprimerFeuilles: "Stampa {nf, plural, one {# foglio} other {# fogli}}",
+    aDecouper: "Da ritagliare: ogni alunno tiene la sua.",
+    uneFeuille: "<b>1 foglio</b>, da appendere vicino ai computer.",
+    imprimerAffiche: "Stampa il poster",
+    afficheAide: "Riporta la password della classe, non i codici degli alunni.",
+    feuilleEtiquettes: "Foglio di etichette {i} di {nf}",
+    feuilleNumero: "Foglio {i} di {nf}",
+    apercuAffiche: "Anteprima del poster della classe",
+  },
+  feuilles: {
+    tonCode: "Il tuo codice",
+    identifiant: "Nome utente: <b>{identifiant}</b>",
+    motDePasse: "Password: <b>{motDePasse}</b>",
+    titre: "Per aprire la classe",
+    adresse: "Apri questo indirizzo",
+    ecrisIdentifiant: "Scrivi il nome utente della classe",
+    ecrisMotDePasse: "Scrivi la password della classe",
+    prenomEtCode: "Clicca sul tuo nome, poi scrivi il tuo codice",
+    codeSurEtiquette: "Il tuo codice è sulla tua etichetta.",
+    souci: "Un problema? Parlane con {enseignant}.",
+  },
+};

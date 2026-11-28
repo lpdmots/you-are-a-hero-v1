@@ -6,7 +6,8 @@
  * - Code personnel : quatre chiffres.
  * À la saisie, les majuscules et les espaces en trop sont ignorés (F06-AC81).
  */
-import { MOTS } from "./mots";
+import type { Langue } from "@/langues/langues";
+import { MOTS_PAR_LANGUE } from "./mots";
 
 /** Tirage entier dans [0, n[ ; remplaçable dans les tests. */
 export type Tirage = (n: number) => number;
@@ -32,32 +33,45 @@ export const formerIdentifiant = (saisie: string): string => lettresEtChiffres(s
  * (décisions du 9 octobre 2026). « CM1-CM2 » donne « cm1cm2 ». L'enseignant peut
  * toujours en écrire un autre ; s'il est pris, c'est lui qui choisit.
  */
-export function identifiantPourClasse(nomClasse: string): string {
+export function identifiantPourClasse(nomClasse: string, langue: Langue = "fr"): string {
   const base = lettresEtChiffres(nomClasse).slice(0, 30);
-  return base.length < 3 ? `classe${base}` : base;
+  return base.length < 3 ? `${CLASSE_EN_MOTS[langue]}${base}` : base;
 }
 
-/** Un identifiant voisin à suggérer quand celui-ci est pris : « cm2tigre ». */
-export const autreIdentifiant = (identifiant: string, tirer: Tirage): string =>
-  `${identifiant.slice(0, 20)}${MOTS[tirer(MOTS.length)]}`;
+/** Le mot qui allonge un nom de classe trop court, dans la langue de la classe (F16.6) : « classe », « class »… */
+const CLASSE_EN_MOTS: Record<Langue, string> = { fr: "classe", en: "class", de: "klasse", es: "clase", it: "classe" };
+
+/** Un identifiant voisin à suggérer quand celui-ci est pris : « cm2tigre », « year4tiger ». */
+export const autreIdentifiant = (identifiant: string, tirer: Tirage, langue: Langue = "fr"): string => {
+  const mots = MOTS_PAR_LANGUE[langue];
+  return `${identifiant.slice(0, 20)}${mots[tirer(mots.length)]}`;
+};
 
 /**
  * Vrai si l'identifiant va déjà avec ce nom de classe : « cm2 », ou « cm2 » suivi d'un
  * mot simple. Quand la classe change de nom, il n'y a alors rien à proposer d'autre.
  */
-export function identifiantConvient(identifiant: string, nomClasse: string): boolean {
-  const base = identifiantPourClasse(nomClasse);
+export function identifiantConvient(identifiant: string, nomClasse: string, langue: Langue = "fr"): boolean {
+  const base = identifiantPourClasse(nomClasse, langue);
   if (!identifiant.startsWith(base)) return false;
   const suite = identifiant.slice(base.length);
-  return suite === "" || (MOTS as readonly string[]).includes(suite);
+  return suite === "" || MOTS_PAR_LANGUE[langue].includes(suite);
 }
 
-/** « tigre nuage 42 » : deux mots différents, deux chiffres de 10 à 99. */
-export function motDePassePropose(tirer: Tirage): string {
-  const premier = MOTS[tirer(MOTS.length)];
-  let second = MOTS[tirer(MOTS.length)];
-  while (second === premier) second = MOTS[tirer(MOTS.length)];
+/** « tigre nuage 42 », « tiger cloud 42 » : deux mots différents de la langue de la classe, deux chiffres de 10 à 99 (F16-AC26). */
+export function motDePassePropose(tirer: Tirage, langue: Langue = "fr"): string {
+  const mots = MOTS_PAR_LANGUE[langue];
+  const premier = mots[tirer(mots.length)];
+  let second = mots[tirer(mots.length)];
+  while (second === premier) second = mots[tirer(mots.length)];
   return `${premier} ${second} ${10 + tirer(90)}`;
+}
+
+/** Un mot de passe de la forme proposée, ses deux mots pris dans la liste de la classe (F16.6). */
+export function motDePasseDeLaListe(motDePasse: string, langue: Langue): boolean {
+  const morceaux = motDePasse.split(" ");
+  const mots = MOTS_PAR_LANGUE[langue];
+  return morceaux.length === 3 && morceaux[0] !== morceaux[1] && mots.includes(morceaux[0]) && mots.includes(morceaux[1]) && /^[1-9][0-9]$/.test(morceaux[2]);
 }
 
 const TROP_SIMPLES = new Set(["0000", "1111", "2222", "3333", "4444", "5555", "6666", "7777", "8888", "9999", "1234", "4321", "0123"]);
@@ -81,3 +95,10 @@ export const ESSAIS = {
   entreeFausseParReseau: 100,
   attenteEntreeMinutes: 5,
 } as const;
+
+/**
+ * Le nom d'une classe après le mot qui la dit (« Klasse 4b · Frau Becker ») : sans ce mot quand le nom le porte
+ * déjà, comme souvent en allemand (« Klasse Klasse 4b »). Le français garde le nom tel quel.
+ */
+export const nomApresLeMot = (nom: string, langue: Langue): string =>
+  langue === "fr" ? nom : nom.replace(new RegExp(`^${CLASSE_EN_MOTS[langue]}\\s+(?=\\S)`, "i"), "");

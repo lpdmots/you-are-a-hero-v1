@@ -16,3 +16,9 @@ export function papierDuNavigateur(langues: readonly string[]): Papier {
   const region = langues[0]?.split(/[-_]/)[1]?.toUpperCase();
   return region && PAYS_DU_LETTER.has(region) ? "letter" : "a4";
 }
+
+/** Les dimensions de chaque papier, en millimètres. */
+export const DIMENSIONS_DU_PAPIER: Record<Papier, { largeur: number; hauteur: number }> = {
+  a4: { largeur: 210, hauteur: 297 },
+  letter: { largeur: 215.9, hauteur: 279.4 },
+};

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
-import { anneesOffertes } from "@/domaine/annee";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { mesClasses } from "@/serveur/lectures";
 import { MesClasses } from "./MesClasses";
@@ -16,7 +15,9 @@ export default async function PageMesClasses({ searchParams }: { searchParams: P
   return (
     <MesClasses
       classes={classes}
-      annees={anneesOffertes(new Date())}
+      langueDuCompte={enseignant.langue}
+      fuseauDuCompte={enseignant.fuseau}
+      aujourdhui={new Date().toISOString()}
       aideMasquee={enseignant.aidesMasquees.includes("classes")}
       aideVue={magasin.get("aide-classes")?.value === "vue"}
       nouvelle={nouvelle === "1"}

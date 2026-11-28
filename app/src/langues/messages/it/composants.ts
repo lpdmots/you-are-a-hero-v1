@@ -86,7 +86,7 @@ export const composants: Catalogue["composants"] = {
     retirerTitre: "Rimuovi",
     aucun: "Ancora nessuna voce.",
     ajouter: "Aggiungi una voce",
-    rappel: "Non hai spuntato {n, plural, =1 {una casella} other {# caselle}} di «Ho pensato a».",
+    rappel: "Non hai segnato {n, plural, =1 {una casella} other {# caselle}} di «Ho pensato a».",
     decompte: "{coches, plural, one {# su {total} spuntato} other {# su {total} spuntati}}",
   },
 };

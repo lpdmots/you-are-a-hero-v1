@@ -20,6 +20,9 @@ import { preparation } from "./en/preparation";
 import { suivi } from "./en/suivi";
 import { fiches } from "./en/fiches";
 import { classes } from "./en/classes";
+import { eleves } from "./en/eleves";
+import { eleveScene } from "./en/eleveScene";
+import { affiche } from "./en/affiche";
 
 /** Les textes de l'outil en anglais britannique (F16.3), traduits par Claude d'après `fr.ts`. */
 export const en: Catalogue = {
@@ -31,7 +34,7 @@ export const en: Catalogue = {
   },
   introuvable: {
     titre: "This page doesn’t exist",
-    aide: "The address may have changed, or what you’re looking for isn’t yours.",
+    aide: "The address may have changed, or you can’t open this page.",
     retour: "Back to the home page",
   },
   incident: {
@@ -76,6 +79,7 @@ export const en: Catalogue = {
     scene_hors_du_chapitre: "This scene is no longer in the chapter.",
     scene_inexistante: "This scene doesn’t exist.",
     scene_disparue: "This scene no longer exists.",
+    fuseau_inconnu: "This time zone isn't recognised.",
     version_disparue: "This version no longer exists.",
     projet_personnel_vos_scenes: "In a personal project, all the scenes are yours.",
     projet_personnel_deux_etats: "In a personal project, a scene is ‘In progress’ or ‘Ready’.",
@@ -132,4 +136,7 @@ export const en: Catalogue = {
   suivi,
   fiches,
   classes,
+  eleves,
+  eleveScene,
+  affiche,
 };

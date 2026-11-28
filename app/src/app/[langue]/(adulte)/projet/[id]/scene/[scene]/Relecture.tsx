@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { Icone } from "@/composants/Icone";
 import { useMessage } from "@/composants/Messages";
@@ -52,6 +52,7 @@ export function FicheDecision({
 }) {
   const t = useTranslations("scene.relecture");
   const langue = useLocale();
+  const fuseau = useTimeZone();
   const seul = sorte !== "eleve";
   const pourLivre = seul || etat === "valide" || etat === "prete";
   const prete = (
@@ -135,7 +136,7 @@ export function FicheDecision({
       <>
         <p>
           {derniere
-            ? t.rich("remisPar", { par: derniere.par ?? t("unEleve"), jour: jourEnMots(langue, derniere.le), b: (m) => <b>{m}</b> })
+            ? t.rich("remisPar", { par: derniere.par ?? t("unEleve"), jour: jourEnMots(langue, derniere.le, fuseau), b: (m) => <b>{m}</b> })
             : t("attendRelecture")}{" "}
           <Bulle question={t("validerQuestion")}>{t("validerReponse")}</Bulle>
         </p>
@@ -239,12 +240,13 @@ function Reprise({
 export function FicheRemarque({ remarque, qui }: { remarque: Remarque; qui: string | null }) {
   const t = useTranslations("scene.relecture");
   const langue = useLocale();
+  const fuseau = useTimeZone();
   return (
     <section className="carnet-fiche carnet-fiche--retour" aria-labelledby="remarque-t">
       <header>
         <Icone nom="demi-tour" />
         <h2 id="remarque-t">{qui ? t("votreRemarquePour", { qui }) : t("votreRemarque")}</h2>
-        <span className="fiche-tete__fin">{jourCourt(langue, remarque.creeLe)}</span>
+        <span className="fiche-tete__fin">{jourCourt(langue, remarque.creeLe, fuseau)}</span>
       </header>
       <div className="carnet-fiche__corps">
         {remarque.texte ? <p className="remarque__texte">{remarque.texte}</p> : <p className="sans-consigne">{t("sansRemarqueEcrite")}</p>}
@@ -254,17 +256,18 @@ export function FicheRemarque({ remarque, qui }: { remarque: Remarque; qui: stri
 }
 
 /** Quand une remise a été faite : « 29 septembre », avec l'heure quand deux remises sont du même jour. */
-export function quandDeRemise(remise: Remise, toutes: Remise[], langue: Langue): string {
-  const jour = jourCourt(langue, remise.remisLe);
-  const memeJour = toutes.filter((r) => jourCourt(langue, r.remisLe) === jour).length > 1;
-  return `${jour}${memeJour ? `, ${heureEnMots(langue, remise.remisLe)}` : ""}`;
+export function quandDeRemise(remise: Remise, toutes: Remise[], langue: Langue, fuseau?: string): string {
+  const jour = jourCourt(langue, remise.remisLe, fuseau);
+  const memeJour = toutes.filter((r) => jourCourt(langue, r.remisLe, fuseau) === jour).length > 1;
+  return `${jour}${memeJour ? `, ${heureEnMots(langue, remise.remisLe, fuseau)}` : ""}`;
 }
 
 /** Ce qu'un onglet ou une ligne dit d'une remise : « Remis le 29 septembre ». */
 export function useNomDeRemise(): (remise: Remise, toutes: Remise[]) => string {
   const t = useTranslations("scene.relecture");
   const langue = useLocale();
-  return (remise, toutes) => t("remisLe", { quand: quandDeRemise(remise, toutes, langue) });
+  const fuseau = useTimeZone();
+  return (remise, toutes) => t("remisLe", { quand: quandDeRemise(remise, toutes, langue, fuseau) });
 }
 
 /**
@@ -282,6 +285,7 @@ export function FicheRemises({
 }) {
   const t = useTranslations("scene.relecture");
   const langue = useLocale();
+  const fuseau = useTimeZone();
   const nomDeRemise = useNomDeRemise();
   if (remises.length === 0) return null;
   return (
@@ -304,7 +308,7 @@ export function FicheRemises({
                 </button>{" "}
                 · {nomEleve(r.eleveId)}
                 <p className="historique__date">
-                  {jourEnMots(langue, r.remisLe)}, {heureEnMots(langue, r.remisLe)}
+                  {jourEnMots(langue, r.remisLe, fuseau)}, {heureEnMots(langue, r.remisLe, fuseau)}
                 </p>
                 {suivies.map((x) => (
                   <p key={x.id} className="historique__retour">

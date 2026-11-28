@@ -6238,7 +6238,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lots 1 et 2 autorisés le même jour, chacun pour lui seul, et construits en local (plus bas) ; les
+  lots 1, 2 et 3 autorisés le même jour, chacun pour lui seul, et construits en local (plus bas) ; les
   autres attendent son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
@@ -6419,6 +6419,67 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    `langue_et_fuseau_des_classes` (langue de la classe ; quotas et fermeture
    de la nuit par le fuseau). *Dépend de 1. Preuve :* une classe allemande
    jouée en local, de l'affiche à la scène écrite par un élève.
+   **Construit en local le 28 novembre 2026** (autorisé le même jour pour ce lot
+   seul, « lance le lot 3 dans un autre chat »), un commit, rien poussé ni
+   appliqué à la vraie base :
+   - *Classe :* à la création, une ligne « Écrans des élèves en français · heure
+     de Paris » et « Modifier » ; langue proposée dans celle de l'adulte, fuseau
+     dans celui de son navigateur ; « Langue et heure de la classe » au menu de la
+     classe. Année « 2027 » là où elle est civile. Mots de passe d'une centaine
+     de mots par langue, vérifiés contre la liste de la classe ; identifiant sans
+     mot français.
+   - *Élèves :* 259 textes (`eleves`, `eleveScene`) et 30 de l'affiche et des
+     étiquettes (`affiche`), dans les quatre langues, l'élève tutoyé. Un poste
+     suit la langue de sa classe : témoin `langue-classe`, lu par `proxy.ts`,
+     remis à jour par `/langue-du-poste` quand l'enseignant la change.
+   - *Feuilles :* adresse de l'entrée dans la langue de la classe (F16-AC04),
+     cursive du pays (`polices/cursives.ts`), A4 ou Letter pour l'affiche, les
+     étiquettes, les fiches de rédaction et la fiche de l'histoire (F16-AC17).
+   - *Heures :* celle de la classe pour les horaires, la nuit et les dates des
+     élèves ; celle du compte pour les quotas et les dates de l'adulte. L'heure
+     de Paris ne s'écrit plus qu'une fois dans le code et une fois dans la base.
+   - *Migration `langue_et_fuseau_des_classes`* (base locale seulement) :
+     `classes.langue`, `classes.annee_civile`, `enseignants.fuseau` ; le fuseau
+     d'une classe se change, un fuseau inconnu est refusé (`fuseau_inconnu`) ;
+     `creer_classe` et `etat_poste` étendues ; quotas du jour et dictée du mois à
+     l'heure du compte.
+   - *Preuve :* `npm run verifier` (617 tests), `npm run test:base` (497) et la
+     compilation de production verts ; `langue-de-la-classe.test.ts` (unitaire et
+     base), un test par critère ; le français identique (contrôle par script). Une
+     classe jouée dans chacune des quatre langues, de l'affiche à la scène remise
+     (`npx playwright test --config playwright.local.config.ts langues-eleves`,
+     captures, sans mot français repère). Relecture indépendante par langue sur
+     38 captures : allemand 8, anglais 7,5, espagnol 8, italien 7,5 sur 10 ;
+     points corrigés, sauf ceux ci-dessous. Parcours Playwright non lancés,
+     selon sa règle.
+   - **Précisions prises en construisant, à faire confirmer par le porteur :**
+     1. *Fuseau du compte* pris du navigateur sans rien demander, et suivi s'il
+        change ; aucun réglage dans « Mon compte ».
+     2. *Année civile* d'après une liste de fuseaux (Amérique du Sud, Australie,
+        Nouvelle-Zélande, Afrique australe, Nouvelle-Calédonie), non d'après
+        l'hémisphère : La Réunion, Mayotte et Tahiti gardent le calendrier
+        français. Elle se fixe à la création.
+     3. *Cursive anglaise :* US Trad pour un fuseau des Amériques, sinon GB J.
+        Les fiches de rédaction n'ont pas de cursive ; la fiche de l'histoire
+        prend celle de la classe pour son titre.
+     4. *Entrée des élèves :* dans la langue de son adresse ; sur le domaine des
+        langues, `/classe` rouvre celle de la dernière classe du poste. La langue
+        changée par l'enseignant vaut au prochain chargement d'une page, jamais
+        pendant que l'élève écrit.
+     5. *Plafond mensuel commun à tous les comptes :* à l'heure du site.
+     6. *Prépositions soudées* devant le nom de l'enseignant (« alla maestra
+        Rossi », « del maestro Pérez »), `src/langues/souder.ts`.
+     7. *Mots retenus après relecture :* « Improve » côté élève en anglais,
+        « Deine Szene », « Your scene » pour « Tu t'en occupes », « Dein Code »,
+        « Bei Frau Becker abgeben », « Try it out » pour la lecture à l'essai.
+   - **Laissé à son avis, avec une recommandation :** les prénoms à l'écran des
+     élèves restent en Playwrite FR Trad, que les relecteurs lisent mal (« Sofia »
+     se lit « Pofia ») : leur donner aussi la cursive du pays (F16.4 ne le dit que
+     des documents imprimés) ; en anglais, l'état « To revise » veut dire
+     « réviser pour un contrôle » : « To improve », partout, adulte compris.
+   - *Vu, laissé à son lot :* la bibliothèque montre des livres français à une
+     classe étrangère (lot 11) ; l'adulte et l'élève lisent les phrases de choix
+     en français (lot 4).
 4. **Le livre dans chaque langue.** Langue du livre dans « Nouveau projet »
    et les réglages (F16-AC08, AC09) ; formules de renvoi et leur grammaire,
    dont l'élision italienne et la destination ajoutée (F16-AC10, AC11) ;

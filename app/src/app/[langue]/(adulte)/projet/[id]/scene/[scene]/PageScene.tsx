@@ -6,7 +6,7 @@ import { cocheesValides } from "@/domaine/verification";
 import { imagePossible } from "../../../actions-offre";
 import { useColonneCollee } from "@/composants/colonneCollee";
 import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
+import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Bulle } from "@/composants/Bulle";
@@ -123,6 +123,7 @@ export function PageScene({
   const tc = useTranslations("composants");
   const tcopie = useTranslations("copie");
   const langue = useLocale();
+  const fuseau = useTimeZone();
   const nomDeRemise = useNomDeRemise();
   const messagesIa = useMessagesDeLAide();
   const textesDesImages = useTextesDesImages();
@@ -169,7 +170,7 @@ export function PageScene({
   const montree = copies.find((c) => c.id === onglet) ?? null;
   /** Comment se nomme un texte gardé à part : « Texte de Bilal », « gardé à part mardi 6 octobre »… (F08.1) */
   const nom = (c: CopieGardee) => {
-    const n = nomDeTexteTraduit(tcopie, langue, c, eleves, projet.deClasse);
+    const n = nomDeTexteTraduit(tcopie, langue, c, eleves, projet.deClasse, fuseau);
     const prenom = n.arrete;
     // Qui l'a écrit, pour les phrases de la page, qui s'accordent avec lui
     const auteur: Auteur = c.sorte === "ancien" ? "ancien" : prenom ? "eleve" : c.eleveId ? "unEleve" : projet.deClasse ? "corrections" : "votre";
@@ -608,10 +609,10 @@ export function PageScene({
         barre: (
           <span className="copie__lecture">
             <Icone nom="oeil" />
-            {t("remisPar", { nom: nomEleve(remiseMontree.eleveId), jour: jourEnMots(langue, remiseMontree.remisLe), heure: heureEnMots(langue, remiseMontree.remisLe) })}
+            {t("remisPar", { nom: nomEleve(remiseMontree.eleveId), jour: jourEnMots(langue, remiseMontree.remisLe, fuseau), heure: heureEnMots(langue, remiseMontree.remisLe, fuseau) })}
           </span>
         ),
-        corps: <TexteLu texte={remiseMontree.texte} libelle={t("texteRemisLe", { jour: jourEnMots(langue, remiseMontree.remisLe) })} livre={livre} />,
+        corps: <TexteLu texte={remiseMontree.texte} libelle={t("texteRemisLe", { jour: jourEnMots(langue, remiseMontree.remisLe, fuseau) })} livre={livre} />,
       }
     : montree
     ? {
@@ -753,8 +754,8 @@ export function PageScene({
               : aDire[0].eleveId
                 ? t("gardeUnEleve")
                 : projet.deClasse
-                  ? t("gardeCorrections", { jour: jourEnMots(langue, aDire[0].gardeLe) })
-                  : t("gardeVotre", { jour: jourEnMots(langue, aDire[0].gardeLe) })}{" "}
+                  ? t("gardeCorrections", { jour: jourEnMots(langue, aDire[0].gardeLe, fuseau) })
+                  : t("gardeVotre", { jour: jourEnMots(langue, aDire[0].gardeLe, fuseau) })}{" "}
           {voir(aDire[0], !aDire[0].eleveId && aDire[0].sorte === "refus" && projet.deClasse ? t("voirCorrections") : t("voirTexte"))}
         </p>
       </div>

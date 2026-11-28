@@ -86,7 +86,7 @@ export const composants: Catalogue["composants"] = {
     retirerTitre: "Remove",
     aucun: "No items yet.",
     ajouter: "Add an item",
-    rappel: "You haven’t ticked {n, plural, =1 {one box} other {# boxes}} in “I remembered to”.",
+    rappel: "You still have {n, plural, =1 {one box} other {# boxes}} to tick in “I remembered to”.",
     decompte: "{coches, plural, one {# of {total} ticked} other {# of {total} ticked}}",
   },
 };

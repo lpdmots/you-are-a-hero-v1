@@ -65,7 +65,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
   const aChoix = projet.recit === "choix";
   const [t, tm, langue] = await Promise.all([getTranslations("projet"), getTranslations("metier"), getLocale().then(langueOuSource)]);
   // « 6 octobre, 10 h 42 » : le moment d'une version, dans la langue de la page (`etatEnMots` du serveur, sans « état du »)
-  const moment = (iso: string) => t("moment", { jour: jourCourt(langue, iso), heure: heureEnMots(langue, iso) });
+  const moment = (iso: string) => t("moment", { jour: jourCourt(langue, iso, enseignant.fuseau), heure: heureEnMots(langue, iso, enseignant.fuseau) });
 
   let contenu;
   if (onglet === "plan") {
@@ -243,7 +243,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
                           : null,
                       }
                     : null,
-                  publication: publicationAffichee(publication, publiable, adresseSite, langue),
+                  publication: publicationAffichee(publication, publiable, adresseSite, langue, enseignant.fuseau),
                   couverture: couverture?.image ? { id: couverture.image.id } : null,
                 },
               }
@@ -307,9 +307,9 @@ export default async function PageProjet({ params, searchParams }: Props) {
 }
 
 /** Où en est le livre dans la bibliothèque, tel que « Imprimer et partager » le dit (F15, « Côté enseignant »). */
-function publicationAffichee(pub: PublicationLue | null, empreinteActuelle: string | null, site: string, langue: Langue): PublicationAffichee {
+function publicationAffichee(pub: PublicationLue | null, empreinteActuelle: string | null, site: string, langue: Langue, fuseau: string): PublicationAffichee {
   // « 1 octobre », sans « 1er » : la date telle qu'Intl l'écrit, dans la langue de la page
-  const jourEnMots = (iso: string) => formaterDate(langue, new Date(iso), { day: "numeric", month: "long" });
+  const jourEnMots = (iso: string) => formaterDate(langue, new Date(iso), { day: "numeric", month: "long" }, fuseau);
   const e = pub?.etat ?? { sorte: "aucune" as const };
   const base = { le: null, motif: null, adresse: null, miseAJour: null, aJour: true, presentation: pub?.presentation ?? "", retirePar: null };
   if (e.sorte === "aucune") return { ...base, etat: "aucune" };

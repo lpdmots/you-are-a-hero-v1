@@ -11,6 +11,7 @@ import { clientService } from "@/serveur/supabase";
 import { supprimerLeCompte } from "@/serveur/suppression";
 import { lireReglagesIa, type ReglagesIa } from "@/domaine/aides-ia";
 import { estLangue } from "@/langues/langues";
+import { fuseauValide } from "@/domaine/fuseaux";
 import { estPapier } from "@/domaine/papier";
 import { enseignantCourant, exigerEnseignant } from "@/serveur/adulte";
 
@@ -151,4 +152,14 @@ export async function changerMotDePasse(actuel: string, nouveau: string): Promis
   if (error.code === "weak_password") return { ok: false, erreur: t("refuse") };
   if (error.code === "reauthentication_needed") return { ok: false, erreur: t("reconnexion") };
   return { ok: false, erreur: t("pasChange") };
+}
+
+/**
+ * Le fuseau du compte (F16.6, F16-AC28), pris du navigateur de l'adulte sans rien lui demander : ses quotas du
+ * jour et du mois, et les dates qu'il lit. La base refuse un fuseau qu'elle ne connaît pas ; l'ancien reste alors.
+ */
+export async function noterLeFuseau(fuseau: string): Promise<void> {
+  const enseignant = await exigerEnseignant();
+  if (!fuseauValide(fuseau) || fuseau === enseignant.fuseau) return;
+  await enseignant.supabase.from("enseignants").update({ fuseau }).eq("id", enseignant.id);
 }

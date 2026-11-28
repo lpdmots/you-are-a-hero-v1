@@ -101,7 +101,7 @@ export function PanneauEleve({
           <span>{prenom || eleve.prenom}</span>
         </span>
       }
-      sous={`${classe.nom} · ${libelleAnnee(classe.anneeDebut)}`}
+      sous={`${classe.nom} · ${libelleAnnee(classe.anneeDebut, classe.anneeCivile)}`}
       onFermer={onFermer}
       pied={<PiedFermer enregistre={enregistre} enCours={attente === "nom"} onFermer={onFermer} />}
     >

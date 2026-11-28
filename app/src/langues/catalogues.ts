@@ -43,7 +43,14 @@ export const ESPACES_DES_ECRANS = [
   "suivi",
   "fiches",
   "classes",
+  "affiche",
 ] as const satisfies readonly Espace[];
+
+/**
+ * Les pages des élèves (lot 3 du plan, 28 novembre 2026) : les écrans de l'application, qu'elles partagent avec
+ * l'adulte (copie, « Chemins », lecture), et les leurs, dans la langue de la classe.
+ */
+export const ESPACES_DES_ELEVES = [...ESPACES_DES_ECRANS, "eleves", "eleveScene"] as const satisfies readonly Espace[];
 
 export function textesDuNavigateur<E extends Espace>(langue: Langue, espaces: readonly E[] = ESPACES_DU_NAVIGATEUR as unknown as readonly E[]): Pick<Catalogue, E> {
   const catalogue = CATALOGUES[langue];
