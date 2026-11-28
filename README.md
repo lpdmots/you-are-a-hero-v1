@@ -23,7 +23,7 @@ lot 1 « Socle des langues » autorisé et construit en local le même jour**
 langue du compte, adresses traduites, `hreflang` et choix de la langue au pied
 derrière l'interrupteur `LANGUES_OUVERTES`, glossaire, formats `Intl`, messages
 de la base traduits, migration `langues` en base locale seulement, rien
-poussé ; ses précisions sont à faire confirmer,
+poussé ; ses huit précisions confirmées en bloc par le porteur le même jour,
 [plan](docs/plan.md#langues-f16-28-novembre-2026)) ; les autres lots attendent
 son instruction.
 

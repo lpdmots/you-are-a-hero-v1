@@ -6288,8 +6288,9 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      vus aussi dans le navigateur sur `onceuponaclassroom.localhost:4840`.
      Tests : `langues.test.ts` et `proxy-langues.test.ts` (unitaires),
      `tests/base/langues.test.ts` (F16-AC01 à AC03), un test par critère.
-   - **Précisions prises en construisant, à faire confirmer par le
-     porteur :**
+   - **Précisions prises en construisant, confirmées en bloc par le
+     porteur le 28 novembre 2026** (« Je confirme ») — ne plus les lui
+     soumettre :
      1. *Messages de la base :* aucune fonction réécrite. La phrase
         française de chaque `raise exception` sert de code ; l'application
         la reconnaît et la traduit (`src/langues/base.ts`). Un test refuse
