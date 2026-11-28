@@ -7,6 +7,7 @@ import {
   phraseEnMots, renvoisDe, NUMERO_VIDE, type Bloc, type Choix, type Droits, type ImageLigne, type Lettres, type Renvoi, type Texte,
 } from "@/domaine/copie";
 import type { FormuleRenvoi } from "@/domaine/preparation";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 
 /**
  * Les règles de la copie que Plate ne fournit pas (F05.2, F06.1) : elles s'écrivent contre
@@ -33,6 +34,7 @@ export type Regles = {
   projetId: string;
   sceneId: string;
   formule: FormuleRenvoi;
+  langue: LangueDuLivre;
   /** Scène → numéro imprimé, pour ce qui sort vers le presse-papiers */
   numeros: Record<string, number>;
   /** Les scènes où un choix peut mener : un choix collé vers une autre est écarté */
@@ -100,7 +102,7 @@ const echapper = (t: string): string => t.replace(/&/g, "&amp;").replace(/</g, "
 export const ReglesPlugin = createPlatePlugin({
   key: "regles",
   options: {
-    marques: true, droits: { role: "adulte" }, projetId: "", sceneId: "", formule: "rends", numeros: {}, scenes: [], actions: true,
+    marques: true, droits: { role: "adulte" }, projetId: "", sceneId: "", formule: "rends", langue: "fr", numeros: {}, scenes: [], actions: true,
     signaler: () => {}, confirmerDernierRenvoi: () => {},
   } as Regles,
 // Les surcharges parlent à Slate plus largement que les types de Plate ne le décrivent
@@ -455,7 +457,7 @@ export const ReglesPlugin = createPlatePlugin({
       setFragmentData(data: DataTransfer, origine?: string) {
         const fragment = e.api.getFragment() as Bloc[];
         if (fragment.length === 0) return;
-        const lignes = fragment.map((b) => (b.type === "choix" ? phraseEnMots(b, o().formule, numero) : lettresDe(b)));
+        const lignes = fragment.map((b) => (b.type === "choix" ? phraseEnMots(b, o(), numero) : lettresDe(b)));
         data.setData("application/x-slate-fragment", window.btoa(encodeURIComponent(JSON.stringify(fragment))));
         data.setData("application/x-copie-origine", JSON.stringify({ mode: origine === "cut" ? "coupe" : "copie", projet: o().projetId, scene: o().sceneId }));
         data.setData("text/plain", lignes.join("\n"));

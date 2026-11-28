@@ -96,7 +96,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
     const etape = estEtapePreparation(demande.etape) && etapesDe(projet.recit).includes(demande.etape) ? demande.etape : etapeDOuverture(preparation, plan.parties.length);
     contenu = (
       <PagePreparation
-        projet={{ id: projet.id, titre: projet.titre, organisation: projet.organisation, recit: projet.recit, herosAbsent: projet.herosAbsent }}
+        projet={{ id: projet.id, titre: projet.titre, organisation: projet.organisation, recit: projet.recit, langue: projet.langue, herosAbsent: projet.herosAbsent }}
         preparation={preparation}
         plan={plan}
         eleves={eleves}
@@ -186,7 +186,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
     );
     contenu = (
       <Livre
-        projet={{ id: projet.id, aChoix, deClasse, couverture: instantane.couverture?.id ?? null }}
+        projet={{ id: projet.id, aChoix, deClasse, langue: projet.langue, couverture: instantane.couverture?.id ?? null }}
         etape={etape}
         marques={marques}
         chemins={chemins ? afficherChemins(chemins, plan, projet.id) : null}

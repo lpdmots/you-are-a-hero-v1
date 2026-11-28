@@ -9,6 +9,7 @@ import {
   type Choix, type ChoixAuto, type Liaison, type Texte,
 } from "@/domaine/copie";
 import { choixDeLaLiaison, liaisonDuChoix } from "@/domaine/modifier-choix";
+import { langueDuLivre, type LangueDuLivre } from "@/langues/livre/langues";
 import { constructionsUtiles, estConstruction, estFormuleRenvoi, type Construction, type FormuleRenvoi } from "@/domaine/preparation";
 
 /**
@@ -38,17 +39,20 @@ export type AjoutAuPlan = {
   choix: { de: string; id: string }[];
 };
 
-/** La façon d'annoncer un numéro dans ce projet, et les constructions cochées dans sa préparation (F05). */
-async function ecritureDesChoix(e: Enseignant, projetId: string): Promise<{ formule: FormuleRenvoi; constructions: Construction[] }> {
-  const { data } = await e.supabase.from("preparations").select("formule_renvoi, constructions").eq("projet_id", projetId).maybeSingle();
+/** La langue du livre et la façon d'y annoncer un numéro, et les constructions cochées dans sa préparation (F05). */
+async function ecritureDesChoix(e: Enseignant, projetId: string): Promise<{ formule: FormuleRenvoi; langue: LangueDuLivre; constructions: Construction[] }> {
+  const [{ data }, projet] = await Promise.all([
+    e.supabase.from("preparations").select("formule_renvoi, constructions").eq("projet_id", projetId).maybeSingle(),
+    e.supabase.from("projets").select("langue").eq("id", projetId).maybeSingle(),
+  ]);
   const cochees = (((data?.constructions as string[] | null) ?? []).filter(estConstruction)) as Construction[];
-  return { formule: estFormuleRenvoi(data?.formule_renvoi) ? data.formule_renvoi : "rends", constructions: cochees.length ? cochees : ["neutre"] };
+  return { formule: estFormuleRenvoi(data?.formule_renvoi) ? data.formule_renvoi : "rends", langue: langueDuLivre(projet.data?.langue), constructions: cochees.length ? cochees : ["neutre"] };
 }
 
 /** Les constructions qui servent dans ce projet : un nouveau choix en tire une, et la garde (F05-AC11). */
 async function constructionsDuProjet(e: Enseignant, projetId: string): Promise<Construction[]> {
-  const { formule, constructions } = await ecritureDesChoix(e, projetId);
-  return constructionsUtiles(formule, constructions);
+  const { formule, langue, constructions } = await ecritureDesChoix(e, projetId);
+  return constructionsUtiles(formule, constructions, langue);
 }
 
 /**
@@ -132,7 +136,7 @@ export async function retirerChoix(
  */
 export async function lireChoix(
   e: Enseignant, sceneId: string, lienId: string,
-): Promise<{ ok: true; bloc: Choix | Liaison; formule: FormuleRenvoi; constructions: Construction[] } | EchecDuPlan> {
+): Promise<{ ok: true; bloc: Choix | Liaison; formule: FormuleRenvoi; langue: LangueDuLivre; constructions: Construction[] } | EchecDuPlan> {
   const lu = estUuid(lienId) ? await texteDuPlan(e, sceneId) : null;
   const bloc = lu ? (phraseDuRenvoi(lu.texte, lienId) ?? lu.texte.find((b): b is Choix | Liaison => (estChoix(b) || estLiaison(b)) && b.id === lienId)) : undefined;
   return lu && bloc ? { ok: true, bloc, ...(await ecritureDesChoix(e, lu.projetId)) } : refus(e, "choixHorsScene");

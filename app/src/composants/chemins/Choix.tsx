@@ -7,6 +7,7 @@ import { estChoix, type Choix, type Liaison } from "@/domaine/copie";
 import {
   automatisee, avecDestination, avecDestinationsOrdonnees, avecPhrase, avecUneDestinationDePlus, liensDuChoix, sansRenvoi, seuleDestination,
 } from "@/domaine/modifier-choix";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { constructionsUtiles, type Construction, type FormuleRenvoi } from "@/domaine/preparation";
 import { Contexte, type ContexteDeCopie, type Livre, type Services } from "../copie/contexte";
 import { FicheReglagesChoix, type GestesDeChoix } from "../copie/FicheChoix";
@@ -29,10 +30,10 @@ export type ServicesDuChoix = {
   projetId: string;
   chapitreId: string;
   /** Le livre autour du chapitre, d'après le plan : ses scènes, leurs numéros. La façon d'annoncer un numéro arrive avec le choix */
-  livre: Omit<Livre, "formule" | "constructions">;
+  livre: Omit<Livre, "formule" | "langue" | "constructions">;
   /** Ce que les réglages demandent au serveur : chercher une destination, créer une scène, fixer un numéro */
   services: Services;
-  lire: (sceneId: string, lienId: string) => Promise<{ ok: true; bloc: Choix | Liaison; formule: FormuleRenvoi; constructions: Construction[] } | { ok: false; erreur: string }>;
+  lire: (sceneId: string, lienId: string) => Promise<{ ok: true; bloc: Choix | Liaison; formule: FormuleRenvoi; langue: LangueDuLivre; constructions: Construction[] } | { ok: false; erreur: string }>;
   modifier: (sceneId: string, bloc: Choix) => Promise<{ ok: boolean; erreur?: string }>;
   /** Chacun dit son résultat, avec « Annuler » (F03-AC74) */
   supprimer: (sceneId: string, bloc: Choix) => Promise<Resultat>;
@@ -43,7 +44,7 @@ export type ServicesDuChoix = {
 
 const rien = () => {};
 
-type Lu = { bloc: Choix | Liaison; formule: FormuleRenvoi; constructions: Construction[] };
+type Lu = { bloc: Choix | Liaison; formule: FormuleRenvoi; langue: LangueDuLivre; constructions: Construction[] };
 
 export function PanneauDeChoix({
   scene, lienId, services, onRevenir, onOnglets, avant,
@@ -94,7 +95,7 @@ export function PanneauDeChoix({
   const contexte = useMemo<ContexteDeCopie | null>(
     () =>
       lu && {
-        livre: { ...services.livre, formule: lu.formule, constructions: lu.constructions },
+        livre: { ...services.livre, formule: lu.formule, langue: lu.langue, constructions: lu.constructions },
         droits: { role: "adulte" },
         lieu: { projetId: services.projetId, sceneId: scene.id, chapitreId: services.chapitreId },
         pourEleve: false,
@@ -132,9 +133,9 @@ export function PanneauDeChoix({
       if ("cible" in valeurs) changer(avecDestination(phrase, renvoi, (valeurs.cible as string | null) ?? null), 0);
     },
     // La phrase s'écrit : elle part après une courte pause dans la frappe
-    ecrire: (textes) => changer(avecPhrase(phrase, textes, livre.formule), 700),
-    automatiser: () => changer(automatisee(phrase, constructionsUtiles(livre.formule, livre.constructions)), 0),
-    ajouterDestination: ({ cible }) => changer(avecUneDestinationDePlus(phrase, cible, livre.formule), 0),
+    ecrire: (textes) => changer(avecPhrase(phrase, textes, livre), 700),
+    automatiser: () => changer(automatisee(phrase, constructionsUtiles(livre.formule, livre.constructions, livre.langue)), 0),
+    ajouterDestination: ({ cible }) => changer(avecUneDestinationDePlus(phrase, cible, livre), 0),
     retirerRenvoi: (renvoi) => changer(sansRenvoi(phrase, renvoi), 0),
     ordonner: (cibles) => changer(avecDestinationsOrdonnees(phrase, cibles), 0),
     supprimer: () => void partir(() => services.supprimer(scene.id, phrase)),

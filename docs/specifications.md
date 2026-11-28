@@ -3525,7 +3525,8 @@ choix seulement.
   27. », lorsque l'enseignante ajoute par « + » « Ponton — la voix du héron »,
   n° 16, alors la phrase devient « …cours au 27 ou au 16. », sans rien à
   réécrire ; une troisième destination se pose de même (« …au 27 ou au 16 ou
-  au 9. ») ; avec la formule « → 12 », « → 27 ou 16. ».
+  au 9. ») ; avec la formule « → 12 », « → 27 ou 16. ». Chaque langue du
+  livre a sa forme (F16-AC11).
 - **F05-AC26 — Choix caché puis proposé :** étant donné le choix « Déchiffrer
   les symboles » de S055 vers S062, qui porte le n° 38, lorsque l'enseignante
   utilise « Cacher ce choix (énigme) », alors la phrase disparaît du texte, la
@@ -9435,11 +9436,12 @@ le titre de chapitre imprimé suit la règle du titre de partie.
 
 **Décisions confirmées le 3 octobre 2026 — alignement et césure :**
 
-- **Par défaut :** le récit est justifié, avec césure française.
+- **Par défaut :** le récit est justifié, avec la césure de la langue du livre
+  (F16-AC13).
 - **Restrictions de la césure :** aucune dans les numéros, les titres, les
   phrases de choix et les actions de jeu, alignés à gauche ; aucune dans un
-  mot commençant par une majuscule ; aucune dans le dernier mot d'un
-  paragraphe ; trois lettres au moins de chaque côté de la coupure.
+  mot commençant par une majuscule, sauf en allemand, où tous les noms en
+  prennent une ; aucune dans le dernier mot d'un paragraphe ; trois lettres au moins de chaque côté de la coupure.
 - **Réglage du livre :** l'adulte peut choisir « aligné à gauche, sans
   césure » dans la présentation commune, pour des lecteurs fragiles ou si la
   césure lui déplaît sur papier. Le réglage vaut pour tout le livre.
@@ -9989,8 +9991,9 @@ images.
   12 », « allez au 12 »), alors le texte de départ de « Comment lire ce
   livre » et la phrase des dés imprimés s'adressent au lecteur au « vous »
   (« vous choisissez ce que fait le héros », « Ouvrez le livre au hasard ») ;
-  un texte de départ gardé sans retouche suit la formule si elle change ; un
-  texte retouché par l'adulte reste le sien.
+  un texte de départ gardé sans retouche suit la formule si elle change, et la
+  langue du livre de même (F16.4) ; un texte retouché par l'adulte reste le
+  sien.
 - **F11-AC119 — Scènes à la suite :** étant donné « Le hérisson qui voulait
   voir la mer », récit classique dont le chapitre « Le coquillage » compte
   trois scènes, et les réglages de départ, alors « Séparer les scènes par un
@@ -14737,6 +14740,13 @@ pluriels par `Intl`, qui remplace les 113 pluriels écrits à la main ; les
 **Décidé par le porteur le 28 novembre 2026,** avec les défauts pris sans
 objection :
 
+- **Construit en local le 28 novembre 2026** (lot 4 du
+  [plan](plan.md#langues-f16-28-novembre-2026)). Un libellé qui n'est pas à
+  l'infinitif (« Öffne die Tür ») ne se glisse pas dans « Wenn du … willst » :
+  la phrase prend la forme simple. L'accord devant le numéro se fait à
+  l'affichage et à l'impression, phrases écrites à la main comprises, sans
+  toucher au texte gardé. Les notes de marge du PDF de travail suivent la
+  langue de l'écran.
 - **Formules de renvoi propres à chaque langue,** avec leur grammaire :
   « Turn to 12. », « Lies weiter bei 12. », « Ve al 12. », « Vai al 12. »,
   et l'ajout d'une destination à une phrase finie (« or turn to », « oder
@@ -14935,19 +14945,21 @@ la maestra Rossi à Bologne.
 - **F16-AC09 — Changer la langue du livre :** étant donné un projet en
   anglais avec dix scènes écrites, lorsque l'adulte le passe en espagnol,
   alors les dix textes ne changent pas, et un nouveau choix se compose en
-  espagnol.
+  espagnol. Une phrase automatique, jamais gardée en texte, se compose dans la
+  langue du livre, comme elle suit la formule.
 - **F16-AC10 — Élision italienne :** étant donné un livre en italien dont un
   choix mène au passage 11, alors la phrase se termine par « all'11 » ; vers
   le passage 12, par « al 12 ».
 - **F16-AC11 — Destination ajoutée :** étant donné « Turn to 12. » en anglais,
   lorsque l'adulte ajoute une destination, alors la phrase devient « Turn to
-  12 or turn to 31. » (forme arrêtée à la construction), comme F05-AC66.
+  12 or turn to 31. », comme F05-AC66 ; « Lies weiter bei 12 oder bei 31. »,
+  « Ve al 12 o al 31. », « Vai al 12 o all’11. »
 - **F16-AC12 — Typographie :** étant donné un livre en allemand, alors le
   PDF ne pose aucune espace insécable avant « ? » ni « ! » ; en français, il
   les pose comme aujourd'hui.
 - **F16-AC13 — Césure :** étant donné un livre en allemand, alors le PDF
-  coupe « Abenteuergeschichte » selon les motifs allemands ; en breton, il ne
-  coupe aucun mot.
+  coupe « Abenteuergeschichte » selon les motifs allemands, la majuscule n'y
+  disant pas un nom propre ; en breton, il ne coupe aucun mot.
 - **F16-AC14 — Textes du livre :** étant donné un livre en espagnol, alors la
   dernière scène porte « Fin » et le héros par défaut s'appelle dans la
   langue du livre ; l'adulte peut les modifier.

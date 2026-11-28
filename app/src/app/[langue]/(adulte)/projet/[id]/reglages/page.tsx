@@ -38,7 +38,7 @@ export default async function Page({ params }: Props) {
           id: projet.id, titre: projet.titre, deClasse, lectureOuverte: projet.lectureOuverte, miseEnFormeEleves: projet.miseEnFormeEleves,
           imageId: projet.imageId, visuelChoisi: projet.visuelChoisi, visuelDefaut: projet.visuelDefaut,
           styleImages: projet.styleImages, styleAutre: projet.styleAutre, herosAbsent: projet.herosAbsent, consigneEcriture: projet.consigneEcriture,
-          ageDesLecteurs: projet.ageDesLecteurs,
+          ageDesLecteurs: projet.ageDesLecteurs, langue: projet.langue,
         }}
         classe={
           deClasse

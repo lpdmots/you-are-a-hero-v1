@@ -18,6 +18,7 @@ import {
 } from "@/domaine/preparation";
 import type { Organisation, Recit } from "@/domaine/projets";
 import { DESCRIPTION_PARTIE_MAX, type Partie, type Plan } from "@/domaine/recit";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { sansCoupureFautive } from "@/domaine/texte";
 import { ajouterPiste, ajouterQuestion, changerPiste, ecrireRubrique, orienterLIa, supprimerPiste, supprimerQuestion } from "../../actions-preparation";
 import { creerPartie, reglerPartie } from "../../actions-recit";
@@ -30,6 +31,8 @@ import styles from "./preparation.module.css";
 
 export type ProjetDuCarnet = {
   id: string; titre: string; organisation: Organisation; recit: Recit;
+  /** La langue du livre (F16) */
+  langue: LangueDuLivre;
   /** Le héros absent des images (F10.2) : son portrait ne sert pas aux images de scène */
   herosAbsent?: boolean;
 };

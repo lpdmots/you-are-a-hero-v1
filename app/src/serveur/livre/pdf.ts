@@ -3,7 +3,11 @@ import type { Enseignant } from "../adulte";
 import { projetDe } from "../lectures";
 import { estUuid } from "../recit";
 import { clientService } from "../supabase";
-import { heureEnMots, jourCourt } from "@/domaine/dates";
+import type { MotsDeTravail } from "@/domaine/composition";
+import { codeDePhrase, type Probleme } from "@/domaine/controles";
+import { heureEnMots, jourCourt } from "@/langues/formats";
+import type { Langue } from "@/langues/langues";
+import { traducteur } from "@/langues/serveur";
 
 /** Les PDF du livre déjà produits (F11.2) : les lister et les donner, sans rien composer. */
 
@@ -12,8 +16,40 @@ export const SEAU = "livres";
 /** Où l'aperçu d'un contenu est gardé dans le seau, sans son extension : `.pdf` et `.json` (carte des blocs). */
 export const cheminDeLApercu = (enseignantId: string, projetId: string, empreinte: string): string => `${enseignantId}/${projetId}/apercu-${empreinte}`;
 
-/** « état du 15 octobre, 10 h 02 » : la date que porte la mention « Version de travail ». */
-export const etatEnMots = (etatDu: string): string => `état du ${jourCourt(etatDu)}, ${heureEnMots(etatDu)}`;
+/**
+ * « état du 15 octobre, 10 h 02 » : la date que porte la mention « Version de travail », dans la langue de l'adulte et
+ * à son heure (F16.6).
+ */
+export const etatEnMots = (etatDu: string, e: Pick<Enseignant, "langue" | "fuseau">): string =>
+  traducteur(e.langue, "livre")("pdf.etatDu", { jour: jourCourt(e.langue, etatDu, e.fuseau), heure: heureEnMots(e.langue, etatDu, e.fuseau) });
+
+/** Les mots du PDF de travail et de l'aperçu, dans la langue de l'écran de l'adulte (décidé le 28 novembre 2026). */
+export function motsDuPdf(langue: Langue): MotsDeTravail {
+  const t = traducteur(langue, "livre");
+  return {
+    mention: t("pdf.mention"),
+    gravites: { bloque: t("pdf.bloque"), avert: t("pdf.avert"), info: t("pdf.info") },
+    numero: (n) => t("numero", { n: String(n) }),
+    page: t("pdf.page"),
+    numeroFixe: t("pdf.numeroFixe"),
+    enigme: t("pdf.enigme"),
+    aFinir: (n) => t("pdf.aFinir", { n }),
+    aucunPoint: t("pdf.aucunPoint"),
+    texteVide: t("pdf.texteVide"),
+    imageIntrouvable: t("pdf.imageIntrouvable"),
+    image: t("pdf.image"),
+  };
+}
+
+/** Ce qu'un point des contrôles dit dans la marge du PDF de travail, dans la langue de l'écran. */
+export function direUnPoint(langue: Langue): (p: Probleme) => string {
+  const t = traducteur(langue, "livre");
+  return (p) => {
+    if (p.sorte === "a-finir") return t("pdf.aFinirMarge");
+    const { quoi } = codeDePhrase(p);
+    return t(`points.${quoi.cle}`, quoi.valeurs);
+  };
+}
 
 export type PdfDuLivre = {
   id: string; sorte: "travail" | "definitif"; etatDu: string; empreinte: string; taille: number; pages: number; creeLe: string;
@@ -45,8 +81,9 @@ export async function adresseDuPdf(e: Enseignant, pdfId: string): Promise<string
   if (!data) return null;
   const projet = await projetDe(e, data.projet_id as string);
   // Le stockage n'écrit le nom du fichier qu'en caractères simples : les accents tombent
-  const titre = (projet?.titre ?? "Livre").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 '().,_-]+/g, " ").replace(/\s+/g, " ").trim() || "Livre";
-  const nom = `${titre} - ${data.sorte === "travail" ? "version de travail" : "livre"}.pdf`;
+  const t = traducteur(e.langue, "livre");
+  const titre = (projet?.titre ?? t("pdf.fichierSansTitre")).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9 '().,_-]+/g, " ").replace(/\s+/g, " ").trim() || t("pdf.fichierSansTitre");
+  const nom = `${titre} - ${data.sorte === "travail" ? t("pdf.fichierTravail") : t("pdf.fichierLivre")}.pdf`;
   const signe = await clientService().storage.from(SEAU).createSignedUrl(data.chemin as string, 300, { download: nom });
   return signe.data?.signedUrl ?? null;
 }

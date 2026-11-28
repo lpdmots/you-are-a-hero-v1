@@ -59,7 +59,7 @@ export const copie: Catalogue["copie"] = {
     laSceneMin: "the scene",
     imageCollee: "The image wasn’t pasted: add an image with the “Image” button.",
     choixSupprimes: "{n, plural, one {# choice deleted. The scene it led to is still there.} other {# choices deleted. The scenes they led to are still there.}}",
-    renvoisRetires: "{n, plural, one {# turn-to removed. The scene it led to is still there.} other {# turn-tos removed. The scenes they led to are still there.}}",
+    renvoisRetires: "{n, plural, one {# section number removed. The scene it led to is still there.} other {# section numbers removed. The scenes they led to are still there.}}",
     actionsSupprimees: "{n, plural, one {# game action deleted.} other {# game actions deleted.}}",
     imagesSupprimees: "{n, plural, one {# image deleted. It stays among the project’s images.} other {# images deleted. They stay among the project’s images.}}",
     choixDeplaces: "{n, plural, one {# choice moved.} other {# choices moved.}}",
@@ -161,6 +161,7 @@ export const copie: Catalogue["copie"] = {
   },
   choix: {
     leChoix: "The choice “{libelle}”",
+    suite: "Next",
     laSuite: "“Next”",
     supprime: "The choice “{libelle}” has been deleted.",
     suiteSupprimee: "“Next” has been deleted.",

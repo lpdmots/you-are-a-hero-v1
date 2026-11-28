@@ -4,6 +4,7 @@ import type { Etat } from "@/domaine/etats";
 import { createContext, useContext } from "react";
 import type { Choix, Droits, Paragraphe, SigneAction } from "@/domaine/copie";
 import type { Cadrage, Candidat } from "@/domaine/illustration";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import type { Construction, Formule, FormuleRenvoi, Objet } from "@/domaine/preparation";
 
 /**
@@ -28,6 +29,8 @@ export type Livre = {
   /** Récit à choix : sans lui, ni phrase de choix ni numéro (F05-AC19) */
   aChoix: boolean;
   formule: FormuleRenvoi;
+  /** La langue du livre (F16) : ses phrases de choix, ses renvois et son texte, quelle que soit celle de l'écran */
+  langue: LangueDuLivre;
   /** Les constructions cochées dans la préparation, pour tirer celle d'un nouveau choix */
   constructions: Construction[];
   /** Scène → numéro imprimé */
@@ -256,7 +259,7 @@ export function useCopie(): ContexteDeCopie {
 
 /** Sans récit à choix ni livre autour : une copie de récit classique, ou un texte en lecture. */
 export const LIVRE_SANS_CHOIX: Livre = {
-  aChoix: false, formule: "rends", constructions: ["neutre"], numeros: {}, scenes: [], ailleurs: {}, chapitres: [], fixes: {}, depart: null,
+  aChoix: false, formule: "rends", langue: "fr", constructions: ["neutre"], numeros: {}, scenes: [], ailleurs: {}, chapitres: [], fixes: {}, depart: null,
 };
 
 /** Les listes courtes, qui s'ouvrent au curseur ; toute autre fiche va dans le panneau. */

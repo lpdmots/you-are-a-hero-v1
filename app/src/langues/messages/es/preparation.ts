@@ -346,13 +346,12 @@ export const preparation: Catalogue["preparation"] = {
   },
   phrases: {
     phrasesDeChoix: "Frases de opción",
-    renvoi: "Cómo se envía al lector",
+    renvoi: "Cómo se remite al lector",
     formulations: "Cómo se escriben las nuevas opciones",
     toujours: "siempre propuesta",
     fleche: "Con la flecha, solo se usa la primera forma.",
     hasard: "En cada nueva opción, se elige al azar una de las formas marcadas, que luego se conserva.",
-    texteDeFin: "Texto final",
-    extrait: "La niebla se levanta. Lou y su padre vuelven al puerto.",
+    texteDeFin: "Texto de cierre",
   },
   erreurs: {
     nonEnregistre: "No se ha podido guardar. Inténtalo de nuevo.",

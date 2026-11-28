@@ -11,7 +11,7 @@ import type { Probleme } from "@/domaine/controles";
 import { conditionsDuLivre, type RaisonDeRefus } from "@/domaine/livre";
 import type { Composition } from "./composer";
 import { contenuDuLivre, empreinteDeLecture, livreDuContenu, type ImageDuProjet } from "./contenu";
-import { etatEnMots, pdfDe, SEAU, type PdfDuLivre } from "./pdf";
+import { direUnPoint, etatEnMots, motsDuPdf, pdfDe, SEAU, type PdfDuLivre } from "./pdf";
 import { traducteur } from "@/langues/serveur";
 
 /**
@@ -42,7 +42,7 @@ export async function instantaneDuLivre(e: Enseignant, projetId: string): Promis
   const [contenu, problemes] = await Promise.all([contenuDuLivre(e, projetId), controlesDuLivre(e, projetId)]);
   if (!contenu) return null;
   const chapitres = new Map(contenu.plan.parties.flatMap((p) => p.chapitres.flatMap((c) => c.scenes.map((s) => [s.id, { id: c.id, titre: c.titre }] as const))));
-  return { livre: livreDuContenu(contenu, problemes ?? []), etatDu, empreinte: contenu.empreinte, images: contenu.images, problemes: problemes ?? [], chapitres, couverture: contenu.couverture };
+  return { livre: livreDuContenu(contenu, problemes ?? [], direUnPoint(e.langue)), etatDu, empreinte: contenu.empreinte, images: contenu.images, problemes: problemes ?? [], chapitres, couverture: contenu.couverture };
 }
 
 /**
@@ -50,13 +50,13 @@ export async function instantaneDuLivre(e: Enseignant, projetId: string): Promis
  * demande. L'aperçu les prend allégées (900 points, la vignette de l'import) : leurs boîtes
  * ne changent pas, ses pages sont donc celles du PDF.
  */
-export async function composerLInstantane(i: Instantane, travail: boolean, allege = false): Promise<Composition> {
+export async function composerLInstantane(e: Enseignant, i: Instantane, travail: boolean, allege = false): Promise<Composition> {
   // Chromium n'est chargé qu'au moment de composer : les pages du projet, qui lisent le livre
   // sans le composer, n'emportent pas ses fichiers chez Vercel (seules les routes /livre/** les ont)
   const { composer } = await import("./composer");
   const service = clientService();
   return composer(i.livre, {
-    travail, etatDu: etatEnMots(i.etatDu),
+    travail, etatDu: etatEnMots(i.etatDu, e), mots: motsDuPdf(e.langue),
     lireImage: async (id) => {
       const image = i.images.get(id);
       if (!image) return null;
@@ -75,7 +75,7 @@ export async function composerLInstantane(i: Instantane, travail: boolean, alleg
 export async function produirePdfDeTravail(e: Enseignant, projetId: string): Promise<{ ok: true; pdf: PdfDuLivre } | { ok: false; erreur: string }> {
   const instantane = await instantaneDuLivre(e, projetId);
   if (!instantane) return { ok: false, erreur: traducteur(e.langue, "livre")("erreurs.projetIntrouvable") };
-  const composition = await composerLInstantane(instantane, true);
+  const composition = await composerLInstantane(e, instantane, true);
   const id = randomUUID();
   const chemin = `${e.id}/${projetId}/${id}.pdf`;
   const service = clientService();
@@ -116,7 +116,7 @@ export async function produirePdfDefinitif(e: Enseignant, projetId: string): Pro
     aChoix: projet.data.recit === "choix", convient: Boolean(projet.data.mise_en_page_convient_le), doute: false, imprimerOuvert: Boolean(projet.data.imprimer_ouvert_le),
   });
   if (!conditions.pdf.possible) return { ok: false, erreur: t("erreurs.definitifImpossible"), raisons: conditions.pdf.raisons };
-  const composition = await composerLInstantane(instantane, false);
+  const composition = await composerLInstantane(e, instantane, false);
   const id = randomUUID();
   const chemin = `${e.id}/${projetId}/${id}.pdf`;
   const service = clientService();

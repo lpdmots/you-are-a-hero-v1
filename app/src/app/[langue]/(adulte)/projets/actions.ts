@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { estLangueDuLivre, langueProposee } from "@/langues/livre/langues";
 import { estOnglet } from "@/domaine/projets";
 import { estVisuel, tirerVisuel } from "@/domaine/visuels";
 import { exigerEnseignant } from "@/serveur/adulte";
@@ -12,7 +13,7 @@ import { supprimerLeProjet } from "@/serveur/suppression";
 import { phraseDeLaBase } from "@/serveur/base-traduite";
 
 export type CreationProjet = {
-  organisation: "classe" | "personnel"; recit: "choix" | "classique"; titre: string; classeId: string | null;
+  organisation: "classe" | "personnel"; recit: "choix" | "classique"; titre: string; /** La langue du livre (F16-AC08) */ langue?: string; classeId: string | null;
   /** Le visuel que la carte montrait pendant la création, et celui que l'adulte a retenu lui-même (F10-AC21) */
   visuelDefaut?: string; visuelChoisi?: string | null;
   /** Une image attend d'être importée : la page de création s'en charge, puis ouvre le projet */
@@ -40,6 +41,8 @@ export async function creerProjet(demande: CreationProjet): Promise<{ erreur: st
       enseignant_id: enseignant.id,
       organisation: demande.organisation,
       recit: demande.recit,
+      // À défaut, celle de l'adulte : la langue des écrans, britannique pour l'anglais
+      langue: estLangueDuLivre(demande.langue) ? demande.langue : langueProposee(enseignant.langue),
       titre,
       classe_id: demande.organisation === "classe" ? demande.classeId : null,
       visuel_defaut: estVisuel(demande.visuelDefaut) ? demande.visuelDefaut : tirerVisuel(id),

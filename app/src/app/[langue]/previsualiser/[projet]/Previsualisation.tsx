@@ -21,7 +21,8 @@ export function Previsualisation({ projetId, version }: { projetId: string; vers
         <p className="lecteur__bandeau">
           <span>
             <Icone nom="oeil" />
-            {t.rich("bandeau", { b: (m) => <b>{m}</b> })}
+            {/* D'un seul tenant : l'écart entre les éléments du bandeau ne tient pas lieu d'espace avant « : » */}
+            <bdi>{t.rich("bandeau", { b: (m) => <b>{m}</b> })}</bdi>
           </span>
           <Link className="lien" href={`/projet/${projetId}/livre?etape=sortie&volet=partager`}>
             <Icone nom="fleche-g" />

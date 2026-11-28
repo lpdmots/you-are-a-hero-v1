@@ -390,8 +390,6 @@ export const preparation = {
     fleche: "Avec la flèche, seule la première forme est utilisée.",
     hasard: "À chaque nouveau choix, une des formes cochées est tirée au hasard, puis conservée.",
     texteDeFin: "Texte de fin",
-    /** Une fin d'histoire, au-dessus du texte de fin, pour le voir à sa place */
-    extrait: "La brume se lève. Lou et son père rentrent au port.",
   },
   /** Les refus des commandes de la Préparation */
   erreurs: {

@@ -352,7 +352,6 @@ export const preparation: Catalogue["preparation"] = {
     fleche: "Mit dem Pfeil wird nur die erste Form verwendet.",
     hasard: "Bei jeder neuen Entscheidung wird eine der angekreuzten Formen zufällig gewählt und dann beibehalten.",
     texteDeFin: "Schlusstext",
-    extrait: "Der Nebel lichtet sich. Lou und sein Vater kehren in den Hafen zurück.",
   },
   erreurs: {
     nonEnregistre: "Das konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",

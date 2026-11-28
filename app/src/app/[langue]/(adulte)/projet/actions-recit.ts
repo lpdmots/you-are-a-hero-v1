@@ -1,5 +1,6 @@
 "use server";
 
+import { estLangueDuLivre } from "@/langues/livre/langues";
 import { CODES_DES_LIMITES, type Limite } from "@/domaine/offre";
 import { listePropre } from "@/domaine/verification";
 import { estStyle, STYLE_AUTRE_MAX } from "@/domaine/illustration";
@@ -423,7 +424,7 @@ export async function reglerProjet(
   projetId: string,
   valeurs: {
     titre?: string; lectureOuverte?: boolean; miseEnFormeEleves?: boolean; styleImages?: string; styleAutre?: string; herosAbsent?: boolean; consigneEcriture?: string;
-    ageDesLecteurs?: string;
+    ageDesLecteurs?: string; langue?: string;
   },
 ): Promise<Fait> {
   const e = await exigerEnseignant();
@@ -450,6 +451,11 @@ export async function reglerProjet(
   if (valeurs.ageDesLecteurs !== undefined) {
     if (!estAge(valeurs.ageDesLecteurs)) return echec(t("ageInconnu"));
     maj.age_des_lecteurs = valeurs.ageDesLecteurs;
+  }
+  // La langue du livre (F16-AC09) : elle vaut pour ce que l'application écrit ; ce qui est écrit n'est pas retraduit
+  if (valeurs.langue !== undefined) {
+    if (!estLangueDuLivre(valeurs.langue)) return echec(t("reglageNonEnregistre"));
+    maj.langue = valeurs.langue;
   }
   if (Object.keys(maj).length === 0) return { ok: true };
   const { data, error } = await e.supabase.from("projets").update(maj).eq("id", projetId).select("id");

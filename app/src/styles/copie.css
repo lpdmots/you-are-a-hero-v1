@@ -830,6 +830,10 @@
   color: var(--graphite-3);
   background: var(--feuille);
 }
+/* « all’11 » : l'apostrophe reste hors de la pastille du numéro (F16-AC10) */
+.phrase-elision {
+  padding-right: 0.16em;
+}
 .renvoi-copie {
   padding: 0 0.3em;
   border-radius: 5px;

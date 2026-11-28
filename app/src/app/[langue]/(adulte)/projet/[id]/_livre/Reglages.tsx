@@ -1,5 +1,7 @@
 "use client";
 
+import { ECRITURES } from "@/langues/livre/ecriture";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { ouvrirOffreDuPass } from "@/composants/OffreDuPass";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -38,7 +40,7 @@ const PAGES_A_ECRIRE: CleDePage[] = ["commentLire", "fin"];
 export function VoletReglages({
   projet, titre, reglages: recus, pages: recues, des, feuille, prenoms, aDesEnigmes, regles, parties, ordre, apercu, onVoirApercu,
 }: {
-  projet: { id: string; aChoix: boolean; deClasse: boolean; couverture?: string | null };
+  projet: { id: string; aChoix: boolean; deClasse: boolean; langue: LangueDuLivre; couverture?: string | null };
   titre: string;
   reglages: ReglagesDuLivre;
   pages: PagesDuLivre;
@@ -61,7 +63,7 @@ export function VoletReglages({
 }) {
   const t = useTranslations("livre");
   const tr = useTranslations("livre.reglages");
-  const EXEMPLE = tr("exemple");
+  const EXEMPLE = ECRITURES[projet.langue].exemples.page;
   const [r, setR] = useState(recus);
   const [pages, setPages] = useState(recues);
   const [ouverte, setOuverte] = useState<CleDePage | null>(null);
@@ -127,7 +129,7 @@ export function VoletReglages({
                 <div className="cartes-reglage" role="radiogroup" aria-label={tr("police")}>
                   {(["vollkorn", "andika"] as const).map((p) => (
                     <CarteChoix key={p} nom="police" choisie={r.police === p} onChoisir={() => regler({ ...r, police: p })} etiquette={p === "vollkorn" ? "Vollkorn" : "Andika"} note={p === "vollkorn" ? tr("parDefaut") : tr("premiersLecteurs")}>
-                      <span className={`carte-reglage__exemple carte-reglage__exemple--${p}`}>{EXEMPLE}</span>
+                      <span className={`carte-reglage__exemple carte-reglage__exemple--${p}`} lang={projet.langue}>{EXEMPLE}</span>
                     </CarteChoix>
                   ))}
                 </div>
@@ -144,10 +146,10 @@ export function VoletReglages({
               <Groupe titre={tr("alignement")}>
                 <div className="cartes-reglage" role="radiogroup" aria-label={tr("alignement")}>
                   <CarteChoix nom="alignement" choisie={r.alignement === "justifie"} onChoisir={() => regler({ ...r, alignement: "justifie" })} etiquette={tr("justifie")} note={tr("parDefaut")}>
-                    <span className="carte-reglage__exemple carte-reglage__exemple--justifie">{EXEMPLE}</span>
+                    <span className="carte-reglage__exemple carte-reglage__exemple--justifie" lang={projet.langue}>{EXEMPLE}</span>
                   </CarteChoix>
                   <CarteChoix nom="alignement" choisie={r.alignement === "gauche"} onChoisir={() => regler({ ...r, alignement: "gauche" })} etiquette={tr("gauche")}>
-                    <span className="carte-reglage__exemple">{EXEMPLE}</span>
+                    <span className="carte-reglage__exemple" lang={projet.langue}>{EXEMPLE}</span>
                   </CarteChoix>
                 </div>
               </Groupe>
@@ -673,7 +675,7 @@ function PanneauDePage({
   cle, projet, titre, pages, zone, feuille, prenoms, aDesEnigmes, regles, large = false, desImprimes, onChange, onFermer, doublePage,
 }: {
   cle: CleDePage;
-  projet: { id: string; aChoix: boolean; deClasse: boolean; couverture?: string | null };
+  projet: { id: string; aChoix: boolean; deClasse: boolean; langue: LangueDuLivre; couverture?: string | null };
   titre: string;
   pages: PagesDuLivre;
   zone: { largeur: number; hauteur: number };

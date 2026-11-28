@@ -1,4 +1,5 @@
 import { avancement } from "@/domaine/suivi";
+import { langueDuLivre, type LangueDuLivre } from "@/langues/livre/langues";
 import type { ProjetDeLaColonne } from "@/domaine/projets";
 import "server-only";
 import { AGE_PAR_DEFAUT, estAge, type AgeDesLecteurs } from "@/domaine/aides-ia";
@@ -18,7 +19,7 @@ import { langueOuSource, type Langue } from "@/langues/langues";
  */
 
 export type ClasseCourte = {
-  id: string; nom: string; anneeDebut: number; enCours: boolean; nombreEleves: number;
+  id: string; nom: string; anneeDebut: number; anneeCivile: boolean; enCours: boolean; nombreEleves: number;
   /** Une classe passée supprimée (F14-AC27) : ses projets la gardent, sa page n'existe plus */
   supprimee: boolean;
 };
@@ -27,6 +28,8 @@ export type Projet = {
   titre: string;
   organisation: Organisation;
   recit: Recit;
+  /** La langue du livre (F16.1) */
+  langue: LangueDuLivre;
   dernierOnglet: Onglet;
   classe: ClasseCourte | null;
   /** Image de repérage (F10.1) */
@@ -47,13 +50,14 @@ export type Projet = {
   ageDesLecteurs: AgeDesLecteurs;
 };
 
-type LigneClasseCourte = { id: string; nom: string; annee_debut: number; terminee_le: string | null; supprimee_le?: string | null; inscriptions?: { retire_le: string | null }[] };
+type LigneClasseCourte = { id: string; nom: string; annee_debut: number; annee_civile?: boolean; terminee_le: string | null; supprimee_le?: string | null; inscriptions?: { retire_le: string | null }[] };
 const classeCourte = (c: LigneClasseCourte | null | undefined): ClasseCourte | null =>
   c
     ? {
         id: c.id,
         nom: c.nom,
         anneeDebut: c.annee_debut,
+        anneeCivile: c.annee_civile === true,
         enCours: c.terminee_le === null,
         nombreEleves: (c.inscriptions ?? []).filter((i) => i.retire_le === null).length,
         supprimee: Boolean(c.supprimee_le),
@@ -61,8 +65,8 @@ const classeCourte = (c: LigneClasseCourte | null | undefined): ClasseCourte | n
     : null;
 
 const SELECT_PROJET =
-  "id, titre, organisation, recit, dernier_onglet, image_id, visuel_choisi, visuel_defaut, lecture_ouverte, mise_en_forme_eleves, style_images, style_autre, heros_absent, consigne_ecriture, age_des_lecteurs, " +
-  "classes(id, nom, annee_debut, terminee_le, supprimee_le, inscriptions(retire_le))";
+  "id, titre, organisation, recit, langue, dernier_onglet, image_id, visuel_choisi, visuel_defaut, lecture_ouverte, mise_en_forme_eleves, style_images, style_autre, heros_absent, consigne_ecriture, age_des_lecteurs, " +
+  "classes(id, nom, annee_debut, annee_civile, terminee_le, supprimee_le, inscriptions(retire_le))";
 
 function projetDepuis(l: Record<string, unknown>): Projet {
   const classe = l.classes as LigneClasseCourte | LigneClasseCourte[] | null;
@@ -71,6 +75,7 @@ function projetDepuis(l: Record<string, unknown>): Projet {
     titre: l.titre as string,
     organisation: l.organisation as Organisation,
     recit: l.recit as Recit,
+    langue: langueDuLivre(l.langue),
     dernierOnglet: l.dernier_onglet as Onglet,
     classe: classeCourte(Array.isArray(classe) ? classe[0] : classe),
     imageId: (l.image_id as string | null) ?? null,

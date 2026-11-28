@@ -88,7 +88,7 @@ describe("PDF de travail (F11.2)", () => {
     const l = await livre();
     const avant = await instantaneDuLivre(enseignant(laurent), l.projet);
     await ecrire(l.depart, [paragraphe("La plage au matin, la brume s’épaissit."), choix("Aller au phare", l.fin)]);
-    const composition = await composerLInstantane(avant!, false);
+    const composition = await composerLInstantane(enseignant(laurent), avant!, false);
     const texte = (await lirePdf(composition.pdf)).map((x) => x.lignes.join(" ")).join(" ").replaceAll("­", "").replace(/\s+/g, " ");
     expect(texte).toContain("s’épaissi.");
     const apres = await instantaneDuLivre(enseignant(laurent), l.projet);

@@ -3,7 +3,8 @@
 import { getTranslations } from "next-intl/server";
 import { revaliderPartout } from "@/langues/revalider";
 import { DESCRIPTION_MAX, FICHE_MAX, ligne, lireAutresNoms, NOM_MAX, paragraphes } from "@/domaine/personnages";
-import { HEROS_SANS_NOM } from "@/domaine/preparation";
+import { langueDuLivre } from "@/langues/livre/langues";
+import { herosSansNom } from "@/domaine/preparation";
 import { exigerEnseignant } from "@/serveur/adulte";
 import { jeterLesPropositions, type SorteDeCarte } from "@/serveur/personnages";
 import { estUuid } from "@/serveur/recit";
@@ -59,7 +60,7 @@ export async function ajouterDesPersonnages(projetId: string, cartes: CarteSaisi
 
 /**
  * Le héros d'un onglet qui n'en a pas encore (F10.2, 18 octobre 2026) : le premier héros du
- * projet, sinon une carte « Le héros », créée au premier mot écrit dans l'étape.
+ * projet, sinon une carte « Le héros », dans la langue du livre, créée au premier mot écrit dans l'étape.
  */
 export async function premierHeros(projetId: string): Promise<Fait<{ id: string }>> {
   const e = await exigerEnseignant();
@@ -69,8 +70,11 @@ export async function premierHeros(projetId: string): Promise<Fait<{ id: string 
   if (deja?.length) return { ok: true, id: deja[0].id as string };
   // Le texte retenu commun et les idées de l'étape, écrits avant toute carte, vont à ce héros,
   // comme la migration l'a fait pour les projets existants
-  const { data: prep } = await e.supabase.from("preparations").select("personnages").eq("projet_id", projetId).maybeSingle();
-  const fait = await ajouterDesPersonnages(projetId, [{ nom: HEROS_SANS_NOM, heros: true, description: (prep?.personnages as string | undefined) ?? "" }]);
+  const [{ data: prep }, { data: projet }] = await Promise.all([
+    e.supabase.from("preparations").select("personnages").eq("projet_id", projetId).maybeSingle(),
+    e.supabase.from("projets").select("langue").eq("id", projetId).maybeSingle(),
+  ]);
+  const fait = await ajouterDesPersonnages(projetId, [{ nom: herosSansNom(langueDuLivre(projet?.langue)), heros: true, description: (prep?.personnages as string | undefined) ?? "" }]);
   if (!fait.ok) return fait;
   const id = fait.ids[0];
   await Promise.all([

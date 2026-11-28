@@ -1,17 +1,22 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore, useTransition, type CSSProperties, type ReactNode } from "react";
 import { ChoisirImage, type ChoixImage } from "@/composants/ChoisirImage";
 import { Etapes } from "@/composants/Etapes";
 import { Icone } from "@/composants/Icone";
+import { ChoixDeLaLangueDuLivre, useNomDeLaLangueDuLivre } from "@/composants/LangueDuLivre";
 import { deposer, type ImageReduite } from "@/composants/importer";
 import { couleurDe, initiales } from "@/domaine/eleves";
 import { adresseVisuel } from "@/domaine/visuels";
+import { langueOuSource } from "@/langues/langues";
+import { langueProposee, type LangueDuLivre } from "@/langues/livre/langues";
 import { choisirRepere } from "../../projet/actions-recit";
 import { creerProjet } from "../actions";
 import styles from "./nouveau.module.css";
+
+const sansAbonnement = () => () => undefined;
 
 type ClasseOfferte = { id: string; nom: string; annee: string; eleves: number };
 type Qui = "classe" | "personnel";
@@ -91,6 +96,10 @@ function Choix<T extends Qui | Recit>({
 type LivreGratuit = { scenes: number; images: number; prix: string };
 
 export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { classes: ClasseOfferte[]; visuelDefaut: string; gratuit?: LivreGratuit | null }) {
+  const tl = useTranslations("projets.langueDuLivre");
+  const nomDeLaLangue = useNomDeLaLangueDuLivre();
+  const ecran = langueOuSource(useLocale());
+  const idLangue = useId();
   const t = useTranslations("projets.nouveau");
   const tp = useTranslations("projets");
   const tm = useTranslations("metier");
@@ -105,6 +114,11 @@ export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { class
   const [titre, setTitre] = useState("");
   // Une seule classe en cours : elle est proposée ; sinon « Choisir plus tard »
   const [classe, setClasse] = useState<string>(classes.length === 1 ? classes[0].id : "");
+  // La langue du livre, proposée dans celle de l'adulte (F16.1) ; derrière « Modifier », pour ne pas alourdir le cas courant
+  const navigateur = useSyncExternalStore(sansAbonnement, () => navigator.language, () => undefined);
+  const [langueChoisie, setLangueChoisie] = useState<LangueDuLivre | null>(null);
+  const [langueOuverte, setLangueOuverte] = useState(false);
+  const langue = langueChoisie ?? langueProposee(ecran, navigateur);
   const [erreur, setErreur] = useState<string | null>(null);
   const [enCours, lancer] = useTransition();
   const question = useRef<HTMLHeadingElement>(null);
@@ -119,7 +133,7 @@ export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { class
     lancer(async () => {
       const locale = image && "locale" in image ? image.locale : null;
       const resultat = await creerProjet({
-        organisation: qui, recit, titre, classeId: qui === "classe" && classe ? classe : null,
+        organisation: qui, recit, titre, langue, classeId: qui === "classe" && classe ? classe : null,
         visuelDefaut, visuelChoisi: image && "visuel" in image ? image.visuel : null, avecImage: !!locale,
       });
       if (!resultat) return;
@@ -187,6 +201,21 @@ export function NouveauProjet({ classes, visuelDefaut, gratuit = null }: { class
               />
               <span className={styles.aide}>{t("titreChangeable")}</span>
             </label>
+            {langueOuverte ? (
+              <div className={styles.langue}>
+                <label htmlFor={idLangue}>{tl("champ")}</label>
+                <ChoixDeLaLangueDuLivre id={idLangue} langue={langue} onChoisir={setLangueChoisie} />
+                <span className={styles.aide}>{tl("aide")}</span>
+              </div>
+            ) : (
+              <p className={styles.langue}>
+                <span>{tl("ligne", { langue: nomDeLaLangue(langue) })}</span>
+                <button type="button" className="lien" onClick={() => setLangueOuverte(true)}>
+                  {tl("modifier")}
+                  <span className="vh"> — {tl("champ")}</span>
+                </button>
+              </p>
+            )}
             {qui === "classe" ? (
               classes.length ? (
                 <fieldset className={styles.classes}>

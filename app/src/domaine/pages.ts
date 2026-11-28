@@ -6,6 +6,8 @@
  * début ou à la fin.
  */
 
+import { LANGUES_DU_LIVRE, type LangueDuLivre } from "@/langues/livre/langues";
+import { avecLAdulte, ligneDeLaClasse, textesDuLivre } from "@/langues/livre/textes";
 import type { Lettres } from "./copie";
 
 /** Un texte court à mise en forme légère : des paragraphes de lettres (gras, italique, souligné). */
@@ -59,59 +61,61 @@ export type PagesDuLivre = {
 
 const paragraphe = (text: string): Lettres[] => [{ text }];
 
-export const TEXTE_COMMENT_LIRE: TexteLeger = [
-  paragraphe("Ce livre ne se lit pas d’une page à l’autre. Chaque passage porte un numéro."),
-  paragraphe("À la fin d’un passage, tu choisis ce que fait le héros : le numéro indiqué te dit où continuer ta lecture. Si tu arrives à une fin, tu peux recommencer et essayer un autre chemin."),
-];
-/** Le même texte pour un livre écrit au « vous » (« rendez-vous au 12 », « allez au 12 ») : F11-AC118 */
-export const TEXTE_COMMENT_LIRE_VOUS: TexteLeger = [
-  paragraphe("Ce livre ne se lit pas d’une page à l’autre. Chaque passage porte un numéro."),
-  paragraphe("À la fin d’un passage, vous choisissez ce que fait le héros : le numéro indiqué vous dit où continuer votre lecture. Si vous arrivez à une fin, vous pouvez recommencer et essayer un autre chemin."),
-];
-export const texteCommentLire = (auVous: boolean): TexteLeger => (auVous ? TEXTE_COMMENT_LIRE_VOUS : TEXTE_COMMENT_LIRE);
-export const TEXTE_ENIGMES = "Parfois, aucun numéro n’est donné : il faut le trouver en résolvant une énigme.";
-export const TEXTE_DES = "Pas de dé sous la main ? Ouvre le livre au hasard : la face imprimée en bas de la page de droite remplace le lancer.";
-export const TEXTE_DES_VOUS = "Pas de dé sous la main ? Ouvrez le livre au hasard : la face imprimée en bas de la page de droite remplace le lancer.";
-export const texteDes = (auVous: boolean): string => (auVous ? TEXTE_DES_VOUS : TEXTE_DES);
+/** « Comment lire ce livre », dans la langue du livre (F16-AC14) et à sa façon de dire « tu » ou « vous » (F11-AC118). */
+export function texteCommentLire(auVous: boolean, langue: LangueDuLivre = "fr"): TexteLeger {
+  const t = textesDuLivre(langue).commentLire;
+  return ((auVous && t.vous) || t.tu).map(paragraphe);
+}
+export const texteDesEnigmes = (langue: LangueDuLivre = "fr"): string => textesDuLivre(langue).commentLire.enigmes;
+export function texteDes(auVous: boolean, langue: LangueDuLivre = "fr"): string {
+  const t = textesDuLivre(langue).commentLire;
+  return (auVous && t.desVous) || t.desTu;
+}
 
-/** L'année scolaire d'une classe : « 2026-2027 ». */
-export const anneeScolaire = (anneeDebut: number): string => `${anneeDebut}-${anneeDebut + 1}`;
+/** L'année scolaire d'une classe : « 2026-2027 », ou « 2027 » là où elle est civile (F16.6). */
+export const anneeScolaire = (anneeDebut: number, civile = false): string => (civile ? `${anneeDebut}` : `${anneeDebut}-${anneeDebut + 1}`);
 
 /**
  * Les pages proposées à la première mise en page : en mode classe, la page des auteurs reprend
  * les prénoms seuls des élèves (F11-AC28) ; en mode personnel, elle n'est pas ajoutée d'office.
  */
-export function pagesParDefaut(o: {
+export type EntreeDesPages = {
+  /** La langue du livre (F16) : le français, si elle n'est pas dite */
+  langue?: LangueDuLivre;
   aChoix: boolean;
   deClasse: boolean;
   /** « Mme Laurent » ; l'auteur en mode personnel */
   adulte: string;
-  classe: { nom: string; anneeDebut: number } | null;
+  classe: { nom: string; anneeDebut: number; anneeCivile?: boolean } | null;
   prenoms: string[];
   annee: number;
   /** Un livre écrit au « vous » : « Comment lire ce livre » s'adresse au lecteur de la même façon (F11-AC118) */
   auVous?: boolean;
-}): PagesDuLivre {
+};
+
+export function pagesParDefaut(o: EntreeDesPages): PagesDuLivre {
+  const langue = o.langue ?? "fr";
+  const t = textesDuLivre(langue);
   return {
     titre: {
       forme: "modele", imageId: null, sousTitre: "",
-      ligne: o.deClasse && o.classe ? `La classe de ${o.classe.nom} de ${o.adulte}` : o.adulte,
-      annee: anneeScolaire(o.classe?.anneeDebut ?? o.annee),
+      ligne: o.deClasse && o.classe ? ligneDeLaClasse(langue, o.classe.nom, o.adulte) : o.adulte,
+      annee: anneeScolaire(o.classe?.anneeDebut ?? o.annee, o.classe?.anneeCivile),
       illustration: null,
     },
     auteurs: {
       presente: o.deClasse, forme: "modele", imageId: null, place: "debut",
-      introduction: "Ce livre a été écrit par", noms: [...o.prenoms], conclusion: o.adulte.trim() ? `avec ${o.adulte.trim()}` : "",
+      introduction: t.auteurs.introduction, noms: [...o.prenoms], conclusion: o.adulte.trim() ? avecLAdulte(langue, o.adulte.trim()) : "",
     },
-    commentLire: { presente: o.aChoix, forme: "modele", imageId: null, texte: texteCommentLire(o.auVous ?? false), enigmes: null },
+    commentLire: { presente: o.aChoix, forme: "modele", imageId: null, texte: texteCommentLire(o.auVous ?? false, langue), enigmes: null },
     feuille: { forme: "modele", imageId: null },
-    fin: { presente: false, forme: "modele", imageId: null, texte: [paragraphe("Fin")] },
+    fin: { presente: false, forme: "modele", imageId: null, texte: [paragraphe(t.fin)] },
   };
 }
 
 /** Les prénoms de la page des auteurs, par ordre alphabétique, sans tenir compte des accents. */
-export const nomsTries = (noms: string[]): string[] =>
-  noms.map((n) => n.trim()).filter(Boolean).sort((a, b) => a.localeCompare(b, "fr", { sensitivity: "base" }));
+export const nomsTries = (noms: string[], langue: LangueDuLivre = "fr"): string[] =>
+  noms.map((n) => n.trim()).filter(Boolean).sort((a, b) => a.localeCompare(b, langue, { sensitivity: "base" }));
 
 /** Deux ou trois colonnes selon le nombre de prénoms (F11-AC105). */
 export const colonnesDesNoms = (n: number): 1 | 2 | 3 => (n <= 6 ? 1 : n <= 16 ? 2 : 3);
@@ -136,38 +140,47 @@ export function texteLegerPropre(v: unknown, defaut: TexteLeger): TexteLeger {
   );
 }
 
-/** Les pages lues dans la base, complétées par celles proposées : ce qui manque prend la valeur par défaut. */
 /**
- * Un texte de départ gardé sans retouche suit la formule du livre : le texte au « tu » d'un livre passé au « vous »
- * (ou l'inverse) devient celui de sa formule ; un texte retouché par l'adulte reste le sien (F11-AC118).
+ * Un texte de départ gardé sans retouche suit le livre : sa façon de dire « tu » ou « vous » (F11-AC118), et sa langue
+ * (F16.4) ; un texte retouché par l'adulte reste le sien.
  */
 const texteDeDepart = (garde: TexteLeger, defaut: TexteLeger): TexteLeger =>
-  [TEXTE_COMMENT_LIRE, TEXTE_COMMENT_LIRE_VOUS].some((d) => texteSimple(d) === texteSimple(garde)) ? defaut : garde;
+  LANGUES_DU_LIVRE.some((l) => [false, true].some((v) => texteSimple(texteCommentLire(v, l)) === texteSimple(garde))) ? defaut : garde;
+/** Le même suivi pour une ligne : celle d'une autre langue, laissée telle quelle, devient celle de la langue du livre. */
+const ligneDeDepart = (garde: string, defaut: string, dans: (l: LangueDuLivre) => string): string => (LANGUES_DU_LIVRE.some((l) => dans(l) === garde) ? defaut : garde);
 
-export function pagesPropres(brut: unknown, defaut: PagesDuLivre): PagesDuLivre {
+/**
+ * Les pages lues dans la base, complétées par celles proposées : ce qui manque prend la valeur par défaut. `entree` :
+ * ce qui a fait ces valeurs, pour reconnaître celles d'une autre langue que l'adulte n'a pas retouchées.
+ */
+export function pagesPropres(brut: unknown, defaut: PagesDuLivre, entree?: EntreeDesPages): PagesDuLivre {
   const r = (brut && typeof brut === "object" ? brut : {}) as Record<string, Record<string, unknown> | undefined>;
   const t = r.titre ?? {};
   const a = r.auteurs ?? {};
   const c = r.commentLire ?? {};
   const f = r.feuille ?? {};
   const fin = r.fin ?? {};
+  // La page de fin ne suit la langue que tant qu'elle n'est pas dans le livre : « The End » se choisit aussi en français
+  const texteFin = texteLegerPropre(fin.texte, defaut.fin.texte);
+  const classe = entree?.deClasse ? entree.classe : null;
+  const adulte = entree?.adulte.trim() ?? "";
   return {
     titre: {
-      forme: forme(t.forme), imageId: image(t.imageId), sousTitre: texte(t.sousTitre, 200, defaut.titre.sousTitre), ligne: texte(t.ligne, 200, defaut.titre.ligne),
+      forme: forme(t.forme), imageId: image(t.imageId), sousTitre: texte(t.sousTitre, 200, defaut.titre.sousTitre), ligne: ligneDeDepart(texte(t.ligne, 200, defaut.titre.ligne), defaut.titre.ligne, (l) => (classe ? ligneDeLaClasse(l, classe.nom, entree!.adulte) : defaut.titre.ligne)),
       annee: texte(t.annee, 40, defaut.titre.annee), illustration: image(t.illustration),
     },
     auteurs: {
       presente: presente(a.presente, defaut.auteurs.presente), forme: forme(a.forme), imageId: image(a.imageId), place: a.place === "fin" ? "fin" : "debut",
-      introduction: texte(a.introduction, 200, defaut.auteurs.introduction),
+      introduction: ligneDeDepart(texte(a.introduction, 200, defaut.auteurs.introduction), defaut.auteurs.introduction, (l) => textesDuLivre(l).auteurs.introduction),
       noms: Array.isArray(a.noms) ? a.noms.filter((n): n is string => typeof n === "string").map((n) => n.slice(0, 80)).slice(0, 200) : defaut.auteurs.noms,
-      conclusion: texte(a.conclusion, 200, defaut.auteurs.conclusion),
+      conclusion: ligneDeDepart(texte(a.conclusion, 200, defaut.auteurs.conclusion), defaut.auteurs.conclusion, (l) => (adulte ? avecLAdulte(l, adulte) : defaut.auteurs.conclusion)),
     },
     commentLire: {
       presente: presente(c.presente, defaut.commentLire.presente), forme: forme(c.forme), imageId: image(c.imageId),
       texte: texteDeDepart(texteLegerPropre(c.texte, defaut.commentLire.texte), defaut.commentLire.texte), enigmes: typeof c.enigmes === "boolean" ? c.enigmes : null,
     },
     feuille: { forme: forme(f.forme), imageId: image(f.imageId) },
-    fin: { presente: presente(fin.presente, defaut.fin.presente), forme: forme(fin.forme), imageId: image(fin.imageId), texte: texteLegerPropre(fin.texte, defaut.fin.texte) },
+    fin: { presente: presente(fin.presente, defaut.fin.presente), forme: forme(fin.forme), imageId: image(fin.imageId), texte: presente(fin.presente, defaut.fin.presente) || !LANGUES_DU_LIVRE.some((l) => textesDuLivre(l).fin === texteSimple(texteFin)) ? texteFin : defaut.fin.texte },
   };
 }
 

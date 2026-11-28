@@ -1,7 +1,7 @@
 import "server-only";
 import { carnetDe, histoireDuProjet } from "./ia/aides/contexte";
 import { traducteur } from "@/langues/serveur";
-import { guidage, HEROS_SANS_NOM, ongletDuHeros, type Rubrique } from "@/domaine/preparation";
+import { guidage, estSansNom, ongletDuHeros, type Rubrique } from "@/domaine/preparation";
 import type { Enseignant } from "./adulte";
 import { idees as aideIdees, questions as aideQuestions, retenons as aideRetenons, type EntreeEtape } from "./ia/aides/preparation";
 import { demanderUneAide } from "./ia/demander";
@@ -47,7 +47,7 @@ export async function entreeDeLEtape(e: Enseignant, projetId: string, etape: Rub
       questions: [...onglet.relances, ...onglet.questions.map((q) => q.texte)],
       idees: onglet.idees.map((p) => ({ texte: p.texte, etat: p.etat })),
       retenu: onglet.heros?.description ?? preparation.personnages,
-      heros: onglet.heros && onglet.heros.nom.trim() !== HEROS_SANS_NOM ? onglet.heros.nom.trim() : undefined,
+      heros: onglet.heros && !estSansNom(onglet.heros.nom) ? onglet.heros.nom.trim() : undefined,
       // Ce héros se lit dans « Nous retenons » : les cartes ne redisent que les autres
       carnet: { ...carnet, cartes: carnet.cartes?.filter((c) => !onglet.heros || c.nom !== onglet.heros.nom) },
       orientation: preparation.orientations[etape],

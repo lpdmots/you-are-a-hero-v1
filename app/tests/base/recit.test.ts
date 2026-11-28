@@ -667,7 +667,7 @@ describe("Préparation (F02)", () => {
   it("F02-AC01, F02-AC07 — la préparation se garde rubrique par rubrique, sans rien exiger des autres", async () => {
     const projet = await projetDeClasse();
     const { data: vide } = await laurent.base.from("preparations").select("univers, personnages, enjeu, rubrique_jeu, formule_renvoi, constructions, marque_fin").eq("projet_id", projet.id).single();
-    expect(vide).toEqual({ univers: "", personnages: "", enjeu: "", rubrique_jeu: false, formule_renvoi: "rends", constructions: ["neutre"], marque_fin: "Fin" });
+    expect(vide).toEqual({ univers: "", personnages: "", enjeu: "", rubrique_jeu: false, formule_renvoi: "rends", constructions: ["neutre"], marque_fin: "" });
 
     expect((await laurent.base.from("preparations").update({ personnages: "Lou, 10 ans.", enjeu: "Retrouver son père." }).eq("projet_id", projet.id)).error).toBeNull();
     // Les rubriques univers et grandes étapes restent vides : l'organisation du récit n'attend pas

@@ -6,7 +6,9 @@
  * la base ni de ce que la personne a le droit de voir, qui est réglé en amont.
  */
 
-import { estImageLigne, morceauxDe, NUMERO_VIDE, type Lettres, type Texte } from "./copie";
+import { langueDuLivre, siAutreQueLeFrancais, type LangueDuLivre } from "@/langues/livre/langues";
+import { marqueFinOuDefaut } from "@/langues/livre/textes";
+import { estImageLigne, morceauxAccordes, NUMERO_VIDE, type EcritureDuLivre, type Lettres, type Texte } from "./copie";
 import type { Etat } from "./etats";
 import type { ObjetANoter } from "./inventaire";
 import { numerosDuPlan } from "./numeros";
@@ -51,6 +53,8 @@ export type PassageLu = {
 
 export type LivreLu = {
   aChoix: boolean;
+  /** La langue du livre (F16) ; absente, le français */
+  langue?: LangueDuLivre;
   /** La marque de fin de la préparation (F05) */
   marqueFin: string;
   /** Le départ du livre, s'il est lisible */
@@ -63,7 +67,7 @@ export type LivreLu = {
 };
 
 /** Le texte d'un passage tel que le livre l'imprime : ni notes, ni liaisons, qui sont lues à part. */
-export function blocsLus(texte: Texte, formule: FormuleRenvoi, cible: (id: string | null) => CibleLue, numero: (id: string | null) => string): BlocLu[] {
+export function blocsLus(texte: Texte, ecriture: EcritureDuLivre, cible: (id: string | null) => CibleLue, numero: (id: string | null) => string): BlocLu[] {
   return texte.flatMap((b): BlocLu[] => {
     switch (b.type) {
       case "p":
@@ -77,7 +81,7 @@ export function blocsLus(texte: Texte, formule: FormuleRenvoi, cible: (id: strin
       case "choix":
         return [{
           type: "choix", id: b.id,
-          morceaux: morceauxDe(b, formule).map((m) => ("renvoi" in m ? { renvoi: m.renvoi, numero: numero(m.cible), cible: cible(m.cible) } : m)),
+          morceaux: morceauxAccordes(b, ecriture, numero).map((m) => ("renvoi" in m ? { renvoi: m.renvoi, numero: numero(m.cible), cible: cible(m.cible) } : m)),
         }];
       default:
         return [];
@@ -102,8 +106,9 @@ export const phraseLue = (bloc: Extract<BlocLu, { type: "choix" }>): string =>
  */
 export function livrePourLAdulte(
   plan: Plan, textes: ReadonlyMap<string, Texte>,
-  o: { aChoix: boolean; formule: FormuleRenvoi; marqueFin: string; feuille: Feuille | null; regles: string },
+  o: { aChoix: boolean; formule: FormuleRenvoi; marqueFin: string; feuille: Feuille | null; regles: string; langue?: LangueDuLivre },
 ): LivreLu {
+  const langue = o.langue ?? "fr";
   const numeros = o.aChoix ? numerosDuPlan(plan).de : new Map<string, number>();
   const chapitres = chapitresDe(plan);
   const dansLePlan = new Set(chapitres.flatMap((c) => c.scenes.map((s) => s.id)));
@@ -117,7 +122,7 @@ export function livrePourLAdulte(
         id: s.id, numero: numeros.get(s.id) ?? null, titre: s.titre, reference: s.reference,
         chapitre: { id: c.id, titre: c.titre, couleur: c.couleur },
         etat: s.etat, horsLivre: s.horsLivre || c.horsLivre, vide: s.texteVide, fin: s.fin,
-        blocs: blocsLus(texte, o.formule, cible, numero),
+        blocs: blocsLus(texte, { formule: o.formule, langue }, cible, numero),
         enigmes: o.aChoix
           ? texte.flatMap((b) => (b.type === "liaison" ? [{ id: b.id, numero: b.cible && numeros.has(b.cible) ? numeros.get(b.cible)! : null, cible: cible(b.cible) }] : []))
           : [],
@@ -126,7 +131,7 @@ export function livrePourLAdulte(
   }
   const depart = o.aChoix ? departDe(plan) : null;
   return {
-    aChoix: o.aChoix, marqueFin: o.marqueFin.trim() || "Fin", departId: depart?.id ?? null, passages,
+    aChoix: o.aChoix, ...siAutreQueLeFrancais(langue), marqueFin: marqueFinOuDefaut(o.marqueFin, langue), departId: depart?.id ?? null, passages,
     ordre: chapitres.flatMap((c) => c.scenes.map((s) => s.id)),
     feuille: o.aChoix && o.feuille?.on && o.feuille.sections.length ? o.feuille : null,
     regles: o.aChoix ? o.regles : "",
@@ -202,6 +207,7 @@ export type DonneesDuPoste = {
   chapitres: { id: string; titre: string; couleur: number; mien: boolean }[];
   scenes: { id: string; chapitre: string; titre: string | null; fin: boolean; vide: boolean; texte: Texte | null }[];
   ailleurs: string[];
+  langue?: string;
   formule: FormuleRenvoi;
   marque_fin: string;
   feuille: Feuille | null;
@@ -222,6 +228,7 @@ export type LivreDeLEleve = LivreLu & {
  */
 export function livrePourLEleve(d: DonneesDuPoste, numeros: Readonly<Record<string, number>>, feuille: Feuille | null): LivreDeLEleve {
   const aChoix = d.recit === "choix";
+  const langue = langueDuLivre(d.langue);
   const lisibles = new Set(d.scenes.map((s) => s.id));
   const ailleurs = new Set(d.ailleurs);
   const chapitres = new Map(d.chapitres.map((c) => [c.id, c]));
@@ -236,14 +243,14 @@ export function livrePourLEleve(d: DonneesDuPoste, numeros: Readonly<Record<stri
       id: s.id, numero: aChoix ? (numeros[s.id] ?? null) : null, titre: s.titre, reference: null,
       chapitre: { id: s.chapitre, titre: c?.titre ?? "", couleur: c?.couleur ?? 0 },
       etat: null, horsLivre: false, vide: s.vide, fin: aChoix && s.fin,
-      blocs: blocsLus(texte, d.formule, cible, numero),
+      blocs: blocsLus(texte, { formule: d.formule, langue }, cible, numero),
       enigmes: aChoix
         ? texte.flatMap((b) => (b.type === "liaison" ? [{ id: b.id, numero: b.cible && numeros[b.cible] ? numeros[b.cible] : null, cible: cible(b.cible) }] : []))
         : [],
     };
   }
   return {
-    aChoix, marqueFin: d.marque_fin?.trim() || "Fin", departId: d.lecture_ouverte ? (aChoix ? d.depart : (d.scenes[0]?.id ?? null)) : null,
+    aChoix, ...siAutreQueLeFrancais(langue), marqueFin: marqueFinOuDefaut(d.marque_fin, langue), departId: d.lecture_ouverte ? (aChoix ? d.depart : (d.scenes[0]?.id ?? null)) : null,
     passages, ordre: d.scenes.map((s) => s.id),
     feuille: aChoix && feuille?.on && feuille.sections.length ? feuille : null,
     regles: aChoix ? (d.regles ?? "") : "",

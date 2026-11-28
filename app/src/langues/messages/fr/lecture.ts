@@ -114,15 +114,6 @@ export const lecture = {
     auteursDuLivre: "Les auteurs du livre",
     pageDeFin: "Page de fin",
     pageDeFinDuLivre: "Page de fin du livre",
-    comment: {
-      titre: "Comment lire ce livre",
-      traite: "Ce livre ne se lit pas d’une traite : c’est toi qui choisis le chemin du héros.",
-      choisir: "À la fin de chaque passage, choisis ce que tu veux faire : touche ta phrase, et tu arrives au passage qui porte son numéro.",
-      revenir: "Tu peux revenir en arrière quand tu veux : « Parcours » garde la liste des passages que tu as lus.",
-      enigme: "Parfois, un passage cache une énigme : trouve le bon numéro et écris-le dans la case pour continuer.",
-      feuille: "Ta feuille d’aventure s’ouvre avec « Ma feuille » : c’est toi qui la remplis, comme au crayon. Rien n’y est vérifié.",
-      fins: "Certaines fins sont heureuses, d’autres non : tu peux toujours recommencer et essayer un autre chemin.",
-    },
     /** {site} : le nom du site dans la langue de la page */
     ecritAvec: "Écrit avec {site}",
     accueilDuSite: "{site}, accueil du site",

@@ -80,7 +80,7 @@ export const preparation: Catalogue["preparation"] = {
     projeter: "Proietta",
     facultatif: "Facoltativo: da completare man mano che si scrive.",
     suivante: "Avanti: {nom}",
-    suivanteFacultative: "(facoltativa)",
+    suivanteFacultative: "(passo facoltativo)",
     versLePlan: "Vai a Parti e capitoli",
     partieSupprimee: "«{titre}» è stata eliminata. La ritrovi nel cestino del progetto, in «Parti e capitoli».",
     imageNonImportee: "Non è stato possibile importare questa immagine.",
@@ -352,7 +352,6 @@ export const preparation: Catalogue["preparation"] = {
     fleche: "Con la freccia, si usa solo la prima forma.",
     hasard: "Per ogni nuova scelta si pesca a caso una delle frasi spuntate, che poi resta quella.",
     texteDeFin: "Testo finale",
-    extrait: "La nebbia si alza. Lou e suo padre tornano al porto.",
   },
   erreurs: {
     nonEnregistre: "Non è stato possibile salvare. Riprova.",

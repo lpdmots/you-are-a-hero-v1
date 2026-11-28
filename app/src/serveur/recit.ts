@@ -187,6 +187,7 @@ export const preparationDe = cache(async (e: Enseignant, projetId: string): Prom
     feuille: feuillePropre(c.feuille), regles: c.regles,
     formuleRenvoi: estFormuleRenvoi(c.formule_renvoi) ? c.formule_renvoi : "rends",
     constructions: constructions.length ? constructions : ["neutre"],
+    // Vide : celle de la langue du livre (F16-AC14), que l'écran et le livre écrivent de même
     marqueFin: c.marque_fin,
     pistes: ((pistes.data ?? []) as { id: string; rubrique: string; texte: string; etat: EtatPiste; origine: string; personnage_id: string | null }[]).flatMap((p) =>
       estRubrique(p.rubrique)

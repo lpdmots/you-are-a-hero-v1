@@ -64,12 +64,12 @@ export function ScenesVoisines({
     </div>
   );
   const extrait = v.extrait ? (
-    <div className="voisine__extrait recit" lang="fr">
+    <div className="voisine__extrait recit" lang={livre.langue}>
       {sens === "avant" && v.suite ? <p className="voisine__coupe">[…]</p> : null}
       <p>{v.extrait.children.map(lettresLues)}</p>
       {sens === "avant" && v.phrase ? (
         <p className="voisine__phrase">
-          <Phrase bloc={v.phrase} livre={livre} formule={livre.formule} />
+          <Phrase bloc={v.phrase} livre={livre} />
         </p>
       ) : null}
       {sens === "apres" && v.suite ? <p className="voisine__coupe">[…]</p> : null}

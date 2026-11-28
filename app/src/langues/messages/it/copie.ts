@@ -162,6 +162,7 @@ export const copie: Catalogue["copie"] = {
   },
   choix: {
     leChoix: "La scelta «{libelle}»",
+    suite: "Seguito",
     laSuite: "Il seguito",
     supprime: "La scelta «{libelle}» è stata eliminata.",
     suiteSupprimee: "Il seguito è stato eliminato.",

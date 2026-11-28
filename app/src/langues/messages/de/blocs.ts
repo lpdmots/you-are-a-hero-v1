@@ -41,7 +41,6 @@ export const blocs: Catalogue["blocs"] = {
     reponse: "Am besten eine Handlung: „Den Schlüssel nehmen“, „Umkehren“. Der Entscheidungssatz schreibt sich von selbst in den Text; Sie können ihn danach anpassen.",
     reponseEleve: "Am besten eine Handlung: „Den Schlüssel nehmen“, „Umkehren“. Der Entscheidungssatz schreibt sich von selbst in den Text; du kannst ihn danach anpassen.",
     exemple: "Zum Beispiel: {exemple}",
-    exempleDAction: "Über die Brücke gehen",
     aucuneAction: "Keine Handlung: einfach weiter",
     justeLaSuite: "Einfach weiter →",
     creerChoixEtScene: "Entscheidung und Szene anlegen",

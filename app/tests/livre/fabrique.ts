@@ -6,6 +6,7 @@ import { reglagesDeDepart, type ReglagesDuLivre } from "@/domaine/mise-en-page";
 import { pagesParDefaut, type PagesDuLivre } from "@/domaine/pages";
 import { controler } from "@/domaine/controles";
 import type { Etat } from "@/domaine/etats";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { hasard } from "@/domaine/numeros";
 import type { Feuille } from "@/domaine/preparation";
 import type { Chapitre, Lien, Partie, Plan, Scene } from "@/domaine/recit";
@@ -87,6 +88,8 @@ export function livreDe(
     pages?: (p: PagesDuLivre) => PagesDuLivre; regles?: string;
     /** Les passages qui commencent sur une nouvelle page (F11.3), par référence */
     nouvellesPages?: number[];
+    /** La langue du livre et sa marque de fin (F16) */
+    langue?: LangueDuLivre; marqueFin?: string;
   } = {},
 ): LivreACompose {
   const aChoix = o.aChoix ?? true;
@@ -101,13 +104,13 @@ export function livreDe(
   const problemes = controler({ plan, aChoix, scenesAvecActions: new Set(), feuille: true });
   const titre = o.titre ?? "Les passeurs de brume";
   const reglages = { ...reglagesDeDepart(aChoix), ...o.reglages };
-  const pages = o.pages?.(pagesParDefaut({ aChoix, deClasse: true, adulte: "Mme Laurent", classe: { nom: "CM1-CM2", anneeDebut: 2026 }, prenoms: ["Inès", "Bilal", "Alice"], annee: 2026 }));
+  const pages = o.pages?.(pagesParDefaut({ langue: o.langue, aChoix, deClasse: true, adulte: "Mme Laurent", classe: { nom: "CM1-CM2", anneeDebut: 2026 }, prenoms: ["Inès", "Bilal", "Alice"], annee: 2026 }));
   return livreACompose({
-    titre, aChoix, plan, textes, formule: "rends", marqueFin: "Fin", feuille: o.feuille ?? null,
+    titre, langue: o.langue, aChoix, plan, textes, formule: "rends", marqueFin: o.marqueFin ?? "Fin", feuille: o.feuille ?? null,
     reglages, problemes, images: o.images ?? {},
     nouvellesPages: new Set((o.nouvellesPages ?? []).map(id)),
     presentation: pages
-      ? presentationDe(pages, { titre, aChoix, feuille: o.feuille ?? null, regles: o.regles ?? "", aDesEnigmes: plan.liens.some((l) => l.cache), desImprimes: reglages.basDePage === "des" })
+      ? presentationDe(pages, { titre, aChoix, feuille: o.feuille ?? null, regles: o.regles ?? "", aDesEnigmes: plan.liens.some((l) => l.cache), desImprimes: reglages.basDePage === "des", langue: o.langue })
       : null,
   });
 }

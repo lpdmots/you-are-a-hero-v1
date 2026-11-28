@@ -1,7 +1,8 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { corpsDuLivre, html, type LivreACompose } from "@/domaine/composition";
+import { corpsDuLivre, html, MOTS_DE_TRAVAIL, type LivreACompose, type MotsDeTravail } from "@/domaine/composition";
 import { desImprimes } from "@/domaine/des";
+import { cesureDe } from "./cesure";
 import { lancerChromium, versionDe } from "./chromium";
 import { SCRIPT_DE_LA_PAGE, type OptionsDeLaPage, type RapportDeLaPage } from "./dans-la-page";
 import { DOSSIER_PAGEDJS, feuilleDesPages, feuilleDesPolices, feuilleDuDocument, fichierDePolice } from "./styles";
@@ -29,13 +30,15 @@ let pagedjs: Promise<string> | null = null;
 
 export async function composer(
   livre: LivreACompose,
-  o: { travail: boolean; etatDu: string; lireImage: (id: string) => Promise<ImageLue | null>; photographier?: number[] },
+  o: { travail: boolean; etatDu: string; /** Les mots du PDF de travail, dans la langue de l'écran */ mots?: MotsDeTravail; lireImage: (id: string) => Promise<ImageLue | null>; photographier?: number[] },
 ): Promise<Composition> {
   const t0 = performance.now();
   pagedjs ??= readFile(join(DOSSIER_PAGEDJS, "paged.js"), "utf8");
-  const [script, polices] = await Promise.all([pagedjs, feuilleDesPolices()]);
-  const corps = corpsDuLivre(livre, { travail: o.travail, etatDu: o.etatDu, image: (id) => `/images/${id}` });
-  const document = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>${html(livre.titre)}</title>
+  const langue = livre.langue ?? "fr";
+  const mots = o.mots ?? MOTS_DE_TRAVAIL;
+  const [script, polices, cesure] = await Promise.all([pagedjs, feuilleDesPolices(), cesureDe(langue)]);
+  const corps = corpsDuLivre(livre, { travail: o.travail, etatDu: o.etatDu, mots, cesure, image: (id) => `/images/${id}` });
+  const document = `<!doctype html><html lang="${langue}"><head><meta charset="utf-8"><title>${html(livre.titre)}</title>
 <style data-pagedjs-ignore>${polices}</style><link rel="stylesheet" href="/document.css" data-pagedjs-ignore><script src="/paged.js"></script></head>
 <body><div id="livre"></div><template id="contenu">${corps}</template></body></html>`;
 
@@ -48,7 +51,7 @@ export async function composer(
       const chemin = new URL(route.request().url()).pathname;
       const repondre = (body: string | Buffer, contentType: string) => route.fulfill({ status: 200, body, contentType });
       if (chemin === "/") return repondre(document, "text/html; charset=utf-8");
-      if (chemin === "/document.css") return repondre(feuilleDuDocument(livre.reglages), "text/css");
+      if (chemin === "/document.css") return repondre(feuilleDuDocument(livre.reglages, langue), "text/css");
       if (chemin === "/livre.css") return repondre(feuilleDesPages(livre.reglages), "text/css");
       if (chemin === "/paged.js") return repondre(script, "text/javascript");
       const police = chemin.match(/^\/polices\/([a-z]+)\/([a-z0-9-]+\.woff2)$/);
@@ -66,7 +69,7 @@ export async function composer(
     const tLance = performance.now();
     await page.goto(`${ORIGINE}/`);
     const options: OptionsDeLaPage = {
-      travail: o.travail, etatDu: o.etatDu, aChoix: livre.aChoix, titre: livre.titre, marges: livre.reglages.marges, basDePage: livre.reglages.basDePage,
+      travail: o.travail, etatDu: o.etatDu, mention: mots.mention, page: mots.page, numeroFixe: mots.numeroFixe, enigme: mots.enigme, entre: langue === "fr" ? " – " : "–", aChoix: livre.aChoix, titre: livre.titre, marges: livre.reglages.marges, basDePage: livre.reglages.basDePage,
       des: livre.reglages.basDePage === "des" && livre.des ? desImprimes(400, livre.des) : null,
       sansGreffe: process.env.LIVRE_SANS_GREFFE === "1",
     };

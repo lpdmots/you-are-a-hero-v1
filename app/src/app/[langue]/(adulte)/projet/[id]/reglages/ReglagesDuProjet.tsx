@@ -10,7 +10,9 @@ import { useAidesIa } from "@/composants/AidesIa";
 import { Icone } from "@/composants/Icone";
 import { DansLaTete } from "@/composants/DansLaTete";
 import { ImageRepere } from "@/composants/ImageRepere";
+import { ChoixDeLaLangueDuLivre } from "@/composants/LangueDuLivre";
 import { LivreGratuit } from "@/composants/OffreDuPass";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { AGES, type AgeDesLecteurs } from "@/domaine/aides-ia";
 import type { Limites, Offre } from "@/domaine/offre";
 import { exempleDuStyle, nomDeFichier, STYLE_AUTRE_MAX, STYLE_PAR_DEFAUT, STYLES, type Style } from "@/domaine/illustration";
@@ -26,11 +28,13 @@ type ProjetRegle = {
   id: string; titre: string; deClasse: boolean; lectureOuverte: boolean; miseEnFormeEleves: boolean;
   imageId: string | null; visuelChoisi: string | null; visuelDefaut: string | null;
   styleImages: Style; styleAutre: string; herosAbsent: boolean; consigneEcriture: string; ageDesLecteurs: AgeDesLecteurs;
+  /** La langue du livre (F16.1) */
+  langue: LangueDuLivre;
 };
 
 type Reglage = {
   titre?: string; lectureOuverte?: boolean; miseEnFormeEleves?: boolean; styleImages?: Style; styleAutre?: string; herosAbsent?: boolean; consigneEcriture?: string;
-  ageDesLecteurs?: AgeDesLecteurs;
+  ageDesLecteurs?: AgeDesLecteurs; langue?: LangueDuLivre;
 };
 
 /**
@@ -54,6 +58,7 @@ export function ReglagesDuProjet({
 }) {
   const t = useTranslations("projets.reglages");
   const tp = useTranslations("projets");
+  const tl = useTranslations("projets.langueDuLivre");
   const ti = useTranslations("images.choisir");
   const id = useId();
   // Le nom d'un style ; « Autre » attend sa description
@@ -73,6 +78,7 @@ export function ReglagesDuProjet({
   const [styleAutre, setStyleAutre] = useState(projet.styleAutre);
   const [ecriture, setEcriture] = useState(projet.consigneEcriture);
   const [age, setAge] = useState(projet.ageDesLecteurs);
+  const [langue, setLangue] = useState(projet.langue);
   // Le style des images, replié sur celui choisi : la grille des neuf ne s'ouvre qu'à la demande
   const [stylesOuverts, setStylesOuverts] = useState(false);
   const { proposer } = useAidesIa();
@@ -135,6 +141,19 @@ export function ReglagesDuProjet({
               {erreur}
             </p>
           ) : null}
+          <h3 className="reg-ligne">
+            <label htmlFor="projet-langue">{tl("champ")}</label>
+            <Bulle question={tl("question")}>{tl("reponse")}</Bulle>
+          </h3>
+          <ChoixDeLaLangueDuLivre
+            id="projet-langue"
+            langue={langue}
+            disabled={enCours}
+            onChoisir={(l) => {
+              setLangue(l);
+              void regler({ langue: l });
+            }}
+          />
           <h3>{t("image")}</h3>
           <div className="reg-image">
             <Agrandissable className="reg-image__vue" src={adresseRepereEnGrand(projet, projet.id)} nom={t("imageDe", { titre: projet.titre })} fichier={nomDeFichier(t("fichierImage"), projet.titre)}>

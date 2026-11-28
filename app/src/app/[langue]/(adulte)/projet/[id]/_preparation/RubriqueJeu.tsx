@@ -8,6 +8,7 @@ import { useMessage } from "@/composants/Messages";
 import {
   nouvelleSection, resumeFeuille, TYPES_SECTION, type Feuille, type Formule, type Objet, type Preparation, type Section, type SigneAction, type TypeSection,
 } from "@/domaine/preparation";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { Signes } from "@/composants/Signes";
 import { useAidesIa } from "@/composants/AidesIa";
 import { Panneau, PiedFermer } from "@/composants/Panneau";
@@ -50,7 +51,7 @@ export function RubriqueJeu({ projet, preparation }: { projet: ProjetDuCarnet; p
                       : t("feuilleNonImprimee")}
                 </span>
               </summary>
-              <EditionFeuille projetId={projet.id} depart={preparation.feuille} />
+              <EditionFeuille projetId={projet.id} depart={preparation.feuille} langue={projet.langue} />
             </details>
             <details className={styles.pli}>
               <summary>
@@ -376,7 +377,7 @@ function Formules({ projetId, formules }: { projetId: string; formules: Formule[
   );
 }
 
-function EditionFeuille({ projetId, depart }: { projetId: string; depart: Feuille }) {
+function EditionFeuille({ projetId, depart, langue }: { projetId: string; depart: Feuille; langue: LangueDuLivre }) {
   const t = useTranslations("preparation.jeu");
   const tc = useTranslations("composants");
   const [feuille, setFeuille] = useState<Feuille>(depart);
@@ -499,7 +500,7 @@ function EditionFeuille({ projetId, depart }: { projetId: string; depart: Feuill
         <div className={styles.actions}>
           <span className={styles.aide}>{t("ajouterSection")}</span>
           {(Object.keys(TYPES_SECTION) as TypeSection[]).map((type) => (
-            <button key={type} type="button" className="btn btn--petit" title={t(`types.${type}.aide`)} onClick={() => changer({ ...feuille, sections: [...feuille.sections, nouvelleSection(type, identifiant("s"))] }, 0)}>
+            <button key={type} type="button" className="btn btn--petit" title={t(`types.${type}.aide`)} onClick={() => changer({ ...feuille, sections: [...feuille.sections, nouvelleSection(type, identifiant("s"), langue)] }, 0)}>
               <Icone nom="plus" />
               {t(`types.${type}.nom`)}
             </button>

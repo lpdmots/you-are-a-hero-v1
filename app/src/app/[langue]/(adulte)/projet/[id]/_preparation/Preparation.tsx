@@ -155,7 +155,7 @@ export function PagePreparation({
         ) : (
           <div className={styles.etape}>
             <Question question={questionDeLEtape(etape, projet.organisation, projet.recit, tg)} />
-            {etape === "choix" ? <RubriquePhrases projetId={projet.id} preparation={preparation} /> : <RubriqueJeu projet={projet} preparation={preparation} />}
+            {etape === "choix" ? <RubriquePhrases projetId={projet.id} preparation={preparation} langue={projet.langue} /> : <RubriqueJeu projet={projet} preparation={preparation} />}
           </div>
         )}
 

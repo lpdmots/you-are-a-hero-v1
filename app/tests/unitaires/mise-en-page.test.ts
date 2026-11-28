@@ -3,7 +3,7 @@ import { controler, type Probleme } from "@/domaine/controles";
 import type { Texte } from "@/domaine/copie";
 import { desImprimes } from "@/domaine/des";
 import { largeurImprimee, reglagesDeDepart, reglagesPropres, SEUIL_PPP } from "@/domaine/mise-en-page";
-import { colonnesDesNoms, imagesDesPages, nomsTries, pagesParDefaut, pagesPropres, TEXTE_COMMENT_LIRE, texteDes, texteSimple } from "@/domaine/pages";
+import { colonnesDesNoms, imagesDesPages, nomsTries, pagesParDefaut, pagesPropres, texteCommentLire, texteDes, texteSimple } from "@/domaine/pages";
 import { etatRelire } from "@/domaine/livre";
 import { corpsDuLivre, presentationDe } from "@/domaine/composition";
 import { choix, id, image, imageId, liaison, livreDe, p, planDe } from "../livre/fabrique";
@@ -113,7 +113,7 @@ describe("Pages de présentation (F11.4)", () => {
     // Au « tu » par défaut, comme avant
     expect(texteSimple(defaut.commentLire.texte)).toContain("tu choisis ce que fait le héros");
     // Le texte de départ au « tu », gardé sans retouche, suit le livre passé au « vous » ; un texte retouché reste le sien
-    expect(texteSimple(pagesPropres({ commentLire: { texte: TEXTE_COMMENT_LIRE } }, auVous).commentLire.texte)).toBe(lu);
+    expect(texteSimple(pagesPropres({ commentLire: { texte: texteCommentLire(false) } }, auVous).commentLire.texte)).toBe(lu);
     const retouche = [[{ text: "Lisez dans l’ordre des numéros." }]];
     expect(texteSimple(pagesPropres({ commentLire: { texte: retouche } }, auVous).commentLire.texte)).toBe("Lisez dans l’ordre des numéros.");
     // La phrase des dés imprimés suit aussi la formule

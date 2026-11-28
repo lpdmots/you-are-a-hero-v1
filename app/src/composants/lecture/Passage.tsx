@@ -5,6 +5,7 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { Icone } from "@/composants/Icone";
 import type { ObjetANoter } from "@/domaine/inventaire";
 import type { SigneAction } from "@/domaine/preparation";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { resoudre, seulRenvoi, type BlocLu, type CibleLue, type EnigmeLue, type MorceauDeChoix, type MotLu, type PassageLu } from "@/domaine/lecture";
 
 /**
@@ -186,8 +187,10 @@ function Enigme({ passage, pourEleve, onSuivre, passer }: { passage: PassageLu; 
 }
 
 export function Passage({
-  passage, deja, pourEleve, onSuivre, onEnigme, onAction, feuilleOuverte, passerEnigme = true, inventaire,
+  passage, langue, deja, pourEleve, onSuivre, onEnigme, onAction, feuilleOuverte, passerEnigme = true, inventaire,
 }: {
+  /** La langue du livre (F16) : celle de son texte, non des commandes */
+  langue: LangueDuLivre;
   /** « Passer l'énigme » : dans la lecture d'essai seulement */
   passerEnigme?: boolean;
   passage: PassageLu;
@@ -225,13 +228,13 @@ export function Passage({
   return (
     <>
       {suites.map((suite) => suite.choix ? (
-        <ul key={suite.blocs[0].id} className="lu-choix-liste recit" aria-label={t("choix")}>
+        <ul key={suite.blocs[0].id} className="lu-choix-liste recit" lang={langue} aria-label={t("choix")}>
           {suite.blocs.map((b) => (
             <PhraseDeChoix key={b.id} bloc={b} deja={deja} pourEleve={pourEleve} onSuivre={onSuivre} />
           ))}
         </ul>
       ) : (
-        <div key={suite.blocs[0].id} className="lu-texte recit">
+        <div key={suite.blocs[0].id} className="lu-texte recit" lang={langue}>
           {suite.blocs.map((b) => {
             if (b.type === "p")
               return (

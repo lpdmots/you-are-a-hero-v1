@@ -7,9 +7,10 @@
 
 import {
   enPersonnalisee, estAuto, estRenvoi, estSuite, nouveauRenvoi, nouvelId, renvoisDe, seulRenvoi, tirerConstruction,
-  type Choix, type ChoixAuto, type ChoixPerso, type Liaison,
+  type Choix, type ChoixAuto, type ChoixPerso, type EcritureDuLivre, type Liaison,
 } from "./copie";
-import type { Construction, FormuleRenvoi } from "./preparation";
+import { lienVersUneDestinationDePlus } from "@/langues/livre/ecriture";
+import type { Construction } from "./preparation";
 
 /**
  * Les liens d'un choix dans « Chemins » (F03-AC70) : un par destination de sa phrase, sous l'identité de
@@ -28,8 +29,8 @@ export function avecDestination(bloc: Choix, renvoi: string, cible: string | nul
 }
 
 /** Écrire la phrase : le texte autour de ses numéros, qui restent à leur place. Une phrase automatique devient une phrase modifiée (F05-AC22). */
-export function avecPhrase(bloc: Choix, textes: readonly string[], formule: FormuleRenvoi): Choix {
-  const perso = enPersonnalisee(bloc, formule) as ChoixPerso;
+export function avecPhrase(bloc: Choix, textes: readonly string[], ecriture: EcritureDuLivre): Choix {
+  const perso = enPersonnalisee(bloc, ecriture) as ChoixPerso;
   const puces = perso.children.filter((x) => !("text" in x));
   return { ...perso, children: [...puces.flatMap((puce, k) => [{ text: textes[k] ?? "" }, puce]), { text: textes[puces.length] ?? "" }] };
 }
@@ -53,18 +54,19 @@ export function automatisee(bloc: Choix, utiles: Construction[], tirage?: () => 
 /**
  * Une destination de plus : la phrase s'écrit dès lors à la main (F05.2, F05-AC57, F05-AC66).
  * - Si la phrase finit par sa ponctuation, le numéro se pose juste avant, après le dernier, joint par
- *   « ou au » quand la formule dit « au » (« …rends-toi au 22 ou au 21. »), sinon par « ou » (« → 22 ou 21. »).
+ *   « ou au » quand la formule dit « au » (« …rends-toi au 22 ou au 21. »), sinon par « ou » (« → 22 ou 21. ») ;
+ *   dans la langue du livre, « Turn to 12 or turn to 31. » (F16-AC11).
  * - Si elle finit par un mot, elle attend son numéro (« …sinon, déchiffre les symboles au ») : il se pose à la fin.
  */
-export function avecUneDestinationDePlus(bloc: Choix, cible: string | null, formule: FormuleRenvoi): Choix {
-  const perso = enPersonnalisee(bloc, formule) as ChoixPerso;
+export function avecUneDestinationDePlus(bloc: Choix, cible: string | null, ecriture: EcritureDuLivre): Choix {
+  const perso = enPersonnalisee(bloc, ecriture) as ChoixPerso;
   const enfants = perso.children;
   const dernierRenvoi = enfants.findLastIndex((x) => estRenvoi(x));
   const apres = enfants.slice(dernierRenvoi + 1);
   const queue = apres.map((x) => ("text" in x ? x.text : "")).join("");
   if (dernierRenvoi !== -1 && !/\p{L}\s*$/u.test(queue)) {
     const avant = enfants[dernierRenvoi - 1];
-    const lien = avant && "text" in avant && /(^|\s)au\s*$/i.test(avant.text) ? " ou au " : " ou ";
+    const lien = lienVersUneDestinationDePlus(ecriture.langue, avant && "text" in avant ? avant.text : "");
     return { ...perso, children: [...enfants.slice(0, dernierRenvoi + 1), { text: lien }, nouveauRenvoi(cible), { text: queue }] };
   }
   const dernier = enfants[enfants.length - 1];

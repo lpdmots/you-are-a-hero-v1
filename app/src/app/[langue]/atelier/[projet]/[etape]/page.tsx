@@ -34,7 +34,7 @@ export default async function PageProjection({ params, searchParams }: Props) {
     <Messages>
       <AidesIa reglages={enseignant.reglagesIa}>
         <Projection
-          projet={{ id: projet.id, titre: projet.titre, organisation: projet.organisation, recit: projet.recit, herosAbsent: projet.herosAbsent }}
+          projet={{ id: projet.id, titre: projet.titre, organisation: projet.organisation, recit: projet.recit, langue: projet.langue, herosAbsent: projet.herosAbsent }}
           etape={etape}
           onglet={typeof heros === "string" ? heros : null}
           preparation={preparation}

@@ -12,6 +12,7 @@ import {
 import { chapitresLus, livreLuDe, premiersMots, type ChapitreLu, type PresentationPartagee, type VersionPartagee } from "@/domaine/partage";
 import type { TexteLeger } from "@/domaine/pages";
 import { BarreDeLaFeuille, Feuille, useAuDessusDuClavier } from "./Feuille";
+import { remplir, textesDuLivre } from "@/langues/livre/textes";
 import { basculerDansLaListe, dansLaListe, listeDesObjets } from "@/domaine/inventaire";
 import { NOM_DU_SITE, type Langue } from "@/langues/langues";
 import { Mots, Passage, SourceDesImages, type SourceImage } from "./Passage";
@@ -152,27 +153,31 @@ function PageDeFin({ p, source }: { p: NonNullable<PresentationPartagee["fin"]>;
 /** « Comment lire ce livre » à l'écran : le texte de l'application, puis les règles de l'adulte (F12.1, amendement du 2 octobre 2026). */
 function CommentLire({ version, retour }: { version: VersionPartagee; retour: ReactNode }) {
   const t = useTranslations("lecture");
+  // Une page du livre, dans sa langue ; elle nomme les boutons tels que l'écran les écrit (F16)
+  const ecran = useLocale();
+  const langue = version.langue ?? "fr";
+  const { commentLire, lecteur, regles } = textesDuLivre(langue);
   const c = version.presentation?.commentLire;
   return (
-    <article className="lecteur__page recit lecteur__comment" aria-labelledby="comment-t">
+    <article className="lecteur__page recit lecteur__comment" aria-labelledby="comment-t" lang={langue}>
       <h1 id="comment-t" className="lecteur__titre-page">
-        {t("enLigne.comment.titre")}
+        {commentLire.titre}
       </h1>
-      <p>{t("enLigne.comment.traite")}</p>
-      <p>{t("enLigne.comment.choisir")}</p>
-      <p>{t("enLigne.comment.revenir")}</p>
-      {c?.enigmes ? <p>{t("enLigne.comment.enigme")}</p> : null}
-      {version.feuille ? <p>{t("enLigne.comment.feuille")}</p> : null}
-      <p>{t("enLigne.comment.fins")}</p>
+      <p>{lecteur.traite}</p>
+      <p>{lecteur.choisir}</p>
+      <p>{remplir(lecteur.revenir, { parcours: t("commun.parcours") })}</p>
+      {c?.enigmes ? <p>{lecteur.enigme}</p> : null}
+      {version.feuille ? <p>{remplir(lecteur.feuille, { maFeuille: t("commun.maFeuille") })}</p> : null}
+      <p>{lecteur.fins}</p>
       {c?.regles.trim() ? (
         <section className="lecteur__regles" aria-labelledby="regles-t">
-          <h2 id="regles-t">{t("commun.reglesDuJeu")}</h2>
+          <h2 id="regles-t">{regles}</h2>
           {c.regles.split(/\n+/).map((l, i) => (
             <p key={i}>{l}</p>
           ))}
         </section>
       ) : null}
-      <p className="lecteur__retour">{retour}</p>
+      <p className="lecteur__retour" lang={ecran}>{retour}</p>
     </article>
   );
 }
@@ -212,6 +217,9 @@ export function LecteurEnLigne({
   const t = useTranslations("lecture");
   const langue = useLocale() as Langue;
   const dire = useMessage();
+  // La langue du livre, pour ce qui est à lui ; les commandes gardent celle de la page (F16)
+  const langueDuLivre = version.langue ?? "fr";
+  const textes = textesDuLivre(langueDuLivre);
   const livre = useMemo(() => livreLuDe(version), [version]);
   const chapitres = useMemo(() => (version.aChoix ? [] : chapitresLus(version)), [version]);
   const debut = version.aChoix ? livre.departId : (chapitres[0]?.passages[0]?.id ?? null);
@@ -336,7 +344,7 @@ export function LecteurEnLigne({
   // « Retour à la bibliothèque » : le nom en minuscules, sauf en allemand, où un nom garde sa majuscule
   const retourA = retour ? t("enLigne.retourA", { nom: langue === "de" ? retour.nom : retour.nom.toLowerCase() }) : "";
   // La liste où se notent les objets nommés par une action (F04-AC44)
-  const liste = listeDesObjets(livre.feuille);
+  const liste = listeDesObjets(livre.feuille, langueDuLivre);
   const inventaire = liste && g
     ? {
         contient: (nom: string) => dansLaListe(g.feuille.listes[liste], nom),
@@ -453,7 +461,7 @@ export function LecteurEnLigne({
                 {present?.titre.image ? (
                   <ImagePleinePage image={present.titre.image} source={source} alt={version.titre} />
                 ) : (
-                  <div className="lecteur__titre recit">
+                  <div className="lecteur__titre recit" lang={langueDuLivre}>
                     <h1>{version.titre}</h1>
                     {present?.titre.sousTitre ? <p className="lecteur__sous-titre">{present.titre.sousTitre}</p> : null}
                     {present?.titre.illustration ? (
@@ -489,7 +497,7 @@ export function LecteurEnLigne({
                   )}
                   {commentLire ? (
                     <button type="button" className="lien" onClick={() => setEcran({ sorte: "comment" })}>
-                      {t("enLigne.comment.titre")}
+                      <span lang={langueDuLivre}>{textes.commentLire.titre}</span>
                     </button>
                   ) : null}
                   {pret && version.aChoix ? (
@@ -519,12 +527,13 @@ export function LecteurEnLigne({
           ) : passage ? (
             <>
               <article className="lecteur__page" aria-label={t("commun.numeroDuPassage", { numero: String(passage.numero ?? "") })}>
-                {passage.partie ? <p className="lecteur__partie recit">{passage.partie}</p> : null}
+                {passage.partie ? <p className="lecteur__partie recit" lang={langueDuLivre}>{passage.partie}</p> : null}
                 {passage.numero ? <p className="lu-numero-passage">{passage.numero}</p> : null}
                 <Passage
                   passage={livre.passages[passage.id]}
                   deja={new Set(g?.deja ?? [])}
                   pourEleve
+                  langue={langueDuLivre}
                   passerEnigme={false}
                   onSuivre={(r) => (r.cible.sorte === "passage" ? aller(r.cible.id, r.renvoi) : undefined)}
                   onEnigme={(e) => (e.cible.sorte === "passage" ? aller(e.cible.id, e.id) : undefined)}
@@ -534,7 +543,7 @@ export function LecteurEnLigne({
                 />
                 {passage.fin ? (
                   <div className="lu-fin">
-                    <p className="lu-fin__marque">{version.marqueFin}</p>
+                    <p className="lu-fin__marque" lang={langueDuLivre}>{version.marqueFin}</p>
                     <button type="button" className="btn" onClick={recommencer}>
                       <Icone nom="refaire" />
                       {t("commun.recommencer")}
@@ -558,10 +567,10 @@ export function LecteurEnLigne({
           ) : chapitre ? (
             <>
               <article className="lecteur__page" aria-label={chapitre.titre || t("enLigne.chapitre", { numero: String(chapitre.numero) })}>
-                {chapitre.partie ? <p className="lecteur__partie recit">{chapitre.partie}</p> : null}
+                {chapitre.partie ? <p className="lecteur__partie recit" lang={langueDuLivre}>{chapitre.partie}</p> : null}
                 {chapitre.imprime ? (
-                  <h2 className="lecteur__chapitre recit">
-                    <span>{t("enLigne.chapitre", { numero: String(chapitre.numero) })}</span>
+                  <h2 className="lecteur__chapitre recit" lang={langueDuLivre}>
+                    <span>{remplir(textes.chapitre, { n: chapitre.numero })}</span>
                     {chapitre.titre}
                   </h2>
                 ) : null}
@@ -573,8 +582,8 @@ export function LecteurEnLigne({
                         <path d="M60 1.5l3.5 3.5L60 8.5 56.5 5z" />
                       </svg>
                     ) : null}
-                    {p.partie && p !== chapitre.passages[0] ? <p className="lecteur__partie recit">{p.partie}</p> : null}
-                    <Passage passage={livre.passages[p.id]} deja={new Set()} pourEleve passerEnigme={false} onSuivre={() => undefined} onEnigme={() => undefined} />
+                    {p.partie && p !== chapitre.passages[0] ? <p className="lecteur__partie recit" lang={langueDuLivre}>{p.partie}</p> : null}
+                    <Passage passage={livre.passages[p.id]} langue={langueDuLivre} deja={new Set()} pourEleve passerEnigme={false} onSuivre={() => undefined} onEnigme={() => undefined} />
                   </div>
                 ))}
               </article>
@@ -614,7 +623,7 @@ export function LecteurEnLigne({
         {feuille && ecran.sorte === "lecture" ? (
           <aside ref={aside} id="feuille-aventure" className={`lecteur__feuille${feuilleOuverte ? " est-ouverte" : ""}`} aria-label={t("commun.feuilleDAventure")}>
             <header>
-              <h2 className="recit">{t("commun.feuilleDAventure")}</h2>
+              <h2 className="recit" lang={langueDuLivre}>{textes.feuille.titre}</h2>
               <button type="button" className="lien lecture__ranger" onClick={() => setFeuilleOuverte(false)}>
                 <Icone nom="fermer" />
                 {t("commun.ranger")}

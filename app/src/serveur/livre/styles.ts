@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { CORPS, PAGE, type ReglagesDuLivre } from "@/domaine/mise-en-page";
 
 /**
@@ -74,7 +75,9 @@ figure.image.page { break-before: page; break-after: page; }
 export const hauteurUtile = (r: ReglagesDuLivre) => PAGE.hauteur - r.marges.haut - r.marges.bas;
 
 /** La feuille que lit Chromium seul : typographie du livre et règles de coupure (F11.3). */
-export function feuilleDuDocument(r: ReglagesDuLivre): string {
+export function feuilleDuDocument(r: ReglagesDuLivre, langue: LangueDuLivre = "fr"): string {
+  // Le tiret qui ouvre un choix : demi-cadratin en allemand, et en espagnol, où le long ouvre un dialogue
+  const tiret = langue === "de" || langue === "es" ? "–" : "—";
   const police = r.police === "andika" ? "'Andika', 'Vollkorn', serif" : "'Vollkorn', serif";
   return `
 :root { --corps: ${CORPS[r.taille]}pt; --hauteur-utile: ${hauteurUtile(r) - 1}mm; }
@@ -102,7 +105,7 @@ svg.filet path:last-child { fill: #2a2a2a; stroke: none; }
    répartis sur deux pages, pour remplir la page (F11.2, révisé le 22 octobre 2026) */
 .choix-groupe { margin: 0.7em 0 0.2em; }
 .recit p.choix { text-align: left; font-style: italic; padding-left: 1.1em; text-indent: -1.1em; margin: 0 0 0.3em; break-inside: avoid; }
-.recit p.choix::before { content: "— "; font-style: normal; }
+.recit p.choix::before { content: "${tiret} "; font-style: normal; }
 .recit p.choix b.renvoi { font-style: normal; font-weight: 700; }
 .recit p.action { display: flex; gap: 2.2mm; align-items: baseline; text-align: left; margin: 0.8em 0; padding: 1.6mm 2.6mm; border: 0.25mm solid #262626; border-radius: 1.6mm; font-size: 0.96em; break-inside: avoid; }
 svg.signe { flex: none; width: 1.05em; height: 1.05em; position: relative; top: 0.16em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

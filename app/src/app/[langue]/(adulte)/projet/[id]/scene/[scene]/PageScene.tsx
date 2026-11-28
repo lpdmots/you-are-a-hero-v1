@@ -410,6 +410,7 @@ export function PageScene({
   const corrige = !aCote && onglet === "scene" && recit;
   // Une scène vide : « ✦ Écrire » à la place de « Corriger » (F13.6)
   const ecriture = useEcriture({
+    langue: livre.langue,
     sceneId: scene.id,
     version: () => versionLue.current,
     eleve: scene.priseParEleve && eleveDeLaScene ? nomPourEleves(eleveDeLaScene, eleves) : null,

@@ -48,9 +48,8 @@ export const blocs = {
     question: "Que faut-il écrire ici ?",
     reponse: "Une action, de préférence : « Prendre la clé », « Faire demi-tour ». La phrase du choix s’écrit toute seule dans le texte ; vous pourrez la personnaliser ensuite.",
     reponseEleve: "Une action, de préférence : « Prendre la clé », « Faire demi-tour ». La phrase du choix s’écrit toute seule dans le texte ; tu pourras la personnaliser ensuite.",
-    /** {exemple} est `exempleDAction` */
+    /** {exemple} : une action de la langue du livre (`langues/livre/ecriture.ts`) */
     exemple: "Par exemple : {exemple}",
-    exempleDAction: "Traverser le pont",
     aucuneAction: "Aucune action : la suite",
     justeLaSuite: "Juste la suite →",
     creerChoixEtScene: "Créer le choix et la scène",

@@ -3,6 +3,9 @@
  * Les textes du guidage partent de ceux de la maquette (10 octobre 2026) ; le design en
  * garde la version en vigueur.
  */
+import { accorderAuNumero, annonceDe, ECRITURES, enMilieu, enTete } from "@/langues/livre/ecriture";
+import type { LangueDuLivre } from "@/langues/livre/langues";
+import { HEROS_SANS_NOM_PARTOUT, textesDuLivre } from "@/langues/livre/textes";
 import type { Personnage } from "./personnages";
 import type { Organisation, Recit } from "./projets";
 
@@ -245,10 +248,12 @@ export function feuillePropre(brut: unknown): Feuille {
   return { on: f.on === true, des, sections };
 }
 
-export function nouvelleSection(type: TypeSection, id: string): Section {
-  if (type === "liste") return { id, type, titre: "Inventaire", lignes: 6 };
-  if (type === "compteurs") return { id, type, titre: "Compteurs", compteurs: [{ id: `${id}-c0`, nom: "Volonté", depart: 5 }] };
-  return { id, type, titre: "Notes" };
+/** Une section neuve de la feuille d'aventure, ses mots de départ dans la langue du livre (F16-AC14). */
+export function nouvelleSection(type: TypeSection, id: string, langue: LangueDuLivre = "fr"): Section {
+  const t = textesDuLivre(langue).sections;
+  if (type === "liste") return { id, type, titre: t.inventaire, lignes: 6 };
+  if (type === "compteurs") return { id, type, titre: t.compteurs, compteurs: [{ id: `${id}-c0`, nom: t.compteur, depart: 5 }] };
+  return { id, type, titre: t.notes };
 }
 
 /** « Volonté 5, Temps 12 · Inventaire » : ce que la feuille contient, en une ligne ; `sansNom`, un compteur sans nom. */
@@ -260,56 +265,57 @@ export const resumeFeuille = (f: Feuille, sansNom = "Compteur"): string =>
 
 // ——— Rubrique « Phrases de choix » (F05, F11.5) ———
 
-export const FORMULES_RENVOI = {
-  rends: { nom: "« rends-toi au 12 »", avant: "rends-toi au " },
-  va: { nom: "« va au 12 »", avant: "va au " },
-  // Un livre écrit au « vous », à plusieurs héros par exemple (18 octobre 2026)
-  rendez: { nom: "« rendez-vous au 12 »", avant: "rendez-vous au " },
-  allez: { nom: "« allez au 12 »", avant: "allez au " },
-  fleche: { nom: "« → 12 »", avant: "→ " },
-} as const;
+/**
+ * Les façons d'annoncer un numéro, les mêmes clés dans toutes les langues du livre ; ce que chacune écrit dans une
+ * langue est dans `langues/livre/ecriture.ts` (F16.4). `rendez` et `allez` : un livre écrit au « vous », à plusieurs
+ * héros par exemple (18 octobre 2026).
+ */
+export const FORMULES_RENVOI = ["rends", "va", "rendez", "allez", "fleche"] as const;
 /** Les formules au « vous » : « Si tu veux… » devient « Si vous voulez… ». */
 export const estAuVous = (formule: FormuleRenvoi): boolean => formule === "rendez" || formule === "allez";
-export type FormuleRenvoi = keyof typeof FORMULES_RENVOI;
-export const estFormuleRenvoi = (v: string): v is FormuleRenvoi => v in FORMULES_RENVOI;
+export type FormuleRenvoi = (typeof FORMULES_RENVOI)[number];
+export const estFormuleRenvoi = (v: string): v is FormuleRenvoi => (FORMULES_RENVOI as readonly string[]).includes(v);
 
-export const CONSTRUCTIONS = {
-  neutre: { nom: "Le libellé, puis le renvoi", gabarit: "{L} : {r}." },
-  pour: { nom: "« Pour… »", gabarit: "Pour {l}, {r}." },
-  si: { nom: "« Si tu veux… »", gabarit: "Si tu veux {l}, {r}." },
-  question: { nom: "« … ? »", gabarit: "{L} ? {R}." },
-} as const;
-export type Construction = keyof typeof CONSTRUCTIONS;
-export const estConstruction = (v: string): v is Construction => v in CONSTRUCTIONS;
+/** Les formes d'une phrase de choix : « Ouvrir : … », « Pour ouvrir, … », « Si tu veux ouvrir, … », « Ouvrir ? … ». */
+export const CONSTRUCTIONS = ["neutre", "pour", "si", "question"] as const;
+export type Construction = (typeof CONSTRUCTIONS)[number];
+export const estConstruction = (v: string): v is Construction => (CONSTRUCTIONS as readonly string[]).includes(v);
 
-const majuscule = (t: string): string => t.charAt(0).toLocaleUpperCase("fr") + t.slice(1);
-const minuscule = (t: string): string => t.charAt(0).toLocaleLowerCase("fr") + t.slice(1);
+/** Les formes qui existent dans la langue du livre : le basque n'a pas de « Pour… » qui se compose. */
+export const constructionsDe = (langue: LangueDuLivre): Construction[] => CONSTRUCTIONS.filter((c) => ECRITURES[langue].formes[c]);
 
 /**
  * Les constructions qui servent avec cette façon d'annoncer le numéro. Avec la flèche,
  * seule la première : « Pour plonger la main, → 17. » ne se lit pas (F05-AC43). Les
  * autres restent cochées dans les réglages, et servent de nouveau si la formule change.
  */
-export const constructionsUtiles = (formule: FormuleRenvoi, cochees: Construction[]): Construction[] =>
-  formule === "fleche" ? ["neutre"] : cochees.includes("neutre") ? cochees : ["neutre", ...cochees];
+export const constructionsUtiles = (formule: FormuleRenvoi, cochees: Construction[], langue: LangueDuLivre = "fr"): Construction[] => {
+  if (formule === "fleche") return ["neutre"];
+  const ici = cochees.filter((c) => ECRITURES[langue].formes[c]);
+  return ici.includes("neutre") ? ici : ["neutre", ...ici];
+};
+
+/** La forme d'une phrase dans la langue du livre : la simple, si celle-ci n'y existe pas ou si le libellé ne s'y glisse pas. */
+function formeDe(langue: LangueDuLivre, construction: Construction, formule: FormuleRenvoi, libelle: string): string {
+  const e = ECRITURES[langue];
+  const c = e.formes[construction] && !(construction !== "neutre" && e.seGlisse && !e.seGlisse(libelle)) ? construction : "neutre";
+  return (estAuVous(formule) && e.formesAuVous?.[c]) || e.formes[c]!;
+}
 
 /**
- * Phrase de choix automatique : « Prendre la clé : rends-toi au 12. » (F05). Sans libellé, le choix
- * est une suite, qui n'a qu'une forme : le renvoi seul, « Rends-toi au 12. » ou « → 12 » (F05-AC59,
- * AC60) ; la construction tirée à sa création attend qu'on lui écrive une action.
+ * Phrase de choix automatique : « Prendre la clé : rends-toi au 12. » (F05), dans la langue du livre (F16-AC08).
+ * Sans libellé, le choix est une suite, qui n'a qu'une forme : le renvoi seul, « Rends-toi au 12. » ou « → 12 »
+ * (F05-AC59, AC60) ; la construction tirée à sa création attend qu'on lui écrive une action.
  */
-export function phraseDeChoix(libelle: string, numero: number | string, formule: FormuleRenvoi, construction: Construction): string {
-  const renvoi = `${FORMULES_RENVOI[formule].avant}${numero}`;
-  if (!libelle.trim()) return formule === "fleche" ? renvoi : `${majuscule(renvoi)}.`;
-  const gabarit = formule === "fleche"
-    ? "{L} {r}"
-    : construction === "si" && estAuVous(formule)
-      ? "Si vous voulez {l}, {r}."
-      : CONSTRUCTIONS[construction].gabarit;
+export function phraseDeChoix(libelle: string, numero: number | string, formule: FormuleRenvoi, construction: Construction, langue: LangueDuLivre = "fr"): string {
+  const { avant, apres = "" } = annonceDe(langue, formule);
+  const renvoi = `${accorderAuNumero(langue, avant, String(numero))}${numero}${apres}`;
+  if (!libelle.trim()) return formule === "fleche" ? renvoi : `${enTete(langue, renvoi)}.`;
+  const gabarit = formule === "fleche" ? "{L} {r}" : formeDe(langue, construction, formule, libelle);
   return gabarit
-    .replace("{L}", majuscule(libelle))
-    .replace("{l}", minuscule(libelle))
-    .replace("{R}", majuscule(renvoi))
+    .replace("{L}", enTete(langue, libelle))
+    .replace("{l}", enMilieu(langue, libelle))
+    .replace("{R}", enTete(langue, renvoi))
     .replace("{r}", renvoi);
 }
 
@@ -337,8 +343,12 @@ export type Preparation = {
 /** L'onglet des personnages qui ne sont pas des héros : une liste simple, sans questions ni idées. */
 export const AUTRES_PERSONNAGES = "autres";
 
-/** Le nom d'une carte de héros qui n'en a pas encore : la question garde alors « notre héros ». */
-export const HEROS_SANS_NOM = "Le héros";
+/**
+ * Le nom d'une carte de héros qui n'en a pas encore, posé dans la langue du livre (F16-AC14) : la question garde
+ * alors « notre héros ». Il se reconnaît dans toutes les langues, celle du livre ayant pu changer depuis.
+ */
+export const herosSansNom = (langue: LangueDuLivre): string => textesDuLivre(langue).leHeros;
+export const estSansNom = (nom: string): boolean => HEROS_SANS_NOM_PARTOUT.has(nom.trim());
 
 /**
  * Ce que montre l'onglet d'un héros : sa question, ses relances, ses questions et ses idées.
@@ -359,7 +369,7 @@ export function ongletDuHeros(
   const guide = guidage("personnages", organisation, recit, t);
   const relanceDesHeros = t ? t("relanceDesHeros") : RELANCE_DES_HEROS;
   const aLui = (id: string | null | undefined) => (heros && id === heros.id) || (premier && !id);
-  const nomme = heros && heros.nom.trim() !== HEROS_SANS_NOM ? heros.nom.trim() : null;
+  const nomme = heros && !estSansNom(heros.nom) ? heros.nom.trim() : null;
   // Une ligne, pour ne pas faire défiler (porteur, 18 octobre 2026) ; le prénom dit lequel
   const question = nomme ? (t ? t("heros.qui", { nom: nomme }) : `Qui est ${nomme} ?`) : t ? t("personnages.question") : "Qui est notre héros ?";
   // Les relances nomment le héros : le prénom ne dit pas si c'est une fille ou un garçon

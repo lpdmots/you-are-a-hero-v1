@@ -6238,7 +6238,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lots 1, 2 et 3 autorisés le même jour, chacun pour lui seul, et construits en local (plus bas) ; les
+  lots 1 à 4 autorisés le même jour, chacun pour lui seul, et construits en local (plus bas) ; les
   autres attendent son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
@@ -6493,6 +6493,65 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    `langue_du_livre` (langue du projet ; défauts de la base rendus par
    l'application). *Dépend de 1. Preuve :* un PDF définitif par langue
    complète et un en catalan, relus à l'écran.
+   **Construit en local le 28 novembre 2026** (autorisé le même jour pour ce lot
+   seul, « lance le lot 4 dans un autre chat »), un commit, rien poussé ni
+   appliqué à la vraie base :
+   - *Langue du livre :* quatorze choix (treize langues, l'anglais en deux). Dans
+     « Nouveau projet », une ligne « Livre en français · Modifier » sous le titre,
+     proposée dans la langue de l'adulte ; dans les réglages du projet, une liste.
+   - *Phrases de choix* (`src/langues/livre/ecriture.ts`) : annonces, formes,
+     destination ajoutée, guillemets et exemples de chaque langue ; accord devant
+     le numéro à l'affichage (« all’11 », catalan « a l’11 », espagnol « u 8 »).
+   - *Textes du livre* (`src/langues/livre/textes.ts`) : marque de fin, héros sans
+     nom, « Comment lire ce livre », énigmes, dés, règles, feuille d'aventure,
+     auteurs, ligne de la classe, chapitre, et « Comment lire » du lecteur en
+     ligne. L'objet noté depuis l'action (F04-AC44) se reconnaît dans les cinq
+     langues complètes.
+   - *Composition :* césure par les motifs de la langue, tiret des choix,
+     en-têtes et typographie de chaque langue. Notes de marge, récapitulatif et
+     nom du fichier du PDF de travail dans la langue de l'écran, à l'heure du
+     compte ; l'aperçu gardé se recompose si cette langue change.
+   - *Migration `langue_du_livre`* (base locale seulement) : `projets.langue` ;
+     `preparations.marque_fin` vide par défaut, les « Fin » d'origine vidés ;
+     `scene_du_poste` et `lecture_du_poste` rendent la langue du livre (F16-AC23).
+   - *Preuve :* sept PDF définitifs (français, English UK, English US, allemand,
+     espagnol, italien, catalan), composés par l'application en local et relus
+     page à page (`npx playwright test --config playwright.local.config.ts
+     langues-livre`, captures). Le français identique : les neuf livres de la base
+     locale ont mêmes empreintes, même HTML imprimé et même lecture avant et
+     après. Un test par critère (`langue-du-livre.test.ts`, unitaire et base ;
+     `tests/livre/langues.test.ts`). Relecture indépendante sur captures :
+     anglais 8, allemand 8, espagnol 8, italien 8,5, catalan 9 sur 10, et une
+     relecture linguistique des sept autres langues ; leurs points corrigés, sauf
+     ceux ci-dessous. Parcours Playwright non lancés, selon sa règle.
+   - **Précisions prises en construisant, à confirmer par le porteur :**
+     1. *Changer de langue* recompose les phrases automatiques, comme un
+        changement de formule ; récits, libellés et phrases écrites à la main ne
+        bougent pas.
+     2. *Textes de départ non retouchés* (« Comment lire ce livre », auteurs, ligne
+        de la classe) : ils suivent la langue du livre ; la page de fin seulement
+        tant qu'elle n'est pas dans le livre.
+     3. *Libellé hors de l'infinitif* (« Öffne die Tür ») : la phrase prend la forme
+        simple, sauf en anglais, breton et corse.
+     4. *Formes de phrase propres à une langue :* « Vuoi… ? », « ¿Quieres… ? »,
+        « Willst du… ? » plutôt que l'infinitif nu du français ; pas de « Pour… »
+        en basque.
+     5. *Allemand :* césure dans les mots à majuscule ; demi-cadratin devant les
+        choix, en allemand et en espagnol ; « 3–5 » sans espaces en en-tête hors du
+        français.
+     6. *Lecteurs :* le texte, « Comment lire ce livre », la feuille et le titre de
+        chapitre sont dans la langue du livre ; les commandes gardent celle de la
+        page. **Recommandé, non construit :** pour le lien des familles, afficher
+        aussi les commandes dans la langue du livre quand c'est une langue de
+        l'outil — aujourd'hui une famille espagnole les lit en anglais, l'adresse
+        n'ayant pas de préfixe.
+     7. *Mots d'écran repris après relecture :* en anglais, « turn-to » disparaît
+        des écrans (« the choices follow », « How to send the reader on ») ; en
+        espagnol, « enigma » partout et « tirar el dado ».
+   - *Vu, non repris :* dans la copie, « 11 » en chiffres elzéviriens se lit « II »,
+     en français aussi ; les sept langues du second rang autres que le catalan ne
+     sont relues que par leurs textes, sans certitude sur quelques mots bretons,
+     occitans, basques et corses.
 5. **Les aides de l'IA dans chaque langue.** Cadre commun et prompt de
    correction réécrits par langue, validations par la langue du livre,
    réponses simulées (F16-AC18 à AC20, AC22) ; dictée dans la langue du livre

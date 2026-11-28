@@ -5,6 +5,8 @@
  */
 
 import type { useTranslations } from "next-intl";
+import { accorderAuNumero } from "@/langues/livre/ecriture";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import {
   CONSTRUCTIONS, estConstruction, NOMS_DES_SIGNES, phraseDeChoix, SIGNES_ACTION, signeDe, type Construction, type FormuleRenvoi, type SigneAction,
 } from "./preparation";
@@ -93,10 +95,9 @@ export const supprimeDit = (l: { libelle: string }): string => `${leChoix(l)} es
 /**
  * Les mêmes noms dans la langue de l'écran (F16, lot 2), d'après un traducteur de l'espace « copie »
  * (`useTranslations("copie")`) : le français est mot pour mot celui de `nomDuChoix`, `leChoix` et `supprimeDit`.
- * « Suite », qui est au livre, reste celui du lot 4.
  */
 type TraduireCopie = ReturnType<typeof useTranslations<"copie">>;
-export const nomDuChoixTraduit = (l: { libelle: string; cache?: boolean }, t: TraduireCopie): string => (l.cache ? t("choix.lienCache") : l.libelle.trim() || SUITE);
+export const nomDuChoixTraduit = (l: { libelle: string; cache?: boolean }, t: TraduireCopie): string => (l.cache ? t("choix.lienCache") : l.libelle.trim() || t("choix.suite"));
 export const leChoixTraduit = (l: { libelle: string }, t: TraduireCopie): string => (l.libelle.trim() ? t("choix.leChoix", { libelle: l.libelle.trim() }) : t("choix.laSuite"));
 export const supprimeDitTraduit = (l: { libelle: string }, t: TraduireCopie): string =>
   l.libelle.trim() ? t("choix.supprime", { libelle: l.libelle.trim() }) : t("choix.suiteSupprimee");
@@ -337,6 +338,9 @@ export function renvoisDe(bloc: Bloc): { id: string; cible: string | null; libel
 export const ciblesDe = (texte: Texte): string[] =>
   texte.flatMap((b) => (b.type === "liaison" ? (b.cible ? [b.cible] : []) : renvoisDe(b).flatMap((r) => (r.cible ? [r.cible] : []))));
 
+/** Comment le livre écrit ses phrases de choix : sa langue (F16), et sa façon d'annoncer un numéro (F11.5). */
+export type EcritureDuLivre = { formule: FormuleRenvoi; langue: LangueDuLivre };
+
 /** Ce qu'affiche un renvoi : le numéro de sa destination, ou un vide visible comme tel. */
 export const NUMERO_VIDE = "…";
 
@@ -346,23 +350,40 @@ export const NUMERO_VIDE = "…";
  * livre : le même contenu partout (F05-AC09).
  */
 export type Morceau = { texte: string } | { renvoi: string; cible: string | null } | { image: string; alt?: string };
-export function morceauxDe(bloc: Choix, formule: FormuleRenvoi): Morceau[] {
+export function morceauxDe(bloc: Choix, ecriture: EcritureDuLivre): Morceau[] {
   if (!estAuto(bloc)) {
     return bloc.children.map((e) => ("text" in e ? { texte: e.text } : estImageLigne(e) ? { image: e.image, alt: e.alt } : { renvoi: e.id, cible: e.cible }));
   }
-  const MARQUE = "\u0001";
-  const [avant, apres = ""] = phraseDeChoix(bloc.libelle, MARQUE, formule, bloc.construction).split(MARQUE);
+  const [avant, apres] = autourDuNumero(bloc, ecriture);
   return [{ texte: avant }, { renvoi: bloc.id, cible: bloc.cible }, { texte: apres }];
+}
+
+/** Une phrase automatique, coupée à la place de son numéro. */
+function autourDuNumero(bloc: ChoixAuto, { formule, langue }: EcritureDuLivre): [string, string] {
+  const MARQUE = "\u0001";
+  const [avant, apres = ""] = phraseDeChoix(bloc.libelle, MARQUE, formule, bloc.construction, langue).split(MARQUE);
+  return [avant, apres];
+}
+
+/**
+ * La même phrase, accordée à ses numéros dans la langue du livre (F16-AC10) : « vai all’11 », « vai al 12 ». Le
+ * texte gardé ne change pas : l'accord se fait à l'affichage et à l'impression, et suit un numéro qui change.
+ */
+export function morceauxAccordes(bloc: Choix, ecriture: EcritureDuLivre, numero: (cible: string | null) => string): Morceau[] {
+  const morceaux = morceauxDe(bloc, ecriture);
+  return morceaux.map((m, i) => {
+    const apres = morceaux[i + 1];
+    return "texte" in m && apres && "renvoi" in apres ? { texte: accorderAuNumero(ecriture.langue, m.texte, numero(apres.cible)) } : m;
+  });
 }
 
 /** Le renvoi d'une phrase personnalisée, avec sa destination. */
 export const nouveauRenvoi = (cible: string | null): Renvoi => ({ type: "renvoi", id: nouvelId(), cible, children: [{ text: "" }] });
 
 /** Une phrase automatique devenue personnalisée : le même texte, que l'on peut maintenant écrire (F05-AC22). */
-export function enPersonnalisee(bloc: Choix, formule: FormuleRenvoi): Choix {
+export function enPersonnalisee(bloc: Choix, ecriture: EcritureDuLivre): Choix {
   if (!estAuto(bloc)) return bloc;
-  const MARQUE = "\u0001";
-  const [avant, apres = ""] = phraseDeChoix(bloc.libelle, MARQUE, formule, bloc.construction).split(MARQUE);
+  const [avant, apres] = autourDuNumero(bloc, ecriture);
   return { type: "choix", id: bloc.id, libelle: bloc.libelle, children: [{ text: avant }, nouveauRenvoi(bloc.cible), { text: apres }] };
 }
 
@@ -373,8 +394,8 @@ export const seulRenvoi = (bloc: Choix): Renvoi | null => {
 };
 
 /** La phrase en texte simple, avec les numéros affichés : ce qui sort vers un autre logiciel (F05.2). */
-export const phraseEnMots = (bloc: Choix, formule: FormuleRenvoi, numero: (cible: string | null) => string): string =>
-  morceauxDe(bloc, formule).map((m) => ("texte" in m ? m.texte : "image" in m ? motsDImage(m) : numero(m.cible))).join("");
+export const phraseEnMots = (bloc: Choix, ecriture: EcritureDuLivre, numero: (cible: string | null) => string): string =>
+  morceauxAccordes(bloc, ecriture, numero).map((m) => ("texte" in m ? m.texte : "image" in m ? motsDImage(m) : numero(m.cible))).join("");
 
 /** Une construction tirée parmi celles qui servent, à la création d'un choix, puis gardée (F05-AC11). */
 export const tirerConstruction = (utiles: Construction[], tirage: () => number = Math.random): Construction =>

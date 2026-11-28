@@ -595,13 +595,14 @@ async function laCouverture(e: Enseignant, projetId: string): Promise<LaCouvertu
     e.supabase.from("projets").select("idee_couverture, description_couverture, couverture_cases, couverture_id, pages_du_livre").eq("id", projetId).maybeSingle(),
   ]);
   if (!projet || !data) return null;
-  const pages = pagesPropres(
-    data.pages_du_livre,
-    pagesParDefaut({
-      aChoix: projet.recit === "choix", deClasse: projet.organisation === "classe", adulte: e.nomAffiche ?? "",
-      classe: projet.classe ? { nom: projet.classe.nom, anneeDebut: projet.classe.anneeDebut } : null, prenoms: [], annee: anneeScolaireEnCours(),
-    }),
-  );
+  // La ligne et l'année proposées à la couverture sont celles du livre, dans sa langue (F16)
+  const entree = {
+    langue: projet.langue,
+    aChoix: projet.recit === "choix", deClasse: projet.organisation === "classe", adulte: e.nomAffiche ?? "",
+    classe: projet.classe ? { nom: projet.classe.nom, anneeDebut: projet.classe.anneeDebut, anneeCivile: projet.classe.anneeCivile } : null,
+    prenoms: [], annee: anneeScolaireEnCours(),
+  };
+  const pages = pagesPropres(data.pages_du_livre, pagesParDefaut(entree), entree);
   return {
     projet, idee: (data.idee_couverture as string) ?? "", description: (data.description_couverture as string) ?? "",
     cases: casesPropres(data.couverture_cases),

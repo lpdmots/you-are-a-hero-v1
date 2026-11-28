@@ -1,5 +1,6 @@
 "use client";
 
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useAidesIa } from "@/composants/AidesIa";
@@ -31,8 +32,10 @@ type Revue = { version: number; paragraphes: string[]; mots: number; reste: stri
 type Phase = null | { sorte: "prevenir" } | { sorte: "demande" } | { sorte: "change" } | ({ sorte: "revue" } & Revue);
 
 export function useEcriture({
-  sceneId, version, eleve, avantDePartir, enAttente, relire, onRemplace,
+  sceneId, version, eleve, avantDePartir, enAttente, relire, onRemplace, langue,
 }: {
+  /** La langue du livre (F16) */
+  langue: LangueDuLivre;
   sceneId: string;
   version: () => number;
   /** L'élève qui s'occupe de la scène : il ne l'écrira plus si l'adulte garde le texte */
@@ -224,6 +227,7 @@ export function useEcriture({
           {revue.paragraphes.map((p, i) => (
             <Champ
               key={i}
+              langue={langue}
               valeur={p}
               change
               onChange={(v) => setPhase((x) => (x?.sorte === "revue" ? { ...x, paragraphes: x.paragraphes.map((q, j) => (j === i ? v : q)) } : x))}

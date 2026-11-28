@@ -11,6 +11,7 @@ import {
 } from "@/domaine/lecture";
 import { couleurDeChapitre, referenceScene } from "@/domaine/recit";
 import { BarreDeLaFeuille, Feuille, resumeCompteurs, useAuDessusDuClavier } from "./Feuille";
+import { textesDuLivre } from "@/langues/livre/textes";
 import { basculerDansLaListe, dansLaListe, listeDesObjets } from "@/domaine/inventaire";
 import { Passage } from "./Passage";
 
@@ -90,6 +91,9 @@ export default function Lecture({
   /** Au-dessus du passage : ce que la lecture d'essai en dit à l'adulte */
   bandeau?: (p: PassageLu) => ReactNode;
 }) {
+  // Ce qui est au livre se lit dans sa langue : son texte, sa feuille d'aventure (F16)
+  const langue = livre.langue ?? "fr";
+  const textes = textesDuLivre(langue);
   const t = useTranslations("lecture");
   const tm = useTranslations("metier");
   const neuve = (): Garde => ({ debut: depart, parcours: commencer(depart), deja: [], feuille: feuilleDeDepart(livre.feuille), des: null });
@@ -103,7 +107,7 @@ export default function Lecture({
   const cote = useCote(racine);
   const aside = useRef<HTMLElement>(null);
   // La liste où se notent les objets nommés par une action (F04-AC44)
-  const liste = listeDesObjets(livre.feuille);
+  const liste = listeDesObjets(livre.feuille, langue);
   useAuDessusDuClavier(aside, feuilleOuverte);
   const ouvrirFeuille = (versLeDe = false, versLesRegles = false) => {
     setOuvertSur(versLesRegles ? "regles" : "feuille");
@@ -288,7 +292,7 @@ export default function Lecture({
   const feuilleOuvrable = feuille ? (
     <aside ref={aside} id="feuille-aventure" className={`lecture__feuille${feuilleOuverte ? " est-ouverte" : ""}`} aria-label={t("commun.feuilleDAventure")}>
       <header>
-        <h2 className="recit">{t("commun.feuilleDAventure")}</h2>
+        <h2 className="recit" lang={langue}>{textes.feuille.titre}</h2>
         <button type="button" className="lien lecture__ranger" onClick={() => setOuvertSur(null)}>
           <Icone nom="fermer" />
           {t("commun.ranger")}
@@ -327,6 +331,7 @@ export default function Lecture({
                 ) : null}
                 {issue === "vide" ? <p className="lu-issue">{t("lecture.sansTexte")}</p> : null}
                 <Passage
+                  langue={langue}
                   passage={passage}
                   deja={deja}
                   pourEleve={pourEleve}
@@ -349,7 +354,7 @@ export default function Lecture({
                 ) : null}
                 {issue === "fin" ? (
                   <div className="lu-fin">
-                    <p className="lu-fin__marque">{livre.marqueFin}</p>
+                    <p className="lu-fin__marque" lang={langue}>{livre.marqueFin}</p>
                     <button type="button" className="btn" onClick={recommencer}>
                       <Icone nom="refaire" />
                       {t("commun.recommencer")}

@@ -24,6 +24,16 @@ export const projets = {
     ouvrirTitre: "Ouvrir {titre}",
     pass: "Pass du livre",
   },
+  /** La langue du livre (F16.1), dans « Nouveau projet » et les réglages ; {langue} : « allemand », « anglais britannique » */
+  langueDuLivre: {
+    champ: "Langue du livre",
+    ligne: "Livre en {langue}",
+    modifier: "Modifier",
+    autres: "Autres langues",
+    aide: "Vos écrans gardent leur langue.",
+    question: "Que change la langue du livre ?",
+    reponse: "Les renvois, la césure et les pages que l’application ajoute au livre. Ce qui est déjà écrit n’est pas traduit ; vos écrans gardent leur langue.",
+  },
   nouveau: {
     titre: "Nouveau projet",
     retour: "Retour à Mes projets",

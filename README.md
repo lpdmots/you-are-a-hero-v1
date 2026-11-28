@@ -38,7 +38,14 @@ cursive du pays, format du papier, mots de passe par langue, heure du compte
 pour les quotas, migration `langue_et_fuseau_des_classes` en base locale
 seulement, une classe jouée dans chaque langue, relecture indépendante 8, 7,5,
 8 et 7,5 sur 10, points corrigés, rien poussé ; ses précisions confirmées par le
-porteur et ses deux recommandations construites le même jour) ; les autres lots attendent son instruction.
+porteur et ses deux recommandations construites le même jour) ; **lot 4 « Le
+livre dans chaque langue » autorisé et construit en local le même jour** (langue
+du livre à la création et dans les réglages, quatorze choix, formules de renvoi
+et leur grammaire, césure et typographie, textes posés dans le livre, notes de
+marge dans la langue de l'écran, migration `langue_du_livre` en base locale
+seulement, sept PDF définitifs relus, relecture indépendante de 8 à 9 sur 10,
+livres en français inchangés, rien poussé ; ses précisions à confirmer par le
+porteur) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

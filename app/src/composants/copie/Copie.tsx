@@ -279,7 +279,7 @@ export function Copie({
       // Les droits et le réglage du projet valent pour la page ouverte : un changement s'applique à la suivante
       ReglesPlugin.configure({
         options: {
-          marques, droits, projetId: lieu.projetId, sceneId: lieu.sceneId, formule: livreRecu.formule, numeros: livreRecu.numeros,
+          marques, droits, projetId: lieu.projetId, sceneId: lieu.sceneId, formule: livreRecu.formule, langue: livreRecu.langue, numeros: livreRecu.numeros,
           scenes: livreRecu.scenes.map((s) => s.id), actions: livreRecu.aChoix,
           signaler, confirmerDernierRenvoi: (bloc: string) => setFiche({ sorte: "reglages", bloc, confirmer: "dernier-renvoi" }),
         },
@@ -526,7 +526,7 @@ export function Copie({
       creees.push({ idee: idee.id, scene: fait.scene });
       numeros = fait.numeros;
     }
-    const utiles = constructionsUtiles(livre.formule, livre.constructions);
+    const utiles = constructionsUtiles(livre.formule, livre.constructions, livre.langue);
     const blocs: Choix[] = choisies.map((idee) => ({
       type: "choix", id: nouvelId(), auto: true, libelle: idee.libelle.trim(), construction: tirerConstruction(utiles), children: [{ text: "" }],
       cible: idee.destination.sorte === "existante" ? idee.destination.sceneId : creees.find((c) => c.idee === idee.id)!.scene.id,
@@ -579,10 +579,10 @@ export function Copie({
         if (k !== -1) e.tf.setNodes(valeurs, { at: [i, k], voids: true });
       },
       // La phrase s'écrit dans le panneau : le texte autour de ses numéros, qui restent à leur place
-      ecrire: (textes) => remplacer(avecPhrase(bloc, textes, livre.formule)),
+      ecrire: (textes) => remplacer(avecPhrase(bloc, textes, livre)),
       // La flèche ronde : une autre tournure pour la phrase automatique ; sinon, le retour à l'automatique
       automatiser: () => {
-        const utiles = constructionsUtiles(livre.formule, livre.constructions);
+        const utiles = constructionsUtiles(livre.formule, livre.constructions, livre.langue);
         if (estAuto(bloc)) {
           const autres = utiles.filter((u) => u !== bloc.construction);
           if (autres.length) e.tf.setNodes({ construction: tirerConstruction(autres) }, { at: [i] });
@@ -592,7 +592,7 @@ export function Copie({
       },
       // Une destination de plus : son numéro s'ajoute à la fin de la phrase, qui s'écrit dès lors à la main
       ajouterDestination: ({ cible, creee }) => {
-        remplacer(avecUneDestinationDePlus(bloc, cible, livre.formule));
+        remplacer(avecUneDestinationDePlus(bloc, cible, livre));
         if (creee) connaitre(creee);
       },
       retirerRenvoi: (renvoi) => {
@@ -650,7 +650,7 @@ export function Copie({
     proposer: (liaison, libelle) => {
       const choix: Choix = {
         type: "choix", id: nouvelId(), auto: true, libelle, cible: liaison.cible, children: [{ text: "" }],
-        construction: tirerConstruction(constructionsUtiles(livre.formule, livre.constructions)),
+        construction: tirerConstruction(constructionsUtiles(livre.formule, livre.constructions, livre.langue)),
       };
       const fin = blocsDe(e).length;
       // La phrase d'abord, la liaison ensuite : même raison
@@ -1387,7 +1387,7 @@ export function Copie({
               aria-label={libelle}
               placeholder={invite}
               spellCheck
-              lang="fr"
+              lang={livre.langue}
               // Plate ne tient une touche pour traitée que si on le lui dit : sans cela l'éditeur la traite aussi
               onKeyDown={(ev) => {
                 auClavier(ev);

@@ -7,6 +7,7 @@
  * la version partagée » ne se dit que si ce que le lecteur verrait change (F12-AC21).
  */
 
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import type { LivreACompose, PresentationACompose } from "./composition";
 import type { BlocLu, CibleLue, LivreLu, PassageLu } from "./lecture";
 import type { Feuille } from "./preparation";
@@ -48,6 +49,8 @@ export type PresentationPartagee = {
 
 export type VersionPartagee = {
   titre: string;
+  /** La langue du livre (F16) ; absente, le français, dont les versions gardent ainsi leur empreinte */
+  langue?: LangueDuLivre;
   aChoix: boolean;
   marqueFin: string;
   /** Les passages dans l'ordre du livre : celui des numéros, ou celui du plan en récit classique */
@@ -156,6 +159,7 @@ export function versionDuLivre(
   ]);
   return {
     titre: livre.titre,
+    ...(livre.langue ? { langue: livre.langue } : {}),
     aChoix: livre.aChoix,
     marqueFin: livre.marqueFin,
     passages,
@@ -248,7 +252,7 @@ export function passageLu(p: PassagePartage): PassageLu {
 /** La version entière, lue : le départ est le premier passage, le n° 1 d'un récit à choix. */
 export function livreLuDe(v: VersionPartagee): LivreLu {
   return {
-    aChoix: v.aChoix, marqueFin: v.marqueFin, departId: v.passages[0]?.id ?? null,
+    aChoix: v.aChoix, ...(v.langue ? { langue: v.langue } : {}), marqueFin: v.marqueFin, departId: v.passages[0]?.id ?? null,
     passages: Object.fromEntries(v.passages.map((p) => [p.id, passageLu(p)])),
     ordre: v.passages.map((p) => p.id),
     feuille: v.feuille,

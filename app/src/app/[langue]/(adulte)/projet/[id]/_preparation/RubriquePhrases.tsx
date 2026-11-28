@@ -3,22 +3,25 @@
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useEnregistrement } from "@/composants/Enregistrement";
-import { CONSTRUCTIONS, FORMULES_RENVOI, phraseDeChoix, type Construction, type FormuleRenvoi, type Preparation } from "@/domaine/preparation";
+import { ECRITURES, formuleProposee, formulesDe, nomDeLAnnonce } from "@/langues/livre/ecriture";
+import type { LangueDuLivre } from "@/langues/livre/langues";
+import { textesDuLivre } from "@/langues/livre/textes";
+import { constructionsDe, phraseDeChoix, type Construction, type FormuleRenvoi, type Preparation } from "@/domaine/preparation";
 import { reglerPhrases } from "../../actions-preparation";
 import styles from "./preparation.module.css";
 
-// L'exemple s'écrit avec les formules de renvoi du livre, en français jusqu'à ce que le livre ait les siennes (lot 4)
-const EXEMPLE = { libelle: "Suivre la lumière", numero: 17 };
+// Les exemples s'écrivent dans la langue du livre (F16.4) : « Suivre la lumière : rends-toi au 17. »
+const NUMERO_EXEMPLE = 17;
 
 /**
  * L'étape « Les choix » (F05, F11.5) : la formule de renvoi, les constructions proposées à
  * la création d'un choix, la marque de fin, pour tout le livre. Ces réglages servent dès
  * l'écriture.
  */
-export function RubriquePhrases({ projetId, preparation }: { projetId: string; preparation: Preparation }) {
-  const [formule, setFormule] = useState<FormuleRenvoi>(preparation.formuleRenvoi);
+export function RubriquePhrases({ projetId, preparation, langue }: { projetId: string; preparation: Preparation; /** La langue du livre */ langue: LangueDuLivre }) {
+  const [formule, setFormule] = useState<FormuleRenvoi>(formuleProposee(langue, preparation.formuleRenvoi));
   const [constructions, setConstructions] = useState<Construction[]>(preparation.constructions);
-  const [fin, setFin] = useState(preparation.marqueFin);
+  const [fin, setFin] = useState(preparation.marqueFin || textesDuLivre(langue).fin);
   const e = useEnregistrement();
   const t = useTranslations("preparation.phrases");
   const tc = useTranslations("composants");
@@ -32,7 +35,7 @@ export function RubriquePhrases({ projetId, preparation }: { projetId: string; p
           <div className={`${styles.formules} ${styles.deuxTiers}`}>
             <fieldset className={styles.renvoi}>
               <legend>{t("renvoi")}</legend>
-              {(Object.keys(FORMULES_RENVOI) as FormuleRenvoi[]).map((k) => (
+              {formulesDe(langue).map((k) => (
                 <label key={k}>
                   <input
                     type="radio"
@@ -44,13 +47,13 @@ export function RubriquePhrases({ projetId, preparation }: { projetId: string; p
                       e.prevoir(() => reglerPhrases(projetId, { formuleRenvoi: k }), 0, "formule");
                     }}
                   />
-                  <span>{FORMULES_RENVOI[k].nom}</span>
+                  <span lang={langue}>{nomDeLAnnonce(langue, k)}</span>
                 </label>
               ))}
             </fieldset>
             <fieldset className={styles.formules}>
               <legend>{t("formulations")}</legend>
-              {(Object.keys(CONSTRUCTIONS) as Construction[]).map((k) => (
+              {constructionsDe(langue).map((k) => (
                 <label key={k} className={styles.formule}>
                   <input
                     type="checkbox"
@@ -64,7 +67,7 @@ export function RubriquePhrases({ projetId, preparation }: { projetId: string; p
                     }}
                   />
                   {/* Avec la flèche, les trois autres phrases gardent leur forme en mots, grisée : elles ne servent pas */}
-                  <span className={`recit ${styles.formule__ex}`}>{phraseDeChoix(EXEMPLE.libelle, EXEMPLE.numero, formule === "fleche" && k !== "neutre" ? "rends" : formule, k)}</span>
+                  <span className={`recit ${styles.formule__ex}`} lang={langue}>{phraseDeChoix(ECRITURES[langue].exemples.reglages, NUMERO_EXEMPLE, formule === "fleche" && k !== "neutre" ? "rends" : formule, k, langue)}</span>
                   {k === "neutre" ? <em className={styles.formule__note}>{t("toujours")}</em> : null}
                 </label>
               ))}
@@ -91,9 +94,9 @@ export function RubriquePhrases({ projetId, preparation }: { projetId: string; p
               }}
               onBlur={() => void e.partir()}
             />
-            <div className={`recit ${styles.extrait}`} aria-hidden="true">
-              <p>{t("extrait")}</p>
-              <p className={styles.extrait__fin}>{fin.trim() || "Fin"}</p>
+            <div className={`recit ${styles.extrait}`} lang={langue} aria-hidden="true">
+              <p>{ECRITURES[langue].exemples.fin}</p>
+              <p className={styles.extrait__fin}>{fin.trim() || textesDuLivre(langue).fin}</p>
             </div>
           </div>
         </div>

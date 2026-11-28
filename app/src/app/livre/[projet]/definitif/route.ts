@@ -25,7 +25,7 @@ export async function POST(requete: Request, { params }: { params: Promise<{ pro
   try {
     const fait = await produirePdfDefinitif(e, projet);
     if (!fait.ok) return Response.json(fait, { status: fait.raisons ? 409 : 404 });
-    return Response.json({ ok: true, id: fait.pdf.id, etat: etatEnMots(fait.pdf.etatDu), etatDu: fait.pdf.etatDu, pages: fait.pdf.pages, taille: fait.pdf.taille, adresse: `/livre/pdf/${fait.pdf.id}` });
+    return Response.json({ ok: true, id: fait.pdf.id, etat: etatEnMots(fait.pdf.etatDu, e), etatDu: fait.pdf.etatDu, pages: fait.pdf.pages, taille: fait.pdf.taille, adresse: `/livre/pdf/${fait.pdf.id}` });
   } catch (erreur) {
     console.error("PDF définitif", erreur);
     return Response.json({ ok: false, erreur: t("pdfRate") }, { status: 500 });

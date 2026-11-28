@@ -241,7 +241,7 @@ export const partage: Catalogue["partage"] = {
   previsualisation: {
     titre: "Previsualización",
     bandeau: "<b>Previsualización</b>: el libro tal como lo verá el lector. No se comparte nada.",
-    retour: "Volver a compartir",
+    retour: "Volver a «Compartir»",
   },
   erreurs: {
     introuvable: "No se encuentra este proyecto.",

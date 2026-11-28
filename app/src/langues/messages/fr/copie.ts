@@ -187,6 +187,7 @@ export const copie = {
   /** Un choix nommé dans un message (`leChoixTraduit`, `supprimeDitTraduit`, `nomDuChoixTraduit` de domaine/copie) */
   choix: {
     leChoix: "Le choix « {libelle} »",
+    suite: "Suite",
     laSuite: "La suite",
     supprime: "Le choix « {libelle} » est supprimé.",
     suiteSupprimee: "La suite est supprimée.",

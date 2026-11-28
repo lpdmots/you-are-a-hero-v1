@@ -41,6 +41,7 @@ export async function donneesDeLaScene(e: Enseignant, projet: Projet, plan: Plan
   const livre: Livre = {
     aChoix: projet.recit === "choix",
     formule: preparation?.formuleRenvoi ?? "rends",
+    langue: projet.langue,
     constructions: preparation?.constructions ?? ["neutre"],
     numeros: projet.recit === "choix" ? Object.fromEntries(numerosDuPlan(plan).de) : {},
     scenes: plan.parties.flatMap((p) =>

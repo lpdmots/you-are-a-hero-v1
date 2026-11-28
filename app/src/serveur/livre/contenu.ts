@@ -64,14 +64,14 @@ export const contenuDuLivre = cache(async (e: Enseignant, projetId: string): Pro
   const feuille = preparation?.feuille ?? null;
   const reglages = reglagesPropres(gardes.data?.mise_en_page, { aChoix, des: feuille?.on ? feuille.des : 0 });
   const deClasse = projet.organisation === "classe";
-  const pages = pagesPropres(
-    gardes.data?.pages_du_livre,
-    pagesParDefaut({
-      aChoix, deClasse, adulte: e.nomAffiche ?? "", classe: projet.classe ? { nom: projet.classe.nom, anneeDebut: projet.classe.anneeDebut } : null,
-      prenoms: eleves.map((x) => nomPourEleves(x, eleves)), annee: anneeScolaireEnCours(),
-      auVous: estAuVous(preparation?.formuleRenvoi ?? "rends"),
-    }),
-  );
+  const entree = {
+    langue: projet.langue,
+    aChoix, deClasse, adulte: e.nomAffiche ?? "",
+    classe: projet.classe ? { nom: projet.classe.nom, anneeDebut: projet.classe.anneeDebut, anneeCivile: projet.classe.anneeCivile } : null,
+    prenoms: eleves.map((x) => nomPourEleves(x, eleves)), annee: anneeScolaireEnCours(),
+    auVous: estAuVous(preparation?.formuleRenvoi ?? "rends"),
+  };
+  const pages = pagesPropres(gardes.data?.pages_du_livre, pagesParDefaut(entree), entree);
   const contenu: Omit<ContenuDuLivre, "empreinte"> = {
     projet, aChoix, plan, preparation, textes: lesTextes,
     images: new Map(lignes.map((i) => [i.id, { chemin: i.chemin, vignette: i.chemin_vignette, format: i.format, largeur: i.largeur, hauteur: i.hauteur }])),
@@ -88,19 +88,19 @@ export function anneeScolaireEnCours(): number {
   return maintenant.getMonth() >= 7 ? maintenant.getFullYear() : maintenant.getFullYear() - 1;
 }
 
-/** Le livre à composer : le contenu, et les points des contrôles pour les marques du PDF de travail. */
-export function livreDuContenu(c: Omit<ContenuDuLivre, "empreinte">, problemes: Probleme[]): LivreACompose {
+/** Le livre à composer : le contenu, et les points des contrôles pour les marques du PDF de travail, que `dire` met en mots. */
+export function livreDuContenu(c: Omit<ContenuDuLivre, "empreinte">, problemes: Probleme[], dire?: (p: Probleme) => string): LivreACompose {
   const feuille = c.preparation?.feuille ?? null;
   return livreACompose({
-    titre: c.projet.titre, aChoix: c.aChoix, plan: c.plan, textes: c.textes,
-    formule: c.preparation?.formuleRenvoi ?? "rends", marqueFin: c.preparation?.marqueFin ?? "Fin", feuille,
-    reglages: c.reglages, problemes,
+    titre: c.projet.titre, langue: c.projet.langue, aChoix: c.aChoix, plan: c.plan, textes: c.textes,
+    formule: c.preparation?.formuleRenvoi ?? "rends", marqueFin: c.preparation?.marqueFin ?? "", feuille,
+    reglages: c.reglages, problemes, dire,
     nouvellesPages: new Set(c.plan.parties.flatMap((p) => p.chapitres.flatMap((ch) => ch.scenes.filter((s) => s.nouvellePage).map((s) => s.id)))),
     images: Object.fromEntries([...c.images].map(([id, i]) => [id, { largeur: i.largeur, hauteur: i.hauteur }])),
     presentation: presentationDe(c.pages, {
       titre: c.projet.titre, aChoix: c.aChoix, feuille, regles: c.preparation?.regles ?? "",
       aDesEnigmes: c.plan.liens.some((l) => l.cache), desImprimes: c.reglages.basDePage === "des",
-      auVous: estAuVous(c.preparation?.formuleRenvoi ?? "rends"),
+      auVous: estAuVous(c.preparation?.formuleRenvoi ?? "rends"), langue: c.projet.langue,
     }),
   });
 }

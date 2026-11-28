@@ -27,8 +27,8 @@ export async function livreALirePourLAdulte(e: Enseignant, projetId: string): Pr
   if (textes.error) throw new Error(`Textes illisibles : ${textes.error.message}`);
   const aChoix = projet.recit === "choix";
   const livre = livrePourLAdulte(plan, new Map(((textes.data ?? []) as { id: string; texte: Texte | null }[]).map((s) => [s.id, s.texte ?? []])), {
-    aChoix, formule: preparation?.formuleRenvoi ?? "rends", marqueFin: preparation?.marqueFin ?? "Fin",
-    feuille: preparation?.feuille ?? null, regles: preparation?.regles ?? "",
+    aChoix, formule: preparation?.formuleRenvoi ?? "rends", marqueFin: preparation?.marqueFin ?? "",
+    feuille: preparation?.feuille ?? null, regles: preparation?.regles ?? "", langue: projet.langue,
   });
   return { livre: livreAvecObjets(livre, (preparation?.objets ?? []).map((o) => o.nom)), plan, titre: projet.titre, aChoix };
 }

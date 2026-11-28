@@ -5,17 +5,19 @@
  * le navigateur du serveur, hors du fil du texte (F11.2, « une seule composition »).
  *
  * Rien ici ne pagine : les pages sont calculées par Paged.js dans Chromium (ADR 0003). Ce
- * module dit seulement ce que contient le livre et le met en HTML, avec la césure française
- * posée d'avance, pour que les coupures ne dépendent pas des dictionnaires d'une machine.
+ * module dit seulement ce que contient le livre et le met en HTML, avec la césure de la langue
+ * du livre (F16) posée d'avance, pour que les coupures ne dépendent pas des dictionnaires d'une machine.
  */
 
 import { hyphenateSync } from "hyphen/fr";
+import { siAutreQueLeFrancais, type LangueDuLivre } from "@/langues/livre/langues";
+import { remplir, textesDuLivre } from "@/langues/livre/textes";
 import type { Lettres } from "./copie";
 import { phraseDe, type Gravite, type Probleme } from "./controles";
 import { livrePourLAdulte, type BlocLu, type MotLu } from "./lecture";
 import { groupesDeMelange, numerosDuPlan, ouvertureDe, planNumerote } from "./numeros";
 import type { Feuille, FormuleRenvoi, Section, SigneAction } from "./preparation";
-import { colonnesDesNoms, nomsTries, TEXTE_ENIGMES, texteDes, type PagesDuLivre, type TexteLeger } from "./pages";
+import { colonnesDesNoms, nomsTries, texteDes, texteDesEnigmes, type PagesDuLivre, type TexteLeger } from "./pages";
 import { referenceScene, type Plan } from "./recit";
 import { largeurImprimee, zoneDeTexte, type ReglagesDuLivre } from "./mise-en-page";
 import type { Texte } from "./copie";
@@ -52,6 +54,8 @@ export type LigneDuRecapitulatif = { gravite: Gravite; texte: string; sceneId: s
 
 export type LivreACompose = {
   titre: string;
+  /** La langue du livre (F16) ; absente, le français, dont les livres gardent ainsi leur empreinte */
+  langue?: LangueDuLivre;
   aChoix: boolean;
   marqueFin: string;
   reglages: ReglagesDuLivre;
@@ -81,13 +85,13 @@ export type PresentationACompose = {
 /** Les pages de présentation à composer, d'après celles du projet et ce que le livre contient. */
 export function presentationDe(
   pages: PagesDuLivre,
-  o: { titre: string; aChoix: boolean; feuille: Feuille | null; regles: string; aDesEnigmes: boolean; desImprimes: boolean; auVous?: boolean },
+  o: { titre: string; aChoix: boolean; feuille: Feuille | null; regles: string; aDesEnigmes: boolean; desImprimes: boolean; auVous?: boolean; langue?: LangueDuLivre },
 ): PresentationACompose {
   const image = (p: { forme: string; imageId: string | null }) => (p.forme === "image" ? p.imageId : null);
   const t = pages.titre;
   return {
     titre: { image: image(t), titre: o.titre, sousTitre: t.sousTitre, ligne: t.ligne, annee: t.annee, illustration: t.illustration },
-    auteurs: pages.auteurs.presente ? { image: image(pages.auteurs), place: pages.auteurs.place, introduction: pages.auteurs.introduction, noms: nomsTries(pages.auteurs.noms), conclusion: pages.auteurs.conclusion } : null,
+    auteurs: pages.auteurs.presente ? { image: image(pages.auteurs), place: pages.auteurs.place, introduction: pages.auteurs.introduction, noms: nomsTries(pages.auteurs.noms, o.langue), conclusion: pages.auteurs.conclusion } : null,
     commentLire: o.aChoix && pages.commentLire.presente
       ? { image: image(pages.commentLire), texte: pages.commentLire.texte, enigmes: pages.commentLire.enigmes ?? o.aDesEnigmes, regles: o.regles.trim(), des: o.desImprimes, auVous: o.auVous ?? false }
       : null,
@@ -100,6 +104,10 @@ export type EntreeDuLivre = {
   /** Les pages de présentation, déjà résolues ; rien : le livre est composé sans elles */
   presentation?: PresentationACompose | null;
   titre: string;
+  /** La langue du livre (F16) : le français, si elle n'est pas dite */
+  langue?: LangueDuLivre;
+  /** Ce qu'un point des contrôles dit dans la marge du PDF de travail, dans la langue de l'écran ; à défaut, le français */
+  dire?: (p: Probleme) => string;
   aChoix: boolean;
   plan: Plan;
   textes: ReadonlyMap<string, Texte>;
@@ -119,10 +127,11 @@ export type EntreeDuLivre = {
  * imprime au-dessus d'elle.
  */
 export function livreACompose(e: EntreeDuLivre): LivreACompose {
-  const lu = livrePourLAdulte(e.plan, e.textes, { aChoix: e.aChoix, formule: e.formule, marqueFin: e.marqueFin, feuille: e.feuille, regles: "" });
+  const lu = livrePourLAdulte(e.plan, e.textes, { aChoix: e.aChoix, formule: e.formule, marqueFin: e.marqueFin, feuille: e.feuille, regles: "", langue: e.langue });
   const r = e.reglages;
   const nouvelles = e.nouvellesPages ?? new Set<string>();
-  const marques = marquesDeTravail(e.problemes, lu.passages);
+  const dire = e.dire ?? ((p: Probleme) => (p.sorte === "a-finir" ? "À finir" : phraseDe(p).quoi));
+  const marques = marquesDeTravail(e.problemes, lu.passages, dire);
   const scenes = new Map(e.plan.parties.flatMap((p) => p.chapitres.flatMap((c) => c.scenes.map((s) => [s.id, s] as const))));
 
   const passage = (id: string, numero: number | null): PassageACompose => {
@@ -195,13 +204,13 @@ export function livreACompose(e: EntreeDuLivre): LivreACompose {
     .filter((p) => p.sorte !== "a-finir")
     .map((p): LigneDuRecapitulatif => {
       const sceneId = "sceneId" in p ? p.sceneId : null;
-      return { gravite: p.gravite, texte: phraseDe(p).quoi, sceneId, reference: sceneId ? (referenceDe.get(sceneId) ?? null) : null, numero: sceneId ? (numeroDe.get(sceneId) ?? null) : null };
+      return { gravite: p.gravite, texte: dire(p), sceneId, reference: sceneId ? (referenceDe.get(sceneId) ?? null) : null, numero: sceneId ? (numeroDe.get(sceneId) ?? null) : null };
     })
     .sort((a, b) => ORDRE_GRAVITE[a.gravite] - ORDRE_GRAVITE[b.gravite] || (a.numero ?? Infinity) - (b.numero ?? Infinity));
 
   // Ce que le livre imprime et partage, l'apostrophe redressée ; le texte enregistré ne change pas (F11-AC109)
   return typographier({
-    titre: e.titre, aChoix: e.aChoix, marqueFin: lu.marqueFin, reglages: r, passages, images: e.images, recapitulatif,
+    titre: e.titre, ...siAutreQueLeFrancais(e.langue ?? "fr"), aChoix: e.aChoix, marqueFin: lu.marqueFin, reglages: r, passages, images: e.images, recapitulatif,
     aFinir: e.problemes.filter((p) => p.sorte === "a-finir").length,
     feuille: lu.feuille,
     des: e.aChoix && e.feuille?.on ? e.feuille.des : 0,
@@ -229,7 +238,7 @@ function typographier<T>(v: T): T {
 const ORDRE_GRAVITE: Record<Gravite, number> = { bloque: 0, avert: 1, info: 2 };
 
 /** Les points des contrôles, chacun à sa place dans le passage : le choix en cause, sinon le début. */
-function marquesDeTravail(problemes: Probleme[], passages: Record<string, { blocs: BlocLu[] }>): Map<string, MarqueDeTravail[]> {
+function marquesDeTravail(problemes: Probleme[], passages: Record<string, { blocs: BlocLu[] }>, dire: (p: Probleme) => string): Map<string, MarqueDeTravail[]> {
   const parScene = new Map<string, MarqueDeTravail[]>();
   for (const p of problemes) {
     if (!("sceneId" in p) || !p.sceneId || !passages[p.sceneId]) continue;
@@ -237,8 +246,7 @@ function marquesDeTravail(problemes: Probleme[], passages: Record<string, { bloc
     if ("renvoiId" in p) {
       bloc = passages[p.sceneId].blocs.find((b) => b.type === "choix" && b.morceaux.some((m) => "renvoi" in m && m.renvoi === p.renvoiId))?.id ?? null;
     }
-    const texte = p.sorte === "a-finir" ? "À finir" : phraseDe(p).quoi;
-    parScene.set(p.sceneId, [...(parScene.get(p.sceneId) ?? []), { gravite: p.sorte === "a-finir" ? "info" : p.gravite, texte, bloc }]);
+    parScene.set(p.sceneId, [...(parScene.get(p.sceneId) ?? []), { gravite: p.sorte === "a-finir" ? "info" : p.gravite, texte: dire(p), bloc }]);
   }
   return parScene;
 }
@@ -249,13 +257,22 @@ function marquesDeTravail(problemes: Probleme[], passages: Record<string, { bloc
 export const CESURE = "­";
 const MOT = /\p{L}+/gu;
 
+/** Coupe un mot selon les motifs d'une langue : `hyphenateSync` d'un paquet `hyphen/…`. */
+export type Motifs = (mot: string, options: { hyphenChar: string; minWordLength: number }) => string;
 /**
- * La césure française d'un mot, restreinte (F11.3) : jamais dans un mot qui commence par une
- * majuscule, trois lettres au moins de chaque côté de la coupure.
+ * La césure d'une langue du livre (F16-AC13) : ses motifs, ou rien, et les mots à majuscule. L'allemand coupe
+ * « Abenteuergeschichte » : tous ses noms prennent la majuscule, qui n'y dit pas un nom propre.
  */
-export function couperMot(mot: string): string {
-  if (mot.length < 6 || mot[0] !== mot[0].toLowerCase()) return mot;
-  const coupe = hyphenateSync(mot, { hyphenChar: CESURE, minWordLength: 6 }) as string;
+export type Cesure = { motifs: Motifs | null; majuscules: boolean };
+export const CESURE_FRANCAISE: Cesure = { motifs: hyphenateSync as Motifs, majuscules: false };
+
+/**
+ * La césure d'un mot, restreinte (F11.3) : jamais dans un mot qui commence par une majuscule, sauf en
+ * allemand, trois lettres au moins de chaque côté de la coupure ; aucune sans les motifs de la langue.
+ */
+export function couperMot(mot: string, cesure: Cesure = CESURE_FRANCAISE): string {
+  if (!cesure.motifs || mot.length < 6 || (!cesure.majuscules && mot[0] !== mot[0].toLowerCase())) return mot;
+  const coupe = cesure.motifs(mot, { hyphenChar: CESURE, minWordLength: 6 });
   const morceaux = coupe.split(CESURE);
   let sortie = "";
   let avant = 0;
@@ -268,10 +285,10 @@ export function couperMot(mot: string): string {
 }
 
 /** La césure d'un texte, sauf, si on le demande, sur son dernier mot (fin de paragraphe). */
-export function couperTexte(texte: string, epargnerLeDernier: boolean): string {
+export function couperTexte(texte: string, epargnerLeDernier: boolean, cesure: Cesure = CESURE_FRANCAISE): string {
   const mots = [...texte.matchAll(MOT)];
   const dernier = epargnerLeDernier ? mots.at(-1)?.index : undefined;
-  return texte.replace(MOT, (mot, ...args) => (args[0] === dernier ? mot : couperMot(mot)));
+  return texte.replace(MOT, (mot, ...args) => (args[0] === dernier ? mot : couperMot(mot, cesure)));
 }
 
 // ——— Le document ———
@@ -291,7 +308,42 @@ const signe = (s: SigneAction) => `<svg class="signe" viewBox="0 0 24 24" aria-h
 /** Le filet au losange, celui de la page de titre (F11.5, 15 octobre 2026). */
 export const FILET = '<svg class="filet" viewBox="0 0 120 10" aria-hidden="true"><path d="M0 5h52M68 5h52"/><path d="M60 1.5l3.5 3.5L60 8.5 56.5 5z"/></svg>';
 
+/**
+ * Les mots du PDF de travail et de l'aperçu, qui ne s'adressent qu'à l'adulte : dans la langue de l'écran (décidé le
+ * 28 novembre 2026), non dans celle du livre. Le français, à défaut.
+ */
+export type MotsDeTravail = {
+  mention: string;
+  gravites: Record<Gravite, string>;
+  numero: (n: number) => string;
+  page: string;
+  numeroFixe: string;
+  enigme: string;
+  aFinir: (n: number) => string;
+  aucunPoint: string;
+  texteVide: string;
+  imageIntrouvable: string;
+  image: string;
+};
+export const MOTS_DE_TRAVAIL: MotsDeTravail = {
+  mention: "Version de travail",
+  gravites: { bloque: "Bloque le PDF définitif", avert: "À vérifier", info: "À savoir" },
+  numero: (n) => `n° ${n}`,
+  page: "p.",
+  numeroFixe: "n° fixé",
+  enigme: "énigme",
+  aFinir: (n) => `${n} scène${n > 1 ? "s" : ""} à finir.`,
+  aucunPoint: "Aucun point des contrôles.",
+  texteVide: "Texte vide",
+  imageIntrouvable: "Image introuvable",
+  image: "image",
+};
+
 export type Options = {
+  /** Les mots du PDF de travail, dans la langue de l'écran */
+  mots?: MotsDeTravail;
+  /** La césure de la langue du livre */
+  cesure?: Cesure;
   /** Le PDF de travail et l'aperçu : la page récapitulative, et les attributs des marques */
   travail: boolean;
   /** L'état du contenu, dit par la mention « Version de travail » */
@@ -311,10 +363,10 @@ function mots(liste: MotLu[], o: Options, livre: LivreACompose | null, cesure: b
       const connue = livre?.images[m.image];
       return connue
         ? `<img class="symbole" src="${html(o.image(m.image))}" alt="${html(m.alt ?? "")}">`
-        : `<span class="introuvable-ligne"${attributs({ "data-image-introuvable": m.image })}>[image]</span>`;
+        : `<span class="introuvable-ligne"${attributs({ "data-image-introuvable": m.image })}>[${html((o.mots ?? MOTS_DE_TRAVAIL).image)}]</span>`;
     }
     const l = m as Lettres;
-    let t = html(cesure ? couperTexte(l.text, i === dernierTexte) : l.text);
+    let t = html(cesure ? couperTexte(l.text, i === dernierTexte, o.cesure) : l.text);
     if (l.underline) t = `<u>${t}</u>`;
     if (l.italic) t = `<em>${t}</em>`;
     if (l.bold) t = `<strong>${t}</strong>`;
@@ -327,7 +379,7 @@ function phrase(b: Extract<BlocLu, { type: "choix" }>, o: Options, livre: LivreA
     if ("texte" in m) return html(m.texte);
     if ("renvoi" in m) return `<b class="renvoi"${attributs({ "data-renvoi": m.renvoi, "data-cible": m.cible.sorte === "passage" ? m.cible.id : null })}>${html(m.numero)}</b>`;
     const connue = livre.images[m.image];
-    return connue ? `<img class="symbole" src="${html(o.image(m.image))}" alt="${html(m.alt ?? "")}">` : `<span class="introuvable-ligne">[image]</span>`;
+    return connue ? `<img class="symbole" src="${html(o.image(m.image))}" alt="${html(m.alt ?? "")}">` : `<span class="introuvable-ligne">[${html((o.mots ?? MOTS_DE_TRAVAIL).image)}]</span>`;
   }).join("");
   return `<p class="choix"${attributs({ "data-bloc": b.id })}>${corps}</p>`;
 }
@@ -338,7 +390,7 @@ function image(b: Extract<BlocLu, { type: "image" }>, o: Options, livre: LivreAC
   const a = attributs({ "data-bloc": b.id, "data-scene": sceneId, "data-image": b.image, "data-pourcent": b.page ? 100 : b.largeur, "data-pleine-page": b.page ? "1" : null });
   if (!connue) {
     // L'indication à la place de l'image (F10-AC14) : le PDF définitif, lui, est refusé
-    return `<figure class="image introuvable${enTete ? " en-tete" : b.page ? " page" : ""}"${a} style="width:${b.page ? 100 : b.largeur}%"><div class="manque">Image introuvable</div>${legende}</figure>`;
+    return `<figure class="image introuvable${enTete ? " en-tete" : b.page ? " page" : ""}"${a} style="width:${b.page ? 100 : b.largeur}%"><div class="manque">${html((o.mots ?? MOTS_DE_TRAVAIL).imageIntrouvable)}</div>${legende}</figure>`;
   }
   const ratio = connue.largeur / connue.hauteur;
   // Une image trop haute pour la page est réduite, proportions gardées (F10) ; les contrôles le disent si sa largeur a été réglée à la main
@@ -352,7 +404,7 @@ function passageHtml(p: PassageACompose, livre: LivreACompose, o: Options): stri
   if (p.separateur) morceaux.push(`<div class="separateur">${FILET}</div>`);
   if (p.partie) morceaux.push(`<h1 class="partie${p.partie.nouvellePage ? " nouvelle-page" : ""}">${html(p.partie.titre)}</h1>`);
   if (p.chapitre) {
-    morceaux.push(`<h2 class="chapitre${p.chapitre.nouvellePage ? " nouvelle-page" : ""}"${attributs({ "data-chapitre": p.chapitre.titre })}><span class="chapitre__rang">Chapitre ${p.chapitre.numero}</span>${html(p.chapitre.titre)}</h2>`);
+    morceaux.push(`<h2 class="chapitre${p.chapitre.nouvellePage ? " nouvelle-page" : ""}"${attributs({ "data-chapitre": p.chapitre.titre })}><span class="chapitre__rang">${html(remplir(textesDuLivre(livre.langue ?? "fr").chapitre, { n: p.chapitre.numero }))}</span>${html(p.chapitre.titre)}</h2>`);
   }
   const debut = attributs({
     "data-scene": p.sceneId, "data-reference": p.reference,
@@ -405,30 +457,29 @@ function passageHtml(p: PassageACompose, livre: LivreACompose, o: Options): stri
   });
   fermerGroupe();
   if (p.fin && avantLesChoixDeFin < 0) morceaux.push(fin);
-  if (p.vide) morceaux.push(`<p class="vide">Texte vide</p>`);
+  if (p.vide) morceaux.push(`<p class="vide">${html((o.mots ?? MOTS_DE_TRAVAIL).texteVide)}</p>`);
 
   const marques = o.travail && p.marques.length ? attributs({ "data-marques": JSON.stringify(p.marques) }) : "";
   return `<section class="passage"${attributs({ "data-scene": p.sceneId })}${marques}>${morceaux.join("")}</section>`;
 }
 
-const MOT_GRAVITE: Record<Gravite, string> = { bloque: "Bloque le PDF définitif", avert: "À vérifier", info: "À savoir" };
-
 /** La page récapitulative du PDF de travail, avant le livre, hors pagination (F11.2). */
 function recapitulatifHtml(livre: LivreACompose, o: Options): string {
+  const m = o.mots ?? MOTS_DE_TRAVAIL;
   const lignes: string[] = [];
   for (const gravite of ["bloque", "avert", "info"] as Gravite[]) {
     const points = livre.recapitulatif.filter((l) => l.gravite === gravite);
     if (!points.length) continue;
-    lignes.push(`<h2 class="recap__gravite recap__gravite--${gravite}">${MOT_GRAVITE[gravite]} · ${points.length}</h2><ul>`);
+    lignes.push(`<h2 class="recap__gravite recap__gravite--${gravite}">${html(m.gravites[gravite])} · ${points.length}</h2><ul>`);
     for (const l of points) {
-      const ou = [l.numero !== null ? `n° ${l.numero}` : null, l.reference].filter(Boolean).join(" · ");
+      const ou = [l.numero !== null ? m.numero(l.numero) : null, l.reference].filter(Boolean).join(" · ");
       lignes.push(`<li${attributs({ "data-recap-scene": l.sceneId })}><span class="recap__ou">${html(ou)}</span><span class="recap__page"></span><span class="recap__texte">${html(l.texte)}</span></li>`);
     }
     lignes.push("</ul>");
   }
-  const finir = livre.aFinir ? `<p class="recap__finir">${livre.aFinir} scène${livre.aFinir > 1 ? "s" : ""} à finir.</p>` : "";
-  const rien = !livre.recapitulatif.length ? `<p class="recap__rien">Aucun point des contrôles.</p>` : "";
-  return `<section class="recap" data-recap><p class="recap__mention">Version de travail · ${html(o.etatDu)}</p><h1 class="recap__titre">${html(livre.titre)}</h1>${finir}${rien}${lignes.join("")}</section>`;
+  const finir = livre.aFinir ? `<p class="recap__finir">${html(m.aFinir(livre.aFinir))}</p>` : "";
+  const rien = !livre.recapitulatif.length ? `<p class="recap__rien">${html(m.aucunPoint)}</p>` : "";
+  return `<section class="recap" data-recap><p class="recap__mention">${html(m.mention)} · ${html(o.etatDu)}</p><h1 class="recap__titre">${html(livre.titre)}</h1>${finir}${rien}${lignes.join("")}</section>`;
 }
 
 // ——— Les pages de présentation (F11.4) ———
@@ -440,7 +491,7 @@ const leger = (t: TexteLeger, cesure = false): string =>
 const pageEnImage = (classe: string, nom: string, image: string, livre: LivreACompose, o: Options): string =>
   livre.images[image]
     ? `<section class="pres ${classe} pres--image" data-page="${nom}"><figure class="image page"><img src="${html(o.image(image))}" alt=""></figure></section>`
-    : `<section class="pres ${classe} pres--image" data-page="${nom}"><figure class="image page introuvable"><div class="manque">Image introuvable</div></figure></section>`;
+    : `<section class="pres ${classe} pres--image" data-page="${nom}"><figure class="image page introuvable"><div class="manque">${html((o.mots ?? MOTS_DE_TRAVAIL).imageIntrouvable)}</div></figure></section>`;
 
 /**
  * La feuille d'aventure imprimée tient-elle sur une page ? Alors ses listes et ses notes se
@@ -456,23 +507,26 @@ export function feuilleSurUnePage(sections: Section[], r: ReglagesDuLivre): bool
 }
 
 function feuilleHtml(f: NonNullable<PresentationACompose["feuille"]>, livre: LivreACompose): string {
+  const t = textesDuLivre(livre.langue ?? "fr").feuille;
   const unePage = feuilleSurUnePage(f.sections, livre.reglages);
   const sections = f.sections.map((s) => {
     const titre = `<h3 class="feuille__titre">${html(s.titre)}</h3>`;
     if (s.type === "compteurs") {
-      const lignes = s.compteurs.map((c) => `<li><span class="feuille__nom">${html(c.nom)}</span><span class="feuille__depart">départ ${c.depart}</span><span class="feuille__case"></span></li>`).join("");
+      const lignes = s.compteurs.map((c) => `<li><span class="feuille__nom">${html(c.nom)}</span><span class="feuille__depart">${html(remplir(t.depart, { n: c.depart }))}</span><span class="feuille__case"></span></li>`).join("");
       return `<section class="feuille__section feuille__section--compteurs">${titre}<ul>${lignes}</ul></section>`;
     }
     // Une liste : des lignes de 8 mm, autant que la page en laisse sur une feuille d'une page, huit sinon
     const corps = s.type === "liste" ? `<div class="feuille__lignes">${"<span></span>".repeat(unePage ? 30 : 8)}</div>` : `<div class="feuille__cadre"></div>`;
     return `<section class="feuille__section feuille__section--${s.type} feuille__section--remplit">${titre}${corps}</section>`;
   }).join("");
-  return `<section class="pres pres--feuille${unePage ? " pres--une-page" : ""}" data-page="feuille"><h2 class="pres__titre">Feuille d’aventure</h2>${sections}</section>`;
+  return `<section class="pres pres--feuille${unePage ? " pres--une-page" : ""}" data-page="feuille"><h2 class="pres__titre">${html(t.titre)}</h2>${sections}</section>`;
 }
 
 function presentationHtml(livre: LivreACompose, o: Options): { debut: string; fin: string } {
   const p = livre.presentation;
   if (!p) return { debut: "", fin: "" };
+  const langue = livre.langue ?? "fr";
+  const textes = textesDuLivre(langue);
   const t = p.titre;
   const titre = t.image
     ? pageEnImage("pres--titre", "titre", t.image, livre, o)
@@ -486,12 +540,12 @@ function presentationHtml(livre: LivreACompose, o: Options): { debut: string; fi
       ? pageEnImage(`pres--auteurs${a.place === "fin" ? " pres--apres-le-recit" : ""}`, "auteurs", a.image, livre, o)
       : `<section class="pres pres--auteurs${a.place === "fin" ? " pres--apres-le-recit" : ""}" data-page="auteurs"><h2 class="pres__titre">${html(a.introduction)}</h2><ul class="pres__noms pres__noms--${colonnesDesNoms(a.noms.length)}">${a.noms.map((n) => `<li>${html(n)}</li>`).join("")}</ul>${a.conclusion ? `<p class="pres__conclusion">${html(a.conclusion)}</p>` : ""}</section>`;
   const c = p.commentLire;
-  const regles = c?.regles ? `<h3 class="pres__sous-titre-section">Règles du jeu</h3>${c.regles.split(/\n\s*\n|\n/).filter((l) => l.trim()).map((l) => `<p>${html(l.trim())}</p>`).join("")}` : "";
+  const regles = c?.regles ? `<h3 class="pres__sous-titre-section">${html(textes.regles)}</h3>${c.regles.split(/\n\s*\n|\n/).filter((l) => l.trim()).map((l) => `<p>${html(l.trim())}</p>`).join("")}` : "";
   const commentLire = !c
     ? ""
     : c.image
       ? pageEnImage("pres--comment", "comment-lire", c.image, livre, o)
-      : `<section class="pres pres--comment" data-page="comment-lire"><h2 class="pres__titre">Comment lire ce livre</h2>${leger(c.texte)}${c.enigmes ? `<p>${html(TEXTE_ENIGMES)}</p>` : ""}${c.des ? `<p>${html(texteDes(c.auVous ?? false))}</p>` : ""}${regles}</section>`;
+      : `<section class="pres pres--comment" data-page="comment-lire"><h2 class="pres__titre">${html(textes.commentLire.titre)}</h2>${leger(c.texte)}${c.enigmes ? `<p>${html(texteDesEnigmes(langue))}</p>` : ""}${c.des ? `<p>${html(texteDes(c.auVous ?? false, langue))}</p>` : ""}${regles}</section>`;
   const feuille = !p.feuille ? "" : p.feuille.image ? pageEnImage("pres--feuille", "feuille", p.feuille.image, livre, o) : feuilleHtml(p.feuille, livre);
   const f = p.fin;
   const fin = !f ? "" : f.image ? pageEnImage("pres--apres-le-recit pres--fin", "fin", f.image, livre, o) : `<section class="pres pres--apres-le-recit pres--fin" data-page="fin">${leger(f.texte)}</section>`;

@@ -14,6 +14,7 @@ import {
   cibleDe, changementsDe, compterMots, FACTEURS, longueurReglable, MEME_LONGUEUR, MOTS_DEMANDES, segmentsParParagraphe, type Longueur, type Proposition,
 } from "@/domaine/correction";
 import type { Texte } from "@/domaine/copie";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { formaterNombre } from "@/langues/formats";
 import type { TexteDeScene } from "@/serveur/copie";
 import type { ReponseCorrection } from "@/serveur/correction";
@@ -486,7 +487,7 @@ function CoteACote({
           livre={livre}
           paragraphe={(bloc) => {
             const p = parId.get(bloc.id);
-            return p ? <Champ valeur={p.apres} change={p.apres !== p.avant} onChange={(v) => onModifier(p.id, v)} /> : null;
+            return p ? <Champ langue={livre.langue} valeur={p.apres} change={p.apres !== p.avant} onChange={(v) => onModifier(p.id, v)} /> : null;
           }}
         />
       </section>
@@ -495,7 +496,7 @@ function CoteACote({
 }
 
 /** Un paragraphe de la proposition, modifiable, qui grandit avec son texte. */
-export function Champ({ valeur, change, onChange }: { valeur: string; change: boolean; onChange: (v: string) => void }): ReactNode {
+export function Champ({ valeur, change, langue, onChange }: { valeur: string; change: boolean; /** La langue du livre, pour l'orthographe du navigateur */ langue: LangueDuLivre; onChange: (v: string) => void }): ReactNode {
   const t = useTranslations("scene.correction");
   const ref = useRef<HTMLTextAreaElement>(null);
   // La hauteur suit le texte, et la largeur : un champ mesuré caché, ou avant que l'écran tourne, se remesure
@@ -519,7 +520,7 @@ export function Champ({ valeur, change, onChange }: { valeur: string; change: bo
       rows={1}
       value={valeur}
       spellCheck
-      lang="fr"
+      lang={langue}
       onChange={(ev) => onChange(ev.target.value.replace(/\n/g, " "))}
     />
   );

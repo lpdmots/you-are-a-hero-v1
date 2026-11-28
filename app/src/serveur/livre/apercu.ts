@@ -2,6 +2,7 @@ import "server-only";
 import type { Enseignant } from "../adulte";
 import { clientService } from "../supabase";
 import type { BlocPlace } from "./dans-la-page";
+import type { Langue } from "@/langues/langues";
 import { composerLInstantane, instantaneDuLivre } from "./livre";
 import { cheminDeLApercu, etatEnMots, SEAU } from "./pdf";
 
@@ -14,7 +15,7 @@ import { cheminDeLApercu, etatEnMots, SEAU } from "./pdf";
 
 export type Apercu = {
   empreinte: string;
-  /** « état du 15 octobre, 10 h 02 », en français */
+  /** « état du 15 octobre, 10 h 02 », dans la langue des marques */
   etat: string;
   /** L'heure de l'état composé, que l'écran dit dans sa langue ; absente d'un aperçu gardé d'avant les langues (F16) */
   etatDu?: string;
@@ -43,7 +44,8 @@ export type Apercu = {
   blancTotal: number;
 };
 
-type Garde = Omit<Apercu, "adresse" | "empreinte"> & { version?: number };
+/** `langue` : celle de ses marques, la langue de l'écran (F16) ; absente, le français des aperçus d'avant */
+type Garde = Omit<Apercu, "adresse" | "empreinte"> & { version?: number; langue?: Langue };
 
 /** La façon de mesurer le livre : un aperçu gardé d'une autre version se recompose */
 export const VERSION_DE_LA_MESURE = 12;
@@ -59,11 +61,13 @@ export async function apercuDuLivre(e: Enseignant, projetId: string): Promise<Ap
   if (!lu.error && lu.data) garde = JSON.parse(await lu.data.text()) as Garde;
   // Un aperçu gardé avec une autre façon de mesurer se recompose
   if (garde && garde.version !== VERSION_DE_LA_MESURE) garde = null;
+  // Ses marques sont dans la langue de l'écran : un adulte qui en change les relit dans la sienne
+  if (garde && (garde.langue ?? "fr") !== e.langue) garde = null;
   if (!garde) {
-    const c = await composerLInstantane(instantane, true, true);
+    const c = await composerLInstantane(e, instantane, true, true);
     garde = {
-      version: VERSION_DE_LA_MESURE,
-      etat: etatEnMots(instantane.etatDu), etatDu: instantane.etatDu, pages: c.rapport.pages, horsPagination: c.rapport.horsPagination, carte: c.rapport.carte, pageDe: c.rapport.pageDe,
+      version: VERSION_DE_LA_MESURE, langue: e.langue,
+      etat: etatEnMots(instantane.etatDu, e), etatDu: instantane.etatDu, pages: c.rapport.pages, horsPagination: c.rapport.horsPagination, carte: c.rapport.carte, pageDe: c.rapport.pageDe,
       numeros: Object.fromEntries(instantane.livre.passages.map((p) => [p.sceneId, p.numero])), passages: instantane.livre.passages.length,
       debordements: c.rapport.debordements.map((d) => ({ page: d.page, sceneId: d.scene })),
       premierePageDuRecit: c.rapport.premierePageDuRecit,

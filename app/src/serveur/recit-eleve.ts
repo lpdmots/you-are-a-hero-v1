@@ -7,6 +7,7 @@ import type { Jeu, Livre, SceneConnue, Voisines } from "@/composants/copie/conte
 import { voisinesDe, vuParUnEleve } from "./copie";
 import { ciblesDe, type Droits, type Motif, type Texte } from "@/domaine/copie";
 import { numeroter, type PlanNumerote } from "@/domaine/numeros";
+import { langueDuLivre } from "@/langues/livre/langues";
 import { estConstruction, estFormuleRenvoi, signeDe, type Construction } from "@/domaine/preparation";
 import type { Profil, Repere } from "@/domaine/recit";
 import { nomPourLesEleves } from "./adulte";
@@ -314,7 +315,7 @@ export async function sceneDuPoste(c: ContexteEleve, sceneId: string): Promise<S
   const s = data as {
     id: string; chapitre: string; projet: string; reference: number; titre: string | null; consigne: string | null; texte: Texte; version: number; vide: boolean;
     profil: Profil | null; prise_par_eleve: string | null; prise_par_enseignant: boolean; marques: boolean | null; refus: Motif | null;
-    recit: string | null; formule: string | null; constructions: string[] | null;
+    recit: string | null; langue: string | null; formule: string | null; constructions: string[] | null;
   } | null;
   if (!s) return null;
   const { data: chapitre } = await base.from("chapitres").select("id, partie_id, titre, couleur").eq("id", s.chapitre).maybeSingle();
@@ -364,6 +365,8 @@ export async function sceneDuPoste(c: ContexteEleve, sceneId: string): Promise<S
   const livre: Livre = {
     aChoix,
     formule: s.formule && estFormuleRenvoi(s.formule) ? s.formule : "rends",
+    // La langue du livre, quelle que soit celle de la classe (F16-AC23)
+    langue: langueDuLivre(s.langue),
     constructions: ((s.constructions ?? []).filter(estConstruction) as Construction[]).length ? ((s.constructions ?? []).filter(estConstruction) as Construction[]) : ["neutre"],
     // Les numéros des scènes de son chapitre, et de celles où mènent les choix qu'il lit
     numeros: Object.fromEntries(Object.entries(numeros).filter(([id]) => scenes.has(id) || cibles.has(id))),

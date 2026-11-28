@@ -20,25 +20,25 @@ const [BARQUE, DIGUE, PONTON, TOURBIERE] = [u(1), u(2), u(3), u(4)];
 const para = (id: string, texte: string): Bloc => ({ type: "p", id, children: [{ text: texte }] });
 const auto = (id: string, libelle: string, cible: string | null): ChoixAuto => ({ type: "choix", id, auto: true, libelle, construction: "neutre", cible, children: [{ text: "" }] });
 /** La phrase telle qu'elle se lit, chaque numéro remplacé par sa destination. */
-const lue = (bloc: Choix): string => morceauxDe(bloc, "rends").map((m) => ("texte" in m ? m.texte : "renvoi" in m ? `[${m.cible ?? "…"}]` : "")).join("");
+const lue = (bloc: Choix): string => morceauxDe(bloc, { formule: "rends", langue: "fr" }).map((m) => ("texte" in m ? m.texte : "renvoi" in m ? `[${m.cible ?? "…"}]` : "")).join("");
 const longer = auto(u(10), "Longer la vieille digue", DIGUE);
 const appeler = auto(u(11), "Appeler à l’aide", PONTON);
 
 describe("Une destination de plus (F05.2)", () => {
   it("F05-AC66 — la phrase qui finit par sa ponctuation reçoit « ou au » et le numéro avant le point ; « → » prend « ou » seul", () => {
-    const si = avecPhrase(longer, ["Si tu veux suivre la digue, cours au ", " !"], "rends");
-    expect(lue(avecUneDestinationDePlus(si, PONTON, "rends"))).toBe(`Si tu veux suivre la digue, cours au [${DIGUE}] ou au [${PONTON}] !`);
+    const si = avecPhrase(longer, ["Si tu veux suivre la digue, cours au ", " !"], { formule: "rends", langue: "fr" });
+    expect(lue(avecUneDestinationDePlus(si, PONTON, { formule: "rends", langue: "fr" }))).toBe(`Si tu veux suivre la digue, cours au [${DIGUE}] ou au [${PONTON}] !`);
     // Une troisième destination suit la deuxième, de la même façon
-    const trois = avecUneDestinationDePlus(avecUneDestinationDePlus(longer, PONTON, "rends"), TOURBIERE, "rends");
+    const trois = avecUneDestinationDePlus(avecUneDestinationDePlus(longer, PONTON, { formule: "rends", langue: "fr" }), TOURBIERE, { formule: "rends", langue: "fr" });
     expect(lue(trois)).toBe(`Longer la vieille digue : rends-toi au [${DIGUE}] ou au [${PONTON}] ou au [${TOURBIERE}].`);
     // La formule « → 12 »
-    const fleche = avecPhrase(longer, ["Longer la digue → ", "."], "fleche");
-    expect(lue(avecUneDestinationDePlus(fleche, PONTON, "fleche"))).toBe(`Longer la digue → [${DIGUE}] ou [${PONTON}].`);
+    const fleche = avecPhrase(longer, ["Longer la digue → ", "."], { formule: "fleche", langue: "fr" });
+    expect(lue(avecUneDestinationDePlus(fleche, PONTON, { formule: "fleche", langue: "fr" }))).toBe(`Longer la digue → [${DIGUE}] ou [${PONTON}].`);
   });
 
   it("F05-AC57, F05-AC66 — la phrase qui finit par un mot attend son numéro : il se pose à la fin, et l'on écrit le point après lui", () => {
-    const attend = avecPhrase(longer, ["Si tu as la clé d'argent, ouvre la porte au ", " ; sinon, déchiffre les symboles au"], "rends");
-    expect(lue(avecUneDestinationDePlus(attend, PONTON, "rends"))).toBe(
+    const attend = avecPhrase(longer, ["Si tu as la clé d'argent, ouvre la porte au ", " ; sinon, déchiffre les symboles au"], { formule: "rends", langue: "fr" });
+    expect(lue(avecUneDestinationDePlus(attend, PONTON, { formule: "rends", langue: "fr" }))).toBe(
       `Si tu as la clé d'argent, ouvre la porte au [${DIGUE}] ; sinon, déchiffre les symboles au [${PONTON}]`,
     );
   });
@@ -52,7 +52,7 @@ describe("Modifier un choix depuis « Chemins » : ouvrir (F03.1)", () => {
     expect(peutOuvrirUnChoix({ construit: peutConstruire({ adulte: false, aChoix: true, etroit: false }), loin: false })).toBe(false);
 
     expect(liensDuChoix(longer)).toEqual([longer.id]);
-    const deux = avecUneDestinationDePlus(longer, PONTON, "rends");
+    const deux = avecUneDestinationDePlus(longer, PONTON, { formule: "rends", langue: "fr" });
     // Une phrase à deux destinations garde un seul onglet, d'où partent deux traits : tous deux restent désignés
     expect(liensDuChoix(deux)).toEqual(renvoisDe(deux).map((r) => r.id));
     expect(liensDuChoix(deux)).toHaveLength(2);
@@ -80,7 +80,7 @@ describe("Modifier un choix depuis « Chemins » : les réglages de la copie, en
     expect(lue(suivre)).toBe(`Suivre la digue : rends-toi au [${DIGUE}].`);
 
     // Une destination de plus : la phrase s'écrit dès lors à la main, le numéro après le dernier (F05-AC66)
-    const deux = avecUneDestinationDePlus(longer, PONTON, "rends") as ChoixPerso;
+    const deux = avecUneDestinationDePlus(longer, PONTON, { formule: "rends", langue: "fr" }) as ChoixPerso;
     expect(deux.id).toBe(longer.id);
     expect(deux.auto).toBeUndefined();
     expect(renvoisDe(deux).map((r) => r.cible)).toEqual([DIGUE, PONTON]);
@@ -119,13 +119,13 @@ describe("Modifier un choix depuis « Chemins » : les réglages de la copie, en
   });
 
   it("F03-AC72 — la phrase écrite à la main est « modifiée » : le même bloc, son numéro à sa place, le libellé gardé pour nommer le choix", () => {
-    const ecrite = avecPhrase(longer, ["Pour suivre la vieille digue jusqu’au bout, rends-toi au ", "."], "rends") as ChoixPerso;
+    const ecrite = avecPhrase(longer, ["Pour suivre la vieille digue jusqu’au bout, rends-toi au ", "."], { formule: "rends", langue: "fr" }) as ChoixPerso;
     expect(ecrite.id).toBe(longer.id);
     expect(ecrite.auto).toBeUndefined();
     expect(ecrite.libelle).toBe("Longer la vieille digue");
     expect(lue(ecrite)).toBe(`Pour suivre la vieille digue jusqu’au bout, rends-toi au [${DIGUE}].`);
     // On continue d'écrire : le numéro ne change pas d'identité d'une frappe à l'autre, son onglet reste le même
-    const suite = avecPhrase(ecrite, ["Pour suivre la digue, cours au ", " !"], "rends");
+    const suite = avecPhrase(ecrite, ["Pour suivre la digue, cours au ", " !"], { formule: "rends", langue: "fr" });
     expect(renvoisDe(suite).map((r) => r.id)).toEqual(renvoisDe(ecrite).map((r) => r.id));
     expect(lue(suite)).toBe(`Pour suivre la digue, cours au [${DIGUE}] !`);
     // Le libellé changé : c'est lui que porte l'onglet ; la phrase automatique le reprend, la phrase modifiée non
@@ -140,7 +140,7 @@ describe("Modifier un choix depuis « Chemins » : les réglages de la copie, en
     // Un autre renvoi que le sien ne change rien
     expect(avecDestination(appeler, u(99), TOURBIERE)).toBe(appeler);
 
-    const ecrite = avecPhrase(appeler, ["Si tu cries, file au ", "."], "rends");
+    const ecrite = avecPhrase(appeler, ["Si tu cries, file au ", "."], { formule: "rends", langue: "fr" });
     const [renvoi] = renvoisDe(ecrite);
     const change = avecDestination(ecrite, renvoi.id, TOURBIERE);
     expect(lue(change)).toBe(`Si tu cries, file au [${TOURBIERE}].`);

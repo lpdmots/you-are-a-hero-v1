@@ -8,8 +8,9 @@ import { Fragment, useCallback, useEffect, useId, useLayoutEffect, useMemo, useR
 import { Bulle } from "@/composants/Bulle";
 import { Icone, type NomIcone } from "@/composants/Icone";
 import { Prise, useCapteurs } from "@/composants/Tirer";
-import { estAuto, estSuite, morceauxDe, renvoisDe, tirerConstruction, nouvelId, type Choix, type Liaison, type Morceau } from "@/domaine/copie";
+import { estAuto, estSuite, morceauxAccordes, morceauxDe, renvoisDe, tirerConstruction, nouvelId, type Choix, type Liaison, type Morceau } from "@/domaine/copie";
 import { constructionsUtiles } from "@/domaine/preparation";
+import { ECRITURES } from "@/langues/livre/ecriture";
 import { scenesProposees } from "@/domaine/proposer";
 import { referenceScene } from "@/domaine/recit";
 import { cle } from "@/domaine/texte";
@@ -21,9 +22,6 @@ import { useLigneVisible } from "./FicheJeu";
  * « Panneau des réglages ») : filet canard, celui de la décision. Elle sert à créer un choix
  * — « Ce que fait le lecteur », puis « Où mène ce choix ? » — et à régler un choix existant.
  */
-
-/** Le libellé donné en exemple, dans le champ et dans la phrase en attente du texte. */
-export const LIBELLE_EXEMPLE = "Traverser le pont";
 
 type Issue = "existante" | "nouvelle";
 export type Destination = { cible: string | null; creee?: SceneCreee };
@@ -379,7 +377,7 @@ export function FicheNouveauChoix({
   const idLibelle = useId();
   const [forme, setForme] = useState<"phrase" | "cache">("phrase");
   const [libelle, setLibelle] = useState("");
-  const [construction] = useState(() => tirerConstruction(constructionsUtiles(livre.formule, livre.constructions)));
+  const [construction] = useState(() => tirerConstruction(constructionsUtiles(livre.formule, livre.constructions, livre.langue)));
   const champ = useRef<HTMLInputElement>(null);
   const [versDestination, setVersDestination] = useState(false);
   // « Juste la suite → » : un choix sans action, « Rends-toi au 12. » (F05-AC59)
@@ -419,7 +417,7 @@ export function FicheNouveauChoix({
           type="text"
           maxLength={200}
           value={libelle}
-          placeholder={suite ? t("nouveauChoix.aucuneAction") : t("nouveauChoix.exemple", { exemple: t("nouveauChoix.exempleDAction") })}
+          placeholder={suite ? t("nouveauChoix.aucuneAction") : t("nouveauChoix.exemple", { exemple: ECRITURES[livre.langue].exemples.attente })}
           onChange={(e) => setLibelle(e.target.value)}
           onKeyDown={(e) => {
             if (e.key !== "Enter") return;
@@ -601,24 +599,32 @@ function ChampDePhrase({
   const t = useTranslations("blocs.reglages");
   const boite = useRef<HTMLDivElement>(null);
   // Le texte, puis un numéro, puis le texte… : toujours un texte de plus que de numéros
-  const { textes, puces } = useMemo(() => {
-    const t: string[] = [""];
-    const p: Exclude<Morceau, { texte: string }>[] = [];
-    for (const m of morceauxDe(bloc, livre.formule)) {
-      if ("texte" in m) t[t.length - 1] += m.texte;
-      else {
-        p.push(m);
-        t.push("");
+  const { textes, puces, accordes } = useMemo(() => {
+    const decouper = (morceaux: Morceau[]) => {
+      const t: string[] = [""];
+      const p: Exclude<Morceau, { texte: string }>[] = [];
+      for (const m of morceaux) {
+        if ("texte" in m) t[t.length - 1] += m.texte;
+        else {
+          p.push(m);
+          t.push("");
+        }
       }
-    }
-    return { textes: t, puces: p };
-  }, [bloc, livre.formule]);
+      return { t, p };
+    };
+    // Hors de la frappe, le texte se lit accordé à ses numéros (« vai all’11 », F16-AC10)
+    const numero = (cible: string | null) => (cible && livre.numeros[cible] ? String(livre.numeros[cible]) : "");
+    const { t, p } = decouper(morceauxDe(bloc, livre));
+    return { textes: t, puces: p, accordes: decouper(morceauxAccordes(bloc, livre, numero)).t };
+  }, [bloc, livre]);
   const champs = (): HTMLElement[] => [...(boite.current?.querySelectorAll<HTMLElement>("[data-texte]") ?? [])];
 
   // Le texte ne se réécrit à l'écran que s'il a changé ailleurs : le curseur de qui tape ne bouge pas
   useLayoutEffect(() => {
     champs().forEach((c, k) => {
-      if (lu(c) !== (textes[k] ?? "")) c.textContent = textes[k] ?? "";
+      const dit = lu(c);
+      const accorde = accordes[k] ?? "";
+      if (dit !== accorde && !(document.activeElement === c && dit === (textes[k] ?? ""))) c.textContent = accorde;
     });
   });
 
@@ -643,7 +649,7 @@ function ChampDePhrase({
       ref={boite}
       role="group"
       aria-label={t("laPhrase")}
-      lang="fr"
+      lang={livre.langue}
       // Un clic à côté du texte pose le curseur à la fin de la phrase
       onMouseDown={(ev) => {
         if (ev.target !== ev.currentTarget || lecture) return;
@@ -656,7 +662,7 @@ function ChampDePhrase({
         <Fragment key={k}>
           <span
             data-texte={k}
-            className="cx-phrase__texte recit"
+            className={`cx-phrase__texte recit${/[’']$/.test(accordes[k] ?? "") ? " phrase-elision" : ""}`}
             role="textbox"
             aria-label={textes.length > 1 ? t("laPhrasePartie", { k: k + 1, n: textes.length }) : t("laPhrase")}
             contentEditable={!lecture}
@@ -777,7 +783,7 @@ export function FicheReglagesChoix({
   // « Changer… » : la destination d'un renvoi ; « + » : une destination de plus
   const [change, setChange] = useState<string | "nouvelle" | null>(null);
   const [survol, setSurvol] = useState<string | null>(null);
-  const utiles = constructionsUtiles(livre.formule, livre.constructions);
+  const utiles = constructionsUtiles(livre.formule, livre.constructions, livre.langue);
   const champ = useRef<HTMLInputElement>(null);
   const capteurs = useCapteurs();
   useEffect(() => {

@@ -1,5 +1,6 @@
 "use client";
 
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
@@ -38,7 +39,7 @@ export function Livre({
   projet, etape, marques, chemins, relire, pdfDeTravail, empreinte, noms, numeros, miseEnPage, convient, douteOrdre, passages, imprimer, aideMasquee, aideVue,
 }: {
   /** `couverture` : celle du projet, que la page de titre peut reprendre (F11-AC114) */
-  projet: { id: string; aChoix: boolean; deClasse: boolean; couverture?: string | null };
+  projet: { id: string; aChoix: boolean; deClasse: boolean; langue: LangueDuLivre; couverture?: string | null };
   etape: EtapeLivre;
   marques: Record<EtapeLivre, MarqueEtape>;
   /** « Vérifier les chemins » ; rien en récit classique, qui n'a pas cette étape */

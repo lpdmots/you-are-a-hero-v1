@@ -99,7 +99,7 @@ describe("Modifier un choix depuis « Chemins » (F03.1)", () => {
     await enregistrerPourAdulte(e, r.oree.id, 0, [p("La barque s'enlise."), longer, phrase, cache]);
 
     // Avec la façon dont ce livre écrit une phrase de choix, que ses réglages recomposent
-    expect(await lireChoix(e, r.oree.id, longer.id)).toEqual({ ok: true, bloc: longer, formule: "rends", constructions: ["neutre"] });
+    expect(await lireChoix(e, r.oree.id, longer.id)).toEqual({ ok: true, bloc: longer, formule: "rends", langue: "fr", constructions: ["neutre"] });
     expect(await lireChoix(e, r.oree.id, renvoi)).toMatchObject({ ok: true, bloc: phrase });
     expect(await lireChoix(e, r.oree.id, cache.id)).toMatchObject({ ok: true, bloc: cache });
     // Ni un choix qui n'est pas dans la scène, ni la scène d'un autre enseignant
@@ -122,7 +122,7 @@ describe("Modifier un choix depuis « Chemins » (F03.1)", () => {
     expect((await liensDe(r.oree.id)).map((l) => l.libelle)).toEqual(["Suivre la vieille digue jusqu'au bout", "Appeler à l'aide"]);
 
     // La phrase écrite à la main : elle est « modifiée », avec son numéro à sa place
-    const ecrite = avecPhrase(longer, ["Pour suivre la vieille digue jusqu'au bout, rends-toi au ", "."], "rends");
+    const ecrite = avecPhrase(longer, ["Pour suivre la vieille digue jusqu'au bout, rends-toi au ", "."], { formule: "rends", langue: "fr" });
     expect(await modifierChoix(e, r.oree.id, ecrite)).toMatchObject({ ok: true });
     const lue = (await enBase(r.oree.id)).texte[1] as Choix;
     expect(lue.id).toBe(longer.id);
@@ -146,7 +146,7 @@ describe("Modifier un choix depuis « Chemins » (F03.1)", () => {
     expect((await liensDe(r.oree.id)).map((l) => l.cible_id)).toEqual([r.tourbiere.id, r.digue.id]);
 
     // Une destination de plus, hors du chapitre : l'écran du choix est celui de la copie, sans version réduite (F03-AC71)
-    const deux = avecUneDestinationDePlus(avecDestination(appeler, appeler.id, r.tourbiere.id), r.ailleurs.id, "rends");
+    const deux = avecUneDestinationDePlus(avecDestination(appeler, appeler.id, r.tourbiere.id), r.ailleurs.id, { formule: "rends", langue: "fr" });
     expect(await modifierChoix(e, r.oree.id, deux)).toMatchObject({ ok: true });
     expect((await liensDe(r.oree.id)).map((l) => l.cible_id)).toEqual([r.tourbiere.id, r.ailleurs.id, r.digue.id]);
     expect((await enBase(r.oree.id)).texte.map((b) => b.id)[1]).toBe(appeler.id);
@@ -179,7 +179,7 @@ describe("Modifier un choix depuis « Chemins » (F03.1)", () => {
     ]);
 
     // Une phrase à plusieurs destinations ne part pas depuis le panneau de la scène ; depuis l'écran du choix, elle part entière
-    const deux = avecUneDestinationDePlus(appeler, r.digue.id, "rends");
+    const deux = avecUneDestinationDePlus(appeler, r.digue.id, { formule: "rends", langue: "fr" });
     await modifierChoix(e, r.oree.id, deux);
     const [un] = (deux as ChoixPerso).children.filter((x) => "type" in x && x.type === "renvoi") as { id: string }[];
     expect((await retirerChoix(e, r.oree.id, un.id)).ok).toBe(false);
@@ -237,7 +237,7 @@ describe("Modifier un choix depuis « Chemins » (F03.1)", () => {
     expect(await ecrire(poste, ecriture, 1, [debut, sonTexte, longer, appeler])).toMatchObject({ etat: "enregistre", version: 2 });
 
     // Mme Laurent écrit la phrase à la main, vers la tourbière
-    const deLaurent = avecPhrase(avecDestination(longer, longer.id, r.tourbiere.id), ["Pour suivre la digue, cours au ", " !"], "rends");
+    const deLaurent = avecPhrase(avecDestination(longer, longer.id, r.tourbiere.id), ["Pour suivre la digue, cours au ", " !"], { formule: "rends", langue: "fr" });
     expect(await modifierChoix(e, r.oree.id, deLaurent)).toMatchObject({ ok: true });
 
     // Bilal, qui organise son chapitre, avait changé ce même choix, et ajouté un paragraphe et un choix à lui

@@ -12,6 +12,7 @@ import {
 } from "@/serveur/chemins";
 import type { Choix, Liaison } from "@/domaine/copie";
 import type { Construction, FormuleRenvoi } from "@/domaine/preparation";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { fixerPourLiaison } from "./actions-texte";
 import { phraseDeLaBase } from "@/serveur/base-traduite";
 
@@ -104,7 +105,7 @@ export async function remettreChoixDuSchema(sceneId: string, bloc: unknown, plac
 // ——— Modifier un choix depuis « Chemins » (F03-AC70 à AC75) ———
 
 /** Le choix qu'un onglet désigne, lu dans le texte de sa scène : sa phrase, ou son lien caché (F03-AC70). */
-export async function lireChoixDuSchema(sceneId: string, lienId: string): Promise<Fait<{ bloc: Choix | Liaison; formule: FormuleRenvoi; constructions: Construction[] }>> {
+export async function lireChoixDuSchema(sceneId: string, lienId: string): Promise<Fait<{ bloc: Choix | Liaison; formule: FormuleRenvoi; langue: LangueDuLivre; constructions: Construction[] }>> {
   const e = await exigerEnseignant();
   const fait = await lireChoix(e, sceneId, lienId);
   return fait.ok ? fait : echec(fait, "choixNonOuvert");

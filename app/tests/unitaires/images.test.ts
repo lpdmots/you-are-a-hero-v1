@@ -63,7 +63,7 @@ describe("Texte simple, texte vide (F10-AC32)", () => {
     expect(lettresDe(figure(LUNE, { legende: "Le pont" }))).toBe("");
     expect(enMots([p("Un."), figure(LUNE, { legende: "Le pont, dessiné par Chloé" })])).toBe("Un.\nLe pont, dessiné par Chloé");
     const phrase: Choix = { type: "choix", id: id(), libelle: "La porte", children: [{ text: "Porte " }, symbole(LUNE, "lune"), { text: " : au " }, { type: "renvoi", id: id(), cible: A, children: [{ text: "" }] }, { text: "." }] };
-    expect(phraseEnMots(phrase, "rends", () => "14")).toBe("Porte [lune] : au 14.");
+    expect(phraseEnMots(phrase, { formule: "rends", langue: "fr" }, () => "14")).toBe("Porte [lune] : au 14.");
   });
 
   it("F06-AC105 — une image seule n'est pas du texte : la scène reste « Texte vide » (10 novembre 2026) ; elle n'est pas rien pour autant", () => {

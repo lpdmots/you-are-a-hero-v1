@@ -10,6 +10,13 @@
 export type OptionsDeLaPage = {
   travail: boolean;
   etatDu: string;
+  /** « Version de travail », « p. » : les mots de l'adulte, dans la langue de l'écran */
+  mention: string;
+  page: string;
+  numeroFixe: string;
+  enigme: string;
+  /** Entre le premier et le dernier numéro d'une page : « 3 – 5 » en français, « 3–5 » ailleurs */
+  entre: string;
   aChoix: boolean;
   titre: string;
   marges: { haut: number; bas: number; exterieur: number; interieur: number };
@@ -235,7 +242,7 @@ export const SCRIPT_DE_LA_PAGE = String.raw`async (o) => {
         if (numeros.length) {
           const a = Math.min(...numeros);
           const b = Math.max(...numeros);
-          texte = a === b ? String(a) : a + " – " + b;
+          texte = a === b ? String(a) : a + o.entre + b;
         }
       } else {
         texte = droite ? chapitreEnHaut : o.titre;
@@ -274,9 +281,9 @@ export const SCRIPT_DE_LA_PAGE = String.raw`async (o) => {
     const illustration = contenu.querySelector(".pres__illustration img");
     if (illustration) rapport.illustration = { mm: enMm(illustration.getBoundingClientRect().height), page: enMm(contenu.getBoundingClientRect().height) };
     if (o.travail) {
-      poser("marque mention", "Version de travail · " + o.etatDu, { top: Math.max(4, m.haut - 9) + "mm", [droite ? "left" : "right"]: m.interieur + "mm" });
+      poser("marque mention", o.mention + " · " + o.etatDu, { top: Math.max(4, m.haut - 9) + "mm", [droite ? "left" : "right"]: m.interieur + "mm" });
       // Les dés ou le numéro de page, jamais les deux : avec les dés, aucune page ne porte de numéro
-      if (!folio && !o.des) poser("marque page", "p. " + n, { bottom: bas, [exterieur]: m.exterieur + "mm" });
+      if (!folio && !o.des) poser("marque page", o.page + " " + n, { bottom: bas, [exterieur]: m.exterieur + "mm" });
     }
 
     // La carte des blocs : où se trouve chaque bloc, pour retrouver la scène sous un clic
@@ -400,8 +407,8 @@ export const SCRIPT_DE_LA_PAGE = String.raw`async (o) => {
       const c = page.querySelector(".pagedjs_page_content").getBoundingClientRect();
       const r = d.getBoundingClientRect();
       const lignes = [d.dataset.reference];
-      if (d.dataset.fixe) lignes.push("n° fixé");
-      if (d.dataset.enigmes) lignes.push("énigme → " + d.dataset.enigmes.split(",").join(", "));
+      if (d.dataset.fixe) lignes.push(o.numeroFixe);
+      if (d.dataset.enigmes) lignes.push(o.enigme + " → " + d.dataset.enigmes.split(",").join(", "));
       const x = o.aChoix ? c.left - f.left : marge(page, r);
       for (const l of lignes) placer(page, x, r.top - f.top + (o.aChoix ? 1 : 0), "marque ref", l);
     }
@@ -420,7 +427,7 @@ export const SCRIPT_DE_LA_PAGE = String.raw`async (o) => {
     for (const li of o.des ? [] : document.querySelectorAll("[data-recap-scene]")) {
       const p = rapport.pageDe[li.dataset.recapScene];
       const ou = li.querySelector(".recap__page");
-      if (p && ou) ou.textContent = "p. " + p;
+      if (p && ou) ou.textContent = o.page + " " + p;
     }
   }
   return rapport;

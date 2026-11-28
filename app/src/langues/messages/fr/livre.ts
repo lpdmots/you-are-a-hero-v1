@@ -212,8 +212,6 @@ export const livre = {
   },
   /** Le volet « Réglages » de « Mettre en page » (`Reglages.tsx`) */
   reglages: {
-    /** Le texte d'exemple des cartes de police et d'alignement */
-    exemple: "Plus il avançait, plus la brume s’épaississait autour de lui. La lanterne clignotait toujours.",
     /** {nom} est le nom de la page, {folio} son numéro */
     legendePage: "{nom}, page {folio}",
     texteEtPages: "Texte et pages",
@@ -350,6 +348,29 @@ export const livre = {
     reordonner: "Réordonner les passages",
     garder: "Garder cet ordre",
     rate: "L’ordre n’a pas pu être changé. Réessayez dans un instant.",
+  },
+  /**
+   * Le PDF de travail et l'aperçu : leurs notes ne s'adressent qu'à l'adulte et suivent la langue de l'écran, non celle du
+   * livre (F16, lot 4). `aFinirMarge` : la marque d'une scène à finir ; `fichier…` : le nom du fichier téléchargé
+   */
+  pdf: {
+    mention: "Version de travail",
+    bloque: "Bloque le PDF définitif",
+    avert: "À vérifier",
+    info: "À savoir",
+    etatDu: "état du {jour}, {heure}",
+    page: "p.",
+    numeroFixe: "n° fixé",
+    enigme: "énigme",
+    aFinirMarge: "À finir",
+    aFinir: "{n, plural, one {# scène à finir.} other {# scènes à finir.}}",
+    aucunPoint: "Aucun point des contrôles.",
+    texteVide: "Texte vide",
+    imageIntrouvable: "Image introuvable",
+    image: "image",
+    fichierTravail: "version de travail",
+    fichierLivre: "livre",
+    fichierSansTitre: "Livre",
   },
   /** L'aperçu du livre (`Apercu.tsx`) */
   apercu: {

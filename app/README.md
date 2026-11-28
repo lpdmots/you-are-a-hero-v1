@@ -1238,3 +1238,21 @@ arrêté, le dernier geste compte). Les captures, contre le serveur local, sans 
 demandée : `npx playwright test --config playwright.local.config.ts modifier-un-choix`
 (`test-results/captures/modifier-un-choix/`, seize images du marais et trois de la copie
 ouverte à côté). Aucun parcours n'est écrit pour ce lot.
+
+## Essayer le livre dans chaque langue (F16, lot 4, 28 novembre 2026)
+
+La migration `langue_du_livre` : `npx tsx scripts/supabase.ts migration up --local` l'applique
+sans rien effacer.
+
+| Geste | Ce qui doit se voir |
+|---|---|
+| « Nouveau projet », troisième écran | « Livre en français » et « Modifier », qui ouvre les quatorze langues |
+| « Réglages du projet » | « Langue du livre » ; la changer recompose les phrases automatiques, sans toucher aux textes |
+| Préparation, « Les choix » d'un livre en italien | « vai al 12 », « Per seguire la luce, vai al 17. », la marque « Fine » |
+| Un choix vers le passage 11 d'un livre en italien | « vai all’11 », dans la copie, « Chemins », la lecture et le PDF |
+| « PDF de travail » d'un livre en allemand, écran en français | le livre en allemand, les notes de marge en français |
+
+**Les essais.** `npm test -- langue-du-livre` ; `npm run test:base -- langue-du-livre` ;
+`npm run test:livre -- langues`. Sept livres composés jusqu'au PDF définitif, avec leurs écrans :
+`npx playwright test --config playwright.local.config.ts langues-livre`
+(`test-results/captures/livre/<langue>/`), sans aucune aide demandée.

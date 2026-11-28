@@ -24,20 +24,20 @@ const numero = (table: Record<string, number>) => (cible: string | null) => (cib
 describe("Phrase de choix et renvoi (F05)", () => {
   it("F05-AC10 — la phrase automatique se compose du libellé, de la construction et de la formule du livre ; changer la formule la récrit sans toucher au texte enregistré", () => {
     const choix = auto(1, "Suivre le chant", S18);
-    expect(phraseEnMots(choix, "rends", numero({ [S18]: 9 }))).toBe("Suivre le chant : rends-toi au 9.");
-    expect(phraseEnMots(choix, "va", numero({ [S18]: 9 }))).toBe("Suivre le chant : va au 9.");
+    expect(phraseEnMots(choix, { formule: "rends", langue: "fr" }, numero({ [S18]: 9 }))).toBe("Suivre le chant : rends-toi au 9.");
+    expect(phraseEnMots(choix, { formule: "va", langue: "fr" }, numero({ [S18]: 9 }))).toBe("Suivre le chant : va au 9.");
     // Le numéro n'est écrit nulle part dans le bloc : seuls le libellé, la construction et la destination
     expect(JSON.stringify(choix)).not.toMatch(/9|rends|va au/);
     // F05-AC35 — le numéro se décale, la phrase suit, le bloc ne change pas
-    expect(phraseEnMots(choix, "rends", numero({ [S18]: 24 }))).toBe("Suivre le chant : rends-toi au 24.");
+    expect(phraseEnMots(choix, { formule: "rends", langue: "fr" }, numero({ [S18]: 24 }))).toBe("Suivre le chant : rends-toi au 24.");
   });
 
   it("F05-AC11, AC43 — la construction est tirée à la création puis gardée ; avec la flèche, seule la première sert", () => {
-    expect(phraseEnMots(auto(1, "Suivre le chant", S18, "si"), "rends", numero({ [S18]: 9 }))).toBe("Si tu veux suivre le chant, rends-toi au 9.");
-    expect(phraseEnMots(auto(1, "Prendre la clé", S18, "pour"), "rends", numero({ [S18]: 12 }))).toBe("Pour prendre la clé, rends-toi au 12.");
-    expect(phraseEnMots(auto(1, "Prendre la clé", S18, "question"), "va", numero({ [S18]: 12 }))).toBe("Prendre la clé ? Va au 12.");
+    expect(phraseEnMots(auto(1, "Suivre le chant", S18, "si"), { formule: "rends", langue: "fr" }, numero({ [S18]: 9 }))).toBe("Si tu veux suivre le chant, rends-toi au 9.");
+    expect(phraseEnMots(auto(1, "Prendre la clé", S18, "pour"), { formule: "rends", langue: "fr" }, numero({ [S18]: 12 }))).toBe("Pour prendre la clé, rends-toi au 12.");
+    expect(phraseEnMots(auto(1, "Prendre la clé", S18, "question"), { formule: "va", langue: "fr" }, numero({ [S18]: 12 }))).toBe("Prendre la clé ? Va au 12.");
     // « Pour… » reste enregistrée, mais ne se lit pas avec une flèche
-    expect(phraseEnMots(auto(1, "Prendre la clé", S18, "pour"), "fleche", numero({ [S18]: 12 }))).toBe("Prendre la clé → 12");
+    expect(phraseEnMots(auto(1, "Prendre la clé", S18, "pour"), { formule: "fleche", langue: "fr" }, numero({ [S18]: 12 }))).toBe("Prendre la clé → 12");
     expect(constructionsUtiles("fleche", ["neutre", "pour"])).toEqual(["neutre"]);
     expect(constructionsUtiles("rends", ["neutre", "pour"])).toEqual(["neutre", "pour"]);
     expect(tirerConstruction(["neutre", "pour", "si"], () => 0.99)).toBe("si");
@@ -46,17 +46,17 @@ describe("Phrase de choix et renvoi (F05)", () => {
 
   it("F05-AC09 — deux renvois dans une phrase personnalisée : le même texte partout, chaque numéro à sa place", () => {
     const phrase = perso(1, "La porte", "Si tu as la clé d’argent, ouvre la porte au ", renvoi(1, S53), " ; sinon, déchiffre les symboles au ", renvoi(2, S55), ".");
-    expect(phraseEnMots(phrase, "rends", numero({ [S53]: 33, [S55]: 36 }))).toBe("Si tu as la clé d’argent, ouvre la porte au 33 ; sinon, déchiffre les symboles au 36.");
+    expect(phraseEnMots(phrase, { formule: "rends", langue: "fr" }, numero({ [S53]: 33, [S55]: 36 }))).toBe("Si tu as la clé d’argent, ouvre la porte au 33 ; sinon, déchiffre les symboles au 36.");
     // La formule du livre ne s'applique plus à une phrase personnalisée (F05-AC22)
-    expect(phraseEnMots(phrase, "fleche", numero({ [S53]: 33, [S55]: 36 }))).toContain("ouvre la porte au 33");
+    expect(phraseEnMots(phrase, { formule: "fleche", langue: "fr" }, numero({ [S53]: 33, [S55]: 36 }))).toContain("ouvre la porte au 33");
     expect(renvoisDe(phrase).map((r) => r.cible)).toEqual([S53, S55]);
-    expect(morceauxDe(phrase, "rends").filter((m) => "renvoi" in m)).toHaveLength(2);
+    expect(morceauxDe(phrase, { formule: "rends", langue: "fr" }).filter((m) => "renvoi" in m)).toHaveLength(2);
     expect(ciblesDe([p(1, "Récit."), phrase, auto(2, "Fuir", S15), auto(3, "Attendre", null)])).toEqual([S53, S55, S15]);
   });
 
   it("F05-AC17 — destination à décider plus tard : la phrase affiche un renvoi vide, visible comme tel", () => {
     const choix = auto(1, "Faire demi-tour", null);
-    expect(phraseEnMots(choix, "rends", numero({}))).toBe(`Faire demi-tour : rends-toi au ${NUMERO_VIDE}.`);
+    expect(phraseEnMots(choix, { formule: "rends", langue: "fr" }, numero({}))).toBe(`Faire demi-tour : rends-toi au ${NUMERO_VIDE}.`);
     expect(renvoisDe(choix)).toEqual([{ id: choix.id, cible: null, libelle: "Faire demi-tour" }]);
     // Une phrase de choix n'est pas du texte de la scène (F06-AC105, 10 novembre 2026) : la scène reste
     // « Texte vide » ; mais elle n'est pas rien, et se lit, se garde avec son choix
@@ -85,7 +85,7 @@ describe("La suite, un choix sans action (F05.2, 14 novembre 2026)", () => {
   it("F05-AC59 — « Juste la suite » vers S018 : le paragraphe « Rends-toi au 18. », un choix sans libellé, relié à S018", () => {
     const suite = auto(1, "", S18, "si");
     expect(estSuite(suite)).toBe(true);
-    expect(phraseEnMots(suite, "rends", numero({ [S18]: 18 }))).toBe("Rends-toi au 18.");
+    expect(phraseEnMots(suite, { formule: "rends", langue: "fr" }, numero({ [S18]: 18 }))).toBe("Rends-toi au 18.");
     expect(renvoisDe(suite)).toEqual([{ id: suite.id, cible: S18, libelle: "" }]);
     expect(ciblesDe([p(1, "La barque glisse."), suite])).toEqual([S18]);
     // Un choix ordinaire n'en est pas une, ni une phrase écrite à deux renvois sans libellé
@@ -97,46 +97,46 @@ describe("La suite, un choix sans action (F05.2, 14 novembre 2026)", () => {
   it("F05-AC60 — la formule du livre : « Rendez-vous au 18. », « Va au 18. », « → 18 » ; sans destination, le renvoi vide", () => {
     const suite = auto(1, "", S18, "question");
     const n = numero({ [S18]: 18 });
-    expect(phraseEnMots(suite, "rendez", n)).toBe("Rendez-vous au 18.");
-    expect(phraseEnMots(suite, "va", n)).toBe("Va au 18.");
-    expect(phraseEnMots(suite, "allez", n)).toBe("Allez au 18.");
-    expect(phraseEnMots(suite, "fleche", n)).toBe("→ 18");
+    expect(phraseEnMots(suite, { formule: "rendez", langue: "fr" }, n)).toBe("Rendez-vous au 18.");
+    expect(phraseEnMots(suite, { formule: "va", langue: "fr" }, n)).toBe("Va au 18.");
+    expect(phraseEnMots(suite, { formule: "allez", langue: "fr" }, n)).toBe("Allez au 18.");
+    expect(phraseEnMots(suite, { formule: "fleche", langue: "fr" }, n)).toBe("→ 18");
   });
 
   it("F05-AC62 — écrire « Suivre la lumière » en fait un choix, composé avec sa construction ; effacer l'action en refait une suite", () => {
     const suite = auto(1, "", S18, "pour");
     const choix = avecLibelle(suite, "Suivre la lumière");
     expect(estSuite(choix)).toBe(false);
-    expect(phraseEnMots(choix, "rends", numero({ [S18]: 18 }))).toBe("Pour suivre la lumière, rends-toi au 18.");
+    expect(phraseEnMots(choix, { formule: "rends", langue: "fr" }, numero({ [S18]: 18 }))).toBe("Pour suivre la lumière, rends-toi au 18.");
     const encore = avecLibelle(choix, "");
     expect(estSuite(encore)).toBe(true);
-    expect(phraseEnMots(encore, "rends", numero({ [S18]: 18 }))).toBe("Rends-toi au 18.");
+    expect(phraseEnMots(encore, { formule: "rends", langue: "fr" }, numero({ [S18]: 18 }))).toBe("Rends-toi au 18.");
   });
 
   it("F05-AC63 — « Le lendemain matin, » devant le renvoi : la phrase est modifiée, la suite reste une suite ; la flèche ronde remet « Rends-toi au 18. »", () => {
     const suite = auto(1, "", S18);
-    const [avant, apres] = morceauxDe(enPersonnalisee(suite, "rends"), "rends").filter((m) => "texte" in m).map((m) => ("texte" in m ? m.texte : ""));
+    const [avant, apres] = morceauxDe(enPersonnalisee(suite, { formule: "rends", langue: "fr" }), { formule: "rends", langue: "fr" }).filter((m) => "texte" in m).map((m) => ("texte" in m ? m.texte : ""));
     expect([avant, apres]).toEqual(["Rends-toi au ", "."]);
-    const modifiee = avecPhrase(suite, ["Le lendemain matin, rends-toi au ", "."], "rends");
+    const modifiee = avecPhrase(suite, ["Le lendemain matin, rends-toi au ", "."], { formule: "rends", langue: "fr" });
     expect(estSuite(modifiee)).toBe(true);
-    expect(phraseEnMots(modifiee, "rends", numero({ [S18]: 18 }))).toBe("Le lendemain matin, rends-toi au 18.");
+    expect(phraseEnMots(modifiee, { formule: "rends", langue: "fr" }, numero({ [S18]: 18 }))).toBe("Le lendemain matin, rends-toi au 18.");
     // Un changement de formule ne la touche pas
-    expect(phraseEnMots(modifiee, "rendez", numero({ [S18]: 18 }))).toBe("Le lendemain matin, rends-toi au 18.");
+    expect(phraseEnMots(modifiee, { formule: "rendez", langue: "fr" }, numero({ [S18]: 18 }))).toBe("Le lendemain matin, rends-toi au 18.");
     const remise = automatisee(modifiee, ["neutre", "si"], () => 0);
-    expect(phraseEnMots(remise, "rends", numero({ [S18]: 18 }))).toBe("Rends-toi au 18.");
+    expect(phraseEnMots(remise, { formule: "rends", langue: "fr" }, numero({ [S18]: 18 }))).toBe("Rends-toi au 18.");
     // Sur une suite automatique, la flèche n'a rien à faire : une seule forme
     expect(automatisee(suite, ["neutre", "si", "pour"], () => 0.9)).toBe(suite);
   });
 
   it("F05-AC64 — une suite mène à une scène : une destination de plus suppose une action", () => {
     // La règle tient dans le panneau, qui ne propose pas « + » sur une suite ; une fois l'action écrite, deux destinations s'écrivent à la main
-    const choix = avecUneDestinationDePlus(avecLibelle(auto(1, "", S18), "Choisir"), S16, "rends");
+    const choix = avecUneDestinationDePlus(avecLibelle(auto(1, "", S18), "Choisir"), S16, { formule: "rends", langue: "fr" });
     expect(estSuite(choix)).toBe(false);
     expect(renvoisDe(choix).map((r) => r.cible)).toEqual([S18, S16]);
   });
 
   it("F05-AC65, F03-AC77 — sans destination, la phrase affiche un renvoi vide ; l'outil la nomme « Suite », ses messages « la suite »", () => {
-    expect(phraseEnMots(auto(1, "", null), "rends", numero({}))).toBe(`Rends-toi au ${NUMERO_VIDE}.`);
+    expect(phraseEnMots(auto(1, "", null), { formule: "rends", langue: "fr" }, numero({}))).toBe(`Rends-toi au ${NUMERO_VIDE}.`);
     expect(nomDuChoix({ libelle: "", cache: false })).toBe("Suite");
     expect(nomDuChoix({ libelle: "Fuir", cache: false })).toBe("Fuir");
     expect(nomDuChoix({ libelle: "", cache: true })).toBe("Lien caché");

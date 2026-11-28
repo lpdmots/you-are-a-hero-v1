@@ -2305,6 +2305,31 @@ Lot 1 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
 - **Domaine des langues en local :** `onceuponaclassroom.localhost:4840`, que
   le navigateur et `curl` mènent à la machine.
 
+## Langue du livre (28 novembre 2026)
+
+Lot 4 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
+[F16.4](specifications.md#f164--le-livre-dans-chaque-langue).
+
+- **`projets.langue`,** quatorze valeurs (`src/langues/livre/langues.ts`), à
+  part de `Langue`, celle des écrans. `EcritureDuLivre` (langue et formule)
+  remplace la formule seule dans tout ce qui compose une phrase de choix : le
+  typage désigne les appels à accorder.
+- **Deux fichiers de données :** `ecriture.ts` (annonces, formes de phrase,
+  destination ajoutée, accord, guillemets) et `textes.ts` (ce que
+  l'application pose dans un livre). Les clés de la préparation (`rends`, `va`,
+  `rendez`, `allez`, `fleche`) ne changent pas d'une langue à l'autre.
+- **L'accord devant un numéro** (`morceauxAccordes`) se calcule à l'affichage :
+  le numéro d'un passage change sans que le texte soit réécrit.
+- **Le français ne s'écrit pas dans les données composées**
+  (`siAutreQueLeFrancais`) : un livre en français garde son empreinte, ses PDF
+  et ses partages restent à jour. Vérifié sur les neuf livres de la base
+  locale, avant et après : mêmes empreintes, même HTML imprimé.
+- **Césure :** les motifs d'une seule langue sont chargés, au moment de
+  composer (`src/serveur/livre/cesure.ts`) ; aucun en breton ni en corse.
+- **Aperçu gardé :** sa langue d'écran est notée avec lui, puisque ses marques
+  en dépendent et non son empreinte ; un adulte qui change de langue le
+  recompose.
+
 ## Vérifications avant décision technique
 
 - **Développement :** compatibilité de l'éditeur et des choix, accès adulte

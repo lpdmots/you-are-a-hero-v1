@@ -41,7 +41,6 @@ export const blocs: Catalogue["blocs"] = {
     reponse: "Meglio un’azione: «Prendere la chiave», «Tornare indietro». La frase della scelta si scrive da sola nel testo; poi potrai personalizzarla.",
     reponseEleve: "Meglio un’azione: «Prendere la chiave», «Tornare indietro». La frase della scelta si scrive da sola nel testo; poi potrai personalizzarla.",
     exemple: "Per esempio: {exemple}",
-    exempleDAction: "Attraversare il ponte",
     aucuneAction: "Nessuna azione: il seguito",
     justeLaSuite: "Solo il seguito →",
     creerChoixEtScene: "Crea la scelta e la scena",

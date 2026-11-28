@@ -6,12 +6,13 @@ import { Fragment, type ReactNode } from "react";
 import { Icone } from "@/composants/Icone";
 import { Signes } from "@/composants/Signes";
 import {
-  estImageLigne, estReserve, morceauxDe, renvoisDe, sansRien, signeDe, type Action, type Choix, type ImageBloc, type ImageLigne, type Lettres, type Liaison,
+  estImageLigne, estReserve, morceauxAccordes, renvoisDe, sansRien, signeDe, type Action, type Choix, type ImageBloc, type ImageLigne, type Lettres, type Liaison,
   type Note, type Paragraphe as ParagrapheDeRecit, type Renvoi, type Texte,
 } from "@/domaine/copie";
-import { phraseDeChoix, type FormuleRenvoi } from "@/domaine/preparation";
+import { phraseDeChoix } from "@/domaine/preparation";
+import { ECRITURES } from "@/langues/livre/ecriture";
 import { useCopie, type Livre } from "./contexte";
-import { LIBELLE_EXEMPLE, nomDeDestination } from "./FicheChoix";
+import { nomDeDestination } from "./FicheChoix";
 
 /**
  * Les blocs de la copie (F05.2 ; docs/design.md, « Choix dans la scène ») : paragraphe de
@@ -58,11 +59,11 @@ function Destinations({ bloc, livre, pourEleve }: { bloc: Choix; livre: Livre; p
 }
 
 /** La phrase telle qu'elle se lira : son texte, et à la place de chaque renvoi le numéro de sa destination. */
-export function Phrase({ bloc, livre, formule }: { bloc: Choix; livre: Livre; formule: FormuleRenvoi }) {
+export function Phrase({ bloc, livre }: { bloc: Choix; livre: Livre }) {
   return (
-    <span className="recit">
-      {morceauxDe(bloc, formule).map((m, i) =>
-        "texte" in m ? <span key={i}>{m.texte}</span> : "image" in m ? <Symbole key={i} image={m.image} alt={m.alt} /> : <Numero key={i} cible={m.cible} livre={livre} />,
+    <span className="recit" lang={livre.langue}>
+      {morceauxAccordes(bloc, livre, (cible) => (cible && livre.numeros[cible] ? String(livre.numeros[cible]) : "")).map((m, i) =>
+        "texte" in m ? <span key={i} className={/[’']$/.test(m.texte) ? "phrase-elision" : undefined}>{m.texte}</span> : "image" in m ? <Symbole key={i} image={m.image} alt={m.alt} /> : <Numero key={i} cible={m.cible} livre={livre} />,
       )}
     </span>
   );
@@ -79,7 +80,7 @@ function ChoixEnAttente({ remplace }: { remplace: boolean }) {
   if (!apercu) return null;
   const MARQUE = "\u0001";
   const exemple = !apercu.libelle && !apercu.suite;
-  const [avant, apres = ""] = phraseDeChoix(exemple ? LIBELLE_EXEMPLE : apercu.libelle, MARQUE, livre.formule, apercu.construction).split(MARQUE);
+  const [avant, apres = ""] = phraseDeChoix(exemple ? ECRITURES[livre.langue].exemples.attente : apercu.libelle, MARQUE, livre.formule, apercu.construction, livre.langue).split(MARQUE);
   return (
     <span className={`choix-attendu${exemple ? " choix-attendu--exemple" : ""}${remplace ? " choix-attendu--remplace" : ""}`} contentEditable={false} aria-hidden="true">
       <span className="marge">
@@ -488,7 +489,7 @@ export function PhraseDeChoix(props: PlateElementProps) {
         aria-label={reserve ? undefined : t("reglerChoix")}
         onClick={reserve ? undefined : () => c.ouvrir(bloc.id)}
       >
-        <Phrase bloc={bloc} livre={c.livre} formule={c.livre.formule} />
+        <Phrase bloc={bloc} livre={c.livre} />
         <Destinations bloc={bloc} livre={c.livre} pourEleve={c.pourEleve} />
       </span>
       {props.children}
@@ -562,7 +563,7 @@ export function TexteLu({
 }) {
   const t = useTranslations("copie.blocs");
   return (
-    <div className={`copie__texte copie__texte--lu${className ? ` ${className}` : ""}`} aria-label={libelle} lang="fr">
+    <div className={`copie__texte copie__texte--lu${className ? ` ${className}` : ""}`} aria-label={libelle} lang={livre.langue}>
       {/* Un texte qui n'a que des choix se lit avec ses choix : « vide » s'entend ici de rien du tout */}
       {sansRien(texte) ? (
         <p className="copie__vide">{t("texteVide")}</p>
@@ -594,7 +595,7 @@ export function TexteLu({
                 <Icone nom="choix" />
               </span>
               <span className="phrase-choix__corps">
-                <Phrase bloc={bloc} livre={livre} formule={livre.formule} />
+                <Phrase bloc={bloc} livre={livre} />
                 <Destinations bloc={bloc} livre={livre} pourEleve={pourEleve} />
               </span>
             </div>

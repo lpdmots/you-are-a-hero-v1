@@ -8,7 +8,7 @@
  * scènes.
  */
 import type { Organisation, Recit } from "./projets";
-import { HEROS_SANS_NOM, type Feuille, type Preparation } from "./preparation";
+import { estSansNom, type Feuille, type Preparation } from "./preparation";
 import type { Partie } from "./recit";
 
 /** Une partie de l'aventure : son titre, sa description si elle en a une, son image de repérage (F10.1) */
@@ -119,7 +119,7 @@ export function composerLaFiche(
     id: c.id, nom: c.nom.trim(), autresNoms: c.autresNoms, description: plein(c.description), portraitId: c.portraitId,
   });
   // Une carte de héros encore vide (« Le héros », sans texte ni portrait) n'apprend rien à l'élève
-  const parle = (c: PersonnageDeFiche) => c.description !== "" || c.portraitId !== null || c.autresNoms.length > 0 || c.nom !== HEROS_SANS_NOM;
+  const parle = (c: PersonnageDeFiche) => c.description !== "" || c.portraitId !== null || c.autresNoms.length > 0 || !estSansNom(c.nom);
 
   texte("univers", t("univers"), p.univers);
   texte("enjeu", t("enjeu"), p.enjeu);

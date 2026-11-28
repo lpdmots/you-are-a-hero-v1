@@ -156,6 +156,17 @@
   font-size: var(--t-s);
   color: var(--graphite-2);
 }
+/* La langue du livre (F16.1) : une ligne sous le titre, ou le choix ouvert */
+.langue {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: 18px 0 0;
+}
+.langue select {
+  width: auto;
+}
 .classes {
   margin: 24px 0 0;
   padding: 0;
