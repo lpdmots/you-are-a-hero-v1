@@ -1,7 +1,7 @@
 # Spécifications fonctionnelles V1
 
 Document de référence pour les règles détaillées. Le [brief](../BRIEF-V1.md)
-conserve la synthèse et les identifiants F01–F15 ; le
+conserve la synthèse et les identifiants F01–F16 ; le
 [glossaire](../CONTEXT.md) définit les termes métier.
 
 ## Statut et périmètre
@@ -11377,7 +11377,9 @@ avec le partage volontaire et retirable déjà retenu.
 pays anglophones, sans avoir choisi ces derniers ni confirmé un lancement
 simultané. La langue anglaise ne définit pas un pays de commercialisation.
 Les éléments juridiques ci-dessous concernent le cadre français et européen,
-sans conclure sur les autres pays.
+sans conclure sur les autres pays. *(Le 28 novembre 2026, le porteur décide
+d'ouvrir l'anglais, l'allemand, l'espagnol et l'italien ensemble, sous le
+droit français, [F16](#f16--langues).)*
 
 **Points de droit vérifiés le 26 septembre 2026, à prendre en compte dans
 les futurs textes contractuels :**
@@ -12853,7 +12855,9 @@ les révisions qui suivent :
   20 octobre 2028, titulaire masqué) ; aucune marque n'était trouvée sous ces
   noms. L'application choisit sa
   langue d'après l'adresse ; la version anglaise reste hors de la première
-  livraison, et réserver son nom n'y engage pas. Le porteur commande les
+  livraison, et réserver son nom n'y engage pas. *(Révisé le 28 novembre
+  2026 : l'anglais, l'allemand, l'espagnol et l'italien s'ouvrent ensemble
+  sur `onceuponaclassroom.com`, [F16](#f16--langues).)* Le porteur commande les
   domaines lui-même. Le `.com` porte aussi les courriels
   (`contact@iletaituneclasse.com`, qui suit vers la boîte du porteur ; envoi
   par Amazon SES, le service de Supabase n'écrivant qu'à son équipe, deux fois par
@@ -12863,7 +12867,7 @@ les révisions qui suivent :
   porteur avait écarté le 9 octobre 2026 avec « You Are a Hero ». Le `.com`
   ne fait pas l'application pour d'autres pays : elle parle l'école
   française (niveaux, responsable de traitement), et l'adapter serait un
-  travail à part.
+  travail à part. *(Ce travail est décidé le 28 novembre 2026, [F16](#f16--langues).)*
 - **Pages publiques.** Une page d'accueil tournée vers l'enseignant et sa
   classe ; à côté, « Aide », « Confidentialité », « Conditions
   d'utilisation », « Mentions légales », et les deux modèles à télécharger,
@@ -13747,8 +13751,9 @@ découvre l'outil, et le porteur, administrateur.
   alors il lit la page d'accueil, qui mène à l'inscription, à l'entrée de
   l'enseignant, à l'entrée des élèves et aux pages « Aide »,
   « Confidentialité », « Conditions d'utilisation » et « Mentions légales » ;
-  à `iletaituneclasse.fr` ou `onceuponaclassroom.com`, il arrive sur la même
-  page.
+  à `iletaituneclasse.fr`, il arrive sur la même page. *(Révisé le
+  28 novembre 2026 : `onceuponaclassroom.com` porte les pages anglaises,
+  allemandes, espagnoles et italiennes, F16-AC05.)*
 - **F14-AC33 — Modèles à télécharger :** étant donné la page « Aide » ou
   l'étape « Imprimer et partager », alors l'adulte télécharge la lettre aux
   familles et son coupon d'autorisation, et le modèle d'information des
@@ -14092,16 +14097,16 @@ facture est réglée le 21 octobre 2026), reporté par lui le 23 octobre 2026 : 
 parle pas ; il a allumé « Paiement ouvert » en ligne le même jour sans lui, contre la
 recommandation d'attendre, la loi (code de la consommation, L612-1) l'exigeant de tout
 professionnel qui vend à des particuliers ; la relecture juridique des
-textes ; le paiement des mairies sur bon de commande ; la version anglaise, dont le nom, « Once Upon a Classroom »,
-et l'adresse sont retenus ; le dépôt de la marque ; un pass pour tous les
+textes ; le paiement des mairies sur bon de commande ; le dépôt de la marque ; un pass pour tous les
 projets d'un enseignant, idée du porteur du 23 octobre 2026, à trancher sur
 les premières ventes (l'administration dira si des enseignants achètent
 plusieurs passes) : recommandé, s'il se fait, à l'année scolaire plutôt qu'à
 vie, et sans étoiles sans fin, qui paient l'IA au coût réel.
 
 **Hors de cette livraison :** abonnement ; paiement sur bon de commande ou
-par mandat administratif ; version anglaise, dont seule l'adresse est
-réservée ; page de discussion avec le support.
+par mandat administratif ; page de discussion avec le support. Les autres
+langues, d'abord hors de cette livraison, sont décidées le 28 novembre 2026
+([F16](#f16--langues)).
 
 ## F15 — Bibliothèque publique des livres
 
@@ -14582,8 +14587,463 @@ livres aux moteurs, à reconsidérer vers une trentaine de livres.
 
 **Hors de cette livraison :** des notes de lecteurs sur un passage ou une
 relecture avant publication par d'autres lecteurs (F12.2) ; un classement
-ou un prix des livres ; des comptes de lecteurs ; une bibliothèque en
-anglais.
+ou un prix des livres ; des comptes de lecteurs. Une bibliothèque par
+langue, d'abord hors de cette livraison, est décidée le 28 novembre 2026
+([F16](#f16--langues), F16.8).
+
+## F16 — Langues
+
+Section ouverte par un entretien du 28 novembre 2026, mené en quatre séries
+(méthode `grill-with-docs`) ; elle n'autorise aucun développement, chaque
+lot du [plan](plan.md#langues-f16-28-novembre-2026) attendant son
+instruction. **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble »).**
+
+**Décision de départ, prise par le porteur le 28 novembre 2026 :** ouvrir
+« Il était une classe » en anglais, en allemand, en espagnol et en italien
+en une fois, avec un plan ambitieux. Il écarte la langue pilote, l'ouverture
+réduite, l'attente de chiffres et toute étape « par sécurité » : ne pas les
+lui reproposer. L'italien s'ajoute le même jour aux trois langues d'abord
+prévues, sur l'étude de marché (251 000 enseignants du primaire et 173 000
+au collège, le mot « librogame » courant, l'euro, le RGPD et le même
+fuseau). Le portugais du Brésil est remis à plus tard (loi ECA Digital,
+pouvoir d'achat), le néerlandais n'est pas une priorité. Cela révise F14
+(« la version anglaise reste hors de la première livraison », « Le `.com`
+ne fait pas l'application pour d'autres pays ») et F15 (« une bibliothèque
+en anglais », hors livraison).
+
+**Faits de départ, relevés dans le code le 28 novembre 2026 :** aucune
+bibliothèque de traduction ; environ 4 000 à 5 000 textes français écrits
+en dur (174 fichiers d'écran sur 214), dont 307 messages d'erreur et
+233 libellés d'accessibilité ; 68 messages de la base affichés tels quels ;
+routes en mots français ; courriels en français (sept dans le code, quatre
+gabarits de Supabase) ; prompts des aides écrits pour l'école française,
+la correction comprise ; formules de renvoi, élisions et 113 pluriels écrits
+à la main ; césure du livre par les motifs français ; 36 « Europe/Paris »
+écrits en dur, malgré le fuseau que porte déjà la classe ; mots de passe de
+classe tirés de 130 mots français ; Stripe réglé en français ; dictée
+réglée en français ; parcours Playwright repérant les écrans par leurs
+libellés français.
+
+### F16.1 — Trois langues : l'adulte, le livre, la classe
+
+**Décidé par le porteur le 28 novembre 2026 :** trois langues distinctes,
+parce qu'un enseignant d'allemand en France écrit un livre en allemand avec
+des élèves qui lisent leurs écrans en français.
+
+- **Langues de l'outil :** français, anglais (britannique), allemand,
+  espagnol et italien. Elles font les écrans, les courriels, l'aide et les
+  pages publiques.
+- **Langue de l'adulte :** celle de l'adresse où il s'inscrit
+  (`iletaituneclasse.com` pour le français, `onceuponaclassroom.com` et ses
+  préfixes pour les autres, F16.2), modifiable dans « Mon compte ». Elle
+  fait ses écrans et ses courriels. Les comptes existants sont en français.
+- **Langue du livre :** choisie dans « Nouveau projet », proposée dans la
+  langue de l'adulte, modifiable dans les réglages du projet. La changer ne
+  retraduit rien de ce qui est écrit : elle vaut pour ce qui vient ensuite.
+  Elle commande les formules de renvoi, les textes que l'application pose
+  dans le livre (pages de présentation, « Fin », héros par défaut, feuille
+  d'aventure par défaut), la césure, la typographie, la langue des aides de
+  l'IA, la dictée dans le projet et le rayon de la bibliothèque (F16.8).
+- **Langue de la classe :** réglée sur la classe, proposée dans la langue
+  de l'adulte. Elle fait les écrans des élèves, l'affiche de la classe, les
+  étiquettes et les mots de passe proposés (F16.6).
+
+**Langues du livre, en deux rangs** (décidé le même jour, sur sa question
+du coût d'autres langues) :
+
+- **Complètes :** les cinq langues de l'outil, l'anglais en deux langues du
+  livre, « English (UK) » et « English (US) », parce que la césure et la
+  correction diffèrent. L'espagnol reste une seule langue : l'IA garde la
+  variante de celui qui écrit (« computadora » n'est jamais corrigé en
+  « ordenador »).
+- **Huit autres langues d'écriture latine :** portugais, néerlandais,
+  polonais, catalan, breton, occitan, basque et corse. Les textes que
+  l'application pose dans le livre et les formules de renvoi sont écrits par
+  Claude et modifiables par l'adulte ; la césure vaut là où ses motifs
+  existent (pas en breton ni en corse, qui s'impriment sans césure) ; les
+  aides de l'IA marchent sans règles de correction propres à la langue,
+  sous réserve de l'essai de F16.5 ; la dictée, si ElevenLabs reconnaît la
+  langue. Leurs écrans restent dans une langue de l'outil.
+- Écartées : les écritures non latines (cyrillique, grec, arabe, chinois…),
+  qui demanderaient d'autres polices et une autre composition.
+
+**Pris par défaut :** une classe dont la langue diffère de celle du livre
+garde ses écrans dans sa langue ; seuls le texte et les renvois sont dans
+celle du livre.
+
+### F16.2 — Adresses, noms et sélection de la langue
+
+**Décidé par le porteur le 28 novembre 2026,** après un tableau pour et
+contre, contre ma première recommandation d'un domaine par langue (nom
+répété dans le logo, les vidéos, les PDF et la marque ; force du référencement
+concentrée sur un domaine ; coût) :
+
+- **Deux domaines :** `iletaituneclasse.com` pour le français ;
+  `onceuponaclassroom.com` pour les autres langues, l'anglais à la racine,
+  puis `/de`, `/es` et `/it`. `iletaituneclasse.fr` renvoie toujours vers le
+  `.com` français. Aucun autre domaine n'est acheté (les adresses allemandes,
+  espagnoles et italiennes libres au whois du 28 novembre sont laissées).
+- **Un nom pour toutes les autres langues :** « Once Upon a Classroom »,
+  avec l'assemblage anglais du logo (`identite/logo/README.md`) ; Playwrite
+  FR Trad reste la cursive de l'identité dans toutes les langues (F16.4).
+- **Mots des adresses traduits** pour les pages publiques et pour l'adresse
+  d'entrée des élèves imprimée sur l'affiche (par exemple `/classe`,
+  `/class`, `/klasse`, `/clase`, `/classe`). Une fois connecté, une page
+  garde une seule adresse, sur le domaine où l'on s'est connecté, et
+  s'affiche dans la langue du compte.
+- **`hreflang`** entre les deux domaines, chaque page publique désignant ses
+  quatre sœurs ; `x-default` vers la page anglaise.
+
+**Pris par défaut :** aucun renvoi automatique d'après la langue du
+navigateur (Google le déconseille et un enseignant d'anglais en France doit
+pouvoir lire le site anglais) ; un choix de langue au pied des pages
+publiques ; la langue d'un visiteur non connecté est celle de l'adresse.
+
+### F16.3 — Traduction
+
+**Décidé par le porteur le 28 novembre 2026 :**
+
+- **Claude traduit tout,** sans relecture humaine exigée avant l'ouverture.
+- **Glossaire en fichier de code,** commun aux traductions, aux prompts de
+  l'IA et aux tests, tiré de [CONTEXT.md](../CONTEXT.md) : chaque terme du
+  métier a son mot dans chaque langue (étoile : *star*, *Stern*, *estrella*,
+  *stella* ; renvoi, phrase de choix, suite, feuille d'aventure, scène,
+  chapitre, partie…), et un test refuse un écran qui emploie un autre mot.
+- **Une relecture indépendante par langue,** par un second agent qui joue un
+  enseignant de primaire de ce pays et lit les écrans rendus, pas les
+  fichiers de textes.
+- **Tutoiement fixé par langue** dans le glossaire : l'élève est tutoyé
+  partout (*du*, *tú*, *tu*) ; l'adulte vouvoyé en allemand (*Sie*), tutoyé en
+  espagnol et en italien, comme dans les outils scolaires de ces pays ;
+  l'espagnol sans *vosotros*.
+- **Variantes des écrans** (décidé le même jour, Q10) : anglais britannique
+  (la ressource sur les programmes suit le National Curriculum, la tradition
+  du livre-jeu est britannique) ; espagnol d'Espagne sans régionalismes ;
+  allemand d'Allemagne.
+
+**Pris par défaut, sans objection du porteur :** la bibliothèque `next-intl`,
+le français restant la langue source ; les longs textes (guide, aide, textes
+juridiques, ressources) en un fichier par langue ; dates, nombres et
+pluriels par `Intl`, qui remplace les 113 pluriels écrits à la main ; les
+68 messages de la base deviennent des codes que l'application traduit.
+
+### F16.4 — Le livre dans chaque langue
+
+**Décidé par le porteur le 28 novembre 2026,** avec les défauts pris sans
+objection :
+
+- **Formules de renvoi propres à chaque langue,** avec leur grammaire :
+  « Turn to 12. », « Lies weiter bei 12. », « Ve al 12. », « Vai al 12. »,
+  et l'ajout d'une destination à une phrase finie (« or turn to », « oder
+  bei », « o al », « o al ») comme « ou au » en français (F05-AC66).
+  L'italien élide devant un nombre qui commence par une voyelle (« all'8 »,
+  « all'11 », « all'80 »). Le réglage « tu ou vous » du récit vaut dans
+  chaque langue qui le distingue (*du*/*Sie*, *tú*/*usted*, *tu*/*Lei*) ;
+  l'anglais n'en a pas.
+- **Typographie de chaque langue :** les espaces insécables françaises ne
+  s'appliquent qu'au français ; ¿ et ¡ en espagnol ; guillemets de chaque
+  langue proposés par l'application là où elle en pose (« … » en français,
+  „…“ en allemand, «…» en espagnol et en italien, ‘…’ en anglais britannique,
+  “…” en anglais américain) ; ce que l'auteur tape est gardé.
+- **Césure** par les motifs de la langue du livre (paquet `hyphen`).
+- **Textes que l'application pose dans le livre** traduits (pages de
+  présentation, « Fin », « Le héros », la feuille d'aventure par défaut, les
+  dés et les signes) ; l'adulte les modifie comme aujourd'hui.
+- **Cursive :** Playwrite FR Trad reste celle de l'identité (logo, titres du
+  site) dans toutes les langues. Les documents des élèves (fiches, étiquettes,
+  affiche) prennent la cursive scolaire du pays de la classe : Playwrite DE
+  Grund, Playwrite ES, Playwrite IT Trad, Playwrite GB J, Playwrite US Trad ;
+  à défaut, FR Trad.
+- **Papier** (Q10) : A4 ou Letter selon le pays, proposé d'après le
+  navigateur et modifiable dans « Mon compte », pour tout ce qu'on imprime
+  chez soi (fiches de rédaction, affiche, étiquettes, fiche de l'histoire,
+  ressources). Le livre garde son propre format (A5, F11).
+
+### F16.5 — Les aides de l'IA dans chaque langue
+
+**Décidé par le porteur le 28 novembre 2026 :**
+
+- **Prompts réécrits par langue :** le cadre commun (aujourd'hui « en
+  France », typographie française) et le prompt de correction, qui a ses
+  règles propres à chaque langue complète (accords, homophones, majuscules
+  des noms en allemand, accents de l'espagnol et de l'italien). Les
+  validations écrites pour le français (formule « rends-toi au », séparateur
+  « Décris : ») suivent la langue du livre. Les réponses simulées existent
+  dans chaque langue.
+- **Langue des réponses :** celle du livre dans un projet ; les prompts
+  d'image montrés et copiables, dans la langue de l'adulte.
+- **Jugement de la qualité** par Claude, sur des textes d'élèves fictifs de
+  chaque langue (méthode du lot 9 de l'étape 8), avec une analyse courte
+  pour le porteur, pas une page à lire.
+- **Huit autres langues** (extension E2, retenue) : un court essai par langue
+  (écrire une scène, la corriger) ; là où le résultat est mauvais, les aides
+  sont masquées pour cette langue, le reste de l'outil restant ouvert.
+- **Budget :** 10 € pour tous ces essais ; le prévenir avant la moitié.
+
+**Pris par défaut :** la recherche dans la bibliothèque d'images, qui lit
+aujourd'hui des mots-clés français et anglais, reçoit ceux des trois autres
+langues (une migration), écrits par l'IA qui écrit déjà les mots-clés d'une
+nouvelle image.
+
+### F16.6 — La classe et les élèves
+
+**Décidé par le porteur le 28 novembre 2026 :** le fuseau de la classe se
+propose avec sa langue, d'après le navigateur de l'adulte, et se modifie.
+Pris par défaut, sans objection :
+
+- **Fuseaux :** l'heure de la classe sert aux horaires, à la fermeture de la
+  nuit et aux dates montrées aux élèves ; l'heure du compte sert aux quotas
+  du jour et du mois et aux dates de l'adulte. Plus aucun « Europe/Paris »
+  écrit en dur.
+- **Année scolaire :** proposée d'après le fuseau, de septembre à août dans
+  l'hémisphère nord, sur une année civile dans l'hémisphère sud (« 2027 ») ;
+  elle se termine toujours par le geste « Terminer l'année ».
+- **Mots de passe de classe :** une liste de mots simples par langue de
+  classe, sans lettre accentuée ni ß, que l'élève tape sans peine ; un mot de
+  passe se vérifie contre la liste de sa classe.
+- **Prénoms collés :** une liste collée accepte deux colonnes d'un tableur
+  (prénom, nom), pour les prénoms et noms composés espagnols ; sans
+  tabulation, le premier mot reste le prénom.
+- **Dictée :** dans la langue du livre dans un projet, dans celle de l'adulte
+  ailleurs ; ses mots courants existent par langue.
+
+### F16.7 — Paiement et taxes
+
+**Décidé par le porteur le 28 novembre 2026 :**
+
+- **Stripe, en euros partout,** prix inchangés (5 € les 100 ✦) ; la page de
+  paiement dans la langue de l'adulte ; le texte de renonciation au
+  droit de rétractation traduit.
+- **Ventes hors de l'Union par un marchand officiel,** qui collecte et
+  reverse la TVA à la place de la micro-entreprise : le Royaume-Uni, le
+  Mexique, le Chili, la Colombie ou l'Australie taxent dès la première
+  vente, et les seuils des États américains ne se suivent pas à la main.
+  Premier choix : Stripe Managed Payments (produits numériques, 3,5 % de plus
+  par vente) ; à défaut, Paddle ; à défaut, les étoiles vendues dans
+  l'Union seulement. Dans l'Union, les ventes restent sous les règles
+  françaises tant qu'elles ne dépassent pas 10 000 € par an hors de France.
+- **Non vérifié :** qu'un compte Stripe français peut ouvrir Managed
+  Payments ; c'est la première vérification du lot du paiement.
+
+### F16.8 — Contenus publics, référencement et bibliothèque
+
+**Décidé par le porteur le 28 novembre 2026 (Q9, extensions X1 à X3) :**
+tout le contenu public existe dans les quatre langues à l'ouverture.
+
+- **Pages :** accueil, « Aide », le guide en quinze questions (adapté à
+  chaque pays, la première personne du porteur gardée), la page de l'auteur
+  seul, les textes juridiques.
+- **Page pour les professeurs de langue,** dans chaque langue du site
+  (« Écrire un livre-jeu en anglais avec sa classe » en français, son
+  équivalent ailleurs), retenue à la deuxième série.
+- **Ressources :** les 22 documents dans chaque langue ; « Le livre-jeu et
+  les programmes » refait par pays (National Curriculum en Angleterre,
+  plans des Länder et accords de la KMK, LOMLOE, *Indicazioni nazionali*), et
+  une version pour les États-Unis (Common Core, écriture narrative,
+  extension X1).
+- **Vidéos :** la visite, la vidéo des aides de l'IA et les douze tutos dans
+  chaque langue, soit 56 vidéos, voix ElevenLabs de son forfait ; il peut
+  prêter sa propre voix à l'anglais. Chaque vidéo a ses sous-titres, tirés
+  de son script, en français aussi (extension X2). La vidéo de visite
+  française ne change pas.
+- **Livres d'exemple :** les trois livres traduits, leurs couvertures
+  refaites (douze images, quelques dizaines de centimes).
+- **Bibliothèque :** un rayon par langue du livre ; un filtre « Autres
+  langues » montre les livres des autres rayons (extension X3), pour le
+  professeur de français à l'étranger.
+- **Référencement :** `llms.txt`, plan du site et données structurées par
+  langue (`inLanguage`) ; les mots « gamebook », « Spielbuch »,
+  « librojuego », « librogame », jamais « Choose Your Own Adventure » ni
+  « Elige tu propia aventura », qui sont des marques ; une propriété Search
+  Console pour `onceuponaclassroom.com`, dont il pose l'enregistrement DNS
+  chez OVH, dicté par Claude. Robots des IA ouverts sur les pages publiques,
+  comme en français.
+
+### F16.9 — Textes juridiques, présentation et support
+
+**Décidé par le porteur le 28 novembre 2026,** qui demande de rester mesuré
+(seul un prénom d'élève, anonyme, est gardé ; Stripe fait le reste) :
+
+- **Textes juridiques traduits,** sous le droit français, sans version par
+  pays ; les mentions légales traduites tiennent lieu d'*Impressum*
+  allemand. Pris par défaut : chaque traduction dit que la version française
+  fait foi.
+- **Présentation (Q11) :** le site dit franchement ce qu'il est, un outil
+  fait par un enseignant du primaire en France avec sa classe.
+- **Support (Q11) :** `contact@onceuponaclassroom.com`, qui suit vers sa
+  boîte OVH ; il répond dans la langue de l'expéditeur avec une traduction ;
+  aucun délai promis.
+- **Courriels :** les gabarits de Supabase choisissent leur texte par la
+  langue du compte (gardée dans ses métadonnées dès l'inscription), ceux du
+  site aussi ; ceux d'un compte d'une autre langue partent d'un domaine
+  d'envoi de `onceuponaclassroom.com`, réglé chez Amazon SES et OVH par le
+  porteur sous dictée.
+
+### F16.10 — Tests
+
+**Décidé par le porteur le 28 novembre 2026 (Q12) :**
+
+- Les 478 parcours actuels restent en français.
+- À chaque lot, deux tests s'ajoutent à la vérification courante : chaque
+  texte existe dans les cinq langues ; une page rendue dans une autre langue
+  ne contient plus de français.
+- Cinq parcours courts par langue, vingt en tout (inscription ; classe et
+  accès d'un élève ; écriture d'une scène ; PDF du livre ; achat d'étoiles en
+  mode d'essai), écrits au plan et lancés seulement sur sa demande, avant
+  l'ouverture. Sa règle tient : aucun parcours sans sa demande.
+
+**Critères d'acceptation.** Les exemples prennent Mrs Hughes, enseignante à
+Leeds, Frau Becker à Munich, M. Martin, professeur d'allemand à Lyon, et
+la maestra Rossi à Bologne.
+
+*Langues et adresses*
+
+- **F16-AC01 — Langue à l'inscription :** étant donné Mrs Hughes sur
+  `onceuponaclassroom.com`, lorsqu'elle crée son compte, alors ses écrans et
+  son courriel de confirmation sont en anglais ; étant donné Frau Becker sur
+  `onceuponaclassroom.com/de`, alors les siens sont en allemand.
+- **F16-AC02 — Changer de langue :** étant donné le compte de Frau Becker,
+  lorsqu'elle choisit l'italien dans « Mon compte », alors ses écrans et ses
+  courriels suivants sont en italien, et ses projets ne changent pas.
+- **F16-AC03 — Comptes existants :** étant donné un compte créé avant
+  l'ouverture des langues, alors il est en français.
+- **F16-AC04 — Adresses traduites :** étant donné l'affiche de la classe de
+  Frau Becker, alors l'adresse imprimée pour les élèves est en allemand
+  (`/klasse`) et mène à l'entrée des élèves.
+- **F16-AC05 — `hreflang` :** étant donné la page d'accueil anglaise, alors
+  elle désigne ses sœurs française, allemande, espagnole et italienne, et
+  chacune la désigne en retour ; `x-default` mène à la page anglaise.
+- **F16-AC06 — Aucun renvoi d'office :** étant donné un navigateur réglé en
+  allemand, lorsqu'il ouvre `onceuponaclassroom.com`, alors il lit la page
+  anglaise, avec le choix de la langue au pied.
+- **F16-AC07 — Une adresse après connexion :** étant donné Frau Becker
+  connectée, alors « Mes projets » a la même adresse que pour Mrs Hughes et
+  s'affiche en allemand.
+
+*Le livre*
+
+- **F16-AC08 — Langue du livre :** étant donné M. Martin, dont le compte est
+  en français, lorsqu'il crée un projet et choisit l'allemand, alors ses
+  écrans restent en français, et la phrase de choix automatique de
+  « Öffne die Tür » se compose en allemand avec son renvoi.
+- **F16-AC09 — Changer la langue du livre :** étant donné un projet en
+  anglais avec dix scènes écrites, lorsque l'adulte le passe en espagnol,
+  alors les dix textes ne changent pas, et un nouveau choix se compose en
+  espagnol.
+- **F16-AC10 — Élision italienne :** étant donné un livre en italien dont un
+  choix mène au passage 11, alors la phrase se termine par « all'11 » ; vers
+  le passage 12, par « al 12 ».
+- **F16-AC11 — Destination ajoutée :** étant donné « Turn to 12. » en anglais,
+  lorsque l'adulte ajoute une destination, alors la phrase devient « Turn to
+  12 or turn to 31. » (forme arrêtée à la construction), comme F05-AC66.
+- **F16-AC12 — Typographie :** étant donné un livre en allemand, alors le
+  PDF ne pose aucune espace insécable avant « ? » ni « ! » ; en français, il
+  les pose comme aujourd'hui.
+- **F16-AC13 — Césure :** étant donné un livre en allemand, alors le PDF
+  coupe « Abenteuergeschichte » selon les motifs allemands ; en breton, il ne
+  coupe aucun mot.
+- **F16-AC14 — Textes du livre :** étant donné un livre en espagnol, alors la
+  dernière scène porte « Fin » et le héros par défaut s'appelle dans la
+  langue du livre ; l'adulte peut les modifier.
+- **F16-AC15 — Huit autres langues :** étant donné un livre en catalan,
+  alors ses formules de renvoi et ses pages de présentation sont en catalan,
+  et les écrans de l'adulte restent dans sa langue.
+- **F16-AC16 — Cursive des élèves :** étant donné la classe de Frau Becker,
+  alors les étiquettes des élèves sont en Playwrite DE Grund, et le logo du
+  site reste en Playwrite FR Trad.
+- **F16-AC17 — Papier :** étant donné un compte réglé en Letter, lorsque
+  l'adulte imprime les fiches de rédaction, alors elles sont au format
+  Letter ; le PDF du livre garde le sien.
+
+*L'IA*
+
+- **F16-AC18 — Réponse dans la langue du livre :** étant donné le projet en
+  allemand de M. Martin, lorsqu'il demande « ✦ Formuler » une consigne,
+  alors la consigne et sa liste de vérification sont en allemand.
+- **F16-AC19 — Correction de la variante :** étant donné un texte espagnol
+  contenant « computadora », lorsque l'adulte demande la correction, alors
+  le mot n'est pas changé.
+- **F16-AC20 — Anglais de chaque côté :** étant donné un livre « English
+  (US) » contenant « color », alors la correction ne le change pas ; en
+  « English (UK) », « colour » non plus.
+- **F16-AC21 — Aides masquées :** étant donné une langue du second rang
+  dont l'essai a été jugé mauvais, alors les boutons ✦ n'apparaissent pas
+  dans un projet de cette langue, et le reste de l'outil fonctionne.
+- **F16-AC22 — Sans « en France » :** étant donné un projet en italien,
+  alors aucun prompt envoyé ne parle de la France ni de typographie
+  française.
+
+*La classe*
+
+- **F16-AC23 — Langue de la classe :** étant donné la classe de M. Martin
+  réglée en français pour un livre en allemand, alors les élèves lisent
+  leurs écrans en français et écrivent leurs scènes en allemand.
+- **F16-AC24 — Fuseau proposé :** étant donné Mrs Hughes, dont le navigateur
+  est à l'heure de Londres, lorsqu'elle crée une classe, alors le fuseau
+  proposé est `Europe/London`, et ses horaires d'accès s'appliquent à
+  l'heure de Londres.
+- **F16-AC25 — Année de l'hémisphère sud :** étant donné une classe au
+  fuseau `America/Santiago` créée en février 2027, alors l'année proposée
+  est « 2027 ».
+- **F16-AC26 — Mots de passe :** étant donné la classe de la maestra Rossi,
+  alors le mot de passe proposé est fait de mots italiens, sans lettre
+  accentuée.
+- **F16-AC27 — Deux colonnes collées :** étant donné « María José⇥García
+  López » collé à l'inscription, alors le prénom est « María José » et le
+  nom « García López ».
+- **F16-AC28 — Quota du jour :** étant donné un compte à l'heure de Mexico,
+  alors son quota du jour repart à minuit, heure de Mexico.
+
+*Paiement, courriels, contenus*
+
+- **F16-AC29 — Paiement :** étant donné Frau Becker, lorsqu'elle achète des
+  étoiles, alors la page de paiement est en allemand, le prix en euros, et le
+  texte de renonciation en allemand.
+- **F16-AC30 — Hors de l'Union :** étant donné Mrs Hughes au Royaume-Uni,
+  lorsqu'elle achète des étoiles, alors la vente passe par le marchand
+  officiel retenu, qui facture la TVA britannique (ou, si aucun n'est
+  ouvert, l'achat lui est indiqué comme non disponible dans son pays).
+- **F16-AC31 — Courriels :** étant donné un compte en espagnol, lorsqu'il
+  demande un nouveau mot de passe, alors le courriel est en espagnol et part
+  du domaine d'envoi de `onceuponaclassroom.com`.
+- **F16-AC32 — Messages de la base :** étant donné un élève italien dont la
+  classe est fermée, alors le refus s'affiche en italien.
+- **F16-AC33 — Ressources :** étant donné la page des ressources en anglais,
+  alors chaque document se télécharge en anglais, et « Le livre-jeu et les
+  programmes » existe pour l'Angleterre et pour les États-Unis.
+- **F16-AC34 — Vidéos sous-titrées :** étant donné un tuto de l'« Aide » en
+  allemand ou en français, alors il a sa voix et ses sous-titres dans cette
+  langue.
+- **F16-AC35 — Bibliothèque :** étant donné un livre publié en français et
+  le rayon anglais, alors le livre n'y paraît pas ; avec « Autres langues »,
+  il y paraît, sa langue indiquée.
+- **F16-AC36 — Glossaire :** étant donné l'écran des étoiles en allemand,
+  alors il dit « Sterne », et un test refuse « Punkte » ou « Credits ».
+
+*Tests*
+
+- **F16-AC37 — Textes complets :** étant donné un texte ajouté en français
+  sans ses quatre traductions, alors la vérification courante échoue.
+- **F16-AC38 — Aucun français oublié :** étant donné une page rendue en
+  espagnol, alors elle ne contient aucun mot de la liste des mots français
+  repères.
+
+**Questions ouvertes :** l'ouverture de Stripe Managed Payments à un compte
+français (à vérifier au début du lot du paiement) ; la marque « Once Upon a
+Classroom », sans enregistrement trouvé le 28 novembre 2026 par une recherche
+rapide (« Once Upon a Time Academy », crèche, et « Tales from the
+Classroom » en sont les plus proches), à vérifier dans les bases USPTO,
+EUIPO et WIPO avant l'ouverture ; la dictée d'ElevenLabs pour les huit
+langues du second rang ; les signes de Playwrite FR Trad pour les titres
+allemands, espagnols et italiens (ß, ñ, ü, accents), sinon la cursive du
+pays pour ces titres ; l'acceptation du site par la *Carta del docente*
+italienne, hypothèse de l'étude de marché.
+
+**Hors de cette livraison :** les écrans en portugais, en néerlandais ou
+dans les autres langues du second rang ; le Brésil ; d'autres monnaies que
+l'euro ; les écritures non latines ; des écrans en anglais américain ou en
+espagnol d'Amérique ; des textes juridiques par pays ; une relecture
+humaine des traductions ; un support par discussion.
 
 ## Suite de l'entretien et couverture restante
 

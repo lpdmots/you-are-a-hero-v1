@@ -1,6 +1,6 @@
 # V1 — Brief produit et technique
 
-Mis à jour le 27 novembre 2026 · Nom : **Il était une classe**, décidé le 9 octobre 2026.
+Mis à jour le 28 novembre 2026 · Nom : **Il était une classe**, décidé le 9 octobre 2026.
 
 **Synthèse produit et technique pour reprendre le projet.** Elle dit l'essentiel
 et renvoie aux documents qui font foi : les
@@ -56,11 +56,12 @@ est dans la [stack](#5-stack-de-travail) ci-dessous.
 ## 2. Publics et fonctionnement envisagé
 
 Première cible recommandée : **enseignants francophones d’élémentaire**.
-La France et des pays anglophones sont envisagés par le porteur ; la version
-anglaise vient en dernier, quand le français est stabilisé par l'usage. Le cas de classe retenu pour concevoir les parcours est décrit dans
+Le 28 novembre 2026, le porteur décide d'ouvrir l'anglais, l'allemand,
+l'espagnol et l'italien ensemble, sur `onceuponaclassroom.com`, avec trois
+langues distinctes, celle de l'adulte, celle du livre et celle de la classe
+([F16](docs/specifications.md#f16--langues), entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble »)). Le cas de classe retenu pour concevoir les parcours est décrit dans
 les [spécifications](docs/specifications.md#f064--classe-de-référence-et-postes-partagés).
-Il ne constitue pas une limite d'effectif ou de niveau. Prévoir l’anglais sans
-imposer un lancement bilingue immédiat.
+Il ne constitue pas une limite d'effectif ou de niveau.
 
 **Nom du produit : « Il était une classe »**, décidé par le porteur le
 9 octobre 2026. Il remplace « You Are a Hero », nom provisoire écarté parce
@@ -68,8 +69,8 @@ qu'il est en anglais et enferme dans le livre-jeu ; ce nom reste celui des
 dossiers, des dépôts et du projet Vercel, et la maquette l'affiche encore ;
 l'application affiche le nouveau nom depuis le 9 octobre 2026. Le nom assume la classe, que le porteur tient pour la
 particularité du produit ; le mode personnel reste proposé, en second. Le nom
-anglais retenu le 20 octobre 2026 est « Once Upon a Classroom », pour la
-version anglaise à venir ; les adresses, la marque et les pages publiques sont
+anglais retenu le 20 octobre 2026 est « Once Upon a Classroom », celui de
+toutes les autres langues depuis le 28 novembre 2026 ([F16](docs/specifications.md#f16--langues)) ; les adresses, la marque et les pages publiques sont
 réglées en [F14](docs/specifications.md#f14--ouverture-offre-et-exploitation).
 
 Deux axes indépendants, dans le même outil :
@@ -127,6 +128,7 @@ sans seconde liste d'étapes à convertir ou à synchroniser, selon
 | F13 | Proposer une assistance IA facultative et contextualisée, côté adulte, payée en étoiles au coût réel : préparation, consignes et liste de vérification, choix, correction, écriture d'une scène vide, bloc de scènes dans « Chemins ». |
 | F14 | Ouvrir l'inscription à d'autres enseignants : étoiles pour l'IA, paiement par Stripe, conservation et suppression, sauvegarde nocturne, pages publiques, « Ressources » et tutos ; décidé le 20 octobre 2026, ouvert le 22, offre révisée le 8 novembre 2026 (livre gratuit). |
 | F15 | Bibliothèque publique : un livre terminé, proposé par l'adulte après les autorisations des familles, relu par l'éditeur avec l'aide de l'IA, lisible par tous, avec des cœurs ; gratuite ; décidé le 25 octobre 2026. |
+| F16 | Langues : anglais, allemand, espagnol et italien ouverts ensemble sur `onceuponaclassroom.com` ; langue de l'adulte, du livre (treize langues d'écriture latine) et de la classe ; tout le contenu public traduit ; décidé le 28 novembre 2026. |
 
 Cette liste guide la spécification ; elle ne fixe pas la priorité ni tous les détails.
 Les règles en cours de précision pour la préparation, les fiches de rédaction,
@@ -247,7 +249,7 @@ Les questions ouvertes sont tenues à un seul endroit, le
 [spécifications](docs/specifications.md). Les grandes suites, sans décision :
 le premier vrai livre de classe en janvier 2027 et ses retours d'usage, en
 retouches ; le premier envoi à l'imprimeur (V6) ; faire connaître le site ;
-la version anglaise, « Once Upon a Classroom », en dernier ; les idées pour le
+les autres langues ([F16](docs/specifications.md#f16--langues), décidées le 28 novembre 2026) ; les idées pour le
 cycle 2. Chaque chantier se construit sur instruction du porteur, après un
 entretien court quand une règle change.
 

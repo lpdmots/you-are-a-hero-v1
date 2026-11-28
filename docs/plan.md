@@ -4412,9 +4412,9 @@ V6, le premier envoi à l'imprimeur.
 7. **Faire connaître le site :** effort commercial, pas de développement ;
    décidé par le porteur, une fois l'outil complet avec ses aides.
 8. **Version anglaise :** en dernier, quand le français est stabilisé par
-   l'usage ; chaque changement fait ensuite coûtera deux fois (textes,
-   prompts, correction propre au français, typographie du livre, textes
-   juridiques, vidéo).
+   l'usage. *(Révisé le 28 novembre 2026 : l'anglais, l'allemand,
+   l'espagnol et l'italien s'ouvrent ensemble, sans attendre,
+   [plus bas](#langues-f16-28-novembre-2026).)*
 
 Ajouté hors de cet ordre, souhaité par le porteur dans un futur proche :
 
@@ -6229,6 +6229,120 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   `npm run test:parcours` depuis `app/`. Une série interrompue laisse ses
   comptes d'essai : `npm run base:purger-essais`.
 
+### Langues (F16, 28 novembre 2026)
+
+- **Décidé par le porteur le 28 novembre 2026 :** ouvrir l'anglais,
+  l'allemand, l'espagnol et l'italien en une fois, sur
+  `onceuponaclassroom.com` ; règles dans
+  [F16](specifications.md#f16--langues), qui fait foi, critères F16-AC01 à
+  AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
+  « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
+  **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
+  aucun lot n'est autorisé.**
+- **Construction, quand il l'autorisera :** en local, un commit par lot, rien
+  poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
+  chez un fournisseur (Stripe Managed Payments, Paddle, SES, Search Console,
+  Vercel) sans sa demande ; les réglages chez un fournisseur lui sont dictés.
+  Au début de chaque lot : ce qu'il construit, le contenu de sa migration, ce
+  qui paraît perfectible. Un changement de règle se dit avant de coder. Aucun
+  parcours Playwright sans sa demande ; à chaque lot, `npm run verifier`, les
+  tests unitaires et contre la base, et les deux tests de F16.10. Les
+  parcours français existants restent la référence : un lot qui les casse
+  n'est pas fini.
+- **Ordre :** le socle d'abord, parce que tout le reste s'y range ; puis
+  chaque domaine une fois et complet ; les contenus publics, qui capturent
+  les écrans traduits, après eux.
+
+1. **Socle des langues.** `next-intl`, le français pour langue source, la
+   langue de l'adulte (gardée avec le compte et dans ses métadonnées
+   d'authentification, F16-AC01 à AC03), les deux domaines et les préfixes
+   `/de`, `/es`, `/it` dans `proxy.ts`, les mots des adresses publiques
+   traduits, `hreflang` et le choix de la langue au pied (F16-AC04 à AC07) ;
+   le glossaire en fichier de code (F16.3, F16-AC36) ; les dates, nombres et
+   pluriels par `Intl` ; les messages de la base en codes (F16-AC32) ; les
+   deux tests de F16.10 (F16-AC37, AC38). Migration `langues` (langue du
+   compte, codes des messages). *Preuve :* l'application française inchangée
+   (vérification et tests verts) ; une page de test rendue en anglais sans
+   aucun mot français repère.
+2. **Écrans de l'adulte traduits.** Les quelque 170 fichiers d'écran, les
+   messages d'erreur et les libellés d'accessibilité, dans les quatre langues,
+   avec le tutoiement du glossaire et les variantes des écrans (F16.3) ;
+   « Mon compte » : langue et format du papier (F16-AC02, AC17). Sans
+   migration. *Dépend de 1. Preuve :* le test des textes complets passe ; la
+   relecture indépendante par langue (un agent qui joue un enseignant du
+   pays) lit les écrans rendus et ses points sont corrigés.
+3. **La classe et les élèves.** Langue et fuseau de la classe proposés
+   d'après le navigateur (F16-AC23, AC24), écrans des élèves, affiche,
+   étiquettes et cursive du pays (F16-AC16), mots de passe par langue
+   (F16-AC26), deux colonnes collées (F16-AC27), année scolaire de
+   l'hémisphère sud (F16-AC25), fuseaux à la place des 36 « Europe/Paris »,
+   quotas à l'heure du compte (F16-AC28). Migration
+   `langue_et_fuseau_des_classes` (langue de la classe ; quotas et fermeture
+   de la nuit par le fuseau). *Dépend de 1. Preuve :* une classe allemande
+   jouée en local, de l'affiche à la scène écrite par un élève.
+4. **Le livre dans chaque langue.** Langue du livre dans « Nouveau projet »
+   et les réglages (F16-AC08, AC09) ; formules de renvoi et leur grammaire,
+   dont l'élision italienne et la destination ajoutée (F16-AC10, AC11) ;
+   typographie, césure (F16-AC12, AC13) ; textes que l'application pose dans
+   le livre, défauts de la base (« Fin », « Le héros ») et feuille d'aventure
+   par langue (F16-AC14) ; les huit langues du second rang (F16-AC15). Migration
+   `langue_du_livre` (langue du projet ; défauts de la base rendus par
+   l'application). *Dépend de 1. Preuve :* un PDF définitif par langue
+   complète et un en catalan, relus à l'écran.
+5. **Les aides de l'IA dans chaque langue.** Cadre commun et prompt de
+   correction réécrits par langue, validations par la langue du livre,
+   réponses simulées (F16-AC18 à AC20, AC22) ; dictée dans la langue du livre
+   ou de l'adulte ; mots-clés de la bibliothèque d'images dans les trois autres
+   langues ; essais sur des textes d'élèves fictifs de chaque langue et
+   court essai des huit autres langues, aides masquées là où il est mauvais
+   (F16-AC21). Migration `mots_cles_des_images` (trois colonnes). Budget : 10 €
+   pour le lot, le prévenir avant la moitié. *Dépend de 4. Preuve :* son
+   analyse courte, langue par langue.
+6. **Courriels et comptes.** Les quatre gabarits de Supabase avec leurs
+   conditions sur la langue du compte, les sept courriels du site, le domaine
+   d'envoi de `onceuponaclassroom.com` chez SES (DKIM, DMARC), les adresses de
+   retour de Supabase et le domaine autorisé de la connexion par Google ; tout
+   réglage chez un fournisseur dicté au porteur (F16-AC31). Sans migration.
+   *Dépend de 1. Preuve :* chaque courriel reçu dans chaque langue en local.
+7. **Paiement.** D'abord vérifier que le compte Stripe de la micro-entreprise
+   peut ouvrir Managed Payments ; sinon, l'avis du porteur avant d'ouvrir un
+   compte Paddle ; sinon la vente dans l'Union seulement. Page de paiement
+   dans la langue de l'adulte, texte de renonciation traduit, ventes hors de
+   l'Union par le marchand officiel retenu (F16-AC29, AC30). Migration si la
+   vente garde le pays ou le marchand de chaque paiement. *Dépend de 2.
+   Preuve :* un achat en mode d'essai dans chaque langue.
+8. **Pages publiques.** Accueil, « Aide », le guide adapté par pays, la page
+   de l'auteur seul, la page pour les professeurs de langue, les textes
+   juridiques (la version française faisant foi), `llms.txt`, plan du site,
+   données structurées ; propriété Search Console de `onceuponaclassroom.com`,
+   enregistrement DNS dicté. Sans migration. *Dépend de 2. Preuve :* chaque
+   page lue dans les quatre langues ; `hreflang` vérifié sur le plan du site.
+9. **Ressources.** Les 22 documents dans chaque langue, au format A4 et
+   Letter, « Le livre-jeu et les programmes » par pays et pour les États-Unis
+   (F16-AC33). Sans migration. *Dépend de 2, 3 et 4. Preuve :* le test des
+   fichiers de `ressources.ts` passe dans les cinq langues.
+10. **Vidéos.** Captures des écrans traduits, puis la visite, la vidéo des
+    aides de l'IA et les douze tutos dans chaque langue (56 vidéos, voix
+    ElevenLabs de son forfait, sa voix s'il veut pour l'anglais), avec les
+    skills `video-du-site` et `tutos-de-l-aide` ; sous-titres de toutes, en
+    français compris (F16-AC34). Sans migration. *Dépend de 2 à 5. Preuve :*
+    il juge dans le studio, sans rendu entre deux versions.
+11. **Livres d'exemple et bibliothèque.** Les trois livres traduits, par le
+    skill `livres-d-exemple`, leurs couvertures refaites (douze images,
+    quelques dizaines de centimes) ; un rayon par langue et le filtre
+    « Autres langues » (F16-AC35). Migration `langue_des_livres_publies`.
+    *Dépend de 4 et 8. Preuve :* chaque rayon lu en local, avec ses livres.
+12. **Essai de bout en bout.** Les vingt parcours de F16.10, écrits et lancés
+    sur sa demande ; la recherche de la marque dans les bases USPTO, EUIPO et
+    WIPO ; une dernière relecture indépendante par langue ; le mode d'emploi
+    de la mise en ligne dans `app/README.md` (migrations, domaines, réglages
+    dictés). *Dépend de tous.* La mise en ligne se fait à sa demande.
+
+- **Coûts :** IA 10 € au plus pour les lots 5 et 11 ; couvertures, quelques
+  dizaines de centimes ; voix dans son forfait ElevenLabs ; 3,5 % de plus par
+  vente hors de l'Union si Managed Payments ; aucun domaine acheté.
+- **À régler avant de commencer :** son instruction pour la construction.
+
 ## Hors de la première livraison
 
 - **F01 :** conversion des modes d'un projet ; plusieurs enseignants sur un
@@ -6264,8 +6378,9 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   relecture des coquilles du livre entier, idée non décidée.
 - **F14 :** abonnement ; paiement sur bon de commande ou par mandat
   administratif ; dépôt de la marque, reporté.
-- **Hors identifiant :** anglais, dont l'adresse `onceuponaclassroom.com` est
-  seulement réservée ; logiciel natif ; hors ligne complet ; import de la V0.
+- **F16 :** écrans dans les langues du second rang ; Brésil ; autres
+  monnaies que l'euro ; écritures non latines ; textes juridiques par pays.
+- **Hors identifiant :** logiciel natif ; hors ligne complet ; import de la V0.
 
 ## Coûts
 

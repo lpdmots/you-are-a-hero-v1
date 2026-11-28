@@ -712,3 +712,26 @@ Compte d'adulte où personne ne s'est connecté depuis cinq ans, supprimé aprè
 un courriel resté sans réponse ; les lectures de ses livres partagés ne
 comptent pas comme activité.
 _Éviter_ : compte fermé, compte suspendu.
+
+**Langues de l'outil** :
+Les cinq langues dans lesquelles l'application affiche ses écrans, ses
+courriels et ses pages publiques : français, anglais, allemand, espagnol et
+italien (F16).
+_Éviter_ : version, traduction du site, localisation.
+
+**Langue de l'adulte** :
+Langue des écrans et des courriels d'un compte, prise de l'adresse où il
+s'est inscrit et modifiable dans « Mon compte ».
+_Éviter_ : langue du site, langue du navigateur.
+
+**Langue du livre** :
+Langue dans laquelle un projet s'écrit : elle commande les formules de
+renvoi, les textes que l'application pose dans le livre, la césure, la
+typographie, les aides de l'IA et le rayon de la bibliothèque. La changer ne
+retraduit rien de ce qui est écrit.
+_Éviter_ : langue du projet, langue de l'histoire.
+
+**Langue de la classe** :
+Langue des écrans des élèves, de l'affiche, des étiquettes et des mots de
+passe proposés ; elle peut différer de la langue du livre.
+_Éviter_ : langue des élèves.

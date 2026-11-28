@@ -3,6 +3,23 @@
 Point d'entrée : [brief produit et technique](BRIEF-V1.md).
 Les règles de collaboration et de rédaction sont dans [CLAUDE.md](../CLAUDE.md).
 
+Langues, 28 novembre 2026 : le porteur décide d'ouvrir l'anglais,
+l'allemand, l'espagnol et l'italien en une fois, sur
+`onceuponaclassroom.com` (le français restant à `iletaituneclasse.com`), avec
+un plan ambitieux, sans langue pilote. Entretien mené le même jour en quatre
+séries : trois langues distinctes (celle de l'adulte, celle du livre, treize
+langues d'écriture latine en deux rangs, celle de la classe), mots des
+adresses traduits et `hreflang`, traduction par Claude avec un glossaire en
+fichier de code et une relecture indépendante par langue, prompts de l'IA
+réécrits par langue (10 € d'essais), ventes hors de l'Union par un marchand
+officiel, tout le contenu public traduit à l'ouverture (56 vidéos
+sous-titrées, 22 ressources, trois livres d'exemple, un rayon de bibliothèque
+par langue), vingt parcours courts sur sa demande. Règles en
+[F16](docs/specifications.md#f16--langues) (F16-AC01 à AC38), douze lots
+proposés au [plan](docs/plan.md#langues-f16-28-novembre-2026) ; F12, F14 et
+F15 accordés. **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
+aucun lot n'est autorisé.**
+
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et
 remise au vert en local — 478 parcours passés deux séries de suite, un
@@ -921,9 +938,9 @@ avant de commencer » soient tranchées.
 
 | Document | Rôle et contenu de référence |
 | --- | --- |
-| [Brief](BRIEF-V1.md) | Synthèse du produit, modes, F01–F15, orientations techniques et périmètre. |
+| [Brief](BRIEF-V1.md) | Synthèse du produit, modes, F01–F16, orientations techniques et périmètre. |
 | [Spécifications fonctionnelles](docs/specifications.md) | Règles, permissions, parcours, critères d'acceptation ; décisions distinguées des propositions et questions ouvertes. |
-| [Vocabulaire métier](CONTEXT.md) | Définitions canoniques, notamment histoire → partie → chapitre → scène, corbeille du projet, chemins et « à regarder », classe et année terminée, inscription, retrait de la classe, accès de classe, affiche de la classe, étiquette de l'élève, attribution, prise en charge, état de la scène, copie de récupération, version précédente, répartition des scènes sans élève, renvoi et phrase de choix, fiche de rédaction, note de l'enseignant, objet de l'histoire, feuille d'aventure, compteur, action de jeu, liaison cachée, numéro imprimé, numéro de page, page de présentation, dé imprimé, page peu remplie, agencement, temps du livre, étape d'arrivée, tâche, scène à finir, doute sur l'ordre, avertissement accepté et aperçu du livre. |
+| [Vocabulaire métier](CONTEXT.md) | Définitions canoniques, notamment histoire → partie → chapitre → scène, corbeille du projet, chemins et « à regarder », langues de l'outil, de l'adulte, du livre et de la classe, classe et année terminée, inscription, retrait de la classe, accès de classe, affiche de la classe, étiquette de l'élève, attribution, prise en charge, état de la scène, copie de récupération, version précédente, répartition des scènes sans élève, renvoi et phrase de choix, fiche de rédaction, note de l'enseignant, objet de l'histoire, feuille d'aventure, compteur, action de jeu, liaison cachée, numéro imprimé, numéro de page, page de présentation, dé imprimé, page peu remplie, agencement, temps du livre, étape d'arrivée, tâche, scène à finir, doute sur l'ordre, avertissement accepté et aperçu du livre. |
 | [Logo](identite/logo/README.md) | Dragon-livre décidé le 21 octobre 2026 : idée, trois dessins selon la taille, assemblages français et anglais, couleurs, espace libre, tailles minimales, icônes du site, fichiers SVG et PNG, script qui refait les fichiers maîtres, [présentation](identite/logo/presentation.html). |
 | [Design](docs/design.md) | Carnet d'aventure illustré, système « Cahiers d'aventure » de la maquette de synthèse, images et couleurs de repérage, situations retenues, vues Scènes/Chemins, vue « Chemins » de l'application reprise le 12 octobre 2026, dispositions à éprouver et outillage de conception. |
 | [Maquette de synthèse](maquettes/synthese/index.html) | Système « Cahiers d'aventure », planche d'ambiance, parties et chapitres (carte qui ouvre le chapitre, menus à trois points, « À compléter », aide à l'ouverture, réglages, attribution des élèves, suppression et corbeille), Scènes/Chemins, barre du haut globale et page « Mes projets », « Nouveau projet » en trois questions, « Mes classes » (aide à l'ouverture, classe et ses élèves, codes, informations de la classe, horaires, fin d'année, inscription en lot, étiquettes et affiche), Suivi d'un projet (rappel des élèves sans chapitre, tampons d'état en filtres et leur légende, écran d'aide à l'ouverture, sélections par élève, vue Élèves, retour depuis la scène) et fiches de rédaction en feuille par chapitre ou par élève, un élève choisi n'imprimant que la sienne, et les scènes sans élève pouvant être réparties à l'impression, préparation et atelier projeté, connexion élève (place du code réservée, code refusé, confirmation de « Quitter la classe »), Mon travail (scènes rangées par urgence, fermé hors des horaires), écriture et reprise de l'élève (pied de la copie collé au bas de l'écran, incidents dans ce pied, scène prise ou rendue avec « Annuler », retour de l'enseignante seul à la première ouverture, à l'essai) et relecture (état de la scène choisi sur son tampon, « qui s'en occupe » et menu à trois points dans l'en-tête, un seul retour, scène suivante à valider, fiche de décision réduite à l'étape suivante, incidents au-dessus de la copie), conflit de sauvegarde (texte gardé à part dans un onglet de la page de scène, « Ne plus garder ce texte » et « Mettre ce texte dans la scène », ligne de rappel du Suivi, élève arrêté sur la scène et dans « Mon travail »), choix dans la scène et blocs protégés, objets et actions de jeu dans la copie, destination Livre en parcours guidé (relire, vérifier les chemins, mettre en page, imprimer et partager ; ligne d'étapes à marques, étapes fermées, tâches sans accordéon aux deux premières étapes, aide à l'ouverture d'une étape, bulles d'information, avertissements acceptés, aperçu avec la scène ouverte à côté, scène déclarée prête ou exclue depuis son menu, image dans l'éditeur, « Mettre en page » en deux volets — réglages de texte et de pages, ordre des passages et ordre à confirmer, pages de début et de fin ; aperçu du livre entier, pages peu remplies et passages suggérés —, PDF définitif, partage), rubriques « Phrases de choix », feuille d'aventure et règles du jeu dans la préparation, Suivi filtré sur les scènes à finir, lecture d'essai, lecteur en ligne avec feuille d'aventure et dé, et lectures de l'élève. HTML local, variantes et interactions simulées sans persistance ; propositions à examiner. |
