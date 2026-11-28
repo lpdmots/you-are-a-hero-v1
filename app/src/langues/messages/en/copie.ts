@@ -56,6 +56,7 @@ export const copie: Catalogue["copie"] = {
     annuler: "Undo",
     fermer: "Close this message",
     laScene: "The scene",
+    laSceneMin: "the scene",
     imageCollee: "The image wasn’t pasted: add an image with the “Image” button.",
     choixSupprimes: "{n, plural, one {# choice deleted. The scene it led to is still there.} other {# choices deleted. The scenes they led to are still there.}}",
     renvoisRetires: "{n, plural, one {# turn-to removed. The scene it led to is still there.} other {# turn-tos removed. The scenes they led to are still there.}}",

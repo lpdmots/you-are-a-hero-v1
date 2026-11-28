@@ -57,6 +57,7 @@ export const copie: Catalogue["copie"] = {
     annuler: "Rückgängig",
     fermer: "Diese Meldung schließen",
     laScene: "Die Szene",
+    laSceneMin: "die Szene",
     imageCollee: "Das Bild wurde nicht eingefügt: Ein Bild fügt man mit der Schaltfläche „Bild“ hinzu.",
     choixSupprimes: "{n, plural, one {# Entscheidung gelöscht. Die Szene, zu der sie führte, ist noch da.} other {# Entscheidungen gelöscht. Die Szenen, zu denen sie führten, sind noch da.}}",
     renvoisRetires: "{n, plural, one {# Verweis entfernt. Die Szene, zu der er führte, ist noch da.} other {# Verweise entfernt. Die Szenen, zu denen sie führten, sind noch da.}}",

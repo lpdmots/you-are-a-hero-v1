@@ -6369,16 +6369,18 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      leurs points corrigés, sauf ceux qui tiennent au livre ou aux lots
      suivants. Parcours Playwright non lancés, selon sa règle : la suite
      complète est recommandée avant une mise en ligne.
-   - **Précisions prises en construisant, à faire confirmer par le porteur**
-     (trois au plus par échange) :
+   - **Précisions prises en construisant, confirmées en bloc par le porteur
+     le 28 novembre 2026** (« ok pour les précisions ») — ne plus les lui
+     soumettre :
      1. *Migration `format_du_papier`*, ci-dessus.
      2. *Administration et `/essai-ia` en français :* le créateur seul les ouvre.
      3. *Restés en français, pour leurs lots :* ce qui appartient au livre
         (phrases de choix et renvois dans la copie, « Le héros » posé dans la
         base, notes de marge du PDF de travail : « À finir », « Cette scène est
-        une impasse », « VERSION DE TRAVAIL ») — les quatre relecteurs voudraient
-        ces notes, qui ne s'adressent qu'à l'adulte, dans la langue de l'écran :
-        à trancher au lot 4 ; l'adresse `/classe` et l'identifiant proposé d'une
+        une impasse », « VERSION DE TRAVAIL ») — ces notes, qui ne s'adressent
+        qu'à l'adulte, suivront la langue de l'écran, comme les quatre relecteurs
+        le voulaient (recommandation acceptée avec les précisions) : à construire
+        au lot 4 ; l'adresse `/classe` et l'identifiant proposé d'une
         classe (lot 3) ; la dictée envoyée en français (lot 5) ; ce qui part chez
         Stripe (lot 7) ; les vidéos (lot 10).
      4. *Prix au format du pays* hors du français (« €5 », « 5 € »), avancé du
@@ -6394,9 +6396,10 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
         mise en forme (B/I/U, F/K/U, N/K/S, G/C/S, raccourcis inchangés) ; les
         commandes du « / » se cherchent aussi par leur nom traduit ; les heures
         « 08:30 » hors du français.
-     7. *Fautes du français existant, gardées au caractère près* (aucune
-        corrigée, la règle étant le français identique ; à lui de dire s'il les
-        veut corrigées) : « 3 scènes ajoutés » (bloc de scènes) ; « 1 scène
+     7. *Fautes du français existant :* gardées au caractère près pendant le
+        lot, puis **corrigées le même jour à sa demande** (« corrige les fautes
+        de français, inutile de les laisser traîner »), un commit, avec leurs
+        traductions et le parcours `partager.spec.ts` accordé : « 3 scènes ajoutés » (bloc de scènes) ; « 1 scène
         proposés » ; « La partie disparaît… On ne pourra plus le restaurer » ;
         « « La forêt » (partie) est supprimée. Vous le retrouvez » ; « Ses 1
         scène sera hors du livre » ; « Les 1 éléments de la corbeille » ; « vers

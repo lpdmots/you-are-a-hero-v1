@@ -68,6 +68,8 @@ export const copie = {
     annuler: "Annuler",
     fermer: "Fermer ce message",
     laScene: "La scène",
+    /** La même, au milieu d'une phrase (« vers la scène ») */
+    laSceneMin: "la scène",
     imageCollee: "L’image n’a pas été collée : une image s’ajoute avec le bouton « Image ».",
     choixSupprimes: "{n, plural, one {# choix supprimé. La scène où il menait est toujours là.} other {# choix supprimés. Les scènes où ils menaient sont toujours là.}}",
     renvoisRetires: "{n, plural, one {# renvoi retiré. La scène où il menait est toujours là.} other {# renvois retirés. Les scènes où ils menaient sont toujours là.}}",

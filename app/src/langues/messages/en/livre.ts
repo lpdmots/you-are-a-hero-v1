@@ -339,6 +339,7 @@ export const livre: Catalogue["livre"] = {
     dedans: "This gap is inside {nom}: no section can fit in. Shrink its image, or leave it.",
     aucun: "No section further on in its part fits in this gap.",
     ouvrirLe: "Open {nom}",
+    ouvrirCePassage: "Open this section",
     serveur: "Laying out your book…",
     ouvrir: "Open {nom}",
     depuis: "From {de}, go to {vers}",

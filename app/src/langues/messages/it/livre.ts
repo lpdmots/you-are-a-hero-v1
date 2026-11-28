@@ -339,6 +339,7 @@ export const livre: Catalogue["livre"] = {
     dedans: "Questo spazio bianco è dentro il {nom}: nessun paragrafo ci può entrare. Riduci la sua immagine, oppure lascialo.",
     aucun: "Nessun paragrafo più avanti nella sua parte sta in questo spazio bianco.",
     ouvrirLe: "Apri il {nom}",
+    ouvrirCePassage: "Apri questo paragrafo",
     serveur: "Il libro viene impaginato sul server…",
     ouvrir: "Apri {nom}",
     depuis: "Dal {de}, vai al {vers}",

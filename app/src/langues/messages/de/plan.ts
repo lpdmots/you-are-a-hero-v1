@@ -201,7 +201,7 @@ export const plan: Catalogue["plan"] = {
       pourDeBonNom: "{nom} endgültig löschen",
       viderQuestion: "Papierkorb leeren?",
       pourDeBonQuestion: "„{nom}“ endgültig löschen?",
-      viderFaits: "Die {n} Elemente im Papierkorb verschwinden mit ihren Texten. Sie lassen sich danach nicht mehr wiederherstellen.",
+      viderFaits: "{n, plural, one {Das Element im Papierkorb verschwindet mit seinem Text. Es lässt sich danach nicht mehr wiederherstellen.} other {Die # Elemente im Papierkorb verschwinden mit ihren Texten. Sie lassen sich danach nicht mehr wiederherstellen.}}",
       sceneDisparait: "Die Szene verschwindet mit ihrem Text. Sie lässt sich danach nicht mehr wiederherstellen.",
       partieDisparait: "Der Teil verschwindet mit seinen Kapiteln und deren Szenen. Er lässt sich danach nicht mehr wiederherstellen.",
       chapitreDisparait: "Das Kapitel verschwindet mit seinen Szenen. Es lässt sich danach nicht mehr wiederherstellen.",
@@ -306,7 +306,7 @@ export const plan: Catalogue["plan"] = {
     chercherExemple: "Titel suchen",
     aucuneTitre: "Keine Szene dieses Kapitels hat „{demande}“ im Titel.",
     nouvelleScene: "Neue Szene",
-    exclureScenes: "{n, plural, one {Seine # Szene kommt} other {Seine # Szenen kommen}} nicht ins Buch. Sie bleiben im Projekt.",
+    exclureScenes: "{n, plural, =0 {Es hat noch keine Szene.} one {Seine Szene kommt nicht ins Buch. Sie bleibt im Projekt.} other {Seine # Szenen kommen nicht ins Buch. Sie bleiben im Projekt.}}",
     sansConsigne: "ohne Schreibauftrag",
   },
   actions: {

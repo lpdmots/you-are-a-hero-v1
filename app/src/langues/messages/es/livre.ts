@@ -339,6 +339,7 @@ export const livre: Catalogue["livre"] = {
     dedans: "Este hueco está dentro de {nom}: ninguna sección cabe en él. Reduce su imagen, o déjalo así.",
     aucun: "Ninguna sección posterior de su parte cabe en este hueco.",
     ouvrirLe: "Abrir {nom}",
+    ouvrirCePassage: "Abrir esta sección",
     serveur: "El libro se está maquetando en el servidor…",
     ouvrir: "Abrir {nom}",
     depuis: "Desde {de}, ir a {vers}",

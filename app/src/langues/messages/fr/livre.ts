@@ -382,6 +382,8 @@ export const livre = {
     dedans: "Ce blanc est dans le {nom} : aucun passage ne peut s’y glisser. Réduisez son image, ou laissez-le.",
     aucun: "Aucun passage plus loin dans sa partie ne tient dans ce blanc.",
     ouvrirLe: "Ouvrir le {nom}",
+    /** Un passage sans numéro encore */
+    ouvrirCePassage: "Ouvrir ce passage",
     serveur: "Le livre est mis en pages sur le serveur…",
     /** {nom} est le nom du passage, « n° 12 · S042 » */
     ouvrir: "Ouvrir {nom}",

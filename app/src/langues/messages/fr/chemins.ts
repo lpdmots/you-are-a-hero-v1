@@ -179,6 +179,8 @@ export const chemins = {
     /** {quoi} : « 4 scènes, 3 choix » */
     ajouterConsigne: "Ajouter {quoi} et 1 consigne",
     proposes: "{quoi} proposés",
+    /** Seulement des scènes : l'accord au féminin */
+    proposesScenes: "{quoi} proposées",
     retouchez: "Retouchez si besoin, puis ajoutez.",
     consignes: "Consignes",
     avecListe: "Avec leur liste de vérification",

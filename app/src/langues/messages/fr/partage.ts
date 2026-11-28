@@ -45,8 +45,8 @@ export const partage = {
     lienCree: "Le lien est prêt : copiez-le pour les familles.",
     couperComptes: {
       question: "Ne plus proposer le livre à vos élèves ?",
-      effet: "Ils ne le verront plus dans « Lire ». La bibliothèque non plus.",
-      effetAvecLien: "Ils ne le verront plus dans « Lire ». Le lien pour les familles ne change pas. La bibliothèque non plus.",
+      effet: "Ils ne le verront plus dans « Lire ». La bibliothèque ne change pas.",
+      effetAvecLien: "Ils ne le verront plus dans « Lire ». Le lien pour les familles et la bibliothèque ne changent pas.",
       action: "Ne plus le proposer",
       fait: "Vos élèves ne voient plus le livre.",
     },

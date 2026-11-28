@@ -154,6 +154,7 @@ export const chemins: Catalogue["chemins"] = {
     ajouter: "Aggiungi {quoi}",
     ajouterConsigne: "Aggiungi {quoi} e 1 consegna",
     proposes: "Proposta: {quoi}",
+    proposesScenes: "Proposta: {quoi}",
     retouchez: "Ritocca se serve, poi aggiungi.",
     consignes: "Consegne",
     avecListe: "Con la loro lista di controllo",

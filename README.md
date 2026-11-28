@@ -29,8 +29,9 @@ l'adulte traduits » autorisé et construit en local le même jour** (environ
 3 400 textes dans les quatre langues, un fichier par écran et par langue, le
 français identique au caractère près, « Langue et papier » dans « Mon compte »,
 migration `format_du_papier` en base locale seulement, relecture indépendante
-par langue sur captures, 7, 6,5, 7 et 7 sur 10, points corrigés ; huit
-précisions à lui faire confirmer, rien poussé) ; les autres lots attendent son
+par langue sur captures, 7, 6,5, 7 et 7 sur 10, points corrigés ; ses huit
+précisions confirmées en bloc par lui le même jour, les fautes du français
+existant corrigées à sa demande, rien poussé) ; les autres lots attendent son
 instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la

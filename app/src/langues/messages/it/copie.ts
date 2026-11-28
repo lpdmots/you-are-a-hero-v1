@@ -56,6 +56,7 @@ export const copie: Catalogue["copie"] = {
     annuler: "Annulla",
     fermer: "Chiudi questo messaggio",
     laScene: "La scena",
+    laSceneMin: "la scena",
     imageCollee: "L’immagine non è stata incollata: un’immagine si aggiunge con il pulsante «Immagine».",
     choixSupprimes: "{n, plural, one {# scelta eliminata. La scena a cui portava è ancora lì.} other {# scelte eliminate. Le scene a cui portavano sono ancora lì.}}",
     renvoisRetires: "{n, plural, one {# rimando tolto. La scena a cui portava è ancora lì.} other {# rimandi tolti. Le scene a cui portavano sono ancora lì.}}",

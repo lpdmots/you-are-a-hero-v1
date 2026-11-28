@@ -339,6 +339,7 @@ export const livre: Catalogue["livre"] = {
     dedans: "Diese Lücke liegt in {nom}: Kein Abschnitt passt hinein. Verkleinern Sie sein Bild oder lassen Sie sie.",
     aucun: "Kein späterer Abschnitt seines Teils passt in diese Lücke.",
     ouvrirLe: "{nom} öffnen",
+    ouvrirCePassage: "Diesen Abschnitt öffnen",
     serveur: "Das Buch wird auf dem Server gesetzt…",
     ouvrir: "{nom} öffnen",
     depuis: "Von {de} zu {vers} gehen",

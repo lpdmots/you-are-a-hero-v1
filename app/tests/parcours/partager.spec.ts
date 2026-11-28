@@ -68,7 +68,7 @@ test("F12-AC17, F11-AC108, F12-AC08, F12-AC10 — le rappel avant le partage pri
   // Couper : la confirmation dit ce qui change
   await classes(page).click();
   const couper = page.getByRole("group", { name: "Ne plus proposer le livre à vos élèves ?" });
-  await expect(couper).toContainText("Ils ne le verront plus dans « Lire ». La bibliothèque non plus.");
+  await expect(couper).toContainText("Ils ne le verront plus dans « Lire ». La bibliothèque ne change pas.");
   await couper.getByRole("button", { name: "Ne plus le proposer" }).click();
   await expect(MESSAGE(page)).toContainText("Vos élèves ne voient plus le livre.");
   expect((await sql<{ version: unknown }>("select version from partages where projet_id = $1", [l.projet]))[0].version).toBeNull();

@@ -367,6 +367,11 @@ export function Copie({
     const s = livre.scenes.find((x) => x.id === sceneId);
     return s ? nomScene(s) : t("messages.laScene");
   };
+  // Au milieu d'une phrase (« vers la scène ») : la scène introuvable sans majuscule
+  const nomDansLaPhrase = (sceneId: string | null): string => {
+    const s = livre.scenes.find((x) => x.id === sceneId);
+    return s ? nomScene(s) : t("messages.laSceneMin");
+  };
   const fermer = () => {
     setFiche(null);
     reprendreLeTexte();
@@ -617,7 +622,7 @@ export function Copie({
     setFiche(null);
     reprendreLeTexte();
     setBandeau({
-      texte: numero ? t("messages.lienCreeNumero", { nom: nomDe(liaison.cible), numero: String(numero) }) : t("messages.lienCree", { nom: nomDe(liaison.cible) }),
+      texte: numero ? t("messages.lienCreeNumero", { nom: nomDansLaPhrase(liaison.cible), numero: String(numero) }) : t("messages.lienCree", { nom: nomDansLaPhrase(liaison.cible) }),
       annuler: () => changerLiaisons(liaisonsTenues.current.filter((x) => x.id !== liaison.id)),
     });
   };

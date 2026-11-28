@@ -492,7 +492,7 @@ function Arbre({
     <section className="panneau-bloc__propose" aria-labelledby="bloc-propose">
       <p className="panneau-bloc__propose-tete" id="bloc-propose">
         <span className="panneau-bloc__pointille" aria-hidden="true" />
-        {t("bloc.proposes", { quoi: ceQuiSAjouteDit(t, p) })}
+        {t(p.choix.length ? "bloc.proposes" : "bloc.proposesScenes", { quoi: ceQuiSAjouteDit(t, p) })}
         <span>{t("bloc.retouchez")}</span>
       </p>
       {questions}

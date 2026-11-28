@@ -466,7 +466,7 @@ export function Corbeille({
         >
           <p>
             {aConfirmer === "tout"
-              ? t("viderFaits", { n: String(corbeille.length) })
+              ? t("viderFaits", { n: corbeille.length })
               : aConfirmer.sorte === "scene"
                 ? t("sceneDisparait")
                 : aConfirmer.sorte === "partie"

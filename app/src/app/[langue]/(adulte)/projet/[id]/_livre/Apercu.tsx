@@ -257,7 +257,7 @@ export function Apercu({
                 {suggestion.raison === "dedans" ? ta("dedans", { nom: nommer(blancVise.apres ?? "").split(" · ")[0] }) : ta("aucun")}
                 {blancVise.apres ? (
                   <button type="button" className="lien" onClick={() => onPassage(blancVise.apres!)}>
-                    {ta("ouvrirLe", { nom: nommer(blancVise.apres).split(" · ")[0] })}
+                    {nommer(blancVise.apres) === t("livre.cePassage") ? ta("ouvrirCePassage") : ta("ouvrirLe", { nom: nommer(blancVise.apres).split(" · ")[0] })}
                   </button>
                 ) : null}
               </p>

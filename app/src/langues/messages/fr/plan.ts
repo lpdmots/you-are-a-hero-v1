@@ -52,7 +52,7 @@ export const plan = {
     /** Un chapitre ou une partie qu'on vient de supprimer */
     partieSupprimeeSansDepart: "« {titre} » est supprimée. Le livre n’aura plus de départ.",
     chapitreSupprimeSansDepart: "« {titre} » est supprimé. Le livre n’aura plus de départ.",
-    partieSupprimee: "« {titre} » est supprimée. Vous le retrouvez dans la corbeille du projet.",
+    partieSupprimee: "« {titre} » est supprimée. Vous la retrouvez dans la corbeille du projet.",
     chapitreSupprime: "« {titre} » est supprimé. Vous le retrouvez dans la corbeille du projet.",
     chapitreExclu: "« {titre} » est hors du livre.",
     chapitreReintegre: "« {titre} » est de nouveau dans le livre.",
@@ -226,9 +226,9 @@ export const plan = {
       pourDeBonNom: "Supprimer pour de bon {nom}",
       viderQuestion: "Vider la corbeille ?",
       pourDeBonQuestion: "Supprimer pour de bon « {nom} » ?",
-      viderFaits: "Les {n} éléments de la corbeille disparaissent, avec leurs textes. On ne pourra plus les restaurer.",
+      viderFaits: "{n, plural, one {L’élément de la corbeille disparaît, avec son texte. On ne pourra plus le restaurer.} other {Les # éléments de la corbeille disparaissent, avec leurs textes. On ne pourra plus les restaurer.}}",
       sceneDisparait: "La scène disparaît, avec son texte. On ne pourra plus la restaurer.",
-      partieDisparait: "La partie disparaît, avec ses chapitres et leurs scènes. On ne pourra plus le restaurer.",
+      partieDisparait: "La partie disparaît, avec ses chapitres et leurs scènes. On ne pourra plus la restaurer.",
       chapitreDisparait: "Le chapitre disparaît, avec ses scènes. On ne pourra plus le restaurer.",
     },
     depart: {
@@ -308,7 +308,7 @@ export const plan = {
     meneA: "{leChoix} mène à {scene}.",
     /** Le bloc de scènes ajouté (F13.7) ; {consigne} est vide, ou « , et la consigne de la scène d’origine » */
     blocScenesEtChoix: "{scenes, plural, one {# scène} other {# scènes}} et {nbChoix} choix ajoutés{consigne}.",
-    blocScenes: "{scenes, plural, one {# scène ajouté} other {# scènes ajoutés}}{consigne}.",
+    blocScenes: "{scenes, plural, one {# scène ajoutée} other {# scènes ajoutées}}{consigne}.",
     blocChoix: "{nbChoix, plural, one {# choix ajouté} other {# choix ajoutés}}{consigne}.",
     blocConsigne: ", et la consigne de la scène d’origine",
     placeeAvant: "{ref} est placée avant {apres}.",
@@ -340,7 +340,7 @@ export const plan = {
     chercherExemple: "Chercher un titre",
     aucuneTitre: "Aucune scène de ce chapitre n’a « {demande} » dans son titre.",
     nouvelleScene: "Nouvelle scène",
-    exclureScenes: "Ses {n, plural, one {# scène sera} other {# scènes seront}} hors du livre. Elles restent dans le projet.",
+    exclureScenes: "{n, plural, =0 {Il n’a pas encore de scène.} one {Sa scène sera hors du livre. Elle reste dans le projet.} other {Ses # scènes seront hors du livre. Elles restent dans le projet.}}",
     sansConsigne: "sans consigne",
   },
   /** Les refus des actions du plan (`actions-recit.ts`) et des aides du plan (`plan-ia.ts`) */

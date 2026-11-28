@@ -201,7 +201,7 @@ export const plan: Catalogue["plan"] = {
       pourDeBonNom: "Delete {nom} for good",
       viderQuestion: "Empty the bin?",
       pourDeBonQuestion: "Delete “{nom}” for good?",
-      viderFaits: "The {n} items in the bin will disappear, with their text. They can’t be restored afterwards.",
+      viderFaits: "{n, plural, one {The item in the bin will disappear, with its text. It can’t be restored afterwards.} other {The # items in the bin will disappear, with their text. They can’t be restored afterwards.}}",
       sceneDisparait: "The scene will disappear, with its text. It can’t be restored afterwards.",
       partieDisparait: "The part will disappear, with its chapters and their scenes. It can’t be restored afterwards.",
       chapitreDisparait: "The chapter will disappear, with its scenes. It can’t be restored afterwards.",
@@ -306,7 +306,7 @@ export const plan: Catalogue["plan"] = {
     chercherExemple: "Search for a title",
     aucuneTitre: "No scene in this chapter has “{demande}” in its title.",
     nouvelleScene: "New scene",
-    exclureScenes: "Its {n, plural, one {# scene} other {# scenes}} will be left out of the book. They stay in the project.",
+    exclureScenes: "{n, plural, =0 {It has no scenes yet.} one {Its scene will be left out of the book. It stays in the project.} other {Its # scenes will be left out of the book. They stay in the project.}}",
     sansConsigne: "no writing prompt",
   },
   actions: {
