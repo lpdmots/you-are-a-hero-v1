@@ -1,6 +1,5 @@
 import "server-only";
-import { envoyer } from "./courriel";
-import { adresseDuSite } from "./env";
+import { courrielDeLaPublication, courrielDuRefus, destinataire } from "./courriels-du-site";
 import { relecture, type EntreeRelecture, type PointDeRelecture } from "./ia/aides/relecture";
 import { demanderUneAide } from "./ia/demander";
 import { SEAU, type FormatImage } from "./images";
@@ -194,13 +193,6 @@ export async function propositionALire(projetId: string): Promise<VersionPartage
   return (data?.proposee as VersionPartagee | null) ?? null;
 }
 
-async function courrielDeLAdulte(enseignantId: string): Promise<string | null> {
-  const { data } = await clientService().auth.admin.getUserById(enseignantId);
-  return data.user?.email ?? null;
-}
-
-const signature = () => [`Il était une classe — ${adresseDuSite()}`];
-
 /**
  * « Publier » (F15-AC04, AC07) : la proposition devient la version publiée, à l'adresse fixée à
  * la première publication (tirée du titre, un suffixe en cas de doublon) ; l'adulte en reçoit un
@@ -238,33 +230,14 @@ export async function publier(projetId: string): Promise<{ ok: boolean; adresse?
       continue;
     }
     if (error || !ecrite?.length) return { ok: false, courriel: false };
-    const a = await courrielDeLAdulte(l.enseignant_id as string);
-    const lien = `${adresseDuSite()}/bibliotheque/${adresse}`;
-    const courriel = a
-      ? await envoyer({
-          a,
-          sujet: `« ${version.titre} » est dans la bibliothèque — Il était une classe`,
-          texte: [
-            "Bonjour,",
-            "",
-            l.version
-              ? `La mise à jour de « ${version.titre} » est publiée : la bibliothèque montre désormais la nouvelle version, à la même adresse.`
-              : `« ${version.titre} » est publié dans la bibliothèque du site : tout le monde peut le lire, sans compte.`,
-            "",
-            `Son adresse, à donner aux familles : ${lien}`,
-            "",
-            "Vous pouvez le retirer de la bibliothèque à tout moment, depuis « Imprimer et partager ».",
-            "",
-            ...signature(),
-          ].join("\n"),
-        })
-      : false;
+    const { a, langue } = await destinataire(l.enseignant_id as string);
+    const courriel = a ? await courrielDeLaPublication(a, langue, { titre: version.titre, adresse: adresse!, miseAJour: Boolean(l.version) }) : false;
     return { ok: true, adresse: adresse!, courriel };
   }
   return { ok: false, courriel: false };
 }
 
-/** Les trois phrases prêtes du refus (F15, « Refus et motifs ») ; « Autre » laisse écrire. */
+/** Les trois phrases prêtes du refus (F15, « Refus et motifs ») ; « Autre » laisse écrire. L'adulte les lit dans sa langue (`motifDuRefus`). */
 export const MOTIFS_DE_REFUS = [
   "Contenu inadapté à l’âge des lecteurs.",
   "Un personnage ou un texte protégé par le droit d’auteur.",
@@ -293,27 +266,8 @@ export async function refuser(projetId: string, motif: string): Promise<{ ok: bo
     .eq("projet_id", projetId).eq("proposee_le", l.proposee_le as string)
     .select("projet_id");
   if (error || !ecrite?.length) return { ok: false, courriel: false };
-  const a = await courrielDeLAdulte(l.enseignant_id as string);
-  const courriel = a
-    ? await envoyer({
-        a,
-        sujet: `${l.version ? `La mise à jour de « ${titre} » n’est pas publiée` : `« ${titre} » n’est pas publié`} — Il était une classe`,
-        texte: [
-          "Bonjour,",
-          "",
-          l.version
-            ? `La mise à jour de « ${titre} » n'est pas publiée. La bibliothèque montre toujours la version précédente.`
-            : `« ${titre} » n'est pas publié dans la bibliothèque du site.`,
-          "",
-          "Le motif :",
-          texte,
-          "",
-          "Vous pouvez corriger le livre, puis le proposer de nouveau depuis « Imprimer et partager ».",
-          "",
-          ...signature(),
-        ].join("\n"),
-      })
-    : false;
+  const { a, langue } = await destinataire(l.enseignant_id as string);
+  const courriel = a ? await courrielDuRefus(a, langue, { titre, motif: texte, miseAJour: Boolean(l.version) }) : false;
   return { ok: true, courriel };
 }
 

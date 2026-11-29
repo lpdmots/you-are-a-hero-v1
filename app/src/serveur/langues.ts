@@ -1,6 +1,6 @@
 import "server-only";
 import type { Metadata } from "next";
-import { adresseDansLaLangue, cheminDansLaLangue, estHoteDesLangues, languesOuvertes, siteDesLangues, soeursDeLaPage, type Sites } from "@/langues/adresses";
+import { LANGUES_PREFIXEES, adresseDansLaLangue, cheminDansLaLangue, estHoteDesLangues, languesOuvertes, siteDesLangues, soeursDeLaPage, type Sites } from "@/langues/adresses";
 import { langueOuSource, type Langue } from "@/langues/langues";
 import { adresseDuSite } from "./env";
 
@@ -32,8 +32,42 @@ export async function avecSesSoeurs(metadata: Metadata, params: Promise<{ langue
  * requête qui y est arrivée, une fois les langues ouvertes ; le site français sinon, comme avant.
  */
 export function siteDeLaRequete(hote: string | null): string {
-  if (languesOuvertes() && estHoteDesLangues(hote)) return lesDeuxSites().langues;
-  return adresseDuSite(hote);
+  return languesOuvertes() && estHoteDesLangues(hote) ? siteDesLanguesDe(hote) : adresseDuSite(hote);
+}
+
+/** Le site des langues, pour une requête arrivée à cet hôte : en local, au port du serveur, quel que soit le nom demandé. */
+function siteDesLanguesDe(hote: string | null): string {
+  const port = /:(\d+)$/.exec(hote ?? "")?.[1];
+  const fr = adresseDuSite(estHoteDesLangues(hote) ? `localhost${port ? `:${port}` : ""}` : hote);
+  return process.env.ADRESSE_SITE_LANGUES?.replace(/\/$/, "") ?? siteDesLangues(fr);
+}
+
+/**
+ * L'adresse de retour d'un lien du compte (confirmation, mot de passe, adresse, Google) : sur le domaine d'où part
+ * la demande, dont le témoin vaut seul, et avec la langue de la page, pour que le retour s'affiche dans cette langue
+ * (F16-AC31). Le français garde ses adresses d'avant, celles que Supabase connaît.
+ */
+export function retourDuCompte(hote: string | null, langue: Langue, chemin: string): string {
+  return `${siteDeLaRequete(hote)}${chemin}${langue === "fr" ? "" : `?langue=${langue}`}`;
+}
+
+/**
+ * L'entrée, telle que le courriel « Vous avez déjà un compte » la donne, « /oubli » pouvant s'y ajouter : sous le
+ * préfixe de sa langue sur le domaine des langues (`/de/entree` mène à `/de/anmelden`).
+ */
+export function entreeDuCompte(hote: string | null, langue: Langue): string {
+  return `${siteDeLaRequete(hote)}${LANGUES_PREFIXEES.includes(langue) ? `/${langue}` : ""}/entree`;
+}
+
+/**
+ * Où revient un lien du compte : la page de l'entrée dans la langue dite, sur le domaine des langues ; la même
+ * adresse qu'avant sur le site français (`origine`, celle de la requête).
+ */
+export function pageDuRetour(hote: string | null, origine: string, langue: Langue, chemin: string): URL {
+  if (!languesOuvertes() || !estHoteDesLangues(hote)) return new URL(chemin, origine);
+  const [page, recherche] = chemin.split("?");
+  const vue = langue === "fr" ? page : cheminDansLaLangue(langue, page);
+  return new URL(`${vue}${recherche ? `?${recherche}` : ""}`, siteDeLaRequete(hote));
 }
 
 /**
@@ -45,7 +79,6 @@ export function adresseDeLaClasse(langue: Langue, hote: string | null): string {
   // En local, le domaine des langues se tire du port du serveur, quel que soit le nom d'hôte demandé
   const port = /:(\d+)$/.exec(hote ?? "")?.[1];
   const fr = adresseDuSite(estHoteDesLangues(hote) ? `localhost${port ? `:${port}` : ""}` : hote);
-  const langues = process.env.ADRESSE_SITE_LANGUES?.replace(/\/$/, "") ?? siteDesLangues(fr);
-  const complete = langue === "fr" || !languesOuvertes() ? `${fr}/classe` : `${langues}${cheminDansLaLangue(langue, "/classe")}`;
+  const complete = langue === "fr" || !languesOuvertes() ? `${fr}/classe` : `${siteDesLanguesDe(hote)}${cheminDansLaLangue(langue, "/classe")}`;
   return complete.replace(/^https?:\/\//, "");
 }

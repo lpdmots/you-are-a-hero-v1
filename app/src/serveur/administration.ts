@@ -1,8 +1,7 @@
 import "server-only";
 import { notFound } from "next/navigation";
 import { enseignantCourant, type Enseignant } from "./adulte";
-import { envoyer } from "./courriel";
-import { adresseDuSite } from "./env";
+import { courrielDuPartageRetire, destinataire } from "./courriels-du-site";
 import { offreActuelle } from "./offre";
 import { clientService } from "./supabase";
 import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
@@ -165,23 +164,8 @@ export async function retirerLePartage(projetId: string): Promise<{ ok: boolean;
   if (error) return { ok: false, courriel: false };
   const titre = await titreDuProjet(projetId);
   await base.from("partages_retires").insert({ projet_id: projetId, enseignant_id: partage.enseignant_id, titre: titre.slice(0, 200), code: partage.code });
-  const { data: compte } = await base.auth.admin.getUserById(partage.enseignant_id as string);
-  const courriel = compte.user?.email
-    ? await envoyer({
-        a: compte.user.email,
-        sujet: `Votre livre « ${titre} » n’est plus partagé — Il était une classe`,
-        texte: [
-          "Bonjour,",
-          "",
-          `Le livre « ${titre} » a été signalé, et son partage est retiré : son lien de lecture ne mène plus au livre, et vos classes ne le lisent plus.`,
-          "Votre projet n'a pas changé : rien n'est effacé.",
-          "",
-          `Pour en savoir plus, répondez à ${process.env.COURRIEL_CONTACT ?? "contact@iletaituneclasse.com"}.`,
-          "",
-          `Il était une classe — ${adresseDuSite()}`,
-        ].join("\n"),
-      })
-    : false;
+  const { a, langue } = await destinataire(partage.enseignant_id as string);
+  const courriel = a ? await courrielDuPartageRetire(a, langue, titre) : false;
   return { ok: true, courriel };
 }
 

@@ -23,6 +23,7 @@ import { classes } from "./en/classes";
 import { eleves } from "./en/eleves";
 import { eleveScene } from "./en/eleveScene";
 import { affiche } from "./en/affiche";
+import { courriels } from "./en/courriels";
 
 /** Les textes de l'outil en anglais britannique (F16.3), traduits par Claude d'après `fr.ts`. */
 export const en: Catalogue = {
@@ -139,4 +140,5 @@ export const en: Catalogue = {
   eleves,
   eleveScene,
   affiche,
+  courriels,
 };

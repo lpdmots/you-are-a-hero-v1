@@ -6238,7 +6238,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lots 1 à 4 autorisés le même jour et lot 5 le 29 novembre, chacun pour lui seul, et construits en
+  lots 1 à 4 autorisés le même jour et lots 5 et 6 le 29 novembre, chacun pour lui seul, et construits en
   local (plus bas) ; les autres attendent son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
@@ -6645,6 +6645,60 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    retour de Supabase et le domaine autorisé de la connexion par Google ; tout
    réglage chez un fournisseur dicté au porteur (F16-AC31). Sans migration.
    *Dépend de 1. Preuve :* chaque courriel reçu dans chaque langue en local.
+   **Construit en local le 29 novembre 2026** (autorisé le même jour pour ce lot
+   seul, « lance le lot 6 dans un nouveau chat »), un commit, sans migration, rien
+   poussé ni réglé chez un fournisseur, aucun vrai courriel :
+   - *Courriels du site :* toujours sept (signalement reçu, avis à l'éditeur, livre
+     publié, refusé, retiré, partage retiré, compte inactif), neuf textes avec les
+     mises à jour ; dans la langue du compte, l'accusé d'un signalement dans celle
+     de la page ; liens vers le bon domaine et ses mots
+     (`app/src/serveur/courriels-du-site.ts`, textes dans l'espace `courriels`).
+   - *Courriels du compte :* une composition (`courriels-du-compte.ts`), qui écrit
+     les quatre gabarits de Supabase et leurs sujets
+     (`npm run courriels:gabarits`) : la langue choisie par `{{ .Data.langue }}`
+     tient, objets compris, dans la base locale ; une langue absente ou inconnue
+     donne le français.
+   - *Expéditeur :* Supabase n'a qu'un expéditeur par projet et pas de `Reply-To`.
+     Recommandé, dit au porteur avant de coder et construit éteint : le hook
+     d'envoi de Supabase (offert en gratuit), `app/src/app/courriels/compte/`.
+     F16-AC31 ne change pas ; allumé, les courriels du compte français passent
+     aussi par l'application, inchangés ; éteint, les gabarits reprennent. Joué
+     avec le vrai service d'authentification en local : les quatre courriels,
+     signature, double confirmation d'adresse.
+   - *Retours :* confirmation, mot de passe, adresse et Google reviennent sur le
+     domaine d'où part la demande, la page d'un lien périmé dans sa langue
+     (`retourDuCompte`, `pageDuRetour`) ; joué à l'écran dans les cinq langues.
+   - *Preuve :* le français identique au caractère près (empreintes prises avant le
+     lot : textes, sujets, expéditeur, gabarits rendus par la base) ; chaque
+     courriel dans chaque langue reçu dans la boîte locale et relu à l'écran ;
+     relecture indépendante (anglais 7,5, allemand 6,5, espagnol 7,5, italien 7,5
+     sur 10), points de langue corrigés. Vérification (711 tests) et tests contre
+     la base (541) verts.
+   - **Précisions prises en construisant, à confirmer par le porteur :**
+     1. *Hook d'envoi :* à allumer chez Supabase à l'ouverture, plutôt qu'un
+        expéditeur commun aux langues.
+     2. *Langue d'un courriel :* celle du compte ; le lien revient sur le domaine
+        d'où part la demande, dont le témoin vaut seul (un compte espagnol qui
+        demande depuis le site français reçoit un courriel espagnol et revient au
+        site français).
+     3. *Motif d'un refus ou d'un retrait :* les phrases prêtes sont traduites ; ce
+        qu'il écrit à la main reste dans ses mots. L'avis à l'éditeur reste en
+        français et dit la langue où répondre.
+     4. *Hors du français, un peu plus que le français,* né des relectures : le
+        double courriel du changement d'adresse dit d'ouvrir les deux liens, la
+        mise à jour publiée a son propre sujet, quelques sauts de ligne.
+        Recommandé : faire de même en français, sur son accord.
+     5. *Google :* l'écran garde « Il était une classe » dans toutes les langues,
+        un projet Google n'ayant qu'une marque.
+   - *À faire chez les fournisseurs :* `app/README.md`, « Langues, lot 6 » ; SES, DNS,
+     contact, gabarits et adresses de retour peuvent se poser avant l'ouverture.
+   - *Vu, non repris :* les refus de « Signaler ce livre » sont encore en français
+     (lot 8) ; le refus gardé dans l'application garde sa phrase française ; le
+     retour d'un paiement suit toujours le site français (lot 7) ; un avis de
+     compte inactif sans date, deux présentations (texte simple et carte) comme en
+     français. Un serveur local lancé avant le lot garde l'ancienne adresse de
+     retour (port 3000) : le redémarrer. Parcours Playwright non lancés, selon sa
+     règle.
 7. **Paiement.** D'abord vérifier que le compte Stripe de la micro-entreprise
    peut ouvrir Managed Payments ; sinon, l'avis du porteur avant d'ouvrir un
    compte Paddle ; sinon la vente dans l'Union seulement. Page de paiement

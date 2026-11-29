@@ -14902,7 +14902,9 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
   langue du compte (gardée dans ses métadonnées dès l'inscription), ceux du
   site aussi ; ceux d'un compte d'une autre langue partent d'un domaine
   d'envoi de `onceuponaclassroom.com`, réglé chez Amazon SES et OVH par le
-  porteur sous dictée.
+  porteur sous dictée. *(Construit en local le 29 novembre 2026, lot 6 : Supabase
+  n'ayant qu'un expéditeur par projet, les courriels du compte partent de ce
+  domaine par son hook d'envoi, proposé et éteint jusqu'à l'ouverture.)*
 
 ### F16.10 — Tests
 

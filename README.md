@@ -53,7 +53,12 @@ dictée dans la langue du livre, mots-clés de la bibliothèque d'images en cinq
 langues, migration `mots_cles_des_images` en base locale seulement, essai réel
 pour environ 1,50 €, aucune langue masquée, rien poussé ; ses précisions confirmées par lui le même
 jour, qui réduit les langues du livre à celles de pays principaux, huit au lieu de
-treize, migration `langues_du_livre_principales` en base locale seulement) ; les autres lots attendent son instruction.
+treize, migration `langues_du_livre_principales` en base locale seulement) ; **lot 6 « Courriels et
+comptes » autorisé et construit en local le 29 novembre 2026** (courriels du site et gabarits de
+Supabase dans la langue du compte, le français identique au caractère près, hook d'envoi éteint
+pour le second expéditeur, retours dans la bonne langue, sans migration, rien poussé ; réglages
+des fournisseurs dans [app/README.md](app/README.md), « Langues, lot 6 » ; ses précisions à
+confirmer) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

@@ -6,7 +6,8 @@ import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { aUnMotDePasse } from "@/serveur/compte";
-import { adresseDuSite, env } from "@/serveur/env";
+import { env } from "@/serveur/env";
+import { siteDeLaRequete } from "@/serveur/langues";
 import { clientService } from "@/serveur/supabase";
 import { supprimerLeCompte } from "@/serveur/suppression";
 import { lireReglagesIa, type ReglagesIa } from "@/domaine/aides-ia";
@@ -119,7 +120,7 @@ export async function changerAdresse(nouvelle: string): Promise<Reponse> {
   const adresse = nouvelle.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse)) return { ok: false, erreur: t("adresseAEcrire") };
   if (adresse.toLowerCase() === (enseignant.courriel ?? "").toLowerCase()) return { ok: false, erreur: t("dejaVotreAdresse") };
-  const site = adresseDuSite((await headers()).get("host"));
+  const site = siteDeLaRequete((await headers()).get("host"));
   const { error } = await enseignant.supabase.auth.updateUser({ email: adresse }, { emailRedirectTo: `${site}/entree/confirmer/adresse` });
   if (!error) return { ok: true };
   if (error.status === 429) return { ok: false, erreur: t("tropDeDemandes") };

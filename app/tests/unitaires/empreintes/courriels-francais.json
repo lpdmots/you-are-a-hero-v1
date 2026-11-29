@@ -1,0 +1,114 @@
+{
+ "simple": {
+  "signalement reçu": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "parent@exemple.test",
+   "subject": "Votre signalement est reçu — Il était une classe",
+   "text": "Bonjour,\n\nVotre signalement du livre « La lanterne du passeur » (Vie privée) est bien reçu. L’équipe d’Il était une classe le lit et décide s’il faut retirer le livre ; elle peut vous écrire à cette adresse. La classe ou l’auteur du livre ne reçoit pas votre signalement.\n\nLe livre : http://localhost:3000/bibliotheque/livre\n\nIl était une classe — http://localhost:3000"
+  },
+  "avis à l'éditeur": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "contact@iletaituneclasse.com",
+   "subject": "Signalement : « La lanterne du passeur » — Vie privée",
+   "text": "Livre : « La lanterne du passeur », http://localhost:3000/bibliotheque/livre\nMotif : Vie privée, passage 17\nDe : parent@exemple.test\n\nLe passage 17 cite un enfant.\n\nÀ décider dans l’administration : http://localhost:3000/admin/livres"
+  },
+  "livre retiré": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "« La lanterne du passeur » n’est plus dans la bibliothèque — Il était une classe",
+   "text": "Bonjour,\n\nL’éditeur du site a retiré « La lanterne du passeur » de la bibliothèque.\n\nLe motif :\nLe passage 17 se moque d’une enseignante réelle.\n\nVotre projet n’a pas changé : rien n’est effacé. Vous pouvez corriger le livre, puis le proposer de nouveau depuis « Imprimer et partager ».\n\nPour en savoir plus, répondez à contact@iletaituneclasse.com.\n\nIl était une classe — http://localhost:3000"
+  },
+  "livre publié": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "« La lanterne du passeur » est dans la bibliothèque — Il était une classe",
+   "text": "Bonjour,\n\n« La lanterne du passeur » est publié dans la bibliothèque du site : tout le monde peut le lire, sans compte.\n\nSon adresse, à donner aux familles : http://localhost:3000/bibliotheque/livre\n\nVous pouvez le retirer de la bibliothèque à tout moment, depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
+  },
+  "mise à jour publiée": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "« La lanterne du passeur » est dans la bibliothèque — Il était une classe",
+   "text": "Bonjour,\n\nLa mise à jour de « La lanterne du passeur » est publiée : la bibliothèque montre désormais la nouvelle version, à la même adresse.\n\nSon adresse, à donner aux familles : http://localhost:3000/bibliotheque/livre\n\nVous pouvez le retirer de la bibliothèque à tout moment, depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
+  },
+  "livre refusé": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "« La lanterne du passeur » n’est pas publié — Il était une classe",
+   "text": "Bonjour,\n\n« La lanterne du passeur » n'est pas publié dans la bibliothèque du site.\n\nLe motif :\nContenu inadapté à l’âge des lecteurs.\n\nVous pouvez corriger le livre, puis le proposer de nouveau depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
+  },
+  "mise à jour refusée": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "La mise à jour de « La lanterne du passeur » n’est pas publiée — Il était une classe",
+   "text": "Bonjour,\n\nLa mise à jour de « La lanterne du passeur » n'est pas publiée. La bibliothèque montre toujours la version précédente.\n\nLe motif :\nLe passage 4 nomme une vraie personne.\n\nVous pouvez corriger le livre, puis le proposer de nouveau depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
+  },
+  "partage retiré": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "Votre livre « La lanterne du passeur » n’est plus partagé — Il était une classe",
+   "text": "Bonjour,\n\nLe livre « La lanterne du passeur » a été signalé, et son partage est retiré : son lien de lecture ne mène plus au livre, et vos classes ne le lisent plus.\nVotre projet n'a pas changé : rien n'est effacé.\n\nPour en savoir plus, répondez à contact@iletaituneclasse.com.\n\nIl était une classe — http://localhost:3000"
+  },
+  "compte inactif": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "Votre compte sera supprimé dans trente jours — Il était une classe",
+   "text": "Bonjour,\n\nPersonne ne s'est connecté à votre compte Il était une classe depuis cinq ans.\nSans connexion d'ici trente jours, il sera supprimé avec vos projets, vos classes et vos images ; vos livres partagés ne seront plus lisibles.\nPour le garder, il suffit d'entrer une fois :\nhttp://localhost:3000/entree\n\nIl était une classe"
+  }
+ },
+ "difficile": {
+  "signalement reçu": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "parent@exemple.test",
+   "subject": "Votre signalement est reçu — Il était une classe",
+   "text": "Bonjour,\n\nVotre signalement du livre « L'île d'Ana {1} <b> » (Vie privée) est bien reçu. L’équipe d’Il était une classe le lit et décide s’il faut retirer le livre ; elle peut vous écrire à cette adresse. La classe ou l’auteur du livre ne reçoit pas votre signalement.\n\nLe livre : http://localhost:3000/bibliotheque/livre\n\nIl était une classe — http://localhost:3000"
+  },
+  "avis à l'éditeur": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "contact@iletaituneclasse.com",
+   "subject": "Signalement : « L'île d'Ana {1} <b> » — Vie privée",
+   "text": "Livre : « L'île d'Ana {1} <b> », http://localhost:3000/bibliotheque/livre\nMotif : Vie privée, passage 17\nDe : parent@exemple.test\n\nLe passage 17 cite un enfant.\n\nÀ décider dans l’administration : http://localhost:3000/admin/livres"
+  },
+  "livre retiré": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "« L'île d'Ana {1} <b> » n’est plus dans la bibliothèque — Il était une classe",
+   "text": "Bonjour,\n\nL’éditeur du site a retiré « L'île d'Ana {1} <b> » de la bibliothèque.\n\nLe motif :\nLe passage 17 se moque d’une enseignante réelle.\n\nVotre projet n’a pas changé : rien n’est effacé. Vous pouvez corriger le livre, puis le proposer de nouveau depuis « Imprimer et partager ».\n\nPour en savoir plus, répondez à contact@iletaituneclasse.com.\n\nIl était une classe — http://localhost:3000"
+  },
+  "livre publié": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "« L'île d'Ana {1} <b> » est dans la bibliothèque — Il était une classe",
+   "text": "Bonjour,\n\n« L'île d'Ana {1} <b> » est publié dans la bibliothèque du site : tout le monde peut le lire, sans compte.\n\nSon adresse, à donner aux familles : http://localhost:3000/bibliotheque/livre\n\nVous pouvez le retirer de la bibliothèque à tout moment, depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
+  },
+  "mise à jour publiée": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "« L'île d'Ana {1} <b> » est dans la bibliothèque — Il était une classe",
+   "text": "Bonjour,\n\nLa mise à jour de « L'île d'Ana {1} <b> » est publiée : la bibliothèque montre désormais la nouvelle version, à la même adresse.\n\nSon adresse, à donner aux familles : http://localhost:3000/bibliotheque/livre\n\nVous pouvez le retirer de la bibliothèque à tout moment, depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
+  },
+  "livre refusé": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "« L'île d'Ana {1} <b> » n’est pas publié — Il était une classe",
+   "text": "Bonjour,\n\n« L'île d'Ana {1} <b> » n'est pas publié dans la bibliothèque du site.\n\nLe motif :\nContenu inadapté à l’âge des lecteurs.\n\nVous pouvez corriger le livre, puis le proposer de nouveau depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
+  },
+  "mise à jour refusée": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "La mise à jour de « L'île d'Ana {1} <b> » n’est pas publiée — Il était une classe",
+   "text": "Bonjour,\n\nLa mise à jour de « L'île d'Ana {1} <b> » n'est pas publiée. La bibliothèque montre toujours la version précédente.\n\nLe motif :\nLe passage 4 nomme une vraie personne.\n\nVous pouvez corriger le livre, puis le proposer de nouveau depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
+  },
+  "partage retiré": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "Votre livre « L'île d'Ana {1} <b> » n’est plus partagé — Il était une classe",
+   "text": "Bonjour,\n\nLe livre « L'île d'Ana {1} <b> » a été signalé, et son partage est retiré : son lien de lecture ne mène plus au livre, et vos classes ne le lisent plus.\nVotre projet n'a pas changé : rien n'est effacé.\n\nPour en savoir plus, répondez à contact@iletaituneclasse.com.\n\nIl était une classe — http://localhost:3000"
+  },
+  "compte inactif": {
+   "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
+   "to": "compte@exemple.test",
+   "subject": "Votre compte sera supprimé dans trente jours — Il était une classe",
+   "text": "Bonjour,\n\nPersonne ne s'est connecté à votre compte Il était une classe depuis cinq ans.\nSans connexion d'ici trente jours, il sera supprimé avec vos projets, vos classes et vos images ; vos livres partagés ne seront plus lisibles.\nPour le garder, il suffit d'entrer une fois :\nhttp://localhost:3000/entree\n\nIl était une classe"
+  }
+ }
+}

@@ -162,7 +162,7 @@ site_url = "http://localhost:3000"
 # The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
 # external_url = ""
 # A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
-additional_redirect_urls = ["http://localhost:3000/entree/**", "http://localhost:3100/entree/**", "http://localhost:4840/entree/**"]
+additional_redirect_urls = ["http://localhost:3000/entree/**", "http://localhost:3100/entree/**", "http://localhost:4840/entree/**", "http://onceuponaclassroom.localhost:*/entree", "http://onceuponaclassroom.localhost:*/entree/**", "http://onceuponaclassroom.localhost:*/*/entree"]
 # How long tokens are valid for, in seconds. Defaults to 3600 (1 hour), maximum 604,800 (1 week).
 jwt_expiry = 3600
 # JWT issuer URL. If not set, defaults to auth.external_url.
@@ -252,21 +252,21 @@ otp_expiry = 3600
 # Courriels du compte en français (étape 9, lot 1, F14) ; en production, les mêmes textes sont
 # collés dans le tableau de bord de Supabase (Authentication, Emails), voir README « Étape 9 ».
 [auth.email.template.confirmation]
-subject = "Confirmer votre adresse — Il était une classe"
+subject = '{{ if eq (printf "%v" .Data.langue) "en" }}Confirm your email address — Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "de" }}Bestätigen Sie Ihre E-Mail-Adresse – Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "es" }}Confirma tu correo electrónico — Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "it" }}Conferma il tuo indirizzo email — Once Upon a Classroom{{ else }}Confirmer votre adresse — Il était une classe{{ end }}'
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.recovery]
-subject = "Choisir un nouveau mot de passe — Il était une classe"
+subject = '{{ if eq (printf "%v" .Data.langue) "en" }}Choose a new password — Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "de" }}Neues Passwort wählen – Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "es" }}Elige una contraseña nueva — Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "it" }}Scegli una nuova password — Once Upon a Classroom{{ else }}Choisir un nouveau mot de passe — Il était une classe{{ end }}'
 content_path = "./supabase/templates/recovery.html"
 
 [auth.email.template.email_change]
-subject = "Confirmer votre nouvelle adresse — Il était une classe"
+subject = '{{ if eq (printf "%v" .Data.langue) "en" }}Confirm your change of email address — Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "de" }}Bestätigen Sie die Änderung Ihrer E-Mail-Adresse – Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "es" }}Confirma el cambio de correo electrónico — Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "it" }}Conferma il cambio di indirizzo email — Once Upon a Classroom{{ else }}Confirmer votre nouvelle adresse — Il était une classe{{ end }}'
 content_path = "./supabase/templates/email_change.html"
 
 # Le « lien magique » ne sert pas à entrer : l'application l'envoie à qui s'inscrit avec une
 # adresse qui a déjà un compte (F14-AC04), et le courriel ne contient pas de lien de connexion.
 [auth.email.template.magic_link]
-subject = "Vous avez déjà un compte — Il était une classe"
+subject = '{{ if eq (printf "%v" .Data.langue) "en" }}You already have an account — Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "de" }}Sie haben bereits ein Konto – Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "es" }}Ya tienes una cuenta — Once Upon a Classroom{{ else if eq (printf "%v" .Data.langue) "it" }}Hai già un account — Once Upon a Classroom{{ else }}Vous avez déjà un compte — Il était une classe{{ end }}'
 content_path = "./supabase/templates/compte_existant.html"
 
 # Uncomment to customize email template

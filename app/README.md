@@ -280,6 +280,90 @@ base :
 4. `npm run verifier:production` dit alors « Les inscriptions sont ouvertes » et « Une
    adresse se confirme avant d'entrer ».
 
+## Langues, lot 6 : les courriels et les comptes
+
+Les courriels du site et du compte partent dans la langue du compte (F16.9, F16-AC31).
+Leurs textes sont dans `src/langues/messages/<langue>/courriels.ts`. Les quatre gabarits
+de Supabase s'écrivent d'après eux, et leurs sujets dans `supabase/config.toml` :
+
+```bash
+npm run courriels:gabarits
+```
+
+Supabase n'a qu'un expéditeur par projet et ne sait pas poser d'adresse de réponse. Pour
+que les courriels du compte partent de `onceuponaclassroom.com`, l'application tient le
+hook d'envoi de Supabase (`src/app/courriels/compte/route.ts`). Éteint, Supabase envoie
+ses gabarits, dans la bonne langue, depuis `ne-pas-repondre@iletaituneclasse.com`. Allumé,
+**tous** les courriels du compte passent par l'application, français compris, inchangés.
+En local le hook reste éteint : les gabarits arrivent dans Mailpit.
+
+Réglages à faire par le porteur, dans cet ordre. Aucune clé ne passe dans la conversation.
+**Les points 1 à 4 peuvent se faire avant l'ouverture, sans effet sur le site français ;
+les points 5 à 8 se font à l'ouverture (lot 12).**
+
+1. **AWS, Amazon SES, région Paris (`eu-west-3`).** Identities, Create identity, Domain
+   `onceuponaclassroom.com`, Easy DKIM (RSA 2048). Dans l'identité, « Custom MAIL FROM
+   domain » : `envoi.onceuponaclassroom.com`, en cas d'échec du MX « Use default MAIL
+   FROM ». L'accès de production vaut déjà pour toute la région, et les identifiants SMTP
+   actuels servent aux deux domaines (s'ils étaient limités à une identité, la console
+   IAM le dit : à élargir).
+2. **OVH, zone DNS de `onceuponaclassroom.com`.** Ajouter, sans toucher aux
+   enregistrements de Vercel (A et `www`) :
+
+   | Type | Sous-domaine | Valeur |
+   | --- | --- | --- |
+   | CNAME (trois) | `<jeton>._domainkey` | à lire dans la console SES (`<jeton>.dkim.amazonses.com` ou sa forme régionale) |
+   | MX | `envoi` | priorité 10, `feedback-smtp.eu-west-3.amazonses.com.` |
+   | TXT | `envoi` | `v=spf1 include:amazonses.com ~all` |
+   | TXT | `_dmarc` | `v=DMARC1; p=quarantine; rua=mailto:contact@onceuponaclassroom.com` |
+
+   Attendre « Verified » dans SES, pour le DKIM et pour le MAIL FROM.
+3. **OVH, `contact@onceuponaclassroom.com`.** Sur ce domaine, activer l'offre de courriel
+   (gratuite avec le domaine, à lire dans la console), créer une redirection de
+   `contact@onceuponaclassroom.com` vers `contact@iletaituneclasse.com`, sans copie locale.
+   Poser les MX et le SPF qu'OVH affiche pour le domaine nu (souvent `mx1.mail.ovh.net`,
+   `mx2`, `mx3`, et `v=spf1 include:mx.ovh.com ~all` ; à lire dans la console). Écrire à
+   cette adresse depuis une autre boîte, pour vérifier.
+4. **Supabase, les gabarits** (Authentication, Emails, Templates) : recoller le sujet et le
+   contenu de « Confirm signup » (`confirmation.html`), « Reset password »
+   (`recovery.html`), « Change email address » (`email_change.html`) et « Magic Link »
+   (`compte_existant.html`) ; les sujets sont dans `supabase/config.toml`, sans leurs
+   apostrophes. Un compte français lit les mêmes courriels qu'avant.
+5. **Supabase, les adresses de retour** (Authentication, URL Configuration) : garder Site URL
+   `https://iletaituneclasse.com` et les Redirect URLs d'aujourd'hui, ajouter
+   `https://onceuponaclassroom.com/entree`, `https://onceuponaclassroom.com/entree/**` et
+   `https://onceuponaclassroom.com/*/entree`. (Sans effet avant l'ouverture, elles peuvent
+   se poser plus tôt.)
+6. **Vercel.** Settings, Domains : `onceuponaclassroom.com` passe de « Redirect to » à
+   Production ; `www.onceuponaclassroom.com` renvoie vers `onceuponaclassroom.com`.
+   Environment Variables (Production) :
+   - `LANGUES_OUVERTES` = `1` (l'ouverture elle-même, lot 12) ;
+   - `COURRIEL_EXPEDITEUR_LANGUES` = `Once Upon a Classroom <no-reply@onceuponaclassroom.com>`
+     (seulement une fois le point 1 vérifié) ; tant qu'elle manque, tout part de l'expéditeur
+     français, sans adresse de réponse ;
+   - `COURRIEL_CONTACT_LANGUES`, facultative, vaut `contact@onceuponaclassroom.com` ;
+   - `SECRET_COURRIELS_DU_COMPTE` : une chaîne qu'il tire lui-même par la commande
+     ci-dessous, et qu'il garde pour le point 7.
+
+   ```bash
+   echo "v1,whsec_$(openssl rand -base64 32)"
+   ```
+
+   Redéployer.
+7. **Supabase, le hook d'envoi** (Authentication, Hooks, « Send Email hook », HTTPS), **après
+   le redéploiement du point 6** : adresse `https://iletaituneclasse.com/courriels/compte`,
+   secret du point 6, allumé. Aussitôt, « Mot de passe oublié » depuis un compte français,
+   puis depuis un compte d'une autre langue : les deux courriels arrivent, le second de
+   `no-reply@onceuponaclassroom.com`, sa réponse vers `contact@onceuponaclassroom.com`. Si
+   l'un manque, éteindre le hook : les gabarits reprennent aussitôt.
+8. **Google** (Google Auth Platform) : rien à changer pour que la connexion marche depuis
+   `onceuponaclassroom.com` — l'adresse de retour déclarée chez Google est celle de Supabase,
+   la même pour les deux sites. Le nom de l'écran reste « Il était une classe » dans toutes
+   les langues : un projet Google n'a qu'une marque, et la changer rouvrirait la vérification
+   obtenue le 10 novembre 2026. Facultatif : Branding, domaine autorisé
+   `onceuponaclassroom.com` (à vérifier d'abord dans Search Console, lot 8) ; Google peut
+   alors demander une nouvelle vérification.
+
 ## Étape 9, lot 3 : les étoiles
 
 Les valeurs de l'offre sont dans la table `reglages_application` (une ligne) : étoiles

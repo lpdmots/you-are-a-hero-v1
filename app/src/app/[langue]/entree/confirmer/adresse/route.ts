@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { pageDuRetour } from "@/serveur/langues";
 import { clientAdulte } from "@/serveur/supabase";
 
 /**
@@ -9,7 +10,7 @@ import { clientAdulte } from "@/serveur/supabase";
  */
 export async function GET(requete: NextRequest) {
   const url = new URL(requete.url);
-  const vers = (message: string) => NextResponse.redirect(new URL(`/compte?message=${message}`, url.origin));
+  const vers = (message: string) => NextResponse.redirect(pageDuRetour(requete.headers.get("host"), url.origin, "fr", `/compte?message=${message}`));
 
   if (url.searchParams.get("error_code") ?? url.searchParams.get("error")) return vers("adresse-refusee");
   const code = url.searchParams.get("code");

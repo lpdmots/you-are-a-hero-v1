@@ -2305,6 +2305,25 @@ Lot 1 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
 - **Domaine des langues en local :** `onceuponaclassroom.localhost:4840`, que
   le navigateur et `curl` mènent à la machine.
 
+## Courriels dans chaque langue (29 novembre 2026)
+
+Lot 6 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
+[F16.9](specifications.md#f169--textes-juridiques-présentation-et-support).
+
+- **Une composition, deux usages** (`serveur/courriels-du-compte.ts`) : les
+  gabarits de Supabase, générés (`npm run courriels:gabarits`, un test refuse un
+  fichier retouché à la main), et le hook d'envoi. `printf "%v" .Data.langue`
+  évite l'erreur d'une langue absente ou d'un autre type.
+- **Hook d'envoi** (`/courriels/compte`) : signature « Standard Webhooks » vérifiée
+  par `node:crypto`, cinq secondes accordées par Supabase, échec rendu à qui
+  demandait. `token_hash_new` y confirme l'adresse actuelle, `token_hash` la
+  nouvelle. Éteint, Supabase écrit par ses gabarits.
+- **Retour d'un lien :** sur le domaine de la demande (le témoin PKCE y est), avec
+  `?langue=` ; les gabarits l'ajoutent à la confirmation, dont l'adresse de retour
+  reste nue parce qu'ils y accolent le jeton.
+- **Empreintes du français :** `tests/unitaires/empreintes/courriels-francais.json`
+  et `gabarits-francais/`.
+
 ## Aides de l'IA dans chaque langue (29 novembre 2026)
 
 Lot 5 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en

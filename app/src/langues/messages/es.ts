@@ -23,6 +23,7 @@ import { classes } from "./es/classes";
 import { eleves } from "./es/eleves";
 import { eleveScene } from "./es/eleveScene";
 import { affiche } from "./es/affiche";
+import { courriels } from "./es/courriels";
 
 /**
  * Les textes de l'outil en espagnol d'Espagne (F16.3), traduits par Claude d'après `fr.ts` : l'adulte et
@@ -142,4 +143,5 @@ export const es: Catalogue = {
   eleves,
   eleveScene,
   affiche,
+  courriels,
 };

@@ -4,10 +4,10 @@ import { ENTETE_DU_CHEMIN, PAGE_D_UNE_CLASSE_OUVERTE, TEMOIN_LANGUE_DU_POSTE, ai
 import { estLangue, type Langue } from "@/langues/langues";
 
 /**
- * Les routes qui ne sont pas des pages (fichiers, aides de l'IA, images, livre, tâches) : elles ne vivent pas
+ * Les routes qui ne sont pas des pages (fichiers, aides de l'IA, courriels du compte, images, livre, tâches) : elles ne vivent pas
  * sous le segment de langue et ne reçoivent pas de langue. Les pages, elles, oui (F16).
  */
-const SANS_LANGUE = /^\/(?:coeurs|copie|diagnostic|dictee|ia|images|langue-du-poste|livre|llms\.txt|taches|robots\.txt|sitemap\.xml)(?:\/|$)/;
+const SANS_LANGUE = /^\/(?:coeurs|copie|courriels|diagnostic|dictee|ia|images|langue-du-poste|livre|llms\.txt|taches|robots\.txt|sitemap\.xml)(?:\/|$)/;
 
 /** L'espace des élèves et le lien de lecture n'ont pas de compte Supabase : rien à rafraîchir (F12.1). */
 const SANS_COMPTE = /^\/(?:classe|travail|lire)(?:\/|$)/;

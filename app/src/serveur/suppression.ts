@@ -1,7 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { envoyer } from "./courriel";
-import { adresseDuSite } from "./env";
+import { courrielDuCompteInactif, destinataire } from "./courriels-du-site";
 import { clientService } from "./supabase";
 
 /**
@@ -90,20 +89,8 @@ export async function tourneeDesComptesInactifs(): Promise<Tournee> {
       await supprimerLeCompte(c.id);
       supprimes += 1;
     } else if (c.a_prevenir && c.courriel) {
-      const parti = await envoyer({
-        a: c.courriel,
-        sujet: "Votre compte sera supprimé dans trente jours — Il était une classe",
-        texte: [
-          "Bonjour,",
-          "",
-          "Personne ne s'est connecté à votre compte Il était une classe depuis cinq ans.",
-          "Sans connexion d'ici trente jours, il sera supprimé avec vos projets, vos classes et vos images ; vos livres partagés ne seront plus lisibles.",
-          "Pour le garder, il suffit d'entrer une fois :",
-          `${adresseDuSite()}/entree`,
-          "",
-          "Il était une classe",
-        ].join("\n"),
-      });
+      const { langue } = await destinataire(c.id);
+      const parti = await courrielDuCompteInactif(c.courriel, langue);
       // Sans courriel parti, pas d'avis : la suppression attendra un avis vraiment envoyé
       if (parti) {
         await base.from("avis_d_inactivite").insert({ enseignant_id: c.id });

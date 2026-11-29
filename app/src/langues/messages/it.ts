@@ -23,6 +23,7 @@ import { classes } from "./it/classes";
 import { eleves } from "./it/eleves";
 import { eleveScene } from "./it/eleveScene";
 import { affiche } from "./it/affiche";
+import { courriels } from "./it/courriels";
 
 /** Les textes de l'outil en italien (F16.3), traduits par Claude d'après `fr.ts` : l'adulte et l'élève tutoyés. */
 export const it: Catalogue = {
@@ -139,4 +140,5 @@ export const it: Catalogue = {
   eleves,
   eleveScene,
   affiche,
+  courriels,
 };

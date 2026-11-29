@@ -23,6 +23,7 @@ import { classes } from "./de/classes";
 import { eleves } from "./de/eleves";
 import { eleveScene } from "./de/eleveScene";
 import { affiche } from "./de/affiche";
+import { courriels } from "./de/courriels";
 
 /**
  * Les textes de l'outil en allemand (F16.3), traduits par Claude d'après `fr.ts` : l'adulte vouvoyé
@@ -142,4 +143,5 @@ export const de: Catalogue = {
   eleves,
   eleveScene,
   affiche,
+  courriels,
 };

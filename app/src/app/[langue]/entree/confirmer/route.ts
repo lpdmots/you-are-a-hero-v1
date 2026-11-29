@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { estLangue } from "@/langues/langues";
+import { estLangue, langueOuSource } from "@/langues/langues";
+import { pageDuRetour } from "@/serveur/langues";
 import { mesurer } from "@/serveur/mesure";
 import { clientAdulte } from "@/serveur/supabase";
 
@@ -15,7 +16,9 @@ import { clientAdulte } from "@/serveur/supabase";
  */
 export async function GET(requete: NextRequest) {
   const url = new URL(requete.url);
-  const vers = (chemin: string) => NextResponse.redirect(new URL(chemin, url.origin));
+  // La langue de la page d'où part la demande, ou celle du compte pour une confirmation : le retour s'y affiche (F16-AC31)
+  const langueDuLien = url.searchParams.get("langue");
+  const vers = (chemin: string) => NextResponse.redirect(pageDuRetour(requete.headers.get("host"), url.origin, langueOuSource(langueDuLien), chemin));
 
   const refus = url.searchParams.get("error_code") ?? url.searchParams.get("error");
   if (refus) return vers("/entree?refus=echec");
@@ -41,7 +44,7 @@ export async function GET(requete: NextRequest) {
   if (nouveau?.app_metadata?.provider === "google" && nouveau.last_sign_in_at && Math.abs(Date.parse(nouveau.last_sign_in_at) - Date.parse(nouveau.created_at)) < 60_000) {
     await mesurer({ evenement: "compte_cree", methode: "google" }, nouveau.id);
     // La langue de la page d'où il est parti (F16-AC01), recopiée dans son jeton (F16-AC07)
-    const langue = url.searchParams.get("langue");
+    const langue = langueDuLien;
     if (estLangue(langue) && langue !== "fr" && !(nouveau.user_metadata as { langue?: unknown } | undefined)?.langue) {
       const { error: refus } = await supabase.from("enseignants").update({ langue }).eq("id", nouveau.id);
       if (!refus) await supabase.auth.refreshSession();

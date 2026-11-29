@@ -4,7 +4,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { sessionDeRecuperation } from "@/serveur/adulte";
-import { siteDeLaRequete } from "@/serveur/langues";
+import { langueOuSource } from "@/langues/langues";
+import { entreeDuCompte, retourDuCompte } from "@/serveur/langues";
 import { clientAdulte } from "@/serveur/supabase";
 
 // adresse : ce qui était écrit, rendu au formulaire après un refus pour ne pas le retaper
@@ -30,6 +31,9 @@ export async function seConnecter(_avant: EtatFormulaire, formulaire: FormData):
   redirect("/");
 }
 
+/** Le retour d'une confirmation, sans langue : le gabarit y ajoute le jeton, et la langue du compte (F16-AC31). */
+const confirmation = (hote: string | null) => retourDuCompte(hote, "fr", "/entree/confirmer");
+
 /**
  * Créer un compte par adresse (F14-AC01) : un courriel de confirmation part, et le compte
  * ne s'ouvre qu'avec son lien. Une adresse qui a déjà un compte reçoit un autre courriel,
@@ -43,19 +47,20 @@ export async function sInscrire(_avant: EtatFormulaire, formulaire: FormData): P
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(adresse)) return { erreur: t("adresse"), adresse };
   if (motDePasse.length < 8) return { erreur: t("huit"), adresse };
   const supabase = await clientAdulte();
-  const site = siteDeLaRequete((await headers()).get("host"));
+  const hote = (await headers()).get("host");
+  const langue = langueOuSource(await getLocale());
   // La langue de l'adresse où l'on s'inscrit devient celle du compte (F16-AC01) : la base la reprend des métadonnées
   const { data, error } = await supabase.auth.signUp({
     email: adresse,
     password: motDePasse,
-    options: { emailRedirectTo: `${site}/entree/confirmer`, data: { langue: await getLocale() } },
+    options: { emailRedirectTo: confirmation(hote), data: { langue } },
   });
   // Une adresse qui a déjà un compte : Supabase le dit (ou rend un compte sans identité) et
   // n'écrit rien ; le courriel « Vous avez déjà un compte » part par son lien magique, dont le
   // modèle ne contient aucun lien de connexion
   const dejaPrise = error?.code === "user_already_exists" || (!error && (data.user?.identities ?? []).length === 0);
   if (dejaPrise) {
-    await supabase.auth.signInWithOtp({ email: adresse, options: { shouldCreateUser: false, emailRedirectTo: `${site}/entree` } });
+    await supabase.auth.signInWithOtp({ email: adresse, options: { shouldCreateUser: false, emailRedirectTo: entreeDuCompte(hote, langue) } });
   } else if (error) {
     if (error.status === 429) return { erreur: t("tropDEssais"), adresse };
     if (error.code === "weak_password") return { erreur: t("refuse"), adresse };
@@ -70,8 +75,7 @@ export async function renvoyerConfirmation(_avant: EtatFormulaire, formulaire: F
   const t = await getTranslations("entree.erreurs");
   if (!adresse.includes("@")) return { erreur: t("adresse") };
   const supabase = await clientAdulte();
-  const site = siteDeLaRequete((await headers()).get("host"));
-  const { error } = await supabase.auth.resend({ type: "signup", email: adresse, options: { emailRedirectTo: `${site}/entree/confirmer` } });
+  const { error } = await supabase.auth.resend({ type: "signup", email: adresse, options: { emailRedirectTo: confirmation((await headers()).get("host")) } });
   if (error?.status === 429) return { erreur: t("dejaParti"), adresse };
   return { fait: true, adresse };
 }
@@ -81,8 +85,7 @@ export async function demanderNouveauMotDePasse(_avant: EtatFormulaire, formulai
   const adresse = String(formulaire.get("email") ?? "").trim();
   if (!adresse.includes("@")) return { erreur: (await getTranslations("entree.erreurs"))("adresse") };
   const supabase = await clientAdulte();
-  const site = siteDeLaRequete((await headers()).get("host"));
-  await supabase.auth.resetPasswordForEmail(adresse, { redirectTo: `${site}/entree/confirmer` });
+  await supabase.auth.resetPasswordForEmail(adresse, { redirectTo: retourDuCompte((await headers()).get("host"), langueOuSource(await getLocale()), "/entree/confirmer") });
   return { fait: true };
 }
 
@@ -107,14 +110,12 @@ export async function choisirMotDePasse(_avant: EtatFormulaire, formulaire: Form
  */
 export async function entrerAvecGoogle(): Promise<void> {
   const supabase = await clientAdulte();
-  const site = siteDeLaRequete((await headers()).get("host"));
-  // Un compte que Google crée prend la langue de la page d'où l'on vient (F16-AC01), au retour ; le français
-  // garde l'adresse de retour d'avant, celle que Supabase connaît
-  const langue = await getLocale();
+  // Un compte que Google crée prend la langue de la page d'où l'on vient (F16-AC01), au retour
+  const retour = retourDuCompte((await headers()).get("host"), langueOuSource(await getLocale()), "/entree/confirmer");
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",
     // Sur un ordinateur partagé, Google demande toujours quel compte utiliser
-    options: { redirectTo: `${site}/entree/confirmer${langue === "fr" ? "" : `?langue=${langue}`}`, queryParams: { prompt: "select_account" } },
+    options: { redirectTo: retour, queryParams: { prompt: "select_account" } },
   });
   redirect(error || !data.url ? "/entree?refus=echec" : data.url);
 }

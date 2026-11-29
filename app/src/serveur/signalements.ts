@@ -1,12 +1,13 @@
 import "server-only";
 import { headers } from "next/headers";
-import { envoyer } from "./courriel";
+import { contactDe, envoyer } from "./courriel";
+import { courrielDuRetrait, courrielDuSignalement, destinataire, type MotifDeSignalement } from "./courriels-du-site";
 import { adresseDuSite, env } from "./env";
 import { empreinte } from "./jetons";
 import { estUuid } from "./recit";
 import { clientService } from "./supabase";
 import { ADRESSE_VALIDE } from "@/domaine/bibliotheque";
-import { EDITEUR } from "@/domaine/textes-publics";
+import { NOMS_DES_LANGUES, type Langue } from "@/langues/langues";
 
 /**
  * Signaler un livre de la bibliothèque (F15, « Signaler » ; F15-AC14), et le retirer depuis
@@ -21,8 +22,7 @@ export const MOTIFS_DE_SIGNALEMENT = {
   "vie-privee": "Vie privée",
   droits: "Droits d’auteur",
   autre: "Autre",
-} as const;
-export type MotifDeSignalement = keyof typeof MOTIFS_DE_SIGNALEMENT;
+} as const satisfies Record<MotifDeSignalement, string>;
 const estMotif = (m: unknown): m is MotifDeSignalement => typeof m === "string" && Object.hasOwn(MOTIFS_DE_SIGNALEMENT, m);
 
 /** Une même adresse réseau ne signale pas plus de cinq fois dans l'heure : le formulaire n'est pas un canon à courriels. */
@@ -31,9 +31,8 @@ const COURRIEL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export type ResultatSignalement = { ok: true } | { ok: false; erreur: string };
 
-const contact = () => process.env.COURRIEL_CONTACT ?? EDITEUR.contact;
-
-export async function signaler(adresse: string, demande: { motif: unknown; passage: unknown; message: unknown; courriel: unknown }): Promise<ResultatSignalement> {
+/** Signaler, dans la langue de la page d'où l'on signale : l'accusé de réception la suit (F16.9). */
+export async function signaler(adresse: string, demande: { motif: unknown; passage: unknown; message: unknown; courriel: unknown }, langue: Langue = "fr"): Promise<ResultatSignalement> {
   if (!ADRESSE_VALIDE.test(adresse)) return { ok: false, erreur: "Ce livre n’est plus dans la bibliothèque." };
   if (!estMotif(demande.motif)) return { ok: false, erreur: "Choisissez un motif." };
   const message = typeof demande.message === "string" ? demande.message.replace(/[ \t]+/g, " ").trim().slice(0, 2000) : "";
@@ -51,33 +50,23 @@ export async function signaler(adresse: string, demande: { motif: unknown; passa
   const ip = (entetes.get("x-forwarded-for") ?? "").split(",")[0].trim() || entetes.get("x-real-ip") || "inconnue";
   const reseau = `r:${empreinte(`${ip}|signaler|${env.cleAcces}`)}`;
   const { count } = await base.from("signalements").select("id", { count: "exact", head: true }).eq("reseau", reseau).gte("recu_le", new Date(Date.now() - 3_600_000).toISOString());
-  if ((count ?? 0) >= SIGNALEMENTS_PAR_HEURE) return { ok: false, erreur: `Trop de signalements depuis cette connexion. Écrivez à ${contact()}.` };
+  if ((count ?? 0) >= SIGNALEMENTS_PAR_HEURE) return { ok: false, erreur: `Trop de signalements depuis cette connexion. Écrivez à ${contactDe(langue)}.` };
 
   const { error } = await base.from("signalements").insert({ projet_id: livre.projet_id, adresse, motif: demande.motif, passage, message, courriel, reseau });
   if (error) return { ok: false, erreur: "Le signalement n’a pas pu être envoyé. Réessayez dans un moment." };
 
   const lien = `${adresseDuSite()}/bibliotheque/${adresse}`;
   await Promise.all([
+    courrielDuSignalement(courriel, langue, { titre, motif: demande.motif, adresse }),
     envoyer({
-      a: courriel,
-      sujet: "Votre signalement est reçu — Il était une classe",
-      texte: [
-        "Bonjour,",
-        "",
-        `Votre signalement du livre « ${titre} » (${MOTIFS_DE_SIGNALEMENT[demande.motif]}) est bien reçu. L’équipe d’Il était une classe le lit et décide s’il faut retirer le livre ; elle peut vous écrire à cette adresse. La classe ou l’auteur du livre ne reçoit pas votre signalement.`,
-        "",
-        `Le livre : ${lien}`,
-        "",
-        `Il était une classe — ${adresseDuSite()}`,
-      ].join("\n"),
-    }),
-    envoyer({
-      a: contact(),
+      a: contactDe("fr"),
       sujet: `Signalement : « ${titre} » — ${MOTIFS_DE_SIGNALEMENT[demande.motif]}`,
       texte: [
         `Livre : « ${titre} », ${lien}`,
         `Motif : ${MOTIFS_DE_SIGNALEMENT[demande.motif]}${passage ? `, passage ${passage}` : ""}`,
         `De : ${courriel}`,
+        // Il répond dans la langue de qui écrit (F16.9)
+        ...(langue === "fr" ? [] : [`Langue : ${NOMS_DES_LANGUES[langue]}`]),
         "",
         message,
         "",
@@ -150,27 +139,8 @@ export async function retirerParLePorteur(projetId: string, motif: string): Prom
     .eq("projet_id", projetId);
   if (error) return { ok: false, courriel: false };
   await base.from("signalements").update({ traite_le: maintenant, decision: "retire" }).eq("projet_id", projetId).is("traite_le", null);
-  const { data: compte } = await base.auth.admin.getUserById(l.enseignant_id as string);
-  const courriel = compte.user?.email
-    ? await envoyer({
-        a: compte.user.email,
-        sujet: `« ${titre} » n’est plus dans la bibliothèque — Il était une classe`,
-        texte: [
-          "Bonjour,",
-          "",
-          `L’éditeur du site a retiré « ${titre} » de la bibliothèque.`,
-          "",
-          "Le motif :",
-          texte,
-          "",
-          "Votre projet n’a pas changé : rien n’est effacé. Vous pouvez corriger le livre, puis le proposer de nouveau depuis « Imprimer et partager ».",
-          "",
-          `Pour en savoir plus, répondez à ${contact()}.`,
-          "",
-          `Il était une classe — ${adresseDuSite()}`,
-        ].join("\n"),
-      })
-    : false;
+  const { a, langue } = await destinataire(l.enseignant_id as string);
+  const courriel = a ? await courrielDuRetrait(a, langue, titre, texte) : false;
   return { ok: true, courriel };
 }
 
