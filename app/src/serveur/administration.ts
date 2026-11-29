@@ -2,6 +2,8 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { enseignantCourant, type Enseignant } from "./adulte";
 import { courrielDuPartageRetire, destinataire } from "./courriels-du-site";
+import { languesOuvertes } from "@/langues/adresses";
+import { lePaysCompte, venteAilleursDansLUnion, voieAVerifier, type Voie } from "@/domaine/pays-de-vente";
 import { offreActuelle } from "./offre";
 import { clientService } from "./supabase";
 import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
@@ -39,23 +41,40 @@ export type Tableau = {
   depenseUsd: number;
   depenseEuros: number;
   appels: number;
-  /** Les ventes du mois */
-  ventes: { nombre: number; montant: number; pass: number; recharges: number };
+  /** Les ventes du mois ; `marchand`, celles du marchand officiel, et la taxe qu'il retient dessus (F16-AC30) */
+  ventes: { nombre: number; montant: number; pass: number; recharges: number; marchand: number; taxe: number };
+  /** Les ventes directes de l'année dans l'Union hors de France, en centimes : 10 000 € au plus (F16.7) */
+  ventesDansLUnion: number;
+  /** Les ventes dont le pays lu par Stripe contredit la voie, les plus récentes d'abord */
+  aVerifier: { session: string; le: string; montant: number; voie: Voie; pays: string; declare: string | null }[];
+  /** « Ventes hors de l'Union », par le marchand officiel */
+  marchandHorsUnion: boolean;
   paiementOuvert: boolean;
   /** Tel que réglé, même vente fermée, où il ne vaut rien */
   livrePayant: boolean;
+};
+
+/** Au-delà, les ventes dans l'Union hors de France suivent les règles de chaque pays (F16.7) : en centimes d'euro. */
+export const SEUIL_DE_L_UNION = 1_000_000;
+
+/** Le premier instant de l'année, heure de Paris : le mois de janvier de la même horloge. */
+const debutDeLAnnee = (): string => {
+  const annee = new Intl.DateTimeFormat("en-CA", { timeZone: FUSEAU_PAR_DEFAUT, year: "numeric" }).format(new Date());
+  return debutDuMois(new Date(`${annee}-01-15T12:00:00Z`));
 };
 
 /** Le tableau de l'administration (F14-AC23). */
 export async function tableau(): Promise<Tableau> {
   const base = clientService();
   const debut = debutDuMois();
-  const [{ data: comptes }, { data: appels }, { data: ventes }, offre, { data: reglages }] = await Promise.all([
+  const [{ data: comptes }, { data: appels }, { data: ventes }, offre, { data: reglages }, { data: venduesCetteAnnee }, { data: contredites }] = await Promise.all([
     base.rpc("comptes_pour_l_administration"),
     base.from("appels_ia").select("cout_usd").gte("commence_le", debut),
-    base.from("paiements").select("achat, montant").gte("recu_le", debut),
+    base.from("paiements").select("achat, montant, voie, taxe").gte("recu_le", debut),
     offreActuelle(base),
     base.from("reglages_application").select("euros_par_dollar, livre_payant").single(),
+    base.from("paiements").select("montant, pays, pays_declare").eq("voie", "direct").gte("recu_le", debutDeLAnnee()),
+    base.from("paiements").select("session, recu_le, montant, voie, pays, pays_declare").not("pays", "is", null).order("recu_le", { ascending: false }).limit(1000),
   ]);
   const depenseUsd = (appels ?? []).reduce((t, a) => t + Number(a.cout_usd ?? 0), 0);
   const v = ventes ?? [];
@@ -72,7 +91,19 @@ export async function tableau(): Promise<Tableau> {
       montant: v.reduce((t, p) => t + Number(p.montant), 0),
       pass: v.filter((p) => p.achat === "pass").length,
       recharges: v.filter((p) => p.achat === "recharge").length,
+      marchand: v.filter((p) => p.voie === "marchand").reduce((t, p) => t + Number(p.montant), 0),
+      taxe: v.reduce((t, p) => t + Number(p.taxe ?? 0), 0),
     },
+    ventesDansLUnion: (venduesCetteAnnee ?? []).reduce((t, p) => {
+      const pays = (p.pays ?? p.pays_declare) as string | null;
+      return pays && venteAilleursDansLUnion(pays) ? t + Number(p.montant) : t;
+    }, 0),
+    // Tant que rien ne distingue les pays, une vente d'ailleurs est une vente comme les autres
+    aVerifier: (lePaysCompte({ marchand: offre.marchandHorsUnion, langues: languesOuvertes() }) ? (contredites ?? []) : [])
+      .filter((p) => voieAVerifier(p.voie as Voie, p.pays as string))
+      .slice(0, 20)
+      .map((p) => ({ session: p.session as string, le: p.recu_le as string, montant: Number(p.montant), voie: p.voie as Voie, pays: p.pays as string, declare: (p.pays_declare as string | null) ?? null })),
+    marchandHorsUnion: offre.marchandHorsUnion,
     paiementOuvert: offre.paiementOuvert,
     livrePayant: reglages?.livre_payant === true,
   };
@@ -181,5 +212,14 @@ export async function reglerLePaiement(ouvert: boolean): Promise<boolean> {
  */
 export async function reglerLeLivrePayant(payant: boolean): Promise<boolean> {
   const { error } = await clientService().from("reglages_application").update({ livre_payant: payant }).eq("id", true);
+  return !error;
+}
+
+/**
+ * « Ventes hors de l'Union » (F16-AC30) : allumé, elles passent par le marchand officiel. À n'allumer qu'une fois
+ * Managed Payments ouvert chez Stripe : sans lui, la page de paiement ne s'ouvre pas pour ces acheteurs.
+ */
+export async function reglerLeMarchand(ouvert: boolean): Promise<boolean> {
+  const { error } = await clientService().from("reglages_application").update({ marchand_hors_union: ouvert }).eq("id", true);
   return !error;
 }

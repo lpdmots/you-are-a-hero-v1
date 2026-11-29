@@ -1,13 +1,14 @@
 "use client";
 
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
-import { useEffect, useState, useTransition, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { offreDuProjet, type OffreDuProjet } from "@/app/[langue]/(adulte)/projet/actions-offre";
 import { acheterLePass } from "@/app/[langue]/(adulte)/projet/actions-paiement";
 import { enEuros, type Limite, type Limites, type Offre } from "@/domaine/offre";
 import { adresseRepereEnGrand } from "@/domaine/visuels";
 import { formaterDate } from "@/langues/formats";
 import type { Langue } from "@/langues/langues";
+import { useAchat } from "./Achat";
 import { Bulle } from "./Bulle";
 import { Dialogue } from "./Dialogue";
 import { Icone } from "./Icone";
@@ -55,16 +56,7 @@ export function CarteDuPass({ titre, offre, enTete = "scenes", recuLe = null }: 
 export function AcheterLePass({ projetId, offre, plein = true, avecPrix = true }: { projetId: string; offre: Offre; plein?: boolean; avecPrix?: boolean }) {
   const t = useTranslations("etoiles.pass");
   const langue = useLocale();
-  const [enCours, lancer] = useTransition();
-  const [erreur, setErreur] = useState<string | null>(null);
-  const acheter = () =>
-    lancer(async () => {
-      setErreur(null);
-      // Un abandon chez Stripe ramène ici (F14-AC20)
-      const r = await acheterLePass(projetId, `${window.location.pathname}${window.location.search}`);
-      if (r.ok) window.location.assign(r.adresse);
-      else setErreur(r.erreur);
-    });
+  const { lancer: acheter, enCours, erreur, question } = useAchat((retour, pays) => acheterLePass(projetId, retour, pays));
   return (
     <>
       <button type="button" className={`btn ${plein ? "btn--primaire" : ""}`} onClick={acheter} disabled={enCours} aria-busy={enCours || undefined}>
@@ -75,6 +67,7 @@ export function AcheterLePass({ projetId, offre, plein = true, avecPrix = true }
           {erreur}
         </span>
       ) : null}
+      {question}
     </>
   );
 }

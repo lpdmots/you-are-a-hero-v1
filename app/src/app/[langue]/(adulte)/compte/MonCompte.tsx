@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useId, useState, useTransition, type ReactNode } from "react";
 import { choisirLaLangue, choisirLePapier, enregistrerNomAffiche, reglerAidesIa, supprimerMonCompte } from "@/app/[langue]/(adulte)/actions-compte";
 import { acheterUneRecharge } from "@/app/[langue]/(adulte)/projet/actions-paiement";
+import { useAchat } from "@/composants/Achat";
 import { Bulle } from "@/composants/Bulle";
 import { Dialogue } from "@/composants/Dialogue";
 import { Icone } from "@/composants/Icone";
@@ -60,8 +61,7 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
   const [, lancer] = useTransition();
   // Montrés aussitôt, gardés ensuite : un réglage ne doit pas attendre le serveur pour changer
   const [ia, setIa] = useState(reglagesIa);
-  const [rechargeEnCours, lancerRecharge] = useTransition();
-  const [erreurRecharge, setErreurRecharge] = useState<string | null>(null);
+  const { lancer: recharger, enCours: rechargeEnCours, erreur: erreurRecharge, question: paysDeLAchat } = useAchat(acheterUneRecharge);
   // « Supprimer mon compte » : l'adresse retapée, puis la suppression (F14-AC26)
   const [supprimer, setSupprimer] = useState<string | null>(null);
   const [erreurSuppression, setErreurSuppression] = useState<string | null>(null);
@@ -123,13 +123,6 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
       <VignettesDeTuto tutos={[VIDEO_IA]} />
     </div>
   ) : null;
-  const recharger = () =>
-    lancerRecharge(async () => {
-      setErreurRecharge(null);
-      const r = await acheterUneRecharge(`${window.location.pathname}${window.location.search}`);
-      if (r.ok) window.location.assign(r.adresse);
-      else setErreurRecharge(r.erreur);
-    });
 
   return (
     <div className={`page ${styles.page}`}>
@@ -187,6 +180,7 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
               </button>
             ) : null}
           </div>
+          {paysDeLAchat}
           {erreurRecharge ? (
             <p className="erreur" role="alert">
               {erreurRecharge}

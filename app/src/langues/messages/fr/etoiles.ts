@@ -11,6 +11,23 @@ export const etoiles = {
     pasOuvert: "Le paiement n’a pas pu s’ouvrir. Réessayez dans un moment.",
     projetInconnu: "Projet inconnu.",
     dejaPass: "Ce livre a déjà son pass.",
+    pasDansCePays: "Les étoiles ne se vendent pas encore dans votre pays.",
+    /** Ce qui part chez Stripe : la case de renonciation, le libellé et la ligne de chaque achat */
+    renonciation: "Je demande l’accès immédiat et renonce à mon droit de rétractation.",
+    pass: "Pass du livre « {titre} »",
+    passDetail: "Scènes et images sans limite pour ce livre, et {n} étoiles ✦ pour les aides IA. Payé une fois.",
+    recharge: "Recharge de {n} étoiles pour les aides IA",
+    rechargeDetail: "{n} étoiles ✦ ajoutées à votre compte, pour les aides IA de tous vos projets.",
+  },
+  /** Le pays de l'acheteur, demandé avant la page de paiement (F16-AC30) */
+  pays: {
+    titre: "Dans quel pays habitez-vous ?",
+    libelle: "Votre pays",
+    choisir: "Choisissez votre pays",
+    continuer: "Continuer vers le paiement",
+    pourquoi: "Les taxes dépendent de votre pays.",
+    marchand: "Vente par Link, un service de Stripe, qui se charge des taxes de votre pays. Le prix peut s’afficher dans votre monnaie.",
+    refus: "Les étoiles ne se vendent pas encore dans ce pays.",
   },
   /** Le pass d'un livre, son étiquette et son dialogue (`OffreDuPass`) */
   pass: {
@@ -85,6 +102,7 @@ export const etoiles = {
   /** La page de paiement simulée, pour les essais seulement */
   simulation: {
     titre: "Paiement simulé",
+    marchand: "Vendu par Link, taxes comprises.",
     aide: "Essais seulement : aucune carte n'est débitée.",
     carteRefusee: "Carte refusée",
     cocher: "Cochez la case pour payer.",

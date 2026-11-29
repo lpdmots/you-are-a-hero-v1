@@ -58,7 +58,13 @@ comptes » autorisé et construit en local le 29 novembre 2026** (courriels du s
 Supabase dans la langue du compte, le français identique au caractère près, hook d'envoi éteint
 pour le second expéditeur, retours dans la bonne langue, sans migration, rien poussé ; réglages
 des fournisseurs dans [app/README.md](app/README.md), « Langues, lot 6 » ; ses précisions
-confirmées par lui le même jour, trois retouches portées en français à sa demande) ; les autres lots attendent son instruction.
+confirmées par lui le même jour, trois retouches portées en français à sa demande) ; **lot 7
+« Paiement » autorisé et construit en local le 29 novembre 2026** (Managed Payments ouvert à la
+France d'après la documentation de Stripe, page de paiement dans les cinq langues, ventes hors de
+l'Union par lui derrière un interrupteur éteint, pays confirmé par l'acheteur, retour sur le bon
+site, migration `voie_des_paiements` en base locale seulement, le français identique, rien poussé
+ni réglé chez Stripe ; réglages dans [app/README.md](app/README.md), « Langues, lot 7 » ; ses
+précisions restent à confirmer) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

@@ -323,3 +323,9 @@
   font-size: var(--t-s);
   color: var(--graphite-2);
 }
+
+/* Le pays de l'acheteur, demandé avant un achat hors du site français (F16-AC30) */
+.pays {
+  width: 100%;
+  margin: 4px 0 2px;
+}

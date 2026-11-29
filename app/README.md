@@ -366,6 +366,51 @@ les points 5 à 8 se font à l'ouverture (lot 12).**
    `onceuponaclassroom.com` (à vérifier d'abord dans Search Console, lot 8) ; Google peut
    alors demander une nouvelle vérification.
 
+## Langues, lot 7 : le paiement
+
+La page de Stripe est dans la langue du compte, le prix en euros (F16-AC29). Hors de l'Union,
+la vente passe par Stripe Managed Payments (« Sold through Link »), qui se charge de la taxe
+du pays (F16-AC30) ; règle des pays dans `src/domaine/pays-de-vente.ts`. Interrupteur « Ventes
+hors de l'Union », dans l'administration, **éteint**. Essai, Stripe simulé :
+
+```bash
+LANGUES_OUVERTES=1 npm run captures -- langues-paiement
+```
+
+Réglages à faire par le porteur, dans cet ordre, aucune clé dans la conversation. **Les points
+1 à 4 peuvent se faire avant l'ouverture, sans effet sur le site français ; les points 5 à 7 se
+font à l'ouverture (lot 12).** L'acceptation des conditions de Stripe revient à la
+micro-entreprise.
+
+1. **Stripe, mode réel, l'accès.** Ouvrir https://dashboard.stripe.com/settings/managed-payments :
+   la page propose-t-elle d'activer Managed Payments, ou dit-elle que le compte n'y a pas
+   accès ? Si elle demande ce qui se vend : « étoiles, des crédits d'aide par IA utilisables
+   seulement dans l'application, ni cessibles ni échangeables contre de l'argent », code de taxe
+   `txcd_10105001` (AI as a Service, cloud, personal use). En cas de refus, s'arrêter là : le
+   dire, Paddle serait étudié. Activer ne change rien aux ventes actuelles : chaque session le
+   demande.
+2. **Stripe, Settings, Business, Public details :** l'adresse d'assistance à jour. Link y écrit,
+   et peut rembourser seul sans réponse sous 48 heures.
+3. **Stripe, mode d'essai.** Activer Managed Payments de même en mode d'essai ; avec une clé
+   d'essai (`sk_test_…`) dans `.env.local`, allumer l'interrupteur dans l'administration
+   locale, acheter une recharge depuis un compte anglais (pays : Royaume-Uni) avec la carte
+   `4242…`. À regarder : la page en anglais, la taxe comprise, le retour, les 100 ✦, et dans
+   l'administration la taxe retenue.
+4. **Stripe, la clé restreinte** (`rk_…`) : sa compatibilité n'est pas documentée. Refaire
+   l'achat du point 3 avec une clé restreinte d'essai aux mêmes droits que la vraie
+   (Checkout Sessions en écriture) ; si Stripe la refuse, le journal du serveur nomme le droit
+   qui manque (« Stripe : session refusée… »), à ajouter à la vraie.
+5. **Migration `voie_des_paiements`,** avec les autres, avant le code.
+6. **Rien à changer** au webhook (même compte, mêmes événements, même adresse) ni à la clé,
+   sauf le point 4. Les factures de la vente directe restent réglées dans « Invoices », celles
+   du marchand partent de Link.
+7. **Administration, « Ventes hors de l'Union » : Allumer,** seulement si le point 1 est acquis.
+   Éteint, langues ouvertes, les acheteurs hors de l'Union lisent « pas encore dans ce pays ».
+   Après la première vente : Stripe, Développeurs, Webhooks, l'avis est reçu (200).
+
+Pour la comptabilité : Stripe émet des factures pour le compte de la micro-entreprise
+(autofacturation, dans le tableau de bord), et retient la taxe sur chaque vente du marchand.
+
 ## Étape 9, lot 3 : les étoiles
 
 Les valeurs de l'offre sont dans la table `reglages_application` (une ligne) : étoiles

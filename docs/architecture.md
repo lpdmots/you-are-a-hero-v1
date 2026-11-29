@@ -2367,6 +2367,21 @@ Lot 4 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
   en dépendent et non son empreinte ; un adulte qui change de langue le
   recompose.
 
+## Paiement hors de l'Union (29 novembre 2026)
+
+Lot 7 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
+[F16.7](specifications.md#f167--paiement-et-taxes).
+
+- **Deux voies, une session :** `parametresDeLaSession` pose `managed_payments[enabled]`, la
+  taxe comprise (`tax_behavior: inclusive`) et le code de taxe, et retire ce que le marchand
+  refuse ; version de l'API épinglée pour lui seul. `custom_text` et `consent_collection`
+  sont aussi retirés : refusés aux liens de paiement du marchand, ils ne sont pas documentés
+  pour ses sessions.
+- **Pays :** `x-vercel-ip-country` propose, l'acheteur déclare, `customer_details.address.country`
+  constate. Un blocage avant paiement demanderait une capture manuelle, qui changerait la
+  vente française : écarté.
+- **Un paiement** garde sa voie, ses deux pays et la taxe retenue ; son montant reste en euros.
+
 ## Vérifications avant décision technique
 
 - **Développement :** compatibilité de l'éditeur et des choix, accès adulte

@@ -6,23 +6,27 @@ import { pageDuSite } from "@/domaine/offre";
 import { EDITEUR } from "@/domaine/textes-publics";
 import { adresseRepere } from "@/domaine/visuels";
 import { exigerEnseignant } from "@/serveur/adulte";
-import { adresseDuSite } from "@/serveur/env";
+import { siteDeLaRequete } from "@/serveur/langues";
 import { offreActuelle } from "@/serveur/offre";
 import { estUuid } from "@/serveur/recit";
 import { SEAU } from "@/serveur/images";
 import { ouvrirLePaiement, paiementInstalle } from "@/serveur/stripe";
 import { clientService } from "@/serveur/supabase";
+import { voieDeLAchat, type PaysDemande } from "@/serveur/vente";
 
 /**
  * Acheter (F14-AC18, AC19) : le pass d'un projet ou une recharge d'étoiles, par Stripe Checkout.
  * Rien ne se vend « Paiement ouvert » éteint, ni au porteur ; le pass, seulement « Livre payant »
  * allumé. Le prix vient des réglages de
- * l'application (F14-AC21). `retour` : la page d'où l'on part, où ramène un abandon (F14-AC20).
+ * l'application (F14-AC21). `retour` : la page d'où l'on part, où ramène un abandon (F14-AC20) ; on
+ * revient sur le site d'où l'on est parti, dont le témoin de connexion vaut seul (F16.2).
+ *
+ * `pays` : celui que l'acheteur vient de dire, quand la réponse le lui a demandé (F16-AC30).
  */
-type Reponse = { ok: true; adresse: string } | { ok: false; erreur: string };
+export type ReponseDAchat = { ok: true; adresse: string } | { ok: false; erreur: string } | { ok: false; demande: PaysDemande };
 
-// Les refus, dans la langue de la page (`etoiles.paiement`). Le libellé et la description partent chez
-// Stripe, dont la page reste en français jusqu'au lot 7 (F16) : ils ne se traduisent pas ici.
+// Les refus, dans la langue de la page (`etoiles.paiement`) ; ce qui part chez Stripe (libellé, description,
+// renonciation), dans la langue du compte, celle de la page de paiement (F16-AC29).
 
 /**
  * L'image du projet sur la page de Stripe, qui doit pouvoir la lire : l'image importée, par un
@@ -44,7 +48,7 @@ async function imageDuProjet(
   return `${site.startsWith("https://") ? site : `https://${EDITEUR.site}`}${visuel}`;
 }
 
-export async function acheterLePass(projetId: string, retour?: string): Promise<Reponse> {
+export async function acheterLePass(projetId: string, retour?: string, pays?: string): Promise<ReponseDAchat> {
   const e = await exigerEnseignant();
   const t = await getTranslations("etoiles.paiement");
   if (!estUuid(projetId)) return { ok: false, erreur: t("projetInconnu") };
@@ -56,11 +60,16 @@ export async function acheterLePass(projetId: string, retour?: string): Promise<
   if (!projet) return { ok: false, erreur: t("projetInconnu") };
   if (!offre.livrePayant || e.createur || !paiementInstalle()) return { ok: false, erreur: t("ferme") };
   if (pass) return { ok: false, erreur: t("dejaPass") };
-  const site = adresseDuSite((await headers()).get("host"));
+  const vente = await voieDeLAchat(e.langue, offre, pays);
+  if ("demande" in vente) return { ok: false, demande: vente.demande };
+  if ("refus" in vente) return { ok: false, erreur: t("pasDansCePays") };
+  const site = siteDeLaRequete((await headers()).get("host"));
+  const ta = await getTranslations({ locale: e.langue, namespace: "etoiles.paiement" });
   const adresse = await ouvrirLePaiement({
     achat: "pass", projetId, enseignantId: e.id, courriel: e.courriel, montant: offre.prixDuPass,
-    libelle: `Pass du livre « ${String(projet.titre).slice(0, 120)} »`,
-    description: `Scènes et images sans limite pour ce livre, et ${offre.etoilesDuPass} étoiles ✦ pour les aides IA. Payé une fois.`,
+    langue: e.langue, renonciation: ta("renonciation"), ...vente,
+    libelle: ta("pass", { titre: String(projet.titre).slice(0, 120) }),
+    description: ta("passDetail", { n: offre.etoilesDuPass }),
     image: await imageDuProjet(e, projet, site),
     merci: `${site}/paiement/merci`,
     abandon: `${site}${pageDuSite(retour, `/projet/${projetId}/plan`)}`,
@@ -76,17 +85,22 @@ export async function offreDeRecharge(): Promise<{ prix: number; etoiles: number
   return { prix: offre.prixDeLaRecharge, etoiles: offre.etoilesDeLaRecharge };
 }
 
-export async function acheterUneRecharge(retour?: string): Promise<Reponse> {
+export async function acheterUneRecharge(retour?: string, pays?: string): Promise<ReponseDAchat> {
   const e = await exigerEnseignant();
   const [offre, t] = await Promise.all([offreActuelle(), getTranslations("etoiles.paiement")]);
   if (!offre.paiementOuvert || e.createur || !paiementInstalle()) return { ok: false, erreur: t("ferme") };
-  const site = adresseDuSite((await headers()).get("host"));
+  const vente = await voieDeLAchat(e.langue, offre, pays);
+  if ("demande" in vente) return { ok: false, demande: vente.demande };
+  if ("refus" in vente) return { ok: false, erreur: t("pasDansCePays") };
+  const site = siteDeLaRequete((await headers()).get("host"));
+  const ta = await getTranslations({ locale: e.langue, namespace: "etoiles.paiement" });
   // Payée, elle ramène où l'on était, avec son merci (F14-AC38, AC44) ; abandonnée, là aussi
   const page = pageDuSite(retour, "/compte");
   const adresse = await ouvrirLePaiement({
     achat: "recharge", enseignantId: e.id, courriel: e.courriel, montant: offre.prixDeLaRecharge,
-    libelle: `Recharge de ${offre.etoilesDeLaRecharge} étoiles pour les aides IA`,
-    description: `${offre.etoilesDeLaRecharge} étoiles ✦ ajoutées à votre compte, pour les aides IA de tous vos projets.`,
+    langue: e.langue, renonciation: ta("renonciation"), ...vente,
+    libelle: ta("recharge", { n: offre.etoilesDeLaRecharge }),
+    description: ta("rechargeDetail", { n: offre.etoilesDeLaRecharge }),
     merci: `${site}/paiement/merci?retour=${encodeURIComponent(page)}`,
     abandon: `${site}${page}`,
   });

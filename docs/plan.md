@@ -6238,7 +6238,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lots 1 à 4 autorisés le même jour et lots 5 et 6 le 29 novembre, chacun pour lui seul, et construits en
+  lots 1 à 4 autorisés le même jour et lots 5 à 7 le 29 novembre, chacun pour lui seul, et construits en
   local (plus bas) ; les autres attendent son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
@@ -6708,6 +6708,77 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    l'Union par le marchand officiel retenu (F16-AC29, AC30). Migration si la
    vente garde le pays ou le marchand de chaque paiement. *Dépend de 2.
    Preuve :* un achat en mode d'essai dans chaque langue.
+   **Construit en local le 29 novembre 2026** (autorisé le même jour pour ce lot
+   seul, « lance le lot 7 dans un autre chat »), un commit, rien poussé, rien appliqué
+   à la vraie base, rien ouvert ni réglé chez Stripe, Stripe jamais appelé :
+   - *Vérification de Managed Payments* (documentation lue le 29 novembre 2026) :
+     - Documenté : la France parmi les pays du vendeur, intégration directe seulement
+       ([éligibilité](https://docs.stripe.com/payments/managed-payments/eligibility)) ;
+       ouvert à tous le 22 avril 2026
+       ([journal](https://docs.stripe.com/payments/managed-payments/changelog)) ; 3,5 % du
+       montant, taxe comprise, en plus des frais habituels
+       ([prix](https://support.stripe.com/questions/managed-payments-pricing)) ; Checkout
+       hébergé, `managed_payments[enabled]` par session, API `2025-03-31.basil` au moins,
+       produit décrit en ligne admis avec un code de taxe, et les paramètres refusés
+       (facture, moyens de paiement, taxe automatique, `adaptive_pricing`)
+       ([Checkout](https://docs.stripe.com/payments/managed-payments/update-checkout)) ;
+       reçu et facture envoyés par Link, remboursement par le vendeur, ou par Link dans
+       les 60 jours, litiges tenus par Stripe
+       ([fonctionnement](https://docs.stripe.com/payments/managed-payments/how-it-works)) ;
+       taxe prise en charge dans plus de 80 pays, sans le Chili, la Colombie, le Brésil ni
+       l'Argentine ([taxes](https://docs.stripe.com/payments/managed-payments/tax-compliance)) ;
+       l'avis garde le montant en euros quand l'acheteur paie dans sa monnaie
+       ([Adaptive Pricing](https://docs.stripe.com/payments/currencies/localize-prices/adaptive-pricing)) ;
+       autofacturation de la micro-entreprise par Link, refus de la « monnaie virtuelle »
+       ([conditions](https://stripe.com/legal/ssa-services-terms#stripe-managed-payments)).
+     - Non documenté : les clés restreintes ; la micro-entreprise en particulier (les
+       conditions générales admettent l'entrepreneur individuel) ; la renonciation au droit
+       de rétractation ; les étoiles face à la « monnaie virtuelle » (l'exemple de la
+       documentation vend « 1000 tokens »).
+     - Seulement dans le tableau de bord : l'accès de ce compte (`app/README.md`,
+       « Langues, lot 7 », point 1).
+     - Paddle n'a donc pas été étudié : il ne servirait que si ce point est refusé.
+   - *Page de paiement :* dans la langue du compte (`en-GB`, `de`, `es`, `it`), libellé,
+     description et renonciation traduits, prix inchangé en euros, jamais converti dans
+     l'Union ; retour sur le site d'où l'achat est parti (renvoyé ici par le lot 6).
+   - *Deux voies* (`app/src/domaine/pays-de-vente.ts`, `serveur/vente.ts`,
+     `composants/Achat.tsx`) : directe ou par le marchand, d'après le pays de l'acheteur ;
+     règle en F16.7. La page du marchand ne reçoit ni case de renonciation ni facture de
+     notre part : il tient les siennes. L'avis de Stripe, le solde et la page de
+     remerciement servent aux deux.
+   - *Administration :* interrupteur « Ventes hors de l'Union », éteint ; part du marchand et
+     taxe retenue dans les ventes du mois ; ventes de l'année dans l'Union hors de France
+     sur 10 000 € ; ventes dont le pays lu par Stripe contredit la voie.
+   - *Migration `voie_des_paiements`* (base locale seulement) : `paiements.voie`, `pays`,
+     `pays_declare`, `taxe` ; `reglages_application.marchand_hors_union`, éteint ;
+     `enregistrer_paiement` recréée avec quatre valeurs facultatives, si bien que le code
+     déjà en ligne continue d'inscrire. Elle s'applique avant le code.
+   - *Français :* les paramètres envoyés à Stripe pour une recharge et pour un pass sont
+     ceux d'avant, un à un (test) ; parcours identique dans l'Union.
+   - *Preuve :* un achat simulé joué dans les cinq langues, puis hors de l'Union (refus,
+     marchand, compte français en Suisse, administration), captures relues
+     (`LANGUES_OUVERTES=1 npm run captures -- langues-paiement`). Simulé et non en mode
+     d'essai : la clé locale n'étant pas lue, rien ne dit qu'elle est d'essai. Vérification
+     (726 tests) et tests contre la base (546) verts. Parcours non lancés, selon sa règle.
+   - **Précisions prises en construisant, à lui faire confirmer :**
+     1. *Monnaie locale chez le marchand,* imposée : l'acheteur britannique lit des livres ;
+        le prix reste fixé à 5 €, taxe comprise (au Royaume-Uni, environ 4,17 € avant frais).
+     2. *Pays que le marchand ne couvre pas* (Amérique latine hors Mexique, Maghreb, une
+        grande partie de l'Afrique) : refusés, plutôt que vendus sans que personne ne
+        collecte la taxe.
+     3. *À l'ouverture, la règle vaut aussi pour un compte français :* en Suisse ou au Canada
+        il passe par le marchand, au Maroc ou au Sénégal il n'achète plus. Dans l'Union et
+        les territoires français, rien ne change.
+     4. *Territoires français et Monaco en vente directe,* Nouvelle-Calédonie et Polynésie
+        comprises.
+     5. *Le pays déclaré décide,* un pays de carte contraire se signale après coup sans rien
+        bloquer ni retenir les étoiles.
+   - *Vu, non repris :* un remboursement ne retire ni étoiles ni chiffre, dans les deux
+     voies, comme aujourd'hui, et Link peut rembourser seul pendant 60 jours ; le nom de la
+     page de Stripe reste « Il était une classe » dans toutes les langues, et son lien vers
+     les conditions mène à la page française (un seul par compte) ; la page
+     Confidentialité ne dit pas encore que l'achat garde le pays (lot 8) ; en anglais,
+     « No request was sent on your part » se dirait mieux « No request was sent. »
 8. **Pages publiques.** Accueil, « Aide », le guide adapté par pays, la page
    de l'auteur seul, la page pour les professeurs de langue, les textes
    juridiques (la version française faisant foi), `llms.txt`, plan du site,

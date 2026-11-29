@@ -3,12 +3,12 @@ import Link from "next/link";
 import { NePasCompterCeNavigateur } from "@/composants/Mesure";
 import { enEuros } from "@/domaine/offre";
 import { livresAChoisir } from "@/serveur/accueil";
-import { codeDuLien, exigerLePorteur, partageDuLien, tableau } from "@/serveur/administration";
+import { SEUIL_DE_L_UNION, codeDuLien, exigerLePorteur, partageDuLien, tableau } from "@/serveur/administration";
 import { imagesARelire } from "@/serveur/bibliotheque";
 import { nombreDeLivresARelire } from "@/serveur/relecture-des-livres";
 import { nombreDeSignalements } from "@/serveur/signalements";
 import {
-  basculerLeLivrePayant, basculerLePaiement, chercherLePartage, choisirPourLAccueilAdmin, echangerLesLivresAdmin, retirerPartage,
+  basculerLeLivrePayant, basculerLeMarchand, basculerLePaiement, chercherLePartage, choisirPourLAccueilAdmin, echangerLesLivresAdmin, retirerPartage,
 } from "./actions";
 import styles from "./admin.module.css";
 import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
@@ -79,6 +79,7 @@ export default async function Administration({ searchParams }: { searchParams: P
               {enEuros(t.ventes.montant)}{" "}
               <span>
                 {t.ventes.pass} pass · {t.ventes.recharges} recharge{t.ventes.recharges > 1 ? "s" : ""}
+                {t.ventes.marchand ? ` · dont ${enEuros(t.ventes.marchand)} par le marchand, ${enEuros(t.ventes.taxe)} de taxe retenue` : ""}
               </span>
             </dd>
           </div>
@@ -94,6 +95,20 @@ export default async function Administration({ searchParams }: { searchParams: P
           </span>
           <button type="submit" className="btn btn--petit">
             {t.paiementOuvert ? "Éteindre" : "Allumer"}
+          </button>
+        </form>
+        {/* Le marchand officiel ne s'allume qu'une fois Managed Payments ouvert chez Stripe (F16-AC30) */}
+        <form action={basculerLeMarchand.bind(null, !t.marchandHorsUnion)} className={styles.interrupteur}>
+          <span>
+            Ventes hors de l’Union : <strong>{t.marchandHorsUnion ? "allumé" : "éteint"}</strong>
+            <small>
+              {t.marchandHorsUnion
+                ? " — vendues par le marchand officiel de Stripe, qui se charge des taxes."
+                : " — à allumer quand Managed Payments est ouvert chez Stripe."}
+            </small>
+          </span>
+          <button type="submit" className="btn btn--petit">
+            {t.marchandHorsUnion ? "Éteindre" : "Allumer"}
           </button>
         </form>
         {/* Le livre payant ne vaut qu'avec la vente ouverte ; les projets nés gratuits restent sans limite (F14-AC54) */}
@@ -112,6 +127,29 @@ export default async function Administration({ searchParams }: { searchParams: P
             {t.livrePayant ? "Éteindre" : "Allumer"}
           </button>
         </form>
+        {t.ventesDansLUnion ? (
+          <p className={styles.note}>
+            Cette année, dans l’Union hors de France : {enEuros(t.ventesDansLUnion)} sur {nombre(SEUIL_DE_L_UNION / 100, 0)} €.
+          </p>
+        ) : null}
+        {t.aVerifier.length ? (
+          <>
+            <p className={styles.note}>Ventes dont le pays lu par Stripe n’est pas celui attendu : à garder ou à rembourser chez Stripe.</p>
+            <ul className={styles.liste}>
+              {t.aVerifier.map((v) => (
+                <li key={v.session}>
+                  <span className={styles.titre}>
+                    {jour(v.le)} · {enEuros(v.montant)}
+                  </span>
+                  <span className={styles.note} title={v.session}>
+                    {v.voie === "direct" ? "vente directe" : "par le marchand"} · carte : {v.pays}
+                    {v.declare ? ` · déclaré : ${v.declare}` : ""} · Stripe …{v.session.slice(-8)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
       </section>
 
       {/* La bibliothèque des livres (F15) : les livres proposés à relire, sur leur page */}

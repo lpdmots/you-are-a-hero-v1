@@ -12,6 +12,8 @@ export type Offre = {
   paiementOuvert: boolean;
   /** Le livre payant : limites gratuites et pass, seulement avec la vente ouverte */
   livrePayant: boolean;
+  /** Les ventes hors de l'Union, par le marchand officiel (F16-AC30) */
+  marchandHorsUnion: boolean;
   scenesGratuites: number;
   imagesGratuites: number;
   /** En centimes d'euro */
@@ -45,6 +47,7 @@ export function lireOffre(o: Record<string, unknown> | null | undefined): Offre 
   return {
     paiementOuvert: o?.paiement_ouvert === true,
     livrePayant: o?.paiement_ouvert === true && o?.livre_payant === true,
+    marchandHorsUnion: o?.marchand_hors_union === true,
     scenesGratuites: n(o?.scenes_gratuites, 40),
     imagesGratuites: n(o?.images_gratuites, 10),
     prixDuPass: n(o?.prix_du_pass, 2000),

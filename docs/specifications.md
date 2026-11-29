@@ -14847,8 +14847,28 @@ Pris par défaut, sans objection :
   par vente) ; à défaut, Paddle ; à défaut, les étoiles vendues dans
   l'Union seulement. Dans l'Union, les ventes restent sous les règles
   françaises tant qu'elles ne dépassent pas 10 000 € par an hors de France.
-- **Non vérifié :** qu'un compte Stripe français peut ouvrir Managed
-  Payments ; c'est la première vérification du lot du paiement.
+- **Vérifié le 29 novembre 2026** (documentation de Stripe, lot 7) : un vendeur
+  établi en France peut ouvrir Managed Payments, ouvert à tous depuis le
+  22 avril 2026, à 3,5 % du montant, taxe comprise, en plus des frais
+  habituels ; il s'allume session par session, en paiement unique. **Reste à voir
+  dans le tableau de bord :** l'accès de ce compte (Stripe examine chaque
+  entreprise). **Non documentés :** la clé restreinte, et si des étoiles à usage
+  interne sont la « monnaie virtuelle » que ses conditions excluent (sa
+  documentation donne pourtant « 1000 tokens » en exemple). Sources au
+  [plan](plan.md#langues-f16-28-novembre-2026), lot 7.
+- **Deux écarts que la vérification impose :** chez le marchand, le prix fixé en
+  euros s'affiche dans la monnaie de l'acheteur, sans pouvoir l'éteindre ; et il
+  ne prend pas la taxe à sa charge partout — le Royaume-Uni, le Mexique,
+  l'Australie, la Suisse, le Canada et les États-Unis en sont, **ni le Chili, ni
+  la Colombie, ni le Brésil, ni l'Argentine**.
+- **Construit en local le 29 novembre 2026, à confirmer par le porteur** (lot 7) :
+  l'Union, Monaco et les territoires français en vente directe ; les pays que le
+  marchand couvre, par lui, taxe comprise dans les 5 € ; les autres, « pas encore
+  dans ce pays ». L'adresse réseau propose le pays, l'acheteur le confirme (« Dans
+  quel pays habitez-vous ? »), sauf un compte français dans l'Union, à qui rien
+  n'est demandé ; un pays de carte contraire se voit dans l'administration, une
+  fois la vente faite. Interrupteur « Ventes hors de l'Union », éteint ; tant que
+  les langues sont fermées et lui aussi, rien ne change nulle part.
 
 ### F16.8 — Contenus publics, référencement et bibliothèque
 
@@ -15067,8 +15087,8 @@ la maestra Rossi à Bologne.
   livre d'une langue du second rang garde les commandes de l'adresse. La
   bibliothèque et le compte de l'élève ne changent pas.
 
-**Questions ouvertes :** l'ouverture de Stripe Managed Payments à un compte
-français (à vérifier au début du lot du paiement) ; la marque « Once Upon a
+**Questions ouvertes :** l'accès de ce compte Stripe à Managed Payments (à voir
+dans son tableau de bord, F16.7) ; les pays que le marchand ne couvre pas ; la marque « Once Upon a
 Classroom », sans enregistrement trouvé le 28 novembre 2026 par une recherche
 rapide (« Once Upon a Time Academy », crèche, et « Tales from the
 Classroom » en sont les plus proches), à vérifier dans les bases USPTO,

@@ -26,9 +26,14 @@ export default async function Simulation({ searchParams }: { searchParams: Promi
         {p["line_items[0][price_data][product_data][name]"]} · <strong>{enEuros(Number(p["line_items[0][price_data][unit_amount]"]), langueOuSource(await getLocale()))}</strong>
       </p>
       <form action={payerEnSimulation.bind(null, session)}>
-        <label>
-          <input type="checkbox" name="renonciation" value="oui" /> {p["custom_text[terms_of_service_acceptance][message]"] ?? RENONCIATION}
-        </label>
+        {/* Hors de l'Union, le marchand tient ses propres consentements et sa facture (F16-AC30) */}
+        {p["managed_payments[enabled]"] === "true" ? (
+          <p>{t("marchand")}</p>
+        ) : (
+          <label>
+            <input type="checkbox" name="renonciation" value="oui" /> {p["custom_text[terms_of_service_acceptance][message]"] ?? RENONCIATION}
+          </label>
+        )}
         <label>
           <input type="checkbox" name="carte" value="refusee" /> {t("carteRefusee")}
         </label>

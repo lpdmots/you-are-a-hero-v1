@@ -2,10 +2,11 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { acheterUneRecharge, offreDeRecharge } from "@/app/[langue]/(adulte)/projet/actions-paiement";
 import { AIDE_UTILISEE, MESSAGES_IA } from "@/domaine/aides-ia";
 import { enEuros } from "@/domaine/offre";
+import { useAchat } from "./Achat";
 import { Dialogue } from "./Dialogue";
 import { Icone } from "./Icone";
 import styles from "./OffreDuPass.module.css";
@@ -52,22 +53,15 @@ export function PlusDEtoiles() {
     refusDesEtoiles = refus;
   }, [refus]);
   const [offre, setOffre] = useState<{ prix: number; etoiles: number } | null>(null);
-  const [enCours, lancer] = useTransition();
-  const [erreur, setErreur] = useState<string | null>(null);
+  const { lancer: recharger, enCours, erreur, question } = useAchat(acheterUneRecharge);
   useEffect(() => {
     const ouvrir = async () => setOffre(await offreDeRecharge());
     window.addEventListener(EVENEMENT, ouvrir);
     return () => window.removeEventListener(EVENEMENT, ouvrir);
   }, []);
   if (!offre) return null;
-  const recharger = () =>
-    lancer(async () => {
-      setErreur(null);
-      // Un abandon chez Stripe ramène ici (F14-AC20)
-      const r = await acheterUneRecharge(`${window.location.pathname}${window.location.search}`);
-      if (r.ok) window.location.assign(r.adresse);
-      else setErreur(r.erreur);
-    });
+  // Le pays demandé (F16-AC30) prend la place de l'offre, qui revient s'il se referme
+  if (question) return question;
   return (
     <Dialogue
       titre={t("recharge.titre")}
