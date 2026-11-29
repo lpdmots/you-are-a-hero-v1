@@ -2,7 +2,8 @@
  * Les courriels (F16.9, F16-AC31), lot 6 du plan des langues : ceux que le site écrit lui-même, en texte simple,
  * et ceux du compte (confirmation, mot de passe, adresse, compte existant), que Supabase envoie par ses gabarits
  * (`supabase/templates/`, écrits par `npm run courriels:gabarits`) ou que l'application envoie par le hook
- * d'envoi. Le français est celui d'avant le lot, au caractère près : des empreintes le vérifient.
+ * d'envoi. Le français est tenu au caractère près par des empreintes : un texte
+ * retouché exprès les refait (`ECRIRE_EMPREINTES=1`, tests `courriels` unitaires et contre la base).
  *
  * Le nom du site ({site}) ne s'écrit pas ici : « Il était une classe », « Once Upon a Classroom » ailleurs.
  */
@@ -31,7 +32,7 @@ export const courriels = {
   },
   publie: {
     sujet: "« {titre} » est dans la bibliothèque",
-    sujetMiseAJour: "« {titre} » est dans la bibliothèque",
+    sujetMiseAJour: "La mise à jour de « {titre} » est publiée",
     texte: "« {titre} » est publié dans la bibliothèque du site : tout le monde peut le lire, sans compte.",
     miseAJour: "La mise à jour de « {titre} » est publiée : la bibliothèque montre désormais la nouvelle version, à la même adresse.",
     adresse: "Son adresse, à donner aux familles : {lien}",
@@ -80,7 +81,7 @@ export const courriels = {
       titre: "Confirmer votre nouvelle adresse",
       texte: "Pour que votre compte utilise désormais l’adresse {adresse}, confirmez-la.",
       bouton: "Confirmer cette adresse",
-      note: "Ce lien vaut une heure. Si vous n’avez rien demandé, ignorez ce courriel : votre adresse ne change pas.",
+      note: "Ce lien vaut une heure. Si un courriel est aussi parvenu à votre autre adresse, ouvrez aussi son lien : le changement se fait une fois les deux confirmées. Si vous n’avez rien demandé, ignorez ce courriel : votre adresse ne change pas.",
     },
     existant: {
       titre: "Vous avez déjà un compte",
@@ -90,7 +91,7 @@ export const courriels = {
       note: "Si ce n’était pas vous, ignorez ce courriel : rien ne change dans votre compte.",
     },
     copier: "Si le bouton ne s’ouvre pas, copiez ce lien dans votre navigateur :",
-    question: "une question :",
+    question: "Une question :",
     pourquoi: "Vous recevez ce courriel parce que cette adresse a été donnée sur {site}.",
   },
 };

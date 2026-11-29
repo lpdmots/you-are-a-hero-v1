@@ -42,8 +42,6 @@ function redaction(langue: Langue) {
 }
 
 const lignes = (...l: string[]) => l.join("\n");
-/** Un paragraphe à part, hors du français, qui garde ses courriels d'avant le lot (relecture des traductions). */
-const aere = (langue: Langue): string[] => (langue === "fr" ? [] : [""]);
 
 export type MotifDeSignalement = "age" | "haine" | "vie-privee" | "droits" | "autre";
 
@@ -115,7 +113,7 @@ export function courrielDuPartageRetire(a: string, langue: Langue, titre: string
   return envoyer({
     a, langue,
     sujet: sujet(t("partageRetire.sujet", { titre })),
-    texte: lignes(t("bonjour"), "", t("partageRetire.texte", { titre }), ...aere(langue), t("partageRetire.suite"), "", t("enSavoirPlus", { contact }), "", signature),
+    texte: lignes(t("bonjour"), "", t("partageRetire.texte", { titre }), "", t("partageRetire.suite"), "", t("enSavoirPlus", { contact }), "", signature),
   });
 }
 
@@ -125,6 +123,6 @@ export function courrielDuCompteInactif(a: string, langue: Langue): Promise<bool
   return envoyer({
     a, langue,
     sujet: sujet(t("inactif.sujet")),
-    texte: lignes(t("bonjour"), "", t("inactif.texte", { site }), ...aere(langue), t("inactif.suite"), ...aere(langue), t("inactif.garder"), lienDuSite(langue, "/entree"), "", langue === "fr" ? site : signature),
+    texte: lignes(t("bonjour"), "", t("inactif.texte", { site }), "", t("inactif.suite"), "", t("inactif.garder"), lienDuSite(langue, "/entree"), "", signature),
   });
 }

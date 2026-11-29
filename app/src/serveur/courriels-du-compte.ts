@@ -61,7 +61,7 @@ function composer(sorte: Sorte, selon: Selon, champs: Champs): string {
   const second = sorte === "existant" ? `\n<a href="${champs.oubli}" style="display:inline-block;margin-left:12px;color:#0b6a73;${POLICE};font-size:16px;font-weight:bold;padding:12px 0;">${dire("compte.existant.oubli")}</a>` : "";
   const aCopier = sorte === "existant" ? "" : `
 <tr><td style="padding:0 32px 28px;${POLICE};font-size:13px;line-height:1.5;color:#636b72;word-break:break-all;">
-${selon((l) => (l === "fr" ? t(l)("compte.copier") : `<span style="word-break:normal;">${t(l)("compte.copier")}</span>`))}<br><a href="${champs.lien}" style="color:#0b6a73;">${champs.lien}</a>
+<span style="word-break:normal;">${dire("compte.copier")}</span><br><a href="${champs.lien}" style="color:#0b6a73;">${champs.lien}</a>
 </td></tr>`;
   return `<!doctype html>
 <html lang="${selon((l) => l)}">
@@ -82,7 +82,7 @@ ${dire(`compte.${sorte}.note`)}
 </td></tr>${aCopier}
 </table>
 <p style="max-width:520px;margin:16px auto 0;${POLICE};font-size:12px;line-height:1.5;color:#636b72;text-align:center;">
-${selon(site)} · <a href="https://${selon((l) => SITE_DU_PIED[l])}" style="color:#636b72;">${selon((l) => SITE_DU_PIED[l])}</a>${selon((l) => `${l === "fr" ? " · " : "<br>"}${t(l)("compte.question")}`)} <a href="mailto:${selon((l) => CONTACT_DU_PIED[l])}" style="color:#636b72;">${selon((l) => CONTACT_DU_PIED[l])}</a><br>
+${selon(site)} · <a href="https://${selon((l) => SITE_DU_PIED[l])}" style="color:#636b72;">${selon((l) => SITE_DU_PIED[l])}</a><br>${dire("compte.question")} <a href="mailto:${selon((l) => CONTACT_DU_PIED[l])}" style="color:#636b72;">${selon((l) => CONTACT_DU_PIED[l])}</a><br>
 ${selon((l) => t(l)("compte.pourquoi", { site: site(l) }))}
 </p>
 </td></tr>

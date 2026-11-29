@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fr } from "@/langues/messages/fr";
@@ -49,8 +49,10 @@ describe("F16-AC31 — Les gabarits de Supabase", () => {
     expect(sujet).not.toContain("'");
   });
 
-  it.each(SORTES)("en français, « %s » est le gabarit d'avant le lot, au caractère près", (sorte) => {
-    const ancien = readFileSync(resolve(__dirname, "empreintes/gabarits-francais", GABARITS[sorte].fichier), "utf8");
+  it.each(SORTES)("en français, « %s » est celui de son empreinte, au caractère près", (sorte) => {
+    const chemin = resolve(__dirname, "empreintes/gabarits-francais", GABARITS[sorte].fichier);
+    if (process.env.ECRIRE_EMPREINTES) writeFileSync(chemin, enFrancais(gabarit(sorte).html));
+    const ancien = readFileSync(chemin, "utf8");
     expect(enFrancais(gabarit(sorte).html)).toBe(ancien);
   });
 

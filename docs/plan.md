@@ -6662,7 +6662,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      Recommandé, dit au porteur avant de coder et construit éteint : le hook
      d'envoi de Supabase (offert en gratuit), `app/src/app/courriels/compte/`.
      F16-AC31 ne change pas ; allumé, les courriels du compte français passent
-     aussi par l'application, inchangés ; éteint, les gabarits reprennent. Joué
+     aussi par l'application, les mêmes ; éteint, les gabarits reprennent. Joué
      avec le vrai service d'authentification en local : les quatre courriels,
      signature, double confirmation d'adresse.
    - *Retours :* confirmation, mot de passe, adresse et Google reviennent sur le
@@ -6674,7 +6674,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      relecture indépendante (anglais 7,5, allemand 6,5, espagnol 7,5, italien 7,5
      sur 10), points de langue corrigés. Vérification (711 tests) et tests contre
      la base (541) verts.
-   - **Précisions prises en construisant, à confirmer par le porteur :**
+   - **Précisions prises en construisant, confirmées par le porteur le 29 novembre
+     2026** (« Oui aux cinq ») — ne plus les lui soumettre :
      1. *Hook d'envoi :* à allumer chez Supabase à l'ouverture, plutôt qu'un
         expéditeur commun aux langues.
      2. *Langue d'un courriel :* celle du compte ; le lien revient sur le domaine
@@ -6686,8 +6687,9 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
         français et dit la langue où répondre.
      4. *Hors du français, un peu plus que le français,* né des relectures : le
         double courriel du changement d'adresse dit d'ouvrir les deux liens, la
-        mise à jour publiée a son propre sujet, quelques sauts de ligne.
-        Recommandé : faire de même en français, sur son accord.
+        mise à jour publiée a son propre sujet, quelques sauts de ligne. Porté en
+        français le même jour à sa demande (« Fais de même en fr »), second commit ;
+        les empreintes du français sont celles d'après ces retouches.
      5. *Google :* l'écran garde « Il était une classe » dans toutes les langues,
         un projet Google n'ayant qu'une marque.
    - *À faire chez les fournisseurs :* `app/README.md`, « Langues, lot 6 » ; SES, DNS,

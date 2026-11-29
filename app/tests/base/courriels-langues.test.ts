@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -42,10 +42,11 @@ const ouvrir = () => {
 };
 
 describe("F16-AC31 — Les courriels du site", () => {
-  it("en français, chacun est celui d'avant le lot, au caractère près, expéditeur compris", async () => {
-    const empreintes = JSON.parse(readFileSync(resolve(__dirname, "../unitaires/empreintes/courriels-francais.json"), "utf8"));
-    expect(await tousLesCourriels("fr", parti)).toEqual(empreintes.simple);
-    expect(await tousLesCourriels("fr", parti, TITRE_DIFFICILE)).toEqual(empreintes.difficile);
+  it("en français, chacun est celui de son empreinte, au caractère près, expéditeur compris", async () => {
+    const chemin = resolve(__dirname, "../unitaires/empreintes/courriels-francais.json");
+    const courriels = { simple: await tousLesCourriels("fr", parti), difficile: await tousLesCourriels("fr", parti, TITRE_DIFFICILE) };
+    if (process.env.ECRIRE_EMPREINTES) writeFileSync(chemin, `${JSON.stringify(courriels, null, 1)}\n`);
+    expect(courriels).toEqual(JSON.parse(readFileSync(chemin, "utf8")));
   });
 
   it.each(AUTRES)("étant donné un compte en %s, alors chaque courriel est dans sa langue, part du domaine d'envoi des langues et mène à son site", async (langue) => {
@@ -161,7 +162,7 @@ const SUJETS_FRANCAIS: Record<Sorte, string> = {
 const lienDuBouton = (html: string) => lu(/<a href="([^"]+)" style="display:inline-block;background/.exec(html)![1]);
 
 describe.each(["confirmation", "motDePasse", "adresse", "existant"] as const)("F16-AC31 — Le courriel du compte « %s », écrit par Supabase", (sorte) => {
-  it("en français, sujet et contenu sont ceux d'avant le lot, au caractère près ; un compte sans langue, ou d'une langue inconnue, lit le français", async () => {
+  it("en français, sujet et contenu sont ceux de leurs empreintes, au caractère près ; un compte sans langue, ou d'une langue inconnue, lit le français", async () => {
     for (const langue of ["fr", undefined, "klingon", 12]) {
       const c = await ecrire(sorte, langue, retourDe(sorte, "fr"));
       const lien = lienDuBouton(c.html);

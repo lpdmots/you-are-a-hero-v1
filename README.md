@@ -57,8 +57,8 @@ treize, migration `langues_du_livre_principales` en base locale seulement) ; **l
 comptes » autorisé et construit en local le 29 novembre 2026** (courriels du site et gabarits de
 Supabase dans la langue du compte, le français identique au caractère près, hook d'envoi éteint
 pour le second expéditeur, retours dans la bonne langue, sans migration, rien poussé ; réglages
-des fournisseurs dans [app/README.md](app/README.md), « Langues, lot 6 » ; ses précisions à
-confirmer) ; les autres lots attendent son instruction.
+des fournisseurs dans [app/README.md](app/README.md), « Langues, lot 6 » ; ses précisions
+confirmées par lui le même jour, trois retouches portées en français à sa demande) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

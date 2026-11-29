@@ -294,7 +294,7 @@ Supabase n'a qu'un expéditeur par projet et ne sait pas poser d'adresse de rép
 que les courriels du compte partent de `onceuponaclassroom.com`, l'application tient le
 hook d'envoi de Supabase (`src/app/courriels/compte/route.ts`). Éteint, Supabase envoie
 ses gabarits, dans la bonne langue, depuis `ne-pas-repondre@iletaituneclasse.com`. Allumé,
-**tous** les courriels du compte passent par l'application, français compris, inchangés.
+**tous** les courriels du compte passent par l'application, français compris, les mêmes.
 En local le hook reste éteint : les gabarits arrivent dans Mailpit.
 
 Réglages à faire par le porteur, dans cet ordre. Aucune clé ne passe dans la conversation.
@@ -328,7 +328,9 @@ les points 5 à 8 se font à l'ouverture (lot 12).**
    contenu de « Confirm signup » (`confirmation.html`), « Reset password »
    (`recovery.html`), « Change email address » (`email_change.html`) et « Magic Link »
    (`compte_existant.html`) ; les sujets sont dans `supabase/config.toml`, sans leurs
-   apostrophes. Un compte français lit les mêmes courriels qu'avant.
+   apostrophes. Un compte français lit les mêmes courriels qu'avant, à trois
+   retouches près, qu'il a demandées : le pied sur une ligne de plus, la phrase du lien à
+   copier qui ne se coupe plus au milieu d'un mot, et les deux liens du changement d'adresse.
 5. **Supabase, les adresses de retour** (Authentication, URL Configuration) : garder Site URL
    `https://iletaituneclasse.com` et les Redirect URLs d'aujourd'hui, ajouter
    `https://onceuponaclassroom.com/entree`, `https://onceuponaclassroom.com/entree/**` et

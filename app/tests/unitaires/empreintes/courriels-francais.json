@@ -27,7 +27,7 @@
   "mise à jour publiée": {
    "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
    "to": "compte@exemple.test",
-   "subject": "« La lanterne du passeur » est dans la bibliothèque — Il était une classe",
+   "subject": "La mise à jour de « La lanterne du passeur » est publiée — Il était une classe",
    "text": "Bonjour,\n\nLa mise à jour de « La lanterne du passeur » est publiée : la bibliothèque montre désormais la nouvelle version, à la même adresse.\n\nSon adresse, à donner aux familles : http://localhost:3000/bibliotheque/livre\n\nVous pouvez le retirer de la bibliothèque à tout moment, depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
   },
   "livre refusé": {
@@ -46,13 +46,13 @@
    "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
    "to": "compte@exemple.test",
    "subject": "Votre livre « La lanterne du passeur » n’est plus partagé — Il était une classe",
-   "text": "Bonjour,\n\nLe livre « La lanterne du passeur » a été signalé, et son partage est retiré : son lien de lecture ne mène plus au livre, et vos classes ne le lisent plus.\nVotre projet n'a pas changé : rien n'est effacé.\n\nPour en savoir plus, répondez à contact@iletaituneclasse.com.\n\nIl était une classe — http://localhost:3000"
+   "text": "Bonjour,\n\nLe livre « La lanterne du passeur » a été signalé, et son partage est retiré : son lien de lecture ne mène plus au livre, et vos classes ne le lisent plus.\n\nVotre projet n'a pas changé : rien n'est effacé.\n\nPour en savoir plus, répondez à contact@iletaituneclasse.com.\n\nIl était une classe — http://localhost:3000"
   },
   "compte inactif": {
    "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
    "to": "compte@exemple.test",
    "subject": "Votre compte sera supprimé dans trente jours — Il était une classe",
-   "text": "Bonjour,\n\nPersonne ne s'est connecté à votre compte Il était une classe depuis cinq ans.\nSans connexion d'ici trente jours, il sera supprimé avec vos projets, vos classes et vos images ; vos livres partagés ne seront plus lisibles.\nPour le garder, il suffit d'entrer une fois :\nhttp://localhost:3000/entree\n\nIl était une classe"
+   "text": "Bonjour,\n\nPersonne ne s'est connecté à votre compte Il était une classe depuis cinq ans.\n\nSans connexion d'ici trente jours, il sera supprimé avec vos projets, vos classes et vos images ; vos livres partagés ne seront plus lisibles.\n\nPour le garder, il suffit d'entrer une fois :\nhttp://localhost:3000/entree\n\nIl était une classe — http://localhost:3000"
   }
  },
  "difficile": {
@@ -83,7 +83,7 @@
   "mise à jour publiée": {
    "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
    "to": "compte@exemple.test",
-   "subject": "« L'île d'Ana {1} <b> » est dans la bibliothèque — Il était une classe",
+   "subject": "La mise à jour de « L'île d'Ana {1} <b> » est publiée — Il était une classe",
    "text": "Bonjour,\n\nLa mise à jour de « L'île d'Ana {1} <b> » est publiée : la bibliothèque montre désormais la nouvelle version, à la même adresse.\n\nSon adresse, à donner aux familles : http://localhost:3000/bibliotheque/livre\n\nVous pouvez le retirer de la bibliothèque à tout moment, depuis « Imprimer et partager ».\n\nIl était une classe — http://localhost:3000"
   },
   "livre refusé": {
@@ -102,13 +102,13 @@
    "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
    "to": "compte@exemple.test",
    "subject": "Votre livre « L'île d'Ana {1} <b> » n’est plus partagé — Il était une classe",
-   "text": "Bonjour,\n\nLe livre « L'île d'Ana {1} <b> » a été signalé, et son partage est retiré : son lien de lecture ne mène plus au livre, et vos classes ne le lisent plus.\nVotre projet n'a pas changé : rien n'est effacé.\n\nPour en savoir plus, répondez à contact@iletaituneclasse.com.\n\nIl était une classe — http://localhost:3000"
+   "text": "Bonjour,\n\nLe livre « L'île d'Ana {1} <b> » a été signalé, et son partage est retiré : son lien de lecture ne mène plus au livre, et vos classes ne le lisent plus.\n\nVotre projet n'a pas changé : rien n'est effacé.\n\nPour en savoir plus, répondez à contact@iletaituneclasse.com.\n\nIl était une classe — http://localhost:3000"
   },
   "compte inactif": {
    "from": "Il était une classe <ne-pas-repondre@iletaituneclasse.com>",
    "to": "compte@exemple.test",
    "subject": "Votre compte sera supprimé dans trente jours — Il était une classe",
-   "text": "Bonjour,\n\nPersonne ne s'est connecté à votre compte Il était une classe depuis cinq ans.\nSans connexion d'ici trente jours, il sera supprimé avec vos projets, vos classes et vos images ; vos livres partagés ne seront plus lisibles.\nPour le garder, il suffit d'entrer une fois :\nhttp://localhost:3000/entree\n\nIl était une classe"
+   "text": "Bonjour,\n\nPersonne ne s'est connecté à votre compte Il était une classe depuis cinq ans.\n\nSans connexion d'ici trente jours, il sera supprimé avec vos projets, vos classes et vos images ; vos livres partagés ne seront plus lisibles.\n\nPour le garder, il suffit d'entrer une fois :\nhttp://localhost:3000/entree\n\nIl était une classe — http://localhost:3000"
   }
  }
 }
