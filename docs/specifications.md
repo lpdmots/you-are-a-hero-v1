@@ -14704,6 +14704,9 @@ concentrée sur un domaine ; coût) :
 - **`hreflang`** entre les deux domaines, chaque page publique désignant ses
   quatre sœurs ; `x-default` vers la page anglaise.
 
+**Révisé le 29 novembre 2026 :** par le lien des familles, les commandes du
+lecteur suivent la langue du livre (F16-AC39), et non celle de l'adresse.
+
 **Pris par défaut :** aucun renvoi automatique d'après la langue du
 navigateur (Google le déconseille et un enseignant d'anglais en France doit
 pouvoir lire le site anglais) ; un choix de langue au pied des pages
@@ -15048,6 +15051,15 @@ la maestra Rossi à Bologne.
 - **F16-AC38 — Aucun français oublié :** étant donné une page rendue en
   espagnol, alors elle ne contient aucun mot de la liste des mots français
   repères.
+
+*Lecture par les familles*
+
+- **F16-AC39 — Lien des familles (décidé par le porteur le 29 novembre
+  2026) :** étant donné le livre en espagnol de la maestra López, lorsqu'une
+  famille ouvre son lien, alors les commandes du lecteur sont en espagnol,
+  quel que soit le domaine ; « Escrito con… » nomme le site de l'adresse. Un
+  livre d'une langue du second rang garde les commandes de l'adresse. La
+  bibliothèque et le compte de l'élève ne changent pas.
 
 **Questions ouvertes :** l'ouverture de Stripe Managed Payments à un compte
 français (à vérifier au début du lot du paiement) ; la marque « Once Upon a

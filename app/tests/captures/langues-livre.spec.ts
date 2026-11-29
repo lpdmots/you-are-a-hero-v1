@@ -263,6 +263,27 @@ for (const cle of A_COMPOSER) {
 
     await aller(page, `${p}/reglages`);
     await capturer("reglages");
+
+    // ——— Le lien des familles, ouvert sans compte sur le site des langues et sur le site français (F16-AC39) ———
+    await aller(page, `${p}/livre?etape=sortie&volet=partager`);
+    const lien = t("partage.partager.creerLeLien" as never);
+    await page.locator("label.inter", { has: page.getByRole("switch", { name: t("partage.partager.lien" as never) }) }).click();
+    await page.waitForTimeout(800);
+    const creer = page.getByRole("button", { name: lien, exact: true });
+    await creer.waitFor();
+    for (const c of await page.locator("[role=group] input[type=checkbox]:visible:not(:checked)").all()) await c.check({ force: true });
+    await creer.click();
+    await expect.poll(async () => (await sql<{ code: string }>("select code from partages where projet_id = $1 and par_lien", [projet])).length).toBe(1);
+    const [{ code }] = await sql<{ code: string }>("select code from partages where projet_id = $1", [projet]);
+    const famille = await (await browser.newContext({ viewport: { width: 1100, height: 760 } })).newPage();
+    for (const [site, nom] of [["http://onceuponaclassroom.localhost:4840", "langues"], ["http://localhost:4840", "francais"]] as const) {
+      await famille.goto(`${site}/lire/${code}`);
+      await famille.locator(".lecteur__depart .btn--primaire").waitFor();
+      await famille.screenshot({ path: `${dossier}/famille-${nom}.png` });
+    }
+    await famille.locator(".lecteur__depart .btn--primaire").click();
+    await famille.waitForTimeout(500);
+    await famille.screenshot({ path: `${dossier}/famille-passage.png` });
     await page.context().close();
   });
 }

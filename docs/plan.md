@@ -6543,14 +6543,17 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
         français.
      6. *Lecteurs :* le texte, « Comment lire ce livre », la feuille et le titre de
         chapitre sont dans la langue du livre ; les commandes gardent celle de la
-        page. **Recommandé, non construit, sans décision de sa part :** pour le lien des familles, afficher
-        aussi les commandes dans la langue du livre quand c'est une langue de
-        l'outil — aujourd'hui une famille espagnole les lit en anglais, l'adresse
-        n'ayant pas de préfixe.
+        page. **Décidé par lui
+        le 29 novembre 2026 (« Oui, construis »), construit le même jour,** un
+        commit, sans migration : par le lien des familles, les commandes dans la
+        langue du livre quand c'est une langue de l'outil (F16-AC39), vérifié sur
+        les deux domaines avec un livre espagnol et un livre catalan.
      7. *Mots d'écran repris après relecture :* en anglais, « turn-to » disparaît
         des écrans (« the choices follow », « How to send the reader on ») ; en
         espagnol, « enigma » partout et « tirar el dado ».
-   - *Vu, non repris :* dans la copie, « 11 » en chiffres elzéviriens se lit « II »,
+   - *Vu, non repris :* les pages « Ce livre n’est plus partagé » et « momentanément
+     indisponible » du lien et de la bibliothèque sont encore en français sur le
+     site des langues (recommandé : lot 8) ; dans la copie, « 11 » en chiffres elzéviriens se lit « II »,
      en français aussi ; les sept langues du second rang autres que le catalan ne
      sont relues que par leurs textes, sans certitude sur quelques mots bretons,
      occitans, basques et corses.

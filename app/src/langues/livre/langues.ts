@@ -38,6 +38,12 @@ export const NOMS_DES_LANGUES_DU_LIVRE: Record<LangueDuLivre, string> = {
 export const langueDeLOutil = (l: LangueDuLivre): Langue | null => (l === "en-GB" || l === "en-US" ? "en" : estLangue(l) ? l : null);
 
 /**
+ * La langue des commandes du lien des familles (F16-AC39, décidé le 29 novembre 2026) : celle du livre quand l'outil la
+ * parle, sinon celle de l'adresse. La famille n'a ni compte ni réglage, et une langue y est déjà : celle du livre.
+ */
+export const langueDuLienDesFamilles = (livre: LangueDuLivre, page: Langue): Langue => langueDeLOutil(livre) ?? page;
+
+/**
  * La langue proposée pour un nouveau livre (F16.1) : celle de l'adulte. Pour l'anglais, la variante du navigateur
  * quand il dit les États-Unis ; sinon, celle des écrans, britannique.
  */

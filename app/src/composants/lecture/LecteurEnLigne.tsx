@@ -187,18 +187,17 @@ function CommentLire({ version, retour }: { version: VersionPartagee; retour: Re
  * le lecteur par lien seulement ; jamais pendant la lecture, jamais dans le PDF. Elle mène à
  * l'accueil.
  */
-function EcritAvec() {
+function EcritAvec({ site }: { site: Langue }) {
   const t = useTranslations("lecture.enLigne");
-  const langue = useLocale() as Langue;
   return (
     <p className="lecteur__mention">
-      <Link href="/">{t("ecritAvec", { site: NOM_DU_SITE[langue] })}</Link>
+      <Link href="/">{t("ecritAvec", { site: NOM_DU_SITE[site] })}</Link>
     </p>
   );
 }
 
 export function LecteurEnLigne({
-  version, source, memoire, bandeau, mention = false, ouvrirA = null, retour = null, apresLaFin = null,
+  version, source, memoire, bandeau, mention = false, site, ouvrirA = null, retour = null, apresLaFin = null,
 }: {
   version: VersionPartagee;
   source: SourceImage;
@@ -213,9 +212,12 @@ export function LecteurEnLigne({
   bandeau?: ReactNode;
   /** Le lien de lecture : la mention « Écrit avec Il était une classe » (F14-AC34) */
   mention?: boolean;
+  /** La langue du site où l'on est, pour son nom : par le lien, celle de l'adresse, les commandes suivant le livre (F16-AC39) */
+  site?: Langue;
 }) {
   const t = useTranslations("lecture");
   const langue = useLocale() as Langue;
+  const nomDuSite = site ?? langue;
   const dire = useMessage();
   // La langue du livre, pour ce qui est à lui ; les commandes gardent celle de la page (F16)
   const langueDuLivre = version.langue ?? "fr";
@@ -365,7 +367,7 @@ export function LecteurEnLigne({
 
   return (
     <SourceDesImages value={source}>
-      <div className={`lecteur${livre.feuille && ecran.sorte === "lecture" ? " lecteur--feuille" : ""}${bandeau ? " lecteur--bandeau" : ""}`}>
+      <div lang={langue} className={`lecteur${livre.feuille && ecran.sorte === "lecture" ? " lecteur--feuille" : ""}${bandeau ? " lecteur--bandeau" : ""}`}>
         {/* Le bandeau et la barre restent ensemble en haut de l'écran : la feuille se pose dessous */}
         <div className="lecteur__haut">
         {bandeau}
@@ -378,7 +380,7 @@ export function LecteurEnLigne({
               <Icone nom="fleche-g" />
             </Link>
           ) : mention ? (
-            <Link href="/" className="lecteur__site" aria-label={t("enLigne.accueilDuSite", { site: NOM_DU_SITE[langue] })} title={NOM_DU_SITE[langue]}>
+            <Link href="/" className="lecteur__site" aria-label={t("enLigne.accueilDuSite", { site: NOM_DU_SITE[nomDuSite] })} title={NOM_DU_SITE[nomDuSite]}>
               <Dragon className="lecteur__dragon" />
             </Link>
           ) : null}
@@ -510,7 +512,7 @@ export function LecteurEnLigne({
                     )
                   ) : null}
                 </div>
-                {mention ? <EcritAvec /> : null}
+                {mention ? <EcritAvec site={nomDuSite} /> : null}
               </article>
               {present?.auteurs && present.auteurs.place === "debut" ? <PageDesAuteurs p={present.auteurs} source={source} /> : null}
             </>
@@ -554,7 +556,7 @@ export function LecteurEnLigne({
               {passage.fin && present?.auteurs && present.auteurs.place === "fin" ? <PageDesAuteurs p={present.auteurs} source={source} /> : null}
               {passage.fin && present?.fin ? <PageDeFin p={present.fin} source={source} /> : null}
               {passage.fin ? apresLaFin : null}
-              {passage.fin && mention ? <EcritAvec /> : null}
+              {passage.fin && mention ? <EcritAvec site={nomDuSite} /> : null}
               {g && g.parcours.position > 0 ? (
                 <p className="lecteur__precedent">
                   <button type="button" className="lien" onClick={precedent}>
@@ -592,7 +594,7 @@ export function LecteurEnLigne({
                   {present?.auteurs && present.auteurs.place === "fin" ? <PageDesAuteurs p={present.auteurs} source={source} /> : null}
                   {present?.fin ? <PageDeFin p={present.fin} source={source} /> : null}
                   {apresLaFin}
-                  {mention ? <EcritAvec /> : null}
+                  {mention ? <EcritAvec site={nomDuSite} /> : null}
                 </>
               ) : null}
               <p className="lecteur__chapitres">

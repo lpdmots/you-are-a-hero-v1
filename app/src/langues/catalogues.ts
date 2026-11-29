@@ -17,6 +17,9 @@ export type Espace = keyof Catalogue;
  */
 export const ESPACES_DU_NAVIGATEUR = ["commun", "incident", "composants", "metier", "colonne"] as const satisfies readonly Espace[];
 
+/** Le lecteur public (lien des familles, bibliothèque) : ses seuls textes, la page reste légère. */
+export const ESPACES_DU_LECTEUR = [...ESPACES_DU_NAVIGATEUR, "lecture"] as const satisfies readonly Espace[];
+
 /**
  * Les écrans de l'application (lot 2 du plan, 28 novembre 2026) : l'adulte, et ce que les élèves partagent
  * avec lui (la copie, « Chemins », la lecture). Ils partent tous avec les pages de l'application, une seule

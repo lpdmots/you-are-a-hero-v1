@@ -1,4 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { randomUUID } from "node:crypto";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+
+// La page du lien, sans la base : la version partagée est donnée par le test
+const lienLu = vi.hoisted(() => vi.fn());
+vi.mock("@/serveur/lecteur", () => ({ versionParLeLien: lienLu }));
+
+import PageDuLien from "@/app/[langue]/lire/[code]/page";
+import { CATALOGUES } from "@/langues/catalogues";
 import { corpsDuLivre, couperMot, MOTS_DE_TRAVAIL } from "@/domaine/composition";
 import { morceauxAccordes, morceauxDe, phraseEnMots, type Choix, type ChoixAuto } from "@/domaine/copie";
 import { objetsDeLAction } from "@/domaine/inventaire";
@@ -8,7 +17,7 @@ import { pagesParDefaut, pagesPropres, texteDes, texteSimple, type EntreeDesPage
 import { NOMS_COMME_LE_LIVRE, versionDuLivre } from "@/domaine/partage";
 import { CONSTRUCTIONS, constructionsDe, constructionsUtiles, estSansNom, FORMULES_RENVOI, herosSansNom, nouvelleSection, phraseDeChoix } from "@/domaine/preparation";
 import { ECRITURES, formulesDe, nomDeLAnnonce } from "@/langues/livre/ecriture";
-import { AUTRES_LANGUES_DU_LIVRE, LANGUES_DU_LIVRE, langueDeLOutil, langueDuLivre, langueProposee, NOMS_DES_LANGUES_DU_LIVRE, type LangueDuLivre } from "@/langues/livre/langues";
+import { AUTRES_LANGUES_DU_LIVRE, LANGUES_DU_LIVRE, langueDeLOutil, langueDuLienDesFamilles, langueDuLivre, langueProposee, NOMS_DES_LANGUES_DU_LIVRE, type LangueDuLivre } from "@/langues/livre/langues";
 import { ligneDeLaClasse, marqueFinOuDefaut, textesDuLivre } from "@/langues/livre/textes";
 import { cesureDe } from "@/serveur/livre/cesure";
 import { direUnPoint, motsDuPdf } from "@/serveur/livre/pdf";
@@ -330,6 +339,32 @@ describe("F16-AC23 — Langue de la classe", () => {
     expect(livre.marqueFin).toBe("Ende");
     const bloc = livre.passages[id(1)].blocs[1];
     expect(bloc.type === "choix" && bloc.morceaux.map((m) => ("texte" in m ? m.texte : "renvoi" in m ? m.numero : "")).join("")).toBe("Öffne die Tür: Lies weiter bei 2.");
+  });
+});
+
+describe("F16-AC39 — Lien des familles", () => {
+  const page = async (langueDuSite: string, langue?: LangueDuLivre) => {
+    const version = versionDuLivre(livreDe([{ ref: 1, fin: true, texte: [p("Il testo del libro.")] }], { langue, aChoix: false }), NOMS_COMME_LE_LIVRE);
+    lienLu.mockResolvedValue({ sorte: "livre", version });
+    return renderToStaticMarkup(await PageDuLien({ params: Promise.resolve({ langue: langueDuSite, code: randomUUID() }) }));
+  };
+
+  it("les commandes suivent la langue du livre, le nom du site celle de l'adresse", async () => {
+    for (const [langue, outil] of [["it", "it"], ["es", "es"], ["de", "de"], ["en-US", "en"], [undefined, "fr"]] as const) {
+      const html = await page("en", langue);
+      expect(html, outil).toContain(CATALOGUES[outil].lecture.enLigne.outils);
+      expect(html, outil).toContain(`lang="${outil}"`);
+      expect(html, outil).toContain("Once Upon a Classroom");
+    }
+    expect(await page("fr", "it")).toContain(`${CATALOGUES.it.lecture.enLigne.ecritAvec.replace("{site}", "Il était une classe")}`);
+  });
+
+  it("un livre d'une langue du second rang garde les commandes de l'adresse ; un livre en français sur le site français ne change pas", async () => {
+    expect(langueDuLienDesFamilles("ca", "fr")).toBe("fr");
+    expect(await page("fr", "ca")).toContain(CATALOGUES.fr.lecture.enLigne.outils);
+    const francais = await page("fr");
+    expect(francais).toContain("Outils de lecture");
+    expect(francais).toContain("Écrit avec Il était une classe");
   });
 });
 

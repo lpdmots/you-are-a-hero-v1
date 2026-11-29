@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
+import { NextIntlClientProvider } from "next-intl";
 import { cache } from "react";
 import { Messages } from "@/composants/Messages";
+import { ESPACES_DU_LECTEUR, textesDuNavigateur } from "@/langues/catalogues";
+import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
+import { langueOuSource } from "@/langues/langues";
+import { langueDuLienDesFamilles, langueDuLivre } from "@/langues/livre/langues";
 import { versionParLeLien } from "@/serveur/lecteur";
 import { LecteurParLeLien, Reessayer } from "./LecteurParLeLien";
 
-type Props = { params: Promise<{ code: string }> };
+type Props = { params: Promise<{ langue: string; code: string }> };
 
 // Une seule lecture par demande : un code faux ne se compte qu'une fois
 const lire = cache(versionParLeLien);
@@ -22,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * sinon la page neutre, ou « momentanément indisponible » quand la base ne répond pas.
  */
 export default async function Page({ params }: Props) {
-  const { code } = await params;
+  const { langue, code } = await params;
   const lu = await lire(code);
   if (lu.sorte === "bibliotheque") redirect(`/bibliotheque/${lu.adresse}`);
   if (lu.sorte === "neutre")
@@ -47,9 +52,14 @@ export default async function Page({ params }: Props) {
         <Reessayer />
       </main>
     );
+  // Les commandes dans la langue du livre, quand c'est une langue de l'outil (F16-AC39) ; le site garde son nom
+  const site = langueOuSource(langue);
+  const duLivre = langueDuLienDesFamilles(langueDuLivre(lu.version.langue), site);
   return (
-    <Messages>
-      <LecteurParLeLien code={code} version={lu.version} />
-    </Messages>
+    <NextIntlClientProvider locale={duLivre} messages={textesDuNavigateur(duLivre, ESPACES_DU_LECTEUR)} timeZone={FUSEAU_PAR_DEFAUT}>
+      <Messages>
+        <LecteurParLeLien code={code} version={lu.version} site={site} />
+      </Messages>
+    </NextIntlClientProvider>
   );
 }
