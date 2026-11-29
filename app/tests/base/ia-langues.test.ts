@@ -58,15 +58,15 @@ describe("F16-AC18 — les réponses dans la langue du livre", () => {
     expect(r.ok && r.liste).toEqual(["Den Ort beschreiben.", "Zeigen, was dein Held fühlt."]);
   });
 
-  it("le guidage d'une étape part dans la langue du livre ; en catalan, que l'outil ne parle pas, en anglais ; en français, celui d'avant", async () => {
+  it("le guidage d'une étape part dans la langue du livre ; en portugais, que l'outil ne parle pas, en anglais ; en français, celui d'avant", async () => {
     const allemand = await entreeDeLEtape(enseignantDe(martin), projet, "univers");
     expect(allemand!.question).not.toMatch(/histoire|monde/);
     const r = await demanderPourLEtape(enseignantDe(martin), projet, "univers", "questions");
     expect(r.ok && r.sorte === "questions" && r.elements[0]).toBe("Was macht ihn anders als die anderen?");
-    await martin.base.from("projets").update({ langue: "ca" }).eq("id", projet);
-    const catalan = await entreeDeLEtape(enseignantDe(martin), projet, "univers");
-    expect(catalan!.question).not.toBe(allemand!.question);
-    expect(catalan!.question).toMatch(/\b(where|what|world|story)\b/i);
+    await martin.base.from("projets").update({ langue: "pt" }).eq("id", projet);
+    const portugais = await entreeDeLEtape(enseignantDe(martin), projet, "univers");
+    expect(portugais!.question).not.toBe(allemand!.question);
+    expect(portugais!.question).toMatch(/\b(where|what|world|story)\b/i);
     await martin.base.from("projets").update({ langue: "fr" }).eq("id", projet);
     expect((await entreeDeLEtape(enseignantDe(martin), projet, "univers"))!.questions).toContain("Quelle ambiance veut-on créer ?");
     await martin.base.from("projets").update({ langue: "de" }).eq("id", projet);
@@ -121,14 +121,6 @@ describe("La dictée (F16.5)", () => {
     const autre = await creerEnseignant();
     await transcrire(enseignantDe(autre), { audio: son, projet });
     expect(derniereDicteeSimulee()?.code).toBe("fr");
-  });
-
-  it("dans un livre breton, qu'ElevenLabs ne reconnaît pas, rien ne part", async () => {
-    const avant = await sql("select 1 from public.dictees where enseignant_id = $1", [martin.id]);
-    await martin.base.from("projets").update({ langue: "br" }).eq("id", projet);
-    expect(await transcrire(enseignantDe(martin), { audio: son, projet })).toEqual({ ok: false, refus: "echec" });
-    await martin.base.from("projets").update({ langue: "de" }).eq("id", projet);
-    expect(await sql("select 1 from public.dictees where enseignant_id = $1", [martin.id])).toHaveLength(avant.length);
   });
 });
 

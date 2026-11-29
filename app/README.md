@@ -847,12 +847,12 @@ npm run ia:essai -- --jeu classe --plafond 2     # 25 appels, environ 0,20 dolla
 ```
 
 Les langues du livre (F16, lot 5) ont leur jeu (`scripts/essai-ia/langues.ts`), chez le modèle
-retenu pour chaque aide dans chaque langue, ou celui qu'on nomme ; réponses dans
+retenu pour chaque aide, ou celui qu'on nomme ; réponses dans
 `essais-ia/langues.json`, hors de Git.
 
 ```bash
 npm run ia:essai -- --jeu langues --plafond 2
-npm run ia:essai -- --jeu langues --cas br-ecriture --modeles claude-opus-5-5
+npm run ia:essai -- --jeu langues --cas pl-ecriture --modeles claude-opus-5-5
 ```
 
 À la mise en ligne du lot 5 : la migration `mots_cles_des_images` avant le code, puis les mots-clés

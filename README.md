@@ -7,8 +7,8 @@ Langues, 28 novembre 2026 : le porteur décide d'ouvrir l'anglais,
 l'allemand, l'espagnol et l'italien en une fois, sur
 `onceuponaclassroom.com` (le français restant à `iletaituneclasse.com`), avec
 un plan ambitieux, sans langue pilote. Entretien mené le même jour en quatre
-séries : trois langues distinctes (celle de l'adulte, celle du livre, treize
-langues d'écriture latine en deux rangs, celle de la classe), mots des
+séries : trois langues distinctes (celle de l'adulte, celle du livre, huit
+langues depuis le 29 novembre, celle de la classe), mots des
 adresses traduits et `hreflang`, traduction par Claude avec un glossaire en
 fichier de code et une relecture indépendante par langue, prompts de l'IA
 réécrits par langue (10 € d'essais), ventes hors de l'Union par un marchand
@@ -51,8 +51,9 @@ toutes les langues du livre, le français identique au caractère près, règles
 correction par langue complète, prompts d'image dans la langue de l'adulte,
 dictée dans la langue du livre, mots-clés de la bibliothèque d'images en cinq
 langues, migration `mots_cles_des_images` en base locale seulement, essai réel
-pour environ 1,50 €, aucune langue masquée, quatre langues passées à Opus, rien
-poussé ; cinq précisions à confirmer) ; les autres lots attendent son instruction.
+pour environ 1,50 €, aucune langue masquée, rien poussé ; ses précisions confirmées par lui le même
+jour, qui réduit les langues du livre à celles de pays principaux, huit au lieu de
+treize, migration `langues_du_livre_principales` en base locale seulement) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

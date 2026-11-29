@@ -12,18 +12,17 @@ import type { LangueDuLivre } from "@/langues/livre/langues";
  *   npx playwright test --config playwright.local.config.ts langues-ia
  */
 const DOSSIER = resolve(__dirname, "../../test-results/captures/langues-ia");
-const CAS: { ecran: Langue; livre: LangueDuLivre; micro: boolean }[] = [
-  { ecran: "fr", livre: "fr", micro: true },
-  { ecran: "de", livre: "de", micro: true },
-  { ecran: "fr", livre: "ca", micro: true },
-  { ecran: "fr", livre: "br", micro: false },
+const CAS: { ecran: Langue; livre: LangueDuLivre }[] = [
+  { ecran: "fr", livre: "fr" },
+  { ecran: "de", livre: "de" },
+  { ecran: "fr", livre: "pl" },
 ];
 
 test.afterEach(async () => {
   await supprimerComptes();
 });
 
-for (const { ecran, livre, micro } of CAS) {
+for (const { ecran, livre } of CAS) {
   test(`écrans en ${ecran}, livre en ${livre}`, async ({ page }) => {
     mkdirSync(DOSSIER, { recursive: true });
     const courriel = `parcours-${randomUUID()}@exemple.test`;
@@ -42,13 +41,13 @@ for (const { ecran, livre, micro } of CAS) {
 
     await aller(page, `/projet/${projet}/scene/${chapitres[0].scenes[0]}`);
     await expect(page.locator(".copie").first()).toBeVisible();
-    expect(await page.locator("[data-dictee]").count() > 0, "le micro").toBe(micro);
+    expect(await page.locator("[data-dictee]").count(), "le micro").toBeGreaterThan(0);
     expect(await page.locator(".btn--ia").count(), "les ✦").toBeGreaterThan(0);
     await page.screenshot({ path: `${DOSSIER}/scene-${ecran}-${livre}.png` });
 
     await aller(page, `/projet/${projet}/preparation`);
     await page.waitForTimeout(800);
-    expect(await page.locator("[data-dictee]").count() > 0, "le micro").toBe(micro);
+    expect(await page.locator("[data-dictee]").count(), "le micro").toBeGreaterThan(0);
     await page.screenshot({ path: `${DOSSIER}/preparation-${ecran}-${livre}.png` });
   });
 }

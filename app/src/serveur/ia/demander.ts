@@ -8,7 +8,7 @@ import { clientService } from "../supabase";
 import type { DefinitionAide } from "./aide";
 import { appelerLeFournisseur, creerDesImages, jetonsDe, type RequeteImages } from "./fournisseurs";
 import { OBJET_1, OBJET_2, PORTRAIT_1, PORTRAIT_2, SCENE_1, SCENE_2 } from "./images-simulees";
-import { MODELES, MODELE_DES_IMAGES, coutDe, coutDesImages, modeleDe, type IdModele } from "./modeles";
+import { MODELES, MODELE_DES_AIDES, MODELE_DES_IMAGES, coutDe, coutDesImages, type IdModele } from "./modeles";
 
 /**
  * Demander une aide (F13, cadre commun ; F14, étoiles) : tant que le solde d'étoiles est positif,
@@ -156,7 +156,7 @@ export async function demanderUneAide<E, S>(
   options: { delaiMs?: number } = {},
 ): Promise<ResultatIa<S>> {
   if (!adulte.reglagesIa.proposer || masquee(def.aide, langueDeLEntree(entree))) return refus(adulte, "eteint");
-  const modele = modeleDe(def.aide, langueDeLEntree(entree));
+  const modele = MODELE_DES_AIDES[def.aide];
   if (!clePosee(MODELES[modele].fournisseur)) return refus(adulte, "absentes");
   const base = clientService();
   const delaiMs = options.delaiMs ?? PLAFONDS.secondes * 1000;

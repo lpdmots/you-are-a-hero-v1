@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { DICTEE, duree, raccorder, seDicte, type RefusDictee } from "@/domaine/dictee";
+import { DICTEE, duree, raccorder, type RefusDictee } from "@/domaine/dictee";
 import type { Langue } from "@/langues/langues";
 import type { LangueDuLivre } from "@/langues/livre/langues";
 import { Icone } from "../Icone";
@@ -39,11 +39,8 @@ export function useRaccord(): (avant: string, entendu: string, apres: string) =>
   return useCallback((avant, entendu, apres) => raccorder(avant, entendu, apres, langue), [langue]);
 }
 
-/** Le micro peut-il se montrer ici ? Dans l'espace de l'adulte, et si la langue du livre se dicte. */
-export function useDicteeActive(): boolean {
-  const langue = useLangueDictee();
-  return useContext(Active) && seDicte(langue);
-}
+/** Le micro peut-il se montrer ici ? Seulement dans l'espace de l'adulte. */
+export const useDicteeActive = () => useContext(Active);
 
 // Une seule dictée à la fois : les autres micros de la page attendent qu'elle finisse
 let enCours: symbol | null = null;

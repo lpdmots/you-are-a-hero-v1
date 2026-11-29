@@ -56,14 +56,14 @@ describe("F16-AC08 — Langue du livre", () => {
     expect(lu.ok && lu.langue).toBe("de");
   });
 
-  it("un projet existant est en français ; une langue hors des quatorze est refusée ; un autre adulte n'y change rien", async () => {
+  it("un projet existant est en français ; une langue hors des neuf est refusée ; un autre adulte n'y change rien", async () => {
     const [martin, autre] = [await creerEnseignant("M. Martin"), await creerEnseignant()];
     const projet = await creerProjet(martin, "personnel", "choix", "Le phare", null);
     expect((await martin.base.from("projets").select("langue").eq("id", projet.id).single()).data).toEqual({ langue: "fr" });
     for (const langue of LANGUES_DU_LIVRE) expect((await regler(martin, projet.id, langue)).error, langue).toBeNull();
-    for (const langue of ["en", "pt-BR", "ru", ""]) expect((await regler(martin, projet.id, langue)).error, langue).not.toBeNull();
+    for (const langue of ["en", "pt-BR", "ca", "br", "ru", ""]) expect((await regler(martin, projet.id, langue)).error, langue).not.toBeNull();
     await regler(autre, projet.id, "it");
-    expect((await martin.base.from("projets").select("langue").eq("id", projet.id).single()).data).toEqual({ langue: "co" });
+    expect((await martin.base.from("projets").select("langue").eq("id", projet.id).single()).data).toEqual({ langue: "pl" });
   });
 });
 

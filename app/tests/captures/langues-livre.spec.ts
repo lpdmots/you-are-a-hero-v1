@@ -66,12 +66,6 @@ const CONTENUS: Record<string, Contenu> = {
     libelles: ["Seguire il canto", "Attraversare il ponte", "Interrogare la civetta", "Risalire sulla barca"], objet: "la lanterna", action: "Annota la lanterna nel tuo inventario.", enigme: "Tre e cinque fanno il numero che cerchi.", regles: "Lancia un dado quando il testo lo chiede.\nCon 4 o più, ce la fai.", fin: "Lou e suo padre sono finalmente a casa.",
     perso: ["Se la tua lanterna è ancora accesa, vai al ", "; altrimenti, torna al ", "."], vers8: ["Spingi la porta e vai al ", "."],
   },
-  ca: {
-    ecran: "fr", nom: "Mme Puig", classe: "CM2", eleves: ["Laia", "Marc", "Júlia", "Pau", "Neus", "Òscar"], titre: "El transbordador de la boira", parties: ["El bosc submergit", "El riu"], chapitres: ["El llindar del bosc", "L’última barca"],
-    recits: ["Un cant extraordinari pujava de les falgueres. En Lou s’acostà silenciosament a l’embarcador abandonat, amb la llanterna a la mà: qui cantava tan misteriosament?", "L’òliba missatgera el mirava fixament. «Travessaràs el riu?» preguntà amb una veu incomprensible.", "L’aigua negra xipollejava contra els pilars; alguna cosa immensa es movia a les profunditats. Compte!"],
-    libelles: ["Seguir el cant", "Travessar el pont", "Interrogar l’òliba", "Tornar a la barca"], objet: "la llanterna", action: "Apunta la llanterna al teu inventari.", enigme: "Tres i cinc fan el número que busques.", regles: "Tira un dau quan el text ho demani.\nAmb 4 o més, ho aconsegueixes.", fin: "En Lou i el seu pare són per fi a casa.",
-    perso: ["Si la teva llanterna encara crema, ves al ", "; si no, torna al ", "."], vers8: ["Empeny la porta i ves al ", "."],
-  },
 };
 
 const A_COMPOSER = process.env.LANGUE ? [process.env.LANGUE] : Object.keys(CONTENUS);
@@ -123,7 +117,7 @@ for (const cle of A_COMPOSER) {
     const t = createTranslator({ locale: c.ecran, messages: CATALOGUES[c.ecran] });
     const dossier = `test-results/captures/livre/${langue}`;
     mkdirSync(dossier, { recursive: true });
-    const page = await (await browser.newContext({ locale: langue === "ca" ? "fr-FR" : langue, viewport: { width: 1366, height: 860 } })).newPage();
+    const page = await (await browser.newContext({ locale: langue, viewport: { width: 1366, height: 860 } })).newPage();
     page.setDefaultTimeout(25_000);
     let n = 0;
     const capturer = async (nom: string, toute = false) => {
@@ -155,7 +149,7 @@ for (const cle of A_COMPOSER) {
     await capturer("nouveau-projet");
     await page.getByRole("button", { name: new RegExp(`^${t("projets.langueDuLivre.modifier")}`) }).click();
     const choixLangue = page.getByLabel(t("projets.langueDuLivre.champ"));
-    if (langue !== "ca") await expect(choixLangue).toHaveValue(langue);
+    await expect(choixLangue).toHaveValue(langue);
     await choixLangue.selectOption(langue);
     await capturer("nouveau-projet-langue");
 

@@ -22,7 +22,7 @@ import { resolve } from "node:path";
 import { randomInt } from "node:crypto";
 import { AIDES } from "@/serveur/ia/aides";
 import { essayerUneAide } from "@/serveur/ia/demander";
-import { MODELES, modeleDe, type IdModele } from "@/serveur/ia/modeles";
+import { MODELES, MODELE_DES_AIDES, type IdModele } from "@/serveur/ia/modeles";
 import { DOLLARS_PAR_EURO } from "@/domaine/aides-ia";
 import { JEU_D_ESSAI, type Cas } from "./jeu";
 import { JEU_DE_LA_CLASSE } from "./classe";
@@ -46,8 +46,8 @@ const nomDuJeu = option("--jeu");
 const jeuDeLaClasse = nomDuJeu === "classe";
 const jeuDesLangues = nomDuJeu === "langues";
 const jeu = jeuDeLaClasse ? JEU_DE_LA_CLASSE : jeuDesLangues ? JEU_DES_LANGUES : JEU_D_ESSAI;
-// Les langues s'essaient au modèle retenu, ou à celui qu'on nomme (« un modèle plus grand écrit-il mieux le breton ? »)
-const candidats = (cas: Cas): IdModele[] => (jeuDesLangues && modelesChoisis ? (modelesChoisis as IdModele[]) : jeuDeLaClasse || jeuDesLangues ? [modeleDe(cas.aide, cas.entree.histoire?.langue)] : CANDIDATS(cas.aide));
+// Les langues s'essaient au modèle retenu, ou à celui qu'on nomme
+const candidats = (cas: Cas): IdModele[] => (jeuDesLangues && modelesChoisis ? (modelesChoisis as IdModele[]) : jeuDeLaClasse || jeuDesLangues ? [MODELE_DES_AIDES[cas.aide]] : CANDIDATS(cas.aide));
 
 const chemin = resolve(__dirname, "../..", jeuDeLaClasse ? "essais-ia/classe.json" : jeuDesLangues ? "essais-ia/langues.json" : FICHIER_RESULTATS);
 mkdirSync(resolve(chemin, ".."), { recursive: true });

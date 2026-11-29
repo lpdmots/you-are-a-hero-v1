@@ -181,7 +181,7 @@ const echapper = (t: string): string => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
 /**
  * L'article d'un nom dans chaque langue du livre (F16.5) : il ne compte pas, « Die Laterne » est nommée
- * par « seine Laterne ». Le polonais n'en a pas ; le basque et le breton gardent le nom entier.
+ * par « seine Laterne ». Le polonais n'en a pas.
  */
 const ARTICLES: Record<LangueDuLivre, RegExp | null> = {
   fr: /^(?:(?:le|la|les|un|une|des|du|ton|ta|tes|son|sa|ses)\s+|l')/u,
@@ -193,11 +193,6 @@ const ARTICLES: Record<LangueDuLivre, RegExp | null> = {
   pt: /^(?:o|a|os|as|um|uma|uns|umas)\s+/u,
   nl: /^(?:de|het|een|je|zijn|haar)\s+/u,
   pl: null,
-  ca: /^(?:(?:el|la|els|les|en|na|un|una|uns|unes)\s+|l'|n')/u,
-  br: /^(?:ar|an|al|ur|un|ul)\s+/u,
-  oc: /^(?:(?:lo|la|los|las|un|una)\s+|l')/u,
-  eu: null,
-  co: /^(?:(?:u|a|i|e|un|una)\s+|l')/u,
 };
 
 /**

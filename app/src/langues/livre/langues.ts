@@ -3,11 +3,11 @@ import { estLangue, type Langue } from "../langues";
 /**
  * Les langues du livre (F16.1, F16-AC08) : celle du récit et de ce que l'application pose dans le livre, distincte
  * de celle des écrans. Deux rangs : les cinq langues de l'outil, complètes — l'anglais en deux, dont la césure et la
- * correction diffèrent —, puis huit autres d'écriture latine, sans écrans traduits. La base tient la même liste
+ * correction diffèrent —, puis trois autres, sans écrans traduits (29 novembre 2026 : des langues de grands pays, sans langue régionale). La base tient la même liste
  * (`projets.langue`).
  */
 export const LANGUES_COMPLETES_DU_LIVRE = ["fr", "en-GB", "en-US", "de", "es", "it"] as const;
-export const AUTRES_LANGUES_DU_LIVRE = ["pt", "nl", "pl", "ca", "br", "oc", "eu", "co"] as const;
+export const AUTRES_LANGUES_DU_LIVRE = ["pt", "nl", "pl"] as const;
 export const LANGUES_DU_LIVRE = [...LANGUES_COMPLETES_DU_LIVRE, ...AUTRES_LANGUES_DU_LIVRE] as const;
 export type LangueDuLivre = (typeof LANGUES_DU_LIVRE)[number];
 
@@ -27,11 +27,6 @@ export const NOMS_DES_LANGUES_DU_LIVRE: Record<LangueDuLivre, string> = {
   pt: "Português",
   nl: "Nederlands",
   pl: "Polski",
-  ca: "Català",
-  br: "Brezhoneg",
-  oc: "Occitan",
-  eu: "Euskara",
-  co: "Corsu",
 };
 
 /** La langue de l'outil qui est aussi celle du livre ; rien pour une langue du second rang. */
@@ -61,8 +56,7 @@ export const siAutreQueLeFrancais = (l: LangueDuLivre): { langue?: LangueDuLivre
 /**
  * Les langues où les aides de l'IA sont masquées (F16-AC21) : aucun bouton ✦ dans un projet de cette
  * langue, le serveur refuse la demande, et le reste de l'outil fonctionne. L'essai du 29 novembre 2026
- * n'en masque aucune : en breton, en occitan, en basque et en corse, un modèle plus grand écrit juste
- * (`LANGUES_AU_GRAND_MODELE`). Une langue jugée mauvaise à l'usage s'ajoute ici, et ici seulement.
+ * n'en masque aucune. Une langue jugée mauvaise à l'usage s'ajoute ici, et ici seulement.
  */
 export const LANGUES_SANS_AIDES: readonly LangueDuLivre[] = [];
 export const aidesOuvertes = (l: LangueDuLivre, masquees: readonly LangueDuLivre[] = LANGUES_SANS_AIDES): boolean => !masquees.includes(l);

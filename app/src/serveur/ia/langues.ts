@@ -11,7 +11,7 @@ import type { Langue } from "@/langues/langues";
  * Le français a ses prompts d'avant les langues, dans chaque aide. Toutes les autres langues partagent
  * une seule rédaction, en anglais (`aides/autres-langues/`), que complètent les règles et les
  * exemples d'ici : une langue ne demande ainsi qu'une fiche, et un prompt retouché ne se retouche
- * qu'une fois. Les cinq langues de l'outil ont leurs règles de correction ; les huit autres s'écrivent
+ * qu'une fois. Les cinq langues de l'outil ont leurs règles de correction ; les trois autres s'écrivent
  * sans règles propres, l'essai du lot 5 ayant dit où les aides se montrent (F16-AC21).
  */
 
@@ -108,7 +108,7 @@ const second = (nom: string, adresse: string, lecteur: readonly string[], ecritu
 
 const paire = (l: LangueDuLivre) => ECRITURES[l].guillemets.map((g) => g.trim()).join(" ");
 const ECRITURES_GUILLEMETS: Record<string, string> = {
-  Portuguese: paire("pt"), Dutch: paire("nl"), Polish: paire("pl"), Catalan: paire("ca"), Breton: paire("br"), Occitan: paire("oc"), Basque: paire("eu"), Corsican: paire("co"),
+  Portuguese: paire("pt"), Dutch: paire("nl"), Polish: paire("pl"),
 };
 
 export const FICHES: Record<LangueDuLivre, FicheDeLangue> = {
@@ -245,11 +245,6 @@ export const FICHES: Record<LangueDuLivre, FicheDeLangue> = {
   pt: second("Portuguese", "The reader and the pupil are addressed as the project's texts do; without one, as “tu”.", ["tu", "ti", "você", "vocês", "o leitor", "a leitora"], "Keep the variety the project's own texts use (Portugal or Brazil, “tu” or “você”); without one, European Portuguese."),
   nl: second("Dutch", "The reader and the pupil are addressed as “je”.", ["jij", "je", "jou", "jullie", "u", "de lezer"]),
   pl: second("Polish", "The reader and the pupil are addressed as “ty” forms.", ["ty", "ciebie", "tobie", "czytelnik", "czytelniczka"]),
-  ca: second("Catalan", "The reader and the pupil are addressed as “tu”.", ["tu", "vosaltres", "el lector", "la lectora"], "Keep the variety the project's own texts use (central, Valencian, Balearic); without one, central Catalan."),
-  br: second("Breton", "The reader and the pupil are addressed as “te”, unless the project's texts say “c’hwi”.", ["te", "c’hwi", "c'hwi", "al lenner", "al lennerez"], "Unified spelling (peurunvan), with its initial mutations."),
-  oc: second("Occitan", "The reader and the pupil are addressed as “tu”.", ["tu", "vos", "vosautres", "lo lector"], "Keep the dialect the project's own texts use; without one, Lengadocian in the classical spelling."),
-  eu: second("Basque", "The reader and the pupil are addressed as “zu”.", ["zu", "hi", "zuek", "irakurlea"], "Unified Basque (batua)."),
-  co: second("Corsican", "The reader and the pupil are addressed as “tù”.", ["tù", "tu", "voi", "u lettore"], "Keep the variety the project's own texts use; without one, a spelling any Corsican reader accepts."),
 };
 
 /** Les exemples d'une langue : les siens, ou ceux de l'anglais, dits tels, pour une langue du second rang. */
@@ -258,7 +253,7 @@ export const exemplesDe = (l: LangueDuLivre): ExemplesDeLangue => FICHES[l].exem
 /** « turn to 12 », « lies weiter bei 12 » : la formule que le récit ne doit pas écrire. */
 export function renvoiEnExemple(l: LangueDuLivre, numero = "12"): string {
   const a = annonceDe(l, "rends");
-  return `${a.avant}${numero}${a.apres ?? ""}`;
+  return `${a.avant}${numero}`;
 }
 export const phraseDeSuite = (l: LangueDuLivre): string => `${enTete(l, renvoiEnExemple(l))}.`;
 
@@ -271,13 +266,13 @@ const echapper = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace
 export function contientUnRenvoi(texte: string, l: LangueDuLivre): boolean {
   // Le français garde la reconnaissance d'avant les langues
   if (l === "fr") return /rends-toi au|va au (n°|numéro|\d)/i.test(texte);
-  const formules = Object.values(ECRITURES[l].annonces).map((a) => `${echapper(a.avant.trim())}\\s*\\d+${a.apres ? echapper(a.apres) : "\\s*(?:[.!,;:»”’\"]|$)"}`);
+  const formules = Object.values(ECRITURES[l].annonces).map((a) => `${echapper(a.avant.trim())}\\s*\\d+\\s*(?:[.!,;:»”’"]|$)`);
   return new RegExp(`(?:${[...formules, "→\\s*\\d+"].join("|")})`, "iu").test(texte);
 }
 
 /** Les mots « partie » et « chapitre », que certains modèles recopient devant un titre. */
 const ETIQUETTES: Partial<Record<LangueDuLivre, readonly string[]>> = {
-  pt: ["parte", "capítulo"], nl: ["deel", "hoofdstuk"], pl: ["część", "rozdział"], ca: ["part", "capítol"], br: ["lodenn", "pennad"], oc: ["partida", "capítol"], eu: ["zatia", "kapitulua", "atala"], co: ["parte", "capitulu"],
+  pt: ["parte", "capítulo"], nl: ["deel", "hoofdstuk"], pl: ["część", "rozdział"],
 };
 function etiquettesDe(l: LangueDuLivre): readonly string[] {
   const outil = langueDeLOutil(l);

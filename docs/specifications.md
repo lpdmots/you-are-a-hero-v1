@@ -14661,14 +14661,14 @@ du coût d'autres langues) :
   correction diffèrent. L'espagnol reste une seule langue : l'IA garde la
   variante de celui qui écrit (« computadora » n'est jamais corrigé en
   « ordenador »).
-- **Huit autres langues d'écriture latine :** portugais, néerlandais,
-  polonais, catalan, breton, occitan, basque et corse. Les textes que
+- **Trois autres langues :** portugais, néerlandais et polonais. Les textes que
   l'application pose dans le livre et les formules de renvoi sont écrits par
-  Claude et modifiables par l'adulte ; la césure vaut là où ses motifs
-  existent (pas en breton ni en corse, qui s'impriment sans césure) ; les
-  aides de l'IA marchent sans règles de correction propres à la langue,
-  sous réserve de l'essai de F16.5 ; la dictée, si ElevenLabs reconnaît la
-  langue. Leurs écrans restent dans une langue de l'outil.
+  Claude et modifiables par l'adulte ; la césure suit leurs motifs ; les
+  aides de l'IA marchent sans règles de correction propres à la langue ; la
+  dictée les reconnaît. Leurs écrans restent dans une langue de l'outil.
+  Révisé par le porteur le 29 novembre 2026 (« des langues de pays principaux
+  uniquement suffiront ») : le catalan, le breton, l'occitan, le basque et le
+  corse, retenus le 28, sont retirés.
 - Écartées : les écritures non latines (cyrillique, grec, arabe, chinois…),
   qui demanderaient d'autres polices et une autre composition.
 
@@ -14796,7 +14796,7 @@ objection :
 - **Jugement de la qualité** par Claude, sur des textes d'élèves fictifs de
   chaque langue (méthode du lot 9 de l'étape 8), avec une analyse courte
   pour le porteur, pas une page à lire.
-- **Huit autres langues** (extension E2, retenue) : un court essai par langue
+- **Trois autres langues** (extension E2, réduite le 29 novembre 2026) : un court essai par langue
   (écrire une scène, la corriger) ; là où le résultat est mauvais, les aides
   sont masquées pour cette langue, le reste de l'outil restant ouvert.
 - **Budget :** 10 € pour tous ces essais ; le prévenir avant la moitié.
@@ -14807,10 +14807,7 @@ langues (une migration), écrits par l'IA qui écrit déjà les mots-clés d'une
 nouvelle image.
 
 **Résultat de l'essai (29 novembre 2026, lot 5),** pour environ 1,50 € :
-aucune langue masquée. Le breton, l'occitan, le basque et le corse demandent un
-modèle plus grand, sans lequel le breton était mauvais. ElevenLabs ne reconnaît
-ni le breton, ni le basque, ni le corse : aucun micro dans un livre de ces
-langues. Précisions de construction, à confirmer : le
+aucune langue masquée. Précisions de construction, confirmées par le porteur : le
 [plan](plan.md#langues-f16-28-novembre-2026), lot 5.
 
 ### F16.6 — La classe et les élèves
@@ -14972,12 +14969,12 @@ la maestra Rossi à Bologne.
   les pose comme aujourd'hui.
 - **F16-AC13 — Césure :** étant donné un livre en allemand, alors le PDF
   coupe « Abenteuergeschichte » selon les motifs allemands, la majuscule n'y
-  disant pas un nom propre ; en breton, il ne coupe aucun mot.
+  disant pas un nom propre.
 - **F16-AC14 — Textes du livre :** étant donné un livre en espagnol, alors la
   dernière scène porte « Fin » et le héros par défaut s'appelle dans la
   langue du livre ; l'adulte peut les modifier.
-- **F16-AC15 — Huit autres langues :** étant donné un livre en catalan,
-  alors ses formules de renvoi et ses pages de présentation sont en catalan,
+- **F16-AC15 — Trois autres langues :** étant donné un livre en portugais,
+  alors ses formules de renvoi et ses pages de présentation sont en portugais,
   et les écrans de l'adulte restent dans sa langue.
 - **F16-AC16 — Cursive des élèves :** étant donné la classe de Frau Becker,
   alors les étiquettes des élèves et leurs prénoms à l'écran sont en Playwrite

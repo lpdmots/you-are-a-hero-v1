@@ -6570,7 +6570,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    seul, « lance le lot 5 »), un commit, rien poussé ni appliqué à la vraie
    base :
    - *Prompts :* le français identique au caractère près (1 937 empreintes prises
-     avant le lot, `tests/unitaires/empreintes/`). Les treize autres langues du
+     avant le lot, `tests/unitaires/empreintes/`). Les huit autres langues du
      livre partagent une rédaction en anglais (`app/src/serveur/ia/aides/autres-langues/`),
      que complète la fiche de chaque langue (`app/src/serveur/ia/langues.ts`) :
      typographie, tutoiement, variante, exemples, et pour les complètes les
@@ -6588,9 +6588,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      coupe qu'en français. Réponses simulées dans les cinq langues de l'outil,
      l'anglais au second rang.
    - *Dictée :* dans un projet, la langue du livre ; ailleurs, celle de l'adulte ;
-     mots courants de dix langues. ElevenLabs reconnaît toutes les langues du livre
-     sauf le breton, le basque et le corse (sa documentation, 29 novembre 2026),
-     où le micro ne se montre pas ; l'occitan y a 10 à 20 % d'erreurs.
+     mots courants de chaque langue. ElevenLabs reconnaît toutes celles du livre
+     (sa documentation, 29 novembre 2026).
    - *Migration `mots_cles_des_images`* (base locale seulement) :
      `bibliotheque.mots_de`, `mots_es`, `mots_it`, vides au départ, vingt mots au
      plus. L'IA donne les mots d'une image acceptée dans les cinq langues ;
@@ -6606,38 +6605,40 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
        au degré 1 en allemand, guillemets changés de sorte. Reste : au degré 1,
        l'espagnol ajoute parfois le « ¿ » qui manque, et l'italien refait une
        tournure en plus.
-     - *Portugais, néerlandais, polonais, catalan :* justes ; la variante est
-       gardée (« ônibus », « este xic »). Au degré 1, le néerlandais laisse parfois
+     - *Portugais, néerlandais, polonais :* justes ; la variante est
+       gardée (« ônibus »). Au degré 1, le néerlandais laisse parfois
        un verbe fautif (« loopte »).
-     - *Basque :* juste.
-     - *Breton, occitan, corse :* mauvais avec Sonnet en breton (mots inventés,
-       mots justes changés), inégal en occitan et en corse ; avec Opus, un texte
-       juste qu'un adulte peut reprendre, la correction ne change plus de mot
-       juste. Ces trois langues et le basque passent donc à Opus
-       (`LANGUES_AU_GRAND_MODELE`), au prix d'environ le double.
      - *Masquées : aucune.* Le mécanisme de F16-AC21 est construit et testé
        (`LANGUES_SANS_AIDES`) : une langue qui décevrait à l'usage s'y ajoute en
        une ligne.
+     - *Catalan, breton, occitan, basque, corse :* essayés, puis retirés (plus bas).
    - *Preuve :* `npm run verifier` (697 tests) et `npm run test:base` (514) verts ;
      `ia-langues.test.ts` (unitaire et base) et `prompts-francais.test.ts`, un test
      par critère ; écrans vus en local dans quatre langues du livre
      (`npx playwright test --config playwright.local.config.ts langues-ia`, aucun ✦
      cliqué). Parcours Playwright non lancés, selon sa règle.
-   - **Précisions à lui faire confirmer :**
+   - **Précisions confirmées par lui le 29 novembre 2026** (« Je confirme ») — ne
+     plus les lui soumettre :
      1. *Une rédaction anglaise commune* hors du français, plutôt que dix-neuf
         prompts dans cinq langues : une retouche d'un prompt se fait en deux
         textes, non en cinq.
-     2. *Opus pour le breton, l'occitan, le basque et le corse,* plutôt que des
-        aides masquées ; une demande y coûte environ le double d'étoiles.
-     3. *La fiche visuelle dans la langue de l'adulte,* comme la description de
+     2. *La fiche visuelle dans la langue de l'adulte,* comme la description de
         l'image, parce qu'elle est reprise mot pour mot dans le prompt qu'il lit.
-     4. *Les questions de l'IA dans la langue du livre,* même quand l'adulte lit
+     3. *Les questions de l'IA dans la langue du livre,* même quand l'adulte lit
         une autre langue.
-     5. *Pas de micro* dans un livre breton, basque ou corse.
-   - *Vu, non repris :* en breton, en basque et en polonais, un nom décliné n'est pas reconnu
-     dans le texte pour le badge d'une image (il s'ajoute par « + ») ; le lanceur
-     des essais de l'IA ne démarrait plus hors de Next depuis le lot 2
-     (`next-intl`), corrigé par `use-intl/core`, dépendance désormais déclarée.
+   - **Langues du livre réduites, décidé par lui le même jour** (« Des langues de
+     pays principaux uniquement suffiront ») : restent le français, l'anglais (UK
+     et US), l'allemand, l'espagnol, l'italien, le portugais, le néerlandais et le
+     polonais. Le catalan, le breton, l'occitan, le basque et le corse sont retirés
+     du code et des tests, avec ce qui n'existait que pour eux (Opus par langue,
+     micro absent, forme basque du numéro) ; un second commit local, migration
+     `langues_du_livre_principales` en base locale seulement. Il demande de ne pas
+     se prendre la tête sur les langues : ne pas lui reproposer de langue régionale.
+     Vérification (689 tests) et tests contre la base (513) verts.
+   - *Vu, non repris :* en polonais, un nom décliné n'est pas reconnu dans le texte
+     pour le badge d'une image (il s'ajoute par « + ») ; le lanceur des essais de
+     l'IA ne démarrait plus hors de Next depuis le lot 2 (`next-intl`), corrigé par
+     `use-intl/core`, dépendance désormais déclarée.
 6. **Courriels et comptes.** Les quatre gabarits de Supabase avec leurs
    conditions sur la langue du compte, les sept courriels du site, le domaine
    d'envoi de `onceuponaclassroom.com` chez SES (DKIM, DMARC), les adresses de

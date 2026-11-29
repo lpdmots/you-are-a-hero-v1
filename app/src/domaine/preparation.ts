@@ -281,7 +281,7 @@ export const CONSTRUCTIONS = ["neutre", "pour", "si", "question"] as const;
 export type Construction = (typeof CONSTRUCTIONS)[number];
 export const estConstruction = (v: string): v is Construction => (CONSTRUCTIONS as readonly string[]).includes(v);
 
-/** Les formes qui existent dans la langue du livre : le basque n'a pas de « Pour… » qui se compose. */
+/** Les formes qui existent dans la langue du livre. */
 export const constructionsDe = (langue: LangueDuLivre): Construction[] => CONSTRUCTIONS.filter((c) => ECRITURES[langue].formes[c]);
 
 /**
@@ -308,8 +308,8 @@ function formeDe(langue: LangueDuLivre, construction: Construction, formule: For
  * (F05-AC59, AC60) ; la construction tirée à sa création attend qu'on lui écrive une action.
  */
 export function phraseDeChoix(libelle: string, numero: number | string, formule: FormuleRenvoi, construction: Construction, langue: LangueDuLivre = "fr"): string {
-  const { avant, apres = "" } = annonceDe(langue, formule);
-  const renvoi = `${accorderAuNumero(langue, avant, String(numero))}${numero}${apres}`;
+  const { avant } = annonceDe(langue, formule);
+  const renvoi = `${accorderAuNumero(langue, avant, String(numero))}${numero}`;
   if (!libelle.trim()) return formule === "fleche" ? renvoi : `${enTete(langue, renvoi)}.`;
   const gabarit = formule === "fleche" ? "{L} {r}" : formeDe(langue, construction, formule, libelle);
   return gabarit

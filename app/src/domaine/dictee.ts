@@ -50,7 +50,7 @@ export const duree = (secondes: number): string => {
 const EN_MOTS =
   "the a an of to at in on with without by from for into onto over under behind before after between through towards and or but then so because when while if as like that which who what " +
   "he she it we they you his her its their our your my this these those there here is was are were has had have do did not no yes all every some any more very too also again still already suddenly";
-const MOTS: Partial<Record<LangueDuLivre, string>> = {
+const MOTS: Record<LangueDuLivre, string> = {
   fr:
     "le la les l un une des du de d au aux à a et ou mais puis alors ensuite donc car ni or " +
     "il elle ils elles on je j tu nous vous ce c cet cette ces ça cela son sa ses leur leurs mon ma mes ton ta tes notre nos votre vos " +
@@ -81,24 +81,11 @@ const MOTS: Partial<Record<LangueDuLivre, string>> = {
   pl:
     "i a o w we z ze na do od po za pod nad przed przy przez dla bez u oraz lub albo ale więc potem wtedy bo że gdy kiedy jeśli jak gdzie kto co który która " +
     "on ona ono oni one ja ty my wy go mu jej ich jego mój moja twój twoja swój swoja ten ta to ci te nie już jeszcze też także zawsze nigdy bardzo nagle wszystko nikt nic jest są był była było byli ma miał miała tak",
-  ca:
-    "el la els les l en na un una uns unes de del dels al als a i o però llavors després doncs perquè ni que qui quan com si on en per amb sense sobre sota cap entre des fins " +
-    "ell ella ells elles jo tu vosaltres nosaltres em et es ens us el seu la seva aquest aquesta aquell aquella això no més molt tot tota tots totes res ningú també encara ja sempre mai és són era eren ha han havia hi va van sí",
-  oc:
-    "lo la los las l un una unes de del dels al als a e o mas puèi alara doncas perque ni que qui quand coma se ont en per amb sens sus jos cap entre dempuèi fins " +
-    "el ela eles elas ieu tu nos vos se son sa sos sas mon ma ton ta aqueste aquesta aquel aquela aquò pas mai fòrça tot tota totes totas ren degun tanben encara ja totjorn es son èra èran a an aviá i va van òc non",
 };
 const MOTS_COURANTS = new Map(Object.entries(MOTS).map(([l, mots]) => [l as LangueDuLivre, new Set(mots.split(" "))]));
 
-/**
- * Les langues qu'ElevenLabs reconnaît (documentation de Scribe, relevée le 29 novembre 2026), avec le
- * code qu'il attend. Ni le breton, ni le basque, ni le corse n'y sont : le micro ne s'y montre pas.
- */
-export const CODES_DE_DICTEE: Record<LangueDuLivre, string | null> = {
-  fr: "fr", "en-GB": "en", "en-US": "en", de: "de", es: "es", it: "it", pt: "pt", nl: "nl", pl: "pl", ca: "ca", oc: "oci", br: null, eu: null, co: null,
-};
-/** La dictée entend-elle cette langue ? */
-export const seDicte = (l: LangueDuLivre): boolean => CODES_DE_DICTEE[l] !== null;
+/** Le code qu'ElevenLabs attend pour chaque langue du livre ; il les reconnaît toutes (documentation de Scribe, 29 novembre 2026). */
+export const CODES_DE_DICTEE: Record<LangueDuLivre, string> = { fr: "fr", "en-GB": "en", "en-US": "en", de: "de", es: "es", it: "it", pt: "pt", nl: "nl", pl: "pl" };
 
 /** Ce qui précède ouvre une phrase : rien, une fin de phrase, un retour à la ligne, un guillemet ouvrant */
 const finDePhrase = /(^|[.!?…«\n])\s*$/;

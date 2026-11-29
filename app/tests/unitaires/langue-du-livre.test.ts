@@ -83,8 +83,8 @@ describe("F16-AC08 — Langue du livre", () => {
     expect(langueDuLivre("cy")).toBe("fr");
   });
 
-  it("treize langues du livre, l'anglais en deux", () => {
-    expect(LANGUES_DU_LIVRE).toHaveLength(14);
+  it("huit langues du livre, l'anglais en deux", () => {
+    expect(LANGUES_DU_LIVRE).toHaveLength(9);
     expect(NOMS_DES_LANGUES_DU_LIVRE["en-GB"]).toBe("English (UK)");
     expect(NOMS_DES_LANGUES_DU_LIVRE["en-US"]).toBe("English (US)");
     expect(AUTRES_LANGUES_DU_LIVRE.every((l) => langueDeLOutil(l) === null)).toBe(true);
@@ -137,9 +137,7 @@ describe("F16-AC10 — Élision italienne", () => {
     expect(phraseEnMots(perso, { formule: "rends", langue: "it" }, numero("…"))).toBe("Apri la porta e vai al …!");
   });
 
-  it("le catalan élide devant 1 et 11, l'espagnol change « o » en « u » devant 8", () => {
-    expect(phrase("ca", "", 11)).toBe("Ves a l’11.");
-    expect(phrase("ca", "", 12)).toBe("Ves al 12.");
+  it("l'espagnol change « o » en « u » devant 8", () => {
     const deux = avecUneDestinationDePlus(auto("Cruzar"), "e", { formule: "fleche", langue: "es" });
     expect(morceauxAccordes(deux, { formule: "fleche", langue: "es" }, (c) => (c === "d" ? "22" : "8")).map((m) => ("texte" in m ? m.texte : "#")).join("")).toContain("# u #");
   });
@@ -158,7 +156,7 @@ describe("F16-AC11 — Destination ajoutée", () => {
     expect(ajoutee("en-US", "va")).toBe("Go to 12 or go to 31.");
   });
   it("une troisième se pose de même", () => {
-    for (const [langue, attendu] of [["en-GB", "Turn to 12 or turn to 31 or turn to 44."], ["eu", "Joan 12. edo 31. edo 44. atalera."], ["br", "Kae d’an niverenn 12 pe d’an niverenn 31 pe d’an niverenn 44."]] as const) {
+    for (const [langue, attendu] of [["en-GB", "Turn to 12 or turn to 31 or turn to 44."], ["nl", "Ga naar 12 of naar 31 of naar 44."]] as const) {
       const e = { formule: "rends" as const, langue };
       const trois = avecUneDestinationDePlus(avecUneDestinationDePlus(auto(""), "e", e), "f", e);
       expect(phraseEnMots(trois, e, (c) => ({ d: "12", e: "31", f: "44" })[c!]!)).toBe(attendu);
@@ -170,7 +168,6 @@ describe("F16-AC11 — Destination ajoutée", () => {
     expect(ajoutee("es")).toBe("Ve al 12 o al 31.");
     expect(ajoutee("it")).toBe("Vai al 12 o al 31.");
     expect(ajoutee("nl")).toBe("Ga naar 12 of naar 31.");
-    expect(ajoutee("eu")).toBe("Joan 12. edo 31. atalera.");
     expect(ajoutee("it", "fleche")).toBe("→ 12 o 31");
   });
 });
@@ -202,13 +199,10 @@ describe("F16-AC13 — Césure", () => {
   it("l'allemand coupe « Abenteuergeschichte » selon ses motifs", async () => {
     expect(lisible(couperMot("Abenteuergeschichte", await cesureDe("de")))).toBe("Aben-teu-er-ge-schichte");
   });
-  it("le breton et le corse ne coupent aucun mot", async () => {
-    for (const langue of ["br", "co"] as const) expect(couperMot("konterioùkaer", await cesureDe(langue))).toBe("konterioùkaer");
-  });
   it("chaque autre langue a ses motifs, trois lettres au moins de chaque côté, jamais dans un nom propre", async () => {
     const mots: [LangueDuLivre, string][] = [
       ["fr", "extraordinaire"], ["en-GB", "extraordinary"], ["en-US", "extraordinary"], ["es", "extraordinario"], ["it", "straordinario"], ["pt", "extraordinariamente"],
-      ["nl", "buitengewoon"], ["pl", "nadzwyczajny"], ["ca", "extraordinari"], ["oc", "extraordinari"], ["eu", "paregabekoa"],
+      ["nl", "buitengewoon"], ["pl", "nadzwyczajny"],
     ];
     for (const [langue, mot] of mots) {
       const cesure = await cesureDe(langue);
@@ -283,16 +277,17 @@ describe("F16-AC14 — Textes du livre", () => {
     expect(objetsDeLAction("Notiere die Laterne.", ["die Laterne"], "de")).toEqual([{ nom: "Laterne", geste: "noter" }]);
     expect(objetsDeLAction("Tacha la cuerda de tu inventario.", ["la cuerda"], "es")).toEqual([{ nom: "Cuerda", geste: "rayer" }]);
     expect(objetsDeLAction("Il vecchio ti dà la lanterna.", ["la lanterna"], "it")).toEqual([{ nom: "Lanterna", geste: "noter" }]);
-    expect(objetsDeLAction("Apunta la corda.", ["la corda"], "ca")).toEqual([]);
+    expect(objetsDeLAction("Noteer het touw.", ["het touw"], "nl")).toEqual([]);
   });
 });
 
-describe("F16-AC15 — Huit autres langues", () => {
-  it("en catalan, les formules de renvoi et les pages de présentation sont en catalan", () => {
-    expect(phrase("ca", "Obrir la porta", 12, "si")).toBe("Si vols obrir la porta, ves al 12.");
-    const pages = pagesParDefaut({ langue: "ca", aChoix: true, deClasse: true, adulte: "Sra. Puig", classe: { nom: "5è A", anneeDebut: 2026 }, prenoms: [], annee: 2026 });
-    expect(texteSimple(pages.commentLire.texte)).toContain("Aquest llibre no es llegeix");
-    expect(pages.auteurs.introduction).toBe("Aquest llibre l’han escrit");
+describe("F16-AC15 — Trois autres langues", () => {
+  it("en portugais, les formules de renvoi et les pages de présentation sont en portugais", () => {
+    expect(phrase("pt", "Abrir a porta", 12, "si")).toBe("Se quiseres abrir a porta, vai para o 12.");
+    const pages = pagesParDefaut({ langue: "pt", aChoix: true, deClasse: true, adulte: "Sra. Silva", classe: { nom: "4.º A", anneeDebut: 2026 }, prenoms: [], annee: 2026 });
+    expect(texteSimple(pages.commentLire.texte)).toContain(textesDuLivre("pt").commentLire.tu[0]);
+    expect(pages.auteurs.introduction).toBe(textesDuLivre("pt").auteurs.introduction);
+    expect(pages.auteurs.introduction).not.toMatch(/Ce livre/);
   });
 
   it.each(LANGUES_DU_LIVRE)("%s : chaque phrase se compose, sans variable ni mot français oublié", (langue) => {
@@ -316,12 +311,6 @@ describe("F16-AC15 — Huit autres langues", () => {
     expect(textesDuLivre(langue).lecteur.feuille).toContain("{maFeuille}");
   });
 
-  it("le basque n'a pas de forme « Pour… » : elle ne s'y propose pas", () => {
-    expect(constructionsDe("eu")).toEqual(["neutre", "si", "question"]);
-    expect(phrase("eu", "Atea ireki", 12, "si")).toBe("Atea ireki nahi baduzu, joan 12. atalera.");
-    expect(phrase("eu", "Ireki atea", 12, "si")).toBe("Ireki atea: joan 12. atalera.");
-    expect(constructionsUtiles("rends", ["pour"], "eu")).toEqual(["neutre"]);
-  });
 });
 
 describe("F16-AC23 — Langue de la classe", () => {
@@ -360,8 +349,8 @@ describe("F16-AC39 — Lien des familles", () => {
   });
 
   it("un livre d'une langue du second rang garde les commandes de l'adresse ; un livre en français sur le site français ne change pas", async () => {
-    expect(langueDuLienDesFamilles("ca", "fr")).toBe("fr");
-    expect(await page("fr", "ca")).toContain(CATALOGUES.fr.lecture.enLigne.outils);
+    expect(langueDuLienDesFamilles("pt", "fr")).toBe("fr");
+    expect(await page("fr", "pt")).toContain(CATALOGUES.fr.lecture.enLigne.outils);
     const francais = await page("fr");
     expect(francais).toContain("Outils de lecture");
     expect(francais).toContain("Écrit avec Il était une classe");

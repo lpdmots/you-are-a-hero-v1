@@ -28,12 +28,3 @@ declare module "hyphen/nl" {
 declare module "hyphen/pl" {
   export function hyphenateSync(texte: string, options?: { hyphenChar?: string; minWordLength?: number }): string;
 }
-declare module "hyphen/ca" {
-  export function hyphenateSync(texte: string, options?: { hyphenChar?: string; minWordLength?: number }): string;
-}
-declare module "hyphen/oc" {
-  export function hyphenateSync(texte: string, options?: { hyphenChar?: string; minWordLength?: number }): string;
-}
-declare module "hyphen/eu" {
-  export function hyphenateSync(texte: string, options?: { hyphenChar?: string; minWordLength?: number }): string;
-}

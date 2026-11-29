@@ -128,7 +128,7 @@ sans seconde liste d'étapes à convertir ou à synchroniser, selon
 | F13 | Proposer une assistance IA facultative et contextualisée, côté adulte, payée en étoiles au coût réel : préparation, consignes et liste de vérification, choix, correction, écriture d'une scène vide, bloc de scènes dans « Chemins ». |
 | F14 | Ouvrir l'inscription à d'autres enseignants : étoiles pour l'IA, paiement par Stripe, conservation et suppression, sauvegarde nocturne, pages publiques, « Ressources » et tutos ; décidé le 20 octobre 2026, ouvert le 22, offre révisée le 8 novembre 2026 (livre gratuit). |
 | F15 | Bibliothèque publique : un livre terminé, proposé par l'adulte après les autorisations des familles, relu par l'éditeur avec l'aide de l'IA, lisible par tous, avec des cœurs ; gratuite ; décidé le 25 octobre 2026. |
-| F16 | Langues : anglais, allemand, espagnol et italien ouverts ensemble sur `onceuponaclassroom.com` ; langue de l'adulte, du livre (treize langues d'écriture latine) et de la classe ; tout le contenu public traduit ; décidé le 28 novembre 2026. |
+| F16 | Langues : anglais, allemand, espagnol et italien ouverts ensemble sur `onceuponaclassroom.com` ; langue de l'adulte, du livre (huit langues) et de la classe ; tout le contenu public traduit ; décidé le 28 novembre 2026. |
 
 Cette liste guide la spécification ; elle ne fixe pas la priorité ni tous les détails.
 Les règles en cours de précision pour la préparation, les fiches de rédaction,

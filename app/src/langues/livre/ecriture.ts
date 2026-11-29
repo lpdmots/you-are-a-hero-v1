@@ -8,13 +8,9 @@ import type { LangueDuLivre } from "./langues";
  *
  * La préparation garde les mêmes clés dans toutes les langues (`rends`, `va`, `rendez`, `allez`, `fleche`) : passer
  * un livre d'une langue à l'autre garde sa façon d'annoncer. Les deux dernières sont celles du « vous » ; une langue
- * qui ne distingue pas (l'anglais, le basque) ne les propose pas et les lit comme les deux premières.
+ * qui ne distingue pas (l'anglais) ne les propose pas et les lit comme les deux premières.
  */
-export type Annonce = {
-  avant: string;
-  /** Ce qui suit le numéro, là où la langue en a besoin (basque : « 12. atalera ») */
-  apres?: string;
-};
+export type Annonce = { avant: string };
 
 export type Ecriture = {
   /** Les façons d'annoncer un numéro que la langue propose, dans l'ordre ; la flèche est commune à toutes */
@@ -68,15 +64,6 @@ function accordItalien(avant: string, numero: string): string {
   return initialeVoyelleItalienne(n)
     ? avant.replace(/(^|[^\p{L}])(a|da|de|ne|su)l\s+$/iu, "$1$2ll’").replace(/(^|[^\p{L}])il\s+$/iu, "$1l’")
     : avant.replace(/(^|[^\p{L}])(a|da|de|ne|su)ll['’]\s*$/iu, "$1$2l ").replace(/(^|[^\p{L}])l['’]\s*$/u, "$1il ");
-}
-
-/** Catalan : « al 12 », mais « a l’1 » et « a l’11 » (l’u, l’onze). */
-function accordCatalan(avant: string, numero: string): string {
-  const n = nombre(numero);
-  if (n === null) return avant;
-  return n === 1 || n === 11 || (n >= 11000 && n <= 11999)
-    ? avant.replace(/(^|[^\p{L}])al\s+$/iu, (_, a: string) => `${a}a l’`)
-    : avant.replace(/(^|[^\p{L}])a l['’]\s*$/iu, (_, a: string) => `${a}al `);
 }
 
 /** Espagnol : « o » devient « u » devant ocho et once (« → 22 u 8 »). */
@@ -196,62 +183,6 @@ export const ECRITURES: Record<LangueDuLivre, Ecriture> = {
     seGlisse: infinitifEnTete(/(?:ć|c)$/i),
     exemples: { reglages: "Pójść za światłem", attente: "Przejść przez most", fin: "Mgła się podnosi. Lou i jego ojciec wracają do portu.", page: "Im dalej szedł, tym gęstsza stawała się wokół niego mgła. Latarnia wciąż migotała." },
   },
-  ca: {
-    annonces: { rends: { avant: "ves al " }, va: { avant: "passa al " }, rendez: { avant: "aneu al " }, allez: { avant: "passeu al " } },
-    formes: { neutre: "{L}: {r}.", pour: "Per {l}, {r}.", si: "Si vols {l}, {r}.", question: "Vols {l}? {R}." },
-    formesAuVous: { si: "Si voleu {l}, {r}.", question: "Voleu {l}? {R}." },
-    ou: " o ",
-    ouApres: [{ motif: /(^|\s)a(?:l\s*| l['’]\s*)$/i, lien: " o al " }],
-    guillemets: ["«", "»"],
-    seGlisse: infinitifEnTete(/r(?:e|-\p{L}+|['’]\p{L}+)*$/iu),
-    accord: accordCatalan,
-    exemples: { reglages: "Seguir la llum", attente: "Travessar el pont", fin: "La boira s’aixeca. En Lou i el seu pare tornen al port.", page: "Com més avançava, més espessa es feia la boira al seu voltant. La llanterna encara parpellejava." },
-  },
-  br: {
-    // « an niverenn » évite « e », qui devient « en » devant 1, 8 ou 11
-    annonces: {
-      rends: { avant: "kae d’an niverenn " }, va: { avant: "kendalc’h gant an niverenn " }, rendez: { avant: "kit d’an niverenn " }, allez: { avant: "kendalc’hit gant an niverenn " },
-    },
-    formes: { neutre: "{L}: {r}.", pour: "Evit {l}, {r}.", si: "Mar fell dit {l}, {r}.", question: "{L}? {R}." },
-    formesAuVous: { si: "Mar fell deoc’h {l}, {r}." },
-    ou: " pe ",
-    ouApres: [{ motif: /(^|\s)d[’']an niverenn\s*$/i, lien: " pe d’an niverenn " }, { motif: /(^|\s)gant an niverenn\s*$/i, lien: " pe gant an niverenn " }],
-    guillemets: ["«", "»"],
-    exemples: { reglages: "Heuliañ ar gouloù", attente: "Treuziñ ar pont", fin: "Sevel a ra ar vrumenn. Lou hag e dad a zistro d’ar porzh.", page: "Seul vui ez ae war-raok, seul tevoc’h e teue ar vrumenn en-dro dezhañ. Al letern a lugerne atav." },
-  },
-  oc: {
-    // « numèro » évite l'élision devant 8 ou 11, que les parlers ne font pas tous de même
-    annonces: {
-      rends: { avant: "vai al numèro " }, va: { avant: "contunha al numèro " }, rendez: { avant: "anatz al numèro " }, allez: { avant: "contunhatz al numèro " },
-    },
-    formes: { neutre: "{L}: {r}.", pour: "Per {l}, {r}.", si: "Se vòls {l}, {r}.", question: "Vòls {l}? {R}." },
-    formesAuVous: { si: "Se volètz {l}, {r}.", question: "Volètz {l}? {R}." },
-    ou: " o ",
-    ouApres: [{ motif: /(^|\s)al numèro\s*$/i, lien: " o al numèro " }],
-    guillemets: ["«", "»"],
-    seGlisse: infinitifEnTete(/r(?:e)?(?:-\p{L}+|['’]\p{L}+)*$/iu),
-    exemples: { reglages: "Seguir la lutz", attente: "Traversar lo pont", fin: "La bruma se lèva. Lou e son paire tornan al pòrt.", page: "Mai avançava, mai espessa se fasiá la bruma a l’entorn d’el. La lantèrna palpitejava encara." },
-  },
-  eu: {
-    // Le numéro suivi d'un point est un ordinal : « joan 12. atalera », sans terminaison à accorder
-    annonces: { rends: { avant: "joan ", apres: ". atalera" }, va: { avant: "jarraitu ", apres: ". atalean" } },
-    formes: { neutre: "{L}: {r}.", si: "{L} nahi baduzu, {r}.", question: "{L}? {R}." },
-    ou: " edo ",
-    ouApres: [{ motif: /(?:(^|\s)(?:joan|jarraitu)|\.\s*edo)\s*$/i, lien: ". edo " }],
-    // « Ez ireki » et le verbe en tête (« Ireki atea ») sont des ordres : l'infinitif basque ferme le groupe
-    seGlisse: (t) => !/^(?:ez|ireki|joan|hartu|sartu|igo|jaitsi|jarraitu|galdetu|itzuli)\s/i.test(t.trim()),
-    guillemets: ["«", "»"],
-    exemples: { reglages: "Argiari jarraitu", attente: "Zubia zeharkatu", fin: "Lainoa altxatu da. Lou eta aita portura itzuli dira.", page: "Zenbat eta gehiago aurreratu, orduan eta lodiagoa zen lainoa haren inguruan. Farola keinuka ari zen oraindik." },
-  },
-  co: {
-    annonces: { rends: { avant: "vai à u numeru " }, va: { avant: "cuntinueghja à u numeru " }, rendez: { avant: "andate à u numeru " }, allez: { avant: "cuntinuate à u numeru " } },
-    formes: { neutre: "{L}: {r}.", pour: "Per {l}, {r}.", si: "S’è tù voli {l}, {r}.", question: "{L}? {R}." },
-    formesAuVous: { si: "S’è vo vulete {l}, {r}." },
-    ou: " o ",
-    ouApres: [{ motif: /(^|\s)à u numeru\s*$/i, lien: " o à u numeru " }],
-    guillemets: ["«", "»"],
-    exemples: { reglages: "Suvità u lume", attente: "Francà u ponte", fin: "A nebbia s’alza. Lou è u so babbu tornanu à u portu.", page: "Più s’avanzava, più a nebbia s’infittiva intornu à ellu. A lanterna tremulava sempre." },
-  },
 };
 
 const FLECHE: Annonce = { avant: "→ " };
@@ -271,9 +202,9 @@ export const formuleProposee = (langue: LangueDuLivre, formule: FormuleRenvoi): 
 
 /** « « rends-toi au 12 » », „lies weiter bei 12“ : une façon d'annoncer, nommée par son exemple, entre les guillemets de la langue du livre. */
 export function nomDeLAnnonce(langue: LangueDuLivre, formule: FormuleRenvoi): string {
-  const { avant, apres = "" } = annonceDe(langue, formule);
+  const { avant } = annonceDe(langue, formule);
   const [ouvrant, fermant] = ECRITURES[langue].guillemets;
-  return `${ouvrant}${avant}12${apres}${fermant}`;
+  return `${ouvrant}${avant}12${fermant}`;
 }
 
 /** Le texte qui précède un numéro, accordé à lui dans la langue du livre (F16-AC10) ; inchangé ailleurs. */

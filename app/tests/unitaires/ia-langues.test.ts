@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { AGES, AIDES_TEXTE } from "@/domaine/aides-ia";
-import { CODES_DE_DICTEE, raccorder, seDicte } from "@/domaine/dictee";
+import { CODES_DE_DICTEE, raccorder } from "@/domaine/dictee";
 import { formatDeLaCouverture } from "@/domaine/couverture";
 import { badgesDOffice, CADRAGES, nommeDans, promptDeCouverture, promptDeLObjet, promptDeLaScene, promptDuPortrait, promptDuReperage, STYLES, type Candidat } from "@/domaine/illustration";
 import { LANGUES, type Langue } from "@/langues/langues";
@@ -15,7 +15,6 @@ import { motsCles, traductionDesMots } from "@/serveur/ia/aides/mots-cles";
 import { parties } from "@/serveur/ia/aides/plan";
 import { relecture } from "@/serveur/ia/aides/relecture";
 import { FICHES, contientUnRenvoi, estLeLecteur, exemplesDe, sansEtiquette } from "@/serveur/ia/langues";
-import { LANGUES_AU_GRAND_MODELE, MODELE_DES_AIDES, modeleDe } from "@/serveur/ia/modeles";
 import { JEU_DES_LANGUES, LANGUES_DU_JEU } from "../../scripts/essai-ia/langues";
 import { JEU_D_ESSAI } from "../../scripts/essai-ia/jeu";
 
@@ -46,7 +45,7 @@ describe("F16-AC18 — la langue des réponses", () => {
     expect(elementDeListe("über den Steg", "de")).toBe("Über den Steg.");
   });
 
-  it("chaque aide du projet dit la langue de ses réponses, dans les treize langues hors du français", () => {
+  it("chaque aide du projet dit la langue de ses réponses, dans les huit langues hors du français", () => {
     for (const cas of JEU_DES_LANGUES) {
       if (!cas.entree.histoire || cas.aide === "relecture") continue;
       const def = AIDES[cas.aide];
@@ -99,7 +98,7 @@ describe("F16-AC19, AC20 — la correction garde la variante de celui qui écrit
   it("chaque langue complète a ses règles ; une langue du second rang, les règles communes et la prudence devant un mot régional", () => {
     const regles: [LangueDuLivre, string][] = [["de", "every noun"], ["de", "das/dass"], ["es", "haber/a ver"], ["it", "a/ha"], ["en-GB", "their/there/they're"]];
     for (const [l, mot] of regles) expect(correction.systeme({ ...de(l, "x"), degre: 1 }), l).toContain(mot);
-    for (const l of ["pt", "nl", "pl", "ca", "br", "oc", "eu", "co"] as const) {
+    for (const l of ["pt", "nl", "pl"] as const) {
       expect(FICHES[l].correction, l).toBeNull();
       expect(correction.systeme(de(l, "x")), l).toContain("A regional or dialectal word or form is not an error. If you are not sure that a word is wrong, leave it as it is.");
     }
@@ -130,7 +129,7 @@ describe("F16-AC22 — sans « en France »", () => {
     }
   });
 
-  it("toutes les aides d'un projet s'écrivent dans les treize autres langues, avec les cas du jeu français passés dans la langue", () => {
+  it("toutes les aides d'un projet s'écrivent dans les huit autres langues, avec les cas du jeu français passés dans la langue", () => {
     for (const langue of autres)
       for (const cas of JEU_D_ESSAI) {
         if (!(DU_PROJET as readonly string[]).includes(cas.aide)) continue;
@@ -156,8 +155,8 @@ describe("Les réponses simulées, dans chaque langue (F16.5)", () => {
       if (cas.aide === "mots-cles" || cas.aide === "relecture" || cas.id === "de-image-fr") continue;
       expect(JSON.stringify(AIDES[cas.aide].simuler(cas.entree)), cas.id).not.toMatch(/brume|lieu|Raconte|Décrire|Idée|héros|lecteur|chemin|Nouvelle/);
     }
-    const ca = { histoire: enLangue("ca"), consigne: "", voisines: [], avant: [], cible: 30 };
-    expect((ecriture.simuler(ca) as { paragraphes: string[] }).paragraphes.join(" ")).toContain("The mist slid softly");
+    const pt = { histoire: enLangue("pt"), consigne: "", voisines: [], avant: [], cible: 30 };
+    expect((ecriture.simuler(pt) as { paragraphes: string[] }).paragraphes.join(" ")).toContain("The mist slid softly");
   });
 });
 
@@ -165,7 +164,7 @@ describe("Les validations suivent la langue du livre (F16.5)", () => {
   it("une phrase de choix recopiée dans le récit se reconnaît dans chaque langue, et pas un nombre ordinaire", () => {
     const oui: [LangueDuLivre, string][] = [
       ["fr", "Rends-toi au 12."], ["en-GB", "If you are brave, turn to 12."], ["en-US", "Go to 7."], ["de", "Lies weiter bei 12."], ["es", "Ve al 12."], ["it", "Vai al 12."],
-      ["ca", "Ves al 12."], ["nl", "Ga naar 12."], ["pl", "Idź do fragmentu 12."], ["pt", "Vai para o 12."], ["eu", "Joan 12. atalera."], ["br", "Kae d’an niverenn 12."], ["oc", "Vai al numèro 12."], ["co", "Vai à u numeru 12."], ["de", "→ 12"],
+      ["nl", "Ga naar 12."], ["pl", "Idź do fragmentu 12."], ["pt", "Vai para o 12."], ["de", "→ 12"],
     ];
     for (const [l, t] of oui) expect(contientUnRenvoi(t, l), `${l} : ${t}`).toBe(true);
     const non: [LangueDuLivre, string][] = [["en-GB", "They had to go to 12 houses before dark."], ["de", "Sie ging zu 3 Booten."], ["es", "Nia ve al pájaro."], ["it", "Vai al porto!"]];
@@ -193,8 +192,8 @@ describe("Les validations suivent la langue du livre (F16.5)", () => {
   });
 
   it("une langue du second rang reçoit les exemples de l'anglais, dits tels", () => {
-    expect(exemplesDe("ca")).toBe(exemplesDe("en-GB"));
-    const e = { histoire: enLangue("ca"), indication: "x", voisines: [] };
+    expect(exemplesDe("nl")).toBe(exemplesDe("en-GB"));
+    const e = { histoire: enLangue("nl"), indication: "x", voisines: [] };
     expect(consigne.systeme(e)).toContain("The examples given in these instructions are in English");
     expect(consigne.systeme({ ...e, histoire: enLangue("it") })).not.toContain("are in English: they show");
   });
@@ -204,15 +203,15 @@ describe("F16-AC21 — aides masquées", () => {
   it("l'essai du lot 5 n'en masque aucune ; une langue inscrite à la liste n'a plus d'aides, les autres restent", () => {
     expect(LANGUES_SANS_AIDES).toEqual([]);
     for (const l of LANGUES_DU_LIVRE) expect(aidesOuvertes(l), l).toBe(true);
-    expect(aidesOuvertes("br", ["br"])).toBe(false);
-    expect(aidesOuvertes("ca", ["br"])).toBe(true);
+    expect(aidesOuvertes("pl", ["pl"])).toBe(false);
+    expect(aidesOuvertes("nl", ["pl"])).toBe(true);
   });
 
   it("étant donné une langue jugée mauvaise, aucun ✦ dans un projet de cette langue, et le serveur refuse la demande ; ailleurs rien ne change", async () => {
     vi.resetModules();
     vi.doMock("@/langues/livre/langues", async (importer) => {
       const vrai = await importer<typeof import("@/langues/livre/langues")>();
-      return { ...vrai, aidesOuvertes: (l: LangueDuLivre) => l !== "br" };
+      return { ...vrai, aidesOuvertes: (l: LangueDuLivre) => l !== "pl" };
     });
     const { createElement } = await import("react");
     const { renderToStaticMarkup } = await import("react-dom/server");
@@ -222,26 +221,16 @@ describe("F16-AC21 — aides masquées", () => {
     const Bouton = () => createElement("b", null, useAidesIa().proposer ? "✦" : "rien");
     const dans = (langue: LangueDuLivre | null) =>
       renderToStaticMarkup(createElement(AidesIa, { reglages: REGLAGES_IA_HABITUELS, children: langue ? createElement(LangueDuProjet, { langue, children: createElement(Bouton) }) : createElement(Bouton) }));
-    expect(dans("br")).toBe("<b>rien</b>");
-    expect(dans("ca")).toBe("<b>✦</b>");
+    expect(dans("pl")).toBe("<b>rien</b>");
+    expect(dans("nl")).toBe("<b>✦</b>");
     expect(dans(null)).toBe("<b>✦</b>");
 
     const { demanderUneAide } = await import("@/serveur/ia/demander");
     const { titre } = await import("@/serveur/ia/aides/titre");
-    const r = await demanderUneAide({ id: "x", reglagesIa: REGLAGES_IA_HABITUELS, langue: "fr" }, titre, { histoire: enLangue("br"), consigne: "x", debut: null, autresTitres: [] });
+    const r = await demanderUneAide({ id: "x", reglagesIa: REGLAGES_IA_HABITUELS, langue: "fr" }, titre, { histoire: enLangue("pl"), consigne: "x", debut: null, autresTitres: [] });
     expect(r).toMatchObject({ ok: false, refus: "eteint" });
     vi.doUnmock("@/langues/livre/langues");
     vi.resetModules();
-  });
-
-  it("le breton, l'occitan, le basque et le corse passent à Opus ; les autres gardent le modèle de l'aide", () => {
-    expect([...LANGUES_AU_GRAND_MODELE]).toEqual(["br", "oc", "eu", "co"]);
-    expect(modeleDe("ecriture", "br")).toBe("claude-opus-5-5");
-    expect(modeleDe("ecriture", "ca")).toBe(MODELE_DES_AIDES.ecriture);
-    for (const a of AIDES_TEXTE) expect(modeleDe(a, "fr"), a).toBe(MODELE_DES_AIDES[a]);
-    expect(modeleDe("mots-cles")).toBe(MODELE_DES_AIDES["mots-cles"]);
-    // La relecture, au compte du porteur, garde le sien
-    expect(modeleDe("relecture", "br")).toBe(MODELE_DES_AIDES.relecture);
   });
 });
 
@@ -303,9 +292,9 @@ describe("Les mots-clés d'une image, en cinq langues (F16.5)", () => {
 });
 
 describe("La dictée dans la langue du livre (F16.5)", () => {
-  it("le code de chaque langue ; ni micro en breton, en basque ni en corse, qu'ElevenLabs ne reconnaît pas", () => {
-    expect(LANGUES_DU_LIVRE.filter((l) => !seDicte(l))).toEqual(["br", "eu", "co"]);
-    expect([CODES_DE_DICTEE["en-GB"], CODES_DE_DICTEE["en-US"], CODES_DE_DICTEE.de, CODES_DE_DICTEE.oc]).toEqual(["en", "en", "de", "oci"]);
+  it("chaque langue a son code, l'anglais un seul", () => {
+    expect([CODES_DE_DICTEE["en-GB"], CODES_DE_DICTEE["en-US"], CODES_DE_DICTEE.de, CODES_DE_DICTEE.pl]).toEqual(["en", "en", "de", "pl"]);
+    expect(Object.keys(CODES_DE_DICTEE).sort()).toEqual([...LANGUES_DU_LIVRE].sort());
   });
 
   it("un mot courant perd sa majuscule au milieu d'une phrase, un nom la garde ; « Sie » et « I » aussi", () => {

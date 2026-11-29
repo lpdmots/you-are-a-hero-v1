@@ -2310,7 +2310,7 @@ Lot 1 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
 Lot 5 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
 [F16.5](specifications.md#f165--les-aides-de-lia-dans-chaque-langue).
 
-- **Deux rédactions, pas quatorze.** Le français garde ses prompts dans chaque
+- **Deux rédactions, pas neuf.** Le français garde ses prompts dans chaque
   aide ; `selonLaLangue` envoie toute autre langue à la rédaction anglaise
   d'`aides/autres-langues/`. Ce qui distingue une langue (typographie, adresse,
   variante, exemples, règles de correction) est une fiche de données
@@ -2319,7 +2319,6 @@ Lot 5 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
 - **Masquage :** `LANGUES_SANS_AIDES` (écrans par `useAidesIa`, serveur par
   `demanderUneAide` et les demandes d'images). Le layout de `projet/[id]` pose
   `LangueDuProjet`, que lisent aussi la dictée et les badges d'image.
-- **Modèle par langue :** `modeleDe(aide, langue)`.
 - **`use-intl/core`** dans `langues/serveur.ts`, à la place de `next-intl` : sous
   la condition `react-server`, hors de Next, ce dernier charge du code de client
   et les scripts (`ia:essai`) ne démarraient plus.
@@ -2329,7 +2328,7 @@ Lot 5 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
 Lot 4 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
 [F16.4](specifications.md#f164--le-livre-dans-chaque-langue).
 
-- **`projets.langue`,** quatorze valeurs (`src/langues/livre/langues.ts`), à
+- **`projets.langue`,** neuf valeurs (`src/langues/livre/langues.ts`), à
   part de `Langue`, celle des écrans. `EcritureDuLivre` (langue et formule)
   remplace la formule seule dans tout ce qui compose une phrase de choix : le
   typage désigne les appels à accorder.
@@ -2344,7 +2343,7 @@ Lot 4 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
   et ses partages restent à jour. Vérifié sur les neuf livres de la base
   locale, avant et après : mêmes empreintes, même HTML imprimé.
 - **Césure :** les motifs d'une seule langue sont chargés, au moment de
-  composer (`src/serveur/livre/cesure.ts`) ; aucun en breton ni en corse.
+  composer (`src/serveur/livre/cesure.ts`) .
 - **Aperçu gardé :** sa langue d'écran est notée avec lui, puisque ses marques
   en dépendent et non son empreinte ; un adulte qui change de langue le
   recompose.

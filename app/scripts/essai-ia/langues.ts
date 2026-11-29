@@ -2,7 +2,7 @@
  * Le jeu d'essai des langues (F16.5, lot 5) : la même petite histoire, inventée, dans chaque langue du
  * livre, avec des textes d'élèves fictifs portant les fautes qu'on fait dans cette langue. Les aides
  * principales pour les six langues complètes (l'anglais en deux) ; écrire une scène et la corriger pour
- * les huit autres. Aucun prénom d'élève, aucun vrai texte. Les réponses vont dans essais-ia/langues.json.
+ * les trois autres. Aucun prénom d'élève, aucun vrai texte. Les réponses vont dans essais-ia/langues.json.
  *
  *   npm run ia:essai -- --jeu langues --plafond 4
  */
@@ -131,7 +131,7 @@ function casDe(l: Complete): Cas[] {
   ];
 }
 
-/** Les huit autres langues : une consigne et un texte d'élève, avec des fautes ordinaires. */
+/** Les trois autres langues : une consigne et un texte d'élève, avec des fautes ordinaires. */
 const AUTRES: Record<(typeof AUTRES_LANGUES_DU_LIVRE)[number], { titre: string; univers: string; sceneTitre: string; consigne: string; avant: string; fautes: string[]; variante?: string[] }> = {
   pt: {
     titre: "Os guardiões das lanternas", univers: "Uma aldeia sobre estacas num lago de névoa. As lanternas afastam a névoa.", sceneTitre: "O barco vazio", consigne: "A Nia encontra vazio o barco do barqueiro. Conta o que ela vê e o que sente.",
@@ -149,40 +149,6 @@ const AUTRES: Record<(typeof AUTRES_LANGUES_DU_LIVRE)[number], { titre: string; 
     avant: "Nia weszła na stary pomost. Deski zaskrzypiały pod jej butami.",
     fautes: ["Nia pobiegła na pomost bo usłyszała dzwąk. mgła była wszendzie i nie lubiła tego.", "Kto tam? krzykneła ,ale nikt nie odpowiedział. Zobaczyła dwie latarnia na wodzie i łudź była pósta."],
   },
-  ca: {
-    titre: "Els guardians dels fanals", univers: "Un poble sobre pilons en un llac de boira. Els fanals allunyen la boira.", sceneTitre: "La barca buida", consigne: "La Nia troba buida la barca del barquer. Explica què veu i què sent.",
-    avant: "La Nia va trepitjar el vell moll. Les fustes van cruixir sota les seves botes.",
-    fautes: ["La Nia va corre al moll perque va sentir la campana. la boira era per tot arreu i no li agradaba.", "Qui hi ha? va cridar ella ,però ningu va respondre. Va veure dos fanal a l'aigua i la barca estava vuida."],
-    variante: ["Jo vaig anar al moll amb ma mare i vaig dir-li: este xic no vol eixir de casa."],
-  },
-  br: {
-    titre: "Gwarded al letern", univers: "Ur gêriadenn war biladennoù a-us d'ul lenn vrumennek. Al letern a gas ar vrumenn kuit.", sceneTitre: "Ar vag c'houllo", consigne: "Nia a gav bag an treizher goullo. Kont petra a wel ha petra a sant.",
-    avant: "Nia a bignas war ar c'hae kozh. Ar plenk a wigouras dindan he botoù.",
-    fautes: ["Nia a redas d'ar kae abalamour ma klevas ar kloch. ar vrumenn a oa e pep lec'h ha ne blij ket dezhi.", "Piv zo aze? a c'harmas hi ,met den ebet ne respontas. Gwelout a reas daou letern war an dour hag ar bag a oa goullo."],
-  },
-  oc: {
-    titre: "Los gardians de las lantèrnas", univers: "Un vilatge sus de pals sus un lac de bruma. Las lantèrnas fan fugir la bruma.", sceneTitre: "La barca vueja", consigne: "Nia tròba vueja la barca del passaire. Conta çò que vei e çò que sentís.",
-    avant: "Nia montèt sul vièlh pontin. Las pòsts cruissiguèron jos sas bòtas.",
-    fautes: ["Nia corriguèt al pontin perque ausiguèt la campana. la bruma èra pertot e aquò li agradava pas.", "Qual es aquí? cridèt ela ,mas degun respondèt pas. Vegèt doas lantèrna sus l'aiga e la barca èra vueg."],
-  },
-  eu: {
-    titre: "Farolen zaindariak", univers: "Herri bat zutoinen gainean, laino-aintzira batean. Farolek lainoa urruntzen dute.", sceneTitre: "Txalupa hutsa", consigne: "Niak barkariaren txalupa hutsik aurkitzen du. Kontatu zer ikusten duen eta zer sentitzen duen.",
-    avant: "Nia kai zaharrera igo zen. Oholek kirrinka egin zuten haren boten azpian.",
-    fautes: ["Nia kaira joan zuen kanpaia entzun zuelako. lainoa leku guztietan zegon eta ez zitzaion gustatzen.", "Nor da hor? oihukatu zuen ,baina inork ez zuen erantzun. Bi farolak ikusi zituen uretan eta txalupa hutzik zegoen."],
-  },
-  co: {
-    titre: "I guardiani di e lanterne", univers: "Un paese nantu à i pali sopra un lavu di nebbia. E lanterne alluntananu a nebbia.", sceneTitre: "A barca viota", consigne: "Nia trova viota a barca di u traghjettore. Conta ciò ch'ella vede è ciò ch'ella sente.",
-    avant: "Nia cullò nantu à u vechju pontile. E tavule scruscionu sottu à i so stivali.",
-    fautes: ["Nia corse à u pontile perchè hà intesu a campana. a nebbia era dapertuttu è ùn li piacìa micca.", "Quale hè quì? gridò ella ,ma nimu ùn rispose. Vide duie lanterna nantu à l'acqua è a barca era viotu."],
-  },
-};
-
-/** Une seconde scène pour les quatre langues les moins écrites, où un seul essai ne suffit pas à juger. */
-const SECONDES: Partial<Record<(typeof AUTRES_LANGUES_DU_LIVRE)[number], { titre: string; consigne: string; fautes: string[] }>> = {
-  br: { titre: "An ti-gward", consigne: "Nia a dap da di-gward al letern. Kont petra a gav e-barzh.", fautes: ["Nia a zigoras an nor. E-barzh e oa tenval ha yen. Un daol a oa e-kreiz ar sal ha warni ul levr kozh.", "« Demat! » a lavaras ur vouezh. Nia a sellas en-dro dezhi ,met ne welas den."] },
-  oc: { titre: "L'ostal del gardian", consigne: "Nia arriba a l'ostal del gardian de las lantèrnas. Conta çò que i tròba.", fautes: ["Nia dobriguèt la pòrta. Dedins fasiá escur e freg. I aviá una taula e dessús un vièlh libre.", "« Adieu! » diguèt una votz. Nia gaitèt a l'entorn d'ela ,mas vegèt pas degun."] },
-  eu: { titre: "Zaindariaren etxea", consigne: "Nia farolen zaindariaren etxera iristen da. Kontatu zer aurkitzen duen barruan.", fautes: ["Niak atea ireki zuen. Barruan ilun eta hotza zegoen. Mahai bat zegoen eta gainean liburu zahar bat.", "«Kaixo!» esan zuen ahots batek. Niak ingurura begiratu zuen ,baina ez zuen inor ikusi."] },
-  co: { titre: "A casa di u guardianu", consigne: "Nia ghjunghje à a casa di u guardianu di e lanterne. Conta ciò ch'ella ci trova.", fautes: ["Nia aprì a porta. Indrentu facia bughju è fretu. Ci era una tavula è sopra un libru vechju.", "«Bonghjornu!» disse una voce. Nia fighjulò intornu à ella ,ma ùn vide nimu."] },
 };
 
 function casDUneAutre(l: (typeof AUTRES_LANGUES_DU_LIVRE)[number]): Cas[] {
@@ -195,12 +161,6 @@ function casDUneAutre(l: (typeof AUTRES_LANGUES_DU_LIVRE)[number]): Cas[] {
     cas("correction-1", "correction", "degré 1", correction(1, r.fautes)),
     cas("correction-2", "correction", "degré 2", correction(2, r.fautes)),
     cas("consigne", "consigne", "consigne et liste", { histoire, carnet: { univers: r.univers }, indication: r.sceneTitre, voisines: [] }),
-    ...(SECONDES[l]
-      ? [
-        cas("ecriture-2", "ecriture", "écrire une seconde scène", { histoire, carnet: { univers: r.univers }, consigne: SECONDES[l].consigne, titre: SECONDES[l].titre, voisines: [], avant: [], cible: 120 }),
-        cas("correction-3", "correction", "degré 2, un texte presque juste", correction(2, SECONDES[l].fautes)),
-      ]
-      : []),
     ...(r.variante ? [cas("variante", "correction", "degré 2, une variante", correction(2, r.variante))] : []),
   ];
 }

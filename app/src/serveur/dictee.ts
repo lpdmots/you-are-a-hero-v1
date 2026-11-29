@@ -125,9 +125,7 @@ export async function transcrire(
   if (refus) return { ok: false, refus };
   if (demande.audio.size === 0) return { ok: false, refus: "rien" };
   const langue = await langueDictee(adulte, demande.projet);
-  // Une langue que le fournisseur ne reconnaît pas n'a pas de micro : rien ne part (breton, basque, corse)
   const code = CODES_DE_DICTEE[langue];
-  if (!code) return { ok: false, refus: "echec" };
   const termes = await termesDuProjet(adulte, demande.projet);
 
   const arret = new AbortController();
