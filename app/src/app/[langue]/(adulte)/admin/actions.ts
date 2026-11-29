@@ -1,10 +1,11 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import type { Langue } from "@/langues/langues";
 import { revaliderPartout } from "@/langues/revalider";
 import { redirect } from "next/navigation";
 import { choisirPourLAccueil, echangerLesLivres } from "@/serveur/accueil";
-import { accepterLImage, changerLesMots, refuserLImage, retirerDeLaBibliotheque } from "@/serveur/bibliotheque";
+import { LANGUES_DES_MOTS, accepterLImage, changerLesMots, refuserLImage, retirerDeLaBibliotheque } from "@/serveur/bibliotheque";
 import { estUuid } from "@/serveur/recit";
 import { exigerLePorteur, offrirDesEtoiles, offrirUnPass, partageDuLien, reglerLeLivrePayant, reglerLePaiement, retirerLePartage } from "@/serveur/administration";
 
@@ -84,7 +85,7 @@ export async function retirerDeLaBibliothequeAdmin(id: string): Promise<void> {
 
 export async function changerLesMotsAdmin(id: string, formulaire: FormData): Promise<void> {
   await exigerLePorteur();
-  const ok = await changerLesMots(id, String(formulaire.get("mots") ?? ""), String(formulaire.get("motsEn") ?? ""));
+  const ok = await changerLesMots(id, Object.fromEntries(LANGUES_DES_MOTS.map((l) => [l, String(formulaire.get(`mots-${l}`) ?? "")])) as Record<Langue, string>);
   revaliderPartout("/admin/bibliotheque");
   redirect(`/admin/bibliotheque?fait=${ok ? "mots" : "refus"}`);
 }

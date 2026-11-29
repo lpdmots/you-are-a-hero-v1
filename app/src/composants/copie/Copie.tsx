@@ -8,9 +8,8 @@ import { useLocale, useTranslations } from "next-intl";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { poser } from "@/composants/flottant";
-import { BoutonDictee, useDictee, useDicteeActive } from "@/composants/dictee/Dictee";
+import { BoutonDictee, useDictee, useDicteeActive, useRaccord } from "@/composants/dictee/Dictee";
 import { Icone } from "@/composants/Icone";
-import { raccorder } from "@/domaine/dictee";
 import {
   ciblesDe, estAuto, estChoix, estImageLigne, estLiaison, estRenvoi, estSuite, estVide, LARGEURS, lettresDe, liaisonsDe, nouvelId, ouPoser, paragrapheVide, placeALaFin, recitDe, renvoisDe, texteOuvert, tirerConstruction,
   type Choix, type Droits, type DuPlan, type ImageBloc, type ImageLigne, type Liaison, type SigneAction, type Texte,
@@ -884,6 +883,7 @@ export function Copie({
   };
   // ——— Dictée de l'adulte (F07.4) : le texte entendu s'écrit au curseur, dans un paragraphe de récit ou une note ———
   const dicteeActive = useDicteeActive() && adulte;
+  const raccord = useRaccord();
   const ouDicter = () => {
     const ici = blocCourant(e);
     return ici && e.selection && (ici.bloc.type === "p" || ici.bloc.type === "note") ? ici : null;
@@ -896,7 +896,7 @@ export function Copie({
       const [debut, fin] = RangeApi.edges(e.selection);
       const avant = e.api.string({ anchor: e.api.start([ici.index]), focus: debut });
       const apres = e.api.string({ anchor: fin, focus: e.api.end([ici.index]) });
-      const texte = raccorder(avant, entendu, apres);
+      const texte = raccord(avant, entendu, apres);
       if (!texte) return;
       e.tf.insertText(texte);
       reprendreLeTexte();

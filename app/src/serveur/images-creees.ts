@@ -3,12 +3,13 @@ import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 import { paragraphesACorriger } from "@/domaine/correction";
 import {
-  FORMAT_DE_LA_COUVERTURE, casesPropres, retenusDeLaCouverture, textesDemandes, textesDemandesPropres, textesProposes, type CasesDeCouverture, type SorteDeTexte, type UsageDeLaCouverture,
+  formatDeLaCouverture, casesPropres, retenusDeLaCouverture, textesDemandes, textesDemandesPropres, textesProposes, type CasesDeCouverture, type SorteDeTexte, type UsageDeLaCouverture,
 } from "@/domaine/couverture";
 import type { Texte } from "@/domaine/copie";
 import {
   REFERENCES_MAX, candidatsDeLImage, estCadrage, promptDeCouverture, promptDeLaScene, promptDuReperage, type Cadrage, type Candidat, type Repere, type Retenu, type StyleDuProjet,
 } from "@/domaine/illustration";
+import { aidesOuvertes } from "@/langues/livre/langues";
 import { pagesParDefaut, pagesPropres } from "@/domaine/pages";
 import type { Enseignant } from "./adulte";
 import { carnetDe, histoireDuProjet, partieJointe } from "./ia/aides/contexte";
@@ -42,6 +43,9 @@ const textes = (e: Enseignant) => traducteur(e.langue, "images");
 const pasDImage = (e: Enseignant): string => traducteur(e.langue, "metier")("ia.pasDImage");
 const perdu = (e: Enseignant): Echec => echec(textes(e)("serveur.perdu"));
 
+
+/** Les aides proposées à cet adulte, dans un projet de cette langue (F16-AC21). */
+const aidesPour = (e: Enseignant, p: Pick<Projet, "langue">): boolean => e.reglagesIa.proposer && aidesOuvertes(p.langue);
 
 const styleDe = (p: Projet): StyleDuProjet => ({ style: p.styleImages, autre: p.styleAutre });
 
@@ -81,7 +85,7 @@ async function sujetDe(e: Enseignant, sorte: Repere, id: string): Promise<Sujet 
 async function promptDuSujet(e: Enseignant, sujet: Sujet): Promise<{ projet: Projet; prompt: string } | Echec> {
   const [projet, preparation] = await Promise.all([projetDe(e, sujet.projetId), sujet.sorte === "projet" ? null : preparationDe(e, sujet.projetId)]);
   if (!projet) return perdu(e);
-  return { projet, prompt: promptDuReperage({ ...sujet, univers: preparation?.univers }, styleDe(projet)) };
+  return { projet, prompt: promptDuReperage({ ...sujet, univers: preparation?.univers }, styleDe(projet), e.langue) };
 }
 
 // ——— Les demandes d'images : on demande, puis on continue son chemin ———
@@ -230,7 +234,7 @@ export async function demanderLeReperage(e: Enseignant, sorte: Repere, id: strin
   if ("ok" in sujet) return sujet;
   const lu = await promptDuSujet(e, sujet);
   if ("ok" in lu) return lu;
-  if (!e.reglagesIa.proposer) return echec(pasDImage(e));
+  if (!aidesPour(e, lu.projet)) return echec(pasDImage(e));
   const ouverte = await ouvrir(e, { projetId: sujet.projetId, cible: sorte, cibleId: id, dOffice: options.dOffice });
   if ("ok" in ouverte) return ouverte;
   const travail = async () => {
@@ -259,6 +263,7 @@ export async function demanderLaReference(e: Enseignant, sorte: SorteDeCarte, id
   if (!e.reglagesIa.proposer) return echec(pasDImage(e));
   const lu = await promptDeLaReference(e, sorte, id);
   if (!lu.ok) return echec(lu.message);
+  if (!aidesOuvertes(lu.langue)) return echec(pasDImage(e));
   const ouverte = await ouvrir(e, { projetId: lu.projetId, cible: sorte, cibleId: id });
   if ("ok" in ouverte) return ouverte;
   const travail = async () => {
@@ -469,7 +474,7 @@ async function preparerLaScene(e: Enseignant, sceneId: string, d: DemandeDeScene
   // L'ordre des images jointes suit celui des lignes du prompt
   const references = joints.map((id) => retenus.find((r) => r.id === id)!.referenceId!);
   const description = scene.description.trim() || scene.idee.trim();
-  const prompt = promptDeLaScene({ description, cadrage: d.cadrage, retenus: lignes, herosAbsent: projet.herosAbsent, detouree: d.detouree }, styleDe(projet));
+  const prompt = promptDeLaScene({ description, cadrage: d.cadrage, retenus: lignes, herosAbsent: projet.herosAbsent, detouree: d.detouree }, styleDe(projet), e.langue);
   return { scene, projet, retenus, references, description, prompt };
 }
 
@@ -499,6 +504,7 @@ export async function proposerLaDescription(e: Enseignant, sceneId: string, d: D
   ]);
   const r = await demanderUneAide(e, descriptionImage, {
     histoire: histoireDuProjet(prepare.projet),
+    adulte: e.langue,
     pour: "scene",
     idee: prepare.scene.idee,
     paragraphes: paragraphes ? paragraphes.split("\n") : [],
@@ -536,7 +542,7 @@ export async function demanderLImageDeScene(e: Enseignant, sceneId: string, d: D
   const prepare = await preparerLaScene(e, sceneId, d);
   if (!prepare) return echec(textes(e)("serveur.sceneDisparue"));
   if (!prepare.description) return echec(textes(e)("serveur.decrireOuProposer"));
-  if (!e.reglagesIa.proposer) return echec(pasDImage(e));
+  if (!aidesPour(e, prepare.projet)) return echec(pasDImage(e));
   const apresBloc = typeof d.apresBloc === "string" && /^[\w-]{1,64}$/.test(d.apresBloc) ? d.apresBloc : null;
   const ouverte = await ouvrir(e, {
     projetId: prepare.scene.projetId, cible: "scene", cibleId: sceneId, apresBloc, cadrage: d.cadrage, detouree: d.detouree, alt: d.alt,
@@ -614,10 +620,10 @@ async function laCouverture(e: Enseignant, projetId: string): Promise<LaCouvertu
 /** Le prompt de la couverture et les images de référence à joindre, d'après ce que le projet garde. */
 async function preparerLaCouverture(e: Enseignant, c: LaCouverture) {
   const description = c.description.trim() || c.idee.trim();
-  const { retenus, joints } = retenusDeLaCouverture(description, await candidatsDu(e, c.projet.id), c.projet.herosAbsent);
+  const { retenus, joints } = retenusDeLaCouverture(description, await candidatsDu(e, c.projet.id), c.projet.herosAbsent, c.projet.langue);
   const lignes: Retenu[] = retenus.map((r) => ({ nom: r.nom, sorte: r.sorte, fiche: r.fiche, reference: joints.includes(r.id) }));
   const textes = textesDemandes(c.cases, c.proposes);
-  const prompt = promptDeCouverture({ titre: c.projet.titre, description, textes, retenus: lignes, herosAbsent: c.projet.herosAbsent, format: FORMAT_DE_LA_COUVERTURE }, styleDe(c.projet));
+  const prompt = promptDeCouverture({ titre: c.projet.titre, description, textes, retenus: lignes, herosAbsent: c.projet.herosAbsent, format: formatDeLaCouverture(e.langue) }, styleDe(c.projet), e.langue);
   return { description, retenus, references: joints.map((id) => retenus.find((r) => r.id === id)!.referenceId!), textes, prompt };
 }
 
@@ -636,7 +642,7 @@ export async function couvertureDuProjet(e: Enseignant, projetId: string): Promi
   return {
     image: i ? { id: i.id, largeur: i.largeur, hauteur: i.hauteur, textes: textesDemandesPropres(i.textes_demandes) } : null,
     idee: c.idee, description: c.description, cases: c.cases, proposes: c.proposes,
-    portraits: portraitsJoints(retenusDeLaCouverture(c.description.trim() || c.idee.trim(), candidats, c.projet.herosAbsent)),
+    portraits: portraitsJoints(retenusDeLaCouverture(c.description.trim() || c.idee.trim(), candidats, c.projet.herosAbsent, c.projet.langue)),
     demande: demande?.etat === "en_route" ? demande : null,
   };
 }
@@ -665,6 +671,7 @@ export async function proposerLaCouverture(e: Enseignant, projetId: string): Pro
   const [preparation, plan] = await Promise.all([preparationDe(e, projetId), planDe(e, projetId)]);
   const r = await demanderUneAide(e, descriptionImage, {
     histoire: histoireDuProjet(c.projet),
+    adulte: e.langue,
     pour: "couverture",
     idee: c.idee,
     paragraphes: [],
@@ -721,7 +728,7 @@ export async function demanderLaCouverture(e: Enseignant, projetId: string, usag
   const c = await laCouverture(e, projetId);
   if (!c) return perdu(e);
   if (!c.description.trim() && !c.idee.trim()) return echec(textes(e)("serveur.decrireLaCouvertureOuProposer"));
-  if (!e.reglagesIa.proposer) return echec(pasDImage(e));
+  if (!aidesPour(e, c.projet)) return echec(pasDImage(e));
   const prepare = await preparerLaCouverture(e, c);
   const ouverte = await ouvrir(e, { projetId, cible: "couverture", cibleId: projetId });
   if ("ok" in ouverte) return ouverte.message === textes(e)("serveur.enRouteElement") ? echec(textes(e)("serveur.couvertureEnRoute")) : ouverte;

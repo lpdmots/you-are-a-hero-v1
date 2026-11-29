@@ -1,5 +1,7 @@
 import { assembler, bloc, chaine, champs, liste, objet, texte, textes, type DefinitionAide } from "../aide";
-import { ETAPES_DU_CARNET, REGLES_COMMUNES, blocCarnet, blocPlan, presentation, type Carnet, type EtapeDuCarnet, type Histoire, type Plan } from "./contexte";
+import { simulationEn } from "../simulations";
+import * as ailleurs from "./autres-langues/recit";
+import { ETAPES_DU_CARNET, REGLES_COMMUNES, blocCarnet, blocPlan, langueDe, presentation, selonLaLangue, type Carnet, type EtapeDuCarnet, type Histoire, type Plan } from "./contexte";
 
 /**
  * Les trois listes d'une étape de la Préparation (F13.4) : questions pour la classe, idées,
@@ -69,7 +71,7 @@ export const IDEES_SIMULEES = [
 export const questions: DefinitionAide<EntreeEtape, Questions> = {
   aide: "questions",
   sortieMax: 600,
-  systeme: (e) => assembler(
+  systeme: selonLaLangue((e) => assembler(
     REGLES_COMMUNES,
     `Tu proposes six questions qui aident ${qui(e.histoire)} à avancer sur une étape de la préparation de l'histoire.
 - ${e.histoire.mode === "classe" ? "Des questions qu'un enseignant pose à voix haute à sa classe : courtes, ouvertes, avec des mots d'enfant." : "Des questions adressées à l'auteur (« vous »), courtes et ouvertes."}
@@ -77,8 +79,8 @@ export const questions: DefinitionAide<EntreeEtape, Questions> = {
 - Tiens compte des autres étapes pour rester cohérent avec l'histoire.
 - Varie : un détail concret, une conséquence, une émotion, un « et si… ».
 - Ne reprends pas les questions déjà posées. Si une orientation est donnée, suis-la.`,
-  ),
-  message: (e) => assembler(contexteEtape(e), "Propose six questions, de la plus utile à la moins utile."),
+  ), ailleurs.questions.systeme),
+  message: selonLaLangue((e) => assembler(contexteEtape(e), "Propose six questions, de la plus utile à la moins utile."), ailleurs.questions.message),
   schema: { nom: "questions", schema: objet({ questions: liste(chaine) }) },
   lire: (json, e) => {
     const deja = new Set(e.questions.map((q) => q.toLocaleLowerCase("fr")));
@@ -86,7 +88,7 @@ export const questions: DefinitionAide<EntreeEtape, Questions> = {
     return l && l.length ? { questions: l.slice(0, 6) } : null;
   },
   // Une réponse plausible, toujours la même : la relecture écarte ce que la liste a déjà
-  simuler: () => ({ questions: QUESTIONS_SIMULEES }),
+  simuler: (e) => ({ questions: simulationEn(langueDe(e.histoire))?.questions ?? QUESTIONS_SIMULEES }),
 };
 
 export type Idees = { idees: string[] };
@@ -94,22 +96,22 @@ export type Idees = { idees: string[] };
 export const idees: DefinitionAide<EntreeEtape, Idees> = {
   aide: "idees",
   sortieMax: 700,
-  systeme: (e) => assembler(
+  systeme: selonLaLangue((e) => assembler(
     REGLES_COMMUNES,
     `Tu proposes six idées pour une étape de la préparation de l'histoire, que ${qui(e.histoire)} discutera avant d'en retenir ou d'en écarter.
 - Une idée par ligne, en une phrase courte et concrète (« La chouette ne parle qu'aux enfants »), sans numéro.
 - Des idées variées, compatibles avec ce qui est déjà retenu dans cette étape et dans les autres ; aucune ne contredit une idée retenue.
 - Ne reprends ni les idées déjà notées, retenues, à discuter ou écartées, ni ce que dit déjà le texte retenu.
 - Des idées qu'un enfant de cet âge peut s'approprier et prolonger. Si une orientation est donnée, suis-la.`,
-  ),
-  message: (e) => assembler(contexteEtape(e), "Propose six idées, de la plus prometteuse à la moins prometteuse."),
+  ), ailleurs.idees.systeme),
+  message: selonLaLangue((e) => assembler(contexteEtape(e), "Propose six idées, de la plus prometteuse à la moins prometteuse."), ailleurs.idees.message),
   schema: { nom: "idees", schema: objet({ idees: liste(chaine) }) },
   lire: (json, e) => {
     const deja = new Set(e.idees.map((i) => i.texte.toLocaleLowerCase("fr")));
     const l = textes(champs(json)?.idees, 200)?.filter((i) => !deja.has(i.toLocaleLowerCase("fr")));
     return l && l.length ? { idees: l.slice(0, 6) } : null;
   },
-  simuler: () => ({ idees: IDEES_SIMULEES }),
+  simuler: (e) => ({ idees: simulationEn(langueDe(e.histoire))?.idees ?? IDEES_SIMULEES }),
 };
 
 export type Retenu = { texte: string };
@@ -118,19 +120,19 @@ export type Retenu = { texte: string };
 export const retenons: DefinitionAide<EntreeEtape, Retenu> = {
   aide: "retenons",
   sortieMax: 800,
-  systeme: (e) => assembler(
+  systeme: selonLaLangue((e) => assembler(
     REGLES_COMMUNES,
     `Tu rédiges le texte « ${e.histoire.mode === "classe" ? "Nous retenons" : "Je retiens"} » d'une étape de la préparation : ce que ${e.histoire.mode === "classe" ? "la classe a décidé" : "l'auteur a décidé"}, qui servira de mémoire pendant toute l'écriture.
 - Pars du texte déjà retenu, s'il existe : garde tout ce qu'il dit, dans ses mots autant que possible, et ajoutes-y les idées retenues.
 - N'utilise que les idées retenues ; ignore les idées à discuter et les idées écartées. N'invente rien d'autre.
 - Quelques phrases courtes et claires, ou une ligne par personnage ou par lieu quand l'étape s'y prête ; pas de titre ni de liste à puces.
 - Reste cohérent avec les autres étapes.`,
-  ),
-  message: (e) => assembler(contexteEtape(e), `Rédige le texte « ${e.histoire.mode === "classe" ? "Nous retenons" : "Je retiens"} » de cette étape.`),
+  ), ailleurs.retenons.systeme),
+  message: selonLaLangue((e) => assembler(contexteEtape(e), `Rédige le texte « ${e.histoire.mode === "classe" ? "Nous retenons" : "Je retiens"} » de cette étape.`), ailleurs.retenons.message),
   schema: { nom: "retenu", schema: objet({ texte: chaine }) },
   lire: (json) => {
     const t = texte(champs(json)?.texte, 3000);
     return t ? { texte: t } : null;
   },
-  simuler: (e) => ({ texte: [e.retenu, ...e.idees.filter((i) => i.etat === "retenue").map((i) => i.texte)].filter(Boolean).join("\n") || "Rien n'est encore retenu." }),
+  simuler: (e) => ({ texte: [e.retenu, ...e.idees.filter((i) => i.etat === "retenue").map((i) => i.texte)].filter(Boolean).join("\n") || (simulationEn(langueDe(e.histoire))?.rienRetenu ?? "Rien n'est encore retenu.") }),
 };

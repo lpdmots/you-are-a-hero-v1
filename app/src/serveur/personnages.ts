@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { peutCreerSonImage, promptDeLObjet, promptDuPortrait } from "@/domaine/illustration";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { traducteur } from "@/langues/serveur";
 import type { Enseignant } from "./adulte";
 import { carnetDe, histoireDuProjet, type Histoire } from "./ia/aides/contexte";
@@ -89,6 +90,7 @@ export async function preciserLaFiche(e: Enseignant, sorte: SorteDeCarte, id: st
     univers: preparation?.univers.trim() || undefined,
     retenu: sorte === "personnage" ? preparation?.personnages.trim() || undefined : undefined,
     ficheActuelle: carte.fiche.trim() || undefined,
+    adulte: e.langue,
   });
   return r.ok ? { ok: true, fiche: r.valeur.fiche, reste: r.reste } : { ok: false, message: r.message };
 }
@@ -118,14 +120,14 @@ async function effacerLesAnciennes(enseignantId: string, projetId: string): Prom
  * dans le style du projet, d'après la fiche visuelle reprise mot pour mot, sans laquelle rien ne
  * part. La demande elle-même passe par les demandes d'images (`demanderLaReference`).
  */
-export async function promptDeLaReference(e: Enseignant, sorte: SorteDeCarte, id: string): Promise<{ ok: true; projetId: string; prompt: string } | { ok: false; message: string }> {
+export async function promptDeLaReference(e: Enseignant, sorte: SorteDeCarte, id: string): Promise<{ ok: true; projetId: string; langue: LangueDuLivre; prompt: string } | { ok: false; message: string }> {
   const carte = await lireLaCarte(e, sorte, id);
   if (!carte) return { ok: false, message: refus(e)("erreurs.carteDisparue") };
   if (!peutCreerSonImage(carte)) return { ok: false, message: refus(e)("personnages.sansFiche") };
   const projet = await projetDe(e, carte.projetId);
   if (!projet) return { ok: false, message: refus(e)("erreurs.carteDisparue") };
   const style = { style: projet.styleImages, autre: projet.styleAutre };
-  return { ok: true, projetId: carte.projetId, prompt: sorte === "personnage" ? promptDuPortrait(carte, style) : promptDeLObjet(carte, style) };
+  return { ok: true, projetId: carte.projetId, langue: projet.langue, prompt: sorte === "personnage" ? promptDuPortrait(carte, style, e.langue) : promptDeLObjet(carte, style, e.langue) };
 }
 
 /**

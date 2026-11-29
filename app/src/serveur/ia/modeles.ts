@@ -1,4 +1,5 @@
 import type { AideTexte } from "@/domaine/aides-ia";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 
 /**
  * Les modèles que l'application sait appeler, et lequel sert chaque aide (F13, cadre commun).
@@ -77,6 +78,18 @@ export const MODELE_DES_AIDES: Record<AideTexte, IdModele> = {
   // F15, 25 octobre 2026 : le livre entier, textes et images, pour le porteur ; Opus en coûterait le double
   relecture: "claude-sonnet-5-5",
 };
+
+/**
+ * Les langues du livre où toute aide passe à Opus 5.5 (F16-AC21, essai du 29 novembre 2026) : en breton,
+ * Sonnet a inventé des mots et changé des mots justes ; en occitan et en corse, il en a inventé quelques-uns ;
+ * Opus y écrit un texte qu'un adulte peut reprendre. Le basque les suit, pour la même rareté des textes.
+ * Une demande y coûte environ le double, soit un à deux centimes.
+ */
+export const LANGUES_AU_GRAND_MODELE: readonly LangueDuLivre[] = ["br", "oc", "eu", "co"];
+
+/** Le modèle d'une aide dans un livre de cette langue ; sans langue (mots-clés d'une image), celui de l'aide. */
+export const modeleDe = (aide: AideTexte, langue?: LangueDuLivre): IdModele =>
+  langue && aide !== "relecture" && LANGUES_AU_GRAND_MODELE.includes(langue) ? "claude-opus-5-5" : MODELE_DES_AIDES[aide];
 
 /** Ce que coûte un appel, en dollars, d'après les jetons que le fournisseur annonce. */
 export function coutDe(modele: IdModele, jetonsEntree: number, jetonsSortie: number): number {

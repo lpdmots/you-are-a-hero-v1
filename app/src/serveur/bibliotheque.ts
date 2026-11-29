@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { demanderUneAide } from "./ia/demander";
 import { motsCles } from "./ia/aides/mots-cles";
 import { cheminImage, cheminVignette, SEAU, TYPE_MIME, type FormatImage } from "./images";
+import type { Langue } from "@/langues/langues";
 import type { Enseignant } from "./adulte";
 import { projetDe } from "./lectures";
 import { estUuid } from "./recit";
@@ -17,16 +18,32 @@ import { clientService } from "./supabase";
  */
 
 export type ImageARelire = { image: string; cible: string; largeur: number; hauteur: number };
-export type ImageDeLaBibliotheque = { id: string; mots: string[]; motsEn: string[]; largeur: number; hauteur: number };
+/** `mots` : les mots-clés d'une image, dans chaque langue de l'outil (F16.5) */
+export type ImageDeLaBibliotheque = { id: string; mots: Record<Langue, string[]>; largeur: number; hauteur: number };
+
+/** La colonne des mots-clés de chaque langue. */
+const COLONNES_DES_MOTS = { fr: "mots", en: "mots_en", de: "mots_de", es: "mots_es", it: "mots_it" } as const satisfies Record<Langue, string>;
+export const LANGUES_DES_MOTS = Object.keys(COLONNES_DES_MOTS) as Langue[];
+const COLONNES = "id, mots, mots_en, mots_de, mots_es, mots_it, largeur, hauteur";
+type LigneDeLaBibliotheque = Record<(typeof COLONNES_DES_MOTS)[Langue], string[] | null> & { id: string; largeur: number; hauteur: number };
+const lireLaLigne = (l: LigneDeLaBibliotheque): ImageDeLaBibliotheque => ({
+  id: l.id, largeur: l.largeur, hauteur: l.hauteur,
+  mots: Object.fromEntries(LANGUES_DES_MOTS.map((g) => [g, l[COLONNES_DES_MOTS[g]] ?? []])) as Record<Langue, string[]>,
+});
+/** Les colonnes à écrire, d'après les mots de chaque langue. */
+export const enColonnes = (mots: Record<Langue, string[]>): Record<string, string[]> =>
+  Object.fromEntries(LANGUES_DES_MOTS.map((g) => [COLONNES_DES_MOTS[g], mots[g]]));
+const SANS_MOTS: Record<Langue, string[]> = { fr: [], en: [], de: [], es: [], it: [] };
 
 const cheminDeLaBibliotheque = (id: string) => `bibliotheque/${id}.jpg`;
 const vignetteDeLaBibliotheque = (id: string) => `bibliotheque/${id}-v.jpg`;
 
-/** Des mots-clés tapés à la main : « forêt, rivière » ; courts, en minuscules, sans doublon. */
-export function lireMots(texte: string): string[] {
+/** Des mots-clés tapés à la main : « forêt, rivière » ; courts, en minuscules (sauf en allemand), sans doublon. */
+export function lireMots(texte: string, langue: Langue = "fr"): string[] {
   const mots = texte
     .split(/[,;\n]/)
-    .map((m) => m.trim().replace(/\s+/g, " ").toLocaleLowerCase("fr").slice(0, 40))
+    .map((m) => m.trim().replace(/\s+/g, " ").slice(0, 40))
+    .map((m) => (langue === "de" ? m : m.toLocaleLowerCase(langue)))
     .filter(Boolean);
   return [...new Set(mots)].slice(0, 20);
 }
@@ -47,12 +64,12 @@ export async function imagesARelire(limite = 60): Promise<ImageARelire[]> {
 export async function imagesAcceptees(): Promise<ImageDeLaBibliotheque[]> {
   const { data, error } = await clientService()
     .from("bibliotheque")
-    .select("id, mots, mots_en, largeur, hauteur")
+    .select(COLONNES)
     .eq("etat", "acceptee")
     .order("decide_le", { ascending: false })
     .limit(500);
   if (error) throw new Error(`Bibliothèque illisible : ${error.message}`);
-  return (data ?? []).map((l) => ({ id: l.id as string, mots: (l.mots as string[]) ?? [], motsEn: (l.mots_en as string[]) ?? [], largeur: l.largeur as number, hauteur: l.hauteur as number }));
+  return ((data ?? []) as LigneDeLaBibliotheque[]).map(lireLaLigne);
 }
 
 /** Une image à relire, telle que la base la garde : seulement si elle l'est encore. */
@@ -89,7 +106,7 @@ export async function accepterLImage(porteur: Enseignant, imageId: string): Prom
   const lus = await demanderUneAide(porteur, motsCles, { image: { octets: octetsVignette, format: source.format } });
   const { error } = await clientService().from("bibliotheque").insert({
     id, image_source: imageId, etat: "acceptee", chemin: chemins[0], chemin_vignette: chemins[1], format: source.format,
-    largeur: source.largeur, hauteur: source.hauteur, mots: lus.ok ? lus.valeur.mots : [], mots_en: lus.ok ? lus.valeur.motsEn : [],
+    largeur: source.largeur, hauteur: source.hauteur, ...enColonnes(lus.ok ? lus.valeur : SANS_MOTS),
   });
   if (error) {
     await stockage.remove(chemins);
@@ -114,35 +131,36 @@ export async function retirerDeLaBibliotheque(id: string): Promise<boolean> {
   await base.storage.from(SEAU).remove([data.chemin as string, data.chemin_vignette as string]);
   const { error } = await base
     .from("bibliotheque")
-    .update({ etat: "refusee", chemin: null, chemin_vignette: null, format: null, largeur: null, hauteur: null, mots: [], mots_en: [], decide_le: new Date().toISOString() })
+    .update({ etat: "refusee", chemin: null, chemin_vignette: null, format: null, largeur: null, hauteur: null, ...enColonnes(SANS_MOTS), decide_le: new Date().toISOString() })
     .eq("id", id);
   return !error;
 }
 
-/** Les mots-clés retouchés par le porteur, en français et en anglais. */
-export async function changerLesMots(id: string, mots: string, motsEn: string): Promise<boolean> {
+/** Les mots-clés retouchés par le porteur, dans chaque langue. */
+export async function changerLesMots(id: string, mots: Record<Langue, string>): Promise<boolean> {
   if (!estUuid(id)) return false;
-  const { error } = await clientService().from("bibliotheque").update({ mots: lireMots(mots), mots_en: lireMots(motsEn) }).eq("id", id).eq("etat", "acceptee");
+  const lus = Object.fromEntries(LANGUES_DES_MOTS.map((g) => [g, lireMots(mots[g] ?? "", g)])) as Record<Langue, string[]>;
+  const { error } = await clientService().from("bibliotheque").update(enColonnes(lus)).eq("id", id).eq("etat", "acceptee");
   return !error;
 }
 
 /**
  * Les images de la bibliothèque pour « Choisir une image » (F10-AC54) : toutes, les plus récentes
- * d'abord, ou celles dont un mot-clé, français ou anglais, contient le terme, sans tenir compte des
- * accents ni des majuscules.
+ * d'abord, ou celles dont un mot-clé, dans l'une des cinq langues, contient le terme, sans tenir compte
+ * des accents ni des majuscules.
  */
 export async function chercherDansLaBibliotheque(e: Enseignant, terme: string): Promise<ImageDeLaBibliotheque[]> {
   const { data, error } = await e.supabase
     .from("bibliotheque")
-    .select("id, mots, mots_en, largeur, hauteur")
+    .select(COLONNES)
     .eq("etat", "acceptee")
     .order("decide_le", { ascending: false })
     .limit(500);
   if (error) return [];
   const cherche = simple(terme);
-  return (data ?? [])
-    .map((l) => ({ id: l.id as string, mots: (l.mots as string[]) ?? [], motsEn: (l.mots_en as string[]) ?? [], largeur: l.largeur as number, hauteur: l.hauteur as number }))
-    .filter((l) => !cherche || [...l.mots, ...l.motsEn].some((m) => simple(m).includes(cherche)))
+  return ((data ?? []) as LigneDeLaBibliotheque[])
+    .map(lireLaLigne)
+    .filter((l) => !cherche || LANGUES_DES_MOTS.some((g) => l.mots[g].some((m) => simple(m).includes(cherche))))
     .slice(0, 60);
 }
 

@@ -1,6 +1,8 @@
 import { eleveEnMots, lecteursEnMots, type AgeDesLecteurs } from "@/domaine/aides-ia";
 import type { Preparation } from "@/domaine/preparation";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { assembler, bloc } from "../aide";
+import { LANGUE_DES_AIDES } from "../langues";
 
 /**
  * Ce que les aides savent de l'histoire : jamais le prénom ni le nom d'un élève, la classe,
@@ -15,13 +17,25 @@ export type Histoire = {
   age: AgeDesLecteurs;
   /** « Pour l'IA, notre façon d'écrire » (réglages du projet, 18 octobre 2026) : « vous, au présent » */
   ecriture?: string;
+  /** La langue du livre (F16.5), celle des réponses ; le français sans elle */
+  langue?: LangueDuLivre;
 };
+
+/** La langue d'une histoire : celle du livre. */
+export const langueDe = (h: Histoire): LangueDuLivre => h.langue ?? LANGUE_DES_AIDES;
+
+/**
+ * La rédaction d'un prompt d'après la langue du livre (F16.5) : celle d'ici pour le français, au
+ * caractère près ; celle de `autres-langues/`, pour toute autre.
+ */
+export const selonLaLangue = <E extends { histoire: Histoire }>(francais: (e: E) => string, autres: (e: E) => string) => (e: E): string =>
+  langueDe(e.histoire) === "fr" ? francais(e) : autres(e);
 
 /** L'histoire telle que les aides la reçoivent, d'après le projet. */
 export const histoireDuProjet = (p: {
-  titre: string; organisation: "classe" | "personnel"; recit: "choix" | "classique"; consigneEcriture?: string; ageDesLecteurs: AgeDesLecteurs;
+  titre: string; organisation: "classe" | "personnel"; recit: "choix" | "classique"; consigneEcriture?: string; ageDesLecteurs: AgeDesLecteurs; langue?: LangueDuLivre;
 }): Histoire => ({
-  titre: p.titre, mode: p.organisation, recit: p.recit, age: p.ageDesLecteurs, ecriture: p.consigneEcriture?.trim() || undefined,
+  titre: p.titre, mode: p.organisation, recit: p.recit, age: p.ageDesLecteurs, ecriture: p.consigneEcriture?.trim() || undefined, langue: p.langue ?? LANGUE_DES_AIDES,
 });
 
 /** Une carte de l'étape « Personnages » (F10.2), telle que les aides la reçoivent. */

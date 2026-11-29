@@ -2,7 +2,7 @@ import { MOTIFS_DE_RELECTURE, type MotifDeRelecture } from "@/domaine/bibliotheq
 import { NOMS_DES_AGES } from "@/domaine/aides-ia";
 import type { Piece } from "../fournisseurs";
 import { assembler, bloc, chaine, champs, liste, objet, texte, type DefinitionAide } from "../aide";
-import { lecteurs, type Histoire } from "./contexte";
+import { langueDe, lecteurs, type Histoire } from "./contexte";
 
 /**
  * La relecture d'un livre proposé à la bibliothèque (F15, « Ce que vérifie l'IA ») : le livre
@@ -39,6 +39,16 @@ const MOTIFS_EN_MOTS: Record<MotifDeRelecture, string> = {
   autre: "autre chose qui ne doit pas être publié sur un site lu par des enfants (données personnelles, adresse, publicité…)",
 };
 
+/**
+ * Un livre dans une autre langue (F16.5) : le rapport reste en français, que lit le porteur ; la phrase
+ * en cause se recopie dans la langue du livre.
+ */
+const langueDuLivre = (h: Histoire): string => {
+  const l = langueDe(h);
+  if (l === "fr") return "";
+  return ` Il est écrit en ${new Intl.DisplayNames(["fr"], { type: "language" }).of(l)} : recopie chaque phrase en cause dans cette langue, et rédige ton explication en français.`;
+};
+
 export const relecture: DefinitionAide<EntreeRelecture, Relecture> = {
   aide: "relecture",
   sortieMax: 1500,
@@ -60,7 +70,7 @@ Pour chaque point : le repère du passage (« P12 », « S7 ») ou de l'image (�
 Un même problème répété ne fait qu'un point. Au plus dix points, les plus graves d'abord. Rien à signaler : une liste vide.`,
   ),
   message: (e) => assembler(
-    `Le livre : « ${e.histoire.titre} », ${e.histoire.recit === "choix" ? "un livre-jeu à choix" : "un récit qui se lit dans l'ordre"}, réglé pour des lecteurs de ${NOMS_DES_AGES[e.histoire.age]}.`,
+    `Le livre : « ${e.histoire.titre} », ${e.histoire.recit === "choix" ? "un livre-jeu à choix" : "un récit qui se lit dans l'ordre"}, réglé pour des lecteurs de ${NOMS_DES_AGES[e.histoire.age]}.${langueDuLivre(e.histoire)}`,
     bloc("autour_des_passages", e.autour),
     bloc("passages", e.passages.map((p) => `[${p.repere}]\n${p.texte}`).join("\n\n")),
     e.images.length ? bloc("images", e.images.map((i) => `${i.repere} : montrée ${i.ou}`)) : "",

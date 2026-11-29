@@ -1,6 +1,9 @@
 import { assembler, bloc, chaine, champs, liste, objet, texte, textes, type DefinitionAide } from "../aide";
-import { REGLES_COMMUNES, blocCarnet, blocChapitre, eleve, presentation, type Carnet, type ChapitreDuContexte, type Histoire } from "./contexte";
+import { simulationEn } from "../simulations";
+import { consigne as ailleurs } from "./autres-langues/scene";
+import { REGLES_COMMUNES, blocCarnet, blocChapitre, eleve, langueDe, presentation, selonLaLangue, type Carnet, type ChapitreDuContexte, type Histoire } from "./contexte";
 import { listePropre, VERIFICATION } from "@/domaine/verification";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 
 /**
  * Formuler une consigne (F13.2) d'après l'indication courte de l'adulte. En classe, deux éléments
@@ -27,17 +30,17 @@ export type EntreeConsigne = {
 export type Consigne = { texte: string; liste: string[] };
 
 /** Un élément de la liste : une majuscule, un point final, sans tiret ni numéro. */
-export function elementDeListe(brut: string): string {
+export function elementDeListe(brut: string, langue: LangueDuLivre = "fr"): string {
   const e = brut.replace(/^[\s–\-•*\d.)]+/, "").replace(/[\s;,]+$/, "").trim();
   if (!e) return "";
-  const majuscule = e.charAt(0).toLocaleUpperCase("fr") + e.slice(1);
+  const majuscule = e.charAt(0).toLocaleUpperCase(langue) + e.slice(1);
   return /[.!?…]$/.test(majuscule) ? majuscule : `${majuscule}.`;
 }
 
 export const consigne: DefinitionAide<EntreeConsigne, Consigne> = {
   aide: "consigne",
   sortieMax: 500,
-  systeme: (e) => e.histoire.mode === "classe"
+  systeme: selonLaLangue((e) => e.histoire.mode === "classe"
     ? assembler(
       REGLES_COMMUNES,
       `Tu transformes l'indication courte d'un enseignant en consigne d'écriture pour un ${eleve(e.histoire)}, qui écrira seul une scène du livre, et en liste de vérification qu'il cochera en se relisant.
@@ -54,8 +57,8 @@ Sans indication écrite, pars du titre de la scène, des choix qui y mènent et 
 Une ou deux lignes, sans tutoiement. Tu n'inventes aucun événement ni personnage absent de l'indication, de la préparation ou du chapitre.
 Rends la note dans « consigne » et laisse « liste » vide.
 Sans indication écrite, pars du titre de la scène, des choix qui y mènent et du chapitre ; reste au plus près de ce qu'ils disent.`,
-    ),
-  message: (e) => assembler(
+    ), ailleurs.systeme),
+  message: selonLaLangue((e) => assembler(
     presentation(e.histoire),
     blocCarnet(e.carnet),
     blocChapitre(e.chapitre),
@@ -65,20 +68,27 @@ Sans indication écrite, pars du titre de la scène, des choix qui y mènent et 
     bloc("indication", e.indication),
     bloc("liste_deja_notee", e.liste ?? []),
     e.histoire.mode === "classe" ? "Écris la consigne de cette scène et sa liste de vérification." : "Écris la note d'intention de cette scène.",
-  ),
+  ), ailleurs.message),
   schema: { nom: "consigne", schema: objet({ consigne: chaine, liste: liste(chaine) }) },
   lire: (json, e) => {
     const o = champs(json);
     const phrases = texte(o?.consigne, 600);
     if (!phrases) return null;
     if (e.histoire.mode === "personnel") return { texte: phrases, liste: [] };
-    const elements = (textes(o?.liste, 120) ?? []).map(elementDeListe).filter((l) => l && l.length <= VERIFICATION.longueurMax);
+    const elements = (textes(o?.liste, 120) ?? []).map((l) => elementDeListe(l, langueDe(e.histoire))).filter((l) => l && l.length <= VERIFICATION.longueurMax);
     if (elements.length < 2) return null;
-    // Une consigne encore écrite à l'ancienne garde ses phrases seules : la liste dit le reste
-    return { texte: phrases.split(/\n\s*Décris\s*:/i)[0].trim(), liste: listePropre(elements.slice(0, 4)) };
+    // Une consigne française encore écrite à l'ancienne garde ses phrases seules : la liste dit le reste
+    const seules = langueDe(e.histoire) === "fr" ? phrases.split(/\n\s*Décris\s*:/i)[0].trim() : phrases;
+    return { texte: seules, liste: listePropre(elements.slice(0, 4)) };
   },
   simuler: (e) => {
-    const depart = e.indication.trim() || e.titre?.trim() || "la scène";
+    const s = simulationEn(langueDe(e.histoire))?.consigne;
+    const depart = e.indication.trim() || e.titre?.trim() || s?.scene || "la scène";
+    if (s) {
+      return e.histoire.mode === "classe"
+        ? { consigne: `${depart.charAt(0).toLocaleUpperCase(langueDe(e.histoire))}${depart.slice(1)}. ${s.raconte}`, liste: [...s.liste] }
+        : { consigne: `${depart}; ${s.note}`, liste: [] };
+    }
     return e.histoire.mode === "classe"
       ? { consigne: `${depart.charAt(0).toLocaleUpperCase("fr")}${depart.slice(1)}. Raconte ce qui se passe.`, liste: ["Décrire le lieu.", "Montrer ce que ressent ton héros."] }
       : { consigne: `${depart} ; à faire sentir : le lieu, l'émotion.`, liste: [] };

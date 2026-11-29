@@ -1,5 +1,5 @@
 import "server-only";
-import { createTranslator } from "next-intl";
+import { createTranslator } from "use-intl/core";
 import { CATALOGUES, type Espace } from "./catalogues";
 import { FUSEAU_PAR_DEFAUT } from "./formats";
 import type { Langue } from "./langues";

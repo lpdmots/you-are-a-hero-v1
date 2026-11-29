@@ -109,7 +109,7 @@ function affichage(cas: Cas, valeur: unknown, erreur: string | null): Affichage 
     case "description-image":
       return { sorte: "texte", texte: String(v.description) };
     case "mots-cles":
-      return { sorte: "texte", texte: `${(v.mots as string[]).join(", ")}\n${(v.motsEn as string[]).join(", ")}` };
+      return { sorte: "texte", texte: Object.values((v.fr ? v : { fr: v.mots, en: v.motsEn }) as Record<string, string[]>).map((m) => m.join(", ")).join("\n") };
     case "presentation":
       return { sorte: "texte", texte: v.presentation as string };
     case "relecture":

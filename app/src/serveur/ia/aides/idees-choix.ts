@@ -1,5 +1,7 @@
 import { assembler, bloc, chaine, champs, liste, objet, texte, type DefinitionAide } from "../aide";
-import { REGLES_COMMUNES, blocCarnet, blocChapitre, presentation, type Carnet, type ChapitreDuContexte, type Histoire } from "./contexte";
+import { simulationEn } from "../simulations";
+import { ideesChoix as ailleurs } from "./autres-langues/scene";
+import { REGLES_COMMUNES, blocCarnet, blocChapitre, langueDe, presentation, selonLaLangue, type Carnet, type ChapitreDuContexte, type Histoire } from "./contexte";
 
 /**
  * Idées de choix (F13.3) : dix idées en une demande, rangées par pertinence, montrées trois
@@ -33,7 +35,7 @@ export type IdeesDeChoix = { idees: IdeeDeChoix[] };
 export const ideesChoix: DefinitionAide<EntreeIdeesChoix, IdeesDeChoix> = {
   aide: "idees-choix",
   sortieMax: 2500,
-  systeme: () => assembler(
+  systeme: selonLaLangue(() => assembler(
     REGLES_COMMUNES,
     `Tu proposes dix idées de choix pour la fin d'une scène d'un livre-jeu : ce que le lecteur (« tu ») peut décider de faire ensuite. Range-les de la plus intéressante à la moins intéressante.
 Pour chaque idée :
@@ -48,8 +50,8 @@ Exigences :
 - Ne reprends ni les choix déjà dans la scène, ni les idées déjà montrées.
 - Ne rédige pas la scène suivante : le texte reste celui des élèves.
 - Si une orientation est donnée par l'adulte, suis-la.`,
-  ),
-  message: (e) => assembler(
+  ), ailleurs.systeme),
+  message: selonLaLangue((e) => assembler(
     presentation(e.histoire),
     blocCarnet(e.carnet),
     blocChapitre(e.chapitre),
@@ -60,7 +62,7 @@ Exigences :
     bloc("idees_deja_montrees", e.dejaMontrees),
     bloc("orientation", e.orientation),
     "Propose dix idées de choix.",
-  ),
+  ), ailleurs.message),
   schema: {
     nom: "idees_de_choix",
     schema: objet({ idees: liste(objet({ libelle: chaine, intention: chaine, scene: chaine, titre: chaine })) }),
@@ -87,10 +89,10 @@ Exigences :
   },
   simuler: (e) => ({
     idees: Array.from({ length: 10 }, (_, i) => ({
-      libelle: `Idée ${i + 1 + e.dejaMontrees.length}`,
-      intention: "Le lecteur découvre un nouveau lieu.",
+      libelle: `${simulationEn(langueDe(e.histoire))?.idee ?? "Idée"} ${i + 1 + e.dejaMontrees.length}`,
+      intention: simulationEn(langueDe(e.histoire))?.intention ?? "Le lecteur découvre un nouveau lieu.",
       scene: i === 1 && e.scenes[0] ? e.scenes[0].ref : "",
-      titre: i === 1 && e.scenes[0] ? "" : `Nouvelle scène ${i + 1}`,
+      titre: i === 1 && e.scenes[0] ? "" : `${simulationEn(langueDe(e.histoire))?.nouvelleScene ?? "Nouvelle scène"} ${i + 1}`,
     })),
   }),
 };

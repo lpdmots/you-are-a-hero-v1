@@ -4,6 +4,9 @@
  * Le dos et la quatrième restent chez l'imprimeur.
  */
 
+import type { Langue } from "@/langues/langues";
+import type { LangueDuLivre } from "@/langues/livre/langues";
+import { TEXTES_DES_PROMPTS } from "@/langues/prompts-images";
 import { nommeDans, type Candidat, REFERENCES_MAX, candidatsDeLImage } from "./illustration";
 import { PAGE, SEUIL_PPP, pointsParPouce } from "./mise-en-page";
 
@@ -13,6 +16,11 @@ export const FONDS_PERDUS_MM = 3;
 export const FACE_AVANT = { largeur: PAGE.largeur + 2 * FONDS_PERDUS_MM, hauteur: PAGE.hauteur + 2 * FONDS_PERDUS_MM } as const;
 /** Ce que le prompt dit du format, à copier comme à créer. */
 export const FORMAT_DE_LA_COUVERTURE = `A5 (${PAGE.largeur} × ${PAGE.hauteur} mm), avec ${FONDS_PERDUS_MM} mm de fonds perdus : ${FACE_AVANT.largeur} × ${FACE_AVANT.hauteur} mm`;
+/** Le même, dans la langue de l'adulte (F16.5). */
+export const formatDeLaCouverture = (langue: Langue): string =>
+  langue === "fr"
+    ? FORMAT_DE_LA_COUVERTURE
+    : TEXTES_DES_PROMPTS[langue].couverture.format(`${PAGE.largeur} × ${PAGE.hauteur}`, FONDS_PERDUS_MM, `${FACE_AVANT.largeur} × ${FACE_AVANT.hauteur}`);
 
 /**
  * « Pour imprimer » ou « Pour le site » (décidé par le porteur le 26 octobre 2026) : la qualité
@@ -102,7 +110,7 @@ export function faceAvantDe(largeur: number, hauteur: number): { gauche: number;
  * que nomme « Ce que montre la couverture », le héros absent des images excepté ; les quatre
  * premiers qui ont un portrait ou une image de référence la joignent.
  */
-export function retenusDeLaCouverture(description: string, candidats: readonly Candidat[], herosAbsent: boolean): { retenus: Candidat[]; joints: string[] } {
-  const retenus = candidatsDeLImage(candidats, herosAbsent).filter((c) => [c.nom, ...c.autresNoms].some((n) => n.trim() && nommeDans(description, n)));
+export function retenusDeLaCouverture(description: string, candidats: readonly Candidat[], herosAbsent: boolean, langue: LangueDuLivre = "fr"): { retenus: Candidat[]; joints: string[] } {
+  const retenus = candidatsDeLImage(candidats, herosAbsent).filter((c) => [c.nom, ...c.autresNoms].some((n) => n.trim() && nommeDans(description, n, langue)));
   return { retenus, joints: retenus.filter((r) => r.referenceId).slice(0, REFERENCES_MAX).map((r) => r.id) };
 }

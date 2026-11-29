@@ -846,6 +846,24 @@ npm run ia:essai -- --jeu classe --a-blanc       # ce qui serait lancé
 npm run ia:essai -- --jeu classe --plafond 2     # 25 appels, environ 0,20 dollar
 ```
 
+Les langues du livre (F16, lot 5) ont leur jeu (`scripts/essai-ia/langues.ts`), chez le modèle
+retenu pour chaque aide dans chaque langue, ou celui qu'on nomme ; réponses dans
+`essais-ia/langues.json`, hors de Git.
+
+```bash
+npm run ia:essai -- --jeu langues --plafond 2
+npm run ia:essai -- --jeu langues --cas br-ecriture --modeles claude-opus-5-5
+```
+
+À la mise en ligne du lot 5 : la migration `mots_cles_des_images` avant le code, puis les mots-clés
+des images déjà dans la bibliothèque, en allemand, en espagnol et en italien (environ 0,2 centime
+par image) ; sans `--oui`, rien n'est envoyé ni écrit.
+
+```bash
+npm run bibliotheque:mots -- --production
+npm run bibliotheque:mots -- --production --oui
+```
+
 ## Essayer l'étape 8 : les aides IA
 
 L'étape 8 du plan se termine quand les aides sont jugées et que l'application reste

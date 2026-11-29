@@ -1,14 +1,29 @@
 import { assembler, bloc, chaine, champs, liste, objet, texte, textes, type DefinitionAide } from "../aide";
 import { CADRAGES_EN_MOTS, DESCRIPTION_IMAGE_MAX, type Cadrage } from "@/domaine/illustration";
 import { lireAutresNoms } from "@/domaine/personnages";
-import { REGLES_COMMUNES, blocCarnet, blocChapitre, blocPlan, presentation, type Carnet, type ChapitreDuContexte, type Histoire, type Plan } from "./contexte";
+import type { Langue } from "@/langues/langues";
+import type { LangueDuLivre } from "@/langues/livre/langues";
+import { estLeLecteur, langueDeLAdulte } from "../langues";
+import { simulationEn } from "../simulations";
+import * as ailleurs from "./autres-langues/images";
+import { REGLES_COMMUNES, blocCarnet, blocChapitre, blocPlan, langueDe, presentation, selonLaLangue, type Carnet, type ChapitreDuContexte, type Histoire, type Plan } from "./contexte";
 
 /**
  * Les aides de texte qui préparent les images (F10.2) : repérer les personnages, préciser une
- * fiche visuelle, proposer la description d'une image. Les prompts sont en français, lisibles
- * et faciles à retoucher. La fiche visuelle se reprend mot pour mot : l'application l'ajoute
+ * fiche visuelle, proposer la description d'une image. Les prompts sont lisibles et faciles
+ * à retoucher, dans la langue de l'adulte. La fiche visuelle se reprend mot pour mot : l'application l'ajoute
  * elle-même au prompt, sans la confier au modèle.
  */
+
+/**
+ * La langue d'une fiche visuelle ou d'une description d'image (F16.5) : celle de l'adulte, qui lit et
+ * retouche le prompt qu'elles composent ; celle du livre sans elle.
+ */
+export const langueDesImages = (e: { histoire: Histoire; adulte?: Langue }): LangueDuLivre => (e.adulte ? langueDeLAdulte(e.adulte) : langueDe(e.histoire));
+
+/** La rédaction française ne sert qu'à un livre en français d'un adulte qui lit le français. */
+const selonLesImages = <E extends { histoire: Histoire; adulte?: Langue }>(francais: (e: E) => string, autres: (e: E) => string) => (e: E): string =>
+  langueDe(e.histoire) === "fr" && langueDesImages(e) === "fr" ? francais(e) : autres(e);
 
 export type PersonnageConnu = { nom: string; autresNoms: string[]; description: string; heros: boolean };
 
@@ -18,7 +33,7 @@ export type EntreePersonnages = { histoire: Histoire; carnet: Carnet; idees: str
 export const personnages: DefinitionAide<EntreePersonnages, { personnages: PersonnageConnu[] }> = {
   aide: "personnages",
   sortieMax: 1500,
-  systeme: () => assembler(
+  systeme: selonLaLangue(() => assembler(
     REGLES_COMMUNES,
     `Tu repères les personnages importants d'une histoire d'après ce que la préparation en retient, pour en faire des cartes.
 Pour chacun : « nom » (le nom qu'on emploie le plus), « autres_noms » (les autres façons de le désigner dans l'histoire : « le passeur », « le vieux Maël »), « description » en quelques mots tirés de la préparation, « heros » vrai pour le personnage que le lecteur suit ou incarne.
@@ -26,8 +41,8 @@ Pour chacun : « nom » (le nom qu'on emploie le plus), « autres_noms » (les a
 - Seulement les personnages que la préparation ou le plan nomment ou décrivent ; n'en invente aucun et n'ajoute rien à leur description.
 - Une seule carte par personnage : le héros a la sienne sous son nom ; ne crée pas de carte « Le héros » ni « tu » à part. Seulement si le héros n'a aucun nom, sa carte s'appelle « Le héros ».
 - Ne reprends pas les personnages qui ont déjà leur carte, sous leur nom ou l'un de leurs autres noms.`,
-  ),
-  message: (e) => assembler(
+  ), ailleurs.personnages.systeme),
+  message: selonLaLangue((e) => assembler(
     presentation(e.histoire),
     bloc("personnages_retenus", e.carnet.personnages),
     bloc("univers", e.carnet.univers), bloc("enjeu", e.carnet.enjeu),
@@ -36,7 +51,7 @@ Pour chacun : « nom » (le nom qu'on emploie le plus), « autres_noms » (les a
     // Les héros ont chacun leur texte retenu (18 octobre 2026) : les personnages s'y nomment aussi
     bloc("cartes_existantes", e.connus.map((p) => `${[p.nom, ...p.autresNoms].join(", ")}${p.heros ? " (héros)" : ""}${p.description.trim() ? ` : ${p.description.trim()}` : ""}`)),
     "Repère les personnages.",
-  ),
+  ), ailleurs.personnages.message),
   schema: { nom: "personnages", schema: objet({ personnages: liste(objet({ nom: chaine, autres_noms: liste(chaine), description: chaine, heros: { type: "boolean" } })) }) },
   lire: (json, e) => {
     const l = champs(json)?.personnages;
@@ -47,15 +62,15 @@ Pour chacun : « nom » (le nom qu'on emploie le plus), « autres_noms » (les a
       const o = champs(b);
       const nom = texte(o?.nom, 60);
       const description = texte(o?.description, 400) ?? "";
-      if (!nom || connus.has(nom.toLocaleLowerCase("fr")) || /^(tu|toi|le lecteur)$/i.test(nom)) return [];
+      if (!nom || connus.has(nom.toLocaleLowerCase("fr")) || estLeLecteur(nom, langueDe(e.histoire))) return [];
       connus.add(nom.toLocaleLowerCase("fr"));
       const autresNoms = lireAutresNoms((textes(o?.autres_noms, 60) ?? []).filter((n) => !connus.has(n.toLocaleLowerCase("fr"))), nom);
       return [{ nom, autresNoms, description, heros: o?.heros === true }];
     });
     return { personnages: sortie.slice(0, 12) };
   },
-  simuler: () => ({
-    personnages: [
+  simuler: (e) => ({
+    personnages: simulationEn(langueDe(e.histoire))?.personnages ?? [
       { nom: "Lou", autres_noms: ["le garçon"], description: "Fils du passeur, dix ans, a peur de l'eau.", heros: true },
       { nom: "Maël", autres_noms: ["le passeur", "le vieux Maël"], description: "Le père de Lou, disparu dans la brume.", heros: false },
       { nom: "Brindille", autres_noms: ["la chouette"], description: "Une chouette qui guide Lou la nuit.", heros: false },
@@ -65,6 +80,8 @@ Pour chacun : « nom » (le nom qu'on emploie le plus), « autres_noms » (les a
 
 export type EntreeFiche = {
   histoire: Histoire;
+  /** La langue de l'adulte, celle de la fiche (F16.5) */
+  adulte?: Langue;
   sorte: "personnage" | "objet";
   nom: string;
   description: string;
@@ -79,7 +96,7 @@ export type EntreeFiche = {
 export const ficheVisuelle: DefinitionAide<EntreeFiche, { fiche: string }> = {
   aide: "fiche-visuelle",
   sortieMax: 400,
-  systeme: (e) => assembler(
+  systeme: selonLesImages((e) => assembler(
     REGLES_COMMUNES,
     e.sorte === "personnage"
       ? `Tu écris la fiche visuelle d'un personnage : une description de son apparence, reprise mot pour mot dans chaque image pour qu'il reste le même d'une image à l'autre.
@@ -89,15 +106,15 @@ Un objet fétiche ou un accessoire seulement si la description ou l'univers en d
     `- Pars de la description de l'adulte : garde tout ce qu'elle dit, précise ce qu'elle laisse ouvert, de façon simple et cohérente avec l'univers. Sans description, imagine une apparence simple, d'après son nom, l'univers et ce que la préparation en retient.
 - Des traits concrets et visibles ; pas d'émotion, d'histoire ni de style de dessin.
 - Au plus soixante-dix mots, en phrases simples.`,
-  ),
-  message: (e) => assembler(
+  ), ailleurs.ficheVisuelle.systeme),
+  message: selonLesImages((e) => assembler(
     presentation(e.histoire),
     bloc("univers", e.univers),
     e.sorte === "personnage" ? bloc("personnages_retenus", e.retenu) : "",
     bloc(e.sorte, `${e.nom} : ${e.description}`),
     bloc("fiche_actuelle", e.ficheActuelle),
     e.ficheActuelle?.trim() ? "Reprends la fiche actuelle : garde ce qu'elle dit, précise-la et complète-la." : "Écris sa fiche visuelle.",
-  ),
+  ), ailleurs.ficheVisuelle.message),
   schema: { nom: "fiche", schema: objet({ fiche: chaine }) },
   lire: (json) => {
     const t = texte(champs(json)?.fiche, 900);
@@ -105,13 +122,15 @@ Un objet fétiche ou un accessoire seulement si la description ou l'univers en d
   },
   simuler: (e) => ({
     fiche: e.sorte === "personnage"
-      ? `Environ dix ans, petit et vif. Visage rond, joues roses, yeux noisette. Cheveux bruns en bataille. Ciré jaune moutarde sur un pull bleu marine, bottes vertes. Porte une petite lanterne de cuivre.`
-      : `${e.nom} : objet de cuivre patiné, grand comme une main, poignée arrondie, verre légèrement bleuté.`,
+      ? simulationEn(langueDesImages(e))?.fiche.personnage ?? `Environ dix ans, petit et vif. Visage rond, joues roses, yeux noisette. Cheveux bruns en bataille. Ciré jaune moutarde sur un pull bleu marine, bottes vertes. Porte une petite lanterne de cuivre.`
+      : simulationEn(langueDesImages(e)) ? `${e.nom}: ${simulationEn(langueDesImages(e))!.fiche.objet}` : `${e.nom} : objet de cuivre patiné, grand comme une main, poignée arrondie, verre légèrement bleuté.`,
   }),
 };
 
 export type EntreeDescription = {
   histoire: Histoire;
+  /** La langue de l'adulte, celle de la description (F16.5) */
+  adulte?: Langue;
   /** L'image d'une scène, ou l'illustration de couverture (F11.4) */
   pour: "scene" | "couverture";
   /** « Ce que montre l'image » : l'idée de l'élève ou de l'adulte, s'il y en a une */
@@ -146,7 +165,7 @@ export type EntreeDescription = {
 export const descriptionImage: DefinitionAide<EntreeDescription, { description: string }> = {
   aide: "description-image",
   sortieMax: 500,
-  systeme: (e) => assembler(
+  systeme: selonLesImages((e) => assembler(
     REGLES_COMMUNES,
     e.pour === "couverture"
       ? `Tu décris l'illustration de couverture d'un livre, en français, comme on la demanderait à un illustrateur : ce qu'on voit, où, la lumière, l'ambiance, la composition.
@@ -159,8 +178,8 @@ ${e.textes?.length ? `- La couverture portera ces textes, que l'application ajou
     `- ${e.herosAbsent ? "Le héros n'est PAS représenté : ni son visage ni son corps. Au plus, ses mains, neutres (sans bijou, ni manche distinctive, ni couleur de peau marquée), quand il agit sur un objet." : "Le héros est représenté, comme un personnage retenu."}
 - ${e.pour === "couverture" && e.textes?.length ? "Aucun autre texte, lettre ni chiffre dans l'image." : "Aucun texte, lettre ni chiffre dans l'image."} Pas de style de dessin : l'application l'ajoutera.
 - Au plus quatre-vingts mots.`,
-  ),
-  message: (e) => assembler(
+  ), ailleurs.descriptionImage.systeme),
+  message: selonLesImages((e) => assembler(
     presentation(e.histoire),
     blocChapitre(e.chapitre),
     bloc("univers", e.univers), bloc("enjeu", e.enjeu),
@@ -174,7 +193,7 @@ ${e.textes?.length ? `- La couverture portera ces textes, que l'application ajou
     e.textes?.length ? bloc("textes_de_la_couverture", e.textes) : "",
     bloc("cadrage", e.cadrage === "couverture" ? "couverture, image de face en hauteur" : CADRAGES_EN_MOTS[e.cadrage]),
     e.pour === "couverture" ? "Décris l'illustration de couverture." : "Décris l'image.",
-  ),
+  ), ailleurs.descriptionImage.message),
   schema: { nom: "description", schema: objet({ description: chaine }) },
   lire: (json) => {
     const t = texte(champs(json)?.description, DESCRIPTION_IMAGE_MAX);
@@ -182,9 +201,9 @@ ${e.textes?.length ? `- La couverture portera ces textes, que l'application ajou
   },
   simuler: (e) => ({
     description: e.idee.trim()
-      ? `${e.idee.trim()}, dans une lumière de fin de journée.`
+      ? `${e.idee.trim()}, ${simulationEn(langueDesImages(e))?.description.lumiere ?? "dans une lumière de fin de journée."}`
       : e.pour === "couverture"
-        ? "Un lac noyé de brume au lever du jour, une barque vide amarrée à un ponton, une lanterne allumée à sa proue."
-        : "Un quai dans la brume, le soir, éclairé par une lanterne.",
+        ? simulationEn(langueDesImages(e))?.description.couverture ?? "Un lac noyé de brume au lever du jour, une barque vide amarrée à un ponton, une lanterne allumée à sa proue."
+        : simulationEn(langueDesImages(e))?.description.scene ?? "Un quai dans la brume, le soir, éclairé par une lanterne.",
   }),
 };

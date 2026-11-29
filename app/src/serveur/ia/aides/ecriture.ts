@@ -1,6 +1,9 @@
 import { compterMots } from "@/domaine/correction";
 import { assembler, bloc, chaine, champs, liste, objet, type DefinitionAide } from "../aide";
-import { REGLES_COMMUNES, blocCarnet, blocChapitre, eleve, lecteurs, presentation, type Carnet, type ChapitreDuContexte, type Histoire } from "./contexte";
+import { contientUnRenvoi } from "../langues";
+import { simulationEn } from "../simulations";
+import { ecriture as ailleurs } from "./autres-langues/scene";
+import { REGLES_COMMUNES, blocCarnet, blocChapitre, eleve, langueDe, lecteurs, presentation, selonLaLangue, type Carnet, type ChapitreDuContexte, type Histoire } from "./contexte";
 
 /**
  * « ✦ Écrire » (F13.6, décidé par le porteur le 17 octobre 2026) : le texte d'une scène vide,
@@ -30,7 +33,7 @@ export const ecriture: DefinitionAide<EntreeEcriture, Ecriture> = {
   aide: "ecriture",
   // Jusqu'à 1 500 mots, en JSON
   sortieMax: 8000,
-  systeme: (e) => assembler(
+  systeme: selonLaLangue((e) => assembler(
     REGLES_COMMUNES,
     `Tu écris le texte d'une scène du livre, d'après sa consigne.${e.histoire.mode === "classe"
       ? ` Le livre est écrit par une classe d'${eleve(e.histoire, true)} : écris comme un bon élève de cet âge pourrait le faire, avec un vocabulaire et des phrases à sa portée, vivant et clair.`
@@ -42,8 +45,8 @@ export const ecriture: DefinitionAide<EntreeEcriture, Ecriture> = {
 - Ne décide pas de la suite : n'écris ni les choix proposés au lecteur, ni « rends-toi au », ni une fin de l'histoire que la consigne ne demande pas.
 - Longueur : environ ${e.cible} mots en tout, en paragraphes de deux à six phrases.
 - Ne commente rien : rends seulement les paragraphes du récit.`,
-  ),
-  message: (e) => assembler(
+  ), ailleurs.systeme),
+  message: selonLaLangue((e) => assembler(
     presentation(e.histoire),
     blocCarnet(e.carnet),
     blocChapitre(e.chapitre),
@@ -52,9 +55,9 @@ export const ecriture: DefinitionAide<EntreeEcriture, Ecriture> = {
     e.titre ? bloc("titre_de_la_scene", e.titre) : "",
     bloc("consigne", e.consigne),
     `Écris le texte de cette scène, environ ${e.cible} mots.`,
-  ),
+  ), ailleurs.message),
   schema: { nom: "ecriture", schema: objet({ paragraphes: liste(chaine) }) },
-  lire: (json) => {
+  lire: (json, e) => {
     const o = champs(json);
     if (!o || !Array.isArray(o.paragraphes)) return null;
     const paragraphes = o.paragraphes
@@ -62,10 +65,16 @@ export const ecriture: DefinitionAide<EntreeEcriture, Ecriture> = {
       .filter(Boolean);
     if (!paragraphes.length || paragraphes.length > 40 || paragraphes.some((p) => p.length > 6000)) return null;
     // Une phrase de choix recopiée dans le récit ne se garde pas : les choix se posent à part
-    if (paragraphes.some((p) => /rends-toi au|va au (n°|numéro|\d)/i.test(p))) return null;
+    if (paragraphes.some((p) => contientUnRenvoi(p, langueDe(e.histoire)))) return null;
     return { paragraphes };
   },
   simuler: (e) => {
+    const s = simulationEn(langueDe(e.histoire))?.recit;
+    if (s) {
+      const paragraphes = [(e.consigne.split("\n")[0].trim() || e.titre) ?? s.heros, s.suite];
+      while (compterMots(paragraphes.join(" ")) < e.cible) paragraphes[1] += ` ${s.vent}`;
+      return { paragraphes };
+    }
     const paragraphes = [
       `${(e.consigne.split("\n")[0].replace(/^(Raconte|Décris)[^:]*:?\s*/i, "") || e.titre) ?? "Lou avançait."}`,
       "La brume glissait doucement sur l'eau. Lou retenait son souffle.",

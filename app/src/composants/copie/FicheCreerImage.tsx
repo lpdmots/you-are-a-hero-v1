@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { Agrandissable } from "@/composants/Agrandissable";
 import { useAidesIa } from "@/composants/AidesIa";
+import { useLangueDuProjet } from "@/composants/LangueDuProjet";
 import { ChampQuiGrandit } from "@/composants/ChampQuiGrandit";
 import { Icone } from "@/composants/Icone";
 import { Menu } from "@/composants/Menu";
@@ -49,6 +50,7 @@ export function FicheCreerImage({
   const dire = useMessage();
   const t = useTranslations("images");
   const langue = useLocale() as Langue;
+  const langueDuLivre = useLangueDuProjet();
   const reglages = useAidesIa();
   const id = useId();
   const [ouverture, setOuverture] = useState<OuvertureImage | null>(null);
@@ -84,7 +86,7 @@ export function FicheCreerImage({
       setDescription(o.description);
       setDecrit(o.description.trim() !== "");
       notes.current = { idee: o.idee, description: o.description };
-      setBadges(badgesDOffice(texte, o.idee, o.candidats, o.herosAbsent));
+      setBadges(badgesDOffice(texte, o.idee, o.candidats, o.herosAbsent, langueDuLivre ?? "fr"));
       setDemande(o.demande);
       if (o.demande?.cadrage) setCadrage(o.demande.cadrage);
       if (o.demande?.detouree) setDetouree(true);

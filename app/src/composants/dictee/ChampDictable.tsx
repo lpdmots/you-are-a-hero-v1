@@ -1,17 +1,16 @@
 "use client";
 
 import { useRef, type ReactNode, type RefObject, type TextareaHTMLAttributes } from "react";
-import { raccorder } from "@/domaine/dictee";
-import { BoutonDictee, useDictee, useDicteeActive } from "./Dictee";
+import { BoutonDictee, useDictee, useDicteeActive, useRaccord } from "./Dictee";
 
 /**
  * Pose le texte entendu dans un champ, au curseur ou à la place de la sélection, comme si
  * l'adulte l'avait tapé : la page reçoit son changement habituel, et Ctrl+Z (⌘Z) le retire.
  */
-export function insererDansLeChamp(t: HTMLTextAreaElement, entendu: string) {
+export function insererDansLeChamp(t: HTMLTextAreaElement, entendu: string, raccord: (avant: string, entendu: string, apres: string) => string) {
   const debut = t.selectionStart ?? t.value.length;
   const fin = t.selectionEnd ?? debut;
-  let texte = raccorder(t.value.slice(0, debut), entendu, t.value.slice(fin));
+  let texte = raccord(t.value.slice(0, debut), entendu, t.value.slice(fin));
   if (t.maxLength > 0) texte = texte.slice(0, Math.max(0, t.maxLength - (t.value.length - (fin - debut))));
   if (!texte) return;
   t.focus();
@@ -28,7 +27,8 @@ export function insererDansLeChamp(t: HTMLTextAreaElement, entendu: string) {
  * qui contient le champ (un champ sans cadre, comme « Nous retenons »), la carte étant positionnée.
  */
 function AvecDictee({ champ, cache, micro, children }: { champ: RefObject<HTMLTextAreaElement | null>; cache: boolean; micro: PlaceDuMicro; children: ReactNode }) {
-  const dictee = useDictee({ inserer: (texte) => champ.current && insererDansLeChamp(champ.current, texte) });
+  const raccord = useRaccord();
+  const dictee = useDictee({ inserer: (texte) => champ.current && insererDansLeChamp(champ.current, texte, raccord) });
   return (
     <span className={`dictable${micro === "titre" ? " dictable--titre" : ""}${dictee.etat === "enregistre" ? " est-enregistre" : ""}`}>
       {children}

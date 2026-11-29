@@ -2,12 +2,13 @@ import "server-only";
 import { PLAFONDS, TAILLES_DES_IMAGES, cleDuRefus, enEtoiles, qualiteDeLImage, type AideImage, type RefusIa, type ReglagesIa, type UsageDImage } from "@/domaine/aides-ia";
 import { languesOuvertes, lireLAdresse } from "@/langues/adresses";
 import type { Langue } from "@/langues/langues";
+import { aidesOuvertes, type LangueDuLivre } from "@/langues/livre/langues";
 import { traducteur } from "@/langues/serveur";
 import { clientService } from "../supabase";
 import type { DefinitionAide } from "./aide";
 import { appelerLeFournisseur, creerDesImages, jetonsDe, type RequeteImages } from "./fournisseurs";
 import { OBJET_1, OBJET_2, PORTRAIT_1, PORTRAIT_2, SCENE_1, SCENE_2 } from "./images-simulees";
-import { MODELES, MODELE_DES_AIDES, MODELE_DES_IMAGES, coutDe, coutDesImages, type IdModele } from "./modeles";
+import { MODELES, MODELE_DES_IMAGES, coutDe, coutDesImages, modeleDe, type IdModele } from "./modeles";
 
 /**
  * Demander une aide (F13, cadre commun ; F14, étoiles) : tant que le solde d'étoiles est positif,
@@ -133,6 +134,17 @@ async function resteApres(adulte: Demandeur): Promise<string | null> {
   return solde > 0 ? t("ia.reste", { etoiles: enEtoiles(solde) }) : t("ia.plusAucune");
 }
 
+/** La langue du livre dont parle une demande ; une aide sans projet (mots-clés d'une image) n'en a pas. */
+const langueDeLEntree = (entree: unknown): LangueDuLivre | undefined => (entree as { histoire?: { langue?: LangueDuLivre } } | null | undefined)?.histoire?.langue;
+
+/**
+ * L'aide est-elle masquée pour la langue du livre (F16-AC21) ? Jamais la relecture d'un livre proposé, au
+ * compte du porteur.
+ */
+function masquee(aide: string, langue: LangueDuLivre | undefined): boolean {
+  return aide !== "relecture" && langue !== undefined && !aidesOuvertes(langue);
+}
+
 /**
  * Demande une aide de texte pour l'adulte. `delai` ne sert qu'aux essais automatiques, pour ne
  * pas attendre la minute entière.
@@ -143,8 +155,8 @@ export async function demanderUneAide<E, S>(
   entree: E,
   options: { delaiMs?: number } = {},
 ): Promise<ResultatIa<S>> {
-  if (!adulte.reglagesIa.proposer) return refus(adulte, "eteint");
-  const modele = MODELE_DES_AIDES[def.aide];
+  if (!adulte.reglagesIa.proposer || masquee(def.aide, langueDeLEntree(entree))) return refus(adulte, "eteint");
+  const modele = modeleDe(def.aide, langueDeLEntree(entree));
   if (!clePosee(MODELES[modele].fournisseur)) return refus(adulte, "absentes");
   const base = clientService();
   const delaiMs = options.delaiMs ?? PLAFONDS.secondes * 1000;
@@ -190,7 +202,7 @@ export type ResultatImages =
 export type DemandeDImages = {
   aide: AideImage;
   usage: UsageDImage;
-  /** Le prompt assemblé par l'application, en français */
+  /** Le prompt assemblé par l'application, dans la langue de l'adulte */
   prompt: string;
   /** Sinon le réglage « Images par création » de l'adulte */
   nombre?: 1 | 2;

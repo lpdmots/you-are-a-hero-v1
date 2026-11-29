@@ -1,9 +1,12 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { DICTEE, duree, type RefusDictee } from "@/domaine/dictee";
+import { DICTEE, duree, raccorder, seDicte, type RefusDictee } from "@/domaine/dictee";
+import type { Langue } from "@/langues/langues";
+import type { LangueDuLivre } from "@/langues/livre/langues";
 import { Icone } from "../Icone";
+import { useLangueDuProjet } from "../LangueDuProjet";
 import { useMessage } from "../Messages";
 import { useProjetCourant } from "../ProjetCourant";
 
@@ -23,8 +26,24 @@ export function DicteeDeLAdulte({ children }: { children: ReactNode }) {
   return <Active value>{children}</Active>;
 }
 
-/** Le micro peut-il se montrer ici ? Seulement dans l'espace de l'adulte. */
-export const useDicteeActive = () => useContext(Active);
+/** La langue dictée (F16.5) : celle du livre dans un projet, celle de l'adulte ailleurs. */
+export function useLangueDictee(): LangueDuLivre {
+  const projet = useLangueDuProjet();
+  const ecran = useLocale() as Langue;
+  return projet ?? (ecran === "en" ? "en-GB" : ecran);
+}
+
+/** Le texte entendu, raccordé à ce qui l'entoure, dans la langue dictée. */
+export function useRaccord(): (avant: string, entendu: string, apres: string) => string {
+  const langue = useLangueDictee();
+  return useCallback((avant, entendu, apres) => raccorder(avant, entendu, apres, langue), [langue]);
+}
+
+/** Le micro peut-il se montrer ici ? Dans l'espace de l'adulte, et si la langue du livre se dicte. */
+export function useDicteeActive(): boolean {
+  const langue = useLangueDictee();
+  return useContext(Active) && seDicte(langue);
+}
 
 // Une seule dictée à la fois : les autres micros de la page attendent qu'elle finisse
 let enCours: symbol | null = null;
@@ -64,7 +83,9 @@ export function useDictee({ inserer, avantDeCommencer }: { inserer: (texte: stri
   const dire = useMessage();
   const t = useTranslations("composants.dictee.refus");
   const tm = useTranslations("metier");
-  const { projet } = useProjetCourant();
+  // Hors des pages d'un projet, la dictée est celle de l'adulte, même si la colonne montre encore son dernier projet
+  const { projet: courant } = useProjetCourant();
+  const projet = useLangueDuProjet() ? courant : null;
   // Le serveur dit son refus par un code, que l'écran écrit dans sa langue ; sans session, il faut se reconnecter
   const motDuRefus = useCallback(
     (r: Response, json: ReponseDictee): string =>

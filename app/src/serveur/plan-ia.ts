@@ -5,6 +5,7 @@ import type { Enseignant } from "./adulte";
 import { chapitres as aideChapitres, parties as aideParties, resume as aideResume, type ChapitrePropose, type Ensemble, type EntreePlan } from "./ia/aides/plan";
 import { carnetDe, type Plan, histoireDuProjet } from "./ia/aides/contexte";
 import { demanderUneAide } from "./ia/demander";
+import { sansTitre } from "./ia/langues";
 import { lireDejaMontrees, lireOrientation } from "./idees-de-choix";
 import { projetDe } from "./lectures";
 import { estUuid, planDe, preparationDe } from "./recit";
@@ -116,7 +117,7 @@ export async function demanderUnResume(e: Enseignant, chapitreId: string): Promi
     chapitre: chapitre.titre,
     resumeActuel: chapitre.resume,
     // Soixante scènes au plus : un titre et une consigne d'adulte chacune, jamais leur texte
-    scenes: chapitre.scenes.slice(0, 60).flatMap((s) => (s.titre || s.consigne.trim() ? [{ titre: s.titre ?? "Sans titre", consigne: s.consigne.trim().slice(0, 400) || undefined }] : [])),
+    scenes: chapitre.scenes.slice(0, 60).flatMap((s) => (s.titre || s.consigne.trim() ? [{ titre: s.titre ?? sansTitre(lu.entree.histoire.langue), consigne: s.consigne.trim().slice(0, 400) || undefined }] : [])),
   });
   return r.ok ? { ok: true, sorte: "resume", resume: r.valeur.resume, reste: r.reste } : { ok: false, message: r.message };
 }

@@ -11,6 +11,7 @@ import { ecriture as aideEcriture } from "./ia/aides/ecriture";
 import { carnetDe, partieJointe, type Carnet, type Histoire, histoireDuProjet } from "./ia/aides/contexte";
 import { titre as aideTitre } from "./ia/aides/titre";
 import { demanderUneAide } from "./ia/demander";
+import { sansTitre } from "./ia/langues";
 import { projetDe } from "./lectures";
 import { estUuid, preparationDe } from "./recit";
 
@@ -126,7 +127,7 @@ export async function demanderUneConsigne(e: Enseignant, sceneId: string): Promi
     chapitre: { titre: lieu.chapitre.titre, resume: lieu.chapitre.resume ?? undefined, partie: lieu.chapitre.partie },
     voisines: voisinesDe(lieu.avant, lieu.apres)
       .filter((v) => v.titre || v.consigne)
-      .map((v) => ({ titre: v.titre ?? "Sans titre", consigne: v.consigne?.slice(0, 600) })),
+      .map((v) => ({ titre: v.titre ?? sansTitre(lieu.histoire.langue), consigne: v.consigne?.slice(0, 600) })),
   });
   return r.ok ? { ok: true, consigne: r.valeur.texte, liste: r.valeur.liste, reste: r.reste } : { ok: false, message: r.message };
 }
@@ -230,7 +231,7 @@ export async function demanderUneEcriture(e: Enseignant, sceneId: string, versio
     chapitre: { titre: lieu.chapitre.titre, resume: lieu.chapitre.resume ?? undefined, partie: lieu.chapitre.partie },
     voisines: voisinesDe(lieu.avant, lieu.apres)
       .filter((v) => v.titre || v.consigne)
-      .map((v) => ({ titre: v.titre ?? "Sans titre", consigne: v.consigne?.slice(0, 600) })),
+      .map((v) => ({ titre: v.titre ?? sansTitre(lieu.histoire.langue), consigne: v.consigne?.slice(0, 600) })),
     avant,
     cible: bornerMots(mots),
   });

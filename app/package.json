@@ -40,6 +40,7 @@
     "livres:atelier": "tsx --conditions=react-server scripts/exemples/atelier.ts",
     "partages:essai": "tsx scripts/partages-d-essai.ts",
     "bibliotheque:accueil": "tsx scripts/bibliotheque-accueil.ts",
+    "bibliotheque:mots": "tsx --conditions=react-server scripts/bibliotheque-mots.ts",
     "couvertures:accueil": "tsx scripts/couvertures-accueil.ts",
     "captures": "playwright test --config playwright.captures.config.ts",
     "verifier:production": "tsx scripts/verifier-production.ts",
@@ -78,7 +79,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "0.0.1",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "use-intl": "4.15.1"
   },
   "devDependencies": {
     "@playwright/test": "1.64.0",

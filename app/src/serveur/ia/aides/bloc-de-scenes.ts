@@ -2,8 +2,10 @@ import { BLOC, CLE_NOUVELLE, elaguer, type ChoixPropose, type Proposition, type 
 import { LIBELLE_MAX } from "@/domaine/copie";
 import { VERIFICATION, listePropre } from "@/domaine/verification";
 import { assembler, bloc, chaine, champs, liste, objet, texte, textes, type DefinitionAide } from "../aide";
+import { simulationEn } from "../simulations";
+import { blocDeScenes as ailleurs } from "./autres-langues/recit";
 import { elementDeListe } from "./consigne";
-import { REGLES_COMMUNES, blocCarnet, blocChapitre, eleve, presentation, type Carnet, type ChapitreDuContexte, type Histoire } from "./contexte";
+import { REGLES_COMMUNES, blocCarnet, blocChapitre, eleve, langueDe, presentation, selonLaLangue, type Carnet, type ChapitreDuContexte, type Histoire } from "./contexte";
 
 /**
  * Le bloc de scènes (F13.7) : d'après la demande de l'adulte, quelques scènes reliées par leurs
@@ -107,8 +109,8 @@ function enClair(p: Proposition, e: EntreeBloc): string {
 export const blocDeScenes: DefinitionAide<EntreeBloc, Proposition> = {
   aide: "bloc-scenes",
   sortieMax: 3500,
-  systeme: SYSTEME,
-  message: (e) => assembler(
+  systeme: selonLaLangue(SYSTEME, ailleurs.systeme),
+  message: selonLaLangue((e) => assembler(
     presentation(e.histoire),
     blocCarnet(e.carnet),
     blocChapitre(e.chapitre),
@@ -127,7 +129,7 @@ export const blocDeScenes: DefinitionAide<EntreeBloc, Proposition> = {
     e.actuelle
       ? "Affine la proposition actuelle d'après la précision et les réponses de l'adulte."
       : e.origine ? `Construis le bloc qui part de ${e.origine.ref}.` : "Construis le début du chapitre.",
-  ),
+  ), ailleurs.message),
   schema: {
     nom: "bloc_de_scenes",
     schema: objet({
@@ -145,7 +147,7 @@ export const blocDeScenes: DefinitionAide<EntreeBloc, Proposition> = {
 /** Une liste de vérification proposée, propre ; rien hors d'un projet de classe. */
 function listeDe(brute: unknown, e: EntreeBloc): string[] {
   if (e.histoire.mode !== "classe") return [];
-  const elements = (textes(brute, 120) ?? []).map(elementDeListe).filter((l) => l && l.length <= VERIFICATION.longueurMax);
+  const elements = (textes(brute, 120) ?? []).map((l) => elementDeListe(l, langueDe(e.histoire))).filter((l) => l && l.length <= VERIFICATION.longueurMax);
   return listePropre(elements.slice(0, 4));
 }
 
@@ -237,6 +239,7 @@ const LIBRE = /^(un|une|le|la)? ?(troisième|autre|dernier|dernière|quatrième)
  */
 export function simulerUnBloc(e: EntreeBloc): unknown {
   if (e.actuelle) return simulerUnAffinage(e, e.actuelle);
+  if (langueDe(e.histoire) !== "fr") return simulerAilleurs(e);
   const [avant, apres] = e.demande.split(/\s+puis\s+/i);
   const demande = avant.trim();
   const depart = e.origine?.ref ?? null;
@@ -289,6 +292,38 @@ export function simulerUnBloc(e: EntreeBloc): unknown {
     consigne_origine: { consigne: e.reglages.consignes && e.origine && !e.origine.consigne ? `Raconte ${e.origine.titre.toLocaleLowerCase("fr")}.` : "", liste: listeSimulee() },
     questions,
     reste: apres ? `J'ai construit ${demande.toLocaleLowerCase("fr").replace(/[.]+$/, "")}. Reste : ${apres.trim().replace(/[.]+$/, "")}.` : "",
+  };
+}
+
+/**
+ * Le même, dans une autre langue : « …: a, b, c » donne un chemin par élément ; sans deux-points, une
+ * suite. De quoi voir une proposition et l'ajouter, sans suivre tous les mots de la demande.
+ */
+function simulerAilleurs(e: EntreeBloc): unknown {
+  const l = langueDe(e.histoire);
+  const s = simulationEn(l)!;
+  const grande = (t: string) => t.charAt(0).toLocaleUpperCase(l) + t.slice(1);
+  const scenes: { cle: string; titre: string; consigne: string; liste: string[]; inventee: boolean }[] = [];
+  const choix: { de: string; vers: string; libelle: string; invente: boolean }[] = [];
+  const avecListe = e.reglages.consignes && e.histoire.mode === "classe";
+  const nouvelle = (titre: string, inventee = false) => {
+    const cle = `N${scenes.length + 1}`;
+    scenes.push({ cle, titre, consigne: e.reglages.consignes ? `${grande(titre)}. ${s.consigne.raconte}` : "", liste: avecListe ? [...s.consigne.liste] : [], inventee });
+    return cle;
+  };
+  const racine = e.origine?.ref ?? nouvelle(s.bloc.debut);
+  const apres = e.demande.includes(":") ? e.demande.slice(e.demande.indexOf(":") + 1) : "";
+  const elements = apres.split(/,|\b(?:and|und|y|e|et)\b/).map((x) => x.trim().replace(/[.]+$/, "")).filter(Boolean).slice(0, BLOC.scenes - 1);
+  const questions: QuestionDuBloc[] = [];
+  elements.forEach((x) => choix.push({ de: racine, vers: nouvelle(grande(x)), libelle: `${s.bloc.aller} ${x}`, invente: false }));
+  if (!elements.length) {
+    choix.push({ de: racine, vers: nouvelle(s.bloc.imagine, true), libelle: s.bloc.imaginePrendre, invente: true });
+    questions.push({ question: s.bloc.question.replace("{n}", "1"), reponses: [s.bloc.imagine, ...s.bloc.reponses] });
+  }
+  return {
+    scenes, choix,
+    consigne_origine: { consigne: e.reglages.consignes && e.origine && !e.origine.consigne ? `${e.origine.titre}. ${s.consigne.raconte}` : "", liste: avecListe ? [...s.consigne.liste] : [] },
+    questions, reste: "",
   };
 }
 

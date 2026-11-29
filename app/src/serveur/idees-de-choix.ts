@@ -8,6 +8,7 @@ import { lieuDeLaScene } from "./aides-de-la-scene";
 import { texteDeScene } from "./copie";
 import { ideesChoix as aideIdees } from "./ia/aides/idees-choix";
 import { demanderUneAide } from "./ia/demander";
+import { sansTitre } from "./ia/langues";
 import { estUuid, preparationDe } from "./recit";
 import { traducteur } from "@/langues/serveur";
 
@@ -103,8 +104,8 @@ export async function demanderDesIdees(
     histoire: lieu.histoire,
     carnet: carnetDe(preparation),
     chapitre: { titre: lieu.chapitre.titre, resume: lieu.chapitre.resume ?? undefined, partie: lieu.chapitre.partie },
-    scene: { titre: lieu.scene.titre ?? "Sans titre", consigne, paragraphes },
-    scenes: autres.map((s) => ({ ref: referenceScene(s.reference), titre: s.titre?.trim() || "Sans titre", consigne: s.consigne?.trim().slice(0, 300) || undefined })),
+    scene: { titre: lieu.scene.titre ?? sansTitre(lieu.histoire.langue), consigne, paragraphes },
+    scenes: autres.map((s) => ({ ref: referenceScene(s.reference), titre: s.titre?.trim() || sansTitre(lieu.histoire.langue), consigne: s.consigne?.trim().slice(0, 300) || undefined })),
     objets: (preparation?.objets ?? []).map((o) => o.nom.trim()).filter(Boolean).slice(0, 40),
     choixExistants: texte.texte.filter(estChoix).map((b) => b.libelle.trim()).filter(Boolean),
     dejaMontrees: lireDejaMontrees(options.dejaMontrees),

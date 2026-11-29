@@ -14,6 +14,7 @@ import { texteDeScene } from "./copie";
 import { blocDeScenes, type EntreeBloc } from "./ia/aides/bloc-de-scenes";
 import { carnetDe, histoireDuProjet, partieJointe } from "./ia/aides/contexte";
 import { demanderUneAide } from "./ia/demander";
+import { sansTitre } from "./ia/langues";
 import { finPourLesIdees, PAS_DE_CHOIX } from "./idees-de-choix";
 import { projetDe } from "./lectures";
 import { estUuid, planDe, preparationDe } from "./recit";
@@ -92,20 +93,21 @@ export async function demanderUnBloc(
   if (!lu) return { ok: false, message: origine ? t("erreurs.sceneHorsChapitre") : t("erreurs.chapitreDisparu") };
   if (lu.projet.recit !== "choix") return { ok: false, message: PAS_DE_CHOIX };
 
+  const enFrancais = lu.projet.langue === "fr";
   const chemins = cheminsDuPlan(lu.plan, chapitreId, lu.projet.id);
   const refDe = new Map(chemins.noeuds.map((n) => [n.id, referenceScene(n.reference)]));
   const scenes = chemins.noeuds.slice(0, SCENES_ENVOYEES).map((n) => ({
-    id: n.id, ref: refDe.get(n.id)!, titre: n.titre?.trim() || "Sans titre",
+    id: n.id, ref: refDe.get(n.id)!, titre: n.titre?.trim() || sansTitre(lu.projet.langue),
     consigne: n.consigne?.trim().slice(0, 300) || undefined,
     choix: chemins.liens.filter((l) => l.de === n.id && !l.cache).map((l) => ({
       libelle: l.libelle,
-      vers: l.vers ? (refDe.get(l.vers) ?? "?") : l.ailleurs ? `un autre chapitre (${l.ailleurs.chapitre})` : "nulle part encore",
+      vers: l.vers ? (refDe.get(l.vers) ?? "?") : l.ailleurs ? (enFrancais ? `un autre chapitre (${l.ailleurs.chapitre})` : `another chapter (${l.ailleurs.chapitre})`) : enFrancais ? "nulle part encore" : "nowhere yet",
     })),
   }));
   // La scène d'origine part toujours, même au-delà des soixante
   if (origine && !scenes.some((s) => s.id === origine)) {
     const n = chemins.noeuds.find((x) => x.id === origine)!;
-    scenes.push({ id: n.id, ref: refDe.get(n.id)!, titre: n.titre?.trim() || "Sans titre", consigne: n.consigne?.trim().slice(0, 300) || undefined, choix: [] });
+    scenes.push({ id: n.id, ref: refDe.get(n.id)!, titre: n.titre?.trim() || sansTitre(lu.projet.langue), consigne: n.consigne?.trim().slice(0, 300) || undefined, choix: [] });
   }
   const noeud = origine ? chemins.noeuds.find((n) => n.id === origine) : undefined;
   const [preparation, reglages, texte] = await Promise.all([
@@ -121,7 +123,7 @@ export async function demanderUnBloc(
     scenes,
     origine: noeud
       ? {
-        id: noeud.id, ref: refDe.get(noeud.id)!, titre: noeud.titre?.trim() || "Sans titre",
+        id: noeud.id, ref: refDe.get(noeud.id)!, titre: noeud.titre?.trim() || sansTitre(lu.projet.langue),
         consigne: noeud.consigne?.trim().slice(0, 1500) || null,
         paragraphes: texte ? finPourLesIdees(paragraphesACorriger(texte.texte).map((p) => p.texte)) : [],
       }

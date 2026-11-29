@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { AidesIa } from "@/composants/AidesIa";
+import { LangueDuProjet } from "@/composants/LangueDuProjet";
 import { Messages } from "@/composants/Messages";
 import { estRubrique } from "@/domaine/preparation";
 import { exigerEnseignant } from "@/serveur/adulte";
@@ -33,13 +34,15 @@ export default async function PageProjection({ params, searchParams }: Props) {
   return (
     <Messages>
       <AidesIa reglages={enseignant.reglagesIa}>
-        <Projection
-          projet={{ id: projet.id, titre: projet.titre, organisation: projet.organisation, recit: projet.recit, langue: projet.langue, herosAbsent: projet.herosAbsent }}
-          etape={etape}
-          onglet={typeof heros === "string" ? heros : null}
-          preparation={preparation}
-          plan={plan}
-        />
+        <LangueDuProjet langue={projet.langue}>
+          <Projection
+            projet={{ id: projet.id, titre: projet.titre, organisation: projet.organisation, recit: projet.recit, langue: projet.langue, herosAbsent: projet.herosAbsent }}
+            etape={etape}
+            onglet={typeof heros === "string" ? heros : null}
+            preparation={preparation}
+            plan={plan}
+          />
+        </LangueDuProjet>
       </AidesIa>
     </Messages>
   );

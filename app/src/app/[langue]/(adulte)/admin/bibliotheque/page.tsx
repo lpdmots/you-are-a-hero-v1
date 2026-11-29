@@ -21,6 +21,15 @@ const FAITS: Record<string, string> = {
 
 const SORTES: Record<string, string> = { projet: "Repérage d’un projet", partie: "Repérage d’une partie", chapitre: "Repérage d’un chapitre", scene: "Image de scène" };
 
+/** Les mots-clés de chaque langue de l'outil (F16.5). */
+const MOTS = [
+  { langue: "fr", nom: "Mots-clés", exemple: "forêt, rivière, brume" },
+  { langue: "en", nom: "En anglais", exemple: "forest, river, mist" },
+  { langue: "de", nom: "En allemand", exemple: "Wald, Fluss, Nebel" },
+  { langue: "es", nom: "En espagnol", exemple: "bosque, río, niebla" },
+  { langue: "it", nom: "En italien", exemple: "bosco, fiume, nebbia" },
+] as const;
+
 /**
  * La bibliothèque d'images (F10.1, F10-AC53), pour le porteur : les images créées sans personnage,
  * à accepter ou refuser une à une, puis celles qui y sont, avec leurs mots-clés à retoucher.
@@ -88,14 +97,12 @@ export default async function Bibliotheque({ searchParams }: { searchParams: Pro
                   <img src={`/images/bibliotheque/${i.id}?v=1`} alt="" loading="lazy" />
                 </Agrandissable>
                 <form action={changerLesMotsAdmin.bind(null, i.id)} className={styles.mots}>
-                  <label className={styles.champ}>
-                    <span>Mots-clés</span>
-                    <input name="mots" type="text" className="pchamp" defaultValue={i.mots.join(", ")} placeholder="forêt, rivière, brume" />
-                  </label>
-                  <label className={styles.champ}>
-                    <span>En anglais</span>
-                    <input name="motsEn" type="text" className="pchamp" defaultValue={i.motsEn.join(", ")} placeholder="forest, river, mist" />
-                  </label>
+                  {MOTS.map(({ langue, nom, exemple }) => (
+                    <label key={langue} className={styles.champ}>
+                      <span>{nom}</span>
+                      <input name={`mots-${langue}`} type="text" className="pchamp" defaultValue={i.mots[langue].join(", ")} placeholder={exemple} lang={langue} />
+                    </label>
+                  ))}
                   <BoutonEnvoi className="btn btn--petit">Enregistrer</BoutonEnvoi>
                 </form>
                 <form action={retirerDeLaBibliothequeAdmin.bind(null, i.id)}>

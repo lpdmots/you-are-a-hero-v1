@@ -67,10 +67,10 @@ export async function listerImages(projetId: string): Promise<string[]> {
   return (await imagesDuProjet(e, projetId)).map((i) => i.id);
 }
 
-/** Les images de la bibliothèque (F10.1, F10-AC54), toutes ou celles d'un mot-clé : leur identité et leurs mots. */
+/** Les images de la bibliothèque (F10.1, F10-AC54), toutes ou celles d'un mot-clé : leur identité et leurs mots, dans la langue de l'adulte. */
 export async function chercherDesImages(terme: string): Promise<{ id: string; mots: string[] }[]> {
   const e = await exigerEnseignant();
-  return (await chercherDansLaBibliotheque(e, String(terme ?? "").slice(0, 60))).map((i) => ({ id: i.id, mots: i.mots }));
+  return (await chercherDansLaBibliotheque(e, String(terme ?? "").slice(0, 60))).map((i) => ({ id: i.id, mots: i.mots[e.langue].length ? i.mots[e.langue] : i.mots.fr }));
 }
 
 /** Prendre une image de la bibliothèque : copiée parmi les images du projet, elle rend son identité. */

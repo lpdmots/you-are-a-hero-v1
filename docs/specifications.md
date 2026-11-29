@@ -8300,15 +8300,15 @@ construisent.
     mène une ligne de la page principale (« 15 images à relire ») : les images
     candidates, les plus récentes d'abord, agrandissables, chacune avec
     « Accepter » et « Refuser » ; puis les images acceptées, avec leurs
-    mots-clés en français et en anglais, modifiables, et « Retirer de la
+    mots-clés dans les cinq langues de l'outil (F16.5), modifiables, et « Retirer de la
     bibliothèque ». Acceptée, l'image est copiée hors des dossiers du compte
     d'origine, et l'IA lit sa vignette pour donner ses mots-clés (aucun texte de
     l'histoire ne part) ; sans réponse, elle entre sans mots-clés, à écrire.
     Refusée, elle n'est plus proposée.
   - **Choisir :** dans « Choisir une image », un champ « Chercher : forêt, mer,
     château… » au-dessus des visuels proposés filtre les visuels livrés par
-    leur nom et les images de la bibliothèque par leurs mots-clés, français ou
-    anglais, sans tenir compte des accents ; les images de la bibliothèque
+    leur nom et les images de la bibliothèque par leurs mots-clés, dans l'une des
+    cinq langues (F16.5), sans tenir compte des accents ; les images de la bibliothèque
     suivent les visuels livrés. Prise, l'image est copiée parmi les images du
     projet comme une image importée et devient son repère ; elle ne compte pas
     dans les limites du livre gratuit. À la création d'un projet, seuls les
@@ -14805,6 +14805,13 @@ objection :
 aujourd'hui des mots-clés français et anglais, reçoit ceux des trois autres
 langues (une migration), écrits par l'IA qui écrit déjà les mots-clés d'une
 nouvelle image.
+
+**Résultat de l'essai (29 novembre 2026, lot 5),** pour environ 1,50 € :
+aucune langue masquée. Le breton, l'occitan, le basque et le corse demandent un
+modèle plus grand, sans lequel le breton était mauvais. ElevenLabs ne reconnaît
+ni le breton, ni le basque, ni le corse : aucun micro dans un livre de ces
+langues. Précisions de construction, à confirmer : le
+[plan](plan.md#langues-f16-28-novembre-2026), lot 5.
 
 ### F16.6 — La classe et les élèves
 

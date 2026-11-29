@@ -79,7 +79,7 @@ async function entreeDe(projetId: string, version: VersionPartagee, titre: strin
   ).filter((x): x is NonNullable<typeof x> => x !== null);
 
   return {
-    histoire: { titre, mode: "classe", recit, age: estAge(age) ? age : "8-10" },
+    histoire: { titre, mode: "classe", recit, age: estAge(age) ? age : "8-10", langue: version.langue },
     passages,
     autour: autour || null,
     images,

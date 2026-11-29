@@ -17,7 +17,9 @@ export const DESCRIPTION_COURTE_MAX = 400;
  * « tu » désigne le héros, et tous les héros quand il y en a plusieurs : ce n'est jamais l'autre
  * nom d'un personnage (18 octobre 2026). Le héros rejoint une image par la règle du badge.
  */
-export const estUnPronomDuLecteur = (nom: string): boolean => /^(tu|toi|te|vous)$/i.test(nom.trim());
+export const estUnPronomDuLecteur = (nom: string): boolean => PRONOMS.test(nom.trim());
+/** Dans toutes les langues du livre (F16.5) : aucun de ces mots ne nomme un personnage */
+const PRONOMS = /^(tu|toi|te|vous|you|du|tú|usted|ustedes|voi|você|vocês|jij|jou|jullie|vosaltres|zuek)$/i;
 export const FICHE_MAX = 900;
 
 export type Personnage = {

@@ -57,3 +57,12 @@ export function langueProposee(adulte: Langue, navigateur?: string): LangueDuLiv
  * garde l'empreinte qu'il avait avant les langues, et ses PDF et partages restent à jour.
  */
 export const siAutreQueLeFrancais = (l: LangueDuLivre): { langue?: LangueDuLivre } => (l === "fr" ? {} : { langue: l });
+
+/**
+ * Les langues où les aides de l'IA sont masquées (F16-AC21) : aucun bouton ✦ dans un projet de cette
+ * langue, le serveur refuse la demande, et le reste de l'outil fonctionne. L'essai du 29 novembre 2026
+ * n'en masque aucune : en breton, en occitan, en basque et en corse, un modèle plus grand écrit juste
+ * (`LANGUES_AU_GRAND_MODELE`). Une langue jugée mauvaise à l'usage s'ajoute ici, et ici seulement.
+ */
+export const LANGUES_SANS_AIDES: readonly LangueDuLivre[] = [];
+export const aidesOuvertes = (l: LangueDuLivre, masquees: readonly LangueDuLivre[] = LANGUES_SANS_AIDES): boolean => !masquees.includes(l);

@@ -1,7 +1,8 @@
 import "server-only";
 import { carnetDe, histoireDuProjet } from "./ia/aides/contexte";
 import { traducteur } from "@/langues/serveur";
-import { guidage, estSansNom, ongletDuHeros, type Rubrique } from "@/domaine/preparation";
+import { langueDeLOutil, type LangueDuLivre } from "@/langues/livre/langues";
+import { guidage, estSansNom, ongletDuHeros, type Rubrique, type TraduireGuidage } from "@/domaine/preparation";
 import type { Enseignant } from "./adulte";
 import { idees as aideIdees, questions as aideQuestions, retenons as aideRetenons, type EntreeEtape } from "./ia/aides/preparation";
 import { demanderUneAide } from "./ia/demander";
@@ -29,16 +30,24 @@ export type ReponsePreparation =
 /** En français ; l'adulte le lit dans sa langue (`preparation.etape.rienARediger`) */
 export const RIEN_A_REDIGER = "Retenez d’abord une idée, ou écrivez quelques mots : l’IA rédige d’après eux.";
 
+/**
+ * Le guidage tel qu'il part vers l'IA (F16.5) : dans la langue du livre, en anglais pour une langue du
+ * second rang, que l'outil ne parle pas ; le français garde celui du domaine.
+ */
+const guidageDuLivre = (l: LangueDuLivre): TraduireGuidage | undefined =>
+  l === "fr" ? undefined : (traducteur(langueDeLOutil(l) ?? "en", "preparation.guidage" as "preparation") as unknown as TraduireGuidage);
+
 /** Ce que l'aide d'une étape reçoit, relu dans la base. Null si le projet n'est pas à l'adulte. */
 export async function entreeDeLEtape(e: Enseignant, projetId: string, etape: Rubrique, herosId: string | null = null): Promise<EntreeEtape | null> {
   if (!estUuid(projetId)) return null;
   const [projet, preparation] = await Promise.all([projetDe(e, projetId), preparationDe(e, projetId)]);
   if (!projet || !preparation) return null;
   const plan = etape === "etapes" ? await planDe(e, projetId) : null;
-  const guide = guidage(etape, projet.organisation, projet.recit);
+  const tg = guidageDuLivre(projet.langue);
+  const guide = guidage(etape, projet.organisation, projet.recit, tg);
   // L'étape Personnages a un onglet par héros (F10.2, 18 octobre 2026) : l'aide ne regarde que le sien
   if (etape === "personnages") {
-    const onglet = ongletDuHeros(preparation, estUuid(herosId) ? herosId : null, projet.organisation, projet.recit);
+    const onglet = ongletDuHeros(preparation, estUuid(herosId) ? herosId : null, projet.organisation, projet.recit, tg);
     const carnet = carnetDe(preparation);
     return {
       histoire: histoireDuProjet(projet),
@@ -71,7 +80,7 @@ export async function entreeDeLEtape(e: Enseignant, projetId: string, etape: Rub
 export async function demanderPourLEtape(
   e: Enseignant, projetId: string, etape: Rubrique, sorte: SorteAidePreparation, herosId: string | null = null,
 ): Promise<ReponsePreparation> {
-  // Les refus dans la langue de l'adulte (F16, lot 2) ; ce qui part vers l'IA reste en français (lot 5)
+  // Les refus dans la langue de l'adulte (F16, lot 2) ; ce qui part vers l'IA est dans celle du livre
   const t = traducteur(e.langue, "preparation");
   const entree = await entreeDeLEtape(e, projetId, etape, herosId);
   if (!entree) return { ok: false, message: t("erreurs.projetDisparu") };

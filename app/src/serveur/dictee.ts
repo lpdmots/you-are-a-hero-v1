@@ -1,5 +1,7 @@
 import "server-only";
-import { DICTEE, termesDeLaDictee, type RefusDictee } from "@/domaine/dictee";
+import { CODES_DE_DICTEE, DICTEE, termesDeLaDictee, type RefusDictee } from "@/domaine/dictee";
+import type { Langue } from "@/langues/langues";
+import { langueDeLOutil, langueDuLivre, type LangueDuLivre } from "@/langues/livre/langues";
 import type { Enseignant } from "./adulte";
 import { simulation } from "./ia/demander";
 import { clientService } from "./supabase";
@@ -17,11 +19,19 @@ import { clientService } from "./supabase";
 
 export type ResultatDictee = { ok: true; texte: string } | { ok: false; refus: RefusDictee };
 
-/** Ce que la dictée simulée entend, pour les essais */
-export const TEXTE_SIMULE = "Le dragon ouvre son grand livre et lit la première page.";
+/** Ce que la dictée simulée entend, pour les essais, dans chaque langue de l'outil */
+export const TEXTES_SIMULES: Record<Langue, string> = {
+  fr: "Le dragon ouvre son grand livre et lit la première page.",
+  en: "The dragon opens his big book and reads the first page.",
+  de: "Der Drache öffnet sein großes Buch und liest die erste Seite.",
+  es: "El dragón abre su gran libro y lee la primera página.",
+  it: "Il drago apre il suo grande libro e legge la prima pagina.",
+};
+export const TEXTE_SIMULE = TEXTES_SIMULES.fr;
+const texteSimule = (l: LangueDuLivre): string => TEXTES_SIMULES[langueDeLOutil(l) ?? "en"];
 
 /** Ce que la dernière dictée simulée a reçu : les essais vérifient ce qui serait parti, sans rien envoyer. */
-let derniereSimulee: { octets: number; termes: string[] } | null = null;
+let derniereSimulee: { octets: number; termes: string[]; code: string } | null = null;
 export const derniereDicteeSimulee = () => derniereSimulee;
 
 const DELAI_MS = 60_000;
@@ -48,6 +58,15 @@ export async function dicteePossible(adulte: Enseignant): Promise<RefusDictee | 
   return (await secondesDuMois(adulte.id)) >= DICTEE.secondesParMois ? "plafond" : null;
 }
 
+/**
+ * La langue qu'on dicte (F16.5) : celle du livre dans un projet de l'adulte, la sienne ailleurs. L'anglais
+ * de l'adulte vaut les deux anglais du livre : le fournisseur n'en a qu'un.
+ */
+async function langueDictee(adulte: Enseignant, projet: string | null): Promise<LangueDuLivre> {
+  const { data } = projet ? await adulte.supabase.from("projets").select("langue").eq("id", projet).maybeSingle() : { data: null };
+  return data ? langueDuLivre(data.langue) : adulte.langue === "en" ? "en-GB" : adulte.langue;
+}
+
 /** Les noms du projet, lus avec la session de l'adulte : un projet qui n'est pas le sien n'en donne aucun. */
 async function termesDuProjet(adulte: Enseignant, projet: string | null): Promise<string[]> {
   if (!projet) return [];
@@ -61,11 +80,11 @@ async function termesDuProjet(adulte: Enseignant, projet: string | null): Promis
   ]);
 }
 
-async function appelerScribe(audio: Blob, termes: string[], signal: AbortSignal): Promise<{ texte: string; secondes: number }> {
+async function appelerScribe(audio: Blob, code: string, termes: string[], signal: AbortSignal): Promise<{ texte: string; secondes: number }> {
   const corps = new FormData();
   corps.append("model_id", MODELE);
   corps.append("file", audio, "dictee");
-  corps.append("language_code", "fr");
+  corps.append("language_code", code);
   corps.append("tag_audio_events", "false");
   for (const t of termes) corps.append("keyterms", t);
   const r = await fetch("https://api.elevenlabs.io/v1/speech-to-text", {
@@ -105,6 +124,10 @@ export async function transcrire(
   const refus = await dicteePossible(adulte);
   if (refus) return { ok: false, refus };
   if (demande.audio.size === 0) return { ok: false, refus: "rien" };
+  const langue = await langueDictee(adulte, demande.projet);
+  // Une langue que le fournisseur ne reconnaît pas n'a pas de micro : rien ne part (breton, basque, corse)
+  const code = CODES_DE_DICTEE[langue];
+  if (!code) return { ok: false, refus: "echec" };
   const termes = await termesDuProjet(adulte, demande.projet);
 
   const arret = new AbortController();
@@ -113,12 +136,12 @@ export async function transcrire(
   let entendu: { texte: string; secondes: number };
   try {
     if (simulee) {
-      derniereSimulee = { octets: demande.audio.size, termes };
+      derniereSimulee = { octets: demande.audio.size, termes, code };
       if (simulee === "delai") await attendre(10 * 60_000, arret.signal);
       if (simulee === "echec") return { ok: false, refus: "echec" };
-      entendu = { texte: TEXTE_SIMULE, secondes: 4 };
+      entendu = { texte: texteSimule(langue), secondes: 4 };
     } else {
-      entendu = await appelerScribe(demande.audio, termes, arret.signal);
+      entendu = await appelerScribe(demande.audio, code, termes, arret.signal);
     }
   } catch (e) {
     if (!arret.signal.aborted) console.error(`Dictée : ${e instanceof Error ? e.message : e}`);

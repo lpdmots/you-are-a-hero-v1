@@ -1,9 +1,14 @@
 /**
  * Les images de l'histoire (F10.2) : le style du projet, les personnages et les objets qui
  * reviennent, et les prompts que l'application assemble elle-même pour leurs images de
- * référence. Les prompts sont en français, lisibles et faciles à retoucher ; la fiche visuelle
- * s'y reprend mot pour mot, pour qu'un personnage reste le même d'une image à l'autre.
+ * référence. Les prompts sont dans la langue de l'adulte (F16.5 ; les autres langues dans
+ * `langues/prompts-images.ts`), lisibles et faciles à retoucher ; la fiche visuelle s'y reprend mot
+ * pour mot, pour qu'un personnage reste le même d'une image à l'autre.
  */
+
+import type { Langue } from "@/langues/langues";
+import type { LangueDuLivre } from "@/langues/livre/langues";
+import { couvertureEn, referenceEn, reperageEn, sceneEn } from "@/langues/prompts-images";
 
 /**
  * Les styles proposés, décrits par leur technique, jamais par le nom d'un artiste ni d'un
@@ -89,7 +94,8 @@ export const REGLES_DE_L_IMAGE = "Aucun texte, aucune lettre, aucun chiffre, auc
  * servir ensuite de référence à chaque image où il paraît. La fiche se reprend mot pour mot ;
  * sans fiche, la description de l'adulte.
  */
-export function promptDuPortrait(p: { nom: string; description: string; fiche: string }, style: StyleDuProjet): string {
+export function promptDuPortrait(p: { nom: string; description: string; fiche: string }, style: StyleDuProjet, langue: Langue = "fr"): string {
+  if (langue !== "fr") return referenceEn(langue, "portrait", p, style);
   const apparence = p.fiche.trim() || p.description.trim();
   return [
     `Portrait de référence d'un personnage de livre illustré : ${p.nom.trim()}.`,
@@ -101,7 +107,8 @@ export function promptDuPortrait(p: { nom: string; description: string; fiche: s
 }
 
 /** L'image de référence d'un objet de l'histoire (F10.2), seul et centré sur un fond uni. */
-export function promptDeLObjet(o: { nom: string; description: string; fiche: string }, style: StyleDuProjet): string {
+export function promptDeLObjet(o: { nom: string; description: string; fiche: string }, style: StyleDuProjet, langue: Langue = "fr"): string {
+  if (langue !== "fr") return referenceEn(langue, "objet", o, style);
   const apparence = o.fiche.trim() || o.description.trim();
   return [
     `Image de référence d'un objet de livre illustré : ${o.nom.trim()}.`,
@@ -173,13 +180,34 @@ const enMinuscules = (t: string): string => t.normalize("NFC").toLocaleLowerCase
 const echapper = (t: string): string => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
+ * L'article d'un nom dans chaque langue du livre (F16.5) : il ne compte pas, « Die Laterne » est nommée
+ * par « seine Laterne ». Le polonais n'en a pas ; le basque et le breton gardent le nom entier.
+ */
+const ARTICLES: Record<LangueDuLivre, RegExp | null> = {
+  fr: /^(?:(?:le|la|les|un|une|des|du|ton|ta|tes|son|sa|ses)\s+|l')/u,
+  "en-GB": /^(?:the|a|an|your|his|her|its|their)\s+/u,
+  "en-US": /^(?:the|a|an|your|his|her|its|their)\s+/u,
+  de: /^(?:der|die|das|den|dem|des|ein|eine|einen|einem|einer|eines|deine?|seine?|ihre?)\s+/u,
+  es: /^(?:el|la|los|las|un|una|unos|unas|tu|tus|su|sus)\s+/u,
+  it: /^(?:(?:il|lo|la|i|gli|le|un|uno|una|il tuo|la tua|il suo|la sua)\s+|l'|un')/u,
+  pt: /^(?:o|a|os|as|um|uma|uns|umas)\s+/u,
+  nl: /^(?:de|het|een|je|zijn|haar)\s+/u,
+  pl: null,
+  ca: /^(?:(?:el|la|els|les|en|na|un|una|uns|unes)\s+|l'|n')/u,
+  br: /^(?:ar|an|al|ur|un|ul)\s+/u,
+  oc: /^(?:(?:lo|la|los|las|un|una)\s+|l')/u,
+  eu: null,
+  co: /^(?:(?:u|a|i|e|un|una)\s+|l')/u,
+};
+
+/**
  * Un nom paraît-il dans le texte, mot entier, sans tenir compte des majuscules ? « Lou » n'est pas
  * dans « loup ». L'article du nom ne compte pas : « la lanterne de cuivre » est nommée par « sa
  * lanterne de cuivre », « la chouette » par « une chouette ».
  */
-export function nommeDans(texte: string, nom: string): boolean {
+export function nommeDans(texte: string, nom: string, langue: LangueDuLivre = "fr"): boolean {
   const n = enMinuscules(nom.trim());
-  const sansArticle = n.replace(/^(?:(?:le|la|les|un|une|des|du|ton|ta|tes|son|sa|ses)\s+|l')/u, "");
+  const sansArticle = ARTICLES[langue] ? n.replace(ARTICLES[langue], "") : n;
   const lu = enMinuscules(texte);
   return [n, sansArticle]
     .filter((x) => x.length >= 3 || x === n)
@@ -200,12 +228,12 @@ export const candidatsDeLImage = (candidats: readonly Candidat[], herosAbsent: b
  * plusieurs héros, aucun d'office : celui que le texte nomme a le sien, les autres s'ajoutent par
  * « + ». Rend les identités, dans l'ordre des candidats.
  */
-export function badgesDOffice(texte: string, idee: string, candidats: readonly Candidat[], herosAbsent: boolean): string[] {
+export function badgesDOffice(texte: string, idee: string, candidats: readonly Candidat[], herosAbsent: boolean, langue: LangueDuLivre = "fr"): string[] {
   const possibles = candidatsDeLImage(candidats, herosAbsent);
   const lu = `${texte}\n${idee}`;
   const heros = possibles.filter((c) => c.sorte === "personnage" && c.heros);
   return possibles
-    .filter((c) => [c.nom, ...c.autresNoms].some((n) => nommeDans(lu, n)) || (heros.length === 1 && heros[0].id === c.id))
+    .filter((c) => [c.nom, ...c.autresNoms].some((n) => nommeDans(lu, n, langue)) || (heros.length === 1 && heros[0].id === c.id))
     .map((c) => c.id);
 }
 
@@ -227,7 +255,9 @@ export const HEROS_ABSENT_EN_MOTS =
 export function promptDeLaScene(
   d: { description: string; cadrage: Cadrage; retenus: readonly Retenu[]; herosAbsent: boolean; detouree?: boolean },
   style: StyleDuProjet,
+  langue: Langue = "fr",
 ): string {
+  if (langue !== "fr") return sceneEn(langue, d, style);
   let n = 0;
   const lignes = d.retenus.map((r) => ligneDuRetenu(r, r.reference ? ++n : null));
   const description = d.description.replace(/\s+/g, " ").trim();
@@ -281,7 +311,9 @@ const coupe = (t: string, max: number): string => {
 export function promptDuReperage(
   r: { sorte: Repere; titre: string; resume: string; univers?: string },
   style: StyleDuProjet,
+  langue: Langue = "fr",
 ): string {
+  if (langue !== "fr") return reperageEn(langue, r, style);
   const quoi = r.sorte === "projet" ? "d'une histoire" : r.sorte === "partie" ? "d'une partie d'un livre" : "d'un chapitre d'un livre";
   const nom = r.sorte === "projet" ? "Histoire" : r.sorte === "partie" ? "Partie" : "Chapitre";
   return [
@@ -323,7 +355,9 @@ export function cleDeLaRaisonDuReperage(element: { resume: string } | { chapitre
 export function promptDeCouverture(
   c: { titre: string; description: string; textes: readonly string[]; retenus?: readonly Retenu[]; herosAbsent: boolean; format: string },
   style: StyleDuProjet,
+  langue: Langue = "fr",
 ): string {
+  if (langue !== "fr") return couvertureEn(langue, c, style);
   let n = 0;
   const lignes = (c.retenus ?? []).map((r) => ligneDuRetenu(r, r.reference ? ++n : null));
   const textes = c.textes.map((t) => t.replace(/\s+/g, " ").trim()).filter(Boolean);

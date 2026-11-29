@@ -11,6 +11,7 @@
  *   npm run ia:essai -- --a-blanc       dit seulement ce qui serait lancé
  *   npm run ia:essai -- --jeu classe    le jugement final (lot 9) : la classe fictive de classe.ts,
  *                                       chez le seul modèle retenu pour chaque aide, dans essais-ia/classe.json
+ *   npm run ia:essai -- --jeu langues   les langues du livre (F16, lot 5), de même, dans essais-ia/langues.json
  *
  * Les clés sont lues dans .env.local par ce seul processus, jamais affichées. Le coût affiché
  * est celui que le fournisseur annonce en jetons, au prix du tableau des modèles.
@@ -21,10 +22,11 @@ import { resolve } from "node:path";
 import { randomInt } from "node:crypto";
 import { AIDES } from "@/serveur/ia/aides";
 import { essayerUneAide } from "@/serveur/ia/demander";
-import { MODELES, MODELE_DES_AIDES, type IdModele } from "@/serveur/ia/modeles";
+import { MODELES, modeleDe, type IdModele } from "@/serveur/ia/modeles";
 import { DOLLARS_PAR_EURO } from "@/domaine/aides-ia";
 import { JEU_D_ESSAI, type Cas } from "./jeu";
 import { JEU_DE_LA_CLASSE } from "./classe";
+import { JEU_DES_LANGUES } from "./langues";
 import { CANDIDATS, FICHIER_RESULTATS, type Resultat, type Resultats } from "./commun";
 
 config({ path: resolve(__dirname, "../../.env.local"), quiet: true });
@@ -40,11 +42,14 @@ const modelesChoisis = option("--modeles")?.split(",");
 const refaire = args.includes("--refaire");
 const aBlanc = args.includes("--a-blanc");
 const plafond = Number(option("--plafond") ?? 10);
-const jeuDeLaClasse = option("--jeu") === "classe";
-const jeu = jeuDeLaClasse ? JEU_DE_LA_CLASSE : JEU_D_ESSAI;
-const candidats = (cas: Cas): IdModele[] => (jeuDeLaClasse ? [MODELE_DES_AIDES[cas.aide]] : CANDIDATS(cas.aide));
+const nomDuJeu = option("--jeu");
+const jeuDeLaClasse = nomDuJeu === "classe";
+const jeuDesLangues = nomDuJeu === "langues";
+const jeu = jeuDeLaClasse ? JEU_DE_LA_CLASSE : jeuDesLangues ? JEU_DES_LANGUES : JEU_D_ESSAI;
+// Les langues s'essaient au modèle retenu, ou à celui qu'on nomme (« un modèle plus grand écrit-il mieux le breton ? »)
+const candidats = (cas: Cas): IdModele[] => (jeuDesLangues && modelesChoisis ? (modelesChoisis as IdModele[]) : jeuDeLaClasse || jeuDesLangues ? [modeleDe(cas.aide, cas.entree.histoire?.langue)] : CANDIDATS(cas.aide));
 
-const chemin = resolve(__dirname, "../..", jeuDeLaClasse ? "essais-ia/classe.json" : FICHIER_RESULTATS);
+const chemin = resolve(__dirname, "../..", jeuDeLaClasse ? "essais-ia/classe.json" : jeuDesLangues ? "essais-ia/langues.json" : FICHIER_RESULTATS);
 mkdirSync(resolve(chemin, ".."), { recursive: true });
 const fichier: Resultats = existsSync(chemin) ? JSON.parse(readFileSync(chemin, "utf8")) : { resultats: [], ordres: {} };
 const garder = () => writeFileSync(chemin, JSON.stringify(fichier, null, 2));

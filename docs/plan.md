@@ -6238,8 +6238,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lots 1 à 4 autorisés le même jour, chacun pour lui seul, et construits en local (plus bas) ; les
-  autres attendent son instruction.**
+  lots 1 à 4 autorisés le même jour et lot 5 le 29 novembre, chacun pour lui seul, et construits en
+  local (plus bas) ; les autres attendent son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
   chez un fournisseur (Stripe Managed Payments, Paddle, SES, Search Console,
@@ -6566,6 +6566,78 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    (F16-AC21). Migration `mots_cles_des_images` (trois colonnes). Budget : 10 €
    pour le lot, le prévenir avant la moitié. *Dépend de 4. Preuve :* son
    analyse courte, langue par langue.
+   **Construit en local le 29 novembre 2026** (autorisé le même jour pour ce lot
+   seul, « lance le lot 5 »), un commit, rien poussé ni appliqué à la vraie
+   base :
+   - *Prompts :* le français identique au caractère près (1 937 empreintes prises
+     avant le lot, `tests/unitaires/empreintes/`). Les treize autres langues du
+     livre partagent une rédaction en anglais (`app/src/serveur/ia/aides/autres-langues/`),
+     que complète la fiche de chaque langue (`app/src/serveur/ia/langues.ts`) :
+     typographie, tutoiement, variante, exemples, et pour les complètes les
+     règles de correction degré par degré. Aucun ne parle de la France (F16-AC22).
+   - *Langue des réponses :* celle du livre (F16-AC18), questions du bloc et de la
+     Préparation comprises, le guidage d'une étape partant dans la même langue
+     (en anglais au second rang) ; celle de l'adulte pour la description d'une
+     image et la fiche visuelle, qui font le prompt montré et copiable ; les
+     prompts d'image assemblés dans les cinq langues
+     (`app/src/langues/prompts-images.ts`). Le rapport de relecture d'un livre
+     proposé reste en français, pour le porteur.
+   - *Validations :* phrase de choix recopiée dans le récit, étiquette « Teil 3: »,
+     mots du lecteur, majuscule d'un élément de liste, article d'un nom dans le
+     texte (« der Laterne »), chacun dans la langue du livre ; « Décris : » ne se
+     coupe qu'en français. Réponses simulées dans les cinq langues de l'outil,
+     l'anglais au second rang.
+   - *Dictée :* dans un projet, la langue du livre ; ailleurs, celle de l'adulte ;
+     mots courants de dix langues. ElevenLabs reconnaît toutes les langues du livre
+     sauf le breton, le basque et le corse (sa documentation, 29 novembre 2026),
+     où le micro ne se montre pas ; l'occitan y a 10 à 20 % d'erreurs.
+   - *Migration `mots_cles_des_images`* (base locale seulement) :
+     `bibliotheque.mots_de`, `mots_es`, `mots_it`, vides au départ, vingt mots au
+     plus. L'IA donne les mots d'une image acceptée dans les cinq langues ;
+     `npm run bibliotheque:mots` (à blanc, puis `--oui`) complète les images
+     acceptées avant, sans toucher aux mots déjà là, environ 0,2 centime par
+     image. La migration s'applique avant le code.
+   - *Essai réel :* 155 cas (`npm run ia:essai -- --jeu langues`), textes d'élèves
+     fictifs, jugés par Claude ; **dépense d'environ 1,70 dollar (1,50 €), prompts
+     rejoués compris.** Par langue :
+     - *Anglais (UK et US), allemand, espagnol, italien :* toutes les aides
+       justes et naturelles. « colour », « color », « computadora », le voseo,
+       « Jänner », « cocomero » gardés. Repris d'après l'essai : virgules ajoutées
+       au degré 1 en allemand, guillemets changés de sorte. Reste : au degré 1,
+       l'espagnol ajoute parfois le « ¿ » qui manque, et l'italien refait une
+       tournure en plus.
+     - *Portugais, néerlandais, polonais, catalan :* justes ; la variante est
+       gardée (« ônibus », « este xic »). Au degré 1, le néerlandais laisse parfois
+       un verbe fautif (« loopte »).
+     - *Basque :* juste.
+     - *Breton, occitan, corse :* mauvais avec Sonnet en breton (mots inventés,
+       mots justes changés), inégal en occitan et en corse ; avec Opus, un texte
+       juste qu'un adulte peut reprendre, la correction ne change plus de mot
+       juste. Ces trois langues et le basque passent donc à Opus
+       (`LANGUES_AU_GRAND_MODELE`), au prix d'environ le double.
+     - *Masquées : aucune.* Le mécanisme de F16-AC21 est construit et testé
+       (`LANGUES_SANS_AIDES`) : une langue qui décevrait à l'usage s'y ajoute en
+       une ligne.
+   - *Preuve :* `npm run verifier` (697 tests) et `npm run test:base` (514) verts ;
+     `ia-langues.test.ts` (unitaire et base) et `prompts-francais.test.ts`, un test
+     par critère ; écrans vus en local dans quatre langues du livre
+     (`npx playwright test --config playwright.local.config.ts langues-ia`, aucun ✦
+     cliqué). Parcours Playwright non lancés, selon sa règle.
+   - **Précisions à lui faire confirmer :**
+     1. *Une rédaction anglaise commune* hors du français, plutôt que dix-neuf
+        prompts dans cinq langues : une retouche d'un prompt se fait en deux
+        textes, non en cinq.
+     2. *Opus pour le breton, l'occitan, le basque et le corse,* plutôt que des
+        aides masquées ; une demande y coûte environ le double d'étoiles.
+     3. *La fiche visuelle dans la langue de l'adulte,* comme la description de
+        l'image, parce qu'elle est reprise mot pour mot dans le prompt qu'il lit.
+     4. *Les questions de l'IA dans la langue du livre,* même quand l'adulte lit
+        une autre langue.
+     5. *Pas de micro* dans un livre breton, basque ou corse.
+   - *Vu, non repris :* en breton, en basque et en polonais, un nom décliné n'est pas reconnu
+     dans le texte pour le badge d'une image (il s'ajoute par « + ») ; le lanceur
+     des essais de l'IA ne démarrait plus hors de Next depuis le lot 2
+     (`next-intl`), corrigé par `use-intl/core`, dépendance désormais déclarée.
 6. **Courriels et comptes.** Les quatre gabarits de Supabase avec leurs
    conditions sur la langue du compte, les sept courriels du site, le domaine
    d'envoi de `onceuponaclassroom.com` chez SES (DKIM, DMARC), les adresses de

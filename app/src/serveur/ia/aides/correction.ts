@@ -1,7 +1,9 @@
 import { NOMS_DES_DEGRES, type Degre } from "@/domaine/aides-ia";
 import { compterMots } from "@/domaine/correction";
 import { assembler, bloc, chaine, champs, liste, objet, type DefinitionAide } from "../aide";
-import { REGLES_COMMUNES, blocPersonnages, eleve, type CarteDePersonnage, type Histoire } from "./contexte";
+import { simulationEn } from "../simulations";
+import { correction as ailleurs } from "./autres-langues/scene";
+import { REGLES_COMMUNES, blocPersonnages, eleve, langueDe, selonLaLangue, type CarteDePersonnage, type Histoire } from "./contexte";
 
 /**
  * Correction d'une scène (F13.1), du degré 1 (orthographe) au degré 5 (d'après la consigne).
@@ -72,7 +74,7 @@ export const correction: DefinitionAide<EntreeCorrection, Correction> = {
   aide: "correction",
   // Jusqu'à 1 500 mots demandés aux degrés 4 et 5, en JSON : de quoi les rendre sans les couper
   sortieMax: 8000,
-  systeme: (e) => assembler(
+  systeme: selonLaLangue((e) => assembler(
     REGLES_COMMUNES,
     `Tu corriges le texte d'une scène, ${e.histoire.mode === "classe" ? `écrit par un ${eleve(e.histoire)}` : "écrit par un adulte"}, au degré demandé.`,
     CONSIGNES_DES_DEGRES[e.degre],
@@ -85,14 +87,14 @@ export const correction: DefinitionAide<EntreeCorrection, Correction> = {
 - Quand les personnages sont décrits, garde leur genre (« il » ou « elle ») et ce qu'en disent leurs cartes.
 - Garde les mots inventés exprès (formules magiques, noms de créatures) quand ils sont manifestement voulus.
 - Ne commente rien : rends seulement le texte corrigé.`,
-  ),
-  message: (e) => assembler(
+  ), ailleurs.systeme),
+  message: selonLaLangue((e) => assembler(
     bloc("noms_propres", e.nomsPropres),
     blocPersonnages(e.cartes),
     e.degre === 5 || e.degre === 4 ? bloc("consigne", e.consigne) : "",
     bloc("paragraphes", e.paragraphes.map((p, i) => `[${i + 1}] ${p}`).join("\n")),
     `Corrige ces ${e.paragraphes.length} paragraphe${e.paragraphes.length > 1 ? "s" : ""} au degré ${e.degre} (${NOMS_DES_DEGRES[e.degre]})${e.degre >= 4 && e.cible ? `, en visant environ ${e.cible} mots en tout` : ""}, sans leur numéro entre crochets.`,
-  ),
+  ), ailleurs.message),
   schema: { nom: "correction", schema: objet({ paragraphes: liste(chaine) }) },
   lire: (json, e) => {
     const o = champs(json);
@@ -105,17 +107,17 @@ export const correction: DefinitionAide<EntreeCorrection, Correction> = {
   // majuscules de début de phrase, puis, à partir du degré 2, le point final
   simuler: (e) => ({
     paragraphes: e.paragraphes.map((p) => {
-      let t = Object.entries(FAUTES_SIMULEES).reduce((x, [faute, juste]) => x.replace(new RegExp(`(?<!\\p{L})${faute}(?!\\p{L})`, "gu"), juste), p);
+      let t = Object.entries(simulationEn(langueDe(e.histoire))?.fautes ?? FAUTES_SIMULEES).reduce((x, [faute, juste]) => x.replace(new RegExp(`(?<!\\p{L})${faute}(?!\\p{L})`, "gu"), juste), p);
       // Dès le degré 1 : pas d'espace avant la virgule ni le point, une après ; la majuscule en tête de phrase
-      t = t.replace(/ +([,.])/g, "$1").replace(/([,.])(?=\p{L})/gu, "$1 ").replace(/(^|[.!?] )(\p{Ll})/gu, (_, avant: string, l: string) => avant + l.toLocaleUpperCase("fr"));
+      t = t.replace(/ +([,.])/g, "$1").replace(/([,.])(?=\p{L})/gu, "$1 ").replace(/(^|[.!?] )(\p{Ll})/gu, (_, avant: string, l: string) => avant + l.toLocaleUpperCase(langueDe(e.histoire)));
       if (e.degre === 1) return t;
       const t2 = t.trim();
-      return /[.!?…»]$/.test(t2) ? t2 : `${t2}.`;
+      return /[.!?…»”’"]$/.test(t2) ? t2 : `${t2}.`;
     }).map((p, i, tous) => {
       // Une longueur demandée : le dernier paragraphe s'allonge d'une phrase répétée, jusqu'à la cible
       if (!e.cible || e.degre < 4 || i < tous.length - 1) return p;
       let suite = p;
-      while (compterMots([...tous.slice(0, -1), suite].join(" ")) < e.cible) suite += " La brume glissait doucement sur l'eau.";
+      while (compterMots([...tous.slice(0, -1), suite].join(" ")) < e.cible) suite += ` ${simulationEn(langueDe(e.histoire))?.phrase ?? "La brume glissait doucement sur l'eau."}`;
       return suite;
     }),
   }),

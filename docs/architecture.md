@@ -2305,6 +2305,25 @@ Lot 1 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
 - **Domaine des langues en local :** `onceuponaclassroom.localhost:4840`, que
   le navigateur et `curl` mènent à la machine.
 
+## Aides de l'IA dans chaque langue (29 novembre 2026)
+
+Lot 5 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
+[F16.5](specifications.md#f165--les-aides-de-lia-dans-chaque-langue).
+
+- **Deux rédactions, pas quatorze.** Le français garde ses prompts dans chaque
+  aide ; `selonLaLangue` envoie toute autre langue à la rédaction anglaise
+  d'`aides/autres-langues/`. Ce qui distingue une langue (typographie, adresse,
+  variante, exemples, règles de correction) est une fiche de données
+  (`serveur/ia/langues.ts`). Les clés des schémas restent françaises.
+- **Empreintes du français :** `tests/unitaires/empreintes/prompts-francais.json`.
+- **Masquage :** `LANGUES_SANS_AIDES` (écrans par `useAidesIa`, serveur par
+  `demanderUneAide` et les demandes d'images). Le layout de `projet/[id]` pose
+  `LangueDuProjet`, que lisent aussi la dictée et les badges d'image.
+- **Modèle par langue :** `modeleDe(aide, langue)`.
+- **`use-intl/core`** dans `langues/serveur.ts`, à la place de `next-intl` : sous
+  la condition `react-server`, hors de Next, ce dernier charge du code de client
+  et les scripts (`ia:essai`) ne démarraient plus.
+
 ## Langue du livre (28 novembre 2026)
 
 Lot 4 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
