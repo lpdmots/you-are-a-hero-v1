@@ -19,7 +19,7 @@ import {
 import { lireOffre } from "@/domaine/offre";
 import { estPageMesuree, PAGES_PUBLIQUES } from "@/domaine/pages-publiques";
 import { llmsTxt } from "@/domaine/presentation";
-import { QUESTIONS } from "@/domaine/textes-publics";
+import { aide } from "@/langues/pages/fr/aide";
 
 const SITE = "https://iletaituneclasse.com";
 const livreGratuit = lireOffre({ paiement_ouvert: true, livre_payant: false, prix_du_pass: 2000, prix_de_la_recharge: 500 });
@@ -75,14 +75,14 @@ describe("la page de l'auteur seul", () => {
   it("F14-AC76 — jamais mise en avant : un lien au pied, dans « Commencer », et un sous la question de l'« Aide », rien d'autre", () => {
     const pied = source("app/[langue]/(public)/layout.tsx");
     const tete = pied.slice(pied.indexOf("<header"), pied.indexOf("</header>"));
-    const commencer = pied.slice(pied.indexOf(">Commencer<"), pied.indexOf(">Lire<"));
+    const commencer = pied.slice(pied.indexOf("{c.commencer}"), pied.indexOf("{c.lire}"));
     expect(LIEN_DE_L_AUTEUR_SEUL).toBe("Écrire seul un livre-jeu");
-    expect(commencer).toContain("{LIEN_DE_L_AUTEUR_SEUL}");
+    expect(commencer).toContain("{auteurSeul.lien}");
     expect(tete).not.toContain("AUTEUR_SEUL");
-    expect(pied.match(/ADRESSE_DE_L_AUTEUR_SEUL\}/g)).toHaveLength(1);
+    expect(pied.match(/vers\(ADRESSE_DE_L_AUTEUR_SEUL\)/g)).toHaveLength(1);
     // Ni l'accueil ni sa vidéo n'y mènent
     expect(source("app/[langue]/(public)/Accueil.tsx")).not.toMatch(/AUTEUR_SEUL|creer-un-livre-dont-vous-etes-le-heros/);
     // L'« Aide » y mène depuis la seule question qui la pose
-    expect(QUESTIONS.filter((q) => q.seul).map((q) => q.question)).toEqual(["Peut-on écrire seul, sans classe ?"]);
+    expect(aide.questions.filter((q) => q.seul).map((q) => q.question)).toEqual(["Peut-on écrire seul, sans classe ?"]);
   });
 });

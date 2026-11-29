@@ -23,6 +23,7 @@ import { eleves } from "./fr/eleves";
 import { eleveScene } from "./fr/eleveScene";
 import { affiche } from "./fr/affiche";
 import { courriels } from "./fr/courriels";
+import { bibliotheque } from "./fr/bibliotheque";
 /**
  * Les textes de l'outil en français, langue source (F16.3). Chaque texte s'écrit ici d'abord, puis dans
  * `en.ts`, `de.ts`, `es.ts` et `it.ts`, qui ont le même type : un texte sans ses quatre traductions ne
@@ -152,6 +153,7 @@ export const fr = {
   eleveScene,
   affiche,
   courriels,
+  bibliotheque,
 };
 
 /** Le type commun aux cinq langues : les mêmes clés, des textes. */

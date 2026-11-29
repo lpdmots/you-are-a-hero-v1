@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
+import { cheminDansLaLangue } from "@/langues/adresses";
 import { Icone } from "./Icone";
 import { Logo } from "./Logo";
 import styles from "./EntreeIllustree.module.css";
@@ -54,14 +55,19 @@ export function EntreeIllustree({
   const image = ILLUSTRATIONS[illustration];
   const t = useTranslations("commun");
   const tc = useTranslations("composants.entree");
+  // Les entrées sont des pages publiques : leur langue est celle de l'adresse, et leurs liens la gardent (F16, lot 8) ;
+  // ailleurs (introuvable, incident, paiement), la langue est celle du compte, qui ne dit pas l'adresse
+  const langue = useLocale();
+  const entree = Boolean(choix?.length);
+  const vers = (interne: string) => (entree ? cheminDansLaLangue(langue, interne) : interne);
   return (
     <div className={styles.table}>
       <header className={styles.tete}>
         <span className={styles.marque}>
-          <Logo href="/" />
+          <Logo href={vers("/")} />
         </span>
         {retourAccueil ? (
-          <Link href="/" className={styles.retour}>
+          <Link href={vers("/")} className={styles.retour}>
             <Icone nom="fleche-g" />
             {t("retourAccueil")}
           </Link>
@@ -83,7 +89,7 @@ export function EntreeIllustree({
               <ul className={styles.choix}>
                 {choix.map((c) => (
                   <li key={c.href}>
-                    <Link href={c.href}>
+                    <Link href={vers(c.href)}>
                       {/* « rendez‑vous » ne se coupe pas en fin de ligne : trait d'union insécable */}
                       <span className={styles.phrase}>{c.phrase.replace("rendez-vous", "rendez‑vous")}</span>{" "}
                       <span className={styles.renvoi}>{c.vers}</span>

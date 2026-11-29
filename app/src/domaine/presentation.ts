@@ -1,110 +1,110 @@
-import { ADRESSE_DE_L_AUTEUR_SEUL, TITRE_DE_L_AUTEUR_SEUL } from "./auteur-seul";
+import { accueil } from "@/langues/pages/fr/accueil";
+import { presentation as francais } from "@/langues/pages/fr/presentation";
+import { PAGES } from "@/langues/pages";
+import { adresseDansLaLangue, type Sites } from "@/langues/adresses";
+import { BALISES, LANGUES, NOMS_DES_LANGUES, NOM_DU_SITE, type Langue } from "@/langues/langues";
+import { ADRESSE_DE_L_AUTEUR_SEUL } from "./auteur-seul";
 import { enEuros, type Offre } from "./offre";
-import { ADRESSE_DU_GUIDE } from "./pages-publiques";
-import { ADRESSE_DES_RESSOURCES, DOCUMENTS_A_IMPRIMER } from "./ressources";
-import { EDITEUR, MODELES } from "./textes-publics";
-import { afficheDe, dureeIso, HORS_SERIE_POSEES, numeroDe, TUTOS_POSES, TUTOS_POSES_LE, videoDe } from "./tutos";
+import { ADRESSE_DU_GUIDE, contactPublic } from "./pages-publiques";
+import { ADRESSE_DES_PROFESSEURS } from "./professeurs";
+import { ADRESSE_DES_RESSOURCES, DOCUMENTS_A_IMPRIMER, TITRE_DES_RESSOURCES } from "./ressources";
+import { EDITEUR } from "./textes-publics";
+import { afficheDe, dureeIso, numeroDe, TUTOS_POSES_LE, videoDe, videosPosees } from "./tutos";
 
 /**
- * Ce que les moteurs et les IA lisent du site (F14-AC48) : `llms.txt` et les données structurées. Tout
- * y reprend ce que les pages publiques disent déjà ; les prix sont ceux des réglages, au moment où la
- * page se compose.
+ * Ce que les moteurs et les IA lisent du site (F14-AC48 ; F16.8) : `llms.txt` et les données structurées. Tout
+ * y reprend ce que les pages publiques disent déjà, dans leur langue (`langues/pages/`) ; les prix sont ceux des
+ * réglages, au moment où la page se compose. Sans langue dite : le français.
  */
 
-export const NOM = "Il était une classe";
-/**
- * Le premier écran de l'accueil et le pied des pages publiques, pour les deux sortes de récit (F14-AC72,
- * « Pages publiques pour les deux sortes de récit », 23 novembre 2026) : « livre » porte les titres, mot-clé
- * « écrire un livre avec sa classe » ; le livre dont vous êtes le héros est nommé d'abord, l'histoire
- * classique ensuite.
- */
-export const PROMESSE = "Votre classe écrit son livre.";
-export const DEUX_RECITS = "Un livre dont vous êtes le héros ou une histoire classique.";
-// Sans le nom du site, que les moteurs affichent à part : 73 signes, « livre dont vous êtes le héros » avant la coupe
-export const TITRE_DE_L_ACCUEIL = "Écrire un livre avec sa classe : livre dont vous êtes le héros ou histoire";
-export const DESCRIPTION_DE_L_ACCUEIL =
-  "Créez gratuitement un livre avec votre classe : livre dont vous êtes le héros ou histoire classique. Écriture des élèves, PDF, lecture en ligne. IA facultative.";
+export const NOM = NOM_DU_SITE.fr;
+export const PROMESSE = accueil.promesse;
+export const DEUX_RECITS = accueil.deuxRecits;
+export const TITRE_DE_L_ACCUEIL = accueil.titre;
+export const DESCRIPTION_DE_L_ACCUEIL = accueil.description;
 /** Le troisième temps du passage 12 (F14-AC73) : ce qui vaut toujours, le PDF, puis ce qui est propre au livre-jeu */
-export const LE_LIVRE_PREND_FORME = "L’application compose le PDF. Pour un livre-jeu, elle vérifie aussi les chemins et numérote les passages. Vous relisez et ajustez.";
+export const LE_LIVRE_PREND_FORME = accueil.temps.livre.texte;
+export const DESCRIPTION = francais.description;
+export const DEFINITION = francais.definition;
+export const HISTOIRE_CLASSIQUE = francais.histoireClassique;
 
-export const DESCRIPTION =
-  "Application web gratuite pour écrire un livre avec sa classe d’école élémentaire : un livre dont vous êtes le héros (un livre-jeu, une histoire interactive à choix) ou une histoire classique, qui se lit du début à la fin. Chaque élève écrit ses scènes, l’application guide l’enseignant à chaque étape, et le livre s’imprime en PDF et se lit en ligne.";
+const prixEn = (langue: Langue) => (centimes: number) => enEuros(centimes, langue).replace("\u00a0", " ");
 
-/** La définition du genre, en une phrase qu'un moteur ou une IA peut citer telle quelle. */
-export const DEFINITION =
-  "Un livre dont vous êtes le héros, ou livre-jeu, est un récit découpé en passages numérotés : à la fin de chacun, le lecteur choisit la suite et se rend au passage indiqué, si bien que chaque lecture est une aventure différente. On parle aussi d’histoire interactive ou de fiction interactive.";
-
-const prix = (centimes: number) => enEuros(centimes).replace(" ", " ");
-
-/** L'autre sorte de récit, dite pour un moteur ou une IA (F14-AC75) */
-export const HISTOIRE_CLASSIQUE =
-  "L’outil sert aussi à écrire une histoire classique, qui se lit du début à la fin, sans choix ni numéros de passage : un conte, un récit d’aventure, un roman. L’enseignant choisit la sorte de récit en créant le projet ; la préparation, l’écriture des élèves, la relecture, le PDF et la lecture en ligne sont les mêmes.";
+/** Les deux sites, quand un seul est dit (les tests du français) */
+const sitesDe = (site: string): Sites => ({ fr: site, langues: site });
 
 /** `llms.txt` (llmstxt.org) : ce qu'est l'outil, pour qui, ce qu'il coûte, et où lire la suite. */
-export function llmsTxt(offre: Offre, site: string): string {
-  const etoiles = offre.paiementOuvert
-    ? `- Les aides de l’IA, facultatives et pour l’enseignant seulement, ont un coût à chaque demande et se paient en étoiles : ${offre.etoilesOffertes} offertes à l’inscription, ${prix(offre.prixDeLaRecharge)} les ${offre.etoilesDeLaRecharge} de plus. Pas d’abonnement.`
-    : `- Les aides de l’IA, facultatives et pour l’enseignant seulement, se paient en étoiles, dont ${offre.etoilesOffertes} offertes à l’inscription.`;
-  const cout = offre.livrePayant
-    ? [
-        `- Gratuit pour un livre jusqu’à ${offre.scenesGratuites} scènes et ${offre.imagesGratuites} images, sans carte bancaire.`,
-        `- Pass du livre : ${prix(offre.prixDuPass)} par livre, payé une fois ; il lève ces limites pour ce livre et donne ${offre.etoilesDuPass} étoiles.`,
-        etoiles,
-      ]
-    : [`- Gratuit, sans limite de scènes ni d’images, sans carte bancaire : la préparation, l’écriture des élèves, le PDF et la lecture en ligne. Offert aux collègues tant que les frais d’hébergement restent supportables.`, etoiles];
+export function llmsTxt(offre: Offre, site: string | Sites, langue: Langue = "fr", autresLangues = false): string {
+  const sites = typeof site === "string" ? sitesDe(site) : site;
+  const adresse = (interne: string) => adresseDansLaLangue(langue, interne, sites);
+  const p = PAGES[langue];
+  const t = p.presentation;
+  const l = t.llms;
+  // « Titre : phrase » en français, « Titre: phrase » ailleurs
+  const deux = langue === "fr" ? " :" : ":";
+  const ligne = (nom: string, interne: string, phrase?: string) => `- [${nom}](${adresse(interne)})${phrase ? `${deux} ${phrase}` : ""}`;
+  const prix = prixEn(langue);
+  const etoiles = `- ${offre.paiementOuvert ? l.etoilesVendues(offre, prix) : l.etoiles(offre)}`;
+  const cout = offre.livrePayant ? [`- ${l.gratuitJusqua(offre)}`, `- ${l.pass(offre, prix)}`, etoiles] : [`- ${l.gratuit}`, etoiles];
+  const documents = langue === "fr" ? DOCUMENTS_A_IMPRIMER : [];
+  const base = langue === "fr" ? sites.fr : sites.langues;
   return [
-    `# ${NOM}`,
+    `# ${NOM_DU_SITE[langue]}`,
     "",
-    `> ${DESCRIPTION}`,
+    `> ${t.description}`,
     "",
-    "## Livre dont vous êtes le héros",
+    `## ${l.genre}`,
     "",
-    DEFINITION,
+    t.definition,
     "",
-    "## Histoire classique",
+    `## ${l.classique}`,
     "",
-    HISTOIRE_CLASSIQUE,
+    t.histoireClassique,
     "",
-    "## Pour qui",
+    `## ${l.pourQui}`,
     "",
-    "- Les enseignants d’école élémentaire et leur classe, en français : de jeunes auteurs dès 6 ans, en écriture accompagnée ou sous la dictée à l’adulte ; l’âge des lecteurs se règle pour chaque livre.",
-    "- Un adulte seul peut aussi écrire son propre livre, à choix ou classique, sans classe.",
+    ...l.publics.map((x) => `- ${x}`),
     "",
-    "## Comment se passe un projet",
+    `## ${l.projet}`,
     "",
-    "1. On prépare ensemble, projeté au tableau, étape par étape : le monde, les héros, l’enjeu, puis les chapitres et les scènes.",
-    "2. Chaque élève écrit ses scènes, sur son cahier d’après une fiche de rédaction nominative ou directement à l’écran ; l’enseignant suit les textes à écrire, relire ou reprendre, fait retravailler et valide.",
-    "3. Le livre prend forme : l’application compose le PDF à imprimer et, pour un livre-jeu, vérifie les chemins et numérote les passages ; l’enseignant relit et ajuste ; les élèves le lisent en ligne avec leur code, et il peut entrer dans la bibliothèque publique du site.",
+    ...l.etapes.map((x, i) => `${i + 1}. ${x}`),
     "",
-    "Deux sortes de récit, au choix pour chaque projet : un livre dont vous êtes le héros ou une histoire classique. Rien à installer ; quelques postes suffisent ; l’enseignant ouvre la classe, et chaque élève entre avec son prénom et son code, sans adresse électronique. Les élèves n’ont accès à aucune IA.",
+    l.deuxRecits,
     "",
-    "## Ce que cela coûte",
+    `## ${l.cout}`,
     "",
     ...cout,
     "",
-    "## Qui le fait",
+    `## ${l.quiLeFait}`,
     "",
-    `Conçu par Nicolas Coussot, professeur des écoles : d’abord une histoire classique avec sa classe, puis six ans de livres-jeux, avec des outils qu’il a fait évoluer jusqu’à celui-ci. Édité par ${EDITEUR.nom}. Contact : ${EDITEUR.contact}.`,
+    l.auteur(EDITEUR.nom, contactPublic(langue)),
     "",
-    "## Pages",
+    `## ${l.pages}`,
     "",
-    `- [Accueil](${site}/) : l’outil, les deux sortes de récit, un projet en trois temps, deux livres à feuilleter, les prix.`,
-    `- [La bibliothèque](${site}/bibliotheque) : des histoires dont vous êtes le héros et des récits écrits par des classes avec l’outil, à lire en ligne gratuitement, sans compte.`,
-    `- [Aide](${site}/aide) : un tuto vidéo d’environ une minute pour chaque étape du projet, une vidéo de deux minutes et demie sur les aides de l’IA, les questions fréquentes (âge des élèves, durée d’un projet, matériel, prix), les modèles à télécharger.`,
-    `- [Production d’écrit et projet d’écriture : le livre-jeu en classe](${site}${ADRESSE_DES_RESSOURCES}) : leçons, fiches de recherche, affiches et lettre aux familles à imprimer, gratuites, rangées par moment du projet, avec les liens aux programmes de français.`,
-    `- [Comment écrire un livre dont vous êtes le héros en classe](${site}${ADRESSE_DU_GUIDE}) : la méthode d’un professeur des écoles, en quinze questions, de la lecture de livres-jeux à l’impression ; avec ses chiffres réels (six ans de livres, deux livres de 213 et 323 scènes).`,
-    `- [${TITRE_DE_L_AUTEUR_SEUL}](${site}${ADRESSE_DE_L_AUTEUR_SEUL}) : pour un adulte qui écrit seul son livre-jeu, sans classe ; les chemins, l’écriture des scènes, le PDF à imprimer.`,
-    `- [Confidentialité](${site}/confidentialite) : les données gardées, l’IA, la mesure d’audience.`,
-    `- [Conditions d’utilisation](${site}/conditions)`,
-    `- [Mentions légales](${site}/mentions-legales)`,
-    ...MODELES.map((m) => `- [${m.nom}](${site}/modeles/${m.cle}) : ${m.pour}`),
+    ligne(l.accueil[0], "/", l.accueil[1]),
+    ligne(l.bibliotheque[0], "/bibliotheque", l.bibliotheque[1]),
+    ligne(l.aide[0], "/aide", l.aide[1]),
+    ...(documents.length ? [ligne(TITRE_DES_RESSOURCES.replace("\u00a0", " "), ADRESSE_DES_RESSOURCES, l.ressources)] : []),
+    ligne(p.guide.texte.titre, ADRESSE_DU_GUIDE, l.guide),
+    ligne(p.auteurSeul.titre, ADRESSE_DE_L_AUTEUR_SEUL, l.auteurSeul),
+    ligne(p.professeurs.titre, ADRESSE_DES_PROFESSEURS, l.professeurs),
+    ligne(l.confidentialite[0], "/confidentialite", l.confidentialite[1]),
+    ligne(l.conditions, "/conditions"),
+    ligne(l.mentions, "/mentions-legales"),
+    ...p.juridique.modeles.map((m) => ligne(m.nom, `/modeles/${m.cle}`, m.pour)),
     "",
-    "## Documents à imprimer",
-    "",
-    `Gratuits, en PDF, sous licence Creative Commons BY-NC 4.0 ; présentés sur la page [Ressources](${site}${ADRESSE_DES_RESSOURCES}).`,
-    "",
-    ...DOCUMENTS_A_IMPRIMER.flatMap((d) => d.versions.map((v) => `- [${d.versions.length > 1 ? `${d.titre} (${v.libelle})` : d.titre}](${site}${v.fichier}) : ${d.phrase}`)),
-    "",
+    // Les mêmes pages dans les autres langues, une fois les langues ouvertes (F16.2)
+    ...(autresLangues ? [`## ${l.autresLangues}`, "", ...LANGUES.filter((x) => x !== langue).map((x) => `- [${NOM_DU_SITE[x]} — ${NOMS_DES_LANGUES[x]}](${adresseDansLaLangue(x, "/", sites)})`), ""] : []),
+    ...(documents.length
+      ? [
+          `## ${l.documents}`,
+          "",
+          `${l.documentsTexte.avant}[${l.documentsTexte.lien}](${adresse(ADRESSE_DES_RESSOURCES)})${l.documentsTexte.apres}`,
+          "",
+          ...documents.flatMap((d) => d.versions.map((v) => `- [${d.versions.length > 1 ? `${d.titre} (${v.libelle})` : d.titre}](${base}${v.fichier})${deux} ${d.phrase}`)),
+          "",
+        ]
+      : []),
   ].join("\n");
 }
 
@@ -113,36 +113,47 @@ export type Video = { fichier: string; sousTitres: string | null; image: string;
 
 type Donnee = Record<string, unknown>;
 
+/** La racine d'une langue : l'adresse de son site, qui fait l'identité de l'organisation et du fondateur */
+const racineDe = (langue: Langue, sites: Sites) => (langue === "fr" ? sites.fr : sites.langues);
+const fondateur = (langue: Langue, site: string): Donnee => ({ "@type": "Person", "@id": `${site}/#nicolas`, name: "Nicolas Coussot", jobTitle: PAGES[langue].presentation.metierDuFondateur });
+
 /** L'accueil : l'organisation, le site, l'application et son offre, la visite en vidéo si elle est en ligne. */
-export function donneesDeLAccueil(offre: Offre, site: string, video: Video | null): Donnee {
+export function donneesDeLAccueil(offre: Offre, adresseDuSite: string | Sites, video: Video | null, langue: Langue = "fr"): Donnee {
+  const sites = typeof adresseDuSite === "string" ? sitesDe(adresseDuSite) : adresseDuSite;
+  const site = racineDe(langue, sites);
+  const accueilDeLaLangue = adresseDansLaLangue(langue, "/", sites);
+  const t = PAGES[langue].presentation;
+  const nom = NOM_DU_SITE[langue];
   const organisation = `${site}/#organisation`;
-  const offres: Donnee[] = [{ "@type": "Offer", name: "Gratuit", price: "0", priceCurrency: "EUR" }];
+  const offres: Donnee[] = [{ "@type": "Offer", name: t.offres.gratuit, price: "0", priceCurrency: "EUR" }];
   if (offre.livrePayant) {
-    offres.push({ "@type": "Offer", name: "Pass du livre", price: (offre.prixDuPass / 100).toFixed(2), priceCurrency: "EUR", description: `Par livre, payé une fois : sans limite de scènes ni d’images, et ${offre.etoilesDuPass} étoiles.` });
+    offres.push({ "@type": "Offer", name: t.offres.pass, price: (offre.prixDuPass / 100).toFixed(2), priceCurrency: "EUR", description: t.offres.passDescription(offre.etoilesDuPass) });
   }
   if (offre.paiementOuvert) {
-    offres.push({ "@type": "Offer", name: `${offre.etoilesDeLaRecharge} étoiles`, price: (offre.prixDeLaRecharge / 100).toFixed(2), priceCurrency: "EUR", description: "Une recharge d’étoiles pour les aides de l’IA." });
+    offres.push({ "@type": "Offer", name: t.offres.etoiles(offre.etoilesDeLaRecharge), price: (offre.prixDeLaRecharge / 100).toFixed(2), priceCurrency: "EUR", description: t.offres.etoilesDescription });
   }
   const graphe: Donnee[] = [
     {
       "@type": "Organization",
       "@id": organisation,
-      name: NOM,
+      name: nom,
+      // Le nom du site dans les autres langues : la même organisation (F16.2)
+      ...(langue === "fr" ? {} : { alternateName: NOM_DU_SITE.fr, sameAs: [`${sites.fr}/`] }),
       url: `${site}/`,
       logo: `${site}/icon.svg`,
-      email: EDITEUR.contact,
+      email: contactPublic(langue),
       // Le même auteur que celui du guide, par son identifiant (audit du 7 novembre 2026)
-      founder: { "@type": "Person", "@id": `${site}/#nicolas`, name: "Nicolas Coussot", jobTitle: "Professeur des écoles" },
+      founder: fondateur(langue, site),
     },
-    { "@type": "WebSite", "@id": `${site}/#site`, name: NOM, url: `${site}/`, inLanguage: "fr-FR", publisher: { "@id": organisation } },
+    { "@type": "WebSite", "@id": `${accueilDeLaLangue}#site`, name: nom, url: accueilDeLaLangue, inLanguage: BALISES[langue], publisher: { "@id": organisation } },
     {
       "@type": "WebApplication",
-      name: NOM,
-      url: `${site}/`,
-      description: DESCRIPTION,
+      name: nom,
+      url: accueilDeLaLangue,
+      description: t.description,
       applicationCategory: "EducationalApplication",
-      operatingSystem: "Navigateur web",
-      inLanguage: "fr-FR",
+      operatingSystem: t.systeme,
+      inLanguage: BALISES[langue],
       audience: { "@type": "EducationalAudience", educationalRole: "teacher" },
       // Le livre gratuit (8 novembre 2026) : l'outil s'utilise sans payer, l'IA seule se paie
       isAccessibleForFree: !offre.livrePayant,
@@ -153,13 +164,13 @@ export function donneesDeLAccueil(offre: Offre, site: string, video: Video | nul
   if (video) {
     graphe.push({
       "@type": "VideoObject",
-      name: "Il était une classe en vidéo",
-      description: "La visite de l’outil, de la préparation en classe au livre imprimé.",
+      name: t.video.nom,
+      description: t.video.description,
       thumbnailUrl: `${site}${video.image}`,
       contentUrl: `${site}${video.fichier}`,
       uploadDate: video.publieeLe,
       duration: video.duree,
-      inLanguage: "fr-FR",
+      inLanguage: BALISES[langue],
       publisher: { "@id": organisation },
     });
   }
@@ -168,22 +179,25 @@ export function donneesDeLAccueil(offre: Offre, site: string, video: Video | nul
 
 /**
  * L'« Aide » : ses tutos vidéo, un `VideoObject` chacun, sur le modèle de la visite de l'accueil
- * (F14-AC64) ; seuls les tutos posés, dans l'ordre de la page, puis la vidéo hors série (F14-AC68).
+ * (F14-AC64) ; seuls les tutos posés dans cette langue, dans l'ordre de la page, puis la vidéo hors série (F14-AC68).
  */
-export function donneesDesTutos(site: string): Donnee {
+export function donneesDesTutos(adresseDuSite: string | Sites, langue: Langue = "fr", titreDe: (cle: string) => string | null = () => null): Donnee {
+  const sites = typeof adresseDuSite === "string" ? sitesDe(adresseDuSite) : adresseDuSite;
+  const site = racineDe(langue, sites);
   const organisation = `${site}/#organisation`;
+  const t = PAGES[langue].aide;
   return {
     "@context": "https://schema.org",
-    "@graph": [...TUTOS_POSES, ...HORS_SERIE_POSEES].map((t) => ({
+    "@graph": videosPosees(langue).map((v) => ({
       "@type": "VideoObject",
-      "@id": `${site}/aide#${"horsSerie" in t ? "video" : "tuto"}-${t.cle}`,
-      name: "horsSerie" in t ? t.titre : `Tuto ${numeroDe(t)} · ${t.titre}`,
-      description: t.description,
-      thumbnailUrl: `${site}${afficheDe(t)}`,
-      contentUrl: `${site}${videoDe(t)}`,
-      uploadDate: "horsSerie" in t ? t.poseeLe : TUTOS_POSES_LE,
-      duration: dureeIso(t),
-      inLanguage: "fr-FR",
+      "@id": `${adresseDansLaLangue(langue, "/aide", sites)}#${"horsSerie" in v ? "video" : "tuto"}-${v.cle}`,
+      name: "horsSerie" in v ? (titreDe(v.cle) ?? v.titre) : t.tuto(numeroDe(v), titreDe(v.cle) ?? v.titre),
+      description: t.descriptions[v.cle] ?? v.description,
+      thumbnailUrl: `${site}${afficheDe(v, langue)}`,
+      contentUrl: `${site}${videoDe(v, langue)}`,
+      uploadDate: "horsSerie" in v ? v.poseeLe : TUTOS_POSES_LE,
+      duration: dureeIso(v),
+      inLanguage: BALISES[langue],
       isAccessibleForFree: true,
       publisher: { "@id": organisation },
     })),
@@ -191,10 +205,11 @@ export function donneesDesTutos(site: string): Donnee {
 }
 
 /** L'« Aide » : ses questions, telles qu'elle les affiche. */
-export function donneesDeLAide(questions: { question: string; reponse: string }[]): Donnee {
+export function donneesDeLAide(questions: { question: string; reponse: string }[], langue: Langue = "fr"): Donnee {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    ...(langue === "fr" ? {} : { inLanguage: BALISES[langue] }),
     mainEntity: questions.map((q) => ({ "@type": "Question", name: q.question, acceptedAnswer: { "@type": "Answer", text: q.reponse } })),
   };
 }

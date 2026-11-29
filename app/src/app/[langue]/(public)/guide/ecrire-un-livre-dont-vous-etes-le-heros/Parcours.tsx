@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { PagesPubliques } from "@/langues/pages";
 import styles from "./parcours.module.css";
 
 /**
@@ -16,7 +17,6 @@ const Icone = ({ children }: { children: ReactNode }) => (
 const ETAPES = [
   {
     qui: "eleve",
-    titre: "Le brouillon",
     icone: (
       <Icone>
         <path d="M6 3h9l3 3v15H6z" />
@@ -26,7 +26,6 @@ const ETAPES = [
   },
   {
     qui: "vous",
-    titre: "Votre lecture",
     icone: (
       <Icone>
         <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" />
@@ -36,7 +35,6 @@ const ETAPES = [
   },
   {
     qui: "eleve",
-    titre: "La recopie",
     icone: (
       <Icone>
         <rect x="3" y="4" width="18" height="12" rx="1.5" />
@@ -46,7 +44,6 @@ const ETAPES = [
   },
   {
     qui: "vous",
-    titre: "La validation",
     // Le sablier de « À valider », comme dans l'outil : le crayon y dit « En cours »
     icone: (
       <Icone>
@@ -58,40 +55,39 @@ const ETAPES = [
   },
 ] as const;
 
-const RETOURS = [
-  { de: 2, texte: "à améliorer" },
-  { de: 4, texte: "à reprendre" },
-];
-
-export function Parcours({ elements, enLigne }: { elements: string[]; enLigne: (texte: string) => ReactNode }) {
+export function Parcours({ elements, enLigne, t }: { elements: string[]; enLigne: (texte: string) => ReactNode; t: PagesPubliques["guide"]["parcours"] }) {
+  const retours = [
+    { de: 2, texte: t.aAmeliorer },
+    { de: 4, texte: t.aReprendre },
+  ];
   return (
-    <figure className={styles.parcours} aria-label="Le parcours d’une scène">
+    <figure className={styles.parcours} aria-label={t.titre}>
       <div className={styles.zones} aria-hidden="true">
-        <span>Sur papier</span>
-        <span>À l’ordinateur</span>
+        <span>{t.papier}</span>
+        <span>{t.ordinateur}</span>
       </div>
       <div className={styles.piste}>
       <ol className={styles.etapes}>
         {elements.map((texte, i) => {
           const etape = ETAPES[i];
-          const retour = RETOURS.find((r) => r.de === i + 1);
+          const retour = retours.find((r) => r.de === i + 1);
           return (
             <li key={texte} className={etape?.qui === "vous" ? styles.vous : styles.eleve}>
               <span className={styles.qui}>
-                {i + 1} · {etape?.qui === "vous" ? "Vous" : "L’élève"}
+                {i + 1} · {etape?.qui === "vous" ? t.vous : t.eleve}
               </span>
               <span className={styles.tete}>
                 {etape?.icone}
-                <span className={styles.titre}>{etape?.titre}</span>
+                <span className={styles.titre}>{t.etapes[i]}</span>
               </span>
               <span className={styles.texte}>{enLigne(texte)}</span>
-              {retour ? <span className={styles.retourCourt}>Si besoin, {retour.texte} : retour à l’étape {i}</span> : null}
+              {retour ? <span className={styles.retourCourt}>{t.siBesoin(retour.texte, i)}</span> : null}
               {i === elements.length - 1 ? (
                 <span className={styles.validee}>
                   <svg viewBox="0 0 16 16" aria-hidden="true">
                     <path d="M3.5 8.5l3 3 6-7" />
                   </svg>
-                  Validée
+                  {t.validee}
                 </span>
               ) : null}
             </li>
@@ -99,7 +95,7 @@ export function Parcours({ elements, enLigne }: { elements: string[]; enLigne: (
         })}
       </ol>
       {/* Les retours, sur grand écran : une boucle en pointillé, de l'étape de l'adulte à celle de l'élève */}
-      {RETOURS.map((r) => (
+      {retours.map((r) => (
         <span key={r.de} className={`${styles.boucle} ${r.de === 2 ? styles.boucleHaut : styles.boucleBas}`} aria-hidden="true">
           <span>{r.texte}</span>
         </span>

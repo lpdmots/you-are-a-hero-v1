@@ -1,15 +1,17 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { NOM_DU_SITE } from "@/langues/langues";
 import { signalerCeLivre } from "./actions";
 import styles from "./bibliotheque.module.css";
 
 const MOTIFS = [
-  ["age", "Inadapté à l’âge des lecteurs"],
-  ["haine", "Haine ou insultes"],
-  ["vie-privee", "Vie privée"],
-  ["droits", "Droits d’auteur"],
-  ["autre", "Autre"],
+  ["age", "age"],
+  ["haine", "haine"],
+  ["vie-privee", "viePrivee"],
+  ["droits", "droits"],
+  ["autre", "autre"],
 ] as const;
 
 /**
@@ -18,6 +20,8 @@ const MOTIFS = [
  * le dit en une phrase ; le livre reste publié jusqu'à la décision de l'éditeur.
  */
 export function Signaler({ adresse, aChoix }: { adresse: string; aChoix: boolean }) {
+  const t = useTranslations("bibliotheque.signaler");
+  const site = NOM_DU_SITE[useLocale()];
   const [ouvert, setOuvert] = useState(false);
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
@@ -33,13 +37,13 @@ export function Signaler({ adresse, aChoix }: { adresse: string; aChoix: boolean
   if (envoye)
     return (
       <p className={styles.signalEnvoye} role="status">
-        Merci. Votre signalement est envoyé à l’équipe d’Il était une classe ; un accusé de réception part à votre adresse.
+        {t("envoye", { site })}
       </p>
     );
   if (!ouvert)
     return (
       <button type="button" className={`lien ${styles.signaler}`} onClick={() => setOuvert(true)}>
-        Signaler ce livre
+        {t("lien")}
       </button>
     );
 
@@ -67,30 +71,30 @@ export function Signaler({ adresse, aChoix }: { adresse: string; aChoix: boolean
       }}
     >
       <p id="signaler-t" className={styles.signalementTitre}>
-        Signaler ce livre
+        {t("lien")}
       </p>
-      <small>Il reste publié jusqu’à la décision de l’équipe d’Il était une classe, qui peut vous répondre. La classe ne reçoit pas votre signalement.</small>
+      <small>{t("aide", { site })}</small>
       <fieldset>
-        <legend>Pourquoi ?</legend>
+        <legend>{t("pourquoi")}</legend>
         {MOTIFS.map(([valeur, nom]) => (
           <label key={valeur}>
             <input type="radio" name="motif" value={valeur} />
-            {nom}
+            {t(`motifs.${nom}`)}
           </label>
         ))}
       </fieldset>
       {aChoix ? (
         <label className={styles.champCourt}>
-          <span>Numéro du passage (facultatif)</span>
+          <span>{t("passage")}</span>
           <input name="passage" inputMode="numeric" pattern="[0-9]*" maxLength={4} />
         </label>
       ) : null}
       <label>
-        <span>Ce qui pose problème</span>
+        <span>{t("probleme")}</span>
         <textarea name="message" rows={3} maxLength={2000} />
       </label>
       <label>
-        <span>Votre adresse électronique, pour la réponse</span>
+        <span>{t("adresse")}</span>
         <input name="courriel" type="email" autoComplete="email" maxLength={254} />
       </label>
       {erreur ? (
@@ -100,10 +104,10 @@ export function Signaler({ adresse, aChoix }: { adresse: string; aChoix: boolean
       ) : null}
       <p className={styles.signalementPied}>
         <button type="submit" className="btn" disabled={envoi} aria-busy={envoi || undefined}>
-          {envoi ? "Un instant…" : "Envoyer le signalement"}
+          {envoi ? t("instant") : t("envoyer")}
         </button>
         <button type="button" className="lien" onClick={() => setOuvert(false)}>
-          Annuler
+          {t("annuler")}
         </button>
       </p>
     </form>

@@ -1,3 +1,4 @@
+import type { PagesPubliques } from "@/langues/pages";
 import styles from "./consigne-dans-l-app.module.css";
 
 /**
@@ -9,19 +10,8 @@ import styles from "./consigne-dans-l-app.module.css";
  * montre dans l'encart de la partie, qui en tient lieu de légende.
  */
 
-type Etat = { titre: string; consigne: string; liste: string[]; brouillon?: boolean };
-
-const AVANT: Etat = {
-  titre: "Avant : votre idée, dictée ou tapée",
-  consigne: "le heros doit convaincre le garde pour rentrer dans le chateau",
-  liste: [],
-  brouillon: true,
-};
-const APRES: Etat = {
-  titre: "Après « Formuler »",
-  consigne: "Le héros arrive devant la porte du château. Un garde lui barre la route : il doit le convaincre de le laisser entrer. Termine la scène sur la réponse du garde.",
-  liste: ["Décrire le garde.", "Écrire le dialogue entre le héros et le garde.", "Montrer ce que ressent le héros."],
-};
+type Textes = PagesPubliques["guide"]["formuler"];
+type Etat = { titre: string; consigne: string; liste: readonly string[]; brouillon?: boolean };
 
 const Etincelles = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -31,18 +21,18 @@ const Etincelles = () => (
   </svg>
 );
 
-function Fiche({ etat }: { etat: Etat }) {
+function Fiche({ etat, t }: { etat: Etat; t: Textes }) {
   return (
     <div className={styles.colonne}>
       <p className={styles.moment}>{etat.titre}</p>
       <div className={styles.fiche}>
         <p className={styles.tete}>
-          Consigne <span>facultative</span>
+          {t.tete} <span>{t.facultative}</span>
         </p>
         <div className={styles.corps}>
           <div className={styles.champ}>
             <p className={etat.brouillon ? styles.brouillon : undefined}>{etat.consigne}</p>
-            <span className={etat.brouillon ? `${styles.micro} ${styles.microActif}` : styles.micro} title="Dicter">
+            <span className={etat.brouillon ? `${styles.micro} ${styles.microActif}` : styles.micro} title={t.dicter}>
               <svg viewBox="0 0 24 24">
                 <rect x="9" y="3.5" width="6" height="11" rx="3" />
                 <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5" />
@@ -51,17 +41,17 @@ function Fiche({ etat }: { etat: Etat }) {
           </div>
           <span className={etat.brouillon ? `${styles.ia} ${styles.iaAppuye}` : styles.ia}>
             <Etincelles />
-            Formuler
+            {t.bouton}
           </span>
 
-          <p className={styles.sousTitre}>Liste de vérification</p>
+          <p className={styles.sousTitre}>{t.listeTitre}</p>
           {etat.liste.length ? (
             <ul className={styles.liste}>
               {etat.liste.map((l) => (
                 <li key={l}>
                   <span className={styles.case} />
                   <span className={styles.element}>{l}</span>
-                  <span className={styles.retirer} title="Retirer">
+                  <span className={styles.retirer} title={t.retirer}>
                     <svg viewBox="0 0 24 24">
                       <path d="M7 7l10 10M17 7L7 17" />
                     </svg>
@@ -70,13 +60,13 @@ function Fiche({ etat }: { etat: Etat }) {
               ))}
             </ul>
           ) : (
-            <p className={styles.vide}>Aucun élément pour l’instant.</p>
+            <p className={styles.vide}>{t.vide}</p>
           )}
           <span className={styles.ajouter}>
             <svg viewBox="0 0 24 24">
               <path d="M12 5v14M5 12h14" />
             </svg>
-            Ajouter un élément
+            {t.ajouter}
           </span>
         </div>
       </div>
@@ -84,21 +74,23 @@ function Fiche({ etat }: { etat: Etat }) {
   );
 }
 
-export function ConsigneDansLApp() {
+export function ConsigneDansLApp({ t }: { t: Textes }) {
+  const avant: Etat = { titre: t.avant, consigne: t.brouillon, liste: [], brouillon: true };
+  const apres: Etat = { titre: t.apres, consigne: t.consigne, liste: t.liste };
   return (
     <figure className={styles.cadre}>
       <div
         className={styles.paire}
         role="img"
-        aria-label="La fiche « Consigne » d’une scène, avant et après « Formuler ». Avant : « le heros doit convaincre le garde pour rentrer dans le chateau », sans liste de vérification. Après : une consigne claire qui se termine sur la réponse du garde, et trois éléments à cocher : décrire le garde, écrire le dialogue, montrer ce que ressent le héros."
+        aria-label={t.titre}
       >
-        <Fiche etat={AVANT} />
+        <Fiche etat={avant} t={t} />
         <span className={styles.fleche} aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M4 12h15M14 6.5l5.5 5.5-5.5 5.5" />
           </svg>
         </span>
-        <Fiche etat={APRES} />
+        <Fiche etat={apres} t={t} />
       </div>
     </figure>
   );

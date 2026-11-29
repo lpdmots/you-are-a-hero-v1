@@ -38,7 +38,7 @@ export const eleves: Catalogue["eleves"] = {
     },
   },
   entete: {
-    nav: "Bereich der Schüler",
+    nav: "Schülerbereich",
     travail: "Meine Arbeit",
     lire: "Lesen",
     changer: "Schüler wechseln",

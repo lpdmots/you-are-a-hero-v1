@@ -1,6 +1,7 @@
 import "server-only";
 import type { Metadata } from "next";
-import { LANGUES_PREFIXEES, adresseDansLaLangue, cheminDansLaLangue, estHoteDesLangues, languesOuvertes, siteDesLangues, soeursDeLaPage, type Sites } from "@/langues/adresses";
+import { soeursMontrees } from "@/domaine/moteurs";
+import { LANGUES_PREFIXEES, adresseDansLaLangue, cheminDansLaLangue, estHoteDesLangues, languesOuvertes, siteDesLangues, type Sites } from "@/langues/adresses";
 import { langueOuSource, type Langue } from "@/langues/langues";
 import { adresseDuSite } from "./env";
 
@@ -17,7 +18,7 @@ export function lesDeuxSites(): Sites {
 export function adressesDeLaPage(langue: Langue, interne: string): NonNullable<Metadata["alternates"]> {
   if (!languesOuvertes()) return { canonical: interne };
   const sites = lesDeuxSites();
-  return { canonical: adresseDansLaLangue(langue, interne, sites), languages: soeursDeLaPage(interne, sites) };
+  return { canonical: adresseDansLaLangue(langue, interne, sites), languages: soeursMontrees(interne, sites) };
 }
 
 /** Les réglages d'une page publique, son adresse canonique accompagnée de ses sœurs (`generateMetadata`). */

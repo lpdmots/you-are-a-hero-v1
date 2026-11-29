@@ -335,3 +335,9 @@
     margin-top: 64px;
   }
 }
+@media (max-width: 560px) {
+  /* Les jambages de la cursive, dans un titre d'une autre langue */
+  :global(html:not([lang="fr"])) .chapeau {
+    margin-top: 26px;
+  }
+}

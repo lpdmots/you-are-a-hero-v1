@@ -4,13 +4,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { ChoixDeLaLangue } from "@/composants/ChoixDeLaLangue";
 import { Logo } from "@/composants/Logo";
-import { ADRESSE_DE_L_AUTEUR_SEUL, LIEN_DE_L_AUTEUR_SEUL } from "@/domaine/auteur-seul";
-import { ADRESSE_DU_GUIDE, IMAGE_DE_PARTAGE } from "@/domaine/pages-publiques";
-import { PROMESSE } from "@/domaine/presentation";
+import { ADRESSE_DE_L_AUTEUR_SEUL } from "@/domaine/auteur-seul";
+import { ADRESSE_DU_GUIDE, contactPublic, imageDePartage, LANGUES_DES_RESSOURCES } from "@/domaine/pages-publiques";
+import { ADRESSE_DES_PROFESSEURS } from "@/domaine/professeurs";
 import { ADRESSE_DES_RESSOURCES } from "@/domaine/ressources";
-import { EDITEUR } from "@/domaine/textes-publics";
-import { languesOuvertes } from "@/langues/adresses";
-import { langueOuSource } from "@/langues/langues";
+import { cheminDansLaLangue, languesOuvertes } from "@/langues/adresses";
+import { langueOuSource, NOM_DU_SITE } from "@/langues/langues";
+import { PAGES } from "@/langues/pages";
 import { lesDeuxSites } from "@/serveur/langues";
 import { LienDeNav } from "./LienDeNav";
 import styles from "./public.module.css";
@@ -22,11 +22,12 @@ type Parametres = { params: Promise<{ langue: string }> };
 export async function generateMetadata({ params }: Parametres): Promise<Metadata> {
   const langue = langueOuSource((await params).langue);
   const sites = lesDeuxSites();
+  const image = imageDePartage(langue, PAGES[langue].cadre.imageDePartage);
   return {
     metadataBase: new URL(langue === "fr" || !languesOuvertes() ? sites.fr : sites.langues),
     robots: { index: true, follow: true },
-    openGraph: { images: [IMAGE_DE_PARTAGE] },
-    twitter: { card: "summary_large_image", images: [IMAGE_DE_PARTAGE] },
+    openGraph: { images: [image] },
+    twitter: { card: "summary_large_image", images: [image] },
   };
 }
 
@@ -36,38 +37,43 @@ export default async function PagesPubliques({ children, params }: Parametres & 
   // La langue de la page, pour les composants qui la lisent : les pages publiques restent gardées en cache
   setRequestLocale(langue);
   const t = await getTranslations({ locale: langue, namespace: "langues" });
+  const { cadre: c, accueil, auteurSeul, professeurs } = PAGES[langue];
+  const vers = (interne: string) => cheminDansLaLangue(langue, interne);
+  const contact = contactPublic(langue);
   return (
     <div className={styles.public}>
       <header className={styles.tete}>
         <span className={styles.marque}>
-          <Logo href="/" />
+          <Logo href={vers("/")} />
         </span>
-        <nav className={styles.nav} aria-label="Entrer">
+        <nav className={styles.nav} aria-label={c.entrer}>
           {/* La bibliothèque des livres (F15) : à portée depuis l'accueil et chaque page publique */}
           <LienDeNav href="/bibliotheque" className={styles.navAide}>
-            Bibliothèque
+            {c.bibliotheque}
           </LienDeNav>
           {/* Le guide (F14-AC53), page de contenu principale : dans la barre sur grand écran, au pied sur téléphone */}
           <LienDeNav href={ADRESSE_DU_GUIDE} className={styles.navAide}>
-            Guide
+            {c.guide}
           </LienDeNav>
           {/* Les documents à imprimer (F14-AC59) : comme le guide, dans la barre sur grand écran, au pied sur téléphone */}
-          <LienDeNav href={ADRESSE_DES_RESSOURCES} className={styles.navAide}>
-            Ressources
-          </LienDeNav>
+          {LANGUES_DES_RESSOURCES.includes(langue) ? (
+            <LienDeNav href={ADRESSE_DES_RESSOURCES} className={styles.navAide}>
+              {c.ressources}
+            </LienDeNav>
+          ) : null}
           <LienDeNav href="/aide" className={styles.navAide}>
-            Aide
+            {c.aide}
           </LienDeNav>
-          <Link href="/classe" aria-label="Entrée des élèves">
-            <span className={styles.navLong}>Entrée des élèves</span>
-            <span className={styles.navCourt}>Élèves</span>
+          <Link href={vers("/classe")} aria-label={c.entreeDesEleves}>
+            <span className={styles.navLong}>{c.entreeDesEleves}</span>
+            <span className={styles.navCourt}>{c.eleves}</span>
           </Link>
-          <Link href="/entree" className={styles.navConnexion}>
-            Se connecter
+          <Link href={vers("/entree")} className={styles.navConnexion}>
+            {c.seConnecter}
           </Link>
           {/* L'inscription toujours à portée, en bouton cerné : le seul bouton plein reste celui de la page */}
-          <Link href="/entree/inscription" className={`btn ${styles.navCompte}`}>
-            Créer un compte
+          <Link href={vers("/entree/inscription")} className={`btn ${styles.navCompte}`}>
+            {c.creerUnCompte}
           </Link>
         </nav>
       </header>
@@ -79,80 +85,86 @@ export default async function PagesPubliques({ children, params }: Parametres & 
         <div className={styles.piedHaut}>
           <div className={styles.piedMarque}>
             <span className={styles.marque}>
-              <Logo href="/" />
+              <Logo href={vers("/")} />
             </span>
             {/* La promesse de l'accueil, la même pour les deux sortes de récit (F14-AC72) */}
-            <p>{PROMESSE}</p>
+            <p>{accueil.promesse}</p>
           </div>
-          <nav className={styles.piedPages} aria-label="Pages du site">
+          <nav className={styles.piedPages} aria-label={c.pagesDuSite}>
             <div>
-              <p className={styles.piedTitre}>Commencer</p>
+              <p className={styles.piedTitre}>{c.commencer}</p>
               <ul>
                 <li>
-                  <Link href="/entree/inscription">Créer un compte</Link>
+                  <Link href={vers("/entree/inscription")}>{c.creerUnCompte}</Link>
                 </li>
                 <li>
-                  <Link href="/entree">Se connecter</Link>
+                  <Link href={vers("/entree")}>{c.seConnecter}</Link>
                 </li>
                 <li>
-                  <Link href="/classe">Entrée des élèves</Link>
+                  <Link href={vers("/classe")}>{c.entreeDesEleves}</Link>
                 </li>
                 <li>
                   {/* L'auteur seul (F14-AC76) : ici seulement, jamais mis en avant */}
-                  <Link href={ADRESSE_DE_L_AUTEUR_SEUL}>{LIEN_DE_L_AUTEUR_SEUL}</Link>
+                  <Link href={vers(ADRESSE_DE_L_AUTEUR_SEUL)}>{auteurSeul.lien}</Link>
+                </li>
+                <li>
+                  {/* Les professeurs de langue (F16.8) : de même */}
+                  <Link href={vers(ADRESSE_DES_PROFESSEURS)}>{professeurs.lien}</Link>
                 </li>
               </ul>
             </div>
             <div>
-              <p className={styles.piedTitre}>Lire</p>
+              <p className={styles.piedTitre}>{c.lire}</p>
               <ul>
                 <li>
-                  <Link href="/bibliotheque">La bibliothèque</Link>
+                  <Link href={vers("/bibliotheque")}>{c.laBibliotheque}</Link>
                 </li>
               </ul>
             </div>
             <div>
-              <p className={styles.piedTitre}>Besoin d’aide ?</p>
+              <p className={styles.piedTitre}>{c.besoinDAide}</p>
               <ul>
                 <li>
-                  <Link href="/aide">Aide</Link>
+                  <Link href={vers("/aide")}>{c.aide}</Link>
                 </li>
                 <li>
                   {/* Le guide (F14-AC53) : lié depuis chaque page publique */}
-                  <Link href={ADRESSE_DU_GUIDE}>Écrire un livre dont vous êtes le héros</Link>
+                  <Link href={vers(ADRESSE_DU_GUIDE)}>{c.leGuide}</Link>
                 </li>
+                {/* La page « Ressources » (F14-AC59), à côté du guide, dans les langues qui ont leurs documents */}
+                {LANGUES_DES_RESSOURCES.includes(langue) ? (
+                  <li>
+                    <Link href={vers(ADRESSE_DES_RESSOURCES)}>{c.lesRessources}</Link>
+                  </li>
+                ) : null}
                 <li>
-                  {/* La page « Ressources » (F14-AC59), à côté du guide */}
-                  <Link href={ADRESSE_DES_RESSOURCES}>Leçons et fiches à imprimer</Link>
-                </li>
-                <li>
-                  <a href={`mailto:${EDITEUR.contact}`} title={EDITEUR.contact}>
-                    Écrire au créateur
+                  <a href={`mailto:${contact}`} title={contact}>
+                    {c.ecrireAuCreateur}
                   </a>
                 </li>
               </ul>
             </div>
             <div>
-              <p className={styles.piedTitre}>Informations</p>
+              <p className={styles.piedTitre}>{c.informations}</p>
               <ul>
                 <li>
-                  <Link href="/confidentialite">Confidentialité</Link>
+                  <Link href={vers("/confidentialite")}>{c.confidentialite}</Link>
                 </li>
                 <li>
-                  <Link href="/conditions">Conditions d’utilisation</Link>
+                  <Link href={vers("/conditions")}>{c.conditions}</Link>
                 </li>
                 <li>
-                  <Link href="/mentions-legales">Mentions légales</Link>
+                  <Link href={vers("/mentions-legales")}>{c.mentionsLegales}</Link>
                 </li>
               </ul>
             </div>
           </nav>
         </div>
         <div className={styles.piedBas}>
-          <p>Fait par un enseignant, pour écrire avec sa classe.</p>
+          <p>{c.faitPar}</p>
           {/* Le choix de la langue (F16-AC06), une fois les langues ouvertes */}
           {languesOuvertes() ? <ChoixDeLaLangue langue={langue} sites={lesDeuxSites()} libelle={t("choisir")} className={styles.langues} /> : null}
-          <p>© {new Date().getFullYear()} Il était une classe</p>
+          <p>© {new Date().getFullYear()} {NOM_DU_SITE[langue]}</p>
         </div>
       </footer>
     </div>

@@ -66,7 +66,12 @@ site, migrations `voie_des_paiements` et `ventes_a_verifier` en base locale seul
 identique, rien poussé ni réglé chez Stripe ; réglages dans [app/README.md](app/README.md),
 « Langues, lot 7 » ; décidé par le porteur le même jour et repris : un compte français garde la
 vente directe là où le marchand ne couvre pas son pays ; ses autres précisions confirmées par
-lui le même jour, « Oui, les quatre ») ; les autres lots attendent son instruction.
+lui le même jour, « Oui, les quatre ») ; **lot 8 « Pages publiques » autorisé et construit en
+local le 29 novembre 2026** (accueil, « Aide », guide adapté à chaque pays, auteur seul, textes
+juridiques, bibliothèque et page des professeurs de langue dans les cinq langues, captures
+comprises, référencement par langue, sans migration, rien poussé, le français inchangé hors de
+quatre lignes ; réglages dans [app/README.md](app/README.md), « Langues, lot 8 » ; huit précisions à
+lui faire confirmer) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

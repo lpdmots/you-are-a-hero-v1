@@ -12,7 +12,7 @@ type Capture = { src: string; alt: string; ratio: string };
  * boutons `data-agrandir` de la rangée qui le contient. Échap, un clic à côté ou « Fermer » la
  * referment. La capture seule, dans un cadre blanc, sans sa note : elle est déjà sous la vignette.
  */
-export function CapturesEnGrand() {
+export function CapturesEnGrand({ textes: t }: { textes: { enGrand: string; fermer: string } }) {
   const fenetre = useRef<HTMLDialogElement>(null);
   const [capture, setCapture] = useState<Capture | null>(null);
   const aLaSouris = useRef(true);
@@ -34,7 +34,7 @@ export function CapturesEnGrand() {
     <dialog
       ref={fenetre}
       className={styles.enGrand}
-      aria-label={capture?.alt ?? "Capture en grand"}
+      aria-label={capture?.alt ?? t.enGrand}
       onClick={(e) => {
         // Un clic sur le fond, hors de l'image, referme
         if (e.target === e.currentTarget) e.currentTarget.close();
@@ -63,7 +63,7 @@ export function CapturesEnGrand() {
       ) : null}
       <form method="dialog">
         <button type="submit" className={styles.fermerVisite} autoFocus>
-          Fermer
+          {t.fermer}
         </button>
       </form>
     </dialog>

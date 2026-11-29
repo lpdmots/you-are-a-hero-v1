@@ -18,7 +18,10 @@ export type Espace = keyof Catalogue;
 export const ESPACES_DU_NAVIGATEUR = ["commun", "incident", "composants", "metier", "colonne"] as const satisfies readonly Espace[];
 
 /** Le lecteur public (lien des familles, bibliothèque) : ses seuls textes, la page reste légère. */
-export const ESPACES_DU_LECTEUR = [...ESPACES_DU_NAVIGATEUR, "lecture"] as const satisfies readonly Espace[];
+export const ESPACES_DU_LECTEUR = [...ESPACES_DU_NAVIGATEUR, "lecture", "bibliotheque"] as const satisfies readonly Espace[];
+
+/** La bibliothèque publique (lot 8) : sa recherche, ses fiches et « Signaler ce livre ». */
+export const ESPACES_DE_LA_BIBLIOTHEQUE = [...ESPACES_DU_NAVIGATEUR, "bibliotheque"] as const satisfies readonly Espace[];
 
 /**
  * Les écrans de l'application (lot 2 du plan, 28 novembre 2026) : l'adulte, et ce que les élèves partagent

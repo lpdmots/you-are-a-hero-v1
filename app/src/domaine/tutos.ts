@@ -1,3 +1,5 @@
+import type { Langue } from "@/langues/langues";
+
 /**
  * Les tutos vidéo de l'« Aide » (F14, « Tutos vidéo », F14-AC62 à AC67) : un geste chacun, rangés par
  * étape du projet, servis par le site (`public/tutos/`, sans lecteur YouTube). La page « Aide » les
@@ -95,7 +97,18 @@ export const HORS_SERIE_POSEES: HorsSerie[] = [VIDEO_IA].filter((v) => v.pose);
 /** Ce que joue le lecteur : un tuto de la série ou une vidéo hors série */
 export type VideoDeLAide = Tuto | HorsSerie;
 
+/**
+ * Les langues qui ont leurs vidéos (F16, lot 8) : une page publique ne montre jamais une vidéo d'une autre langue. Au
+ * lot 10, une vidéo se pose en écrivant sa clé ici et ses fichiers dans `public/tutos/<langue>/` ; sa page la montre alors.
+ */
+const CLES_POSEES: Record<Langue, readonly string[]> = { fr: [...TUTOS_POSES, ...HORS_SERIE_POSEES].map((v) => v.cle), en: [], de: [], es: [], it: [] };
+export const tutosPosesEn = (langue: Langue): Tuto[] => TUTOS_POSES.filter((t) => CLES_POSEES[langue].includes(t.cle));
+export const horsSeriePosees = (langue: Langue): HorsSerie[] => HORS_SERIE_POSEES.filter((v) => CLES_POSEES[langue].includes(v.cle));
+/** Toutes les vidéos de l'« Aide » d'une langue, dans l'ordre de la page */
+export const videosPosees = (langue: Langue): VideoDeLAide[] => [...tutosPosesEn(langue), ...horsSeriePosees(langue)];
+
 const prefixe = (t: VideoDeLAide) => ("horsSerie" in t ? "" : "tuto-");
+const dossier = (langue: Langue) => (langue === "fr" ? "/tutos/" : `/tutos/${langue}/`);
 
 /** La dernière mise à jour des vidéos de l'« Aide » (plan du site) */
 export const AIDE_MISE_A_JOUR_LE = [TUTOS_POSES_LE, ...HORS_SERIE_POSEES.map((v) => v.poseeLe)].sort().at(-1)!;
@@ -109,9 +122,9 @@ export const tutoSuivant = (t: VideoDeLAide): Tuto | null => {
   return rang < 0 ? null : (TUTOS_POSES[rang + 1] ?? null);
 };
 
-export const videoDe = (t: VideoDeLAide) => `/tutos/${prefixe(t)}${t.cle}.mp4`;
-export const sousTitresDe = (t: VideoDeLAide) => `/tutos/${prefixe(t)}${t.cle}.vtt`;
-export const afficheDe = (t: VideoDeLAide) => `/tutos/${prefixe(t)}${t.cle}.webp`;
+export const videoDe = (t: VideoDeLAide, langue: Langue = "fr") => `${dossier(langue)}${prefixe(t)}${t.cle}.mp4`;
+export const sousTitresDe = (t: VideoDeLAide, langue: Langue = "fr") => `${dossier(langue)}${prefixe(t)}${t.cle}.vtt`;
+export const afficheDe = (t: VideoDeLAide, langue: Langue = "fr") => `${dossier(langue)}${prefixe(t)}${t.cle}.webp`;
 
 /**
  * La clé du titre d'un tuto ou d'une vidéo hors série dans les textes des écrans (`colonne.tutos.titres`) :

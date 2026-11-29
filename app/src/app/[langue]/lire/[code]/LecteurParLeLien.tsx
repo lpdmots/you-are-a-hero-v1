@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Icone } from "@/composants/Icone";
 import { LecteurEnLigne } from "@/composants/lecture/LecteurEnLigne";
 import type { SourceImage } from "@/composants/lecture/Passage";
@@ -17,10 +18,11 @@ export function LecteurParLeLien({ code, version, site }: { code: string; versio
 
 /** « Momentanément indisponible » : réessayer d'un geste, sans chercher comment recharger la page. */
 export function Reessayer() {
+  const t = useTranslations("bibliotheque.absent");
   return (
     <button type="button" className="btn" onClick={() => window.location.reload()}>
       <Icone nom="refaire" />
-      Réessayer dans quelques minutes
+      {t("reessayer")}
     </button>
   );
 }

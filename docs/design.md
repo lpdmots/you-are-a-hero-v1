@@ -3366,6 +3366,22 @@ la vidéo des aides, qui suit une classe. Une fiche blanche à filet bristol, «
 comme « Les programmes » ; la feuille de fin et le seul bouton plein. Sans
 critique en deux lectures.
 
+### Page des professeurs de langue (29 novembre 2026)
+
+Sans maquette ; règles en [F16.8](specifications.md#f168--contenus-publics-référencement-et-bibliothèque)
+(F16-AC40), dans les cinq langues. Sœur de la page de l'auteur seul : même table chaude, même
+page de titre sur le papier des feuillets, sans image ni dragon. Le moment de la page est en
+dessous : le même passage 12 sur quatre feuillets blancs, un par langue enseignée ici, posés un
+peu de travers et mordant sur la page de titre ; le texte en Vollkorn, ses deux choix sous un
+filet, le numéro en canard, le nom de la langue au pied comme un folio. Le renvoi de chaque
+langue s'y lit d'un coup d'œil. Puis des points nommés en deux colonnes, une échelle A1, A2, B1
+(le sigle en marge, comme un numéro), quatre temps numérotés, la fiche « Pour commencer » et la
+feuille de fin. Sur téléphone, les feuillets se rangent à plat, l'un sous l'autre. Conçue avec
+impeccable, sans critique en deux lectures.
+
+Les pages publiques des autres langues gardent les formes du français ; sous 400 points, « Once
+Upon a Classroom » s'écrit un peu plus petit dans l'en-tête, et le dragon reste seul sous 370.
+
 ### Colonne de navigation de l'adulte (8 novembre 2026)
 
 Décidée par le porteur après un point sur la navigation une fois connecté ;

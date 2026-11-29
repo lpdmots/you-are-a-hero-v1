@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { cheminDansLaLangue } from "./src/langues/adresses";
+import { LANGUES } from "./src/langues/langues";
 
 // Les textes de l'outil dans ses cinq langues (F16) : la langue de chaque requête, et son catalogue
 const avecLesLangues = createNextIntlPlugin("./src/langues/requete.ts");
@@ -22,6 +24,15 @@ const FICHIERS_DU_LIVRE = [
   // Playwright lit ses propres fichiers à l'exécution (browsers.json…), que le traçage ne voit pas
   "./node_modules/playwright-core/**",
 ];
+
+/**
+ * Les pages publiques que le navigateur peut garder, dans les mots des autres langues (F16, lot 8), comme en français :
+ * l'accueil, l'aide, les textes et les modèles.
+ */
+const PAGES_GARDEES = LANGUES.filter((l) => l !== "fr").flatMap((langue) => [
+  ...["/", "/aide", "/confidentialite", "/conditions", "/mentions-legales"].map((p) => cheminDansLaLangue(langue, p).slice(1)).filter(Boolean),
+  `${cheminDansLaLangue(langue, "/modeles").slice(1)}/[^/]+`,
+]);
 
 /** Les adresses du site avant son nom de domaine (étape 1 et étape 7), renvoyées au .com */
 const ANCIENNES_ADRESSES = ["il-etait-une-classe.vercel.app", "you-are-a-hero-v1.vercel.app"];
@@ -81,14 +92,21 @@ const nextConfig: NextConfig = {
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
+        // Le même lecteur, dans la langue de la page d'où l'on vient (F16, lot 8)
+        source: "/:prefixe(de|es|it)/lire/:path*",
+        headers: [
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      {
         // Des pages propres à chacun : ni le navigateur d'un poste partagé ni un relais ne
         // les gardent. Les fichiers de l'application, les illustrations et les images de l'accueil,
         // eux, se gardent ; les images de repérage disent elles-mêmes qu'elles ne se gardent que
         // chez la personne. Les pages publiques aussi, les mêmes pour tous : l'adulte connecté et le
         // poste d'une classe sont renvoyés avant l'accueil, par le proxy (F14-AC47). Les tutos de
         // l'« Aide » se gardent comme la visite : une vidéo revue ne se télécharge pas deux fois (F14-AC64).
-        source:
-          "/((?!_next/static|_next/image|illustrations/|images/|accueil/|tutos/|(?:vitrine|aide|confidentialite|conditions|mentions-legales|modeles/[^/]+|llms\\.txt)?$).*)",
+        source: `/((?!_next/static|_next/image|illustrations/|images/|accueil/|tutos/|(?:vitrine|aide|confidentialite|conditions|mentions-legales|modeles/[^/]+|llms\\.txt|(?:de|es|it)/llms\\.txt|${PAGES_GARDEES.join("|")})?$).*)`,
         headers: [{ key: "Cache-Control", value: "private, no-store" }],
       },
     ];

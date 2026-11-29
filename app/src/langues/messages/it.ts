@@ -24,6 +24,7 @@ import { eleves } from "./it/eleves";
 import { eleveScene } from "./it/eleveScene";
 import { affiche } from "./it/affiche";
 import { courriels } from "./it/courriels";
+import { bibliotheque } from "./it/bibliotheque";
 
 /** Les textes de l'outil en italien (F16.3), traduits par Claude d'après `fr.ts` : l'adulte et l'élève tutoyés. */
 export const it: Catalogue = {
@@ -35,7 +36,7 @@ export const it: Catalogue = {
   },
   introuvable: {
     titre: "Questa pagina non esiste",
-    aide: "Forse l’indirizzo è cambiato, oppure questa pagina non è per te.",
+    aide: "Forse l’indirizzo è cambiato, oppure non hai accesso a questa pagina.",
     retour: "Torna alla pagina iniziale",
   },
   incident: {
@@ -141,4 +142,5 @@ export const it: Catalogue = {
   eleveScene,
   affiche,
   courriels,
+  bibliotheque,
 };

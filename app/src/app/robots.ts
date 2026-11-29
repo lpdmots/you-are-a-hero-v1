@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { APPLICATION, PAGES_PUBLIQUES, RESSOURCES_PUBLIQUES, ROBOTS_DES_IA } from "@/domaine/pages-publiques";
+import { APPLICATION, pagesDesRobots, RESSOURCES_PUBLIQUES, ROBOTS_DES_IA } from "@/domaine/pages-publiques";
 import { adresseDuSite } from "@/serveur/env";
 
 /**
@@ -15,7 +15,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: [...ROBOTS_DES_IA],
         // « / » et « /bibliotheque » seuls, sans ce qui les suit : ni l'application, ni les adresses des livres (F15-AC12)
-        allow: [...PAGES_PUBLIQUES.map((p) => (p === "/" || p === "/bibliotheque" ? `${p}$` : p)), ...RESSOURCES_PUBLIQUES],
+        allow: [...pagesDesRobots(["fr"]), ...RESSOURCES_PUBLIQUES],
         disallow: "/",
       },
     ],

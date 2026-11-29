@@ -1,5 +1,6 @@
 import "server-only";
 import { headers } from "next/headers";
+import { traducteur } from "@/langues/serveur";
 import { contactDe, envoyer } from "./courriel";
 import { courrielDuRetrait, courrielDuSignalement, destinataire, type MotifDeSignalement } from "./courriels-du-site";
 import { adresseDuSite, env } from "./env";
@@ -33,27 +34,29 @@ export type ResultatSignalement = { ok: true } | { ok: false; erreur: string };
 
 /** Signaler, dans la langue de la page d'où l'on signale : l'accusé de réception la suit (F16.9). */
 export async function signaler(adresse: string, demande: { motif: unknown; passage: unknown; message: unknown; courriel: unknown }, langue: Langue = "fr"): Promise<ResultatSignalement> {
-  if (!ADRESSE_VALIDE.test(adresse)) return { ok: false, erreur: "Ce livre n’est plus dans la bibliothèque." };
-  if (!estMotif(demande.motif)) return { ok: false, erreur: "Choisissez un motif." };
+  // Un refus se lit dans la langue de la page (F16, lot 8)
+  const t = traducteur(langue, "bibliotheque");
+  if (!ADRESSE_VALIDE.test(adresse)) return { ok: false, erreur: t("absent.plusDansLaBibliotheque") };
+  if (!estMotif(demande.motif)) return { ok: false, erreur: t("signaler.refus.motif") };
   const message = typeof demande.message === "string" ? demande.message.replace(/[ \t]+/g, " ").trim().slice(0, 2000) : "";
-  if (!message) return { ok: false, erreur: "Dites en quelques mots ce qui pose problème." };
+  if (!message) return { ok: false, erreur: t("signaler.refus.message") };
   const courriel = typeof demande.courriel === "string" ? demande.courriel.trim().slice(0, 254) : "";
-  if (!COURRIEL.test(courriel)) return { ok: false, erreur: "Écrivez une adresse électronique, pour que l’éditeur puisse vous répondre." };
+  if (!COURRIEL.test(courriel)) return { ok: false, erreur: t("signaler.refus.courriel") };
   const passage = typeof demande.passage === "string" && /^\d{1,4}$/.test(demande.passage.trim()) ? Number(demande.passage.trim()) : null;
 
   const base = clientService();
   const { data: livre } = await base.from("publications").select("projet_id, titre:version->>titre").eq("adresse", adresse).not("version", "is", null).maybeSingle();
-  if (!livre) return { ok: false, erreur: "Ce livre n’est plus dans la bibliothèque." };
+  if (!livre) return { ok: false, erreur: t("absent.plusDansLaBibliotheque") };
   const titre = (livre as unknown as { titre: string | null }).titre ?? "Sans titre";
 
   const entetes = await headers();
   const ip = (entetes.get("x-forwarded-for") ?? "").split(",")[0].trim() || entetes.get("x-real-ip") || "inconnue";
   const reseau = `r:${empreinte(`${ip}|signaler|${env.cleAcces}`)}`;
   const { count } = await base.from("signalements").select("id", { count: "exact", head: true }).eq("reseau", reseau).gte("recu_le", new Date(Date.now() - 3_600_000).toISOString());
-  if ((count ?? 0) >= SIGNALEMENTS_PAR_HEURE) return { ok: false, erreur: `Trop de signalements depuis cette connexion. Écrivez à ${contactDe(langue)}.` };
+  if ((count ?? 0) >= SIGNALEMENTS_PAR_HEURE) return { ok: false, erreur: t("signaler.refus.trop", { contact: contactDe(langue) }) };
 
   const { error } = await base.from("signalements").insert({ projet_id: livre.projet_id, adresse, motif: demande.motif, passage, message, courriel, reseau });
-  if (error) return { ok: false, erreur: "Le signalement n’a pas pu être envoyé. Réessayez dans un moment." };
+  if (error) return { ok: false, erreur: t("signaler.refus.echec") };
 
   const lien = `${adresseDuSite()}/bibliotheque/${adresse}`;
   await Promise.all([

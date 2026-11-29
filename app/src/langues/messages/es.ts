@@ -24,6 +24,7 @@ import { eleves } from "./es/eleves";
 import { eleveScene } from "./es/eleveScene";
 import { affiche } from "./es/affiche";
 import { courriels } from "./es/courriels";
+import { bibliotheque } from "./es/bibliotheque";
 
 /**
  * Les textes de l'outil en espagnol d'Espagne (F16.3), traduits par Claude d'après `fr.ts` : l'adulte et
@@ -38,7 +39,7 @@ export const es: Catalogue = {
   },
   introuvable: {
     titre: "Esta página no existe",
-    aide: "Puede que la dirección haya cambiado, o que lo que buscas no sea tuyo.",
+    aide: "Puede que la dirección haya cambiado, o que no tengas acceso a esta página.",
     retour: "Volver al inicio",
   },
   incident: {
@@ -144,4 +145,5 @@ export const es: Catalogue = {
   eleveScene,
   affiche,
   courriels,
+  bibliotheque,
 };

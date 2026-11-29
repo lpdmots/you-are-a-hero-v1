@@ -1,0 +1,31 @@
+import type { PagesPubliques } from "../fr";
+
+/** L'en-tête et le pied des pages publiques, en italien (F16, lot 8). */
+export const cadre: PagesPubliques["cadre"] = {
+  imageDePartage: "Un grande libro aperto, «La tua classe scrive il suo libro.», accanto ad alunni che scrivono al computer e a un piccolo drago seduto",
+  entrer: "Entra",
+  bibliotheque: "Biblioteca",
+  guide: "Guida",
+  ressources: "Risorse",
+  aide: "Aiuto",
+  eleves: "Alunni",
+  entreeDesEleves: "Ingresso alunni",
+  seConnecter: "Accedi",
+  creerUnCompte: "Crea un account",
+  pagesDuSite: "Pagine del sito",
+  commencer: "Per cominciare",
+  lire: "Da leggere",
+  laBibliotheque: "La biblioteca",
+  besoinDAide: "Serve aiuto?",
+  leGuide: "Scrivere un librogame in classe",
+  lesRessources: "Lezioni e schede da stampare",
+  ecrireAuCreateur: "Scrivi al creatore del sito",
+  informations: "Informazioni",
+  confidentialite: "Privacy",
+  conditions: "Condizioni d’uso",
+  mentionsLegales: "Note legali",
+  faitPar: "Fatto da un insegnante, per scrivere con la sua classe.",
+  misAJourLe: (date) => `Aggiornato il ${date}`,
+  surCettePage: "In questa pagina",
+  nouvelOnglet: "(nuova scheda)",
+};

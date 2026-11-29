@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { PagesPubliques } from "@/langues/pages";
 import styles from "./guide.module.css";
 
 /**
@@ -21,7 +22,7 @@ const Trait = ({ de, a, id, aller }: { de: [number, number]; a: [number, number]
   <line className={styles.scTrait} x1={de[0]} y1={de[1]} x2={a[0]} y2={a[1]} markerEnd={`url(#${id})`} markerStart={aller ? `url(#${id})` : undefined} />
 );
 
-function Arbre() {
+function Arbre({ fins }: { fins: string }) {
   const niveaux = [[100], [56, 144], [32, 80, 120, 168], [20, 44, 68, 92, 108, 132, 156, 180]];
   const ys = [22, 62, 102, 142];
   const traits: ReactNode[] = [];
@@ -35,7 +36,7 @@ function Arbre() {
       {traits}
       {niveaux.flatMap((rang, n) => rang.map((x) => <circle key={`${n}-${x}`} className={styles.scPoint} cx={x} cy={ys[n]} r={n === 3 ? 3.5 : 5} />))}
       <text className={styles.scTexte} x={100} y={168} textAnchor="middle">
-        … 1 024
+        {fins}
       </text>
     </>
   );
@@ -116,19 +117,18 @@ function Detour() {
   );
 }
 
-const FORMES = [
-  { nom: "L’arbre", dessin: <Arbre />, ecarte: true },
-  { nom: "Les branches qui se rejoignent", dessin: <Branches /> },
-  { nom: "Le carrefour", dessin: <Carrefour /> },
-  { nom: "Le détour facultatif", dessin: <Detour /> },
-];
-
-export function Schemas() {
+export function Schemas({ t }: { t: PagesPubliques["guide"]["schemas"] }) {
+  const formes = [
+    { nom: t.arbre, dessin: <Arbre fins={t.fins} />, ecarte: true },
+    { nom: t.branches, dessin: <Branches /> },
+    { nom: t.carrefour, dessin: <Carrefour /> },
+    { nom: t.detour, dessin: <Detour /> },
+  ];
   return (
     <figure className={styles.schemas}>
-      {FORMES.map((f) => (
+      {formes.map((f) => (
         <div key={f.nom} className={f.ecarte ? `${styles.schema} ${styles.schemaEcarte}` : styles.schema}>
-          <svg viewBox="0 0 200 172" role="img" aria-label={f.ecarte ? `${f.nom}, à éviter` : f.nom}>
+          <svg viewBox="0 0 200 172" role="img" aria-label={f.ecarte ? t.aEviter(f.nom) : f.nom}>
             {f.dessin}
           </svg>
           <span>{f.nom}</span>

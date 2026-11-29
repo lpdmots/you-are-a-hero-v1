@@ -14890,7 +14890,12 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
   seul, les textes juridiques.
 - **Page pour les professeurs de langue,** dans chaque langue du site
   (« Écrire un livre-jeu en anglais avec sa classe » en français, son
-  équivalent ailleurs), retenue à la deuxième série.
+  équivalent ailleurs), retenue à la deuxième série. *(Construite en local le
+  29 novembre 2026, lot 8, F16-AC40.)*
+- **Ce qui n'existe pas encore dans une langue** (vidéo, document, livre) ne s'y
+  montre pas comme si de rien n'était : masqué, ou dit en français, jusqu'aux
+  lots 9 à 11. *(Pris en construisant le lot 8, le 29 novembre 2026 ; précisions à
+  confirmer dans le [plan](plan.md#langues-f16-28-novembre-2026), lot 8.)*
 - **Ressources :** les 22 documents dans chaque langue ; « Le livre-jeu et
   les programmes » refait par pays (National Curriculum en Angleterre,
   plans des Länder et accords de la KMK, LOMLOE, *Indicazioni nazionali*), et
@@ -14922,7 +14927,9 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
 - **Textes juridiques traduits,** sous le droit français, sans version par
   pays ; les mentions légales traduites tiennent lieu d'*Impressum*
   allemand. Pris par défaut : chaque traduction dit que la version française
-  fait foi.
+  fait foi. *(Construits en local le 29 novembre 2026, lot 8. La page
+  Confidentialité dit que l'achat garde le pays ; ce qui tient aux ventes hors de
+  l'Union ne s'y lit, ni dans les conditions, que leur interrupteur allumé.)*
 - **Présentation (Q11) :** le site dit franchement ce qu'il est, un outil
   fait par un enseignant du primaire en France avec sa classe.
 - **Support (Q11) :** `contact@onceuponaclassroom.com`, qui suit vers sa
@@ -15098,7 +15105,21 @@ la maestra Rossi à Bologne.
   famille ouvre son lien, alors les commandes du lecteur sont en espagnol,
   quel que soit le domaine ; « Escrito con… » nomme le site de l'adresse. Un
   livre d'une langue du second rang garde les commandes de l'adresse. La
-  bibliothèque et le compte de l'élève ne changent pas.
+  bibliothèque et le compte de l'élève ne changent pas (un livre de la bibliothèque
+  s'ouvre dans la langue de la page d'où l'on vient, lot 8).
+
+*Pages publiques*
+
+- **F16-AC40 — Professeurs de langue (lot 8) :** étant donné M. Martin sur la page
+  « Écrire un livre-jeu en anglais avec sa classe », alors il voit le même passage en
+  anglais, en allemand, en espagnol et en italien, avec les renvois que le livre écrit,
+  ce que l'application fait de la langue du livre et de celle des écrans, et ce qu'écrit
+  chaque niveau ; étant donné Mrs Hughes sur la page anglaise, alors le français remplace
+  l'anglais. La page est liée au pied et sous une question de l'« Aide », nulle part
+  ailleurs.
+- **F16-AC41 — Rien d'une autre langue sans le dire (lot 8) :** étant donné l'« Aide » en
+  allemand, dont les tutos n'existent qu'en français, alors aucun tuto n'y paraît ; étant
+  donné la bibliothèque en italien, alors une ligne dit que les livres sont en français.
 
 **Questions ouvertes :** l'accès de ce compte Stripe à Managed Payments (à voir
 dans son tableau de bord, F16.7) ; les pays que le marchand ne couvre pas ; la marque « Once Upon a

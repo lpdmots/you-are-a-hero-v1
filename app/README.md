@@ -412,6 +412,53 @@ micro-entreprise.
 Pour la comptabilité : Stripe émet des factures pour le compte de la micro-entreprise
 (autofacturation, dans le tableau de bord), et retient la taxe sur chaque vente du marchand.
 
+## Langues, lot 8 : les pages publiques
+
+Les textes des pages publiques sont dans `src/langues/pages/<langue>/`, un fichier par page
+(`src/langues/pages/fr/` est la source ; le texte français du guide reste écrit par
+`npm run guide:texte`, les textes juridiques français dans `src/domaine/textes-publics.ts`, et
+font foi). La bibliothèque et ses fiches sont dans le catalogue `bibliotheque`. Le domaine des
+langues a ses propres `llms.txt` (un par langue), `robots.txt` et `sitemap.xml`
+(`src/app/[langue]/moteurs/`) ; ceux du site français restent à la racine.
+
+Ce qui n'existe pas encore dans une langue ne s'y montre pas, et y paraît seul quand on le
+déclare :
+
+- une vidéo de l'« Aide » : sa clé dans `CLES_POSEES` (`src/domaine/tutos.ts`), ses fichiers
+  dans `public/tutos/<langue>/` ; la visite : `VISITES` (`Accueil.tsx`) ;
+- les documents : la langue dans `LANGUES_DES_RESSOURCES` (`src/domaine/pages-publiques.ts`) ;
+- une capture : posée avec ses dimensions dans `src/langues/pages/captures.json` par
+
+```bash
+npx playwright test --config playwright.local.config.ts langues-publiques
+```
+
+Relire les pages rendues, avec le contrôle des mots français et des liens hors de la langue :
+
+```bash
+npx playwright test --config playwright.local.config.ts langues-pages-publiques
+```
+
+Les deux tournent contre le serveur local, sans aucun appel d'IA (`LANGUE=de` pour une seule
+langue ; `VUE=suivi` pour quelques captures).
+
+Réglages à faire par le porteur. **Le point 1 peut se faire avant l'ouverture, sans effet ; les
+points 2 à 4 après le déploiement d'ouverture (lot 12).**
+
+1. **Search Console** (https://search.google.com/search-console) : « Ajouter une propriété », type
+   « Domaine », `onceuponaclassroom.com`. Google donne une ligne `google-site-verification=…`.
+   **OVH**, zone DNS de `onceuponaclassroom.com` : un enregistrement TXT, sous-domaine vide, cette
+   ligne pour valeur, à côté des autres TXT (le SPF du lot 6 n'est pas remplacé). Attendre
+   quelques minutes, puis « Vérifier ».
+2. **Search Console, la même propriété** : Sitemaps, ajouter
+   `https://onceuponaclassroom.com/sitemap.xml`. Dans la propriété française, renvoyer
+   `https://iletaituneclasse.com/sitemap.xml`, qui porte alors les sœurs de chaque page.
+3. **Contrôle, dans un navigateur :** `https://onceuponaclassroom.com/robots.txt`, `/llms.txt`,
+   `/de/llms.txt` s'ouvrent ; « Inspection de l'URL » sur `https://onceuponaclassroom.com/de`
+   donne la page allemande comme adresse canonique ; « Demander une indexation » pour les quatre
+   accueils et les quatre guides.
+4. **Bing Webmaster Tools** (facultatif) : importer la propriété depuis Search Console.
+
 ## Étape 9, lot 3 : les étoiles
 
 Les valeurs de l'offre sont dans la table `reglages_application` (une ligne) : étoiles

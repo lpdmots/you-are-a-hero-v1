@@ -4,8 +4,8 @@ import {
   ADRESSE_DE_L_HISTOIRE_D_EXEMPLE, DESCRIPTION_DE_L_ACCUEIL, DEUX_RECITS, donneesDeLAccueil, donneesDeLAide, enJsonLd, exempleALAccueil, EXEMPLES_A_L_ACCUEIL,
   HISTOIRE_D_EXEMPLE, LE_LIVRE_PREND_FORME, llmsTxt, PROMESSE, TITRE_DE_L_ACCUEIL,
 } from "@/domaine/presentation";
-import { IMAGE_DE_PARTAGE } from "@/domaine/pages-publiques";
-import { QUESTIONS } from "@/domaine/textes-publics";
+import { cadre } from "@/langues/pages/fr/cadre";
+import { aide } from "@/langues/pages/fr/aide";
 
 const SITE = "https://iletaituneclasse.com";
 const vente = lireOffre({ paiement_ouvert: true, livre_payant: true, prix_du_pass: 2000, prix_de_la_recharge: 500 });
@@ -46,8 +46,8 @@ describe("ce que lisent les IA", () => {
   });
 
   it("F14-AC48 — l'aide porte ses questions telles qu'affichées ; aucune balise ne peut se fermer dans le JSON", () => {
-    const faq = donneesDeLAide(QUESTIONS) as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
-    expect(faq.mainEntity[0]).toEqual({ "@type": "Question", name: QUESTIONS[0].question, acceptedAnswer: { "@type": "Answer", text: QUESTIONS[0].reponse } });
+    const faq = donneesDeLAide(aide.questions) as { mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
+    expect(faq.mainEntity[0]).toEqual({ "@type": "Question", name: aide.questions[0].question, acceptedAnswer: { "@type": "Answer", text: aide.questions[0].reponse } });
     expect(enJsonLd({ t: "</script><b>" })).not.toContain("</script>");
   });
 });
@@ -68,7 +68,7 @@ describe("les deux sortes de récit sur les pages publiques", () => {
     expect(DESCRIPTION_DE_L_ACCUEIL.length).toBeLessThanOrEqual(160);
     expect(DEUX_RECITS).toBe("Un livre dont vous êtes le héros ou une histoire classique.");
     // L'image de partage montre ce premier écran : son texte de remplacement cite le même grand titre
-    expect(IMAGE_DE_PARTAGE.alt).toContain(`« ${PROMESSE} »`);
+    expect(cadre.imageDePartage).toContain(`« ${PROMESSE} »`);
     for (const texte of [PROMESSE, TITRE_DE_L_ACCUEIL, DESCRIPTION_DE_L_ACCUEIL, DEUX_RECITS]) expect(texte).not.toMatch(/recueil|roman/i);
   });
 
@@ -78,15 +78,15 @@ describe("les deux sortes de récit sur les pages publiques", () => {
   });
 
   it("F14-AC74 — l'« Aide » répond à l'histoire classique avec sa classe et à l'auteur seul, données structurées comprises", () => {
-    const classique = QUESTIONS.find((q) => q.question === "Peut-on écrire une histoire classique avec sa classe ?");
-    const seul = QUESTIONS.find((q) => q.question === "Peut-on écrire seul, sans classe ?");
+    const classique = aide.questions.find((q) => q.question === "Peut-on écrire une histoire classique avec sa classe ?");
+    const seul = aide.questions.find((q) => q.question === "Peut-on écrire seul, sans classe ?");
     expect(classique?.reponse).toContain("une histoire qui se lit du début à la fin");
     expect(classique?.reponse).toContain("Ce choix ne se change pas ensuite.");
     expect(seul?.reponse).toContain("répondez « Moi »");
     expect(seul?.reponse).toContain("un livre dont vous êtes le héros ou une histoire classique");
     // Ni l'une ni l'autre ne dépend de l'offre : elles sont toujours affichées, donc toujours dans les données
     for (const q of [classique, seul]) expect(q?.pass || q?.gratuit).toBeFalsy();
-    const noms = (donneesDeLAide(QUESTIONS) as { mainEntity: { name: string }[] }).mainEntity.map((q) => q.name);
+    const noms = (donneesDeLAide(aide.questions) as { mainEntity: { name: string }[] }).mainEntity.map((q) => q.name);
     expect(noms).toEqual(expect.arrayContaining([classique!.question, seul!.question]));
     // L'histoire classique juste après la définition du livre dont vous êtes le héros ; l'auteur seul plus bas
     expect(noms.indexOf(classique!.question)).toBe(noms.indexOf("Qu’est-ce qu’un livre dont vous êtes le héros ?") + 1);
@@ -109,7 +109,7 @@ describe("les deux sortes de récit sur les pages publiques", () => {
     expect(herisson.classe).toContain("un livre dont vous êtes le héros");
     expect(herisson.exemple).toBe("Le hérisson qui voulait voir la mer est une histoire classique pour les plus jeunes.");
     // Dans l'« Aide », la seule question sur l'histoire classique mène à l'exemple, ouvert dans le lecteur
-    expect(QUESTIONS.filter((q) => q.exemple).map((q) => q.question)).toEqual(["Peut-on écrire une histoire classique avec sa classe ?"]);
+    expect(aide.questions.filter((q) => q.exemple).map((q) => q.question)).toEqual(["Peut-on écrire une histoire classique avec sa classe ?"]);
     expect(ADRESSE_DE_L_HISTOIRE_D_EXEMPLE).toBe("/lire/bibliotheque/le-herisson-qui-voulait-voir-la-mer");
   });
 

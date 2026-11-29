@@ -24,6 +24,7 @@ import { eleves } from "./de/eleves";
 import { eleveScene } from "./de/eleveScene";
 import { affiche } from "./de/affiche";
 import { courriels } from "./de/courriels";
+import { bibliotheque } from "./de/bibliotheque";
 
 /**
  * Les textes de l'outil en allemand (F16.3), traduits par Claude d'après `fr.ts` : l'adulte vouvoyé
@@ -38,7 +39,7 @@ export const de: Catalogue = {
   },
   introuvable: {
     titre: "Diese Seite gibt es nicht",
-    aide: "Vielleicht hat sich die Adresse geändert, oder diese Seite ist für jemand anderen.",
+    aide: "Vielleicht hat sich die Adresse geändert, oder Sie haben keinen Zugriff darauf.",
     retour: "Zur Startseite",
   },
   incident: {
@@ -144,4 +145,5 @@ export const de: Catalogue = {
   eleveScene,
   affiche,
   courriels,
+  bibliotheque,
 };

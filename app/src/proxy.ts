@@ -1,6 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { ENTETE_DU_CHEMIN, PAGE_D_UNE_CLASSE_OUVERTE, TEMOIN_LANGUE_DU_POSTE, aiguiller, cheminDansLaLangue, languesOuvertes } from "@/langues/adresses";
+import { ENTETE_DU_CHEMIN, LANGUES_PREFIXEES, PAGE_D_UNE_CLASSE_OUVERTE, TEMOIN_LANGUE_DU_POSTE, aiguiller, cheminDansLaLangue, estHoteDesLangues, languesOuvertes } from "@/langues/adresses";
 import { estLangue, type Langue } from "@/langues/langues";
 
 /**
@@ -8,6 +8,9 @@ import { estLangue, type Langue } from "@/langues/langues";
  * sous le segment de langue et ne reçoivent pas de langue. Les pages, elles, oui (F16).
  */
 const SANS_LANGUE = /^\/(?:coeurs|copie|courriels|diagnostic|dictee|ia|images|langue-du-poste|livre|llms\.txt|taches|robots\.txt|sitemap\.xml)(?:\/|$)/;
+
+/** Les fichiers des moteurs et des IA : `llms.txt` dans chaque langue, `robots.txt` et `sitemap.xml` du site (les mêmes sous un préfixe) */
+const POUR_LES_MOTEURS = new RegExp(`^(?:/(${LANGUES_PREFIXEES.join("|")}))?/(llms\\.txt|robots\\.txt|sitemap\\.xml)$`);
 
 /** L'espace des élèves et le lien de lecture n'ont pas de compte Supabase : rien à rafraîchir (F12.1). */
 const SANS_COMPTE = /^\/(?:classe|travail|lire)(?:\/|$)/;
@@ -35,6 +38,14 @@ const aUneSession = (request: NextRequest) => request.cookies.getAll().some((t) 
  */
 export async function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  // Le domaine des langues a ses propres fichiers pour les moteurs et les IA (F16.8) : le plan de ses pages, ses robots,
+  // et un `llms.txt` par langue (`/llms.txt` en anglais, `/de/llms.txt`…) ; ceux du site français restent gardés en cache
+  const pourLesMoteurs = POUR_LES_MOTEURS.exec(pathname);
+  if (pourLesMoteurs && languesOuvertes() && estHoteDesLangues(request.headers.get("host"))) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${pourLesMoteurs[1] ?? "en"}/moteurs/${pourLesMoteurs[2]}`;
+    return NextResponse.rewrite(url);
+  }
   if (SANS_LANGUE.test(pathname)) return rafraichir(request, () => NextResponse.next({ request }));
   if (FICHIER.test(pathname)) return NextResponse.next();
 

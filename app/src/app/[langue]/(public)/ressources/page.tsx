@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { setRequestLocale } from "next-intl/server";
 import { Dragon } from "@/composants/Dragon";
 import { Icone } from "@/composants/Icone";
-import { ADRESSE_DU_GUIDE } from "@/domaine/pages-publiques";
+import { ADRESSE_DU_GUIDE, LANGUES_DES_RESSOURCES } from "@/domaine/pages-publiques";
 import { enJsonLd } from "@/domaine/presentation";
 import {
   ADRESSE_DES_RESSOURCES,
@@ -19,21 +20,35 @@ import {
   vignetteDe,
   type DocumentAImprimer,
 } from "@/domaine/ressources";
+import { adresseDansLaLangue, cheminDansLaLangue } from "@/langues/adresses";
+import { langueOuSource, type Langue } from "@/langues/langues";
+import { PAGES } from "@/langues/pages";
 import { adresseDuSite } from "@/serveur/env";
 import { SuiviDuSommaire } from "./SuiviDuSommaire";
 import styles from "./ressources.module.css";
-import { avecSesSoeurs } from "@/serveur/langues";
+import { avecSesSoeurs, lesDeuxSites } from "@/serveur/langues";
 
-const METADATA: Metadata = {
-  // Le titre arrêté, sans le nom du site après lui, comme le guide
-  title: { absolute: TITRE_DES_RESSOURCES },
-  description: DESCRIPTION_DES_RESSOURCES,
-  alternates: { canonical: ADRESSE_DES_RESSOURCES },
-  openGraph: { type: "website", title: TITRE_DES_RESSOURCES, description: DESCRIPTION_DES_RESSOURCES, url: ADRESSE_DES_RESSOURCES },
-};
+type Props = { params: Promise<{ langue: string }> };
 
-// L'adresse canonique et ses sœurs dans les autres langues (F16-AC05)
-export const generateMetadata = ({ params }: { params: Promise<{ langue: string }> }) => avecSesSoeurs(METADATA, params);
+// L'adresse canonique et ses sœurs dans les autres langues (F16-AC05). Une langue sans documents (F16, lot 8) : la page
+// le dit, hors des moteurs.
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const langue = langueOuSource((await params).langue);
+  if (!LANGUES_DES_RESSOURCES.includes(langue)) {
+    const t = PAGES[langue].ressources;
+    return { title: t.titre, description: t.description, robots: { index: false, follow: true } };
+  }
+  return avecSesSoeurs(
+    {
+      // Le titre arrêté, sans le nom du site après lui, comme le guide
+      title: { absolute: TITRE_DES_RESSOURCES },
+      description: DESCRIPTION_DES_RESSOURCES,
+      alternates: { canonical: ADRESSE_DES_RESSOURCES },
+      openGraph: { type: "website", title: TITRE_DES_RESSOURCES, description: DESCRIPTION_DES_RESSOURCES, url: ADRESSE_DES_RESSOURCES },
+    },
+    params,
+  );
+}
 
 const DATE_LISIBLE = new Date(`${DATE_DES_RESSOURCES}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -107,12 +122,40 @@ function Programmes() {
   );
 }
 
+export default async function Page({ params }: Props) {
+  const langue = langueOuSource((await params).langue);
+  setRequestLocale(langue);
+  return LANGUES_DES_RESSOURCES.includes(langue) ? <Ressources /> : <PasEncoreDansCetteLangue langue={langue} />;
+}
+
+/** Une langue qui n'a pas encore ses documents : la page le dit en une phrase, et mène aux documents français (lot 9). */
+function PasEncoreDansCetteLangue({ langue }: { langue: Langue }) {
+  const t = PAGES[langue].ressources;
+  return (
+    <main className={styles.ressources}>
+      <header className={styles.titre}>
+        <div>
+          <h1>{t.titre}</h1>
+          <p className={styles.chapeau}>{t.texte}</p>
+          <p className={styles.finSuite}>
+            <a className="btn btn--primaire" href={adresseDansLaLangue("fr", ADRESSE_DES_RESSOURCES, lesDeuxSites())} hrefLang="fr">
+              {t.lien}
+            </a>
+            <Link href={cheminDansLaLangue(langue, ADRESSE_DU_GUIDE)}>{t.guide}</Link>
+          </p>
+        </div>
+        <Image className={styles.dragon} src="/accueil/dragon-deroule.webp" alt="" width={588} height={720} sizes="(max-width: 720px) 92px, 210px" loading="eager" />
+      </header>
+    </main>
+  );
+}
+
 /**
  * La page « Ressources » (F14, « Page « Ressources » », F14-AC55 à AC58) : une page de titre sur papier comme le guide,
  * le sommaire collant, puis le bloc « Pour mener le projet » et les quatre temps du déroulé, chaque document posé sur
  * la table avec sa première feuille. La page présente et donne accès ; les documents font foi.
  */
-export default function Ressources() {
+function Ressources() {
   return (
     <main className={styles.ressources}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: enJsonLd(donneesDesRessources(adresseDuSite())) }} />

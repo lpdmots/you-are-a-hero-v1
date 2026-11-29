@@ -420,6 +420,13 @@
   font-size: 1rem;
   line-height: 1.25;
 }
+/* Dans une autre langue, les livres sont en français : la page le dit (F16, lot 8) */
+.couvEnFrancais {
+  margin: 0.6rem 0 0;
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  color: var(--graphite-3);
+}
 .couvNote {
   font-family: var(--f-ui);
   font-size: 0.8rem;
@@ -811,6 +818,13 @@
   font-size: clamp(1.7rem, 3vw, 2.3rem);
   line-height: 1.6;
   letter-spacing: 0;
+}
+/* Les titres d'une autre langue portent leurs jambages plus bas (« gamebook », « página ») : de l'air sous eux */
+:global(html:not([lang="fr"])) .fin h2 {
+  margin-bottom: 0.45em;
+}
+:global(html:not([lang="fr"])) .definition {
+  margin-top: 32px;
 }
 .finTexte {
   margin-top: 10px;

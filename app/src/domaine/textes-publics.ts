@@ -1,3 +1,5 @@
+import type { Offre } from "./offre";
+
 /**
  * Les textes des pages publiques et des modèles à télécharger (F14, « Pages publiques »,
  * « Textes juridiques », « Ce qu'une école peut demander sur les données »). Rédigés par Claude
@@ -26,8 +28,30 @@ export const EDITEUR = {
 export const PHRASE_DU_SUPPORT = "Il était une classe est fait par un enseignant qui a sa classe : la réponse peut prendre quelques jours.";
 
 /** Un texte : des sections, chacune un titre et des paragraphes ; une ligne qui commence par « – » est un élément de liste. */
-export type Section = { titre: string; paragraphes: string[] };
-export type Document = { titre: string; chapeau: string; misAJour: string; sections: Section[] };
+export type Section = {
+  titre: string;
+  paragraphes: string[];
+  /** En plus, quand les ventes hors de l'Union sont ouvertes (F16.7) : la page ne dit que ce qui est vrai ce jour-là */
+  siMarchand?: string[];
+};
+export type Document = {
+  titre: string;
+  chapeau: string;
+  misAJour: string;
+  /** La date, une fois les ventes hors de l'Union ouvertes */
+  misAJourSiMarchand?: string;
+  sections: Section[];
+};
+
+/** Le texte tel qu'il vaut aujourd'hui : avec ce qui ne vaut que les ventes hors de l'Union ouvertes, ou sans. */
+export function documentDuJour(d: Document, offre: Pick<Offre, "marchandHorsUnion">): Document {
+  const { misAJourSiMarchand, ...reste } = d;
+  return {
+    ...reste,
+    misAJour: (offre.marchandHorsUnion && misAJourSiMarchand) || d.misAJour,
+    sections: d.sections.map(({ siMarchand, ...s }) => ({ ...s, paragraphes: offre.marchandHorsUnion ? [...s.paragraphes, ...(siMarchand ?? [])] : s.paragraphes })),
+  };
+}
 
 const MAJ = "21 octobre 2026";
 
@@ -35,6 +59,7 @@ export const CONDITIONS: Document = {
   titre: "Conditions d’utilisation",
   chapeau: "Ce que vous pouvez attendre d’Il était une classe, et ce que l’outil attend de vous.",
   misAJour: "8 novembre 2026",
+  misAJourSiMarchand: "29 novembre 2026",
   sections: [
     {
       titre: "Le service",
@@ -99,6 +124,9 @@ export const CONDITIONS: Document = {
         "Le pass et les étoiles donnent un accès immédiat : en payant, vous demandez cet accès immédiat et renoncez à votre droit de rétractation, ce que la page de paiement vous fait confirmer.",
         "Le pass vaut pour le livre pour lequel il est acheté, tant que le compte existe ; il ne s’arrête pas et ne se renouvelle pas.",
       ],
+      siMarchand: [
+        "Dans certains pays hors de l’Union européenne, la vente est faite par Link, un service de Stripe, selon ses propres conditions : il se charge de la taxe du pays, envoie la facture et peut afficher le prix dans votre monnaie. La page de paiement le dit.",
+      ],
     },
     {
       titre: "Disponibilité",
@@ -137,7 +165,7 @@ const TRANSMIS = [
 export const CONFIDENTIALITE: Document = {
   titre: "Confidentialité",
   chapeau: "Ce qui est gardé, où, combien de temps, ce qui part à l’IA, et comment tout supprimer.",
-  misAJour: "26 octobre 2026",
+  misAJour: "29 novembre 2026",
   sections: [
     {
       titre: "Qui fait quoi",
@@ -154,7 +182,7 @@ export const CONFIDENTIALITE: Document = {
         "– les histoires : textes, consignes, remarques de l’enseignant, images importées ou créées, livres composés et partagés ;",
         "– un journal des appels aux aides IA, sans leur contenu : la date, l’aide, son coût ;",
         "– un journal des dictées : la date et la durée de chacune, ni le son ni le texte entendu ;",
-        "– pour un achat : ce qui a été acheté, son montant et sa date ; le paiement lui-même se fait chez Stripe, qui garde les données de la carte ;",
+        "– pour un achat : ce qui a été acheté, son montant, sa date et le pays de l’acheteur ; le paiement lui-même se fait chez Stripe, qui garde les données de la carte ;",
         "– pour un signalement d’un livre de la bibliothèque : le motif, le message et l’adresse électronique de qui l’envoie, pour lui répondre.",
       ],
     },
@@ -167,6 +195,7 @@ export const CONFIDENTIALITE: Document = {
         "– ElevenLabs, aux États-Unis : la dictée, seulement quand l’adulte dicte ; le son part pour être transcrit, et l’outil ne le garde pas ;",
         "– Stripe : le paiement, seulement quand l’adulte achète.",
       ],
+      siMarchand: ["– Link, un service de Stripe : la vente et sa facture, dans certains pays hors de l’Union européenne."],
     },
     {
       titre: "Ce qui part à l’IA",
@@ -240,84 +269,14 @@ export const MENTIONS_LEGALES: Document = {
   ],
 };
 
-/** La foire aux questions de la page « Aide » (F14, « Support »). */
-/** `pass` : la question n'a de sens que « Livre payant » allumé ; `gratuit`, que le livre gratuit. `guide` : la réponse mène au guide, à
+/**
+ * Une question de la page « Aide » (F14, « Support »), dont les textes sont dans `langues/pages/<langue>/aide.ts`.
+ * `pass` : la question n'a de sens que « Livre payant » allumé ; `gratuit`, que le livre gratuit. `guide` : la réponse mène au guide, à
  * cette question (son ancre, ou "" pour son début), qui la développe (audit du 7 novembre 2026). `seul` : la réponse mène à la page
  * de l'auteur seul, qui la développe pour le livre-jeu (F14-AC76). `exemple` : la réponse mène à l'histoire classique d'exemple,
- * « Lire un exemple », dans le lecteur en ligne (F14-AC78). */
-export const QUESTIONS: { question: string; reponse: string; pass?: boolean; gratuit?: boolean; guide?: string; ressources?: boolean; seul?: boolean; exemple?: boolean }[] = [
-  {
-    question: "Comment commencer ?",
-    reponse: "Créez un compte, puis votre premier projet : il s’ouvre sur sa préparation. La classe se crée quand les élèves commencent à écrire.",
-  },
-  // Les quatre suivantes répondent à ce que cherchent les enseignants (mots-clés du 28 octobre 2026, F14)
-  {
-    question: "Qu’est-ce qu’un livre dont vous êtes le héros ?",
-    reponse: "Un livre-jeu : le récit est découpé en passages numérotés, et à la fin de chacun le lecteur choisit la suite (« Si tu ouvres la porte, rendez-vous au 12 »). Chaque lecture est une aventure différente. L’outil permet aussi d’écrire une histoire classique.",
-    guide: "",
-  },
-  // Les deux sortes de récit (F14-AC74, 23 novembre 2026) : l'histoire classique ici, l'auteur seul plus bas
-  {
-    question: "Peut-on écrire une histoire classique avec sa classe ?",
-    reponse: "Oui. En créant le projet, vous choisissez entre un récit à choix, le livre dont vous êtes le héros, et un récit classique : une histoire qui se lit du début à la fin, sans choix ni numéros de passage. La préparation, l’écriture des élèves, la relecture, le PDF et la lecture en ligne sont les mêmes. Ce choix ne se change pas ensuite.",
-    exemple: true,
-  },
-  {
-    question: "À partir de quel âge ?",
-    reponse: "Les élèves écrivent dès 6 ans. Vous réglez pour chaque livre l’âge de ses lecteurs, que la bibliothèque affiche.",
-    guide: "age",
-  },
-  {
-    question: "Combien de temps dure un projet ?",
-    reponse: "Un à trois mois d’écriture : un mois et demi environ, parfois trois, pour un premier livre d’environ 80 scènes ; trois mois pour un grand livre de 200 à 300 scènes, sans compter la préparation.",
-    guide: "temps",
-  },
-  {
-    question: "De quel matériel ai-je besoin ?",
-    reponse: "D’un navigateur, sur les ordinateurs ou les tablettes de la classe : plusieurs élèves écrivent en même temps, chacun sur son poste, ou à tour de rôle sur un seul. Les leçons, les fiches et les affiches à imprimer sont sur la page Ressources.",
-    ressources: true,
-  },
-  {
-    question: "Où retrouver les codes des élèves ?",
-    reponse: "Dans « Mes classes », en ouvrant la classe : chaque élève a son code, et l’affiche de la classe et les étiquettes s’impriment de là.",
-  },
-  {
-    question: "Les élèves ont-ils besoin d’une adresse électronique ?",
-    reponse: "Non. Vous ouvrez la classe sur un ordinateur avec son identifiant et son mot de passe ; chaque élève choisit son prénom et tape son code.",
-  },
-  {
-    question: "Peut-on écrire seul, sans classe ?",
-    reponse: "Oui. À « Qui écrit ? », en créant le projet, répondez « Moi » : vous écrivez vous-même toutes les scènes, sans élèves, pour un livre dont vous êtes le héros ou une histoire classique. Les étapes sont les mêmes, jusqu’au PDF et à la lecture en ligne.",
-    seul: true,
-  },
-  {
-    question: "Est-ce gratuit ?",
-    reponse: "Oui : la préparation, l’écriture des élèves, le PDF et la lecture en ligne, sans limite de scènes ni d’images, sans carte bancaire. Seules les aides par l’IA, facultatives, se paient en étoiles : chaque demande a un coût, et un nouveau compte en reçoit pour essayer.",
-    gratuit: true,
-  },
-  {
-    question: "Que sont les étoiles ?",
-    reponse: "Les aides par l’IA, facultatives, usent des étoiles selon ce qu’elles coûtent. Un nouveau compte en reçoit pour essayer, et d’autres s’achètent ; votre solde est dans « Mon compte ». Tout le reste de l’outil marche sans elles.",
-  },
-  {
-    question: "À quoi sert le pass ?",
-    reponse: "Payé une fois pour un livre, il lève les limites du livre gratuit (scènes et images) pour ce livre, pour toujours, et donne des étoiles.",
-    pass: true,
-  },
-  {
-    question: "Puis-je partager le livre avec les familles ?",
-    reponse: "Oui. Vos élèves le lisent chez eux avec leur code de classe, même après la fin de l’année, et un lien le donne aux familles. Vous pouvez aussi le proposer à la bibliothèque du site, lisible par tous, après avoir fait signer l’autorisation de diffusion par les représentants légaux des élèves.",
-  },
-  {
-    question: "Comment tout supprimer ?",
-    reponse: "Depuis « Mon compte », « Supprimer mon compte » efface aussitôt vos projets, vos classes, vos images et vos livres partagés.",
-  },
-  // Le visiteur qui compare les outils, et l'IA à qui l'on demande lequel choisir
-  {
-    question: "Quelle différence avec Twine ou Book Creator ?",
-    reponse: "Twine sert à écrire une fiction interactive à l’écran, Book Creator à faire des livres numériques illustrés. Il était une classe est fait pour écrire à plusieurs une histoire à choix : chaque élève écrit ses scènes, vous relisez et validez, l’outil vérifie les chemins et compose un livre à imprimer.",
-  },
-];
+ * « Lire un exemple », dans le lecteur en ligne (F14-AC78). `langues` : la réponse mène à la page pour les professeurs de langue (F16, lot 8).
+ */
+export type Question = { question: string; reponse: string; pass?: boolean; gratuit?: boolean; guide?: string; ressources?: boolean; seul?: boolean; exemple?: boolean; langues?: boolean };
 
 /**
  * Les modèles à télécharger (F14-AC33, et le contrat type pour l'école qui le demande). Le modèle d'autorisation de diffusion

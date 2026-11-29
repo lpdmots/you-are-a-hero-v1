@@ -1,36 +1,36 @@
 import type { Metadata } from "next";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import { setRequestLocale } from "next-intl/server";
 import { Icone } from "@/composants/Icone";
-import {
-  ADRESSE_DE_L_AUTEUR_SEUL,
-  AIDES_DE_L_IA,
-  CHAPEAU_DE_L_AUTEUR_SEUL,
-  DESCRIPTION_DE_L_AUTEUR_SEUL,
-  etoilesPourLAuteurSeul,
-  GRAND_TITRE_DE_L_AUTEUR_SEUL,
-  POUR_COMMENCER,
-  prixPourLAuteurSeul,
-  TEMPS_DE_L_AUTEUR_SEUL,
-  TITRE_DE_L_AUTEUR_SEUL,
-  TITRE_DE_L_IA,
-  type ImageDeLAuteurSeul,
-} from "@/domaine/auteur-seul";
+import { ADRESSE_DE_L_AUTEUR_SEUL, etoilesPourLAuteurSeul, IMAGES_DE_L_AUTEUR_SEUL, prixPourLAuteurSeul, type ImageDeLAuteurSeul } from "@/domaine/auteur-seul";
+import { imageEn } from "@/domaine/captures";
+import { enEuros } from "@/domaine/offre";
 import { ADRESSE_DU_GUIDE } from "@/domaine/pages-publiques";
+import { cheminDansLaLangue } from "@/langues/adresses";
+import { langueOuSource } from "@/langues/langues";
+import { PAGES } from "@/langues/pages";
+import { avecSesSoeurs } from "@/serveur/langues";
 import { offreActuelle } from "@/serveur/offre";
 import s from "./auteur-seul.module.css";
-import { avecSesSoeurs } from "@/serveur/langues";
 
-const METADATA: Metadata = {
-  // Le titre arrêté, sans le nom du site après lui, comme le guide et les ressources
-  title: { absolute: TITRE_DE_L_AUTEUR_SEUL },
-  description: DESCRIPTION_DE_L_AUTEUR_SEUL,
-  alternates: { canonical: ADRESSE_DE_L_AUTEUR_SEUL },
-  openGraph: { type: "website", title: TITRE_DE_L_AUTEUR_SEUL, description: DESCRIPTION_DE_L_AUTEUR_SEUL, url: ADRESSE_DE_L_AUTEUR_SEUL },
-};
+type Props = { params: Promise<{ langue: string }> };
 
 // L'adresse canonique et ses sœurs dans les autres langues (F16-AC05)
-export const generateMetadata = ({ params }: { params: Promise<{ langue: string }> }) => avecSesSoeurs(METADATA, params);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const langue = langueOuSource((await params).langue);
+  const t = PAGES[langue].auteurSeul;
+  return avecSesSoeurs(
+    {
+      // Le titre arrêté, sans le nom du site après lui, comme le guide et les ressources
+      title: { absolute: t.titre },
+      description: t.description,
+      alternates: { canonical: ADRESSE_DE_L_AUTEUR_SEUL },
+      openGraph: { type: "website", title: t.titre, description: t.description, url: cheminDansLaLangue(langue, ADRESSE_DE_L_AUTEUR_SEUL) },
+    },
+    params,
+  );
+}
 
 /** Une capture posée sur la table ; sur téléphone, sa version recadrée, seule téléchargée */
 function Capture({ image }: { image: ImageDeLAuteurSeul }) {
@@ -53,76 +53,86 @@ function Capture({ image }: { image: ImageDeLAuteurSeul }) {
  * canard pâle, une fiche « Pour commencer », puis la feuille de fin et le seul bouton plein. Limitée au livre dont
  * vous êtes le héros ; jamais mise en avant ailleurs.
  */
-export default async function AuteurSeul() {
+export default async function AuteurSeul({ params }: Props) {
+  const langue = langueOuSource((await params).langue);
+  setRequestLocale(langue);
+  const { auteurSeul: t } = PAGES[langue];
+  const vers = (interne: string) => cheminDansLaLangue(langue, interne);
   const offre = await offreActuelle();
   return (
     <main className={s.page}>
       <header className={s.titre}>
         <div>
-          <h1>{GRAND_TITRE_DE_L_AUTEUR_SEUL}</h1>
-          <p className={s.chapeau}>{CHAPEAU_DE_L_AUTEUR_SEUL}</p>
+          <h1>{t.grandTitre}</h1>
+          <p className={s.chapeau}>{t.chapeau}</p>
           {/* Pour qui est déjà convaincu : sur téléphone, la feuille de fin est à quatre écrans (relecture du 24 novembre 2026) */}
           <p className={s.commencer}>
-            <Link className="btn btn--primaire" href="/entree/inscription">
-              Créer un compte
+            <Link className="btn btn--primaire" href={vers("/entree/inscription")}>
+              {t.creerUnCompte}
             </Link>
           </p>
         </div>
         {/* Une gravure du livre d'exemple, posée comme une épreuve : ce que deviennent les images d'un livre pour adultes */}
-        <Image className={s.gravure} src={`${ADRESSE_DE_L_AUTEUR_SEUL}/pont-promenade.webp`} alt="Gravure à l’encre : le pont promenade d’un paquebot, la nuit, dans le brouillard, un pardessus abandonné sur une chaise longue" width={840} height={560} sizes="(max-width: 720px) 100vw, 320px" preload />
+        <Image className={s.gravure} src={`${ADRESSE_DE_L_AUTEUR_SEUL}/pont-promenade.webp`} alt={t.gravure} width={840} height={560} sizes="(max-width: 720px) 100vw, 320px" preload />
       </header>
 
       <ol className={s.temps}>
-        {TEMPS_DE_L_AUTEUR_SEUL.map((t, i) => (
-          <li key={t.titre} className={s.un}>
+        {t.temps.map((un, i) => {
+          // Une capture qui n'existe pas dans la langue ne paraît pas (F16, lot 8)
+          const image = imageEn(langue, IMAGES_DE_L_AUTEUR_SEUL[i]);
+          return (
+          <li key={un.titre} className={s.un}>
             <div className={s.texte}>
               <h2>
                 <span className={s.numero} aria-hidden="true">
                   <span data-numero={i + 1} />
                 </span>
-                <span>{t.titre}</span>
+                <span>{un.titre}</span>
               </h2>
-              <p>{t.phrase}</p>
+              <p>{un.phrase}</p>
             </div>
-            <Capture image={t.image} />
+            {image ? <Capture image={{ ...image, alt: un.alt }} /> : null}
           </li>
-        ))}
+          );
+        })}
       </ol>
 
       {/* L'IA un peu en avant : une feuille canard pâle, le signe des étincelles, jamais un bouton plein */}
       <section className={s.ia} aria-labelledby="ia-t">
         <h2 id="ia-t">
           <Icone nom="ia" className={s.iaSigne} />
-          {TITRE_DE_L_IA}
+          {t.ia.titre}
         </h2>
         <dl className={s.aides}>
-          {AIDES_DE_L_IA.map((a) => (
+          {t.ia.aides.map((a) => (
             <div key={a.nom}>
               <dt>{a.nom}</dt>
               <dd>{a.phrase}</dd>
             </div>
           ))}
         </dl>
-        <p className={s.etoiles}>{etoilesPourLAuteurSeul(offre)}</p>
+        <p className={s.etoiles}>{etoilesPourLAuteurSeul(offre, t, enEuros(offre.prixDeLaRecharge, langue))}</p>
       </section>
 
       <aside className={s.fiche} aria-labelledby="commencer-t">
-        <h2 id="commencer-t">Pour commencer</h2>
-        <p>{POUR_COMMENCER}</p>
-        <p>{prixPourLAuteurSeul(offre)}</p>
+        <h2 id="commencer-t">{t.commencer.titre}</h2>
+        <p>{t.commencer.texte}</p>
+        <p>{prixPourLAuteurSeul(offre, t)}</p>
         <p className={s.classe}>
-          Vous écrivez avec une classe&nbsp;? <Link href="/">L’accueil</Link> présente le projet en classe.
+          {t.commencer.classe.avant}
+          <Link href={vers("/")}>{t.commencer.classe.lien}</Link>
+          {t.commencer.classe.apres}
         </p>
       </aside>
 
       <footer className={s.fin} aria-labelledby="fin-t">
-        <h2 id="fin-t">À vous d’écrire</h2>
+        <h2 id="fin-t">{t.fin.titre}</h2>
         <p className={s.finSuite}>
-          <Link className="btn btn--primaire btn--grand" href="/entree/inscription">
-            Créer un compte
+          <Link className="btn btn--primaire btn--grand" href={vers("/entree/inscription")}>
+            {t.creerUnCompte}
           </Link>
-          <Link href={ADRESSE_DU_GUIDE}>Lire le guide</Link>
-          <Link href="/bibliotheque">Feuilleter la bibliothèque</Link>
+          <Link href={vers(ADRESSE_DU_GUIDE)}>{t.fin.guide}</Link>
+          <Link href={vers("/bibliotheque")}>{t.fin.bibliotheque}</Link>
         </p>
       </footer>
     </main>

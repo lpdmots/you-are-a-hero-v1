@@ -71,6 +71,21 @@ export const ADRESSES_PUBLIQUES: readonly AdressePublique[] = [
     interne: "/creer-un-livre-dont-vous-etes-le-heros",
     mots: { en: "/write-your-own-gamebook", de: "/eigenes-spielbuch-schreiben", es: "/crear-un-librojuego", it: "/creare-un-librogame" },
   },
+  {
+    // Les professeurs de langue (F16.8, lot 8)
+    interne: "/livre-jeu-en-langue-etrangere",
+    mots: { en: "/gamebook-in-a-foreign-language", de: "/spielbuch-in-einer-fremdsprache", es: "/librojuego-en-otro-idioma", it: "/librogame-in-lingua-straniera" },
+  },
+  {
+    interne: "/modeles/information-des-familles",
+    mots: { en: "/templates/information-for-families", de: "/vorlagen/information-fuer-familien", es: "/plantillas/informacion-para-las-familias", it: "/modelli/informativa-per-le-famiglie" },
+    sous: true,
+  },
+  {
+    interne: "/modeles/contrat-de-sous-traitance",
+    mots: { en: "/templates/data-processing-agreement", de: "/vorlagen/auftragsverarbeitungsvertrag", es: "/plantillas/contrato-de-encargo-de-tratamiento", it: "/modelli/accordo-sul-trattamento-dei-dati" },
+    sous: true,
+  },
   { interne: "/modeles", mots: { en: "/templates", de: "/vorlagen", es: "/plantillas", it: "/modelli" }, sous: true },
   { interne: "/confidentialite", mots: { en: "/privacy", de: "/datenschutz", es: "/privacidad", it: "/privacy" } },
   { interne: "/conditions", mots: { en: "/terms", de: "/nutzungsbedingungen", es: "/condiciones", it: "/condizioni" } },
@@ -156,10 +171,11 @@ export function aiguiller(hote: string | null | undefined, cheminRecu: string): 
 /**
  * Les premiers mots des pages de l'application (adulte, élèves, lecture) : sous un préfixe de langue, elles
  * mènent à leur adresse unique. Une adresse inconnue sous un préfixe reste dans sa langue, pour sa page
- * introuvable.
+ * introuvable. La lecture (`/lire`) n'y est pas : un livre de la bibliothèque s'ouvre dans la langue de la page d'où l'on
+ * vient (`/de/lire/…`, lot 8) ; sans préfixe, dans celle du domaine.
  */
 export const SEGMENTS_DE_L_APPLICATION: readonly string[] = [
-  "projets", "projet", "classes", "compte", "admin", "essai-ia", "atelier", "paiement", "previsualiser", "travail", "lire", "classe", "entree", "vitrine",
+  "projets", "projet", "classes", "compte", "admin", "essai-ia", "atelier", "paiement", "previsualiser", "travail", "classe", "entree", "vitrine",
 ];
 
 /** Le chemin d'une page interne dans une langue, préfixe compris (`/de/hilfe`) ; une page de l'application garde ses mots. */

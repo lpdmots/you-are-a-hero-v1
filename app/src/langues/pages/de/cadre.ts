@@ -1,0 +1,31 @@
+import type { PagesPubliques } from "../fr";
+
+/** L'en-tête et le pied des pages publiques, en allemand (F16, lot 8). */
+export const cadre: PagesPubliques["cadre"] = {
+  imageDePartage: "Ein großes aufgeschlagenes Buch: „Ihre Klasse schreibt ein Buch.“, daneben Kinder, die am Computer schreiben, und ein sitzender kleiner Drache",
+  entrer: "Zugang",
+  bibliotheque: "Bibliothek",
+  guide: "Leitfaden",
+  ressources: "Material",
+  aide: "Hilfe",
+  eleves: "Schüler",
+  entreeDesEleves: "Schülerbereich",
+  seConnecter: "Anmelden",
+  creerUnCompte: "Konto anlegen",
+  pagesDuSite: "Seiten der Website",
+  commencer: "Loslegen",
+  lire: "Lesen",
+  laBibliotheque: "Die Bibliothek",
+  besoinDAide: "Brauchen Sie Hilfe?",
+  leGuide: "Ein Spielbuch mit der Klasse schreiben",
+  lesRessources: "Merkblätter und Arbeitsblätter",
+  ecrireAuCreateur: "Dem Entwickler schreiben",
+  informations: "Informationen",
+  confidentialite: "Datenschutz",
+  conditions: "Nutzungsbedingungen",
+  mentionsLegales: "Impressum",
+  faitPar: "Von einem Lehrer für das Schreiben mit seiner Klasse entwickelt.",
+  misAJourLe: (date) => `Aktualisiert am ${date}`,
+  surCettePage: "Auf dieser Seite",
+  nouvelOnglet: "(neuer Tab)",
+};

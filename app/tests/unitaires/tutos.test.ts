@@ -141,9 +141,9 @@ describe("Tutos vidéo de l'« Aide » (F14)", () => {
     expect(compte).toContain("<VignettesDeTuto tutos={[VIDEO_IA]} />");
     const accueil = source("app/[langue]/(public)/Accueil.tsx");
     // Un lien sous l'aparté, rien de plus : ni affiche ni carte de la vidéo sur l'accueil
-    expect(accueil.match(/VIDEO_IA\}/g)).toHaveLength(1);
-    expect(accueil).toContain('<BoutonTuto tuto={VIDEO_IA} forme="lien"');
-    expect(accueil).not.toContain("afficheDe(VIDEO_IA)");
+    expect(accueil.match(/videoIa\}/g)).toHaveLength(1);
+    expect(accueil).toContain('<BoutonTuto tuto={videoIa} forme="lien"');
+    expect(accueil).not.toContain("afficheDe(");
     // Le dialogue de recharge reste sans vidéo (écarté le 21 novembre 2026)
     expect(source("composants/PlusDEtoiles.tsx")).not.toContain("VIDEO_IA");
   });

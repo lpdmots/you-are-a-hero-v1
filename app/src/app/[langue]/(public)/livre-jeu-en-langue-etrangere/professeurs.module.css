@@ -1,0 +1,364 @@
+/* La page des professeurs de langue (F16.8) : sœur de celle de l'auteur seul. La table chaude, une page de titre, puis
+   le moment de la page : le même passage sur quatre feuillets, un par langue, posés en éventail sur la table. Le reste
+   se lit comme une page de livre : des points nommés, une échelle de niveaux, quatre temps, la fiche et la fin. */
+
+:global(div):has(> .page) {
+  background: #f2ede3;
+}
+.page.page {
+  --papier: #fcf9f1;
+  --ombre-feuillet: 0 1px 2px rgba(60, 45, 20, 0.08), 0 14px 30px -14px rgba(60, 45, 20, 0.28);
+  width: min(1080px, 100%);
+  padding-top: 8px;
+  padding-bottom: 96px;
+  font-variant-numeric: lining-nums;
+}
+.page ::selection {
+  background: rgba(11, 106, 115, 0.18);
+}
+.page a {
+  text-underline-offset: 3px;
+}
+.page a:focus-visible {
+  outline: 2px solid var(--canard);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ——— Page de titre, où les feuillets du dessous viennent mordre ——— */
+.titre {
+  padding: 52px 64px 108px;
+  background: url(/accueil/papier.webp) center / cover, var(--papier);
+  border-radius: 2px;
+  box-shadow: var(--ombre-feuillet);
+}
+.titre h1 {
+  margin: 0;
+  max-width: 24ch;
+  font-family: var(--f-main);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  line-height: 1.62;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.chapeau {
+  margin-top: 26px;
+  max-width: 58ch;
+  font-family: var(--f-recit);
+  font-size: 1.22rem;
+  line-height: 1.58;
+  text-wrap: pretty;
+}
+.commencer {
+  margin-top: 26px;
+}
+
+/* Les jambages de la cursive, sur téléphone, dans un titre d'une autre langue */
+@media (max-width: 560px) {
+  :global(html:not([lang="fr"])) .titre h1 {
+    margin-bottom: 22px;
+  }
+}
+
+/* ——— Les quatre feuillets : des pages du livre, pas des cartes ——— */
+.specimens {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: -64px 26px 0;
+  padding: 0;
+}
+.feuillet {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 14px;
+  background: var(--feuille);
+  border-radius: 2px;
+  box-shadow: var(--ombre-feuillet);
+  font-family: var(--f-recit);
+  rotate: -1.4deg;
+}
+.feuillet:nth-child(2) {
+  rotate: 0.8deg;
+  translate: 0 14px;
+}
+.feuillet:nth-child(3) {
+  rotate: -0.5deg;
+  translate: 0 4px;
+}
+.feuillet:nth-child(4) {
+  rotate: 1.5deg;
+  translate: 0 18px;
+}
+.numero {
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+}
+.recit {
+  margin-top: 8px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.choix {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--trait);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.choix b {
+  color: var(--canard);
+}
+.langue {
+  margin-top: auto;
+  padding-top: 12px;
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--graphite-3);
+}
+
+/* ——— Les parties ——— */
+.partie {
+  margin: 88px 64px 0;
+}
+.partie h2 {
+  margin: 0;
+  font-family: var(--f-recit);
+  font-size: clamp(1.5rem, 2.6vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+.points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 48px;
+  margin: 26px 0 0;
+}
+.points dt,
+.niveaux h3,
+.etapes h3 {
+  margin: 0;
+  font-family: var(--f-ui);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--graphite);
+}
+.points dd,
+.niveaux p,
+.etapes p {
+  margin: 5px 0 0;
+  font-family: var(--f-recit);
+  font-size: 1.06rem;
+  line-height: 1.56;
+  color: var(--graphite-2);
+  text-wrap: pretty;
+}
+.huit {
+  margin-top: 26px;
+  font-size: 0.92rem;
+  color: var(--graphite-2);
+}
+
+/* Les niveaux : une échelle, le sigle en marge comme un numéro de passage */
+.niveaux {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+}
+.niveaux > li {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid #ddd4c2;
+}
+.niveaux > li:last-child {
+  border-bottom: 1px solid #ddd4c2;
+}
+.niveau {
+  font-family: var(--f-recit);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--canard);
+}
+.niveaux p {
+  max-width: 62ch;
+}
+
+/* Les quatre temps, dans leur ordre */
+.etapes {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin: 26px 0 0;
+  padding: 0;
+}
+.etapes h3 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.rang {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 2px solid var(--canard);
+  border-radius: 50%;
+  font-family: var(--f-recit);
+  color: var(--canard);
+}
+.rang > span {
+  text-box: trim-both cap alphabetic;
+}
+.rang > span::before {
+  content: attr(data-numero);
+}
+
+/* ——— Pour commencer, puis la fin : celles de l'auteur seul ——— */
+.fiche {
+  max-width: 640px;
+  margin: 80px auto 0;
+  padding: 22px 30px 24px;
+  background: var(--feuille);
+  border-radius: 14px;
+  box-shadow: var(--ombre-cahier);
+  font-family: var(--f-recit);
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+.fiche h2 {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--bristol);
+  font-family: var(--f-ui);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--graphite-2);
+}
+.fiche p + p {
+  margin-top: 0.7em;
+}
+.fiche .guide {
+  font-family: var(--f-ui);
+  font-size: 0.9rem;
+  color: var(--graphite-3);
+}
+.guide a {
+  color: var(--canard);
+  font-weight: 600;
+}
+.fin {
+  margin-top: 88px;
+  padding: 44px 64px;
+  background: url(/accueil/papier.webp) center / cover, var(--papier);
+  border-radius: 2px;
+  box-shadow: var(--ombre-feuillet);
+}
+.fin h2 {
+  margin: 0;
+  font-family: var(--f-main);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+.finSuite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 1.6rem;
+}
+.finSuite a:not(:global(.btn)) {
+  color: var(--canard);
+  font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .specimens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .etapes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .partie {
+    margin-left: 26px;
+    margin-right: 26px;
+  }
+}
+@media (max-width: 720px) {
+  .titre {
+    padding: 28px 22px 84px;
+  }
+  .points {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .fin {
+    padding: 30px 22px;
+  }
+}
+@media (max-width: 560px) {
+  .page.page {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .titre {
+    margin: 0 -4px;
+  }
+  .titre h1 {
+    font-size: 1.45rem;
+    line-height: 1.55;
+  }
+  .chapeau {
+    margin-top: 14px;
+    font-size: 1.04rem;
+    line-height: 1.5;
+  }
+  /* Sur téléphone, les feuillets se rangent et se lisent à plat */
+  .specimens {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin: -56px 4px 0;
+  }
+  .feuillet,
+  .feuillet:nth-child(n) {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  .partie {
+    margin: 64px 4px 0;
+  }
+  .niveaux > li {
+    grid-template-columns: 3.2rem minmax(0, 1fr);
+  }
+  .etapes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .fiche {
+    margin-top: 56px;
+    padding: 18px 18px 20px;
+    font-size: 1rem;
+  }
+  .fin {
+    margin-top: 64px;
+  }
+}

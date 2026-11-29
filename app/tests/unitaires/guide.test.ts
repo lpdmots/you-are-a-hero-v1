@@ -1,11 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
-import { ADRESSE_DU_GUIDE, ANCRES, ancreDe, DATE_DE_PUBLICATION_DU_GUIDE, DATE_DU_GUIDE, donneesDuGuide, IMAGES_DES_ENCARTS, IMAGES_DU_GUIDE, morceaux } from "@/domaine/guide";
+import { ADRESSE_DU_GUIDE, ANCRES, ancreDe, DATE_DE_PUBLICATION_DU_GUIDE, DATE_DU_GUIDE, donneesDuGuide, imagesDesEncarts, imagesDuGuide, morceaux } from "@/domaine/guide";
 import { lireOffre } from "@/domaine/offre";
 import { estPageMesuree } from "@/domaine/pages-publiques";
 import { llmsTxt } from "@/domaine/presentation";
 import { TEXTE_DU_GUIDE as T } from "@/domaine/texte-du-guide";
+import { PAGES } from "@/langues/pages";
 
 const SITE = "https://iletaituneclasse.com";
 
@@ -48,13 +49,13 @@ describe("le guide « Comment écrire un livre dont vous êtes le héros en clas
     expect(renvois.map((m) => (m.sorte === "renvoi" ? m.numero : 0))).toEqual([2, 4, 5, 8, 11, 12, 13, 1]);
     expect(morceaux(T.avantDeCommencer, T.parties).some((m) => m.sorte === "renvoi" && m.numero === 15)).toBe(true);
     // Chaque image se pose sur un paragraphe qui existe
-    for (const [ancre, place] of Object.entries(IMAGES_DU_GUIDE)) {
+    for (const [ancre, place] of Object.entries(imagesDuGuide("fr", PAGES.fr.guide))) {
       const partie = T.parties[ANCRES.indexOf(ancre as (typeof ANCRES)[number])];
       if ("apres" in place) expect(partie.blocs.some((b) => b.sorte === "paragraphe" && b.tete === place.apres), ancre).toBe(true);
       if ("avantDansMaClasse" in place || "apresDansMaClasse" in place) expect(partie.blocs.some((b) => b.sorte === "classe"), ancre).toBe(true);
     }
     // Chaque capture d'encart a son encart
-    for (const ancre of Object.keys(IMAGES_DES_ENCARTS))
+    for (const ancre of Object.keys(imagesDesEncarts("fr", PAGES.fr.guide)))
       expect(T.parties[ANCRES.indexOf(ancre as (typeof ANCRES)[number])].blocs.some((b) => b.sorte === "encart"), ancre).toBe(true);
   });
 
@@ -89,7 +90,7 @@ describe("le guide « Comment écrire un livre dont vous êtes le héros en clas
   });
 
   it("F14-AC53 — ses données d'article : titre, auteur, date, une entrée par question", () => {
-    const donnees = donneesDuGuide(T, SITE) as { "@graph": Record<string, unknown>[] };
+    const donnees = donneesDuGuide(PAGES.fr.guide, { fr: SITE, langues: SITE }) as { "@graph": Record<string, unknown>[] };
     const [article, fil] = donnees["@graph"];
     expect(article).toMatchObject({
       "@type": "Article",

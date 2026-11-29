@@ -12,6 +12,7 @@ import {
 import { chapitresLus, livreLuDe, premiersMots, type ChapitreLu, type PresentationPartagee, type VersionPartagee } from "@/domaine/partage";
 import type { TexteLeger } from "@/domaine/pages";
 import { BarreDeLaFeuille, Feuille, useAuDessusDuClavier } from "./Feuille";
+import { cheminDansLaLangue } from "@/langues/adresses";
 import { remplir, textesDuLivre } from "@/langues/livre/textes";
 import { basculerDansLaListe, dansLaListe, listeDesObjets } from "@/domaine/inventaire";
 import { NOM_DU_SITE, type Langue } from "@/langues/langues";
@@ -191,7 +192,7 @@ function EcritAvec({ site }: { site: Langue }) {
   const t = useTranslations("lecture.enLigne");
   return (
     <p className="lecteur__mention">
-      <Link href="/">{t("ecritAvec", { site: NOM_DU_SITE[site] })}</Link>
+      <Link href={cheminDansLaLangue(site, "/")}>{t("ecritAvec", { site: NOM_DU_SITE[site] })}</Link>
     </p>
   );
 }
@@ -380,7 +381,7 @@ export function LecteurEnLigne({
               <Icone nom="fleche-g" />
             </Link>
           ) : mention ? (
-            <Link href="/" className="lecteur__site" aria-label={t("enLigne.accueilDuSite", { site: NOM_DU_SITE[nomDuSite] })} title={NOM_DU_SITE[nomDuSite]}>
+            <Link href={cheminDansLaLangue(nomDuSite, "/")} className="lecteur__site" aria-label={t("enLigne.accueilDuSite", { site: NOM_DU_SITE[nomDuSite] })} title={NOM_DU_SITE[nomDuSite]}>
               <Dragon className="lecteur__dragon" />
             </Link>
           ) : null}

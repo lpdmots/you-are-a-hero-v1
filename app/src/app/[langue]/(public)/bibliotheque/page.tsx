@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { demandeDepuis } from "@/domaine/bibliotheque-publique";
 import { livresPublies } from "@/serveur/bibliotheque-publique";
+import { langueOuSource } from "@/langues/langues";
 import { Bibliotheque } from "./Bibliotheque";
 import { avecSesSoeurs } from "@/serveur/langues";
 
-const METADATA: Metadata = {
-  title: "Histoires dont vous êtes le héros à lire en ligne",
-  description: "Des histoires dont vous êtes le héros et des récits écrits par des classes de l’école élémentaire : des livres-jeux pour les enfants, à lire en ligne gratuitement, sans compte.",
-  alternates: { canonical: "/bibliotheque" },
-};
-
 // L'adresse canonique et ses sœurs dans les autres langues (F16-AC05)
-export const generateMetadata = ({ params }: { params: Promise<{ langue: string }> }) => avecSesSoeurs(METADATA, params);
+export async function generateMetadata({ params }: { params: Promise<{ langue: string }> }): Promise<Metadata> {
+  const t = await getTranslations({ locale: langueOuSource((await params).langue), namespace: "bibliotheque" });
+  return avecSesSoeurs({ title: t("onglet"), description: t("description"), alternates: { canonical: "/bibliotheque" } }, params);
+}
 
 type Props = { searchParams: Promise<{ tri?: string; age?: string; type?: string; q?: string }> };
 

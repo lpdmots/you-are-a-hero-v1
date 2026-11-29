@@ -354,7 +354,7 @@ export const livre: Catalogue["livre"] = {
     candidats: "{n, plural, one {# sección puede llenarlo} other {# secciones pueden llenarlo}}",
     mesure: "{h} mm · quedan {reste} mm",
     placerIci: "Colocar aquí",
-    dedans: "Este hueco está dentro de {nom}: ninguna sección cabe en él. Reduce su imagen, o déjalo así.",
+    dedans: "Este hueco está en {nom}: ninguna sección cabe en él. Reduce su imagen, o déjalo así.",
     aucun: "Ninguna sección posterior de su parte cabe en este hueco.",
     ouvrirLe: "Abrir {nom}",
     ouvrirCePassage: "Abrir esta sección",

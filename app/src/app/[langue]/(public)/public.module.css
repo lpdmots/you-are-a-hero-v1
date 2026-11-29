@@ -220,6 +220,14 @@
   .marque :global(a) {
     font-size: 0.9rem;
   }
+  /* « Once Upon a Classroom » est plus long (F16, lot 8) */
+  .marque :global(a[data-long]) {
+    font-size: 0.78rem;
+    gap: 4px;
+  }
+  .tete:has(:global(a[data-long])) {
+    gap: 12px;
+  }
   .marque :global(svg) {
     width: 26px;
     height: 26px;
@@ -227,6 +235,15 @@
   .nav {
     gap: 12px;
     font-size: var(--t-xs);
+  }
+}
+@media (max-width: 370px) {
+  .marque :global(a[data-long] span) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip-path: inset(50%) !important;
   }
 }
 @media (max-width: 350px) {

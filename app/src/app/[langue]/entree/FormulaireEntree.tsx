@@ -1,12 +1,13 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { BoutonEnvoi, envoyerParEntree } from "@/composants/Attente";
 import { Icone } from "@/composants/Icone";
 import { usePret } from "@/composants/Pret";
 import Link from "next/link";
 import { choisirMotDePasse, demanderNouveauMotDePasse, entrerAvecGoogle, renvoyerConfirmation, seConnecter, sInscrire, type EtatFormulaire } from "./actions";
+import { cheminDansLaLangue } from "@/langues/adresses";
 import styles from "./entree.module.css";
 
 const depart: EtatFormulaire = {};
@@ -65,6 +66,7 @@ function ContinuerAvecGoogle({ refus }: { refus?: string }) {
 }
 
 export function FormulaireEntree({ refus }: { refus?: string }) {
+  const langue = useLocale();
   const t = useTranslations("entree.formulaire");
   const [etat, action, enCours] = useActionState(seConnecter, depart);
   const pret = usePret();
@@ -82,7 +84,7 @@ export function FormulaireEntree({ refus }: { refus?: string }) {
           <span>{t("motDePasse")}</span>
           <input type="password" id="password" name="password" autoComplete="current-password" onKeyDown={envoyerParEntree} required />
         </label>
-        <Link href="/entree/oubli" className={styles.oubli}>
+        <Link href={cheminDansLaLangue(langue, "/entree/oubli")} className={styles.oubli}>
           {t("oubli")}
         </Link>
       </div>
@@ -103,12 +105,13 @@ export function FormulaireEntree({ refus }: { refus?: string }) {
 
 /** Phrase des conditions, sous les deux façons de créer un compte, sans case à cocher (F14-AC03). */
 export function PhraseDesConditions() {
+  const langue = useLocale();
   const t = useTranslations("entree.formulaire");
   return (
     <p className={styles.conditions}>
       {t.rich("conditions", {
-        conditions: (m) => <Link href="/conditions">{m}</Link>,
-        confidentialite: (m) => <Link href="/confidentialite">{m}</Link>,
+        conditions: (m) => <Link href={cheminDansLaLangue(langue, "/conditions")}>{m}</Link>,
+        confidentialite: (m) => <Link href={cheminDansLaLangue(langue, "/confidentialite")}>{m}</Link>,
       })}
     </p>
   );

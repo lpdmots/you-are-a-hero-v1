@@ -1530,6 +1530,10 @@
 }
 
 /* ——— Téléphone : une colonne ; la page 1 seule, les feuillets plus hauts, tous pareils ——— */
+/* « Your » et « its » : le jambage de la première ligne n'entre pas dans la seconde (F16, lot 8) */
+:global(html[lang="en"]) .droite h1 {
+  line-height: 1.66;
+}
 @media (max-width: 980px) {
   .accueil.accueil {
     --page-l: 100%;

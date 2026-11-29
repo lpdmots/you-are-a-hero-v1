@@ -335,3 +335,8 @@
     border-radius: 6px;
   }
 }
+
+/* Un titre d'une autre langue peut porter ses jambages plus bas (« page », « página ») */
+:global(html:not([lang="fr"])) .droite h1 {
+  margin-bottom: 0.55em;
+}

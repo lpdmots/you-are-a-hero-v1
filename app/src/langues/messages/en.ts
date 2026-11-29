@@ -24,6 +24,7 @@ import { eleves } from "./en/eleves";
 import { eleveScene } from "./en/eleveScene";
 import { affiche } from "./en/affiche";
 import { courriels } from "./en/courriels";
+import { bibliotheque } from "./en/bibliotheque";
 
 /** Les textes de l'outil en anglais britannique (F16.3), traduits par Claude d'après `fr.ts`. */
 export const en: Catalogue = {
@@ -35,7 +36,7 @@ export const en: Catalogue = {
   },
   introuvable: {
     titre: "This page doesn’t exist",
-    aide: "The address may have changed, or you can’t open this page.",
+    aide: "The address may have changed, or you don’t have access to it.",
     retour: "Back to the home page",
   },
   incident: {
@@ -141,4 +142,5 @@ export const en: Catalogue = {
   eleveScene,
   affiche,
   courriels,
+  bibliotheque,
 };

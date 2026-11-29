@@ -3,26 +3,31 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { Dragon } from "@/composants/Dragon";
+import { setRequestLocale } from "next-intl/server";
 import {
   ADRESSE_DU_GUIDE,
   ancreDe,
-  COUVERTURES_DU_GUIDE,
-  DECOUPAGE_EN_IMAGES,
+  couverturesDuGuide,
+  decoupageEnImages,
   DATE_DE_PUBLICATION_DU_GUIDE,
   DATE_DU_GUIDE,
-  DESCRIPTION_DU_GUIDE,
   donneesDuGuide,
-  IMAGES_DES_ENCARTS,
-  IMAGES_DU_GUIDE,
+  imagesDesEncarts,
+  imagesDuGuide,
   IMAGE_DE_PARTAGE_DU_GUIDE,
   morceaux,
   type Bloc,
   type ImageDuGuide,
   type Partie,
 } from "@/domaine/guide";
+import { LANGUES_DES_RESSOURCES } from "@/domaine/pages-publiques";
 import { enJsonLd } from "@/domaine/presentation";
-import { TEXTE_DU_GUIDE as T } from "@/domaine/texte-du-guide";
-import { adresseDuSite } from "@/serveur/env";
+import { ADRESSE_DES_RESSOURCES } from "@/domaine/ressources";
+import { cheminDansLaLangue } from "@/langues/adresses";
+import { formaterDate } from "@/langues/formats";
+import { langueOuSource, type Langue } from "@/langues/langues";
+import { PAGES, type PagesPubliques } from "@/langues/pages";
+import { avecSesSoeurs, lesDeuxSites } from "@/serveur/langues";
 import { Annee } from "./Annee";
 import { Choix } from "./Choix";
 import { ConsigneDansLApp } from "./ConsigneDansLApp";
@@ -31,22 +36,31 @@ import { Parcours } from "./Parcours";
 import { Schemas } from "./Schemas";
 import { SuiviDuSommaire } from "./SuiviDuSommaire";
 import styles from "./guide.module.css";
-import { avecSesSoeurs } from "@/serveur/langues";
 
-const METADATA: Metadata = {
-  // Le titre d'onglet arrêté pour le guide, sans le nom du site après lui
-  title: { absolute: T.titre },
-  description: DESCRIPTION_DU_GUIDE,
-  alternates: { canonical: ADRESSE_DU_GUIDE },
-  openGraph: { type: "article", title: T.titre, description: DESCRIPTION_DU_GUIDE, url: ADRESSE_DU_GUIDE, publishedTime: DATE_DE_PUBLICATION_DU_GUIDE, modifiedTime: DATE_DU_GUIDE, authors: ["Nicolas Coussot"], images: [{ url: IMAGE_DE_PARTAGE_DU_GUIDE.src, width: IMAGE_DE_PARTAGE_DU_GUIDE.largeur, height: IMAGE_DE_PARTAGE_DU_GUIDE.hauteur, alt: IMAGE_DE_PARTAGE_DU_GUIDE.alt }] },
-  // Sa propre image aussi pour X, sans quoi il hériterait de celle des pages publiques
-  twitter: { card: "summary_large_image", images: [{ url: IMAGE_DE_PARTAGE_DU_GUIDE.src, alt: IMAGE_DE_PARTAGE_DU_GUIDE.alt }] },
-};
+type Props = { params: Promise<{ langue: string }> };
 
 // L'adresse canonique et ses sœurs dans les autres langues (F16-AC05)
-export const generateMetadata = ({ params }: { params: Promise<{ langue: string }> }) => avecSesSoeurs(METADATA, params);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const langue = langueOuSource((await params).langue);
+  const g = PAGES[langue].guide;
+  const { src, largeur, hauteur } = IMAGE_DE_PARTAGE_DU_GUIDE;
+  return avecSesSoeurs(
+    {
+      // Le titre d'onglet arrêté pour le guide, sans le nom du site après lui
+      title: { absolute: g.texte.titre },
+      description: g.description,
+      alternates: { canonical: ADRESSE_DU_GUIDE },
+      openGraph: { type: "article", title: g.texte.titre, description: g.description, url: cheminDansLaLangue(langue, ADRESSE_DU_GUIDE), publishedTime: DATE_DE_PUBLICATION_DU_GUIDE, modifiedTime: DATE_DU_GUIDE, authors: ["Nicolas Coussot"], images: [{ url: src, width: largeur, height: hauteur, alt: g.imageDePartage }] },
+      // Sa propre image aussi pour X, sans quoi il hériterait de celle des pages publiques
+      twitter: { card: "summary_large_image", images: [{ url: src, alt: g.imageDePartage }] },
+    },
+    params,
+  );
+}
 
-const DATE_LISIBLE = new Date(`${DATE_DU_GUIDE}T12:00:00Z`).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+/** Le guide d'une langue : ses textes, ses parties, l'ancre de chaque question, et le chemin d'une page dans ses mots */
+type Guide = PagesPubliques["guide"];
+type Contexte = { langue: Langue; g: Guide; ancre: (numero: number) => string; vers: (interne: string) => string };
 
 /** Le texte d'un lien vers un autre site et sa flèche, liée au dernier mot pour ne jamais passer seule à la ligne */
 function LienExterne({ texte, italique }: { texte: string; italique?: boolean }) {
@@ -73,23 +87,26 @@ function LienExterne({ texte, italique }: { texte: string; italique?: boolean })
  * renvoi `court` (les erreurs à éviter, partie 14, et l'histoire classique, partie 15), le numéro cerclé seul,
  * son titre au survol : le gras de chaque erreur dit déjà le sujet, et la partie 15 en nomme sept d'un coup.
  */
-function EnLigne({ texte, court }: { texte: string; court?: boolean }) {
-  return morceaux(texte, T.parties).map((m, i) => {
+function EnLigne({ texte, court, c }: { texte: string; court?: boolean; c: Contexte }) {
+  const { g, ancre } = c;
+  return morceaux(texte, g.texte.parties).map((m, i) => {
     switch (m.sorte) {
       case "gras":
         return <strong key={i}>{m.texte}</strong>;
       case "italique":
         return <em key={i}>{m.texte}</em>;
       case "lien":
+        // Un document des « Ressources » ne se lie que dans les langues qui ont les leurs (F16, lot 8)
+        if (m.adresse.startsWith(ADRESSE_DES_RESSOURCES) && !LANGUES_DES_RESSOURCES.includes(c.langue)) return m.italique ? <em key={i}>{m.texte}</em> : m.texte;
         return m.adresse.startsWith("/") ? (
-          <Link key={i} href={m.adresse}>
+          <Link key={i} href={c.vers(m.adresse)}>
             {m.italique ? <em>{m.texte}</em> : m.texte}
           </Link>
         ) : (
           // Un lien vers un autre site s'ouvre dans un nouvel onglet, pour ne pas perdre sa place dans le guide ; il le dit
           <a key={i} href={m.adresse} target="_blank" rel="noopener noreferrer">
             <LienExterne texte={m.texte} italique={m.italique} />
-            <span className="vh"> (nouvel onglet)</span>
+            <span className="vh"> {g.nouvelOnglet}</span>
           </a>
         );
       case "renvoi":
@@ -97,24 +114,24 @@ function EnLigne({ texte, court }: { texte: string; court?: boolean }) {
           return (
             <span key={i} className={styles.insecable}>
               {"\u2060"}
-              <a className={`${styles.renvoi} ${styles.renvoiCourt}`} href={`#${ancreDe(m.numero)}`} aria-label={`question ${m.numero} : ${m.titre}`} title={m.titre}>
+              <a className={`${styles.renvoi} ${styles.renvoiCourt}`} href={`#${ancre(m.numero)}`} aria-label={g.questionEtTitre(m.numero, m.titre)} title={m.titre}>
                 <span>{m.numero}</span>
               </a>
             </span>
           );
         return (
           <span key={i}>
-            (voir{" "}
-            <a className={styles.voir} href={`#${ancreDe(m.numero)}`}>
-              {"«\u00a0"}{m.titre}{"\u00a0»"}
+            {g.voir.avant}
+            <a className={styles.voir} href={`#${ancre(m.numero)}`}>
+              {g.voir.ouvrant}{m.titre}{g.voir.fermant}
             </a>
             {/* Le numéro reste sur la ligne du titre qu'il suit */}
             <span className={styles.insecable}>
               {"\u2060"}
-              <a className={styles.renvoi} href={`#${ancreDe(m.numero)}`} aria-label={`question ${m.numero}`}>
+              <a className={styles.renvoi} href={`#${ancre(m.numero)}`} aria-label={g.question(m.numero)}>
                 <span>{m.numero}</span>
               </a>
-              )
+              {g.voir.apres}
             </span>
           </span>
         );
@@ -143,18 +160,19 @@ function Photo({ image }: { image: ImageDuGuide }) {
   );
 }
 
-function Couvertures() {
+function Couvertures({ c: { g, vers } }: { c: Contexte }) {
   return (
     <figure className={styles.couvertures}>
       <div className={styles.couvRang}>
-        {COUVERTURES_DU_GUIDE.map((c) => (
-          <Link key={c.titre} className={styles.couv} href="/bibliotheque">
+        {couverturesDuGuide(g).map((c) => (
+          <Link key={c.titre} className={styles.couv} href={vers("/bibliotheque")}>
             <Image src={c.src} alt={c.alt} width={c.largeur} height={c.hauteur} sizes="(max-width: 560px) 30vw, 180px" />
             <span className={styles.couvTitre}>{c.titre}</span>
             <span className={styles.couvNote}>{c.note}</span>
           </Link>
         ))}
       </div>
+      {g.couverturesEnFrancais ? <figcaption className={styles.couvEnFrancais}>{g.couverturesEnFrancais}</figcaption> : null}
     </figure>
   );
 }
@@ -162,34 +180,36 @@ function Couvertures() {
 /** Une liste dont chaque ligne est « **Titre · précision** — *Accroche.* texte » se montre en cartes, dans ces questions */
 const EN_CARTES: string[] = ["age", "choix"];
 /** Les cinq pistes pour imaginer des choix (partie 7) : un pictogramme par carte */
-const PICTOS: Record<string, ReactNode> = {
-  Explorer: (
+const PICTOS: Record<number, ReactNode> = {
+  0: (
     <>
       <circle cx="12" cy="12" r="9" />
       <path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" />
     </>
   ),
-  "Changer de méthode": (
+  1: (
     <>
       <circle cx="8" cy="16" r="4" />
       <path d="M11 13l8-8M16 8l2 2M14 10l2 2" />
     </>
   ),
-  "Observer et réfléchir": (
+  2: (
     <>
       <circle cx="10.5" cy="10.5" r="6" />
       <path d="M15 15l5 5" />
     </>
   ),
-  "Faire un compromis": <path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z" />,
-  "Adopter une attitude": <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />,
+  3: <path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6h6zM19 7l-3 6h6z" />,
+  4: <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />,
 };
 const CARTE = /^\*\*([^*]+)\*\*\s+—\s+(?:\*([^*]+)\*\s*)?(.*)$/;
 
-function Corps({ partie }: { partie: Partie }) {
-  const place = IMAGES_DU_GUIDE[ancreDe(partie.numero)];
+function Corps({ partie, c }: { partie: Partie; c: Contexte }) {
+  const { langue, g } = c;
+  const place = imagesDuGuide(langue, g)[ancreDe(partie.numero)];
+  const decoupage = decoupageEnImages(langue, g);
   const enGrand = (image: "couvertures" | "schemas" | ImageDuGuide) => (
-    <div className={styles.large}>{image === "couvertures" ? <Couvertures /> : image === "schemas" ? <Schemas /> : <Photo image={image} />}</div>
+    <div className={styles.large}>{image === "couvertures" ? <Couvertures c={c} /> : image === "schemas" ? <Schemas t={g.schemas} /> : <Photo image={image} />}</div>
   );
   const bloc = (b: Bloc, i: number) => {
     switch (b.sorte) {
@@ -200,18 +220,18 @@ function Corps({ partie }: { partie: Partie }) {
               {b.tete ? (
                 <>
                   <strong>
-                    <EnLigne texte={b.tete} />
+                    <EnLigne texte={b.tete} c={c} />
                   </strong>{" "}
                 </>
               ) : null}
-              <EnLigne texte={b.texte} court={ancreDe(partie.numero) === "histoire-classique"} />
+              <EnLigne texte={b.texte} court={ancreDe(partie.numero) === "histoire-classique"} c={c} />
             </p>
           </Fragment>
         );
       case "intertitre":
         return (
           <h3 key={i}>
-            <EnLigne texte={b.texte} />
+            <EnLigne texte={b.texte} c={c} />
           </h3>
         );
       case "liste":
@@ -220,7 +240,7 @@ function Corps({ partie }: { partie: Partie }) {
         if (b.ordonnee && ancreDe(partie.numero) === "repartir")
           return (
             <div key={i} className={styles.large}>
-              <Parcours elements={b.elements} enLigne={(t) => <EnLigne texte={t} />} />
+              <Parcours elements={b.elements} enLigne={(t) => <EnLigne texte={t} c={c} />} t={g.parcours} />
             </div>
           );
         if (b.ordonnee)
@@ -228,7 +248,7 @@ function Corps({ partie }: { partie: Partie }) {
             <ol key={i} className={styles.etapes}>
               {b.elements.map((e) => (
                 <li key={e}>
-                  <EnLigne texte={e} />
+                  <EnLigne texte={e} c={c} />
                 </li>
               ))}
             </ol>
@@ -237,15 +257,15 @@ function Corps({ partie }: { partie: Partie }) {
         if (EN_CARTES.includes(ancreDe(partie.numero)) && b.elements.every((e) => CARTE.test(e)))
           return (
             <ul key={i} className={`${styles.large} ${styles.cartes} ${b.elements.length > 3 ? styles.cartesPetites : ""}`}>
-              {b.elements.map((e) => {
+              {b.elements.map((e, rang) => {
                 const [, tete, accroche, texte] = e.match(CARTE)!;
                 const [titre, precision] = tete.split(" · ");
                 return (
                   <li key={e} className={styles.carte}>
                     <p className={styles.carteTitre}>
-                      {PICTOS[titre] ? (
+                      {ancreDe(partie.numero) === "choix" && PICTOS[rang] ? (
                         <svg className={styles.cartePicto} viewBox="0 0 24 24" aria-hidden="true">
-                          {PICTOS[titre]}
+                          {PICTOS[rang]}
                         </svg>
                       ) : null}
                       {titre}
@@ -253,7 +273,7 @@ function Corps({ partie }: { partie: Partie }) {
                     </p>
                     {accroche ? <p className={styles.carteAccroche}>{accroche}</p> : null}
                     <p className={styles.carteTexte}>
-                      <EnLigne texte={texte} />
+                      <EnLigne texte={texte} c={c} />
                     </p>
                   </li>
                 );
@@ -265,7 +285,7 @@ function Corps({ partie }: { partie: Partie }) {
             <ul key={i} className={styles.liste}>
               {b.elements.map((e) => (
                 <li key={e}>
-                  <EnLigne texte={e} />
+                  <EnLigne texte={e} c={c} />
                 </li>
               ))}
             </ul>
@@ -279,7 +299,7 @@ function Corps({ partie }: { partie: Partie }) {
                   <path d="M8 8l8 8M16 8l-8 8" />
                 </svg>
                 <p>
-                  <EnLigne texte={e} court />
+                  <EnLigne texte={e} court c={c} />
                 </p>
               </li>
             ))}
@@ -305,7 +325,7 @@ function Corps({ partie }: { partie: Partie }) {
                 {b.rangs.map((r) => (
                   <tr key={r[0]}>
                     <th scope="row">
-                      <EnLigne texte={r[0]} />
+                      <EnLigne texte={r[0]} c={c} />
                       {b.entete.some((_, j) => replie(j)) ? (
                         <span className={styles.repliees}>
                           {r
@@ -315,9 +335,9 @@ function Corps({ partie }: { partie: Partie }) {
                         </span>
                       ) : null}
                     </th>
-                    {r.slice(1).map((c, j) => (
+                    {r.slice(1).map((cellule, j) => (
                       <td key={j} className={replie(j + 1) ? styles.replie : undefined}>
-                        <EnLigne texte={c} />
+                        <EnLigne texte={cellule} c={c} />
                       </td>
                     ))}
                   </tr>
@@ -331,16 +351,16 @@ function Corps({ partie }: { partie: Partie }) {
         return (
           <Fragment key={i}>
             {place && "avantDansMaClasse" in place ? enGrand(place.image) : null}
-            <aside className={styles.classe} aria-label="Dans ma classe">
-              <p className={styles.classeTitre}>Dans ma classe</p>
+            <aside className={styles.classe} aria-label={g.dansMaClasse}>
+              <p className={styles.classeTitre}>{g.dansMaClasse}</p>
               <p>
-                <EnLigne texte={b.texte} />
+                <EnLigne texte={b.texte} c={c} />
               </p>
               {b.elements ? (
                 <ul>
                   {b.elements.map((e) => (
                     <li key={e}>
-                      <EnLigne texte={e} />
+                      <EnLigne texte={e} c={c} />
                     </li>
                   ))}
                 </ul>
@@ -351,12 +371,12 @@ function Corps({ partie }: { partie: Partie }) {
         );
       case "exemple": {
         // La feuille d'écriture que reçoit l'élève : sa consigne, puis sa liste à cocher
-        const consigne = b.texte.replace(/^Consigne\s*:\s*/, "");
+        const consigne = b.texte.replace(new RegExp(`^${g.consigne}\\s*:\\s*`), "");
         return (
-          <figure key={i} className={styles.fiche} aria-label={`Exemple de consigne : ${b.titre.replace(/\.$/, "")}`}>
-            <p className={styles.ficheSorte}>Exemple</p>
+          <figure key={i} className={styles.fiche} aria-label={g.exempleDeConsigne(b.titre.replace(/\.$/, ""))}>
+            <p className={styles.ficheSorte}>{g.exemple}</p>
             <p className={styles.ficheTitre}>{b.titre.replace(/\.$/, "")}</p>
-            <p className={styles.ficheEtiquette}>Consigne</p>
+            <p className={styles.ficheEtiquette}>{g.consigne}</p>
             <p className={styles.ficheConsigne}>{consigne}</p>
             <p className={styles.ficheRappel}>{b.rappel}</p>
             <ul>
@@ -371,19 +391,19 @@ function Corps({ partie }: { partie: Partie }) {
         );
       }
       case "encart": {
-        const image = IMAGES_DES_ENCARTS[ancreDe(partie.numero)] ?? null;
+        const image = imagesDesEncarts(langue, g)[ancreDe(partie.numero)] ?? null;
         return (
-          <aside key={i} className={`${styles.encart} ${image ? (image.portrait ? styles.encartPortrait : styles.encartPaysage) : ""}`} aria-label="L’outil Il était une classe">
+          <aside key={i} className={`${styles.encart} ${image ? (image.portrait ? styles.encartPortrait : styles.encartPaysage) : ""}`} aria-label={g.outil}>
             <span className={styles.encartSigne} aria-hidden="true">
               <Dragon dessin="petit" />
             </span>
             <p>
-              <EnLigne texte={b.texte} />
+              <EnLigne texte={b.texte} c={c} />
             </p>
             {/* La fiche « Consigne » avant et après « Formuler » (partie 13), sur toute la largeur de l'encart */}
             {ancreDe(partie.numero) === "ia" ? (
               <div className={styles.encartLarge}>
-                <ConsigneDansLApp />
+                <ConsigneDansLApp t={g.formuler} />
               </div>
             ) : null}
             {image ? (
@@ -416,39 +436,39 @@ function Corps({ partie }: { partie: Partie }) {
           {bloc(b, i)}
           {i === ou && place && "apres" in place ? enGrand(place.image) : null}
           {/* Du livre à la scène (partie 4), en deux captures de l'application sous son paragraphe */}
-          {ancreDe(partie.numero) === "inventer" && b.sorte === "paragraphe" && b.tete?.startsWith("Découpez l’aventure") ? (
+          {ancreDe(partie.numero) === "inventer" && b.sorte === "paragraphe" && b.tete?.startsWith(g.reperes.decoupez) && decoupage.length ? (
             <div className={`${styles.large} ${styles.suite}`}>
-              {DECOUPAGE_EN_IMAGES.map((image) => (
+              {decoupage.map((image) => (
                 <Photo key={image.src} image={image} />
               ))}
             </div>
           ) : null}
           {/* Un choix et ses conséquences (partie 7), sous « Donnez une raison de choisir » */}
-          {ancreDe(partie.numero) === "choix" && b.sorte === "paragraphe" && b.tete === "Donnez une raison de choisir." ? (
+          {ancreDe(partie.numero) === "choix" && b.sorte === "paragraphe" && b.tete === g.reperes.raison ? (
             <div className={styles.large}>
-              <Choix />
+              <Choix t={g.choix} />
             </div>
           ) : null}
           {/* L'année d'un grand livre (partie 11), en frise sous « Dans l'année » */}
-          {ancreDe(partie.numero) === "temps" && b.sorte === "paragraphe" && b.tete === "Dans l’année." ? (
+          {ancreDe(partie.numero) === "temps" && b.sorte === "paragraphe" && b.tete === g.reperes.annee ? (
             <div className={styles.large}>
-              <Annee />
+              <Annee t={g.annee} />
             </div>
           ) : null}
           {/* La règle du dé (partie 9), en schéma sous son paragraphe */}
-          {ancreDe(partie.numero) === "objets" && b.sorte === "paragraphe" && b.tete?.startsWith("Le dé") ? <JetDeDe /> : null}
+          {ancreDe(partie.numero) === "objets" && b.sorte === "paragraphe" && b.tete?.startsWith(g.reperes.de) ? <JetDeDe t={g.de} /> : null}
         </Fragment>
       ))}
     </>
   );
 }
 
-function Sommaire() {
+function Sommaire({ c: { g, ancre } }: { c: Contexte }) {
   return (
     <ol className={styles.sommaireListe}>
-      {T.parties.map((p) => (
+      {g.texte.parties.map((p) => (
         <li key={p.numero}>
-          <a href={`#${ancreDe(p.numero)}`} data-numero={p.numero}>
+          <a href={`#${ancre(p.numero)}`} data-numero={p.numero}>
             <span className={styles.n}>{p.numero}</span>
             <span>{p.titre}</span>
           </a>
@@ -463,47 +483,57 @@ function Sommaire() {
  * design.md, « Guide… : maquettes », A2 validée le 30 octobre 2026) : une page de titre sur papier, le
  * sommaire collant, une colonne de lecture d'où débordent les images.
  */
-export default function Guide() {
+export default async function Guide({ params }: Props) {
+  const langue = langueOuSource((await params).langue);
+  setRequestLocale(langue);
+  const { guide: g } = PAGES[langue];
+  const T = g.texte;
+  const ancre = (numero: number) => g.ancres[numero - 1];
+  const vers = (interne: string) => {
+    const [page, cible] = interne.split("#");
+    return `${cheminDansLaLangue(langue, page)}${cible ? `#${cible}` : ""}`;
+  };
+  const c: Contexte = { langue, g, ancre, vers };
   return (
     <main className={styles.guide}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: enJsonLd(donneesDuGuide(T, adresseDuSite())) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: enJsonLd(donneesDuGuide(g, lesDeuxSites(), langue)) }} />
       <header className={styles.titre}>
         <div>
           <h1>{T.titre}</h1>
           <p className={styles.definition}>
-            <EnLigne texte={T.definition} />
+            <EnLigne texte={T.definition} c={c} />
           </p>
           <p className={styles.auteur}>
-            {T.auteur} Mis à jour le <time dateTime={DATE_DU_GUIDE}>{DATE_LISIBLE}</time>.
+            {T.auteur} {g.misAJour}<time dateTime={DATE_DU_GUIDE} className={langue === "fr" ? undefined : styles.insecable}>{formaterDate(langue, `${DATE_DU_GUIDE}T12:00:00Z`, { day: "numeric", month: "long", year: "numeric" }, "UTC")}</time>.
           </p>
         </div>
         {/* Visible dès l'ouverture, sans être l'élément du LCP (le titre) : chargé d'emblée, sans préchargement */}
         <Image className={styles.dragon} src="/accueil/dragon-grand-livre.webp" alt="" width={500} height={620} sizes="(max-width: 720px) 92px, 230px" loading="eager" />
       </header>
       <div className={styles.grille}>
-        <nav className={styles.sommaire} aria-label="Sommaire" data-sommaire>
-          <p className={styles.sommaireTitre}>Sommaire</p>
-          <Sommaire />
+        <nav className={styles.sommaire} aria-label={g.sommaire} data-sommaire>
+          <p className={styles.sommaireTitre}>{g.sommaire}</p>
+          <Sommaire c={c} />
         </nav>
         <article className={styles.article}>
           {/* La note de l'auteur, dans la forme de « Dans ma classe » : ce qui suit est un retour d'expérience */}
-          <aside className={`${styles.classe} ${styles.avant}`} aria-label="Avant de commencer">
-            <p className={styles.classeTitre}>Avant de commencer</p>
+          <aside className={`${styles.classe} ${styles.avant}`} aria-label={g.avantDeCommencer}>
+            <p className={styles.classeTitre}>{g.avantDeCommencer}</p>
             <p>
-              <EnLigne texte={T.avantDeCommencer} />
+              <EnLigne texte={T.avantDeCommencer} c={c} />
             </p>
           </aside>
           <section className={styles.bref} aria-labelledby="en-bref">
-            <h2 id="en-bref">En bref</h2>
+            <h2 id="en-bref">{g.enBref}</h2>
             <ul>
               {T.enBref.map((ligne) => (
                 <li key={ligne.chiffre}>
                   <span className={styles.chiffre}>{ligne.chiffre}</span>
                   <span>
-                    <EnLigne texte={ligne.texte} />
+                    <EnLigne texte={ligne.texte} c={c} />
                     <span className={styles.insecable}>
                       {"\u2060"}
-                      <a className={styles.renvoi} href={`#${ancreDe(ligne.partie)}`} aria-label={`question ${ligne.partie}`}>
+                      <a className={styles.renvoi} href={`#${ancre(ligne.partie)}`} aria-label={g.question(ligne.partie)}>
                         <span>{ligne.partie}</span>
                       </a>
                     </span>
@@ -512,13 +542,13 @@ export default function Guide() {
               ))}
             </ul>
           </section>
-          <nav className={styles.sommaireCourt} id="sommaire" aria-label="Sommaire" data-sommaire>
-            <p className={styles.sommaireTitre}>Sommaire</p>
-            <Sommaire />
+          <nav className={styles.sommaireCourt} id="sommaire" aria-label={g.sommaire} data-sommaire>
+            <p className={styles.sommaireTitre}>{g.sommaire}</p>
+            <Sommaire c={c} />
           </nav>
           {T.parties.map((p) => (
-            <section key={p.numero} className={styles.partie} id={ancreDe(p.numero)} data-partie={p.numero} aria-labelledby={`${ancreDe(p.numero)}-t`}>
-              <h2 id={`${ancreDe(p.numero)}-t`}>
+            <section key={p.numero} className={styles.partie} id={ancre(p.numero)} data-partie={p.numero} aria-labelledby={`${ancre(p.numero)}-t`}>
+              <h2 id={`${ancre(p.numero)}-t`}>
                 {/* Le numéro posé par la feuille de style : le texte de l'intertitre reste la seule question,
                     sans « 1Pourquoi… » pour un robot qui lit le HTML (audit du 7 novembre 2026) */}
                 <span className={styles.numero} aria-hidden="true">
@@ -526,15 +556,15 @@ export default function Guide() {
                 </span>
                 <span>{p.titre}</span>
               </h2>
-              <Corps partie={p} />
+              <Corps partie={p} c={c} />
             </section>
           ))}
           <section className={styles.lectures} aria-labelledby="plus-loin-t">
-            <h2 id="plus-loin-t">Pour aller plus loin</h2>
+            <h2 id="plus-loin-t">{g.plusLoin}</h2>
             <ul>
               {T.lectures.map((l) => (
                 <li key={l}>
-                  <EnLigne texte={l} />
+                  <EnLigne texte={l} c={c} />
                 </li>
               ))}
             </ul>
@@ -547,20 +577,20 @@ export default function Guide() {
         <div>
           <h2 id="fin-t">{T.fin.titre}</h2>
           <p className={styles.finTexte}>
-            <EnLigne texte={T.fin.texte} />
+            <EnLigne texte={T.fin.texte} c={c} />
           </p>
           <div className={styles.finSuite}>
-            {T.plusLoin.map((l) =>
+            {T.plusLoin.filter((l) => l.adresse !== ADRESSE_DES_RESSOURCES || LANGUES_DES_RESSOURCES.includes(langue)).map((l) =>
               l.adresse === "/" ? (
                 <p key={l.adresse} className={styles.essayer}>
-                  <Link href={l.adresse} className="btn btn--primaire btn--grand">
+                  <Link href={vers(l.adresse)} className="btn btn--primaire btn--grand">
                     {l.libelle}
                   </Link>
                 </p>
               ) : (
                 // Toute la ligne mène au lien, comme une phrase de choix du lecteur en ligne
                 <p key={l.adresse} className={styles.choix}>
-                  <Link href={l.adresse}>
+                  <Link href={vers(l.adresse)}>
                     {l.libelle}
                     <span aria-hidden="true">→</span>
                   </Link>
@@ -571,7 +601,7 @@ export default function Guide() {
         </div>
         <Image className={styles.dragonEndormi} src="/accueil/dragon-endormi.webp" alt="" width={720} height={559} sizes="(max-width: 720px) 150px, 230px" />
       </footer>
-      <SuiviDuSommaire total={T.parties.length} />
+      <SuiviDuSommaire total={T.parties.length} nom={g.sommaire} />
     </main>
   );
 }

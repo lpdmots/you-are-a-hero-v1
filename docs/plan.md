@@ -6238,7 +6238,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lots 1 à 4 autorisés le même jour et lots 5 à 7 le 29 novembre, chacun pour lui seul, et construits en
+  lots 1 à 4 autorisés le même jour et lots 5 à 8 le 29 novembre, chacun pour lui seul, et construits en
   local (plus bas) ; les autres attendent son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
@@ -6795,6 +6795,81 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    données structurées ; propriété Search Console de `onceuponaclassroom.com`,
    enregistrement DNS dicté. Sans migration. *Dépend de 2. Preuve :* chaque
    page lue dans les quatre langues ; `hreflang` vérifié sur le plan du site.
+   **Construit en local le 29 novembre 2026** (autorisé le même jour pour ce lot seul,
+   « lance le lot 8 dans un autre chat »), un commit, sans migration, rien poussé, rien
+   ouvert ni réglé chez un fournisseur, aucun appel d'IA :
+   - *Textes :* un fichier par page et par langue, `app/src/langues/pages/<langue>/`
+     (accueil, « Aide », guide, auteur seul, professeurs de langue, textes juridiques et
+     modèles, en-tête et pied, `llms.txt` et données structurées) ; le type commun refuse
+     un texte sans ses quatre traductions. La bibliothèque, ses fiches, « Signaler ce
+     livre » et ses refus, les pages d'un livre absent ou indisponible, dans le catalogue
+     `bibliotheque`. Le guide est adapté à chaque pays (niveaux, calendrier compté depuis
+     la fin des cours, programme officiel lu et lié, lectures ouvertes), la première
+     personne et le vécu du porteur inchangés. Chaque lien d'une page garde sa langue, ceux
+     des entrées compris (ils menaient au site anglais), et un livre de la bibliothèque
+     s'ouvre dans la langue de la page d'où l'on vient (`/de/lire/…`).
+   - *Page des professeurs de langue,* dans les cinq langues
+     (`/livre-jeu-en-langue-etrangere`, F16-AC40), conçue avec impeccable, sans critique ni
+     vidéo : le même passage sur quatre feuillets, un par langue
+     ([design](design.md#page-des-professeurs-de-langue-29-novembre-2026)).
+   - *Juridique :* la version française fait foi, chaque traduction le dit et y mène. Ajoutés
+     en français aussi : l'achat garde le pays ; Link vend dans certains pays hors de
+     l'Union, deux phrases qui ne paraissent que l'interrupteur « Ventes hors de l'Union »
+     allumé (`documentDuJour`). Rien de faux ne se lit donc avant l'ouverture.
+   - *Référencement :* titres et descriptions dans les mots de chaque pays, `hreflang` sur les
+     pages et les deux plans de site, `robots.txt`, `sitemap.xml` et `llms.txt` propres au
+     domaine des langues, données structurées avec `inLanguage`, image de partage par
+     langue, mesure d'audience sur les adresses traduites (elle ne les reconnaissait pas).
+     Réglages à faire par le porteur : `app/README.md`, « Langues, lot 8 ».
+   - *Frontières :* une vidéo, un document ou un livre français ne paraît pas sous une autre
+     langue. Vidéos masquées ; « Ressources » dit en une phrase que les documents sont en
+     français, hors du plan et des menus ; l'accueil montre les deux livres imprimés, dits en
+     français ; la bibliothèque le dit aussi. Chacun reparaît seul quand il est déclaré dans
+     sa langue (lots 9 à 11).
+   - *Captures :* 31 par langue (124 en tout) et l'image de partage, prises sur une histoire
+     d'essai écrite dans chaque langue et sur « La dernière traversée du Cormoran » traduite,
+     en base locale ; toute adresse d'IA y est coupée, la correction montrée étant fabriquée
+     dans le navigateur.
+   - *Français :* rendu comparé avant et après, page par page (texte, liens, métadonnées,
+     données structurées) : inchangé, hors du lien de la page des professeurs au pied, de sa
+     question dans l'« Aide », de la ligne « le pays de l'acheteur » et de sa date.
+   - *Preuve :* `tests/unitaires/pages-publiques-langues.test.ts` (F16-AC05, AC36, AC37, AC38,
+     AC40) ; chaque page rendue dans les quatre langues sans mot français repère, sans lien
+     qui sorte de la langue, sans débordement à 1366 ni à 390
+     (`langues-pages-publiques`) ; relecture indépendante par langue sur captures (8 sur 10 dans les quatre langues, environ 375 retouches),
+     corrigée. Vérification (762 tests) et tests contre la base (547) verts. Aucun
+     parcours Playwright lancé, selon sa règle.
+   - **Précisions prises en construisant, à faire confirmer par lui** (recommandé : oui à
+     toutes) :
+     1. *Page des professeurs :* liée au pied (« Écrire en langue étrangère », sous « Écrire
+        seul un livre-jeu ») et sous une question de l'« Aide », « Peut-on écrire un livre dans
+        une autre langue ? », nulle part ailleurs, comme la page de l'auteur seul.
+     2. *Passage 27 de l'accueil hors du français :* ses deux livres imprimés, dits écrits en
+        français par ses élèves, leurs couvertures menant à leur fiche, plutôt que le passage
+        retiré.
+     3. *« Ressources » sans documents :* une courte page hors des moteurs, plutôt qu'une page
+        introuvable ; les modèles juridiques restent dans l'« Aide ».
+     4. *Couvertures du guide et bibliothèque :* les livres français s'y montrent, une ligne
+        disant qu'ils sont en français, jusqu'au lot 11.
+     5. *Vécu du porteur :* ses classes et ses âges français gardés, avec l'âge des élèves ;
+        seuls les conseils généraux s'adaptent au pays.
+     6. *Conditions traduites :* sans « un modèle est fourni dans l'aide », faux tant que la
+        lettre aux familles n'existe pas dans la langue (lot 9).
+     7. *« Il était une classe » hors du français :* nommé par son adresse seulement
+        (`iletaituneclasse.com`), la marque étant « Once Upon a Classroom ».
+     8. *« Professeur des écoles en France » :* c'est sa décision de présentation (F16.9), gardée à
+        la signature et au guide ; mais les couvertures montrées disent « Müllheim », une ville
+        d'Allemagne, que deux relecteurs ont relevée. Les textes ne disent donc nulle part que ses
+        élèves sont en France. Si sa classe n'y est pas, recommandé : « professeur des écoles
+        français ».
+   - *Vu, non repris :* la description française du guide dit encore « 14 questions » (il en a
+     15) ; dans l'application, un adulte d'une autre langue voit les tutos français (lot 10) ;
+     la page introuvable garde `/` sur son logo ; la photo des livres et la feuille d'aventure
+     d'« Électro Nick » sont des documents français, dits tels ; « Librogame® » est peut-être
+     une marque de l'éditeur EL en Italie, le mot étant aussi celui du genre, au glossaire ;
+     les liens repris du français (Larousse, diagrams.net) n'ont pas été rouverts ; en français
+     comme ailleurs, un paragraphe collé sous une liste (Confidentialité) et les deux signatures
+     du contrat type sur une ligne.
 9. **Ressources.** Les 22 documents dans chaque langue, au format A4 et
    Letter, « Le livre-jeu et les programmes » par pays et pour les États-Unis
    (F16-AC33). Sans migration. *Dépend de 2, 3 et 4. Preuve :* le test des

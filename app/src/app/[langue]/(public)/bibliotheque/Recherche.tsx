@@ -1,10 +1,12 @@
 "use client";
 
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icone } from "@/composants/Icone";
 import { AGES } from "@/domaine/aides-ia";
-import { chercheEnAdresse, demandeDepuis, NOM_DES_TYPES, nomDeLAge, type Demande } from "@/domaine/bibliotheque-publique";
+import { chercheEnAdresse, demandeDepuis, type Demande } from "@/domaine/bibliotheque-publique";
+import { cheminDansLaLangue } from "@/langues/adresses";
 import styles from "./bibliotheque.module.css";
 
 /**
@@ -15,6 +17,8 @@ import styles from "./bibliotheque.module.css";
  */
 export function Recherche({ demande, trouves, total }: { demande: Demande; trouves: number; total: number }) {
   const routeur = useRouter();
+  const t = useTranslations("bibliotheque");
+  const ici = cheminDansLaLangue(useLocale(), "/bibliotheque");
   const [q, setQ] = useState(demande.q);
   const minuterie = useRef<ReturnType<typeof setTimeout> | null>(null);
   // La demande en cours, gardée ici : deux filtres changés coup sur coup s'ajoutent, sans attendre que la page relise l'adresse
@@ -22,7 +26,7 @@ export function Recherche({ demande, trouves, total }: { demande: Demande; trouv
   // Un filtre changé ferme le tiroir : la liste change sous lui
   const aller = (d: Demande) => {
     courante.current = d;
-    routeur.replace(`/bibliotheque${chercheEnAdresse(d)}`, { scroll: false });
+    routeur.replace(`${ici}${chercheEnAdresse(d)}`, { scroll: false });
   };
   useEffect(() => () => void (minuterie.current && clearTimeout(minuterie.current)), []);
   // L'adresse relue (retour en arrière, lien suivi) fait foi
@@ -37,40 +41,40 @@ export function Recherche({ demande, trouves, total }: { demande: Demande; trouv
     minuterie.current = setTimeout(() => aller({ ...courante.current, q: v.trim() }), 300);
   };
   return (
-    <form className={styles.recherche} action="/bibliotheque" method="get" role="search" onSubmit={(e) => (e.preventDefault(), aller({ ...courante.current, q: q.trim() }))}>
+    <form className={styles.recherche} action={ici} method="get" role="search" onSubmit={(e) => (e.preventDefault(), aller({ ...courante.current, q: q.trim() }))}>
       <label className={styles.cherche}>
         <Icone nom="loupe" />
-        <span className="vh">Chercher un livre</span>
-        <input type="search" name="q" value={q} onChange={(e) => taper(e.target.value)} placeholder="Chercher un titre ou un mot…" maxLength={80} />
+        <span className="vh">{t("recherche.chercher")}</span>
+        <input type="search" name="q" value={q} onChange={(e) => taper(e.target.value)} placeholder={t("recherche.exemple")} maxLength={80} />
       </label>
       <label className={styles.filtre}>
-        <span className="vh">Âge des lecteurs</span>
+        <span className="vh">{t("recherche.age")}</span>
         <select name="age" value={demande.age ?? ""} onChange={(e) => aller({ ...courante.current, age: (e.target.value || null) as Demande["age"] })}>
-          <option value="">Tous les âges</option>
+          <option value="">{t("recherche.tousLesAges")}</option>
           {AGES.map((a) => (
             <option key={a} value={a}>
-              {nomDeLAge(a)}
+              {t(`ages.${a}`)}
             </option>
           ))}
         </select>
       </label>
       <label className={styles.filtre}>
-        <span className="vh">Type de récit</span>
+        <span className="vh">{t("recherche.type")}</span>
         <select name="type" value={demande.type ?? ""} onChange={(e) => aller({ ...courante.current, type: (e.target.value || null) as Demande["type"] })}>
-          <option value="">Tous les types</option>
-          <option value="choix">{NOM_DES_TYPES.choix}</option>
-          <option value="classique">{NOM_DES_TYPES.classique}</option>
+          <option value="">{t("recherche.tousLesTypes")}</option>
+          <option value="choix">{t("typesAuPluriel.choix")}</option>
+          <option value="classique">{t("typesAuPluriel.classique")}</option>
         </select>
       </label>
-      <div className={`bascule ${styles.tri}`} role="group" aria-label="Trier">
-        {(["recents", "aimes"] as const).map((t) => (
-          <button key={t} type="button" aria-pressed={demande.tri === t} data-choisi={demande.tri === t || undefined} onClick={() => aller({ ...courante.current, tri: t })}>
-            {t === "recents" ? "Les plus récents" : "Les plus aimés"}
+      <div className={`bascule ${styles.tri}`} role="group" aria-label={t("recherche.trier")}>
+        {(["recents", "aimes"] as const).map((tri) => (
+          <button key={tri} type="button" aria-pressed={demande.tri === tri} data-choisi={demande.tri === tri || undefined} onClick={() => aller({ ...courante.current, tri })}>
+            {t(`recherche.${tri}`)}
           </button>
         ))}
       </div>
       <p className={styles.compte} aria-live="polite">
-        {trouves === total ? `${total} livre${total > 1 ? "s" : ""}` : `${trouves} livre${trouves > 1 ? "s" : ""} sur ${total}`}
+        {trouves === total ? t("recherche.total", { total }) : t("recherche.trouves", { trouves, total })}
       </p>
     </form>
   );

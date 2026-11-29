@@ -68,7 +68,7 @@ export const etoiles: Catalogue["etoiles"] = {
   recharge: {
     titre: "You have no stars left",
     recharger: "Top up · {prix}",
-    rien: "No request was sent on your part. Everything else carries on: writing, making the PDF, sharing.",
+    rien: "No request was sent. Everything else carries on: writing, making the PDF, sharing.",
     nom: "Top-up",
     pourQuoi: "for AI tools in all your projects",
     prix: "<strong>{prix}</strong> once",

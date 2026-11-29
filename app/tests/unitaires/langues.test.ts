@@ -218,6 +218,8 @@ function sansTermesPlusLongs(texte: string, nom: string): string {
   const plusLongs = GLOSSAIRE.filter((t) => t !== terme)
     .flatMap((t) => t.formes.fr)
     .concat(["récit à choix", "récits à choix"])
+    // « Aucune demande n’est partie » : le verbe, non la partie du récit
+    .concat(["n'est partie"])
     .filter((f) => terme.formes.fr.some((g) => f !== g && f.includes(g)));
   return plusLongs.reduce((t, f) => t.replace(new RegExp(f.replace(/'/g, "['’]"), "gi"), " "), texte);
 }

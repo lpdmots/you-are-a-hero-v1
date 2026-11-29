@@ -7,10 +7,17 @@ import v from "./VisiteEnVideo.module.css";
 /**
  * La visite en vidéo de l'accueil (design.md, « Accueil en livre-jeu ») : un bouton sur l'image de
  * la première page, qui ouvre une fenêtre ; la vidéo ne part qu'à ce clic, jamais seule ni en
- * boucle. Un clic sur l'image l'ouvre aussi, un clic hors du cadre la ferme (porteur, 24 octobre 2026). Sans fichier, la fenêtre dit qu'elle arrive (en développement seulement : l'accueil ne
- * montre pas le bouton en production tant que la vidéo n'existe pas).
+ * boucle. Un clic sur l'image l'ouvre aussi, un clic hors du cadre la ferme (porteur, 24 octobre 2026).
  */
-export function VisiteEnVideo({ video, sousTitres }: { video: string | null; sousTitres: string | null }) {
+export function VisiteEnVideo({
+  video, sousTitres, langue, nomDeLaLangue, textes: t,
+}: {
+  video: string;
+  sousTitres: string | null;
+  langue: string;
+  nomDeLaLangue: string;
+  textes: { lancer: string; fenetre: string; fermer: string };
+}) {
   const fenetre = useRef<HTMLDialogElement>(null);
   const lecteur = useRef<HTMLVideoElement>(null);
   const ouvrir = () => {
@@ -35,12 +42,12 @@ export function VisiteEnVideo({ video, sousTitres }: { video: string | null; sou
             <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
           </svg>
         </span>
-        <span className={v.texte}>Découvrir l’outil en vidéo</span>
+        <span className={v.texte}>{t.lancer}</span>
       </button>
       <dialog
         ref={fenetre}
         className={styles.visite}
-        aria-label="Le tour de l’outil, en vidéo"
+        aria-label={t.fenetre}
         onClose={() => lecteur.current?.pause()}
         onClick={(e) => {
           // Un clic sur le fond assombri arrive sur la fenêtre elle-même, hors de son cadre : il la ferme
@@ -50,17 +57,13 @@ export function VisiteEnVideo({ video, sousTitres }: { video: string | null; sou
           if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) f.close();
         }}
       >
-        {video ? (
-          <video ref={lecteur} controls playsInline preload="none" poster={video.replace(/\.mp4$/, ".webp")}>
-            <source src={video} type="video/mp4" />
-            {/* Sous-titres proposés par le lecteur (bouton CC), pas affichés d'office : ils couvraient l'image (porteur, 24 octobre 2026) */}
-            {sousTitres ? <track kind="subtitles" src={sousTitres} srcLang="fr" label="Français" /> : null}
-          </video>
-        ) : (
-          <p className={styles.visiteAVenir}>La vidéo arrive : une minute trente, sous-titrée, pour voir l’outil en classe.</p>
-        )}
+        <video ref={lecteur} controls playsInline preload="none" poster={video.replace(/\.mp4$/, ".webp")}>
+          <source src={video} type="video/mp4" />
+          {/* Sous-titres proposés par le lecteur (bouton CC), pas affichés d'office : ils couvraient l'image (porteur, 24 octobre 2026) */}
+          {sousTitres ? <track kind="subtitles" src={sousTitres} srcLang={langue} label={nomDeLaLangue} /> : null}
+        </video>
         <form method="dialog">
-          <button className={styles.fermerVisite}>Fermer</button>
+          <button className={styles.fermerVisite}>{t.fermer}</button>
         </form>
       </dialog>
     </>

@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import { Coeur } from "@/composants/Coeur";
 import { Icone } from "@/composants/Icone";
-import { NOM_DU_TYPE, nomDeLAge, type LivrePublie } from "@/domaine/bibliotheque-publique";
+import type { LivrePublie } from "@/domaine/bibliotheque-publique";
+import { cheminDansLaLangue } from "@/langues/adresses";
 import { Couverture } from "./Bibliotheque";
 import { Signaler } from "./Signaler";
 import styles from "./bibliotheque.module.css";
@@ -18,6 +20,8 @@ import styles from "./bibliotheque.module.css";
  */
 export function Tiroir({ livre, retour, pied }: { livre: LivrePublie; retour: string; pied?: ReactNode }) {
   const routeur = useRouter();
+  const t = useTranslations("bibliotheque");
+  const langue = useLocale();
   const ref = useRef<HTMLElement>(null);
   const fermer = () => routeur.push(retour, { scroll: false });
 
@@ -42,7 +46,7 @@ export function Tiroir({ livre, retour, pied }: { livre: LivrePublie; retour: st
     <>
       <div className={styles.voile} onClick={fermer} aria-hidden="true" />
       <aside ref={ref} className={styles.tiroir} role="dialog" aria-modal="true" aria-labelledby="tiroir-t">
-        <Link href={retour} scroll={false} className={`btn btn--discret ${styles.fermer}`} aria-label="Fermer">
+        <Link href={retour} scroll={false} className={`btn btn--discret ${styles.fermer}`} aria-label={t("fiche.fermer")}>
           <Icone nom="fermer" />
         </Link>
         <div className={styles.tiroirCorps}>
@@ -57,20 +61,20 @@ export function Tiroir({ livre, retour, pied }: { livre: LivrePublie; retour: st
             <p className={styles.presentation}>{livre.presentation}</p>
             <dl className={styles.reperes}>
               <div>
-                <dt>Lecteurs</dt>
-                <dd>{nomDeLAge(livre.age)}</dd>
+                <dt>{t("fiche.lecteurs")}</dt>
+                <dd>{t(`ages.${livre.age}`)}</dd>
               </div>
               <div>
-                <dt>Type</dt>
+                <dt>{t("fiche.type")}</dt>
                 <dd>
-                  {livre.aChoix ? `Livre-jeu : tu choisis la suite${livre.passages ? ` (${livre.passages} passages)` : ""}` : `${NOM_DU_TYPE.classique}, qui se lit du début à la fin`}
+                  {livre.aChoix ? t("fiche.livreJeu", { passages: livre.passages }) : t("fiche.classique")}
                 </dd>
               </div>
             </dl>
             <div className={styles.lire}>
-              <Link className="btn btn--primaire" href={`/lire/bibliotheque/${livre.adresse}`}>
+              <Link className="btn btn--primaire" href={cheminDansLaLangue(langue, `/lire/bibliotheque/${livre.adresse}`)}>
                 <Icone nom="livre" />
-                Lire le livre
+                {t("fiche.lire")}
               </Link>
               <Coeur adresse={livre.adresse} nombre={livre.coeurs} />
             </div>

@@ -1,11 +1,30 @@
 import type { ReactNode } from "react";
 import type { Document } from "@/domaine/textes-publics";
+import { adresseDansLaLangue } from "@/langues/adresses";
+import type { Langue } from "@/langues/langues";
+import { PAGES } from "@/langues/pages";
+import { lesDeuxSites } from "@/serveur/langues";
 import styles from "./public.module.css";
 
 /** Une ligne, l'adresse de contact devenue un lien. */
 function Ligne({ texte }: { texte: string }) {
   const morceaux = texte.split(/([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/);
   return <>{morceaux.map((m, i) => (i % 2 ? <a key={i} href={`mailto:${m}`}>{m}</a> : m))}</>;
+}
+
+/** Une traduction dit que la version française fait foi, et y mène (F16.9). */
+function FaitFoi({ langue, interne }: { langue: Langue; interne: string }) {
+  const t = PAGES[langue].juridique.faitFoi;
+  if (!t.lien) return null;
+  return (
+    <p className={styles.maj}>
+      {t.avant}
+      <a href={adresseDansLaLangue("fr", interne, lesDeuxSites())} hrefLang="fr">
+        {t.lien}
+      </a>
+      {t.apres}
+    </p>
+  );
 }
 
 /** L'ancre d'une section. */
@@ -30,18 +49,20 @@ function Paragraphes({ lignes }: { lignes: string[] }) {
   return <>{blocs}</>;
 }
 
-/** Une page de texte public : titre, chapeau, date de mise à jour, puis ses sections. */
-export function PageDeTexte({ document, avant, apres }: { document: Document; avant?: ReactNode; apres?: ReactNode }) {
+/** Une page de texte public : titre, chapeau, date de mise à jour, puis ses sections. `interne` : son adresse en mots français. */
+export function PageDeTexte({ document, langue, interne, avant, apres }: { document: Document; langue: Langue; interne: string; avant?: ReactNode; apres?: ReactNode }) {
+  const c = PAGES[langue].cadre;
   return (
     <main>
       <article className={styles.texte}>
         <h1>{document.titre}</h1>
         <p className={styles.chapeau}>{document.chapeau}</p>
-        <p className={styles.maj}>Mis à jour le {document.misAJour}</p>
+        <p className={styles.maj}>{c.misAJourLe(document.misAJour)}</p>
+        <FaitFoi langue={langue} interne={interne} />
         {avant}
         {/* Un long texte a son sommaire : l'école y cherche une rubrique */}
         {document.sections.length > 4 ? (
-          <nav className={styles.sommaire} aria-label="Sur cette page">
+          <nav className={styles.sommaire} aria-label={c.surCettePage}>
             <ul>
               {document.sections.map((s) => (
                 <li key={s.titre}>

@@ -8,7 +8,7 @@ import styles from "./guide.module.css";
  * sommaire collant ; sur téléphone, un bouton « Sommaire », une fois le sommaire dépassé, qui dit la
  * question en cours.
  */
-export function SuiviDuSommaire({ total }: { total: number }) {
+export function SuiviDuSommaire({ total, nom }: { total: number; nom: string }) {
   const [enCours, setEnCours] = useState<number | null>(null);
   const [depasse, setDepasse] = useState(false);
 
@@ -52,7 +52,7 @@ export function SuiviDuSommaire({ total }: { total: number }) {
 
   return (
     <a className={styles.versSommaire} href="#sommaire" hidden={!depasse}>
-      Sommaire
+      {nom}
       {enCours !== null ? (
         <span className={styles.ou}>
           · {enCours} / {total}

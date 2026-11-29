@@ -13,7 +13,7 @@ type Taille = "petit" | "grand";
  * Un clic sur l'animal (`data-basculer`, demandé par le porteur le 23 octobre 2026) passe à l'autre
  * livre.
  */
-export function LivreChoisi({ scenes, images, prix }: { scenes: number; images: number; prix: string }) {
+export function LivreChoisi({ prix, textes: t }: { prix: string; textes: { groupe: string; petit: string; petitImages: string; gratuit: string; grand: string; grandPass: string; parLivre: string } }) {
   const [taille, setTaille] = useState<Taille>("petit");
   const groupe = useRef<HTMLDivElement>(null);
   const choisir = (t: Taille) => {
@@ -45,22 +45,22 @@ export function LivreChoisi({ scenes, images, prix }: { scenes: number; images: 
     return () => animal.removeEventListener("click", basculer);
   }, []);
   return (
-    <div ref={groupe} className={styles.tailles} role="group" aria-label="La taille de votre livre">
+    <div ref={groupe} className={styles.tailles} role="group" aria-label={t.groupe}>
       <button type="button" className={styles.taille} aria-pressed={taille === "petit"} onClick={() => choisir("petit")}>
         <span>
-          Un livre jusqu’à {scenes} scènes{" "}
-          <small>et {images} images</small>
+          {t.petit}{" "}
+          <small>{t.petitImages}</small>
         </span>{" "}
-        <span className={styles.tarif}>Gratuit</span>
+        <span className={styles.tarif}>{t.gratuit}</span>
       </button>
       <button type="button" className={styles.taille} aria-pressed={taille === "grand"} onClick={() => choisir("grand")}>
         <span>
-          Un grand livre{" "}
-          <small>sans limite, avec le pass du livre</small>
+          {t.grand}{" "}
+          <small>{t.grandPass}</small>
         </span>{" "}
         <span className={styles.tarif}>
           {prix}{" "}
-          <small>par livre</small>
+          <small>{t.parLivre}</small>
         </span>
       </button>
     </div>
