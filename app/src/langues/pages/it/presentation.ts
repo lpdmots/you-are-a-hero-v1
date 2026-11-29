@@ -9,7 +9,7 @@ export const presentation: PagesPubliques["presentation"] = {
   histoireClassique:
     "Lo strumento serve anche a scrivere una storia classica, che si legge dall’inizio alla fine, senza scelte né numeri di paragrafo: una fiaba, un racconto d’avventura, un romanzo. L’insegnante sceglie il tipo di storia creando il progetto; la preparazione, la scrittura degli alunni, la rilettura, il PDF e la lettura online sono gli stessi.",
   systeme: "Browser web",
-  metierDuFondateur: "Maestro di scuola primaria in Francia",
+  metierDuFondateur: "Maestro francese di scuola primaria",
   offres: {
     gratuit: "Gratis",
     pass: "Pass del libro",
@@ -43,7 +43,7 @@ export const presentation: PagesPubliques["presentation"] = {
     etoiles: (o) => `Gli aiuti dell’IA, facoltativi e solo per l’insegnante, si pagano in stelle, di cui ${o.etoilesOffertes} in regalo all’iscrizione.`,
     quiLeFait: "Chi lo fa",
     auteur: (editeur, contact) =>
-      `Ideato da Nicolas Coussot, maestro di scuola primaria in Francia: prima una storia classica con la sua classe, poi sei anni di librogame, con strumenti che ha migliorato fino a questo. Pubblicato da ${editeur}. Contatto: ${contact}.`,
+      `Ideato da Nicolas Coussot, maestro francese di scuola primaria: prima una storia classica con la sua classe, poi sei anni di librogame, con strumenti che ha migliorato fino a questo. Pubblicato da ${editeur}. Contatto: ${contact}.`,
     pages: "Pagine",
     accueil: ["Pagina iniziale", "lo strumento, i due tipi di storia, un progetto in tre fasi, due libri scritti da una classe, i prezzi."],
     bibliotheque: ["La biblioteca", "librogame e storie classiche scritti da classi con lo strumento, da leggere online gratis e senza account; per ora in francese."],

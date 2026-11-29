@@ -9,7 +9,7 @@ export const presentation: PagesPubliques["presentation"] = {
   histoireClassique:
     "La herramienta sirve también para escribir una historia clásica, que se lee de principio a fin, sin opciones ni números de sección: un cuento, un relato de aventuras, una novela. El docente elige el tipo de historia al crear el proyecto; la preparación, la escritura de los alumnos, la revisión, el PDF y la lectura en línea son iguales.",
   systeme: "Navegador web",
-  metierDuFondateur: "Maestro de Primaria",
+  metierDuFondateur: "Maestro francés de Primaria",
   offres: {
     gratuit: "Gratis",
     pass: "Pase del libro",
@@ -43,7 +43,7 @@ export const presentation: PagesPubliques["presentation"] = {
     etoiles: (o: Offre) => `Las ayudas de IA, opcionales y solo para el docente, se pagan con estrellas, ${o.etoilesOffertes} de regalo al crear la cuenta.`,
     quiLeFait: "Quién lo hace",
     auteur: (editeur: string, contact: string) =>
-      `Creado por Nicolas Coussot, maestro de Primaria en Francia: primero una historia clásica con su clase, después seis años de librojuegos, con herramientas que ha ido mejorando hasta esta. Editado por ${editeur}. Contacto: ${contact}.`,
+      `Creado por Nicolas Coussot, maestro francés de Primaria: primero una historia clásica con su clase, después seis años de librojuegos, con herramientas que ha ido mejorando hasta esta. Editado por ${editeur}. Contacto: ${contact}.`,
     pages: "Páginas",
     accueil: ["Inicio", "la herramienta, los dos tipos de historia, un proyecto en tres pasos, libros de clase, los precios."],
     bibliotheque: ["La biblioteca", "librojuegos e historias clásicas escritos por clases con la herramienta, para leer en línea gratis, sin cuenta; de momento, en francés."],

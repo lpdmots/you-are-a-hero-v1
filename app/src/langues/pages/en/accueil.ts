@@ -139,7 +139,7 @@ export const accueil: PagesPubliques["accueil"] = {
     outils:
       "It all began with a classic story I wrote with my pupils. For six years now, my class has been making gamebooks. Project after project, I improved my tools until they became this one, which takes pupils from the first idea to the finished book.",
     question: "A question, an idea? Write to me:",
-    signature: "Nicolas, primary teacher in France",
+    signature: "Nicolas, primary teacher from France",
     fin: "THE END",
     souris: "A mouse nibbling the corner of the page",
     dragonEndormi: "The dragon has fallen asleep on his book",

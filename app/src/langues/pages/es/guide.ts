@@ -4,7 +4,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
   titre: "Cómo escribir un librojuego con tu clase",
   definition:
     "Un librojuego es un relato dividido en escenas numeradas en el que el lector elige cómo sigue: al final de una escena, pasa al número que ha elegido. También se habla de historia interactiva o de ficción interactiva. Escribirlo con tu clase es inventar la aventura entre todos y repartirse después la escritura de las escenas, que el docente enlaza en un solo libro.",
-  auteur: "Por Nicolas Coussot, maestro de Primaria en Francia, seis años de librojuegos con su clase.",
+  auteur: "Por Nicolas Coussot, maestro francés de Primaria, seis años de librojuegos con su clase.",
   avantDeCommencer:
     "Esta guía reúne lo que he aprendido en seis años de librojuegos con mis alumnos, con mis aciertos y mis errores. No son reglas: cada clase es distinta, y seguro que encontrarás otras maneras de hacerlo. Quédate con lo que te sirva. La mayoría de las partes valen también para una historia clásica (→ histoire-classique).",
   enBref: [
@@ -550,7 +550,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Imprimir.",
-          texte: "Basta con una imprenta en línea que imprima pocos ejemplares. Ofrece el libro en preventa a las familias, con un interior en blanco y negro o en color, a elegir. Decide el formato de antemano: el precio sube rápido. Precio de un ejemplar en 2026, en Francia, a título orientativo y sin gastos de envío:",
+          texte: "Basta con una imprenta en línea que imprima pocos ejemplares. Ofrece el libro en preventa a las familias, con un interior en blanco y negro o en color, a elegir. Decide el formato de antemano: el precio sube rápido. Precio de un ejemplar en 2026, a título orientativo y sin gastos de envío:",
         },
         {
           sorte: "tableau",
@@ -679,7 +679,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
 
 export const guide: PagesPubliques["guide"] = {
   description: "El método de un maestro de Primaria, en 15 preguntas, para escribir un librojuego con tu clase: historia, opciones, caminos, impresión.",
-  metier: "Maestro de Primaria",
+  metier: "Maestro francés de Primaria",
   sujets: ["Librojuego", "Historia interactiva", "Escritura colaborativa en clase"],
   imageDePartage: "«Le labyrinthe oublié» abierto por su hoja de aventura, junto a «Électro Nick»: dos librojuegos en francés escritos por una clase e impresos.",
   texte,

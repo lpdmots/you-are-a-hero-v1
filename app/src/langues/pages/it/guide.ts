@@ -3,14 +3,14 @@ import type { PagesPubliques } from "../fr";
 /** Le guide en italien (F14-AC52, AC53 ; F16, lot 8) : son texte, adapté à l'école italienne, et ce qui l'entoure. */
 export const guide: PagesPubliques["guide"] = {
   description: "Il metodo di un maestro di scuola primaria, in 15 domande, per scrivere un librogame in classe: storia, scelte, percorsi, stampa.",
-  metier: "Maestro di scuola primaria in Francia",
+  metier: "Maestro francese di scuola primaria",
   sujets: ["Librogame", "Libro-gioco", "Scrittura collaborativa in classe"],
   imageDePartage: "«Le labyrinthe oublié» aperto sulla sua scheda d’avventura, accanto a «Électro Nick»: due librogame scritti da una classe e stampati.",
   texte: {
     titre: "Come scrivere un librogame in classe",
     definition:
       "Un librogame, o libro-gioco, è un racconto diviso in scene numerate in cui il lettore sceglie come proseguire: alla fine di una scena va al numero della sua scelta. Si parla anche di storia interattiva o di racconto a bivi. Scriverlo con la classe significa inventare insieme l’avventura, poi dividersi la scrittura delle scene, che l’insegnante collega in un solo libro.",
-    auteur: "Di Nicolas Coussot, maestro di scuola primaria in Francia, sei anni di librogame con la sua classe.",
+    auteur: "Di Nicolas Coussot, maestro francese di scuola primaria, sei anni di librogame con la sua classe.",
     avantDeCommencer:
       "Questa guida raccoglie quello che ho imparato in sei anni di librogame con i miei alunni: quello che è riuscito e quello che ho sbagliato. Non sono regole: ogni classe è diversa, e troverai di certo altri modi di procedere. Prendi quello che ti serve. La maggior parte delle domande vale anche per una storia classica (→ histoire-classique).",
     enBref: [
@@ -18,7 +18,7 @@ export const guide: PagesPubliques["guide"] = {
       { chiffre: "20 ore", texte: "di lavoro per te su un libro lungo: preparare la struttura del libro e le consegne, rileggere, aggiungere le illustrazioni; non solo correggere testi.", partie: 11 },
       { chiffre: "4 fasi", texte: "per portare avanti il progetto: scoprire il genere, preparare la storia, scrivere e rileggere, realizzare il libro.", partie: 11 },
       { chiffre: "80 scene", texte: "per un primo libro, cioè una ventina di ostacoli: più o meno uno per alunno.", partie: 6 },
-      { chiffre: "10 €", texte: "circa per una copia a colori di un libro di media lunghezza, con una trentina di immagini (in Francia, nel 2026). Decidi prima il formato: il prezzo sale in fretta.", partie: 12 },
+      { chiffre: "10 €", texte: "circa per una copia a colori di un libro di media lunghezza, con una trentina di immagini (nel 2026). Decidi prima il formato: il prezzo sale in fretta.", partie: 12 },
     ],
     lectures: [
       "**Un progetto vissuto in classe.** [Scrivere un libro-gioco in classe](https://italianoascuola.unibo.it/article/view/14873): Linda De Siena racconta, sulla rivista «Italiano a scuola», un’esperienza di scrittura collaborativa alla secondaria di primo grado.",
@@ -618,7 +618,7 @@ export const guide: PagesPubliques["guide"] = {
             sorte: "paragraphe",
             tete: "Stampare.",
             texte:
-              "Basta una tipografia online che stampa anche una sola copia. Proponi il libro in prenotazione alle famiglie, con la scelta tra interno in bianco e nero e interno a colori. Decidi prima il formato: il prezzo sale in fretta. Ecco quanto costava una copia nel 2026 in Francia, a titolo indicativo e senza le spese di spedizione:",
+              "Basta una tipografia online che stampa anche una sola copia. Proponi il libro in prenotazione alle famiglie, con la scelta tra interno in bianco e nero e interno a colori. Decidi prima il formato: il prezzo sale in fretta. Ecco quanto costava una copia nel 2026, a titolo indicativo e senza le spese di spedizione:",
           },
           {
             sorte: "tableau",

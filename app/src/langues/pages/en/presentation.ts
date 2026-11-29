@@ -9,7 +9,7 @@ export const presentation: PagesPubliques["presentation"] = {
   histoireClassique:
     "The tool can also be used to write a classic story, read from beginning to end, with no choices and no section numbers: a tale, an adventure, a novel. The teacher chooses the kind of story when creating the project; the preparation, the pupils’ writing, the review, the PDF and online reading are the same.",
   systeme: "Web browser",
-  metierDuFondateur: "Primary teacher in France",
+  metierDuFondateur: "Primary teacher from France",
   offres: {
     gratuit: "Free",
     pass: "Book pass",
@@ -43,7 +43,7 @@ export const presentation: PagesPubliques["presentation"] = {
     etoiles: (o: Offre) => `The AI tools, optional and for the teacher only, are paid for in stars, ${o.etoilesOffertes} of which are free when you sign up.`,
     quiLeFait: "Who makes it",
     auteur: (editeur: string, contact: string) =>
-      `Designed by Nicolas Coussot, a primary teacher in France: first a classic story with his class, then six years of gamebooks, with tools he kept improving until they became this one. Published by ${editeur}. Contact: ${contact}.`,
+      `Designed by Nicolas Coussot, a primary teacher from France: first a classic story with his class, then six years of gamebooks, with tools he kept improving until they became this one. Published by ${editeur}. Contact: ${contact}.`,
     pages: "Pages",
     accueil: ["Home", "the tool, the two kinds of story, a project in three stages, two printed books, prices."],
     bibliotheque: ["The library", "gamebooks and classic stories written by classes with the tool, free to read online, no account needed; in French for now."],

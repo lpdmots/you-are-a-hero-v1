@@ -14894,8 +14894,8 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
   29 novembre 2026, lot 8, F16-AC40.)*
 - **Ce qui n'existe pas encore dans une langue** (vidéo, document, livre) ne s'y
   montre pas comme si de rien n'était : masqué, ou dit en français, jusqu'aux
-  lots 9 à 11. *(Pris en construisant le lot 8, le 29 novembre 2026 ; précisions à
-  confirmer dans le [plan](plan.md#langues-f16-28-novembre-2026), lot 8.)*
+  lots 9 à 11. *(Pris en construisant le lot 8 et confirmé par lui le 29 novembre 2026,
+  [plan](plan.md#langues-f16-28-novembre-2026), lot 8.)*
 - **Ressources :** les 22 documents dans chaque langue ; « Le livre-jeu et
   les programmes » refait par pays (National Curriculum en Angleterre,
   plans des Länder et accords de la KMK, LOMLOE, *Indicazioni nazionali*), et
@@ -14931,7 +14931,8 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
   Confidentialité dit que l'achat garde le pays ; ce qui tient aux ventes hors de
   l'Union ne s'y lit, ni dans les conditions, que leur interrupteur allumé.)*
 - **Présentation (Q11) :** le site dit franchement ce qu'il est, un outil
-  fait par un enseignant du primaire en France avec sa classe.
+  fait par un enseignant du primaire en France avec sa classe. *(Révisé par lui le
+  29 novembre 2026 : « un enseignant du primaire français », sans dire où est sa classe.)*
 - **Support (Q11) :** `contact@onceuponaclassroom.com`, qui suit vers sa
   boîte OVH ; il répond dans la langue de l'expéditeur avec une traduction ;
   aucun délai promis.

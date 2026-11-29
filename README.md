@@ -70,8 +70,8 @@ lui le même jour, « Oui, les quatre ») ; **lot 8 « Pages publiques » autori
 local le 29 novembre 2026** (accueil, « Aide », guide adapté à chaque pays, auteur seul, textes
 juridiques, bibliothèque et page des professeurs de langue dans les cinq langues, captures
 comprises, référencement par langue, sans migration, rien poussé, le français inchangé hors de
-quatre lignes ; réglages dans [app/README.md](app/README.md), « Langues, lot 8 » ; huit précisions à
-lui faire confirmer) ; les autres lots attendent son instruction.
+quatre lignes ; réglages dans [app/README.md](app/README.md), « Langues, lot 8 » ; ses huit précisions
+confirmées par lui le même jour, dont « professeur des écoles français » hors du français) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

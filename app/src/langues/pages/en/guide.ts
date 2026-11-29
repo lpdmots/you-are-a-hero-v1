@@ -4,7 +4,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
   titre: "How to write a gamebook with your class",
   definition:
     "A gamebook is a story split into numbered scenes, in which the reader chooses what happens next: at the end of a scene, they turn to the number they have chosen. It is also called an interactive story or interactive fiction. Writing one with your class means inventing the adventure together, then sharing out the scenes to write, which the teacher links into a single book.",
-  auteur: "By Nicolas Coussot, primary teacher in France, six years of gamebooks with his class.",
+  auteur: "By Nicolas Coussot, primary teacher from France, six years of gamebooks with his class.",
   avantDeCommencer:
     "This guide brings together what I have learnt from six years of gamebooks with my pupils, what worked and what didn’t. These are not rules: every class is different, and you will surely find other ways of doing things. Take what is useful to you. Most of it also holds for a classic story (→ histoire-classique).",
   enBref: [
@@ -12,7 +12,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
     { chiffre: "20 hrs", texte: "of work for you on a big book: preparing the plan and the prompts, reviewing, adding the illustrations; it isn’t all marking.", partie: 11 },
     { chiffre: "4 stages", texte: "to run the project: discover the genre, prepare the story, write and review, make the book.", partie: 11 },
     { chiffre: "80 scenes", texte: "for a first book, or about twenty obstacles: roughly one per pupil in an ordinary class.", partie: 6 },
-    { chiffre: "€10", texte: "or so for a colour copy of a medium-length book with about thirty images, in 2026, in France. Decide on the format early: the price climbs quickly.", partie: 12 },
+    { chiffre: "€10", texte: "or so for a colour copy of a medium-length book with about thirty images, in 2026. Decide on the format early: the price climbs quickly.", partie: 12 },
   ],
   lectures: [
     "**A primary project in Scotland.** [Engaging writers using branching narrative](https://scottishbooktrust.com/articles/engage-reluctant-writers-using-branching-narrative) (Scottish Book Trust): a P6/7 class at Carstairs Primary (ages 9–12) writes in pairs, and the pairs’ pages come together in one story.",
@@ -550,7 +550,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Printing.",
-          texte: "An online printer that prints single copies is all you need. Let families order the book in advance, with a choice of black-and-white or colour pages. Decide on the format early: the price climbs quickly. Here is what one copy cost in 2026, in France, as a guide and excluding delivery:",
+          texte: "An online printer that prints single copies is all you need. Let families order the book in advance, with a choice of black-and-white or colour pages. Decide on the format early: the price climbs quickly. Here is what one copy cost in 2026, as a guide and excluding delivery:",
         },
         {
           sorte: "tableau",
@@ -679,7 +679,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
 
 export const guide: PagesPubliques["guide"] = {
   description: "A primary teacher’s method, in 15 questions, for writing a gamebook with your class: story, choices, paths, illustration and printing.",
-  metier: "Primary teacher in France",
+  metier: "Primary teacher from France",
   sujets: ["Gamebook", "Interactive story", "Collaborative writing in class"],
   imageDePartage: "“Le labyrinthe oublié” open at its adventure sheet, beside “Électro Nick”: two gamebooks written by a class and printed.",
   texte,

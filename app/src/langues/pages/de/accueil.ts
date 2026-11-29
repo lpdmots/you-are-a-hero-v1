@@ -140,7 +140,7 @@ export const accueil: PagesPubliques["accueil"] = {
     outils:
       "Angefangen hat alles mit einer klassischen Geschichte, die ich mit meinen Schülern geschrieben habe. Seit sechs Jahren schreiben meine Klassen Spielbücher. Von Projekt zu Projekt habe ich meine Werkzeuge weiterentwickelt, bis zur heutigen Fassung, die die Kinder von der ersten Idee bis zum fertigen Buch begleitet.",
     question: "Eine Frage, eine Idee? Schreiben Sie mir:",
-    signature: "Nicolas, Grundschullehrer in Frankreich",
+    signature: "Nicolas, französischer Grundschullehrer",
     fin: "ENDE",
     souris: "Eine Maus knabbert an der Ecke der Seite",
     dragonEndormi: "Der Drache ist auf seinem Buch eingeschlafen",

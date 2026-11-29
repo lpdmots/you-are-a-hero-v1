@@ -9,7 +9,7 @@ export const presentation: PagesPubliques["presentation"] = {
   histoireClassique:
     "Mit der App schreibt man auch klassische Geschichten, die von Anfang bis Ende gelesen werden, ohne Entscheidungen und ohne Nummern: ein Märchen, eine Abenteuergeschichte, einen Roman. Die Lehrkraft wählt die Art der Geschichte beim Anlegen des Projekts; Vorbereiten, Schreiben, Prüfen, PDF und Online-Lesen laufen gleich.",
   systeme: "Webbrowser",
-  metierDuFondateur: "Grundschullehrer",
+  metierDuFondateur: "Französischer Grundschullehrer",
   offres: {
     gratuit: "Kostenlos",
     pass: "Buchpass",
@@ -43,7 +43,7 @@ export const presentation: PagesPubliques["presentation"] = {
     etoiles: (o) => `Die KI-Hilfen sind optional und nur für die Lehrkraft; sie werden mit Sternen bezahlt, davon ${o.etoilesOffertes} geschenkt beim Anlegen des Kontos.`,
     quiLeFait: "Wer es macht",
     auteur: (editeur, contact) =>
-      `Entwickelt von Nicolas Coussot, Grundschullehrer in Frankreich: zuerst eine klassische Geschichte mit seiner Klasse, dann sechs Jahre Spielbücher, mit Werkzeugen, die er bis zu dieser App weiterentwickelt hat. Herausgegeben von ${editeur}. Kontakt: ${contact}.`,
+      `Entwickelt von Nicolas Coussot, französischem Grundschullehrer: zuerst eine klassische Geschichte mit seiner Klasse, dann sechs Jahre Spielbücher, mit Werkzeugen, die er bis zu dieser App weiterentwickelt hat. Herausgegeben von ${editeur}. Kontakt: ${contact}.`,
     pages: "Seiten",
     accueil: ["Startseite", "die App, die beiden Arten von Geschichten, ein Projekt in drei Phasen, Bücher aus einer Klasse, die Preise."],
     bibliotheque: ["Die Bibliothek", "Spielbücher und Geschichten, von Klassen mit der App geschrieben, kostenlos online zu lesen, ohne Konto; vorerst auf Französisch."],

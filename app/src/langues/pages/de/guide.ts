@@ -3,14 +3,14 @@ import type { PagesPubliques } from "../fr";
 /** Le guide en allemand (F14-AC52, AC53 ; F16, lot 8) : le texte et tout ce qui l'entoure à l'écran. */
 export const guide: PagesPubliques["guide"] = {
   description: "Die Methode eines Grundschullehrers in 15 Fragen, um mit der Klasse ein Spielbuch zu schreiben: Geschichte, Entscheidungen, Wege, Druck.",
-  metier: "Grundschullehrer",
+  metier: "Französischer Grundschullehrer",
   sujets: ["Spielbuch", "Interaktive Geschichte", "Gemeinsames Schreiben in der Klasse"],
   imageDePartage: "„Le labyrinthe oublié“, aufgeschlagen beim Abenteuerblatt, neben „Électro Nick“: zwei Spielbücher, von einer Klasse geschrieben und gedruckt.",
   texte: {
     titre: "Ein Spielbuch mit der Klasse schreiben: der Leitfaden",
     definition:
       "Ein Spielbuch ist eine Geschichte in nummerierten Szenen, in der der Leser entscheidet, wie es weitergeht: Am Ende einer Szene liest er bei der Nummer weiter, die er gewählt hat. Man spricht auch von einer interaktiven Geschichte oder einem Entscheidungsbuch. Mit der Klasse ein Spielbuch schreiben heißt: gemeinsam das Abenteuer erfinden, dann das Schreiben der Szenen aufteilen, die die Lehrkraft zu einem einzigen Buch verbindet.",
-    auteur: "Von Nicolas Coussot, Grundschullehrer in Frankreich, der seit sechs Jahren mit seinen Klassen Spielbücher schreibt.",
+    auteur: "Von Nicolas Coussot, französischem Grundschullehrer, der seit sechs Jahren mit seinen Klassen Spielbücher schreibt.",
     avantDeCommencer:
       "Dieser Leitfaden fasst zusammen, was ich in sechs Jahren mit Spielbüchern und meinen Schülern gelernt habe, aus Erfolgen wie aus Fehlern. Es sind keine Regeln: Jede Klasse ist anders, und Sie werden sicher eigene Wege finden. Nehmen Sie, was Ihnen hilft. Die meisten Teile gelten auch für eine klassische Geschichte (→ histoire-classique).",
     enBref: [
@@ -18,7 +18,7 @@ export const guide: PagesPubliques["guide"] = {
       { chiffre: "20 Stunden", texte: "Arbeit für Sie bei einem großen Buch: den Plan des Buchs und die Schreibaufträge vorbereiten, lesen, Bilder einfügen; nicht nur Texte korrigieren.", partie: 11 },
       { chiffre: "4 Phasen", texte: "hat das Projekt: das Genre entdecken, die Geschichte vorbereiten, schreiben und überarbeiten, das Buch herstellen.", partie: 11 },
       { chiffre: "80 Szenen", texte: "für ein erstes Buch, also rund zwanzig Hindernisse: eines pro Kind in einer Klasse üblicher Größe.", partie: 6 },
-      { chiffre: "10 €", texte: "kostet ungefähr ein farbiges Exemplar eines mittleren Buchs mit rund dreißig Bildern (2026, in Frankreich). Legen Sie das Format früh fest: Der Preis steigt schnell.", partie: 12 },
+      { chiffre: "10 €", texte: "kostet ungefähr ein farbiges Exemplar eines mittleren Buchs mit rund dreißig Bildern (2026). Legen Sie das Format früh fest: Der Preis steigt schnell.", partie: 12 },
     ],
     lectures: [
       "**Ein Projekt für die Grundschule.** [Das Gruselschloss. Die Klasse als Autor](https://www.netzwerk-lernen.de/downloads/vorschau/NWL/2019/8/NWL174482019_vorschau.pdf) (Vorschau, PDF): eine Klasse schreibt gemeinsam eine Geschichte, in der die Leser selbst entscheiden, mit Figurenkarten, Schreibplan und Schreibkonferenz.",
@@ -251,7 +251,7 @@ export const guide: PagesPubliques["guide"] = {
           { sorte: "paragraphe", tete: "Zwei Wege zu Bildern.", texte: "Die Kinder zeichnen: Jedes illustriert sein Kapitel, mit ein paar gemeinsamen Vorgaben (Format, Material, Farben), damit alles zusammenpasst. Oder Sie erstellen die Bilder mit einer KI, nach den Beschreibungen der Kinder (→ ia). Legen Sie einen gemeinsamen Stil fest und achten Sie darauf, dass die Figuren gleich aussehen. Das Ergebnis kann sehr schön werden, braucht aber manchmal etwas Nacharbeit." },
           { sorte: "paragraphe", tete: "Der Umschlag.", texte: "Gestalten Sie ihn selbst oder gemeinsam mit den Kindern. In jedem Fall lohnt sich Sorgfalt." },
           { sorte: "classe", texte: "Ich mag die mit einer KI erstellten Bilder lieber, und den Umschlag gestalte ich selbst. Die Kinder sollen ein Buch bekommen, das denen aus der Buchhandlung so nahe wie möglich kommt. Außerdem mag ich einen Umschlag, der für die gemeinsame Arbeit steht, lieber, als die Zeichnung eines einzelnen Kindes herauszuheben. Das ist meine persönliche Wahl: Zeichnungen der Kinder haben in einem solchen Projekt selbstverständlich ihren Platz." },
-          { sorte: "paragraphe", tete: "Drucken.", texte: "Eine Online-Druckerei, die auch Einzelexemplare druckt, genügt. Bieten Sie den Familien an, das Buch vorzubestellen, innen schwarz-weiß oder farbig. Legen Sie das Format früh fest: Der Preis steigt schnell. So viel kostete ein Exemplar 2026 in Frankreich, als Anhaltspunkt und ohne Versand:" },
+          { sorte: "paragraphe", tete: "Drucken.", texte: "Eine Online-Druckerei, die auch Einzelexemplare druckt, genügt. Bieten Sie den Familien an, das Buch vorzubestellen, innen schwarz-weiß oder farbig. Legen Sie das Format früh fest: Der Preis steigt schnell. So viel kostete ein Exemplar 2026, als Anhaltspunkt und ohne Versand:" },
           {
             sorte: "tableau",
             entete: ["Buch", "Seiten", "Bilder", "Schwarz-weiß", "Farbe"],

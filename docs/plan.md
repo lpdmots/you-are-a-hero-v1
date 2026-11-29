@@ -6839,8 +6839,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      (`langues-pages-publiques`) ; relecture indépendante par langue sur captures (8 sur 10 dans les quatre langues, environ 375 retouches),
      corrigée. Vérification (762 tests) et tests contre la base (547) verts. Aucun
      parcours Playwright lancé, selon sa règle.
-   - **Précisions prises en construisant, à faire confirmer par lui** (recommandé : oui à
-     toutes) :
+   - **Précisions prises en construisant, confirmées par lui le 29 novembre 2026** (« Je
+     valide les précisions ») — ne plus les lui soumettre :
      1. *Page des professeurs :* liée au pied (« Écrire en langue étrangère », sous « Écrire
         seul un livre-jeu ») et sous une question de l'« Aide », « Peut-on écrire un livre dans
         une autre langue ? », nulle part ailleurs, comme la page de l'auteur seul.
@@ -6857,11 +6857,11 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
         lettre aux familles n'existe pas dans la langue (lot 9).
      7. *« Il était une classe » hors du français :* nommé par son adresse seulement
         (`iletaituneclasse.com`), la marque étant « Once Upon a Classroom ».
-     8. *« Professeur des écoles en France » :* c'est sa décision de présentation (F16.9), gardée à
-        la signature et au guide ; mais les couvertures montrées disent « Müllheim », une ville
-        d'Allemagne, que deux relecteurs ont relevée. Les textes ne disent donc nulle part que ses
-        élèves sont en France. Si sa classe n'y est pas, recommandé : « professeur des écoles
-        français ».
+     8. *« Professeur des écoles français » :* décidé par lui le 29 novembre 2026 (« écris
+        français »), à la place de « en France », à la signature, au guide et dans les données
+        structurées ; second commit. Les textes ne disent pas où est sa classe (les couvertures
+        montrées disent « Müllheim »). En anglais, « primary teacher from France », « French
+        teacher » s'y lisant « professeur de français ».
    - *Vu, non repris :* la description française du guide dit encore « 14 questions » (il en a
      15) ; dans l'application, un adulte d'une autre langue voit les tutos français (lot 10) ;
      la page introuvable garde `/` sur son logo ; la photo des livres et la feuille d'aventure
