@@ -6753,22 +6753,32 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      `pays_declare`, `taxe` ; `reglages_application.marchand_hors_union`, éteint ;
      `enregistrer_paiement` recréée avec quatre valeurs facultatives, si bien que le code
      déjà en ligne continue d'inscrire. Elle s'applique avant le code.
+   - *Migration `ventes_a_verifier`* (base locale seulement, second commit) :
+     `paiements.a_verifier`, jugé quand le paiement s'inscrit, d'après la langue du compte
+     (celle de la page de Stripe, lue dans la session, rien de plus ne lui est envoyé) et ce qui
+     est ouvert alors. Sans elle, allumer le marchand rendait douteuses les ventes
+     d'avant ; `voie_des_paiements` n'est pas modifiée.
    - *Français :* les paramètres envoyés à Stripe pour une recharge et pour un pass sont
      ceux d'avant, un à un (test) ; parcours identique dans l'Union.
    - *Preuve :* un achat simulé joué dans les cinq langues, puis hors de l'Union (refus,
-     marchand, compte français en Suisse, administration), captures relues
+     marchand, compte français en Suisse et au Maroc, administration), captures relues
      (`LANGUES_OUVERTES=1 npm run captures -- langues-paiement`). Simulé et non en mode
      d'essai : la clé locale n'étant pas lue, rien ne dit qu'elle est d'essai. Vérification
-     (726 tests) et tests contre la base (546) verts. Parcours non lancés, selon sa règle.
-   - **Précisions prises en construisant, à lui faire confirmer :**
+     (728 tests) et tests contre la base (547) verts. Parcours non lancés, selon sa règle.
+   - **Précisions 1, 2, 4 et 5 confirmées par lui le 29 novembre 2026** (« Oui, les quatre »),
+     la 3 décidée par lui le même jour — ne plus les lui soumettre :
      1. *Monnaie locale chez le marchand,* imposée : l'acheteur britannique lit des livres ;
         le prix reste fixé à 5 €, taxe comprise (au Royaume-Uni, environ 4,17 € avant frais).
      2. *Pays que le marchand ne couvre pas* (Amérique latine hors Mexique, Maghreb, une
-        grande partie de l'Afrique) : refusés, plutôt que vendus sans que personne ne
-        collecte la taxe.
-     3. *À l'ouverture, la règle vaut aussi pour un compte français :* en Suisse ou au Canada
-        il passe par le marchand, au Maroc ou au Sénégal il n'achète plus. Dans l'Union et
-        les territoires français, rien ne change.
+        grande partie de l'Afrique) : refusés, plutôt que vendus sans que personne ne collecte
+        la taxe ; sauf à un compte français (point 3).
+     3. *Compte français hors de l'Union :* décidé par lui le 29 novembre 2026 (« Oui, en
+        direct »), au Maroc ou au Sénégal il achète encore en direct, au lieu d'être refusé ;
+        en Suisse ou au Canada, rien ne change à ce qui était construit, il passe par le
+        marchand. Construit le même jour, second commit. **Simples lectures de sa réponse, non
+        confirmées :** le marchand éteint, un compte français achète en direct partout ; la
+        question du pays ne lui est pas posée là où sa vente serait directe de toute façon ;
+        une telle vente n'est ni « à vérifier », ni comptée dans l'Union hors de France.
      4. *Territoires français et Monaco en vente directe,* Nouvelle-Calédonie et Polynésie
         comprises.
      5. *Le pays déclaré décide,* un pays de carte contraire se signale après coup sans rien

@@ -2,8 +2,7 @@ import "server-only";
 import { notFound } from "next/navigation";
 import { enseignantCourant, type Enseignant } from "./adulte";
 import { courrielDuPartageRetire, destinataire } from "./courriels-du-site";
-import { languesOuvertes } from "@/langues/adresses";
-import { lePaysCompte, venteAilleursDansLUnion, voieAVerifier, type Voie } from "@/domaine/pays-de-vente";
+import { venteAilleursDansLUnion, type Voie } from "@/domaine/pays-de-vente";
 import { offreActuelle } from "./offre";
 import { clientService } from "./supabase";
 import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
@@ -45,7 +44,7 @@ export type Tableau = {
   ventes: { nombre: number; montant: number; pass: number; recharges: number; marchand: number; taxe: number };
   /** Les ventes directes de l'année dans l'Union hors de France, en centimes : 10 000 € au plus (F16.7) */
   ventesDansLUnion: number;
-  /** Les ventes dont le pays lu par Stripe contredit la voie, les plus récentes d'abord */
+  /** Les ventes dont le pays lu par Stripe contredisait la voie à l'achat, les plus récentes d'abord */
   aVerifier: { session: string; le: string; montant: number; voie: Voie; pays: string; declare: string | null }[];
   /** « Ventes hors de l'Union », par le marchand officiel */
   marchandHorsUnion: boolean;
@@ -74,7 +73,7 @@ export async function tableau(): Promise<Tableau> {
     offreActuelle(base),
     base.from("reglages_application").select("euros_par_dollar, livre_payant").single(),
     base.from("paiements").select("montant, pays, pays_declare").eq("voie", "direct").gte("recu_le", debutDeLAnnee()),
-    base.from("paiements").select("session, recu_le, montant, voie, pays, pays_declare").not("pays", "is", null).order("recu_le", { ascending: false }).limit(1000),
+    base.from("paiements").select("session, recu_le, montant, voie, pays, pays_declare").eq("a_verifier", true).order("recu_le", { ascending: false }).limit(20),
   ]);
   const depenseUsd = (appels ?? []).reduce((t, a) => t + Number(a.cout_usd ?? 0), 0);
   const v = ventes ?? [];
@@ -98,11 +97,7 @@ export async function tableau(): Promise<Tableau> {
       const pays = (p.pays ?? p.pays_declare) as string | null;
       return pays && venteAilleursDansLUnion(pays) ? t + Number(p.montant) : t;
     }, 0),
-    // Tant que rien ne distingue les pays, une vente d'ailleurs est une vente comme les autres
-    aVerifier: (lePaysCompte({ marchand: offre.marchandHorsUnion, langues: languesOuvertes() }) ? (contredites ?? []) : [])
-      .filter((p) => voieAVerifier(p.voie as Voie, p.pays as string))
-      .slice(0, 20)
-      .map((p) => ({ session: p.session as string, le: p.recu_le as string, montant: Number(p.montant), voie: p.voie as Voie, pays: p.pays as string, declare: (p.pays_declare as string | null) ?? null })),
+    aVerifier: (contredites ?? []).map((p) => ({ session: p.session as string, le: p.recu_le as string, montant: Number(p.montant), voie: p.voie as Voie, pays: p.pays as string, declare: (p.pays_declare as string | null) ?? null })),
     marchandHorsUnion: offre.marchandHorsUnion,
     paiementOuvert: offre.paiementOuvert,
     livrePayant: reglages?.livre_payant === true,

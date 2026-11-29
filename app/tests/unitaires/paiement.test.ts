@@ -52,7 +52,7 @@ describe("Stripe Checkout (F14)", () => {
     expect(avisVerifie(corps + " ", signerUnAvis(corps, "whsec_a"), "whsec_a")).toBeNull();
     expect(avisVerifie(corps, signerUnAvis(corps, "whsec_a", Math.floor(Date.now() / 1000) - 3600), "whsec_a")).toBeNull();
     expect(avisVerifie(corps, null, "whsec_a")).toBeNull();
-    expect(lireLaSession(JSON.parse(corps).data.object)).toEqual({ id: "cs_test_1", payee: true, montant: 500, achat: "recharge", enseignant: "e", projet: null, voie: "direct", pays: null, paysDeclare: null, taxe: 0 });
+    expect(lireLaSession(JSON.parse(corps).data.object)).toEqual({ id: "cs_test_1", payee: true, montant: 500, achat: "recharge", enseignant: "e", projet: null, voie: "direct", langue: null, pays: null, paysDeclare: null, taxe: 0 });
   });
 });
 
@@ -133,24 +133,37 @@ describe("Hors de l'Union, le marchand officiel (F16-AC30)", () => {
   const OUVERT = { marchand: true, langues: true };
 
   it("F16-AC30 — tant que ni le marchand ni les langues ne sont ouverts, toute vente est directe et aucun pays ne se demande", () => {
-    for (const pays of PAYS) expect(voieDeLaVente(pays, FERME)).toBe("direct");
+    for (const langue of LANGUES) for (const pays of PAYS) expect(voieDeLaVente(pays, FERME, langue)).toBe("direct");
     for (const langue of LANGUES) expect(demanderLePays(langue, "GB", FERME)).toBe(false);
   });
 
-  it("F16-AC30 — un acheteur français ou de l'Union ne passe jamais par le marchand ; un acheteur d'ailleurs, jamais par la vente directe", () => {
+  it("F16-AC30 — un acheteur de l'Union ou de France ne passe jamais par le marchand ; ailleurs, un compte d'une autre langue que le français, jamais par la vente directe", () => {
     expect(UNION_EUROPEENNE).toHaveLength(27);
     for (const o of [LANGUES_SEULES, OUVERT, { marchand: true, langues: false }]) {
-      for (const pays of [...UNION_EUROPEENNE, ...FRANCE_ET_MONACO, "AX"]) expect(voieDeLaVente(pays, o)).toBe("direct");
-      for (const pays of PAYS.filter((p) => !venteDirecte(p))) expect(voieDeLaVente(pays, o)).not.toBe("direct");
+      for (const langue of LANGUES) for (const pays of [...UNION_EUROPEENNE, ...FRANCE_ET_MONACO, "AX"]) expect(voieDeLaVente(pays, o, langue)).toBe("direct");
+      for (const langue of LANGUES.filter((l) => l !== "fr")) for (const pays of PAYS.filter((p) => !venteDirecte(p))) expect(voieDeLaVente(pays, o, langue)).not.toBe("direct");
     }
     expect(COUVERTS_PAR_LE_MARCHAND.filter(venteDirecte)).toEqual([]);
     expect(COUVERTS_PAR_LE_MARCHAND.filter((p) => !PAYS.includes(p))).toEqual([]);
   });
 
   it("F16-AC30 — Mrs Hughes au Royaume-Uni : le marchand ; éteint, refusée ; un pays qu'il ne couvre pas, refusé", () => {
-    expect(voieDeLaVente("GB", OUVERT)).toBe("marchand");
-    expect(voieDeLaVente("GB", LANGUES_SEULES)).toBe("refus");
-    for (const pays of ["CL", "CO", "BR", "AR", "RU"]) expect(voieDeLaVente(pays, OUVERT)).toBe("refus");
+    expect(voieDeLaVente("GB", OUVERT, "en")).toBe("marchand");
+    expect(voieDeLaVente("GB", LANGUES_SEULES, "en")).toBe("refus");
+    for (const langue of ["en", "de", "es", "it"]) for (const pays of ["CL", "CO", "BR", "AR", "RU", "MA", "SN"]) expect(voieDeLaVente(pays, OUVERT, langue)).toBe("refus");
+  });
+
+  it("F16-AC30 — un compte français au Maroc ou au Sénégal achète en direct, sans question ; en Suisse ou au Canada, par le marchand ; le marchand éteint, en direct partout", () => {
+    for (const pays of ["MA", "SN", "CL", "BR"]) {
+      expect(voieDeLaVente(pays, OUVERT, "fr")).toBe("direct");
+      expect(demanderLePays("fr", pays, OUVERT)).toBe(false);
+    }
+    for (const pays of ["CH", "CA", "GB"]) expect(voieDeLaVente(pays, OUVERT, "fr")).toBe("marchand");
+    for (const pays of PAYS) {
+      expect(voieDeLaVente(pays, OUVERT, "fr")).not.toBe("refus");
+      expect(voieDeLaVente(pays, LANGUES_SEULES, "fr")).toBe("direct");
+      expect(demanderLePays("fr", pays, LANGUES_SEULES)).toBe(false);
+    }
   });
 
   it("F16-AC30 — le réseau propose, l'acheteur confirme ; un compte français dans l'Union n'est pas interrogé", () => {
@@ -176,13 +189,28 @@ describe("Hors de l'Union, le marchand officiel (F16-AC30)", () => {
       id: "cs_test_2", payment_status: "paid", currency: "eur", amount_total: 500, total_details: { amount_tax: 83 }, managed_payments: { enabled: true },
       presentment_details: { presentment_amount: 437, presentment_currency: "gbp" }, customer_details: { address: { country: "GB" } },
       metadata: { achat: "recharge", enseignant: "e", voie: "marchand", pays: "GB" },
+      locale: "en-GB",
     });
-    expect(lue).toEqual({ id: "cs_test_2", payee: true, montant: 500, achat: "recharge", enseignant: "e", projet: null, voie: "marchand", pays: "GB", paysDeclare: "GB", taxe: 83 });
-    expect(voieAVerifier("marchand", "GB")).toBe(false);
-    expect(voieAVerifier("marchand", "FR")).toBe(true);
-    expect(voieAVerifier("direct", "GB")).toBe(true);
-    expect(voieAVerifier("direct", "DE")).toBe(false);
-    expect(voieAVerifier("direct", null)).toBe(false);
+    expect(lue).toEqual({ id: "cs_test_2", payee: true, montant: 500, achat: "recharge", enseignant: "e", projet: null, voie: "marchand", langue: "en", pays: "GB", paysDeclare: "GB", taxe: 83 });
+    expect(voieAVerifier("marchand", "GB", "en", OUVERT)).toBe(false);
+    expect(voieAVerifier("marchand", "FR", "en", OUVERT)).toBe(true);
+    expect(voieAVerifier("direct", "GB", "en", OUVERT)).toBe(true);
+    expect(voieAVerifier("direct", "GB", "en", LANGUES_SEULES)).toBe(true);
+    expect(voieAVerifier("direct", "DE", "en", OUVERT)).toBe(false);
+    expect(voieAVerifier("direct", null, "en", OUVERT)).toBe(false);
+    expect(voieAVerifier("direct", "GB", "en", FERME)).toBe(false);
+  });
+
+  it("F16-AC30 — la vente directe d'un compte français hors de ce que le marchand couvre n'est pas à vérifier ; sa langue se lit dans la session", () => {
+    expect(lireLaSession({ id: "cs_test_3", payment_status: "paid", amount_total: 500, locale: "fr", customer_details: { address: { country: "MA" } }, metadata: { achat: "recharge", enseignant: "e" } })).toMatchObject({ voie: "direct", langue: "fr", pays: "MA", paysDeclare: null });
+    expect(lireLaSession({ id: "cs_test_4" })?.langue).toBeNull();
+    for (const pays of ["MA", "SN"]) {
+      expect(voieAVerifier("direct", pays, "fr", OUVERT)).toBe(false);
+      for (const langue of ["en", null]) expect(voieAVerifier("direct", pays, langue, OUVERT)).toBe(true);
+    }
+    // Réseau français ou pays déclaré français, carte suisse : le marchand ouvert, cela contredit ; éteint, non
+    expect(voieAVerifier("direct", "CH", "fr", OUVERT)).toBe(true);
+    expect(voieAVerifier("direct", "CH", "fr", LANGUES_SEULES)).toBe(false);
   });
 
   it("F16-AC30 — l'achat : en français dans l'Union, aucune question et rien de déclaré ; ailleurs, le pays du réseau est proposé et celui de l'acheteur décide", async () => {
@@ -198,6 +226,15 @@ describe("Hors de l'Union, le marchand officiel (F16-AC30)", () => {
     expect(await voieDeLAchat("fr", ouvert)).toEqual({ demande: { propose: "GB", marchand: true } });
     expect(await voieDeLAchat("fr", ouvert, "FR")).toEqual({ voie: "direct", paysDeclare: "FR" });
     expect(await voieDeLAchat("en", { marchandHorsUnion: false }, "GB")).toEqual({ refus: true });
+    // Le serveur décide d'après la langue du compte : le Maroc vend en direct au seul compte français, sans question
+    expect(await voieDeLAchat("fr", ouvert, "MA")).toEqual({ voie: "direct", paysDeclare: "MA" });
+    for (const langue of ["en", "de", "es", "it"]) expect(await voieDeLAchat(langue, ouvert, "MA")).toEqual({ refus: true });
+    expect(await voieDeLAchat("fr", ouvert, "CH")).toEqual({ voie: "marchand", paysDeclare: "CH" });
+    expect(await voieDeLAchat("fr", { marchandHorsUnion: false })).toEqual({ voie: "direct", paysDeclare: null });
+    requete.pays = "MA";
+    expect(await voieDeLAchat("fr", ouvert)).toEqual({ voie: "direct", paysDeclare: null });
+    expect(await voieDeLAchat("en", ouvert)).toEqual({ demande: { propose: "MA", marchand: true } });
+    requete.pays = "GB";
     // Langues et marchand fermés : comme avant, d'où que ce soit
     vi.stubEnv("LANGUES_OUVERTES", "");
     expect(await voieDeLAchat("fr", { marchandHorsUnion: false })).toEqual({ voie: "direct", paysDeclare: null });

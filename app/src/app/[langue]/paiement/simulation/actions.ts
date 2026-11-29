@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { inscrireLePaiement, sessionSimulee } from "@/serveur/stripe";
+import { LANGUES } from "@/langues/langues";
+import { LANGUES_DE_STRIPE, inscrireLePaiement, sessionSimulee } from "@/serveur/stripe";
 
 /**
  * La page de paiement simulée (`STRIPE_SIMULE=1`, essais seulement) : « Payer » inscrit le
@@ -17,7 +18,7 @@ export async function payerEnSimulation(session: string, formulaire: FormData): 
   await inscrireLePaiement({
     id: session, payee: true, montant: Number(p["line_items[0][price_data][unit_amount]"]),
     achat: p["metadata[achat]"] ?? null, enseignant: p["metadata[enseignant]"] ?? null, projet: p["metadata[projet]"] ?? null,
-    voie: marchand ? "marchand" : "direct", pays: p["metadata[pays]"] ?? null, paysDeclare: p["metadata[pays]"] ?? null,
+    voie: marchand ? "marchand" : "direct", langue: LANGUES.find((l) => LANGUES_DE_STRIPE[l] === p.locale) ?? null, pays: p["metadata[pays]"] ?? null, paysDeclare: p["metadata[pays]"] ?? null,
   });
   redirect(p.success_url.replace("{CHECKOUT_SESSION_ID}", session));
 }

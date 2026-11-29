@@ -400,12 +400,13 @@ micro-entreprise.
    l'achat du point 3 avec une clé restreinte d'essai aux mêmes droits que la vraie
    (Checkout Sessions en écriture) ; si Stripe la refuse, le journal du serveur nomme le droit
    qui manque (« Stripe : session refusée… »), à ajouter à la vraie.
-5. **Migration `voie_des_paiements`,** avec les autres, avant le code.
+5. **Migrations `voie_des_paiements` et `ventes_a_verifier`,** avec les autres, avant le code.
 6. **Rien à changer** au webhook (même compte, mêmes événements, même adresse) ni à la clé,
    sauf le point 4. Les factures de la vente directe restent réglées dans « Invoices », celles
    du marchand partent de Link.
 7. **Administration, « Ventes hors de l'Union » : Allumer,** seulement si le point 1 est acquis.
-   Éteint, langues ouvertes, les acheteurs hors de l'Union lisent « pas encore dans ce pays ».
+   Éteint, langues ouvertes, les acheteurs hors de l'Union lisent « pas encore dans ce pays »,
+   sauf un compte français, qui achète en direct comme avant.
    Après la première vente : Stripe, Développeurs, Webhooks, l'avis est reçu (200).
 
 Pour la comptabilité : Stripe émet des factures pour le compte de la micro-entreprise

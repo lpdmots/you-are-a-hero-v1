@@ -124,8 +124,16 @@ test("F16-AC30 — Mrs Hughes au Royaume-Uni : refus, puis le marchand ; França
   await expect(page.getByRole("alertdialog").getByText(CATALOGUES.fr.etoiles.pays.marchand)).toBeVisible();
   await capturer(page, "fr-suisse");
 
+  // Au Maroc, que le marchand ne couvre pas, il achète en direct, sans question
+  await page.context().clearCookies();
+  await ouvrirMonCompte(page, "fr", "MA");
+  await page.getByRole("button", { name: /100/ }).click();
+  await page.waitForURL(/\/paiement\/simulation/);
+  await expect(page.getByText(CATALOGUES.fr.etoiles.simulation.marchand)).toBeHidden();
+  await capturer(page, "fr-maroc");
+
   // L'administration : le marchand, la taxe, l'Union hors de France, une vente à vérifier
-  await sql("insert into public.paiements (session, enseignant_id, achat, montant, voie, pays, pays_declare) select 'cs_test_capture_' || n, e.id, 'recharge', 500, 'direct', p, d from (values (1, 'DE', 'DE'), (2, 'GB', 'FR')) v(n, p, d), (select id from auth.users where email like 'parcours-%@exemple.test' limit 1) e");
+  await sql("insert into public.paiements (session, enseignant_id, achat, montant, voie, pays, pays_declare, a_verifier) select 'cs_test_capture_' || n, e.id, 'recharge', 500, 'direct', p, d, n = 2 from (values (1, 'DE', 'DE'), (2, 'GB', 'FR')) v(n, p, d), (select id from auth.users where email like 'parcours-%@exemple.test' limit 1) e");
   await page.context().clearCookies();
   const admin = await compteEn("fr");
   await sql("update public.enseignants set createur = true where id = $1", [admin.id]);

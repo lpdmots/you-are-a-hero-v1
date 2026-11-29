@@ -1,9 +1,11 @@
 import "server-only";
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
-import { codeDePays, type Voie } from "@/domaine/pays-de-vente";
-import type { Langue } from "@/langues/langues";
+import { codeDePays, voieAVerifier, type Voie } from "@/domaine/pays-de-vente";
+import { languesOuvertes } from "@/langues/adresses";
+import { LANGUES, type Langue } from "@/langues/langues";
 import { fr } from "@/langues/messages/fr";
 import { mesurer } from "./mesure";
+import { offreActuelle } from "./offre";
 import { clientService } from "./supabase";
 
 /**
@@ -152,6 +154,8 @@ export type SessionPayee = {
   montant: number;
   achat: string | null; enseignant: string | null; projet: string | null;
   voie?: Voie;
+  /** La langue du compte à l'achat, celle de la page de Stripe ; null si la session ne la dit pas */
+  langue?: Langue | null;
   /** Le pays que Stripe a lu au paiement, et celui que l'acheteur avait déclaré */
   pays?: string | null;
   paysDeclare?: string | null;
@@ -161,7 +165,7 @@ export type SessionPayee = {
 
 export function lireLaSession(objet: unknown): SessionPayee | null {
   const o = objet as {
-    id?: unknown; payment_status?: unknown; amount_total?: unknown; metadata?: Record<string, unknown>;
+    id?: unknown; locale?: unknown; payment_status?: unknown; amount_total?: unknown; metadata?: Record<string, unknown>;
     managed_payments?: { enabled?: unknown } | null; customer_details?: { address?: { country?: unknown } | null } | null; total_details?: { amount_tax?: unknown } | null;
   } | null;
   if (!o || typeof o.id !== "string") return null;
@@ -176,6 +180,7 @@ export function lireLaSession(objet: unknown): SessionPayee | null {
     enseignant: typeof m.enseignant === "string" ? m.enseignant : null,
     projet: typeof m.projet === "string" ? m.projet : null,
     voie,
+    langue: LANGUES.find((l) => LANGUES_DE_STRIPE[l] === o.locale) ?? null,
     pays: codeDePays(o.customer_details?.address?.country),
     paysDeclare: codeDePays(m.pays),
     taxe: voie === "marchand" && typeof taxe === "number" && taxe > 0 ? taxe : 0,
@@ -224,9 +229,14 @@ export function signerUnAvis(corps: string, secret: string, t = Math.floor(Date.
  */
 export async function inscrireLePaiement(s: SessionPayee): Promise<boolean> {
   if (!s.payee || !s.enseignant || (s.achat !== "pass" && s.achat !== "recharge") || (s.achat === "pass" && !s.projet) || s.montant <= 0) return false;
+  const voie = s.voie ?? "direct";
+  // Jugée maintenant, d'après ce qui est ouvert : sans pays lu, il n'y a rien à juger (F16-AC30)
+  const aVerifier = s.pays
+    ? voieAVerifier(voie, s.pays, s.langue ?? null, { marchand: (await offreActuelle()).marchandHorsUnion, langues: languesOuvertes() })
+    : false;
   const { data, error } = await clientService().rpc("enregistrer_paiement", {
     p_session: s.id, p_enseignant: s.enseignant, p_achat: s.achat, p_projet: s.projet, p_montant: s.montant,
-    p_voie: s.voie ?? "direct", p_pays: s.pays ?? null, p_pays_declare: s.paysDeclare ?? null, p_taxe: s.taxe ?? 0,
+    p_voie: voie, p_pays: s.pays ?? null, p_pays_declare: s.paysDeclare ?? null, p_taxe: s.taxe ?? 0, p_a_verifier: aVerifier,
   });
   if (error) throw new Error(`Paiement : ${error.message}`);
   // Un paiement inscrit pour la première fois, par l'avis de Stripe ou par la page de remerciement, compte une fois (F14-AC50)

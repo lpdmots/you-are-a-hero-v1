@@ -2381,6 +2381,9 @@ Lot 7 du [plan des langues](plan.md#langues-f16-28-novembre-2026), règles en
   constate. Un blocage avant paiement demanderait une capture manuelle, qui changerait la
   vente française : écarté.
 - **Un paiement** garde sa voie, ses deux pays et la taxe retenue ; son montant reste en euros.
+- **À vérifier :** la contradiction entre la voie et le pays lu se juge à l'inscription du paiement
+  et se garde (`a_verifier`), car elle dépend de la langue du compte (`locale` de la session) et de
+  ce qui était ouvert ; recalculée à l'affichage, elle aurait changé avec l'interrupteur.
 
 ## Vérifications avant décision technique
 

@@ -79,7 +79,7 @@ describe("Les deux voies d'une vente (F16-AC30)", () => {
   it("F16-AC30 — l'administration : le chiffre encaissé par les deux voies, la taxe du marchand, l'Union hors de France, et les ventes à vérifier", async () => {
     vi.stubEnv("LANGUES_OUVERTES", "1");
     const avant = await tableau();
-    const vente = (voie: "direct" | "marchand", pays: string, taxe = 0) => ({ id: session(), payee: true, montant: 500, achat: "recharge", enseignant: bernard.id, projet: null, voie, pays, paysDeclare: pays, taxe });
+    const vente = (voie: "direct" | "marchand", pays: string, taxe = 0) => ({ id: session(), payee: true, montant: 500, achat: "recharge", enseignant: bernard.id, projet: null, voie, langue: "en" as "en" | "fr", pays, paysDeclare: pays, taxe });
     const contredite = { ...vente("direct", "GB"), paysDeclare: "FR" };
     for (const v of [vente("direct", "FR"), vente("direct", "DE"), vente("marchand", "GB", 83), contredite]) await inscrireLePaiement(v);
     const apres = await tableau();
@@ -91,7 +91,37 @@ describe("Les deux voies d'une vente (F16-AC30)", () => {
     // Langues et marchand fermés, rien ne distingue les pays
     vi.stubEnv("LANGUES_OUVERTES", "");
     await reglerLeMarchand(false);
-    expect((await tableau()).aVerifier).toEqual([]);
+    const fermee = { ...vente("direct", "GB"), paysDeclare: null };
+    await inscrireLePaiement(fermee);
+    expect(await sql("select a_verifier from public.paiements where session = $1", [fermee.id])).toEqual([{ a_verifier: false }]);
+  });
+
+  it("F16-AC30 — un compte français au Maroc : vente directe, ni à vérifier, ni comptée dans l'Union ; la marque tient à ce qui était ouvert à l'achat", async () => {
+    vi.stubEnv("LANGUES_OUVERTES", "1");
+    vi.stubEnv("STRIPE_SECRET_AVIS", "whsec_essai_local");
+    try {
+      await reglerLeMarchand(false);
+      const avant = await tableau();
+      const recevoir = async (locale: string, country: string) => {
+        const id = session();
+        const corps = JSON.stringify({ type: "checkout.session.completed", data: { object: { id, locale, payment_status: "paid", amount_total: 500, customer_details: { address: { country } }, metadata: { achat: "recharge", enseignant: bernard.id } } } });
+        expect((await POST(new Request("https://iletaituneclasse.com/paiement/avis", { method: "POST", body: corps, headers: { "stripe-signature": signerUnAvis(corps, "whsec_essai_local") } }))).status).toBe(200);
+        return id;
+      };
+      const suisseEteint = await recevoir("fr", "CH");
+      await reglerLeMarchand(true);
+      const maroc = await recevoir("fr", "MA");
+      const suisse = await recevoir("fr", "CH");
+      const anglaise = await recevoir("en-GB", "MA");
+      const apres = await tableau();
+      expect(apres.ventes.montant - avant.ventes.montant).toBe(2000);
+      expect(apres.ventesDansLUnion).toBe(avant.ventesDansLUnion);
+      expect(await sql("select voie, pays from public.paiements where session = $1", [maroc])).toEqual([{ voie: "direct", pays: "MA" }]);
+      const marquees = apres.aVerifier.map((v) => v.session);
+      expect([suisseEteint, maroc, suisse, anglaise].map((id) => marquees.includes(id))).toEqual([false, false, true, true]);
+    } finally {
+      await reglerLeMarchand(false);
+    }
   });
 
   it("F16-AC30 — l'interrupteur « Ventes hors de l'Union » est éteint au départ, et se règle par le service seul", async () => {

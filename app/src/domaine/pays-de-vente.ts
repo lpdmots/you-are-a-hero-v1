@@ -5,7 +5,8 @@
  *   français pour la TVA) et les territoires français, quels qu'ils soient.
  * - « marchand » : hors de l'Union, Stripe Managed Payments (« Sold through Link ») vend, collecte et reverse
  *   la taxe du pays, là où sa documentation dit qu'il le fait.
- * - « refus » : partout ailleurs, et hors de l'Union tant que le marchand n'est pas ouvert.
+ * - là où le marchand ne couvre pas, ou n'est pas ouvert : un compte français (langue du compte) garde la vente
+ *   directe d'aujourd'hui (décidé par le porteur le 29 novembre 2026) ; pour les autres langues, « refus ».
  *
  * Tant que ni le marchand ni les langues ne sont ouverts, rien ne change : toute vente est directe.
  */
@@ -15,7 +16,7 @@ export const UNION_EUROPEENNE: readonly string[] = [
   "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK",
 ];
 
-/** La France partout où elle est : un acheteur français ne passe jamais par le marchand. Monaco suit la TVA française. */
+/** La France partout où elle est, jamais par le marchand. Monaco suit la TVA française. */
 export const FRANCE_ET_MONACO: readonly string[] = ["FR", "GP", "MQ", "GF", "RE", "YT", "MF", "BL", "PM", "WF", "PF", "NC", "TF", "MC"];
 
 /** Åland est finlandais : sa vente suit celle de l'Union. */
@@ -24,7 +25,7 @@ const AUTRES_TERRITOIRES_DE_L_UNION: readonly string[] = ["AX"];
 /**
  * Hors de l'Union, les pays où Managed Payments prend la taxe à sa charge, d'après
  * https://docs.stripe.com/payments/managed-payments/tax-compliance (« Cross-border sales », lu le 29 novembre
- * 2026). Ailleurs (Chili, Colombie, Brésil, Argentine…), elle resterait à la micro-entreprise : pas de vente.
+ * 2026). Ailleurs (Chili, Colombie, Brésil, Maroc, Sénégal…), elle reste à la micro-entreprise : seul un compte français y achète.
  */
 export const COUVERTS_PAR_LE_MARCHAND: readonly string[] = [
   // Afrique
@@ -55,24 +56,31 @@ export type OuvertureDesVentes = { marchand: boolean; langues: boolean };
 /** Les pays comptent-ils ? Non, tant que le marchand et les langues sont fermés : toute vente est directe. */
 export const lePaysCompte = (o: OuvertureDesVentes): boolean => o.marchand || o.langues;
 
-export function voieDeLaVente(pays: string, o: OuvertureDesVentes): Voie | "refus" {
+export function voieDeLaVente(pays: string, o: OuvertureDesVentes, langue: string | null): Voie | "refus" {
   if (!lePaysCompte(o) || venteDirecte(pays)) return "direct";
-  return o.marchand && COUVERTS_PAR_LE_MARCHAND.includes(pays) ? "marchand" : "refus";
+  if (o.marchand && COUVERTS_PAR_LE_MARCHAND.includes(pays)) return "marchand";
+  return langue === "fr" ? "direct" : "refus";
 }
 
 /**
- * Le pays se demande-t-il ? Jamais à un compte français dont le réseau est en France, dans l'Union, ou inconnu :
- * rien ne change pour lui. Toujours aux autres, l'adresse réseau ne faisant que proposer : un Français en voyage à
- * Londres garde la vente directe, un Britannique en vacances en Espagne garde le marchand.
+ * Le pays se demande-t-il ? Jamais à un compte français dont le réseau est inconnu, ou dans un pays où sa vente est
+ * directe (l'Union, ou hors de ce que le marchand couvre) : rien ne change pour lui. Toujours aux autres, l'adresse
+ * réseau ne faisant que proposer : un Français en voyage à Londres garde la vente directe, un Britannique en vacances
+ * en Espagne garde le marchand.
  */
 export const demanderLePays = (langue: string, paysDuReseau: string | null, o: OuvertureDesVentes): boolean =>
-  lePaysCompte(o) && !(langue === "fr" && (paysDuReseau === null || venteDirecte(paysDuReseau)));
+  lePaysCompte(o) && !(langue === "fr" && (paysDuReseau === null || voieDeLaVente(paysDuReseau, o, langue) === "direct"));
 
 /**
  * Le pays que Stripe a lu au paiement contredit-il la voie ? (Une fausse déclaration, ou une carte d'ailleurs.)
- * À voir dans l'administration : la vente est faite, le porteur la garde ou la rembourse.
+ * À voir dans l'administration : la vente est faite, le porteur la garde ou la rembourse. Jugé à l'inscription du
+ * paiement, d'après la langue du compte et ce qui était ouvert alors : allumer le marchand plus tard ne rend pas
+ * douteuse la vente directe d'un compte français en Suisse. Par le marchand, seul un pays de vente directe contredit.
  */
-export const voieAVerifier = (voie: Voie, paysLu: string | null): boolean => paysLu !== null && venteDirecte(paysLu) !== (voie === "direct");
+export function voieAVerifier(voie: Voie, paysLu: string | null, langue: string | null, o: OuvertureDesVentes): boolean {
+  if (paysLu === null || !lePaysCompte(o)) return false;
+  return voie === "marchand" ? venteDirecte(paysLu) : voieDeLaVente(paysLu, o, langue) !== "direct";
+}
 
 /** Tous les pays et territoires à proposer, par leur code ISO 3166-1 ; leurs noms viennent d'`Intl`. */
 export const PAYS: readonly string[] = (

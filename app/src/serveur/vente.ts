@@ -10,14 +10,14 @@ export type VoieDeLAchat = { voie: Voie; paysDeclare: string | null } | { demand
 
 /**
  * Par où passe un achat (F16-AC30). L'adresse réseau, que Vercel donne, ne fait que proposer un pays ; l'acheteur le
- * confirme. Un compte français dans l'Union n'est pas interrogé, et sa vente reste directe.
+ * confirme. Un compte français que son réseau place là où sa vente est directe n'est pas interrogé.
  */
 export async function voieDeLAchat(langue: string, offre: Pick<Offre, "marchandHorsUnion">, declare?: unknown): Promise<VoieDeLAchat> {
   const ouverture = { marchand: offre.marchandHorsUnion, langues: languesOuvertes() };
   if (!lePaysCompte(ouverture)) return { voie: "direct", paysDeclare: null };
   const pays = codeDePays(declare);
   if (pays) {
-    const voie = voieDeLaVente(pays, ouverture);
+    const voie = voieDeLaVente(pays, ouverture, langue);
     return voie === "refus" ? { refus: true } : { voie, paysDeclare: pays };
   }
   const reseau = codeDePays((await headers()).get("x-vercel-ip-country"));

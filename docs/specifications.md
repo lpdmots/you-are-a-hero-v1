@@ -14861,14 +14861,24 @@ Pris par défaut, sans objection :
   ne prend pas la taxe à sa charge partout — le Royaume-Uni, le Mexique,
   l'Australie, la Suisse, le Canada et les États-Unis en sont, **ni le Chili, ni
   la Colombie, ni le Brésil, ni l'Argentine**.
-- **Construit en local le 29 novembre 2026, à confirmer par le porteur** (lot 7) :
+- **Construit en local et confirmé par le porteur le 29 novembre 2026** (lot 7) :
   l'Union, Monaco et les territoires français en vente directe ; les pays que le
   marchand couvre, par lui, taxe comprise dans les 5 € ; les autres, « pas encore
-  dans ce pays ». L'adresse réseau propose le pays, l'acheteur le confirme (« Dans
-  quel pays habitez-vous ? »), sauf un compte français dans l'Union, à qui rien
-  n'est demandé ; un pays de carte contraire se voit dans l'administration, une
-  fois la vente faite. Interrupteur « Ventes hors de l'Union », éteint ; tant que
-  les langues sont fermées et lui aussi, rien ne change nulle part.
+  dans ce pays », sauf pour un compte français (ci-dessous). L'adresse réseau
+  propose le pays, l'acheteur le confirme (« Dans quel pays habitez-vous ? »),
+  sauf un compte français là où sa vente est directe, à qui rien n'est demandé ;
+  un pays de carte contraire se voit dans l'administration, une fois la vente
+  faite. Interrupteur « Ventes hors de l'Union », éteint ; tant que les langues
+  sont fermées et lui aussi, rien ne change nulle part.
+- **Compte français hors de l'Union, décidé par le porteur le 29 novembre 2026**
+  (« Oui, en direct », sur le Maroc et le Sénégal) : un compte dont la langue est
+  le français garde la vente directe d'aujourd'hui là où le marchand ne couvre pas
+  son pays ; là où il couvre (Suisse, Canada…), il passe par lui. Les comptes des
+  autres langues restent refusés hors couverture. **Simple lecture de
+  sa réponse, non confirmée :** le marchand éteint ne couvre rien, un compte français achète donc en
+  direct partout ; une telle vente n'est ni à vérifier dans l'administration, ni
+  comptée dans les 10 000 € de l'Union hors de France ; ce qui est à vérifier se
+  juge à l'achat, d'après ce qui est ouvert alors.
 
 ### F16.8 — Contenus publics, référencement et bibliothèque
 
@@ -15052,7 +15062,10 @@ la maestra Rossi à Bologne.
 - **F16-AC30 — Hors de l'Union :** étant donné Mrs Hughes au Royaume-Uni,
   lorsqu'elle achète des étoiles, alors la vente passe par le marchand
   officiel retenu, qui facture la TVA britannique (ou, si aucun n'est
-  ouvert, l'achat lui est indiqué comme non disponible dans son pays).
+  ouvert, l'achat lui est indiqué comme non disponible dans son pays) ; étant
+  donné un compte français au Maroc, que le marchand ne couvre pas, alors il
+  achète en direct, comme aujourd'hui, sans question de pays ; le même compte en
+  Suisse passe par le marchand, s'il est ouvert.
 - **F16-AC31 — Courriels :** étant donné un compte en espagnol, lorsqu'il
   demande un nouveau mot de passe, alors le courriel est en espagnol et part
   du domaine d'envoi de `onceuponaclassroom.com`.

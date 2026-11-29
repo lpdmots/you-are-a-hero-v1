@@ -11,7 +11,7 @@ import styles from "./OffreDuPass.module.css";
 /**
  * Un achat, d'où qu'il parte : le pass, la recharge du dialogue, celle de « Mon compte ». Il mène à la page de
  * paiement ; s'il faut d'abord le pays de l'acheteur (F16-AC30), `question` est le dialogue à montrer. Un compte
- * français dans l'Union ne le voit jamais.
+ * français là où sa vente est directe ne le voit jamais.
  */
 export function useAchat(acheter: (retour: string, pays?: string) => Promise<ReponseDAchat>): { lancer: () => void; enCours: boolean; erreur: string | null; question: ReactNode } {
   const [enCours, transition] = useTransition();
@@ -43,14 +43,15 @@ function PaysDeLAchat({ propose, marchand, enCours, erreur, choisir, fermer }: {
   propose: string | null; marchand: boolean; enCours: boolean; erreur: string | null; choisir: (pays: string) => void; fermer: () => void;
 }) {
   const t = useTranslations("etoiles");
-  const balise = BALISES[langueOuSource(useLocale())];
+  const langue = langueOuSource(useLocale());
+  const balise = BALISES[langue];
   const [pays, setPays] = useState(propose ?? "");
   const noms = useMemo(() => {
     const nom = new Intl.DisplayNames([balise], { type: "region" });
     return PAYS.map((code) => ({ code, nom: nom.of(code) ?? code })).sort((a, b) => a.nom.localeCompare(b.nom, balise));
   }, [balise]);
   // Le pays ne se demande que s'il compte : la voie est celle d'un site ouvert aux langues ou au marchand
-  const voie = pays ? voieDeLaVente(pays, { marchand, langues: true }) : null;
+  const voie = pays ? voieDeLaVente(pays, { marchand, langues: true }, langue) : null;
   return (
     <Dialogue
       titre={t("pays.titre")}
