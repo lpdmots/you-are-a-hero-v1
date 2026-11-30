@@ -1,0 +1,99 @@
+{
+  "langue": "de",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Ihr Layout ist fertig? Jetzt heißt es nur noch drucken und teilen, und Ihr Buch ist da!"
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "Gehen Sie zuerst zu „Drucken und teilen“, dann klicken Sie auf „Endgültiges PDF erstellen“. <break time=\"1.4s\" /> In wenigen Sekunden ist Ihr Buch bereit und kann in die Druckerei gehen!"
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "Wechseln Sie dann zu „Teilen“. <break time=\"1.0s\" /> Mit einem einfachen Klick lassen Sie Ihre Schüler das Buch mit ihrem Konto lesen, in der Klasse wie zu Hause."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "Damit auch die Familien das Buch lesen können, klicken Sie auf „Link erstellen“ und geben ihn dann einfach weiter, ganz wie Sie möchten."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "Und warum nicht noch weiter gehen? <break time=\"0.8s\" /> Sie können Ihr Buch auch der Bibliothek der Website vorschlagen, damit andere Klassen es entdecken können!"
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6.5,
+      "texte": "Und schon ist Ihr Buch fertig und will gelesen werden! <break time=\"0.8s\" /> Bravo an Sie und Ihre ganze Klasse für dieses schöne Abenteuer!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "mise": "Layout",
+      "terminee": "fertig",
+      "reste": "noch",
+      "imprimer": "drucken",
+      "partager": "teilen",
+      "livre": "Buch"
+    },
+    "p2": {
+      "rendez": "Gehen",
+      "imprimer": "Drucken",
+      "partager": "teilen",
+      "cliquez": "klicken",
+      "creer": "Endgültiges",
+      "definitif": "erstellen",
+      "secondes": "Sekunden",
+      "pret": "bereit",
+      "imprimeur": "Druckerei"
+    },
+    "p3": {
+      "passez": "Wechseln",
+      "partager": "Teilen",
+      "simple": "einfachen",
+      "clic": "Klick",
+      "eleves": "Schüler",
+      "lire": "lesen",
+      "classe": "Klasse"
+    },
+    "p4": {
+      "familles": "Familien",
+      "cliquez": "klicken",
+      "creer": "Link",
+      "lien": "erstellen",
+      "puis": "und",
+      "transmettez": "geben",
+      "simplement": "einfach"
+    },
+    "p5": {
+      "loin": "weiter",
+      "vous": "Sie",
+      "proposer": "Buch",
+      "bibliotheque": "Bibliothek"
+    },
+    "p6": {
+      "voila": "schon",
+      "pret": "gelesen",
+      "bravo": "Bravo"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Buch",
+    "Imprimer et partager": "Drucken und teilen",
+    "le PDF": "das PDF",
+    "les familles": "die Familien",
+    "la bibliothèque": "die Bibliothek",
+    "Tous les tutos dans l’Aide": "Alle Tutorials in der Hilfe"
+  }
+}

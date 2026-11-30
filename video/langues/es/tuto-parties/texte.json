@@ -1,0 +1,88 @@
+{
+  "langue": "es",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 1.2,
+      "texte": "¿Ya tienes definidas las grandes etapas de tu historia? <break time=\"1.0s\" /> Veamos ahora cómo organizarlas en capítulos."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "Para empezar, ve a «Partes y capítulos», en el menú. <break time=\"2.4s\" /> Allí encontrarás todas las partes que has imaginado con la clase."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 4.8,
+      "texte": "Para añadir un capítulo, haz clic en «Añadir un capítulo» debajo de la parte que quieras. <break time=\"1.0s\" /> Ponle un título, añade un resumen si lo deseas y, después, elige una imagen."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "¿Necesitas cambiar el orden? <break time=\"0.8s\" /> Basta con arrastrar las tarjetas a su sitio. <break time=\"2.0s\" /> ¡Incluso puedes mover un capítulo de una parte a otra!"
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "Ya solo queda repartir el trabajo. <break time=\"0.8s\" /> Haz clic en «Asignar alumnos» y selecciona a quienes escribirán este capítulo. <break time=\"2.0s\" /> Cada uno tendrá acceso únicamente a los capítulos que se le han asignado."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Ya está: todos tus capítulos están listos para recibir sus primeras escenas. <break time=\"1.4s\" /> Y para descubrir cómo construir los caminos de tu historia, ¡ve al quinto tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "histoire": "historia",
+      "voyons": "Veamos",
+      "chapitres": "capítulos"
+    },
+    "p2": {
+      "rendez": "ve",
+      "parties": "Partes",
+      "chapitres": "capítulos",
+      "retrouvez": "encontrarás"
+    },
+    "p3": {
+      "ajouter|2": "Añadir|2",
+      "choix": "quieras",
+      "titre": "título",
+      "choisissez": "elige"
+    },
+    "p4": {
+      "ordre": "orden",
+      "glisser": "arrastrar",
+      "deplacer": "mover",
+      "autre": "otra"
+    },
+    "p5": {
+      "cliquez": "clic",
+      "attribuer": "Asignar",
+      "eleves": "alumnos",
+      "selectionnez": "selecciona",
+      "chacun": "Cada",
+      "uniquement": "únicamente"
+    },
+    "p6": {
+      "chapitres": "capítulos",
+      "decouvrir": "descubrir",
+      "cinquieme": "quinto"
+    }
+  },
+  "ecran": {
+    "Tuto · Parties et chapitres": "Tutorial · Partes y capítulos",
+    "Parties et chapitres": "Partes y capítulos",
+    "des parties": "partes",
+    "des chapitres": "capítulos",
+    "des élèves": "alumnos",
+    "Pour construire les chemins, rendez-vous au tuto": "Para construir los caminos, ve al tutorial",
+    "Tuto suivant : construire les chemins": "Siguiente tutorial: construir los caminos"
+  }
+}

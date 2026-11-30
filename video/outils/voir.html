@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8" />
+<title>Vidéos par langue</title>
+<style>
+  * { box-sizing: border-box; margin: 0 }
+  body { font: 16px/1.4 system-ui; background: #23282b; color: #eee; display: flex; flex-direction: column; height: 100vh; overflow: hidden }
+  header { display: flex; gap: 14px; align-items: center; padding: 10px 16px; flex-wrap: wrap }
+  select, button { font: inherit; padding: 5px 12px; border-radius: 8px; border: 1px solid #555; background: #353c40; color: #fff; cursor: pointer }
+  button[aria-pressed="true"] { background: #0b6a73; border-color: #0b6a73 }
+  #ecran { flex: 1; position: relative; overflow: hidden }
+  iframe { width: 1920px; height: 1080px; border: 0; position: absolute; left: 0; top: 0; transform-origin: 0 0; background: #f2ede3 }
+  footer { display: flex; gap: 12px; align-items: center; padding: 10px 16px }
+  input[type="range"] { flex: 1 }
+  #st { min-height: 1.4em; text-align: center; font-size: 20px; padding: 4px 16px }
+  #etat { font-variant-numeric: tabular-nums; min-width: 130px; text-align: right }
+</style>
+<header><select id="video"></select><span id="langues"></span><span id="info" style="opacity: 0.7"></span></header>
+<div id="ecran"><iframe id="f"></iframe></div>
+<div id="st"></div>
+<footer><button id="lire">Lire</button><input id="pos" type="range" min="0" max="1000" value="0" /><span id="etat"></span></footer>
+<script>
+  // Lit une composition sans le studio : …/outils/voir.html#<langue>/<video> (serveur « video-fichiers », port 4851).
+  // Ce que montre cette page est la composition elle-même, jamais un rendu.
+  const VIDEOS = ["visite", "aides-ia", "tuto-acces-eleves", "tuto-creer-un-projet", "tuto-preparer", "tuto-parties", "tuto-chemins", "tuto-ecrire", "tuto-relire", "tuto-relire-livre", "tuto-verifier-chemins", "tuto-mettre-en-page", "tuto-imprimer-partager"];
+  const LANGUES = ["fr", "en", "de", "es", "it"];
+  const $ = (id) => document.getElementById(id);
+  let [langue, video] = (location.hash.slice(1) || "en/tuto-acces-eleves").split("/");
+  let w = null, son = [], lecture = false, temps = 0, depart = 0;
+  for (const v of VIDEOS) $("video").add(new Option(v, v));
+  for (const l of LANGUES) {
+    const b = document.createElement("button");
+    b.textContent = l; b.dataset.l = l; b.style.marginRight = "4px";
+    b.onclick = () => charger(l, video);
+    $("langues").append(b);
+  }
+  $("video").onchange = (e) => charger(langue, e.target.value);
+  function charger(l, v) {
+    arreter(); langue = l; video = v; location.hash = `${l}/${v}`;
+    $("video").value = v;
+    document.querySelectorAll("[data-l]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.l === l));
+    $("f").src = `../${l === "fr" ? v : `langues/${l}/${v}`}/index.html?${Date.now()}`;
+    $("info").textContent = "chargement…";
+  }
+  $("f").onload = async () => {
+    w = $("f").contentWindow;
+    if (!w.VOIX || !w.__timelines?.main) return ($("info").textContent = "pas encore construite (ou scène figée : voir la console)");
+    await w.document.fonts.ready;
+    son = [...w.document.querySelectorAll("audio")].map((a) => ({ a: new Audio(a.src), t: +a.dataset.start, d: +a.dataset.duration }));
+    son.forEach((s) => (s.a.preload = "auto"));
+    $("info").textContent = `${w.VOIX.duree.toFixed(1)} s · ${son.length === 1 ? "mixée" : son.length ? "voix seules" : "muette (temps estimés)"}`;
+    aller(0);
+  };
+  const aller = (t) => {
+    temps = Math.max(0, Math.min(t, w.VOIX.duree));
+    poser(); if (lecture) lancer();
+  };
+  function poser() {
+    w.__timelines.main.seek(temps, false);
+    w.document.querySelectorAll(".clip").forEach((c) => {
+      const d = +c.dataset.start;
+      c.style.visibility = temps >= d - 1e-6 && temps < d + +c.dataset.duration ? "visible" : "hidden";
+    });
+    $("pos").value = (temps / w.VOIX.duree) * 1000;
+    $("etat").textContent = `${temps.toFixed(1)} / ${w.VOIX.duree.toFixed(1)} s`;
+    let dit = "";
+    for (const p of Object.values(w.VOIX.passages)) {
+      const r = temps - p.debut, g = [];
+      let phrase = [];
+      for (const m of p.mots) { phrase.push(m); if (/[.?!…]["”“»]?$/.test(m.m)) g.push(phrase), (phrase = []); }
+      if (phrase.length) g.push(phrase);
+      for (const q of g) if (r >= q[0].t - 0.1 && r <= q.at(-1).f + 0.3) dit = q.map((m) => m.m).join(" ");
+    }
+    $("st").textContent = dit;
+  }
+  function lancer() {
+    son.forEach((s) => {
+      s.a.pause();
+      if (temps < s.t + s.d) {
+        s.a.currentTime = Math.max(0, temps - s.t);
+        clearTimeout(s.m);
+        s.m = setTimeout(() => lecture && s.a.play(), Math.max(0, s.t - temps) * 1000);
+      }
+    });
+    depart = performance.now() - temps * 1000;
+  }
+  function arreter() { lecture = false; son.forEach((s) => (s.a.pause(), clearTimeout(s.m))); $("lire").textContent = "Lire"; }
+  $("lire").onclick = () => {
+    if (lecture) return arreter();
+    if (temps >= w.VOIX.duree - 0.1) temps = 0;
+    lecture = true; $("lire").textContent = "Pause"; lancer(); image();
+  };
+  function image() {
+    if (!lecture) return;
+    // la bande-son mixée commande ; sinon l'horloge
+    temps = son.length === 1 && !son[0].a.paused ? son[0].a.currentTime : (performance.now() - depart) / 1000;
+    if (temps >= w.VOIX.duree) { temps = w.VOIX.duree; poser(); return arreter(); }
+    poser(); requestAnimationFrame(image);
+  }
+  $("pos").oninput = (e) => aller((e.target.value / 1000) * w.VOIX.duree);
+  addEventListener("keydown", (e) => {
+    if (e.key === " ") e.preventDefault(), $("lire").click();
+    if (e.key === "ArrowRight") aller(temps + 2);
+    if (e.key === "ArrowLeft") aller(temps - 2);
+  });
+  function tailler() {
+    const b = $("ecran").getBoundingClientRect(), k = Math.min(b.width / 1920, b.height / 1080);
+    $("f").style.transform = `translate(${(b.width - 1920 * k) / 2}px, ${(b.height - 1080 * k) / 2}px) scale(${k})`;
+  }
+  addEventListener("resize", tailler); tailler();
+  charger(langue, video);
+</script>
+</html>

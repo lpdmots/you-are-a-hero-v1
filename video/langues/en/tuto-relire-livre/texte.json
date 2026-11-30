@@ -1,0 +1,103 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Have all the scenes in your story been approved? <break time=\"0.6s\" /> Now let's see how to proofread your whole book before laying it out."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "To get started, check that you like the way each scene looks, with or without a picture, then click on “Ready for the book”."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 0.9,
+      "texte": "Next, go to “Book”, then “Proofread”. <break time=\"1.0s\" /> The app guides you through four tasks. <break time=\"0.4s\" /> First, it checks that all the scenes have been written, then flags up any serious errors and any points you need to confirm."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 3.6,
+      "texte": "Now it's time to read! <break time=\"0.8s\" /> Your book appears in a preview, exactly as it will be printed. <break time=\"1.0s\" /> Spotted a typo? <break time=\"0.4s\" /> Click on the section it's in: the scene opens just alongside, and you can correct it right there."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Once you've finished reading, click on “I've proofread the book”."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "And to make sure that all the paths through your story really do lead somewhere, turn to tutorial nine!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "scenes": "scenes",
+      "validees": "approved",
+      "voyons": "let's",
+      "livre": "book"
+    },
+    "p2": {
+      "verifiez": "check",
+      "presentation": "looks",
+      "avec": "with",
+      "puis": "then",
+      "cliquez": "click",
+      "prete": "Ready",
+      "livre": "book"
+    },
+    "p3": {
+      "rendez": "go",
+      "livre": "Book",
+      "relire": "Proofread",
+      "quatre": "four",
+      "elle": "it",
+      "verifie": "checks",
+      "ecrites": "written",
+      "puis|2": "then|2",
+      "erreurs": "errors",
+      "points": "points"
+    },
+    "p4": {
+      "lecture": "read",
+      "votre": "Your",
+      "apercu": "preview",
+      "reperez": "spotted",
+      "coquille": "typo",
+      "cliquez": "Click",
+      "concerne": "section",
+      "cote": "alongside",
+      "pouvez": "can",
+      "corriger": "correct"
+    },
+    "p5": {
+      "terminee": "finished",
+      "cliquez": "click",
+      "relu": "proofread",
+      "livre": "book"
+    },
+    "p6": {
+      "chemins": "paths",
+      "part": "somewhere",
+      "rendez": "turn",
+      "neuvieme": "nine"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Book",
+    "Relire le livre": "Proofreading the book",
+    "un aperçu": "a preview",
+    "une coquille": "a typo",
+    "un livre relu": "a proofread book",
+    "Pour vérifier les chemins, rendez-vous au tuto": "To check the paths, turn to tutorial",
+    "Tuto suivant : vérifier les chemins": "Next tutorial: checking the paths"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Hai creato i percorsi della tua storia? Ora vediamo come far scrivere gli alunni."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.8,
+      "texte": "Per iniziare, apri il capitolo e fai clic su una scena."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "Aggiungi una consegna per spiegare all'alunno che cosa raccontare. <break time=\"2.0s\" /> Subito sotto, una breve lista di controllo lo aiuterà a rileggersi."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.0,
+      "texte": "Quando è ora di scrivere, ogni alunno apre «Il mio lavoro», sul suo computer. <break time=\"1.2s\" /> Sceglie una scena del suo capitolo, poi fa clic su «Mi occupo io di questa scena». <break time=\"1.2s\" /> Così i compagni vedono che è già presa."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Ora può scrivere il suo testo seguendo la consegna, poi rileggersi con la lista di controllo. <break time=\"1.6s\" /> Quando è soddisfatto, fa clic su «Invia»."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Tu ritrovi la scena in «Monitoraggio», con il timbro «Da approvare». <break time=\"1.4s\" /> E per scoprire come rileggerla, correggerla e approvarla, vai al settimo tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "chemins": "percorsi",
+      "histoire": "storia",
+      "voyons": "vediamo",
+      "eleves": "alunni"
+    },
+    "p2": {
+      "ouvrez": "apri",
+      "chapitre": "capitolo",
+      "cliquez": "clic",
+      "scene": "scena"
+    },
+    "p3": {
+      "consigne": "consegna",
+      "juste": "Subito",
+      "dessous": "sotto",
+      "liste": "lista"
+    },
+    "p4": {
+      "mon": "mio",
+      "ordinateur": "computer",
+      "choisit": "Sceglie",
+      "scene": "scena",
+      "chapitre": "capitolo",
+      "je": "Mi|2",
+      "occupe": "occupo",
+      "camarades": "compagni",
+      "prise": "presa"
+    },
+    "p5": {
+      "ecrire": "scrivere",
+      "liste": "lista",
+      "verification": "controllo",
+      "satisfait": "soddisfatto",
+      "clique": "clic",
+      "remettre": "Invia"
+    },
+    "p6": {
+      "retrouvez": "ritrovi",
+      "suivi": "Monitoraggio",
+      "valider": "approvare",
+      "pour": "per",
+      "decouvrir": "scoprire",
+      "septieme": "settimo"
+    }
+  },
+  "ecran": {
+    "Tuto · Mon travail": "Tutorial · Il mio lavoro",
+    "Faire écrire la classe": "Fai scrivere la classe",
+    "une consigne": "una consegna",
+    "une scène": "una scena",
+    "un texte remis": "un testo inviato",
+    "Pour relire et valider, rendez-vous au tuto": "Per rileggere e approvare, vai al tutorial",
+    "Tuto suivant : relire et valider": "Prossimo tutorial: rileggi e approva"
+  }
+}

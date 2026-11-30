@@ -1,0 +1,100 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Now that the proofreading is done, let's check that all the paths through your story work properly."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "To get started, go to “Book”, then “Check the paths”. <break time=\"1.0s\" /> The app checks your whole story automatically: the opening scene, the endings and every single choice."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 4.2,
+      "texte": "Does a choice lead nowhere? <break time=\"0.8s\" /> Just open the scene it belongs to and link it to whatever comes next."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "And what if no path leads to a scene? <break time=\"0.8s\" /> It may be an oversight, or you may have meant it that way: in that case, click on “It's intended”."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "You can then test your story by following the different choices, just as a real reader would. <break time=\"2.4s\" /> Once you've finished all your checks, click on “I've checked the paths”."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "And there you have it: all your paths have been checked. <break time=\"0.6s\" /> To find out how to lay out your book, turn to tutorial ten!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "maintenant": "Now",
+      "relecture": "proofreading",
+      "verifions": "check",
+      "fonctionnent": "work"
+    },
+    "p2": {
+      "rendez": "go",
+      "livre": "Book",
+      "verifier": "Check",
+      "chemins": "paths",
+      "analyse": "checks",
+      "automatiquement": "automatically",
+      "depart": "opening",
+      "choix": "choice"
+    },
+    "p3": {
+      "choix": "choice",
+      "nulle": "nowhere",
+      "suffit": "Just",
+      "ouvrir": "open",
+      "scene": "scene",
+      "relier": "link",
+      "suite": "next"
+    },
+    "p4": {
+      "aucun": "no",
+      "bien": "or",
+      "cliquez": "click",
+      "voulu|2": "intended"
+    },
+    "p5": {
+      "tester": "test",
+      "histoire": "story",
+      "une": "Once",
+      "cliquez": "click",
+      "verifie": "checked",
+      "chemins": "paths"
+    },
+    "p6": {
+      "voila": "there",
+      "pour": "To",
+      "decouvrir": "find",
+      "mettre": "lay",
+      "page": "book",
+      "rendez": "turn",
+      "dixieme": "ten"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Book",
+    "Vérifier les chemins": "Checking the paths",
+    "un choix à relier": "a choice to link",
+    "« C’est voulu »": "“It’s intended”",
+    "une lecture d’essai": "a test read",
+    "Pour mettre en page, rendez-vous au tuto": "To lay out the book, turn to tutorial",
+    "Tuto suivant : mettre en page": "Next tutorial: laying out the book"
+  }
+}

@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { reglerAide } from "@/app/[langue]/(adulte)/actions-compte";
 import { AIDE_UTILISEE, enEtoiles } from "@/domaine/aides-ia";
-import { afficheDe, CLE_INVITATION_IA, VIDEO_IA } from "@/domaine/tutos";
+import { afficheDe, CLE_INVITATION_IA, enLangue, VIDEO_IA } from "@/domaine/tutos";
 import { Icone } from "./Icone";
 import { useLecteur, useTextesDesTutos } from "./Tutos";
 import styles from "./EspaceAdulte.module.css";
@@ -18,7 +18,7 @@ import styles from "./EspaceAdulte.module.css";
  */
 export function InvitationVideoIa({ etoiles }: { etoiles: number | null }) {
   const t = useTranslations("colonne.invitation");
-  const { titre: titreDe, duree: dureeDe } = useTextesDesTutos();
+  const { titre: titreDe, duree: dureeDe, langue } = useTextesDesTutos();
   const [montree, setMontree] = useState(true);
   const nePlusAfficher = () => {
     setMontree(false);
@@ -31,7 +31,7 @@ export function InvitationVideoIa({ etoiles }: { etoiles: number | null }) {
     window.addEventListener(AIDE_UTILISEE, partir);
     return () => window.removeEventListener(AIDE_UTILISEE, partir);
   }, []);
-  const duree = dureeDe(VIDEO_IA);
+  const duree = dureeDe(enLangue(VIDEO_IA, langue) ?? VIDEO_IA);
   const titre = titreDe(VIDEO_IA);
   return (
     <>
@@ -39,7 +39,7 @@ export function InvitationVideoIa({ etoiles }: { etoiles: number | null }) {
         <div className={styles.invitationIa}>
           <button type="button" className={styles.invVoir} onClick={() => ouvrir(VIDEO_IA)} title={t("titre", { titre, duree })}>
             <span className={styles.invAffiche} aria-hidden="true">
-              <Image src={afficheDe(VIDEO_IA)} alt="" fill sizes="64px" />
+              <Image src={afficheDe(VIDEO_IA, langue)} alt="" fill sizes="64px" />
               <span className={styles.invRond}>
                 <svg viewBox="0 0 24 24">
                   <path d="M8 5.5v13l11-6.5z" fill="currentColor" />

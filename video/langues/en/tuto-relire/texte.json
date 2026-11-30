@@ -1,0 +1,103 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Has a pupil handed in their scene? <break time=\"0.6s\" /> Let's see how to review their text and approve their work."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "To get started, go to “Progress”. <break time=\"1.0s\" /> There you'll find the pupil's scene, marked “To approve”. <break time=\"0.8s\" /> Then click to read it."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 0.9,
+      "texte": "Their text appears on the screen. <break time=\"1.0s\" /> Spotted a mistake or some clumsy wording? You can correct it right there."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "If the text needs some more work, click on “Ask for improvements”. <break time=\"1.2s\" /> You can also leave a comment to help guide the pupil."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "At their end, your pupil finds your comment when they open the scene. <break time=\"1.4s\" /> They can then improve their text and hand it in to you again."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "This time, if the text looks right to you, click on “Approve the pupil's work”. <break time=\"0.6s\" /> The scene is finished for them, and the app immediately offers you the next one to approve. <break time=\"0.6s\" /> To find out how to put your book together, turn to tutorial eight!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "remis": "handed",
+      "scene": "scene",
+      "voyons": "Let's",
+      "travail": "work"
+    },
+    "p2": {
+      "rendez": "go",
+      "suivi": "Progress",
+      "retrouvez": "find",
+      "valider": "approve",
+      "cliquez": "click",
+      "sur": "to|4",
+      "relire": "read"
+    },
+    "p3": {
+      "texte": "text",
+      "reperez": "spotted",
+      "faute": "mistake",
+      "corriger": "correct"
+    },
+    "p4": {
+      "retravaille": "work",
+      "cliquez": "click",
+      "reprise": "improvements",
+      "laisser": "leave"
+    },
+    "p5": {
+      "eleve": "pupil",
+      "retrouve": "finds",
+      "remarque": "comment",
+      "scene": "scene",
+      "il": "They|2",
+      "ameliorer": "improve",
+      "remettre": "hand",
+      "nouveau": "again"
+    },
+    "p6": {
+      "texte": "text",
+      "convient": "right",
+      "cliquez": "click",
+      "valider": "Approve",
+      "eleve": "pupil's",
+      "terminee": "finished",
+      "propose": "offers",
+      "suivante": "next",
+      "valider|2": "approve|2",
+      "pour|2": "To|3",
+      "decouvrir": "find",
+      "huitieme": "eight"
+    }
+  },
+  "ecran": {
+    "Tuto · Suivi": "Tutorial · Progress",
+    "Relire et valider": "Reviewing and approving",
+    "une relecture": "a review",
+    "une remarque": "a comment",
+    "un travail validé": "approved work",
+    "Pour composer le livre, rendez-vous au tuto": "To put the book together, turn to tutorial",
+    "Tuto suivant : composer le livre": "Next tutorial: putting the book together"
+  }
+}

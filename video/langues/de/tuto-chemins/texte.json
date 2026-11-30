@@ -1,0 +1,90 @@
+{
+  "langue": "de",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Ihre Kapitel stehen? Sehen wir uns jetzt an, wie Sie die verschiedenen Wege Ihrer Geschichte bauen."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Öffnen Sie zuerst ein Kapitel und klicken Sie auf „Szene hinzufügen“: Schon sind Sie bei „Wege“, mit der ersten Karte Ihres Kapitels! <break time=\"1.0s\" /> Klicken Sie darauf, um ihr einen Titel zu geben."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Für eine Entscheidung klicken Sie auf das Plus der Karte. <break time=\"1.2s\" /> Schreiben Sie, was der Leser tut, und geben Sie der nächsten Szene einen Titel."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 3,
+      "texte": "Jede Entscheidung erscheint dann unter der Karte, mit einer Linie zur neuen Szene. <break time=\"1.6s\" /> So bauen Sie ganz einfach so viele Wege, wie Sie möchten!"
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 0.6,
+      "texte": "Und wenn zwei Wege zusammenlaufen sollen? <break time=\"0.8s\" /> Sie brauchen nur das Plus einer Szene auf eine andere zu ziehen. <break time=\"2.0s\" /> Beide sind dann verbunden, ganz ohne neue Szene."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Geschafft, alle Wege Ihrer Geschichte stehen! <break time=\"1.4s\" /> Und wie Sie Ihre Klasse nun schreiben lassen, erfahren Sie im sechsten Tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "chapitres": "Kapitel",
+      "voyons": "Sehen",
+      "chemins": "Wege"
+    },
+    "p2": {
+      "ouvrez": "Öffnen",
+      "chapitre": "Kapitel",
+      "cliquez": "klicken",
+      "scene": "Szene",
+      "chemins": "Wege",
+      "carte": "Karte",
+      "dessus": "darauf",
+      "titre": "Titel"
+    },
+    "p3": {
+      "cliquez": "klicken",
+      "carte": "Karte",
+      "indiquez": "Schreiben",
+      "titre": "Titel"
+    },
+    "p4": {
+      "apparait": "erscheint",
+      "lien": "Linie",
+      "vous": "bauen"
+    },
+    "p5": {
+      "rejoindre": "zusammenlaufen",
+      "suffit": "brauchen",
+      "glisser": "Plus",
+      "autre": "andere",
+      "reliees": "verbunden",
+      "nouvelle": "neue"
+    },
+    "p6": {
+      "decouvrir": "wie",
+      "sixieme": "sechsten"
+    }
+  },
+  "ecran": {
+    "Tuto · Chemins": "Tutorial · Wege",
+    "Construire les chemins": "Die Wege bauen",
+    "une scène": "eine Szene",
+    "des choix": "Entscheidungen",
+    "des chemins": "Wege",
+    "Pour faire écrire vos élèves, rendez-vous au tuto": "Die Klasse schreiben lassen: weiter bei Tutorial",
+    "Tuto suivant : faire écrire la classe": "Nächstes Tutorial: die Klasse schreiben lassen"
+  }
+}

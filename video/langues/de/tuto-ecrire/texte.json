@@ -1,0 +1,97 @@
+{
+  "langue": "de",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Die Wege Ihrer Geschichte stehen? <break time=\"0.6s\" /> Sehen wir uns an, wie Ihre Schüler jetzt ans Schreiben gehen."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.8,
+      "texte": "Öffnen Sie zuerst Ihr Kapitel und klicken Sie auf eine Szene."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "Fügen Sie einen Schreibauftrag hinzu: Was soll das Kind hier erzählen? <break time=\"2.0s\" /> Gleich darunter hilft eine kleine Checkliste beim Überarbeiten."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.0,
+      "texte": "In der Schreibstunde öffnet jedes Kind „Meine Arbeit“ an seinem Computer. <break time=\"1.2s\" /> Es wählt eine Szene aus seinem Kapitel und klickt auf „Ich schreibe daran“. <break time=\"1.2s\" /> Die anderen Kinder sehen dann, dass sie vergeben ist."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Jetzt schreibt es zum Schreibauftrag seinen Text und liest ihn mit der Checkliste noch einmal durch. <break time=\"1.6s\" /> Ist es zufrieden, klickt es auf „Abgeben“."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Bei Ihnen erscheint seine Szene dann im Überblick, mit dem Stempel „Zu prüfen“. <break time=\"1.4s\" /> Und wie Sie den Text lesen, korrigieren und freigeben, erfahren Sie im siebten Tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "chemins": "Wege",
+      "histoire": "Geschichte",
+      "voyons": "Sehen",
+      "eleves": "Schüler"
+    },
+    "p2": {
+      "ouvrez": "Öffnen",
+      "chapitre": "Kapitel",
+      "cliquez": "klicken",
+      "scene": "Szene"
+    },
+    "p3": {
+      "consigne": "Schreibauftrag",
+      "juste": "Gleich",
+      "dessous": "darunter",
+      "liste": "Checkliste"
+    },
+    "p4": {
+      "mon": "Meine",
+      "ordinateur": "Computer",
+      "choisit": "wählt",
+      "scene": "Szene",
+      "chapitre": "Kapitel",
+      "je": "Ich",
+      "occupe": "daran",
+      "camarades": "anderen",
+      "prise": "vergeben"
+    },
+    "p5": {
+      "ecrire": "schreibt",
+      "liste": "Checkliste",
+      "verification": "noch",
+      "satisfait": "zufrieden",
+      "clique": "klickt",
+      "remettre": "Abgeben"
+    },
+    "p6": {
+      "retrouvez": "erscheint",
+      "suivi": "Überblick",
+      "valider": "prüfen",
+      "pour": "Und",
+      "decouvrir": "wie",
+      "septieme": "siebten"
+    }
+  },
+  "ecran": {
+    "Tuto · Mon travail": "Tutorial · Meine Arbeit",
+    "Faire écrire la classe": "Die Klasse schreiben lassen",
+    "une consigne": "ein Schreibauftrag",
+    "une scène": "eine Szene",
+    "un texte remis": "ein abgegebener Text",
+    "Pour relire et valider, rendez-vous au tuto": "Lesen und freigeben: weiter bei Tutorial",
+    "Tuto suivant : relire et valider": "Nächstes Tutorial: lesen und freigeben"
+  }
+}

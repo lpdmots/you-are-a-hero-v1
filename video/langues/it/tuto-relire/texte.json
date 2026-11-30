@@ -1,0 +1,103 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Un alunno ti ha inviato la sua scena? Vediamo come rileggere il testo e approvarlo."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "Per iniziare, vai in «Monitoraggio». <break time=\"1.0s\" /> Qui ritrovi la scena, con il timbro «Da approvare». <break time=\"0.8s\" /> Fai clic su «Rileggi»."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 0.9,
+      "texte": "Ecco il suo testo. <break time=\"1.0s\" /> Noti un errore o una frase un po' goffa? Puoi correggerli direttamente."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Se la scena è da migliorare, fai clic su «Chiedi di rivederla». <break time=\"1.2s\" /> Puoi anche lasciare un'osservazione per guidare l'alunno."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "Da parte sua, l'alunno ritrova la tua osservazione quando apre la scena. <break time=\"1.4s\" /> Così può migliorare il testo e inviartelo di nuovo."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Se questa volta il testo ti convince, fai clic su «Approva il testo dell'alunno». <break time=\"0.6s\" /> Per lui la scena è finita, e l'applicazione ti propone subito la prossima da approvare. <break time=\"0.6s\" /> Per scoprire come rileggere il libro, vai all'ottavo tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "remis": "inviato",
+      "scene": "scena",
+      "voyons": "Vediamo",
+      "travail": "approvarlo"
+    },
+    "p2": {
+      "rendez": "vai",
+      "suivi": "Monitoraggio",
+      "retrouvez": "ritrovi",
+      "valider": "approvare",
+      "cliquez": "clic",
+      "sur": "su",
+      "relire": "Rileggi"
+    },
+    "p3": {
+      "texte": "testo",
+      "reperez": "Noti",
+      "faute": "errore",
+      "corriger": "correggerli"
+    },
+    "p4": {
+      "retravaille": "migliorare",
+      "cliquez": "clic",
+      "reprise": "rivederla",
+      "laisser": "lasciare"
+    },
+    "p5": {
+      "eleve": "alunno",
+      "retrouve": "ritrova",
+      "remarque": "osservazione",
+      "scene": "scena",
+      "il": "Può",
+      "ameliorer": "migliorare",
+      "remettre": "inviartelo",
+      "nouveau": "nuovo"
+    },
+    "p6": {
+      "texte": "testo",
+      "convient": "convince",
+      "cliquez": "clic",
+      "valider": "Approva",
+      "eleve": "alunno",
+      "terminee": "finita",
+      "propose": "propone",
+      "suivante": "prossima",
+      "valider|2": "approvare",
+      "pour|2": "Per|2",
+      "decouvrir": "scoprire",
+      "huitieme": "ottavo"
+    }
+  },
+  "ecran": {
+    "Tuto · Suivi": "Tutorial · Monitoraggio",
+    "Relire et valider": "Rileggi e approva",
+    "une relecture": "una rilettura",
+    "une remarque": "un’osservazione",
+    "un travail validé": "un lavoro approvato",
+    "Pour composer le livre, rendez-vous au tuto": "Per rileggere il libro, vai al tutorial",
+    "Tuto suivant : composer le livre": "Prossimo tutorial: rileggi il libro"
+  }
+}

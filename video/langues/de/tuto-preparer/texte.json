@@ -1,0 +1,91 @@
+{
+  "langue": "de",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 1.2,
+      "texte": "Bevor das Schreiben beginnt, denken Sie sich gemeinsam die Geschichte aus. <break time=\"1.0s\" /> So bereiten Sie sie mit der Klasse vor."
+    },
+    {
+      "id": "p2",
+      "avant": 0.8,
+      "apres": 0.1,
+      "texte": "Die Vorbereitung läuft in mehreren Schritten ab: die Welt, die Figuren, das Ziel, dann die Hauptetappen der Geschichte."
+    },
+    {
+      "id": "p3",
+      "avant": 0.5,
+      "apres": 0.8,
+      "texte": "Jeder Schritt beginnt mit einer Frage. <break time=\"1.4s\" /> Projizieren Sie sie an die Tafel und führen Sie das Gespräch mithilfe der Fragen für die Klasse."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "Notieren Sie im Gespräch die Ideen der Kinder. <break time=\"2.6s\" /> Dann können Sie sie festhalten, später noch einmal besprechen oder zurückstellen."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Ist sich die Klasse einig, fassen Sie unter „Wir halten fest“ zusammen, was gilt. <break time=\"1.6s\" /> Der Schritt ist dann abgehakt, und Sie können zum nächsten übergehen."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Bei den Hauptetappen legen Sie schließlich fest, aus welchen Teilen Ihre Geschichte besteht. <break time=\"1.8s\" /> Und wie Sie diese Teile in Kapitel gliedern, erfahren Sie im vierten Tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "imaginer": "denken",
+      "voyons": "So",
+      "classe": "Klasse"
+    },
+    "p2": {
+      "etapes": "Schritten",
+      "univers": "Welt",
+      "personnages": "Figuren",
+      "enjeu": "Ziel",
+      "grandes": "Hauptetappen"
+    },
+    "p3": {
+      "question": "Frage",
+      "projetez": "Projizieren",
+      "questions": "Fragen"
+    },
+    "p4": {
+      "notez": "Notieren",
+      "retenir": "festhalten",
+      "garder": "später",
+      "ecarter": "zurückstellen"
+    },
+    "p5": {
+      "resumez": "fassen",
+      "retenons": "halten",
+      "letape": "Schritt|1",
+      "cochee": "abgehakt",
+      "pouvez": "können",
+      "passer": "nächsten",
+      "suivante": "übergehen"
+    },
+    "p6": {
+      "grandes": "Hauptetappen",
+      "definissez": "legen",
+      "pour": "Und",
+      "decouvrir": "wie",
+      "quatrieme": "vierten"
+    }
+  },
+  "ecran": {
+    "Tuto · Préparation": "Tutorial · Vorbereitung",
+    "Préparer son histoire": "Die Geschichte vorbereiten",
+    "une question": "eine Frage",
+    "des idées": "Ideen",
+    "nous retenons": "wir halten fest",
+    "Pour organiser vos chapitres, rendez-vous au tuto": "Ihre Kapitel ordnen: weiter bei Tutorial",
+    "Tuto suivant : parties et chapitres": "Nächstes Tutorial: Teile und Kapitel"
+  }
+}

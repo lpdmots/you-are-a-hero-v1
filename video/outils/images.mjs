@@ -6,6 +6,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
+import { LANGUE, VISITE } from "./langue.mjs";
 
 const require = createRequire(path.join(process.env.HOME, "Projets/you-are-a-hero/V1/app/package.json"));
 const { chromium } = require("playwright");
@@ -14,8 +16,23 @@ const [dossier, ...instants] = process.argv.slice(2);
 fs.mkdirSync(dossier, { recursive: true });
 const navigateur = await chromium.launch();
 const page = await navigateur.newPage({ viewport: { width: 1920, height: 1080 } });
-await page.goto(`http://localhost:${process.env.STUDIO_PORT || 4850}/api/projects/${process.env.VIDEO || "visite"}/preview/comp/index.html`);
-await page.waitForFunction(() => window.__playerReady === true, null, { timeout: 30000 });
+page.on("pageerror", (e) => console.error("erreur de la composition :", e.message));
+if (LANGUE === "fr") {
+  await page.goto(`http://localhost:${process.env.STUDIO_PORT || 4850}/api/projects/${process.env.VIDEO || "visite"}/preview/comp/index.html`);
+  await page.waitForFunction(() => window.__playerReady === true, null, { timeout: 30000 });
+} else {
+  // une autre langue se lit dans ses fichiers, sans studio
+  await page.goto(pathToFileURL(path.join(VISITE, "index.html")).href);
+  await page.waitForFunction(() => !!window.__timelines?.main, null, { timeout: 30000 });
+  await page.evaluate(() => {
+    window.__player = {
+      seek(t) {
+        window.__timelines.main.seek(t, false);
+        document.querySelectorAll(".clip").forEach((c) => (c.style.visibility = t >= +c.dataset.start && t < +c.dataset.start + +c.dataset.duration ? "visible" : "hidden"));
+      },
+    };
+  });
+}
 await page.evaluate(() => document.fonts.ready);
 const plan = await page.evaluate(() => window.VOIX);
 
@@ -31,7 +48,7 @@ for (const brut of instants) {
     window.__player.seek(t);
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, t);
-  await page.waitForTimeout(120);
+  await page.waitForTimeout(LANGUE === "fr" ? 120 : 220);
   const nom = `t${t.toFixed(2).padStart(6, "0")}.png`;
   await page.screenshot({ path: path.join(dossier, nom) });
   fichiers.push({ nom, t, brut });

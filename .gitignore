@@ -19,3 +19,11 @@ video/**/.waveform-cache/
 # prises écoutées puis écartées ; celles que texte.json retient ("prise": n) restent suivies,
 # preparer.mjs les lit : les ajouter par git add -f
 video/**/voix/*/prises/
+# vidéos par langue (F16) : seuls les textes et les voix retenues sont suivis ; le reste se recopie de la
+# vidéo française (outils/langue.mjs) ou se recapture (LANGUE=… tests/captures)
+video/langues/*/*/*
+!video/langues/*/*/texte.json
+!video/langues/*/*/voix/
+!video/langues/*/*/propre/
+# essais de voix par langue, écoutés puis écartés
+video/essais-voix/langues/*.mp3

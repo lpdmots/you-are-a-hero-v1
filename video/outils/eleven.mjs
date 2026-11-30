@@ -44,7 +44,7 @@ if (commande === "voix") {
   } catch (e) {
     console.log("(voix du compte illisibles : " + e.message.slice(0, 120) + ")");
   }
-  const lib = await (await appel(`/v1/shared-voices?page_size=60&language=${langue}&sort=usage_character_count_7d`)).json();
+  const lib = await (await appel(`/v1/shared-voices?page_size=60&language=${langue}&sort=usage_character_count_1y`)).json();
   console.log(`— Bibliothèque (${langue})`);
   for (const v of lib.voices) console.log(`${v.voice_id}  ${v.name}  ${v.gender}/${v.age}  ${v.accent}  ${v.use_case}  ${(v.description || "").slice(0, 90).replace(/\s+/g, " ")}`);
 } else if (commande === "dire") {

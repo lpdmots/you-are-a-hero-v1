@@ -1,0 +1,97 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Have you built the paths through your story? <break time=\"0.6s\" /> Now let's see how to get your pupils writing."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.8,
+      "texte": "To get started, open up your chapter and click on a scene."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "Add a writing prompt to explain what the pupil needs to write about. <break time=\"2.0s\" /> Just below, a short checklist will help them look over their work."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.0,
+      "texte": "On writing day, each pupil goes to “My work” on their own computer. <break time=\"1.2s\" /> They choose a scene from their chapter, then click on “I'll write it”. <break time=\"1.2s\" /> Their classmates can then see straight away that it has been taken."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "They can then write their text by following the prompt, and look it over with the help of their checklist. <break time=\"1.6s\" /> Once they're happy with it, they click on “Hand in”."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "On your own screen, you'll find their scene in “Progress”, marked “To approve”. <break time=\"1.4s\" /> And to find out how to review it, correct it and approve it, turn to tutorial seven!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "chemins": "paths",
+      "histoire": "story",
+      "voyons": "let's",
+      "eleves": "pupils"
+    },
+    "p2": {
+      "ouvrez": "open",
+      "chapitre": "chapter",
+      "cliquez": "click",
+      "scene": "scene"
+    },
+    "p3": {
+      "consigne": "prompt",
+      "juste": "Just",
+      "dessous": "below",
+      "liste": "checklist"
+    },
+    "p4": {
+      "mon": "My",
+      "ordinateur": "computer",
+      "choisit": "choose",
+      "scene": "scene",
+      "chapitre": "chapter",
+      "je": "I'll",
+      "occupe": "write",
+      "camarades": "classmates",
+      "prise": "taken"
+    },
+    "p5": {
+      "ecrire": "write",
+      "liste": "help",
+      "verification": "checklist",
+      "satisfait": "happy",
+      "clique": "click",
+      "remettre": "Hand"
+    },
+    "p6": {
+      "retrouvez": "find",
+      "suivi": "Progress",
+      "valider": "approve",
+      "pour": "And",
+      "decouvrir": "find|2",
+      "septieme": "seven"
+    }
+  },
+  "ecran": {
+    "Tuto · Mon travail": "Tutorial · My work",
+    "Faire écrire la classe": "Getting the class writing",
+    "une consigne": "a prompt",
+    "une scène": "a scene",
+    "un texte remis": "a text handed in",
+    "Pour relire et valider, rendez-vous au tuto": "To review and approve, turn to tutorial",
+    "Tuto suivant : relire et valider": "Next tutorial: reviewing and approving"
+  }
+}

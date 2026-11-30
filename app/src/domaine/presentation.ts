@@ -9,7 +9,7 @@ import { ADRESSE_DU_GUIDE, contactPublic } from "./pages-publiques";
 import { ADRESSE_DES_PROFESSEURS } from "./professeurs";
 import { ADRESSE_DES_RESSOURCES, documentsAImprimer } from "./ressources";
 import { EDITEUR } from "./textes-publics";
-import { afficheDe, dureeIso, numeroDe, TUTOS_POSES_LE, videoDe, videosPosees } from "./tutos";
+import { afficheDe, dureeIso, numeroDe, poseeLeDe, videoDe, videosPosees } from "./tutos";
 
 /**
  * Ce que les moteurs et les IA lisent du site (F14-AC48 ; F16.8) : `llms.txt` et les données structurées. Tout
@@ -196,7 +196,7 @@ export function donneesDesTutos(adresseDuSite: string | Sites, langue: Langue = 
       description: t.descriptions[v.cle] ?? v.description,
       thumbnailUrl: `${site}${afficheDe(v, langue)}`,
       contentUrl: `${site}${videoDe(v, langue)}`,
-      uploadDate: "horsSerie" in v ? v.poseeLe : TUTOS_POSES_LE,
+      uploadDate: poseeLeDe(v, langue),
       duration: dureeIso(v),
       inLanguage: BALISES[langue],
       isAccessibleForFree: true,

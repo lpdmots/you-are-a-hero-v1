@@ -1,0 +1,91 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 1.2,
+      "texte": "Prima di cominciare a scrivere, bisogna immaginare la storia insieme. <break time=\"1.0s\" /> Vediamo come prepararla con la classe."
+    },
+    {
+      "id": "p2",
+      "avant": 0.8,
+      "apres": 0.1,
+      "texte": "Per questo la preparazione si fa in più fasi: il mondo, i personaggi, la sfida e poi le grandi tappe della storia."
+    },
+    {
+      "id": "p3",
+      "avant": 0.5,
+      "apres": 0.8,
+      "texte": "In ogni fase, una domanda per avviare la riflessione. <break time=\"1.4s\" /> Proiettala alla lavagna e guida la discussione con le domande proposte."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "Man mano che parlate, annota le idee degli alunni. <break time=\"2.6s\" /> Puoi tenerle, lasciarle in sospeso per riparlarne, o metterle da parte."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Quando la classe è d'accordo, riassumi le vostre decisioni in «Abbiamo deciso». <break time=\"1.6s\" /> La fase è completata, e puoi passare alla successiva."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Infine, nelle grandi tappe, definisci con la classe le diverse parti della tua storia. <break time=\"1.8s\" /> E per scoprire come organizzarle in capitoli, vai al quarto tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "imaginer": "immaginare",
+      "voyons": "Vediamo",
+      "classe": "classe"
+    },
+    "p2": {
+      "etapes": "fasi",
+      "univers": "mondo",
+      "personnages": "personaggi",
+      "enjeu": "sfida",
+      "grandes": "grandi"
+    },
+    "p3": {
+      "question": "domanda",
+      "projetez": "Proiettala",
+      "questions": "domande"
+    },
+    "p4": {
+      "notez": "annota",
+      "retenir": "tenerle",
+      "garder": "lasciarle",
+      "ecarter": "metterle"
+    },
+    "p5": {
+      "resumez": "riassumi",
+      "retenons": "Abbiamo",
+      "letape": "fase",
+      "cochee": "completata",
+      "pouvez": "puoi",
+      "passer": "passare",
+      "suivante": "successiva"
+    },
+    "p6": {
+      "grandes": "grandi",
+      "definissez": "definisci",
+      "pour": "per",
+      "decouvrir": "scoprire",
+      "quatrieme": "quarto"
+    }
+  },
+  "ecran": {
+    "Tuto · Préparation": "Tutorial · Preparazione",
+    "Préparer son histoire": "Prepara la storia",
+    "une question": "una domanda",
+    "des idées": "idee",
+    "nous retenons": "abbiamo deciso",
+    "Pour organiser vos chapitres, rendez-vous au tuto": "Per organizzare i capitoli, vai al tutorial",
+    "Tuto suivant : parties et chapitres": "Prossimo tutorial: parti e capitoli"
+  }
+}

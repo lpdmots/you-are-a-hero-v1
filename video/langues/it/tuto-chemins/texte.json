@@ -1,0 +1,90 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "I capitoli sono pronti? Ora vediamo come costruire i diversi percorsi della tua storia."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Per iniziare, apri un capitolo e fai clic su «Aggiungi una scena»: eccoti in «Percorsi», con la prima scheda del tuo capitolo! <break time=\"1.0s\" /> Cliccaci sopra per darle un titolo."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Per creare una scelta, fai clic sul segno più della scheda. <break time=\"1.2s\" /> Indica che cosa può fare il lettore, poi dai un titolo alla scena seguente."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 3,
+      "texte": "Ogni scelta compare sotto la scheda, con una linea verso la nuova scena. <break time=\"1.6s\" /> Puoi creare così tutti i percorsi che vuoi!"
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 0.6,
+      "texte": "E se due percorsi devono ricongiungersi? <break time=\"0.8s\" /> Basta trascinare il segno più da una scena all'altra. <break time=\"2.0s\" /> Così le due scene sono collegate, senza doverne creare una nuova."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Ecco fatto, i percorsi della tua storia sono pronti. <break time=\"1.4s\" /> Per scoprire come far scrivere gli alunni, vai al sesto tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "chapitres": "capitoli",
+      "voyons": "vediamo",
+      "chemins": "percorsi"
+    },
+    "p2": {
+      "ouvrez": "apri",
+      "chapitre": "capitolo",
+      "cliquez": "clic",
+      "scene": "scena",
+      "chemins": "Percorsi",
+      "carte": "scheda",
+      "dessus": "sopra",
+      "titre": "titolo"
+    },
+    "p3": {
+      "cliquez": "clic",
+      "carte": "scheda",
+      "indiquez": "Indica",
+      "titre": "titolo"
+    },
+    "p4": {
+      "apparait": "compare",
+      "lien": "linea",
+      "vous": "Puoi"
+    },
+    "p5": {
+      "rejoindre": "ricongiungersi",
+      "suffit": "Basta",
+      "glisser": "trascinare",
+      "autre": "altra",
+      "reliees": "collegate",
+      "nouvelle": "nuova"
+    },
+    "p6": {
+      "decouvrir": "scoprire",
+      "sixieme": "sesto"
+    }
+  },
+  "ecran": {
+    "Tuto · Chemins": "Tutorial · Percorsi",
+    "Construire les chemins": "Costruisci i percorsi",
+    "une scène": "una scena",
+    "des choix": "scelte",
+    "des chemins": "percorsi",
+    "Pour faire écrire vos élèves, rendez-vous au tuto": "Per far scrivere gli alunni, vai al tutorial",
+    "Tuto suivant : faire écrire la classe": "Prossimo tutorial: fai scrivere la classe"
+  }
+}

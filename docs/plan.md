@@ -6946,11 +6946,45 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      leçon 1 donne des mots voisins de la banque, et une page de leçon finit sur un tiers de blanc ; dans « Imprimer et
      partager », le modèle d'information des familles garde son adresse française.
 10. **Vidéos.** Captures des écrans traduits, puis la visite, la vidéo des
-    aides de l'IA et les douze tutos dans chaque langue (56 vidéos, voix
+    aides de l'IA et les onze tutos dans chaque langue (52 vidéos — le plan disait
+    douze et 56 ; voix
     ElevenLabs de son forfait, sa voix s'il veut pour l'anglais), avec les
     skills `video-du-site` et `tutos-de-l-aide` ; sous-titres de toutes, en
     français compris (F16-AC34). Sans migration. *Dépend de 2 à 5. Preuve :*
     il juge dans le studio, sans rendu entre deux versions.
+    **Autorisé le 30 novembre 2026, pour lui seul ; commencé en local le même jour.**
+    - *Inventaire :* onze tutos, la visite et la vidéo des aides de l'IA, soit treize vidéos par
+      langue ; les treize françaises ont déjà leurs sous-titres, servis par le site.
+    - *Chaîne :* une seule source par vidéo, le dossier français ; par langue,
+      `video/langues/<langue>/<video>/texte.json` (voix, textes d'écran, mots-repères) et les captures, le
+      reste recopié par `video/outils/langue.mjs`, qui refuse un texte ou un repère oublié
+      (`LANGUE=de VIDEO=… node outils/preparer.mjs`, `mixer.mjs`, `images.mjs`, `rendre.sh`, sans studio) ;
+      la musique française, dont le tempo s'ajuste de 6 % au plus ; `outils/a-traduire.mjs` liste ce
+      qu'une vidéo demande ; `outils/voir.html` (serveur « video-fichiers », port 4851) joue
+      toutes les vidéos dans toutes les langues, sans rendu. Captures : le même script par tuto,
+      `LANGUE=de npx playwright test --config playwright.local.config.ts tuto-…`, par
+      `app/tests/captures/langue-des-tutos.ts`, qui lit les libellés dans les catalogues.
+    - *Tuto 1 mené dans les quatre langues jusqu'au lecteur,* voix conseillées (`langues/voix.json`), relues
+      par transcription (`outils/verifier-voix.mjs`) : à faire juger par lui.
+    - *Les 52 textes sont écrits* (rédigés par langue, non calqués), chacun relu par un second lecteur du pays, qui y a
+      fait environ 125 corrections (notes `lot10-relecture-<langue>.md` du dossier partagé) ; aucune voix des douze autres vidéos
+      n'est faite. La visite se compose déjà dans les quatre langues, sur temps estimés.
+    - *Précisions à lui faire confirmer :* l'écriture manuscrite des vidéos dans la cursive du pays, le logo gardant la sienne ;
+      l'enseignante espagnole « Marta López » ; en allemand, la visite finit sur « Es war einmal ~~ein König~~ eine Klasse » ; la photo des
+      livres imprimés de la visite reste celle des vrais livres français.
+    - *Site :* F16-AC42 ; une vidéo se pose dans `POSEES` (`app/src/domaine/tutos.ts`), avec sa durée ;
+      plus aucun tuto français sous une autre langue dans l'application.
+    - *Mesures :* voix, 0,39 crédit par signe, environ 22 300 crédits pour les 52 (91 000 restants le
+      30 novembre, 121 162 de nouveau le 19 décembre) ; poids, 196 Mo en français, soit 784 Mo pour quatre langues au
+      débit actuel, environ 400 Mo à `-crf 28` (texte aussi net, SSIM 0,995), le débit des autres langues dans
+      `rendre.sh`. Vercel : 100 Go de transfert par mois en offre gratuite, sans taille de fichier
+      dite ; la limite de 100 Mo de sources n'est écrite que pour l'envoi par sa commande. GitHub : 100 Mo par
+      fichier, dépôt sous 1 Go conseillé et sous 5 Go fortement (741 Mo aujourd'hui). Documentations lues le 30 novembre 2026.
+    - *Vu, non repris :* en espagnol, les deux onglets d'« Imprimer » passent sur deux lignes ; l'adresse de l'affiche se
+      coupe avant « /klasse », « /clase », « /classe » ; le « T » de Playwrite FR Trad se lit « Z » dans « Te damos la bienvenida » et
+      « Ti diamo il benvenuto » (entrée des élèves) ; « Entregar a Maestra López », « Invia a Maestra Rossi » sans article ; « Écarter » se dit « Set aside » et
+      « Zurückstellen » (garder pour plus tard) ; une même étape a deux ou trois noms selon l'écran (« Layout », « Gestalten » ; « Verificare », « Controllare » ;
+      « Releer », « Revisar ») ; « Read » pour « Relire » au Suivi ; « It's intended » ; le tuto 7 français annonce « composer le livre », le tuto 8 s'appelle « Relire le livre ».
 11. **Livres d'exemple et bibliothèque.** Les trois livres traduits, par le
     skill `livres-d-exemple`, leurs couvertures refaites (douze images,
     quelques dizaines de centimes) ; un rayon par langue et le filtre

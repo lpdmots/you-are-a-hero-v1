@@ -1,0 +1,91 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 1.2,
+      "texte": "Before you start writing, you need to imagine the story together. <break time=\"1.0s\" /> Let's see how to prepare it with your class."
+    },
+    {
+      "id": "p2",
+      "avant": 0.8,
+      "apres": 0.1,
+      "texte": "Preparation takes you through several steps: the setting, the characters, the stakes, then the key moments of the story."
+    },
+    {
+      "id": "p3",
+      "avant": 0.5,
+      "apres": 0.8,
+      "texte": "At each step, a question gets everyone thinking. <break time=\"1.4s\" /> Show it on the board and guide the discussion with the help of the suggested questions."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "As the discussion goes on, note down your pupils' ideas. <break time=\"2.6s\" /> You can then keep them, leave them to talk about later, or set them aside."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Once the class has made up its mind, sum up your decisions in “What we've agreed”. <break time=\"1.6s\" /> The step is then ticked, and you can move on to the next one."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Finally, in “Key moments”, you set out the different parts of your story, one by one. <break time=\"1.8s\" /> And to find out how to organise these parts into chapters, turn to tutorial four!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "imaginer": "imagine",
+      "voyons": "Let's",
+      "classe": "class"
+    },
+    "p2": {
+      "etapes": "steps",
+      "univers": "setting",
+      "personnages": "characters",
+      "enjeu": "stakes",
+      "grandes": "key"
+    },
+    "p3": {
+      "question": "question",
+      "projetez": "Show",
+      "questions": "questions"
+    },
+    "p4": {
+      "notez": "note",
+      "retenir": "keep",
+      "garder": "leave",
+      "ecarter": "set"
+    },
+    "p5": {
+      "resumez": "sum",
+      "retenons": "agreed",
+      "letape": "step",
+      "cochee": "ticked",
+      "pouvez": "can",
+      "passer": "move",
+      "suivante": "next"
+    },
+    "p6": {
+      "grandes": "Key",
+      "definissez": "set",
+      "pour": "And",
+      "decouvrir": "find",
+      "quatrieme": "four"
+    }
+  },
+  "ecran": {
+    "Tuto · Préparation": "Tutorial · Preparation",
+    "Préparer son histoire": "Preparing your story",
+    "une question": "a question",
+    "des idées": "ideas",
+    "nous retenons": "what we’ve agreed",
+    "Pour organiser vos chapitres, rendez-vous au tuto": "To organise your chapters, turn to tutorial",
+    "Tuto suivant : parties et chapitres": "Next tutorial: parts and chapters"
+  }
+}

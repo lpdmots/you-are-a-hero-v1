@@ -1,0 +1,88 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 1.2,
+      "texte": "Hai definito le grandi tappe della tua storia? <break time=\"1.0s\" /> Ora vediamo come organizzarle in capitoli."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "Per iniziare, vai in «Parti e capitoli». <break time=\"2.4s\" /> Qui ritrovi tutte le parti che hai immaginato con la classe."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 4.8,
+      "texte": "Per creare un nuovo capitolo, fai clic su «Aggiungi un capitolo» sotto la parte che vuoi. <break time=\"1.0s\" /> Dagli un titolo, aggiungi un riassunto se ti va, poi scegli un'immagine."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Vuoi cambiare l'ordine? <break time=\"0.8s\" /> Basta trascinare le schede. <break time=\"2.0s\" /> Puoi perfino spostare un capitolo in un'altra parte!"
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "Ora non resta che dividere il lavoro. <break time=\"0.8s\" /> Fai clic su «Assegna alunni» e seleziona chi scriverà questo capitolo. <break time=\"2.0s\" /> Così ognuno potrà entrare soltanto nei capitoli che gli hai assegnato."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Ecco fatto, i capitoli sono pronti ad accogliere le prime scene. <break time=\"1.4s\" /> Per scoprire come costruire i percorsi della tua storia, vai al quinto tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "histoire": "storia",
+      "voyons": "vediamo",
+      "chapitres": "capitoli"
+    },
+    "p2": {
+      "rendez": "vai",
+      "parties": "Parti",
+      "chapitres": "capitoli",
+      "retrouvez": "ritrovi"
+    },
+    "p3": {
+      "ajouter|2": "Aggiungi",
+      "choix": "vuoi",
+      "titre": "titolo",
+      "choisissez": "scegli"
+    },
+    "p4": {
+      "ordre": "ordine",
+      "glisser": "trascinare",
+      "deplacer": "spostare",
+      "autre": "altra"
+    },
+    "p5": {
+      "cliquez": "clic",
+      "attribuer": "Assegna",
+      "eleves": "alunni",
+      "selectionnez": "seleziona",
+      "chacun": "ognuno",
+      "uniquement": "soltanto"
+    },
+    "p6": {
+      "chapitres": "capitoli",
+      "decouvrir": "scoprire",
+      "cinquieme": "quinto"
+    }
+  },
+  "ecran": {
+    "Tuto · Parties et chapitres": "Tutorial · Parti e capitoli",
+    "Parties et chapitres": "Parti e capitoli",
+    "des parties": "parti",
+    "des chapitres": "capitoli",
+    "des élèves": "alunni",
+    "Pour construire les chemins, rendez-vous au tuto": "Per costruire i percorsi, vai al tutorial",
+    "Tuto suivant : construire les chemins": "Prossimo tutorial: costruisci i percorsi"
+  }
+}

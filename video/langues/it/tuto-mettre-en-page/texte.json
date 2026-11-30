@@ -1,0 +1,104 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "La rilettura è finita e i percorsi sono verificati? È ora di passare all'impaginazione del tuo libro!"
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "Per iniziare, vai in «Libro», poi nella fase «Impaginare». <break time=\"1.0s\" /> Qui trovi due riquadri: «Impostazioni del libro» e «Anteprima»."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "Nelle impostazioni, scegli il carattere, la dimensione del testo e l'allineamento. <break time=\"1.2s\" /> Proprio accanto, il libro in miniatura ti fa vedere il risultato."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.0,
+      "texte": "Più in basso, puoi personalizzare le prime e le ultime pagine: il frontespizio, la pagina degli autori, con i nomi dei tuoi alunni, e la pagina finale."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Passa poi ad «Anteprima» per sfogliare il libro a doppia pagina, proprio come se fosse già stampato!"
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Il risultato ti piace? <break time=\"0.8s\" /> Fai clic su «L'impaginazione mi va bene». <break time=\"1.2s\" /> E per scoprire come stampare e condividere il libro, vai all'undicesimo tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "relecture": "rilettura",
+      "chemins": "percorsi",
+      "temps": "ora",
+      "passer": "passare",
+      "livre": "libro"
+    },
+    "p2": {
+      "rendez": "vai",
+      "livre": "Libro",
+      "mettre": "fase",
+      "page": "Impaginare",
+      "vous": "Trovi",
+      "volets": "riquadri",
+      "reglages": "Impostazioni",
+      "apercu": "Anteprima"
+    },
+    "p3": {
+      "reglages": "impostazioni",
+      "police": "carattere",
+      "taille": "dimensione",
+      "texte": "testo",
+      "alignement": "allineamento",
+      "juste": "accanto",
+      "miniature": "miniatura",
+      "voir": "vedere",
+      "resultat": "risultato"
+    },
+    "p4": {
+      "bas": "basso",
+      "premieres": "prime",
+      "titre": "frontespizio",
+      "celle": "pagina",
+      "auteurs": "autori",
+      "prenoms": "nomi",
+      "fin": "finale"
+    },
+    "p5": {
+      "apercu": "Anteprima",
+      "feuilleter": "sfogliare",
+      "double": "doppia"
+    },
+    "p6": {
+      "cliquez": "clic",
+      "mise": "impaginazione",
+      "convient": "bene",
+      "decouvrir": "scoprire",
+      "imprimer": "stampare",
+      "livre": "libro",
+      "rendez": "vai",
+      "onzieme": "undicesimo"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Libro",
+    "Mettre en page": "Impagina il libro",
+    "le texte": "il testo",
+    "les premières pages": "le prime pagine",
+    "la double page": "la doppia pagina",
+    "Pour imprimer et partager, rendez-vous au tuto": "Per stampare e condividere, vai al tutorial",
+    "Tuto suivant : imprimer et partager": "Prossimo tutorial: stampa e condividi"
+  }
+}

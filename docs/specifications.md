@@ -14908,8 +14908,8 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
   extension X1). *(Construites en local les 29 et 30 novembre 2026, lot 9 : 107 PDF ; les deux
   fiches sur un livre d'exemple attendent leur livre, lot 11. Précisions, confirmées par lui, au
   [plan](plan.md#langues-f16-28-novembre-2026), lot 9.)*
-- **Vidéos :** la visite, la vidéo des aides de l'IA et les douze tutos dans
-  chaque langue, soit 56 vidéos, voix ElevenLabs de son forfait ; il peut
+- **Vidéos :** la visite, la vidéo des aides de l'IA et les onze tutos dans
+  chaque langue, soit 52 vidéos *(« douze » et « 56 » corrigés le 30 novembre 2026 : la série compte onze tutos),* voix ElevenLabs de son forfait ; il peut
   prêter sa propre voix à l'anglais. Chaque vidéo a ses sous-titres, tirés
   de son script, en français aussi (extension X2). La vidéo de visite
   française ne change pas.
@@ -15130,6 +15130,10 @@ la maestra Rossi à Bologne.
 - **F16-AC41 — Rien d'une autre langue sans le dire (lot 8) :** étant donné l'« Aide » en
   allemand, dont les tutos n'existent qu'en français, alors aucun tuto n'y paraît ; étant
   donné la bibliothèque en italien, alors une ligne dit que les livres sont en français.
+- **F16-AC42 — Chaque vidéo dans sa langue, application comprise (lot 10) :** étant donné
+  Frau Becker dans « Mes classes », « Mon compte » ou sa colonne, alors elle n'y voit un tuto,
+  la vidéo des aides de l'IA ou son invitation que s'ils sont posés en allemand, avec leur
+  durée et leurs sous-titres allemands ; tant qu'ils ne le sont pas, rien ne paraît à leur place.
 
 **Questions ouvertes :** l'accès de ce compte Stripe à Managed Payments (à voir
 dans son tableau de bord, F16.7) ; les pays que le marchand ne couvre pas ; la marque « Once Upon a

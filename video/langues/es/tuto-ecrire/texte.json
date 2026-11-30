@@ -1,0 +1,97 @@
+{
+  "langue": "es",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "¿Ya has creado los caminos de tu historia? Veamos ahora cómo poner a escribir a tus alumnos."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.8,
+      "texte": "Para empezar, abre tu capítulo y haz clic en una de las escenas."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "Añade una consigna para explicarle al alumno lo que tendrá que contar. <break time=\"2.0s\" /> Justo debajo, una breve lista de comprobación le ayudará a revisar su texto."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.0,
+      "texte": "El día que toca escribir, cada alumno entra en «Mi trabajo», desde su ordenador. <break time=\"1.2s\" /> Elige una escena de su capítulo y hace clic en «Me encargo yo». <break time=\"1.2s\" /> Sus compañeros verán que esa escena ya está cogida."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Ya puede escribir su texto siguiendo la consigna y revisarlo con ayuda de su lista de comprobación. <break time=\"1.6s\" /> Cuando está contento con él, hace clic en «Entregar»."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Por tu parte, encontrarás su escena en «Seguimiento», marcada como «Por validar». <break time=\"1.4s\" /> Y para descubrir cómo revisarla, corregirla y validarla, ¡ve al séptimo tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "chemins": "caminos",
+      "histoire": "historia",
+      "voyons": "Veamos",
+      "eleves": "alumnos"
+    },
+    "p2": {
+      "ouvrez": "abre",
+      "chapitre": "capítulo",
+      "cliquez": "clic",
+      "scene": "escena"
+    },
+    "p3": {
+      "consigne": "consigna",
+      "juste": "Justo",
+      "dessous": "debajo",
+      "liste": "lista"
+    },
+    "p4": {
+      "mon": "Mi",
+      "ordinateur": "ordenador",
+      "choisit": "Elige",
+      "scene": "escena",
+      "chapitre": "capítulo",
+      "je": "Me",
+      "occupe": "encargo",
+      "camarades": "compañeros",
+      "prise": "cogida"
+    },
+    "p5": {
+      "ecrire": "escribir",
+      "liste": "lista",
+      "verification": "comprobación",
+      "satisfait": "contento",
+      "clique": "clic",
+      "remettre": "Entregar"
+    },
+    "p6": {
+      "retrouvez": "encontrarás",
+      "suivi": "Seguimiento",
+      "valider": "validar",
+      "pour": "para",
+      "decouvrir": "descubrir",
+      "septieme": "séptimo"
+    }
+  },
+  "ecran": {
+    "Tuto · Mon travail": "Tutorial · Mi trabajo",
+    "Faire écrire la classe": "Poner a escribir a la clase",
+    "une consigne": "una consigna",
+    "une scène": "una escena",
+    "un texte remis": "un texto entregado",
+    "Pour relire et valider, rendez-vous au tuto": "Para revisar y validar, ve al tutorial",
+    "Tuto suivant : relire et valider": "Siguiente tutorial: revisar y validar"
+  }
+}

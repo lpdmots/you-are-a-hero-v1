@@ -1,0 +1,103 @@
+{
+  "langue": "es",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "¿Un alumno te ha entregado su escena? Veamos cómo revisar su texto y validar su trabajo."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "Para empezar, ve a «Seguimiento». <break time=\"1.0s\" /> Allí encontrarás su escena, marcada como «Por validar». <break time=\"0.8s\" /> Haz clic en «Leer»."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 0.9,
+      "texte": "Aparece su texto. <break time=\"1.0s\" /> ¿Detectas una falta o una expresión poco acertada? Puedes corregirla directamente."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Si el texto necesita más trabajo, haz clic en «Devolver para retocar». <break time=\"1.2s\" /> También puedes dejar un comentario para orientar al alumno."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "Por su parte, el alumno encuentra tu comentario al abrir su escena. <break time=\"1.4s\" /> Ya puede mejorar su texto y entregártelo de nuevo."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Esta vez, si el texto te convence, haz clic en «Validar el trabajo del alumno». <break time=\"0.6s\" /> La escena queda terminada para él, y la aplicación te propone directamente la siguiente por validar. <break time=\"0.6s\" /> Para descubrir cómo componer tu libro, ¡ve al octavo tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "remis": "entregado",
+      "scene": "escena",
+      "voyons": "Veamos",
+      "travail": "trabajo"
+    },
+    "p2": {
+      "rendez": "ve",
+      "suivi": "Seguimiento",
+      "retrouvez": "encontrarás",
+      "valider": "validar",
+      "cliquez": "clic",
+      "sur": "en|4",
+      "relire": "Leer"
+    },
+    "p3": {
+      "texte": "texto",
+      "reperez": "Detectas",
+      "faute": "falta",
+      "corriger": "corregirla"
+    },
+    "p4": {
+      "retravaille": "trabajo",
+      "cliquez": "clic",
+      "reprise": "retocar",
+      "laisser": "dejar"
+    },
+    "p5": {
+      "eleve": "alumno",
+      "retrouve": "encuentra",
+      "remarque": "comentario",
+      "scene": "escena",
+      "il": "Ya",
+      "ameliorer": "mejorar",
+      "remettre": "entregártelo",
+      "nouveau": "nuevo"
+    },
+    "p6": {
+      "texte": "texto",
+      "convient": "convence",
+      "cliquez": "clic",
+      "valider": "Validar",
+      "eleve": "alumno",
+      "terminee": "terminada",
+      "propose": "propone",
+      "suivante": "siguiente",
+      "valider|2": "validar|2",
+      "pour|2": "Para|2",
+      "decouvrir": "descubrir",
+      "huitieme": "octavo"
+    }
+  },
+  "ecran": {
+    "Tuto · Suivi": "Tutorial · Seguimiento",
+    "Relire et valider": "Revisar y validar",
+    "une relecture": "una revisión",
+    "une remarque": "un comentario",
+    "un travail validé": "un trabajo validado",
+    "Pour composer le livre, rendez-vous au tuto": "Para componer el libro, ve al tutorial",
+    "Tuto suivant : composer le livre": "Siguiente tutorial: componer el libro"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 1.3,
+      "texte": "I tuoi alunni scriveranno sui computer della classe? <break time=\"1.0s\" /> Ecco come dare loro l'accesso."
+    },
+    {
+      "id": "p2",
+      "avant": 1.2,
+      "apres": 0.8,
+      "texte": "Per iniziare, vai in «Le mie classi» e crea la tua classe. <break time=\"0.8s\" /> Inserisci il nome, l'anno scolastico e fai clic su «Crea la classe»."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 1.8,
+      "texte": "Non resta che aggiungere i tuoi alunni, un nome per riga. <break time=\"1.8s\" /> Puoi anche incollare direttamente la tua lista. <break time=\"2.6s\" /> Ognuno riceve così un codice di quattro cifre."
+    },
+    {
+      "id": "p4",
+      "avant": 0.8,
+      "apres": 1.8,
+      "texte": "Una volta iscritti gli alunni, stampa il poster della classe, con l'indirizzo, il nome utente e la password. <break time=\"1.4s\" /> Stampa anche le etichette, da ritagliare e consegnare a ogni alunno."
+    },
+    {
+      "id": "p5",
+      "avant": 1.2,
+      "apres": 2.2,
+      "texte": "È tutto pronto! Quando è ora di scrivere, basta aprire la classe su ogni computer, con i dati del poster. <break time=\"0.6s\" /> Poi ogni alunno fa clic sul suo nome, inserisce il codice… ed eccolo pronto a scrivere!"
+    },
+    {
+      "id": "p6",
+      "avant": 1.4,
+      "apres": 6,
+      "texte": "Se un alunno dimentica il codice, nessun problema: puoi sempre ritrovarlo in «Le mie classi»."
+    }
+  ],
+  "mots": {
+    "p1": {
+      "ordinateurs": "computer",
+      "voici": "Ecco",
+      "acces": "accesso"
+    },
+    "p2": {
+      "mes": "mie",
+      "creez": "crea",
+      "nom": "nome",
+      "annee": "anno",
+      "creer": "Crea|2"
+    },
+    "p3": {
+      "ajouter": "aggiungere",
+      "prenom": "nome",
+      "coller": "incollare",
+      "liste": "lista",
+      "chacun": "Ognuno",
+      "code": "codice",
+      "quatre": "quattro"
+    },
+    "p4": {
+      "imprimez": "stampa",
+      "affiche": "poster",
+      "adresse": "indirizzo",
+      "identifiant": "utente",
+      "mot": "password",
+      "imprimez|2": "Stampa|2",
+      "etiquettes": "etichette",
+      "decouper": "ritagliare",
+      "distribuer": "consegnare"
+    },
+    "p5": {
+      "ouvrir": "aprire",
+      "chaque": "ogni",
+      "ordinateur": "computer",
+      "aide": "dati",
+      "chaque|2": "ogni|2",
+      "clique": "clic",
+      "prenom": "nome",
+      "entre": "inserisce",
+      "voila": "eccolo",
+      "ecrire": "scrivere|2"
+    },
+    "p6": {
+      "oublie": "dimentica",
+      "retrouver": "ritrovarlo"
+    }
+  },
+  "ecran": {
+    "Tuto · Mes classes": "Tutorial · Le mie classi",
+    "Donner l’accès aux élèves": "Dai l’accesso agli alunni",
+    "une classe": "una classe",
+    "des élèves": "alunni",
+    "une affiche": "un poster",
+    "Pour créer votre premier projet, rendez-vous au tuto": "Per creare il tuo primo progetto, vai al tutorial",
+    "Tuto suivant : créer un projet": "Prossimo tutorial: crea un progetto"
+  }
+}

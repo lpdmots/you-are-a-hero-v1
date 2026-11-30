@@ -1,0 +1,6 @@
+{
+  "en": {"id": "Fahco4VZzobUeiPqni1S", "nom": "Archer", "vitesse": 0.94, "reglages": {"stability": 0.5, "similarity_boost": 0.75, "style": 0}},
+  "de": {"id": "IWm8DnJ4NGjFI7QAM5lM", "nom": "Stephan", "vitesse": 0.95, "reglages": {"stability": 0.5, "similarity_boost": 0.75, "style": 0}},
+  "es": {"id": "ZCh4e9eZSUf41K4cmCEL", "nom": "Emilio", "vitesse": 1, "reglages": {"stability": 0.5, "similarity_boost": 0.75, "style": 0}},
+  "it": {"id": "W71zT1VwIFFx3mMGH2uZ", "nom": "MarcoTrox", "vitesse": 1, "reglages": {"stability": 0.5, "similarity_boost": 0.75, "style": 0}}
+}

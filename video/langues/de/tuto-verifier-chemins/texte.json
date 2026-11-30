@@ -1,0 +1,100 @@
+{
+  "langue": "de",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Jetzt ist das Korrekturlesen geschafft: Prüfen wir, ob alle Wege Ihrer Geschichte auch funktionieren."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "Gehen Sie zuerst zu „Buch“ und dort weiter zu „Wege prüfen“. <break time=\"1.0s\" /> Die App untersucht ganz automatisch den Anfang, die Enden und alle Entscheidungen Ihrer Geschichte."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 4.2,
+      "texte": "Eine Entscheidung führt ins Leere? <break time=\"0.8s\" /> Öffnen Sie einfach die Szene und wählen Sie die richtige Fortsetzung."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Und wenn zu einer Szene kein Weg führt? <break time=\"0.8s\" /> Vielleicht ist das ein Versehen, vielleicht aber auch Absicht: Klicken Sie dann auf „Das ist so gewollt“."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Danach können Sie Ihre Geschichte testen und wie ein echter Leser den verschiedenen Entscheidungen folgen. <break time=\"2.4s\" /> Sind alle Punkte geprüft, klicken Sie auf „Ich habe die Wege geprüft“."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Geschafft, alle Ihre Wege sind geprüft! <break time=\"0.6s\" /> Wie Sie nun das Layout Ihres Buches gestalten, erfahren Sie im zehnten Tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "maintenant": "Jetzt",
+      "relecture": "Korrekturlesen",
+      "verifions": "Prüfen",
+      "fonctionnent": "funktionieren"
+    },
+    "p2": {
+      "rendez": "Gehen",
+      "livre": "Buch",
+      "verifier": "Wege",
+      "chemins": "prüfen",
+      "analyse": "untersucht",
+      "automatiquement": "automatisch",
+      "depart": "Anfang",
+      "choix": "Entscheidungen"
+    },
+    "p3": {
+      "choix": "Entscheidung",
+      "nulle": "Leere",
+      "suffit": "Öffnen",
+      "ouvrir": "einfach",
+      "scene": "Szene",
+      "relier": "wählen",
+      "suite": "Fortsetzung"
+    },
+    "p4": {
+      "aucun": "kein",
+      "bien": "Absicht",
+      "cliquez": "Klicken",
+      "voulu|2": "gewollt"
+    },
+    "p5": {
+      "tester": "können",
+      "histoire": "Geschichte",
+      "une": "Sind",
+      "cliquez": "klicken",
+      "verifie": "habe",
+      "chemins": "Wege"
+    },
+    "p6": {
+      "voila": "Geschafft",
+      "pour": "Wie",
+      "decouvrir": "nun",
+      "mettre": "Layout",
+      "page": "gestalten",
+      "rendez": "erfahren",
+      "dixieme": "zehnten"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Buch",
+    "Vérifier les chemins": "Die Wege prüfen",
+    "un choix à relier": "eine offene Entscheidung",
+    "« C’est voulu »": "„Das ist so gewollt“",
+    "une lecture d’essai": "ein Probelesen",
+    "Pour mettre en page, rendez-vous au tuto": "Das Buch setzen: weiter bei Tutorial",
+    "Tuto suivant : mettre en page": "Nächstes Tutorial: das Buch setzen"
+  }
+}

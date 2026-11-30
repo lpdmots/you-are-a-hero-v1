@@ -1,19 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Icone } from "@/composants/Icone";
-import { afficheDe, cleDuTitre, dureeEnParts, numeroDe, sousTitresDe, tutoSuivant, videoDe, type HorsSerie, type Tuto, type VideoDeLAide } from "@/domaine/tutos";
-import { NOMS_DES_LANGUES } from "@/langues/langues";
+import { afficheDe, cleDuTitre, dureeEnParts, enLangue, numeroDe, sousTitresDe, tutoSuivant, videoDe, type HorsSerie, type Tuto, type VideoDeLAide } from "@/domaine/tutos";
+import { NOMS_DES_LANGUES, type Langue } from "@/langues/langues";
 import s from "./Tutos.module.css";
 
 type Traduire = (cle: string, valeurs?: Record<string, string | number>) => string;
 
 /**
  * Les textes des tutos dans la langue de l'écran (F16) : le titre d'un tuto, sa durée (« 1 min 22 »), et
- * les mots du lecteur. Les vidéos elles-mêmes restent en français jusqu'à leur lot.
+ * les mots du lecteur. Une vidéo ne paraît que là où elle est posée dans cette langue (F16-AC42).
  */
 export function useTextesDesTutos() {
   // Les pages publiques emportent aussi ces textes (`ESPACES_DU_NAVIGATEUR`) : les tutos y sont dans leur langue
@@ -24,7 +24,8 @@ export function useTextesDesTutos() {
     if (!minutes) return t("dureeSecondes", { s: String(secondes) });
     return secondes ? t("dureeMinutes", { m: minutes, s: String(secondes).padStart(2, "0") }) : t("dureeMinutesRondes", { m: minutes });
   };
-  return { t, titre, duree };
+  const langue = useLocale() as Langue;
+  return { t, titre, duree, langue };
 }
 
 /**
@@ -36,7 +37,7 @@ export function useTextesDesTutos() {
  * hors série (« Gagner du temps avec l'IA », F14-AC68), sans numéro ni suite.
  */
 export function useLecteur(avecSuite: boolean, options: { note?: string; onFermer?: () => void } = {}) {
-  const { t, titre } = useTextesDesTutos();
+  const { t, titre, langue } = useTextesDesTutos();
   const fenetre = useRef<HTMLDialogElement>(null);
   const lecteur = useRef<HTMLVideoElement>(null);
   const [courant, setCourant] = useState<VideoDeLAide | null>(null);
@@ -48,7 +49,8 @@ export function useLecteur(avecSuite: boolean, options: { note?: string; onFerme
     lecteur.current?.load();
     void lecteur.current?.play().catch(() => undefined);
   };
-  const suivant = courant && avecSuite ? tutoSuivant(courant) : null;
+  const apres = courant && avecSuite ? tutoSuivant(courant) : null;
+  const suivant = apres ? enLangue(apres, langue) : null;
   const numero = courant ? numeroDe(courant) : 0;
   const element = (
     <dialog
@@ -68,9 +70,9 @@ export function useLecteur(avecSuite: boolean, options: { note?: string; onFerme
       }}
     >
       {courant ? (
-        <video key={courant.cle} ref={lecteur} controls playsInline preload="none" poster={afficheDe(courant)}>
-          <source src={videoDe(courant)} type="video/mp4" />
-          <track kind="subtitles" src={sousTitresDe(courant)} srcLang="fr" label={NOMS_DES_LANGUES.fr} />
+        <video key={courant.cle} ref={lecteur} controls playsInline preload="none" poster={afficheDe(courant, langue)}>
+          <source src={videoDe(courant, langue)} type="video/mp4" />
+          <track kind="subtitles" src={sousTitresDe(courant, langue)} srcLang={langue} label={NOMS_DES_LANGUES[langue]} />
         </video>
       ) : null}
       <div className={s.barre}>
@@ -109,7 +111,7 @@ export function TutosParTemps({
   horsSerie?: { video: HorsSerie; phrase: string } | null;
 }) {
   const { ouvrir, element } = useLecteur(true);
-  const { t, titre, duree } = useTextesDesTutos();
+  const { t, titre, duree, langue } = useTextesDesTutos();
   const tm = useTranslations("metier");
   return (
     <>
@@ -122,7 +124,7 @@ export function TutosParTemps({
                 <li key={v.cle}>
                   <button type="button" className={s.carte} onClick={() => ouvrir(v)}>
                     <span className={s.affiche}>
-                      <Image src={afficheDe(v)} alt="" fill sizes="(max-width: 700px) 46vw, 220px" />
+                      <Image src={afficheDe(v, langue)} alt="" fill sizes="(max-width: 700px) 46vw, 220px" />
                       <Lecture className={s.rond} />
                     </span>
                     <span className={s.titre}>
@@ -147,7 +149,7 @@ export function TutosParTemps({
             <div className={s.cartes}>
               <button type="button" className={s.carte} onClick={() => ouvrir(horsSerie.video)}>
                 <span className={s.affiche}>
-                  <Image src={afficheDe(horsSerie.video)} alt="" fill sizes="(max-width: 700px) 46vw, 220px" />
+                  <Image src={afficheDe(horsSerie.video, langue)} alt="" fill sizes="(max-width: 700px) 46vw, 220px" />
                   <Lecture className={s.rond} />
                 </span>
                 <span className={s.titre}>{titre(horsSerie.video)}</span>
@@ -164,9 +166,10 @@ export function TutosParTemps({
 }
 
 /** En tête d'un écran d'aide : le tuto de son étape, en petite vignette (F14-AC65) */
-export function VignettesDeTuto({ tutos }: { tutos: VideoDeLAide[] }) {
+export function VignettesDeTuto({ tutos: proposes }: { tutos: VideoDeLAide[] }) {
   const { ouvrir, element } = useLecteur(false);
-  const { t, titre, duree } = useTextesDesTutos();
+  const { t, titre, duree, langue } = useTextesDesTutos();
+  const tutos = proposes.flatMap((v) => enLangue(v, langue) ?? []);
   if (!tutos.length) return null;
   return (
     <>
@@ -175,7 +178,7 @@ export function VignettesDeTuto({ tutos }: { tutos: VideoDeLAide[] }) {
           <li key={v.cle}>
             <button type="button" className={s.vignette} onClick={() => ouvrir(v)}>
               <span className={s.petiteAffiche}>
-                <Image src={afficheDe(v)} alt="" fill sizes="112px" />
+                <Image src={afficheDe(v, langue)} alt="" fill sizes="112px" />
                 <Lecture className={s.petitRond} />
               </span>
               <span className={s.vignetteTexte}>
@@ -198,9 +201,10 @@ export function VignettesDeTuto({ tutos }: { tutos: VideoDeLAide[] }) {
  * ou « Voir le tuto » sous le bouton d'un écran vide (`lien`) ; pour une vidéo hors série, « Voir en
  * vidéo » (sous l'aparté de l'accueil, F14-AC69).
  */
-export function BoutonTuto({ tuto, forme = "bouton", className }: { tuto: VideoDeLAide | undefined; forme?: "bouton" | "lien"; className?: string }) {
+export function BoutonTuto({ tuto: propose, forme = "bouton", className }: { tuto: VideoDeLAide | undefined; forme?: "bouton" | "lien"; className?: string }) {
   const { ouvrir, element } = useLecteur(false);
-  const { t, titre, duree } = useTextesDesTutos();
+  const { t, titre, duree, langue } = useTextesDesTutos();
+  const tuto = propose ? enLangue(propose, langue) : null;
   if (!tuto) return null;
   return (
     <>

@@ -6,6 +6,9 @@
 //   node outils/preparer.mjs --estimation            sans voix : temps des mots estimés
 //   node outils/preparer.mjs --voix <voice_id> [--modele eleven_multilingual_v2] [--vitesse 1]
 //
+//   LANGUE=de VIDEO=tuto-relire node outils/preparer.mjs …   la même vidéo dans une autre langue
+//   (outils/langue.mjs) : la voix de la langue est celle de langues/voix.json, sans --voix
+//
 // Les animations de chaque passage se posent sur les mots (window.mot dans commun.js) : changer
 // de voix recale tout sans toucher aux compositions.
 import { execFileSync } from "node:child_process";
@@ -13,17 +16,19 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { installer, LANGUE, VISITE, voixDeLaLangue } from "./langue.mjs";
 
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 // La vidéo travaillée : un dossier de V1/video (VIDEO=autre-video pour une autre que la visite)
-const VISITE = path.resolve(ICI, "..", process.env.VIDEO || "visite");
+installer();
 const FFPROBE = path.join(process.env.HOME, "Projets/hyperframes-shorts/.tools/bin/ffprobe");
 const args = process.argv.slice(2);
 const opt = (nom, defaut) => (args.includes(nom) ? args[args.indexOf(nom) + 1] : defaut);
 const estimation = args.includes("--estimation");
-const voix = opt("--voix");
-const modele = opt("--modele", "eleven_multilingual_v2");
-const vitesse = opt("--vitesse");
+const deLaLangue = LANGUE === "fr" || estimation ? {} : voixDeLaLangue();
+const voix = opt("--voix", deLaLangue.id);
+const modele = opt("--modele", deLaLangue.modele ?? "eleven_multilingual_v2");
+const vitesse = opt("--vitesse", LANGUE === "fr" ? undefined : String(deLaLangue.vitesse ?? 1));
 if (!estimation && !voix) throw new Error("--estimation ou --voix <voice_id>");
 
 const { passages } = JSON.parse(fs.readFileSync(path.join(VISITE, "texte.json"), "utf8"));
@@ -79,7 +84,7 @@ async function dire(p, i, graine) {
   const cache = sortie.replace(/\.mp3$/, ".json");
   graine ??= p.prise;
   // "reglages" (texte.json) : les réglages de voix d'un passage, quand ceux d'ici ne lui vont pas
-  const base = [p.texte, voix, modele, vitesse, ...(p.reglages ? [p.reglages] : [])];
+  const base = [p.texte, voix, modele, vitesse, ...(p.reglages ?? deLaLangue.reglages ? [p.reglages ?? deLaLangue.reglages] : [])];
   const empreinte = crypto.createHash("sha1").update(JSON.stringify(graine ? [...base, graine] : base)).digest("hex");
   if (fs.existsSync(cache) && fs.existsSync(sortie)) {
     const c = JSON.parse(fs.readFileSync(cache, "utf8"));
@@ -89,10 +94,10 @@ async function dire(p, i, graine) {
   const corps = {
     text: p.texte,
     model_id: modele,
-    language_code: "fr",
+    language_code: LANGUE,
     previous_text: sansBalises(passages[i - 1]?.texte),
     next_text: sansBalises(passages[i + 1]?.texte),
-    voice_settings: { stability: 0.55, similarity_boost: 0.8, style: 0.1, use_speaker_boost: true, ...p.reglages, ...(vitesse ? { speed: Number(vitesse) } : {}) },
+    voice_settings: { stability: 0.55, similarity_boost: 0.8, style: 0.1, use_speaker_boost: true, ...(p.reglages ?? deLaLangue.reglages), ...(vitesse ? { speed: Number(vitesse) } : {}) },
     ...(graine ? { seed: Number(graine) * 7919 } : {}),
   };
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voix}/with-timestamps?output_format=mp3_44100_128`, {
@@ -179,7 +184,7 @@ for (const p of Object.values(plan)) {
     if (longueur > 84) {
       // trop long : couper après la dernière virgule ou avant le dernier « et », « ou », « puis »
       // du groupe plutôt qu'au mot qui déborde (« …chaque chemin / mène quelque part », visite v24)
-      const i = groupe.findLastIndex((x, j) => j > 2 && (/,$/.test(groupe[j - 1].m) || /^(et|ou|puis|mais)$/i.test(x.m)));
+      const i = groupe.findLastIndex((x, j) => j > 2 && (/,$/.test(groupe[j - 1].m) || /^(et|ou|puis|mais|and|or|then|but|und|oder|dann|aber|y|o|luego|pero|e|poi|ma)$/i.test(x.m)));
       if (i > 0) {
         const reste = groupe.splice(i);
         pousser();
@@ -193,7 +198,7 @@ for (const p of Object.values(plan)) {
 }
 cues.forEach((c, i) => cues[i + 1] && (c.f = Math.min(c.f, cues[i + 1].t - 0.02)));
 fs.writeFileSync(
-  path.join(VISITE, `${path.basename(VISITE)}-fr.vtt`), // visite-fr.vtt, tuto-acces-eleves-fr.vtt…
+  path.join(VISITE, `${path.basename(VISITE)}-${LANGUE}.vtt`), // visite-fr.vtt, tuto-acces-eleves-fr.vtt…
   "WEBVTT\n\n" + cues.map((c, i) => `${i + 1}\n${hms(c.t)} --> ${hms(c.f)}\n${c.texte}\n`).join("\n"),
 );
 
@@ -225,7 +230,10 @@ const audio = bandeSon
 const gabarit = fs.readFileSync(path.join(ICI, "gabarit.html"), "utf8");
 fs.writeFileSync(
   path.join(VISITE, "index.html"),
-  gabarit.replaceAll("{{DUREE}}", String(DUREE)).replace("<!--SCENES-->", scenes).replace("<!--AUDIO-->", audio).replace("<!--SCRIPTS-->", scripts),
+  gabarit
+    .replace(/<html lang="fr">/, `<html lang="${LANGUE}">`)
+    .replace(/(\n *<script src="marionnette\.js"><\/script>)/, (m) => (LANGUE === "fr" ? m : `${m}\n    <script src="langue.js"></script>`))
+    .replaceAll("{{DUREE}}", String(DUREE)).replace("<!--SCENES-->", scenes).replace("<!--AUDIO-->", audio).replace("<!--SCRIPTS-->", scripts),
 );
 fs.writeFileSync(path.join(VISITE, "donnees", "plan.json"), JSON.stringify({ duree: DUREE, passages: Object.fromEntries(Object.entries(plan).map(([k, v]) => [k, { debut: v.debut, duree: v.duree, avant: v.avant, voixDuree: v.voixDuree }])) }, null, 2));
 console.log(`durée totale : ${DUREE.toFixed(1)} s`);

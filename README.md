@@ -12,7 +12,7 @@ langues depuis le 29 novembre, celle de la classe), mots des
 adresses traduits et `hreflang`, traduction par Claude avec un glossaire en
 fichier de code et une relecture indépendante par langue, prompts de l'IA
 réécrits par langue (10 € d'essais), ventes hors de l'Union par un marchand
-officiel, tout le contenu public traduit à l'ouverture (56 vidéos
+officiel, tout le contenu public traduit à l'ouverture (52 vidéos
 sous-titrées, 22 ressources, trois livres d'exemple, un rayon de bibliothèque
 par langue), vingt parcours courts sur sa demande. Règles en
 [F16](docs/specifications.md#f16--langues) (F16-AC01 à AC38), douze lots
@@ -76,7 +76,7 @@ confirmées par lui le même jour, dont « professeur des écoles français » h
 langues, 107 PDF, A4 et Letter ; « Le livre-jeu et les programmes » refait pour cinq pays, citations vérifiées à la
 source ; la page « Ressources » dans les cinq langues ; les deux fiches sur un livre d'exemple masquées jusqu'au
 lot 11 ; sans migration, rien poussé, le français inchangé ; commandes dans [app/README.md](app/README.md), « Langues,
-lot 9 » ; ses sept précisions confirmées par lui le 30 novembre 2026) ; les autres lots attendent son instruction.
+lot 9 » ; ses sept précisions confirmées par lui le 30 novembre 2026) ; **lot 10 « Vidéos » autorisé et commencé le 30 novembre 2026** (chaîne par langue, textes des 52 vidéos, tuto 1 à juger) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

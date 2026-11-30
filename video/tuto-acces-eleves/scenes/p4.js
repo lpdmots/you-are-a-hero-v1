@@ -26,7 +26,9 @@ window.SCENES.p4 = (tl, t0) => {
   U.cadre(tl, id, U.boite("affiche", "motDePasse"), m("mot") - 0.1, 1.5);
 
   // la caméra recule jusqu'à l'onglet « Étiquettes des élèves » (mesuré sur la capture), et l'on clique
-  const onglet = { x: 258, y: 146, l: 170, h: 36 };
+  // (dans les autres langues, la place vient de la capture)
+  const mesuree = (nom, quoi, enFrancais) => U.fichier(nom).boites[quoi] ?? enFrancais;
+  const onglet = mesuree("affiche", "onglet", { x: 258, y: 146, l: 170, h: 36 });
   U.viser(tl, id, { x: 240, y: 110, l: 1000, h: 560 }, 1.3, Math.max(m("mot") + 1.5, m("imprimez", 2) - 0.9), 1.0);
   U.aller(tl, id, U.point(onglet), m("imprimez", 2) - 0.1, 0.8);
   U.cadre(tl, id, onglet, m("imprimez", 2) + 0.35, 0.9, 5);
@@ -37,7 +39,7 @@ window.SCENES.p4 = (tl, t0) => {
   U.montrer(tl, id, "etiquettes", tOnglet + 0.12, 0.35);
   U.cacherCurseur(tl, id, tOnglet + 0.4);
   U.viser(tl, id, { x: 700, y: 160, l: 620, h: 420 }, 1.55, tOnglet + 0.35, 1.1);
-  const ines = { x: 1114, y: 362, l: 194, h: 92 };
+  const ines = mesuree("etiquettes", "sienne", { x: 1114, y: 362, l: 194, h: 92 });
   const pointilles = U.cadre(tl, id, ines, m("decouper") - 0.1, 0);
   const tSienne = m("distribuer");
   // l'étiquette se soulève de la feuille, distribuée : sa place reste vide, découpée

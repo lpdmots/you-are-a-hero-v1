@@ -1,0 +1,103 @@
+{
+  "langue": "es",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "¿Todas las escenas de tu historia están validadas? Veamos ahora cómo revisar el libro antes de pasar a maquetarlo."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Primero, comprueba que la presentación de cada escena te convence, con o sin imagen, y luego haz clic en «Marcar como lista para el libro»."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 0.9,
+      "texte": "Después, ve a «Libro» y luego a «Revisar». <break time=\"1.0s\" /> La aplicación te guía en cuatro tareas: primero comprueba que todas las escenas están escritas, y después te señala los errores importantes y los puntos por confirmar."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 3.6,
+      "texte": "¡Y ahora, a leer! <break time=\"0.8s\" /> Tu libro aparece en una vista previa, tal como quedará una vez impreso. <break time=\"1.0s\" /> ¿Detectas una errata? Haz clic en la sección correspondiente: la escena se abre justo al lado y puedes corregirla directamente."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Cuando hayas terminado la revisión, haz clic en «He revisado el libro»."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Y para asegurarte de que todos los caminos de tu historia llevan de verdad a alguna parte, ¡ve al noveno tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "scenes": "escenas",
+      "validees": "validadas",
+      "voyons": "Veamos",
+      "livre": "libro"
+    },
+    "p2": {
+      "verifiez": "comprueba",
+      "presentation": "presentación",
+      "avec": "con|2",
+      "puis": "luego",
+      "cliquez": "clic",
+      "prete": "lista",
+      "livre": "libro"
+    },
+    "p3": {
+      "rendez": "ve",
+      "livre": "Libro",
+      "relire": "Revisar",
+      "quatre": "cuatro",
+      "elle": "primero",
+      "verifie": "comprueba",
+      "ecrites": "escritas",
+      "puis|2": "después|2",
+      "erreurs": "errores",
+      "points": "puntos"
+    },
+    "p4": {
+      "lecture": "leer",
+      "votre": "Tu",
+      "apercu": "vista",
+      "reperez": "Detectas",
+      "coquille": "errata",
+      "cliquez": "clic",
+      "concerne": "correspondiente",
+      "cote": "lado",
+      "pouvez": "puedes",
+      "corriger": "corregirla"
+    },
+    "p5": {
+      "terminee": "terminado",
+      "cliquez": "clic",
+      "relu": "revisado",
+      "livre": "libro"
+    },
+    "p6": {
+      "chemins": "caminos",
+      "part": "parte",
+      "rendez": "ve|2",
+      "neuvieme": "noveno"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Libro",
+    "Relire le livre": "Revisar el libro",
+    "un aperçu": "una vista previa",
+    "une coquille": "una errata",
+    "un livre relu": "un libro revisado",
+    "Pour vérifier les chemins, rendez-vous au tuto": "Para comprobar los caminos, ve al tutorial",
+    "Tuto suivant : vérifier les chemins": "Siguiente tutorial: comprobar los caminos"
+  }
+}

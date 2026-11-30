@@ -97,13 +97,29 @@ export const HORS_SERIE_POSEES: HorsSerie[] = [VIDEO_IA].filter((v) => v.pose);
 /** Ce que joue le lecteur : un tuto de la série ou une vidéo hors série */
 export type VideoDeLAide = Tuto | HorsSerie;
 
+/** Une vidéo posée dans une autre langue : sa durée, propre à sa voix, et le jour de sa pose (données structurées) */
+type Pose = { secondes: number; poseeLe: string };
 /**
- * Les langues qui ont leurs vidéos (F16, lot 8) : une page publique ne montre jamais une vidéo d'une autre langue. Au
- * lot 10, une vidéo se pose en écrivant sa clé ici et ses fichiers dans `public/tutos/<langue>/` ; sa page la montre alors.
+ * Les langues qui ont leurs vidéos (F16, lots 8 et 10) : ni une page publique ni un écran de l'application ne montre une
+ * vidéo d'une autre langue. Une vidéo se pose en écrivant ici sa clé, sa durée et son jour, et ses fichiers dans
+ * `public/tutos/<langue>/` ; tout la montre alors dans cette langue.
  */
-const CLES_POSEES: Record<Langue, readonly string[]> = { fr: [...TUTOS_POSES, ...HORS_SERIE_POSEES].map((v) => v.cle), en: [], de: [], es: [], it: [] };
-export const tutosPosesEn = (langue: Langue): Tuto[] => TUTOS_POSES.filter((t) => CLES_POSEES[langue].includes(t.cle));
-export const horsSeriePosees = (langue: Langue): HorsSerie[] => HORS_SERIE_POSEES.filter((v) => CLES_POSEES[langue].includes(v.cle));
+const POSEES: Record<Exclude<Langue, "fr">, Readonly<Record<string, Pose>>> = { en: {}, de: {}, es: {}, it: {} };
+
+/** La vidéo telle qu'elle est posée dans cette langue, avec sa durée ; null si elle ne l'est pas (F16-AC42) */
+export function enLangue<V extends VideoDeLAide>(v: V, langue: Langue): V | null {
+  if (!v.pose) return null;
+  if (langue === "fr") return v;
+  const ici = POSEES[langue][v.cle];
+  return ici ? { ...v, secondes: ici.secondes, ...("horsSerie" in v ? { poseeLe: ici.poseeLe } : {}) } : null;
+}
+/** Le jour où une vidéo est posée dans une langue */
+export const poseeLeDe = (v: VideoDeLAide, langue: Langue): string =>
+  langue === "fr" ? ("horsSerie" in v ? v.poseeLe : TUTOS_POSES_LE) : (POSEES[langue][v.cle]?.poseeLe ?? TUTOS_POSES_LE);
+
+const dansLaLangue = <V extends VideoDeLAide>(videos: V[], langue: Langue): V[] => videos.map((v) => enLangue(v, langue)).filter((v): v is V => v !== null);
+export const tutosPosesEn = (langue: Langue): Tuto[] => dansLaLangue(TUTOS_POSES, langue);
+export const horsSeriePosees = (langue: Langue): HorsSerie[] => dansLaLangue(HORS_SERIE_POSEES, langue);
 /** Toutes les vidéos de l'« Aide » d'une langue, dans l'ordre de la page */
 export const videosPosees = (langue: Langue): VideoDeLAide[] => [...tutosPosesEn(langue), ...horsSeriePosees(langue)];
 
@@ -170,6 +186,8 @@ export function invitationALaVideoIa(compte: {
   aUnProjet: boolean;
   /** Un appel réussi au journal des aides */
   aideUtilisee: boolean;
+  /** La langue de ses écrans : la vidéo n'invite que dans la sienne (F16-AC42) */
+  langue?: Langue;
 }): boolean {
-  return VIDEO_IA.pose && !compte.createur && compte.aidesProposees && compte.aUnProjet && !compte.aideUtilisee && !compte.aidesMasquees.includes(CLE_INVITATION_IA);
+  return enLangue(VIDEO_IA, compte.langue ?? "fr") !== null && !compte.createur && compte.aidesProposees && compte.aUnProjet && !compte.aideUtilisee && !compte.aidesMasquees.includes(CLE_INVITATION_IA);
 }

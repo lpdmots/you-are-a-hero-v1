@@ -1,0 +1,165 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.7,
+      "texte": "Getting a whole class to write a book takes a lot of time! <break time=\"0.4s\" /> Luckily, AI can help you at several stages. <break time=\"0.4s\" /> But it's always your pupils who do the writing. <break time=\"0.5s\" /> The buttons marked with a star? Only you can see them. <break time=\"0.5s\" /> Let's take one scene as an example."
+    },
+    {
+      "id": "p2",
+      "avant": 0.8,
+      "apres": 8.4,
+      "texte": "This scene has no writing prompt yet. <break time=\"0.6s\" /> Dictate your idea, just as it comes to you."
+    },
+    {
+      "id": "p2b",
+      "avant": 0.3,
+      "apres": 2,
+      "texte": "Then click on “Reword”. <break time=\"0.6s\" /> The AI prepares a writing prompt for your pupils, with its own checklist. <break time=\"0.6s\" /> You can adjust it a little if need be, then click to use it."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "To work out what happens next, click on “Build with AI” and ask it for three choices. <break time=\"0.6s\" /> It already knows your preparation, your characters and your plan: no need to go over it all again! <break time=\"0.6s\" /> The new scenes then appear in dotted outline, each with its own writing prompt. <break time=\"0.6s\" /> And nothing is added unless you agree."
+    },
+    {
+      "id": "p4",
+      "avant": 1.2,
+      "apres": 2.8,
+      "texte": "Now it's Isla's turn to write. <break time=\"2.2s\" /> And on her screen, not a single star: she's the one writing the story!"
+    },
+    {
+      "id": "p5",
+      "avant": 1.2,
+      "apres": 2.6,
+      "texte": "When she hands in her scene, click on the “Correct” button. <break time=\"0.8s\" /> You choose what the AI should correct: here, only the spelling. <break time=\"2.8s\" /> The changes appear right in her text. <break time=\"1.4s\" /> It's up to you to reject the ones you don't like and to keep all the others."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Finally, time for the illustration! <break time=\"3.0s\" /> The AI suggests a description, adds the portraits of your characters and creates an image in the style of your book. <break time=\"3.4s\" /> And here are Theo and Pip, just as the class imagined them."
+    },
+    {
+      "id": "p7",
+      "avant": 0.8,
+      "apres": 5.5,
+      "texte": "All this help used ten stars. <break time=\"0.6s\" /> To try it out, you've already been given thirty stars in your account. <break time=\"0.6s\" /> And if you'd like to carry on, one hundred stars cost five euros. <break time=\"0.6s\" /> So, have a go with your next scene!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "demande": "takes",
+      "heureusement": "Luckily",
+      "aider": "help",
+      "eleves": "pupils",
+      "textes": "writing",
+      "boutons": "buttons",
+      "etoile": "star",
+      "seul": "Only"
+    },
+    "p2": {
+      "cette": "This",
+      "scene": "scene",
+      "consigne": "prompt",
+      "dictez": "Dictate"
+    },
+    "p2b": {
+      "formuler": "Reword",
+      "eleves": "pupils",
+      "liste": "checklist",
+      "vous": "You|2",
+      "ajuster": "adjust",
+      "puis|2": "then|2",
+      "utiliser": "use"
+    },
+    "p3": {
+      "cliquez": "click",
+      "construire": "Build",
+      "ia": "AI",
+      "demandez": "ask",
+      "trois": "three",
+      "preparation": "preparation",
+      "personnages": "characters",
+      "plan": "plan",
+      "besoin": "need",
+      "nouvelles": "new",
+      "pointille": "dotted",
+      "chacune": "each",
+      "consigne": "prompt",
+      "rien": "nothing",
+      "ajoute": "added",
+      "accord": "agree"
+    },
+    "p4": {
+      "ines": "Isla's",
+      "ecrire": "write",
+      "sur": "on",
+      "ecran": "screen",
+      "aucune": "not",
+      "histoire": "story"
+    },
+    "p5": {
+      "remet": "hands",
+      "cliquez": "click",
+      "corriger": "Correct",
+      "vous|2": "You",
+      "choisissez": "choose",
+      "ici": "here",
+      "seulement": "only",
+      "orthographe": "spelling",
+      "modifications": "changes",
+      "apparaissent": "appear",
+      "directement": "right",
+      "vous|3": "you|2",
+      "refuser": "reject",
+      "pas": "don't",
+      "garder": "keep"
+    },
+    "p6": {
+      "place": "time",
+      "illustration": "illustration",
+      "ia": "AI",
+      "portraits": "portraits",
+      "cree": "creates",
+      "image": "image",
+      "voila": "here",
+      "comme": "just"
+    },
+    "p7": {
+      "dix": "ten",
+      "pour": "To",
+      "trente": "thirty",
+      "cent": "hundred",
+      "alors": "So",
+      "essayez": "go",
+      "prochaine": "next"
+    }
+  },
+  "ecran": {
+    "Hors série · Les aides de l’IA": "Extra · AI tools",
+    "Gagner du temps avec l’IA": "Saving time with AI",
+    "du temps": "time",
+    "des idées": "ideas",
+    "des images": "images",
+    "étoiles offertes": "free stars",
+    "à l’inscription": "when you sign up",
+    "offertes pour essayer": "free to get you started"
+  },
+  "scripts": {
+    "Votre préparation": "Your preparation",
+    "Une immense forêt dont les arbres deviennent bleus la nuit. Retrouver la pierre de lune avant la fin de l’hiver…": "A vast forest whose trees turn blue at night. Find the moonstone before winter ends…",
+    "Vos personnages": "Your characters",
+    "Timéo</figure>": "Theo</figure>",
+    "Pic</figure>": "Pip</figure>",
+    "Votre plan": "Your plan",
+    "Le vieux coffre": "The old chest",
+    "Le sentier interdit": "The forbidden path",
+    "La rivière aux reflets": "The shimmering river",
+    "Les grottes chantantes": "The singing caves",
+    "<b>${Math.round(secondes)} secondes</b> plus tard…": "<b>${Math.round(secondes)} seconds</b> later…"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Ora che la rilettura è finita, controlliamo che tutti i percorsi della tua storia funzionino."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "Per iniziare, vai in «Libro», poi in «Verificare i percorsi». <break time=\"1.0s\" /> L'applicazione controlla automaticamente l'inizio, i finali e tutte le scelte della tua storia."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 4.2,
+      "texte": "Una scelta non porta da nessuna parte? <break time=\"0.8s\" /> Basta aprire la scena e collegare la scelta al seguito giusto."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "E se a una scena non porta nessun percorso? <break time=\"0.8s\" /> Forse è una dimenticanza, oppure è proprio ciò che volevi: allora fai clic su «È voluto»."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Ora puoi provare la tua storia seguendo le diverse scelte, come un vero lettore. <break time=\"2.4s\" /> Quando hai finito tutti i controlli, fai clic su «Ho verificato i percorsi»."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Ecco fatto, tutti i percorsi sono verificati. <break time=\"0.6s\" /> Per scoprire come impaginare il tuo libro, vai al decimo tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "maintenant": "Ora",
+      "relecture": "rilettura",
+      "verifions": "controlliamo",
+      "fonctionnent": "funzionino"
+    },
+    "p2": {
+      "rendez": "vai",
+      "livre": "Libro",
+      "verifier": "Verificare",
+      "chemins": "percorsi",
+      "analyse": "controlla",
+      "automatiquement": "automaticamente",
+      "depart": "inizio",
+      "choix": "scelte"
+    },
+    "p3": {
+      "choix": "scelta",
+      "nulle": "nessuna",
+      "suffit": "Basta",
+      "ouvrir": "aprire",
+      "scene": "scena",
+      "relier": "collegare",
+      "suite": "seguito"
+    },
+    "p4": {
+      "aucun": "nessun",
+      "bien": "oppure",
+      "cliquez": "clic",
+      "voulu|2": "voluto"
+    },
+    "p5": {
+      "tester": "provare",
+      "histoire": "storia",
+      "une": "Quando",
+      "cliquez": "clic",
+      "verifie": "verificato",
+      "chemins": "percorsi"
+    },
+    "p6": {
+      "voila": "Ecco",
+      "pour": "Per|2",
+      "decouvrir": "scoprire",
+      "mettre": "impaginare",
+      "page": "libro",
+      "rendez": "vai",
+      "dixieme": "decimo"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Libro",
+    "Vérifier les chemins": "Controlla i percorsi",
+    "un choix à relier": "una scelta da collegare",
+    "« C’est voulu »": "«È voluto»",
+    "une lecture d’essai": "una lettura di prova",
+    "Pour mettre en page, rendez-vous au tuto": "Per impaginare, vai al tutorial",
+    "Tuto suivant : mettre en page": "Prossimo tutorial: impagina il libro"
+  }
+}

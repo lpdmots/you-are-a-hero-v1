@@ -1,0 +1,99 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "L'impaginazione è finita? Non resta che stampare e condividere il tuo libro!"
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "Per iniziare, vai in «Stampare e condividere», poi fai clic su «Crea il PDF definitivo». <break time=\"1.4s\" /> In pochi secondi, il tuo libro è pronto da inviare alla tipografia!"
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "Passa poi a «Condividi». <break time=\"1.0s\" /> Con un semplice clic, permetti ai tuoi alunni di leggere il loro libro dal proprio account, in classe come a casa."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "Perché anche le famiglie possano godersi il libro, fai clic su «Crea il link», poi invialo semplicemente nel modo che preferisci."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "E perché non andare oltre? <break time=\"0.8s\" /> Puoi anche proporre il tuo libro alla biblioteca del sito, così altre classi potranno scoprirlo!"
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6.5,
+      "texte": "Ecco fatto, il tuo libro è finito e pronto da leggere. <break time=\"0.8s\" /> Complimenti a te e a tutti i tuoi alunni per questa bella avventura!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "mise": "impaginazione",
+      "terminee": "finita",
+      "reste": "resta",
+      "imprimer": "stampare",
+      "livre": "libro",
+      "partager": "condividere"
+    },
+    "p2": {
+      "rendez": "vai",
+      "imprimer": "Stampare",
+      "partager": "condividere",
+      "cliquez": "clic",
+      "creer": "Crea",
+      "definitif": "definitivo",
+      "secondes": "secondi",
+      "pret": "pronto",
+      "imprimeur": "tipografia"
+    },
+    "p3": {
+      "passez": "Passa",
+      "partager": "Condividi",
+      "simple": "semplice",
+      "clic": "clic",
+      "eleves": "alunni",
+      "lire": "leggere",
+      "classe": "classe"
+    },
+    "p4": {
+      "familles": "famiglie",
+      "cliquez": "clic",
+      "creer": "Crea",
+      "lien": "link",
+      "puis": "poi",
+      "transmettez": "invialo",
+      "simplement": "semplicemente"
+    },
+    "p5": {
+      "loin": "oltre",
+      "vous": "Puoi",
+      "proposer": "proporre",
+      "bibliotheque": "biblioteca"
+    },
+    "p6": {
+      "voila": "Ecco",
+      "pret": "pronto",
+      "bravo": "Complimenti"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Libro",
+    "Imprimer et partager": "Stampa e condividi",
+    "le PDF": "il PDF",
+    "les familles": "le famiglie",
+    "la bibliothèque": "la biblioteca",
+    "Tous les tutos dans l’Aide": "Tutti i tutorial in Aiuto"
+  }
+}

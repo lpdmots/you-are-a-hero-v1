@@ -1,0 +1,160 @@
+{
+  "langue": "es",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.7,
+      "texte": "¡Hacer que toda una clase escriba un libro lleva su tiempo! <break time=\"0.4s\" /> Por suerte, la IA puede ayudarte en varias etapas. <break time=\"0.4s\" /> Pero siempre son tus alumnos quienes escriben sus textos. <break time=\"0.4s\" /> ¿Los botones marcados con una estrella? <break time=\"0.3s\" /> Solo tú los ves. <break time=\"0.4s\" /> Tomemos una escena como ejemplo."
+    },
+    {
+      "id": "p2",
+      "avant": 0.8,
+      "apres": 8.4,
+      "texte": "Esta escena todavía no tiene consigna. <break time=\"0.6s\" /> Dicta tu idea tal como se te ocurra."
+    },
+    {
+      "id": "p2b",
+      "avant": 0.3,
+      "apres": 2,
+      "texte": "Después, haz clic en «Redactar». <break time=\"0.8s\" /> La IA prepara una consigna para tus alumnos, con su lista de comprobación. <break time=\"0.8s\" /> Puedes ajustarla si hace falta y luego hacer clic en «Usar»."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Para imaginar la continuación, haz clic en «Construir con la IA» y pídele tres opciones. <break time=\"0.6s\" /> Ya conoce tu preparación, tus personajes y tu plan: ¡no hace falta volver a explicárselo todo! <break time=\"0.6s\" /> Las nuevas escenas aparecen con línea de puntos, cada una con su consigna. <break time=\"0.6s\" /> Y no se añade nada sin tu acuerdo."
+    },
+    {
+      "id": "p4",
+      "avant": 1.2,
+      "apres": 2.8,
+      "texte": "Ahora le toca a Inés ponerse a escribir. <break time=\"2.2s\" /> Y en su pantalla, ninguna estrella: ¡la historia la escribe ella!"
+    },
+    {
+      "id": "p5",
+      "avant": 1.2,
+      "apres": 2.6,
+      "texte": "Cuando te entregue su escena, haz clic en «Corregir». <break time=\"0.8s\" /> Tú eliges lo que la IA debe corregir: aquí, solo la ortografía. <break time=\"2.8s\" /> Los cambios propuestos aparecen directamente en el texto. <break time=\"1.4s\" /> Te toca a ti rechazar los que no te convenzan y mantener los demás."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Para terminar, ¡llega la ilustración! <break time=\"3.0s\" /> La IA propone una descripción, añade los retratos de tus personajes y crea una imagen con el estilo de tu libro. <break time=\"3.4s\" /> Y aquí están Teo y Pico, tal como los imaginó la clase."
+    },
+    {
+      "id": "p7",
+      "avant": 0.8,
+      "apres": 5.5,
+      "texte": "Todas estas ayudas han gastado diez estrellas. <break time=\"0.5s\" /> Para probarlas, ya has recibido treinta estrellas en tu cuenta. <break time=\"0.5s\" /> Y si quieres seguir, cien estrellas cuestan cinco euros. <break time=\"0.5s\" /> ¡Así que pruébalas en tu próxima escena!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "demande": "lleva",
+      "heureusement": "suerte",
+      "aider": "ayudarte",
+      "eleves": "alumnos",
+      "textes": "textos",
+      "boutons": "botones",
+      "etoile": "estrella",
+      "seul": "Solo"
+    },
+    "p2": {
+      "cette": "Esta",
+      "scene": "escena",
+      "consigne": "consigna",
+      "dictez": "Dicta"
+    },
+    "p2b": {
+      "formuler": "Redactar",
+      "eleves": "alumnos",
+      "liste": "lista",
+      "vous": "Puedes",
+      "ajuster": "ajustarla",
+      "puis|2": "luego",
+      "utiliser": "Usar"
+    },
+    "p3": {
+      "cliquez": "clic",
+      "construire": "Construir",
+      "ia": "IA",
+      "demandez": "pídele",
+      "trois": "tres",
+      "preparation": "preparación",
+      "personnages": "personajes",
+      "plan": "plan",
+      "besoin": "falta",
+      "nouvelles": "nuevas",
+      "pointille": "puntos",
+      "chacune": "cada",
+      "consigne": "consigna",
+      "rien": "no|3",
+      "ajoute": "añade",
+      "accord": "acuerdo"
+    },
+    "p4": {
+      "ines": "Inés",
+      "ecrire": "escribir",
+      "sur": "su",
+      "ecran": "pantalla",
+      "aucune": "ninguna",
+      "histoire": "historia"
+    },
+    "p5": {
+      "remet": "entregue",
+      "cliquez": "clic",
+      "corriger": "Corregir",
+      "vous|2": "Tú",
+      "choisissez": "eliges",
+      "ici": "aquí",
+      "seulement": "solo",
+      "orthographe": "ortografía",
+      "modifications": "cambios",
+      "apparaissent": "aparecen",
+      "directement": "directamente",
+      "vous|3": "toca",
+      "refuser": "rechazar",
+      "pas": "convenzan",
+      "garder": "mantener"
+    },
+    "p6": {
+      "place": "llega",
+      "illustration": "ilustración",
+      "ia": "IA",
+      "portraits": "retratos",
+      "cree": "crea",
+      "image": "imagen",
+      "voila": "aquí",
+      "comme": "tal"
+    },
+    "p7": {
+      "dix": "diez",
+      "pour": "Para",
+      "trente": "treinta",
+      "cent": "cien",
+      "alors": "Así",
+      "essayez": "pruébalas",
+      "prochaine": "próxima"
+    }
+  },
+  "ecran": {
+    "Hors série · Les aides de l’IA": "Extra · Las ayudas de la IA",
+    "Gagner du temps avec l’IA": "Ahorra tiempo con la IA",
+    "du temps": "tiempo",
+    "des idées": "ideas",
+    "des images": "imágenes",
+    "étoiles offertes": "estrellas de regalo",
+    "à l’inscription": "al registrarte",
+    "offertes pour essayer": "de regalo para probar"
+  },
+  "scripts": {
+    "<h4>Votre préparation</h4><p>Une immense forêt dont les arbres deviennent bleus la nuit. Retrouver la pierre de lune avant la fin de l’hiver…</p>": "<h4>Tu preparación</h4><p>Un inmenso bosque cuyos árboles se vuelven azules de noche. Encontrar la piedra de luna antes de que acabe el invierno…</p>",
+    "<h4>Vos personnages</h4>": "<h4>Tus personajes</h4>",
+    "${Math.round(secondes)} secondes</b> plus tard…": "${Math.round(secondes)} segundos</b> después…",
+    "/>Timéo</figure>": "/>Teo</figure>",
+    "/>Pic</figure>": "/>Pico</figure>",
+    "<h4>Votre plan</h4><ul><li>Le vieux coffre</li><li>Le sentier interdit</li><li>La rivière aux reflets</li><li>Les grottes chantantes</li></ul>": "<h4>Tu plan</h4><ul><li>El viejo cofre</li><li>El sendero prohibido</li><li>El río de los reflejos</li><li>Las grutas cantarinas</li></ul>"
+  }
+}

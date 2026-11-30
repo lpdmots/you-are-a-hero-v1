@@ -25,7 +25,7 @@ export default async function Espace({ children, params }: { children: ReactNode
   const temoin = magasin.get(TEMOIN_COLONNE)?.value;
   const repli: Repli = temoin === "repliee" || temoin === "ouverte" ? temoin : null;
   // L'invitation à la vidéo de l'IA (F14-AC70) : le journal n'est lu que si tout le reste l'admet
-  const compte = { createur: enseignant.createur, aidesProposees: enseignant.reglagesIa.proposer, aidesMasquees: enseignant.aidesMasquees, aUnProjet: !!colonne };
+  const compte = { createur: enseignant.createur, aidesProposees: enseignant.reglagesIa.proposer, aidesMasquees: enseignant.aidesMasquees, aUnProjet: !!colonne, langue: enseignant.langue };
   const invitation = invitationALaVideoIa({ ...compte, aideUtilisee: false }) && !(await aUtiliseUneAide(enseignant));
   return (
     <TextesDesEcrans params={params} fuseau={enseignant.fuseau}>

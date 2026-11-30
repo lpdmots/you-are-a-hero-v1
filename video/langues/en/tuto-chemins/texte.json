@@ -1,0 +1,90 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Are your chapters ready? <break time=\"0.6s\" /> Now let's see how you can build the different paths through your story."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "To get started, open a chapter and click on “Add a scene”. This takes you straight to “Paths”, with the first card of your chapter! <break time=\"1.0s\" /> Then click on the card to give it a title."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "To create a choice, click on the plus sign on the card. <break time=\"1.2s\" /> Write down what the reader can do, then give the next scene a title."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 3,
+      "texte": "Each choice then appears below the card, with a line leading to the new scene. <break time=\"1.6s\" /> You can create as many paths as you like in exactly the same way!"
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 0.6,
+      "texte": "And what if two paths need to come back together? <break time=\"0.8s\" /> Just drag the plus sign from one scene across to another. <break time=\"2.0s\" /> The two are then linked, with no need to create a new scene."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "And there you have it: the paths through your story are in place. <break time=\"1.4s\" /> To find out how to get your pupils writing, turn to tutorial six!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "chapitres": "chapters",
+      "voyons": "let's",
+      "chemins": "paths"
+    },
+    "p2": {
+      "ouvrez": "open",
+      "chapitre": "chapter",
+      "cliquez": "click",
+      "scene": "scene",
+      "chemins": "Paths",
+      "carte": "card",
+      "dessus": "card|2",
+      "titre": "title"
+    },
+    "p3": {
+      "cliquez": "click",
+      "carte": "card",
+      "indiquez": "Write",
+      "titre": "title"
+    },
+    "p4": {
+      "apparait": "appears",
+      "lien": "line",
+      "vous": "You"
+    },
+    "p5": {
+      "rejoindre": "together",
+      "suffit": "Just",
+      "glisser": "drag",
+      "autre": "another",
+      "reliees": "linked",
+      "nouvelle": "new"
+    },
+    "p6": {
+      "decouvrir": "find",
+      "sixieme": "six"
+    }
+  },
+  "ecran": {
+    "Tuto · Chemins": "Tutorial · Paths",
+    "Construire les chemins": "Building the paths",
+    "une scène": "a scene",
+    "des choix": "choices",
+    "des chemins": "paths",
+    "Pour faire écrire vos élèves, rendez-vous au tuto": "To get your pupils writing, turn to tutorial",
+    "Tuto suivant : faire écrire la classe": "Next tutorial: getting the class writing"
+  }
+}

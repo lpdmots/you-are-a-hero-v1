@@ -15,7 +15,7 @@ import { Connexion } from "./Connexion";
 import { DEGRES, QUALITES, enEtoiles, type Degre, type ReglagesIa } from "@/domaine/aides-ia";
 import { PAPIERS, papierDuNavigateur, type Papier } from "@/domaine/papier";
 import { EDITEUR } from "@/domaine/textes-publics";
-import { VIDEO_IA } from "@/domaine/tutos";
+import { enLangue, VIDEO_IA } from "@/domaine/tutos";
 import { LANGUES, NOMS_DES_LANGUES, type Langue } from "@/langues/langues";
 import styles from "./compte.module.css";
 
@@ -118,7 +118,7 @@ export function MonCompte({ nomAffiche, courriel, reglagesIa, etoiles, recharge,
     </span>
   );
   // « Gagner du temps avec l'IA », près du solde ; le compte du porteur, sans solde, l'a en tête des aides (F14-AC69)
-  const videoIa = VIDEO_IA.pose ? (
+  const videoIa = enLangue(VIDEO_IA, langue) ? (
     <div className={styles.videoIa}>
       <VignettesDeTuto tutos={[VIDEO_IA]} />
     </div>

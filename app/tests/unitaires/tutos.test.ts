@@ -3,8 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { donneesDesTutos, llmsTxt } from "@/domaine/presentation";
 import {
-  afficheDe, AIDE_MISE_A_JOUR_LE, CLE_INVITATION_IA, dureeIso, dureeLisible, HORS_SERIE_POSEES, invitationALaVideoIa, numeroDe, sousTitresDe, TEMPS_DES_TUTOS, TUTOS,
-  TUTOS_POSES, tutoSuivant, tutosDeLEcran, VIDEO_IA, videoDe,
+  afficheDe, AIDE_MISE_A_JOUR_LE, CLE_INVITATION_IA, dureeIso, dureeLisible, enLangue, HORS_SERIE_POSEES, horsSeriePosees, invitationALaVideoIa, numeroDe, sousTitresDe, TEMPS_DES_TUTOS, TUTOS,
+  TUTOS_POSES, tutoSuivant, tutosDeLEcran, tutosPosesEn, VIDEO_IA, videoDe, videosPosees,
 } from "@/domaine/tutos";
 import type { Offre } from "@/domaine/offre";
 import robots from "@/app/robots";
@@ -36,7 +36,7 @@ describe("Tutos vidéo de l'« Aide » (F14)", () => {
     }
     // Aucun fichier du dossier qui ne soit d'un tuto posé ou d'une vidéo hors série (un rendu en attente reste dans V1/video/rendus/)
     const annonces = new Set([...TUTOS_POSES, ...HORS_SERIE_POSEES].flatMap((t) => [videoDe(t), sousTitresDe(t), afficheDe(t)]));
-    for (const f of fs.readdirSync(path.join(publics, "tutos"))) expect(annonces, f).toContain(`/tutos/${f}`);
+    for (const f of fs.readdirSync(path.join(publics, "tutos"), { withFileTypes: true })) if (f.isFile()) expect(annonces, f.name).toContain(`/tutos/${f.name}`);
     expect(tutoSuivant(TUTOS[3])?.titre).toBe("Construire les chemins");
     // Le même tuto, passé du serveur au client (une copie), garde son numéro et sa suite
     expect(numeroDe({ ...TUTOS[3] })).toBe(4);
@@ -158,6 +158,31 @@ describe("Tutos vidéo de l'« Aide » (F14)", () => {
     expect(invitationALaVideoIa({ ...neuf, aidesMasquees: [CLE_INVITATION_IA] })).toBe(false);
     // La clé se garde avec les écrans d'aide masqués du compte, sans migration : elle en respecte la forme
     expect(CLE_INVITATION_IA).toMatch(/^[a-z-]{1,30}$/);
+  });
+
+  it("F16-AC34, AC42 — une vidéo posée dans une langue a ses trois fichiers et sa durée ; ailleurs, elle ne paraît pas", () => {
+    for (const langue of ["en", "de", "es", "it"] as const) {
+      const posees = videosPosees(langue);
+      for (const v of posees) {
+        for (const f of [videoDe(v, langue), sousTitresDe(v, langue), afficheDe(v, langue)]) expect(existe(f), f).toBe(true);
+        expect(v.secondes).toBeGreaterThan(30);
+      }
+      // Aucun fichier d'une langue qui ne soit annoncé, aucune vidéo française sous une autre langue
+      const annonces = new Set(posees.flatMap((v) => [videoDe(v, langue), sousTitresDe(v, langue), afficheDe(v, langue)]));
+      const ici = path.join(publics, "tutos", langue);
+      for (const f of fs.existsSync(ici) ? fs.readdirSync(ici) : []) expect(annonces, f).toContain(`/tutos/${langue}/${f}`);
+      for (const v of [...TUTOS, VIDEO_IA]) {
+        const posee = posees.some((p) => p.cle === v.cle);
+        expect(enLangue(v, langue) !== null, `${langue} ${v.cle}`).toBe(posee);
+      }
+      const neuf = { createur: false, aidesProposees: true, aidesMasquees: [], aUnProjet: true, aideUtilisee: false, langue };
+      expect(invitationALaVideoIa(neuf)).toBe(horsSeriePosees(langue).length > 0);
+      expect(tutosPosesEn(langue).length + horsSeriePosees(langue).length).toBe(posees.length);
+    }
+    expect(enLangue(TUTOS[0], "fr")).toBe(TUTOS[0]);
+    // Les écrans passent par les composants, qui ne montrent que les vidéos de leur langue
+    const composants = fs.readFileSync(path.join(process.cwd(), "src/composants/Tutos.tsx"), "utf8");
+    expect(composants.match(/(?:videoDe|sousTitresDe|afficheDe)\((?:v|courant|horsSerie\.video)\)/)).toBeNull();
   });
 
   it("F14-AC71 — l'invitation ne paraît que dans l'espace de l'adulte, à un seul endroit, sans rien ouvrir seule", () => {

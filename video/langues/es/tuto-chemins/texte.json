@@ -1,0 +1,90 @@
+{
+  "langue": "es",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "¿Ya están listos todos tus capítulos? Veamos ahora cómo construir los distintos caminos de tu historia."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Para empezar, abre un capítulo y haz clic en «Añadir una escena»: ¡ya estás en «Caminos», con la primera tarjeta de tu capítulo! <break time=\"1.0s\" /> Después, haz clic en ella para ponerle un título."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Para crear una opción, haz clic en el signo «+» de la tarjeta. <break time=\"1.2s\" /> Indica lo que puede hacer el lector y ponle un título a la escena siguiente."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 3,
+      "texte": "Cada opción aparece debajo de la tarjeta, con un enlace que lleva a la nueva escena. <break time=\"1.6s\" /> ¡Así puedes crear todos los caminos que quieras!"
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 0.6,
+      "texte": "¿Y si dos caminos tienen que volver a unirse? <break time=\"0.8s\" /> Basta con arrastrar el signo «+» de una escena hasta otra. <break time=\"2.0s\" /> Las dos quedan enlazadas, sin crear una nueva escena."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Y así, los caminos de tu historia ya están en su sitio. <break time=\"1.4s\" /> Para descubrir cómo poner a escribir a tus alumnos, ¡ve al sexto tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "chapitres": "capítulos",
+      "voyons": "Veamos",
+      "chemins": "caminos"
+    },
+    "p2": {
+      "ouvrez": "abre",
+      "chapitre": "capítulo",
+      "cliquez": "clic",
+      "scene": "escena",
+      "chemins": "Caminos",
+      "carte": "tarjeta",
+      "dessus": "ella",
+      "titre": "título"
+    },
+    "p3": {
+      "cliquez": "clic",
+      "carte": "tarjeta",
+      "indiquez": "Indica",
+      "titre": "título"
+    },
+    "p4": {
+      "apparait": "aparece",
+      "lien": "enlace",
+      "vous": "Así"
+    },
+    "p5": {
+      "rejoindre": "unirse",
+      "suffit": "Basta",
+      "glisser": "arrastrar",
+      "autre": "otra",
+      "reliees": "enlazadas",
+      "nouvelle": "nueva"
+    },
+    "p6": {
+      "decouvrir": "descubrir",
+      "sixieme": "sexto"
+    }
+  },
+  "ecran": {
+    "Tuto · Chemins": "Tutorial · Caminos",
+    "Construire les chemins": "Construir los caminos",
+    "une scène": "una escena",
+    "des choix": "opciones",
+    "des chemins": "caminos",
+    "Pour faire écrire vos élèves, rendez-vous au tuto": "Para que escriban tus alumnos, ve al tutorial",
+    "Tuto suivant : faire écrire la classe": "Siguiente tutorial: poner a escribir a la clase"
+  }
+}

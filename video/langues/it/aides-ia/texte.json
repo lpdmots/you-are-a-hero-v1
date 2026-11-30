@@ -1,0 +1,161 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.7,
+      "texte": "Far scrivere un libro a tutta la classe richiede tempo! Per fortuna, l'IA può aiutarti in più momenti. Ma sono sempre i tuoi alunni a scrivere i loro testi. I pulsanti con una stella? Li vedi solo tu. Prendiamo una scena come esempio."
+    },
+    {
+      "id": "p2",
+      "avant": 0.8,
+      "apres": 8.4,
+      "texte": "Questa scena non ha ancora una consegna. Detta la tua idea così come ti viene."
+    },
+    {
+      "id": "p2b",
+      "avant": 0.3,
+      "apres": 2,
+      "texte": "Poi fai clic su «Riformula». <break time=\"0.6s\" /> L'IA prepara una consegna per i tuoi alunni, con la sua lista di controllo. <break time=\"0.6s\" /> Puoi ritoccarla se serve, poi fai clic su «Usa»."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "Per immaginare il seguito, fai clic su «Costruisci con l'IA» e chiedile tre scelte. <break time=\"0.6s\" /> Conosce già la tua preparazione, i personaggi e il piano: niente da rispiegare! <break time=\"0.6s\" /> Le nuove scene compaiono con il bordo punteggiato, ognuna con la sua consegna. <break time=\"0.6s\" /> E nulla viene aggiunto senza il tuo accordo."
+    },
+    {
+      "id": "p4",
+      "avant": 1.2,
+      "apres": 2.8,
+      "texte": "Adesso tocca a Ines scrivere la sua scena. <break time=\"2.2s\" /> E sul suo schermo, nessuna stella: la storia la scrive lei!"
+    },
+    {
+      "id": "p5",
+      "avant": 1.2,
+      "apres": 2.6,
+      "texte": "Quando ti invia la scena, fai clic su «Correggi». <break time=\"0.8s\" /> Sei tu a scegliere che cosa deve correggere l'IA: qui, soltanto l'ortografia. <break time=\"2.8s\" /> Le modifiche compaiono direttamente nel testo. <break time=\"1.4s\" /> Sta a te rifiutare quelle che non ti convincono e tenere le altre."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Per finire, largo all'illustrazione! <break time=\"3.0s\" /> L'IA propone una descrizione, aggiunge i ritratti dei personaggi e crea un'immagine nello stile del tuo libro. <break time=\"3.4s\" /> Ed ecco Teo e Pico, proprio come la classe li aveva immaginati."
+    },
+    {
+      "id": "p7",
+      "avant": 0.8,
+      "apres": 5.5,
+      "texte": "Tutti questi aiuti hanno consumato dieci stelle. <break time=\"0.6s\" /> Per provarli, hai già ricevuto trenta stelle sul tuo account. <break time=\"0.6s\" /> E se vuoi continuare, cento stelle costano cinque euro. <break time=\"0.6s\" /> Allora, prova con la tua prossima scena!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "demande": "richiede",
+      "heureusement": "fortuna",
+      "aider": "aiutarti",
+      "eleves": "alunni",
+      "textes": "testi",
+      "boutons": "pulsanti",
+      "etoile": "stella",
+      "seul": "solo"
+    },
+    "p2": {
+      "cette": "Questa",
+      "scene": "scena",
+      "consigne": "consegna",
+      "dictez": "Detta"
+    },
+    "p2b": {
+      "formuler": "Riformula",
+      "eleves": "alunni",
+      "liste": "lista",
+      "vous": "Puoi",
+      "ajuster": "ritoccarla",
+      "puis|2": "poi|2",
+      "utiliser": "Usa"
+    },
+    "p3": {
+      "cliquez": "clic",
+      "construire": "Costruisci",
+      "ia": "l'IA",
+      "demandez": "chiedile",
+      "trois": "tre",
+      "preparation": "preparazione",
+      "personnages": "personaggi",
+      "plan": "piano",
+      "besoin": "niente",
+      "nouvelles": "nuove",
+      "pointille": "punteggiato",
+      "chacune": "ognuna",
+      "consigne": "consegna",
+      "rien": "nulla",
+      "ajoute": "aggiunto",
+      "accord": "accordo"
+    },
+    "p4": {
+      "ines": "Ines",
+      "ecrire": "scrivere",
+      "sur": "sul",
+      "ecran": "schermo",
+      "aucune": "nessuna",
+      "histoire": "storia"
+    },
+    "p5": {
+      "remet": "invia",
+      "cliquez": "clic",
+      "corriger": "Correggi",
+      "vous|2": "Sei",
+      "choisissez": "scegliere",
+      "ici": "qui",
+      "seulement": "soltanto",
+      "orthographe": "ortografia",
+      "modifications": "modifiche",
+      "apparaissent": "compaiono",
+      "directement": "direttamente",
+      "vous|3": "Sta",
+      "refuser": "rifiutare",
+      "pas": "non",
+      "garder": "tenere"
+    },
+    "p6": {
+      "place": "largo",
+      "illustration": "illustrazione",
+      "ia": "L'IA",
+      "portraits": "ritratti",
+      "cree": "crea",
+      "image": "immagine",
+      "voila": "ecco",
+      "comme": "come"
+    },
+    "p7": {
+      "dix": "dieci",
+      "pour": "Per",
+      "trente": "trenta",
+      "cent": "cento",
+      "alors": "Allora",
+      "essayez": "prova|2",
+      "prochaine": "prossima"
+    }
+  },
+  "ecran": {
+    "Hors série · Les aides de l’IA": "Speciale · Gli aiuti dell’IA",
+    "Gagner du temps avec l’IA": "Risparmia tempo con l’IA",
+    "du temps": "tempo",
+    "des idées": "idee",
+    "des images": "immagini",
+    "étoiles offertes": "stelle in regalo",
+    "à l’inscription": "all’iscrizione",
+    "offertes pour essayer": "in regalo per provare"
+  },
+  "scripts": {
+    "<h4>Votre préparation</h4><p>Une immense forêt dont les arbres deviennent bleus la nuit. Retrouver la pierre de lune avant la fin de l’hiver…</p>": "<h4>La tua preparazione</h4><p>Un’immensa foresta dove di notte gli alberi diventano blu. Ritrovare la pietra di luna prima che finisca l’inverno…</p>",
+    "<h4>Vos personnages</h4>": "<h4>I tuoi personaggi</h4>",
+    "Timéo</figure>": "Teo</figure>",
+    "Pic</figure>": "Pico</figure>",
+    "<h4>Votre plan</h4>": "<h4>Il tuo piano</h4>",
+    "<li>Le vieux coffre</li><li>Le sentier interdit</li><li>La rivière aux reflets</li><li>Les grottes chantantes</li>": "<li>Il vecchio baule</li><li>Il sentiero proibito</li><li>Il fiume dei riflessi</li><li>Le grotte che cantano</li>",
+    "<b>${Math.round(secondes)} secondes</b> plus tard…": "<b>${Math.round(secondes)} secondi</b> dopo…"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "langue": "es",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Ahora que la revisión está terminada, comprobemos que todos los caminos de tu historia funcionan."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "Para empezar, ve a «Libro» y luego a «Comprobar los caminos». <break time=\"1.0s\" /> La aplicación analiza automáticamente el inicio, los finales y todas las opciones de tu historia."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 4.2,
+      "texte": "¿Una opción no lleva a ninguna parte? <break time=\"0.8s\" /> Basta con abrir la escena y enlazar la opción con su continuación."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.4,
+      "texte": "¿Y si ningún camino lleva a una escena? <break time=\"0.8s\" /> Quizá sea un olvido, o quizá lo hayas querido así: en ese caso, haz clic en «Es a propósito»."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Después puedes probar tu historia siguiendo las distintas opciones, como un lector de verdad. <break time=\"2.4s\" /> Cuando acabes las comprobaciones, haz clic en «He comprobado los caminos»."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Y así, todos los caminos de tu historia están comprobados. <break time=\"0.6s\" /> Para descubrir cómo maquetar el libro, ¡ve al décimo tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "maintenant": "Ahora",
+      "relecture": "revisión",
+      "verifions": "comprobemos",
+      "fonctionnent": "funcionan"
+    },
+    "p2": {
+      "rendez": "ve",
+      "livre": "Libro",
+      "verifier": "Comprobar",
+      "chemins": "caminos",
+      "analyse": "analiza",
+      "automatiquement": "automáticamente",
+      "depart": "inicio",
+      "choix": "opciones"
+    },
+    "p3": {
+      "choix": "opción",
+      "nulle": "ninguna",
+      "suffit": "Basta",
+      "ouvrir": "abrir",
+      "scene": "escena",
+      "relier": "enlazar",
+      "suite": "continuación"
+    },
+    "p4": {
+      "aucun": "ningún",
+      "bien": "quizá|2",
+      "cliquez": "clic",
+      "voulu|2": "propósito"
+    },
+    "p5": {
+      "tester": "probar",
+      "histoire": "historia",
+      "une": "Cuando",
+      "cliquez": "clic",
+      "verifie": "comprobado",
+      "chemins": "caminos"
+    },
+    "p6": {
+      "voila": "así",
+      "pour": "Para",
+      "decouvrir": "descubrir",
+      "mettre": "maquetar",
+      "page": "libro",
+      "rendez": "ve",
+      "dixieme": "décimo"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Libro",
+    "Vérifier les chemins": "Comprobar los caminos",
+    "un choix à relier": "una opción por enlazar",
+    "« C’est voulu »": "«Es a propósito»",
+    "une lecture d’essai": "una lectura de prueba",
+    "Pour mettre en page, rendez-vous au tuto": "Para maquetar el libro, ve al tutorial",
+    "Tuto suivant : mettre en page": "Siguiente tutorial: maquetar el libro"
+  }
+}

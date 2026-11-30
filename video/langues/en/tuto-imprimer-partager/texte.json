@@ -1,0 +1,99 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Is your layout finished? <break time=\"0.6s\" /> Now all that's left to do is print and share your book!"
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "To get started, go to “Print and share”, then click on “Create the final PDF”. <break time=\"1.4s\" /> In just a few seconds, your book will be ready to send to the printer's!"
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 1,
+      "texte": "Next, go to “Share”. <break time=\"1.0s\" /> With a single click, you can let your pupils read their book from their accounts, in class or at home."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "So that families can enjoy the book too, click on “Create the link”, then pass it on to them however you like."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "And why not go even further? <break time=\"0.8s\" /> You can also offer your book to the site's library, so that other classes get the chance to discover it for themselves!"
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6.5,
+      "texte": "And there you have it: your book is finished, ready to be read. <break time=\"0.8s\" /> Well done to you and all your pupils on a great adventure!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "mise": "layout",
+      "terminee": "finished",
+      "reste": "left",
+      "imprimer": "print",
+      "partager": "share",
+      "livre": "book"
+    },
+    "p2": {
+      "rendez": "go",
+      "imprimer": "Print",
+      "partager": "share",
+      "cliquez": "click",
+      "creer": "Create",
+      "definitif": "final",
+      "secondes": "seconds",
+      "pret": "ready",
+      "imprimeur": "printer's"
+    },
+    "p3": {
+      "passez": "go",
+      "partager": "Share",
+      "simple": "single",
+      "clic": "click",
+      "eleves": "pupils",
+      "lire": "read",
+      "classe": "class"
+    },
+    "p4": {
+      "familles": "families",
+      "cliquez": "click",
+      "creer": "Create",
+      "lien": "link",
+      "puis": "then",
+      "transmettez": "pass",
+      "simplement": "however"
+    },
+    "p5": {
+      "loin": "further",
+      "vous": "You",
+      "proposer": "offer",
+      "bibliotheque": "library"
+    },
+    "p6": {
+      "voila": "there",
+      "pret": "ready",
+      "bravo": "Well"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Book",
+    "Imprimer et partager": "Printing and sharing",
+    "le PDF": "the PDF",
+    "les familles": "families",
+    "la bibliothèque": "the library",
+    "Tous les tutos dans l’Aide": "All the tutorials in Help"
+  }
+}

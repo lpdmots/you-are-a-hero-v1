@@ -1,0 +1,103 @@
+{
+  "langue": "de",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Alle Szenen Ihrer Geschichte sind freigegeben? Sehen wir uns an, wie Sie Ihr Buch Korrektur lesen, bevor es ins Layout geht."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Prüfen Sie zuerst, ob Ihnen das Aussehen jeder Szene gefällt, mit oder ohne Bild. <break time=\"0.6s\" /> Dann klicken Sie auf die Schaltfläche „Druckfertig“."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 0.9,
+      "texte": "Gehen Sie nun zu „Buch“ und dort zu „Korrekturlesen“. <break time=\"1.0s\" /> Die App führt Sie durch vier Aufgaben. Zuerst prüft sie, ob alle Szenen geschrieben sind. Dann zeigt sie Ihnen schwere Fehler und Punkte, die Sie noch bestätigen müssen."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 3.6,
+      "texte": "Und jetzt wird gelesen! <break time=\"0.8s\" /> Ihr Buch erscheint in einer Vorschau, genau so, wie es gedruckt wird. <break time=\"1.0s\" /> Sie entdecken einen Tippfehler? Klicken Sie auf den Abschnitt: Die Szene öffnet sich daneben, und Sie können den Fehler sofort korrigieren."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Sind Sie fertig, klicken Sie auf „Ich habe das Buch korrekturgelesen“."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Und wie Sie sicherstellen, dass alle Wege Ihrer Geschichte irgendwohin führen, erfahren Sie im neunten Tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "scenes": "Szenen",
+      "validees": "freigegeben",
+      "voyons": "Sehen",
+      "livre": "Buch"
+    },
+    "p2": {
+      "verifiez": "Prüfen",
+      "presentation": "Aussehen",
+      "avec": "mit",
+      "puis": "Dann",
+      "cliquez": "klicken",
+      "prete": "Schaltfläche",
+      "livre": "Druckfertig"
+    },
+    "p3": {
+      "rendez": "Gehen",
+      "livre": "Buch",
+      "relire": "Korrekturlesen",
+      "quatre": "vier",
+      "elle": "Zuerst",
+      "verifie": "prüft",
+      "ecrites": "geschrieben",
+      "puis|2": "dann",
+      "erreurs": "Fehler",
+      "points": "Punkte"
+    },
+    "p4": {
+      "lecture": "gelesen",
+      "votre": "Ihr",
+      "apercu": "Vorschau",
+      "reperez": "entdecken",
+      "coquille": "Tippfehler",
+      "cliquez": "Klicken",
+      "concerne": "Abschnitt",
+      "cote": "daneben",
+      "pouvez": "können",
+      "corriger": "korrigieren"
+    },
+    "p5": {
+      "terminee": "fertig",
+      "cliquez": "klicken",
+      "relu": "Ich",
+      "livre": "Buch"
+    },
+    "p6": {
+      "chemins": "Wege",
+      "part": "irgendwohin",
+      "rendez": "erfahren",
+      "neuvieme": "neunten"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Buch",
+    "Relire le livre": "Das Buch Korrektur lesen",
+    "un aperçu": "eine Vorschau",
+    "une coquille": "ein Tippfehler",
+    "un livre relu": "ein geprüftes Buch",
+    "Pour vérifier les chemins, rendez-vous au tuto": "Die Wege prüfen: weiter bei Tutorial",
+    "Tuto suivant : vérifier les chemins": "Nächstes Tutorial: die Wege prüfen"
+  }
+}

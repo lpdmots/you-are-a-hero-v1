@@ -1,0 +1,88 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 1.2,
+      "texte": "Have you set out the key moments of your story? <break time=\"1.0s\" /> Now let's see how to organise them into chapters."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "To get started, go to “Parts and chapters”. <break time=\"2.4s\" /> There you'll find all the parts that you came up with together as a class."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 4.8,
+      "texte": "To add a chapter, click on “Add a chapter” below the part of the story you want. <break time=\"1.0s\" /> Give it a title, add a short summary if you'd like one, then choose an image to go with it."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Need to change the order? <break time=\"0.8s\" /> Just drag the cards where you want them. <break time=\"2.0s\" /> You can even move a chapter from one part to another!"
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "Now all that's left is to share out the work. <break time=\"0.8s\" /> Click on “Assign pupils” and select the ones who will write this chapter. <break time=\"2.0s\" /> Each pupil will then have access only to the chapters they've been given."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "And there you have it: your chapters are ready for their very first scenes. <break time=\"1.4s\" /> To find out how to build the different paths through your story, turn to tutorial five!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "histoire": "story",
+      "voyons": "let's",
+      "chapitres": "chapters"
+    },
+    "p2": {
+      "rendez": "go",
+      "parties": "Parts",
+      "chapitres": "chapters",
+      "retrouvez": "find"
+    },
+    "p3": {
+      "ajouter|2": "Add|2",
+      "choix": "want",
+      "titre": "title",
+      "choisissez": "choose"
+    },
+    "p4": {
+      "ordre": "order",
+      "glisser": "drag",
+      "deplacer": "move",
+      "autre": "another"
+    },
+    "p5": {
+      "cliquez": "Click",
+      "attribuer": "Assign",
+      "eleves": "pupils",
+      "selectionnez": "select",
+      "chacun": "Each",
+      "uniquement": "only"
+    },
+    "p6": {
+      "chapitres": "chapters",
+      "decouvrir": "find",
+      "cinquieme": "five"
+    }
+  },
+  "ecran": {
+    "Tuto · Parties et chapitres": "Tutorial · Parts and chapters",
+    "Parties et chapitres": "Parts and chapters",
+    "des parties": "parts",
+    "des chapitres": "chapters",
+    "des élèves": "pupils",
+    "Pour construire les chemins, rendez-vous au tuto": "To build the paths, turn to tutorial",
+    "Tuto suivant : construire les chemins": "Next tutorial: building the paths"
+  }
+}

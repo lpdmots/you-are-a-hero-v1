@@ -1,0 +1,103 @@
+{
+  "langue": "it",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Tutte le scene della tua storia sono approvate? Ora vediamo come rileggere il libro prima di impaginarlo."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Per iniziare, controlla che l'aspetto di ogni scena ti soddisfi, con o senza immagine, poi fai clic su «Pronta per il libro»."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 0.9,
+      "texte": "Poi vai in «Libro» e apri la fase «Rileggere». <break time=\"1.0s\" /> L'applicazione ti guida in quattro passi: prima verifica che tutte le scene siano scritte, poi ti segnala gli errori gravi e i punti da confermare."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 3.6,
+      "texte": "Ora passa alla lettura! <break time=\"0.8s\" /> Il tuo libro appare in anteprima, così come sarà stampato. <break time=\"1.0s\" /> Noti un refuso? Fai clic sul paragrafo in questione: la scena si apre accanto, e puoi correggerla direttamente."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 1.4,
+      "texte": "Quando hai finito di rileggere, fai clic su «Ho riletto il libro»."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "E per assicurarti che tutti i percorsi della tua storia portino da qualche parte, vai al nono tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "scenes": "scene",
+      "validees": "approvate",
+      "voyons": "vediamo",
+      "livre": "libro"
+    },
+    "p2": {
+      "verifiez": "controlla",
+      "presentation": "aspetto",
+      "avec": "con|2",
+      "puis": "poi",
+      "cliquez": "clic",
+      "prete": "Pronta",
+      "livre": "libro"
+    },
+    "p3": {
+      "rendez": "vai",
+      "livre": "Libro",
+      "relire": "Rileggere",
+      "quatre": "quattro",
+      "elle": "prima",
+      "verifie": "verifica",
+      "ecrites": "scritte",
+      "puis|2": "poi|2",
+      "erreurs": "errori",
+      "points": "punti"
+    },
+    "p4": {
+      "lecture": "lettura",
+      "votre": "Il",
+      "apercu": "anteprima",
+      "reperez": "Noti",
+      "coquille": "refuso",
+      "cliquez": "clic",
+      "concerne": "questione",
+      "cote": "accanto",
+      "pouvez": "puoi",
+      "corriger": "correggerla"
+    },
+    "p5": {
+      "terminee": "finito",
+      "cliquez": "clic",
+      "relu": "riletto",
+      "livre": "libro"
+    },
+    "p6": {
+      "chemins": "percorsi",
+      "part": "parte",
+      "rendez": "vai",
+      "neuvieme": "nono"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Libro",
+    "Relire le livre": "Rileggi il libro",
+    "un aperçu": "un’anteprima",
+    "une coquille": "un refuso",
+    "un livre relu": "un libro riletto",
+    "Pour vérifier les chemins, rendez-vous au tuto": "Per controllare i percorsi, vai al tutorial",
+    "Tuto suivant : vérifier les chemins": "Prossimo tutorial: controlla i percorsi"
+  }
+}

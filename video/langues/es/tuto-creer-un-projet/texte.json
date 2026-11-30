@@ -1,0 +1,98 @@
+{
+  "langue": "es",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 1.2,
+      "texte": "¿Vas a escribir tu primera historia con toda la clase? <break time=\"1.0s\" /> Veamos juntos cómo crear tu proyecto."
+    },
+    {
+      "id": "p2",
+      "avant": 0.8,
+      "apres": 0.2,
+      "texte": "Para empezar, ve a «Mis proyectos» y haz clic en el botón «Crear mi primer proyecto». <break time=\"1.2s\" /> Tres preguntas rápidas, ¡y ya puedes empezar!"
+    },
+    {
+      "id": "p3",
+      "avant": 0.5,
+      "apres": 0.4,
+      "texte": "Primero, ¿quién va a escribir? ¿Toda la clase o solo tú? <break time=\"1.8s\" /> Después, ¿qué tipo de historia? ¿Una historia con opciones, en la que el lector decide cómo sigue, o una historia clásica? <break time=\"2.0s\" /> Cuidado: estas dos decisiones son definitivas, piénsatelo con calma."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.6,
+      "texte": "Ya solo queda ponerle un título a tu historia y elegir la clase que participará en el proyecto. <break time=\"1.0s\" /> Si lo prefieres, también puedes hacerlo más tarde."
+    },
+    {
+      "id": "p5",
+      "avant": 0.8,
+      "apres": 1.4,
+      "texte": "¡Listo! Tu proyecto está creado. <break time=\"0.8s\" /> Llegas a la página de preparación. <break time=\"1.4s\" /> A la izquierda tienes todas las etapas de creación del libro: la preparación, las partes y los capítulos, el seguimiento de la clase y, por último, el libro terminado."
+    },
+    {
+      "id": "p6",
+      "avant": 0.8,
+      "apres": 6,
+      "texte": "Y para descubrir cómo preparar tu historia con la clase, ¡ve al tercer tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "premiere": "primera",
+      "voyons": "Veamos",
+      "projet": "proyecto"
+    },
+    "p2": {
+      "mes": "Mis",
+      "projets": "proyectos",
+      "cliquez": "clic",
+      "creer": "Crear",
+      "premier": "primer",
+      "trois": "Tres"
+    },
+    "p3": {
+      "classe": "clase",
+      "vous": "tú",
+      "ensuite": "Después",
+      "choix": "opciones",
+      "classique": "clásica",
+      "attention": "Cuidado",
+      "deux": "dos"
+    },
+    "p4": {
+      "donner": "ponerle",
+      "titre": "título",
+      "selectionner": "elegir",
+      "classe": "clase",
+      "pourrez": "puedes",
+      "plus|2": "más",
+      "tard": "tarde"
+    },
+    "p5": {
+      "cree": "creado",
+      "arrivez": "Llegas",
+      "preparation": "preparación",
+      "gauche": "izquierda",
+      "etapes": "etapas",
+      "preparation|2": "preparación|2",
+      "parties": "partes",
+      "suivi": "seguimiento",
+      "livre|2": "libro|2"
+    },
+    "p6": {
+      "decouvrir": "descubrir",
+      "troisieme": "tercer"
+    }
+  },
+  "ecran": {
+    "Tuto · Mes projets": "Tutorial · Mis proyectos",
+    "Créer un projet": "Crear un proyecto",
+    "qui écrit": "quién escribe",
+    "quel récit": "qué historia",
+    "un titre": "un título",
+    "Pour préparer votre histoire, rendez-vous au tuto": "Para preparar tu historia, ve al tutorial",
+    "Tuto suivant : préparer son histoire": "Siguiente tutorial: preparar tu historia"
+  }
+}

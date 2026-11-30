@@ -1,0 +1,104 @@
+{
+  "langue": "de",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Das Korrekturlesen ist geschafft und die Wege sind geprüft? Dann ist es Zeit für das Layout Ihres Buches!"
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "Gehen Sie zuerst zu „Buch“ und dort weiter zu „Layout“. <break time=\"1.0s\" /> Auf dieser Seite finden Sie zwei Bereiche: „Buch-Einstellungen“ und „Vorschau“."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "In den Einstellungen wählen Sie die Schrift, die Größe des Textes und seine Ausrichtung. <break time=\"1.2s\" /> Gleich daneben zeigt Ihnen eine kleine Vorschau sofort das Ergebnis."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.0,
+      "texte": "Weiter unten gestalten Sie die ersten und die letzten Seiten: die Titelseite, dann die Autorenseite mit den Vornamen Ihrer Schüler und die Schlussseite."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Wechseln Sie dann zur „Vorschau“ und blättern Sie in Doppelseiten durch Ihr Buch, als wäre es schon gedruckt!"
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Gefällt Ihnen das Ergebnis? <break time=\"0.8s\" /> Klicken Sie auf „Das Layout passt so“. <break time=\"1.2s\" /> Und wie Sie Ihr Buch jetzt drucken und mit anderen teilen, erfahren Sie im elften Tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "relecture": "Korrekturlesen",
+      "chemins": "Wege",
+      "temps": "Zeit",
+      "passer": "Layout",
+      "livre": "Buches"
+    },
+    "p2": {
+      "rendez": "Gehen",
+      "livre": "Buch",
+      "mettre": "weiter",
+      "page": "Layout",
+      "vous": "finden",
+      "volets": "Bereiche",
+      "reglages": "Einstellungen",
+      "apercu": "Vorschau"
+    },
+    "p3": {
+      "reglages": "Einstellungen",
+      "police": "Schrift",
+      "taille": "Größe",
+      "texte": "Textes",
+      "alignement": "Ausrichtung",
+      "juste": "Gleich",
+      "miniature": "kleine",
+      "voir": "sofort",
+      "resultat": "Ergebnis"
+    },
+    "p4": {
+      "bas": "unten",
+      "premieres": "ersten",
+      "titre": "Titelseite",
+      "celle": "dann",
+      "auteurs": "Autorenseite",
+      "prenoms": "Vornamen",
+      "fin": "Schlussseite"
+    },
+    "p5": {
+      "apercu": "Vorschau",
+      "feuilleter": "blättern",
+      "double": "Doppelseiten"
+    },
+    "p6": {
+      "cliquez": "Klicken",
+      "mise": "Layout",
+      "convient": "passt",
+      "decouvrir": "wie",
+      "imprimer": "Buch",
+      "livre": "drucken",
+      "rendez": "erfahren",
+      "onzieme": "elften"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Buch",
+    "Mettre en page": "Das Buch setzen",
+    "le texte": "der Text",
+    "les premières pages": "die ersten Seiten",
+    "la double page": "die Doppelseite",
+    "Pour imprimer et partager, rendez-vous au tuto": "Drucken und teilen: weiter bei Tutorial",
+    "Tuto suivant : imprimer et partager": "Nächstes Tutorial: drucken und teilen"
+  }
+}

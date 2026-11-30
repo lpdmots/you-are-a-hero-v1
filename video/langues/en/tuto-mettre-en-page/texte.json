@@ -1,0 +1,104 @@
+{
+  "langue": "en",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Proofreading done and paths checked? <break time=\"0.6s\" /> Then it's time to move on to laying out your book!"
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "To get started, go to “Book”, then “Lay out”. <break time=\"1.0s\" /> There you'll find two tabs: “Book settings” and “Preview”."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "In the settings, choose the font, the size of the text and its alignment. <break time=\"1.2s\" /> Right beside them, a miniature preview of the book lets you see the result."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.0,
+      "texte": "Further down, you can personalise the opening and closing pages: the title page, the authors' page, with your pupils' first names, and the final page."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Then go to “Preview” to leaf through your book, a double page at a time, just as if it were already printed!"
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Pleased with the way it looks? <break time=\"0.8s\" /> Click on “I'm happy with the layout”. <break time=\"1.2s\" /> And to find out how to print and share your book, turn to tutorial eleven!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "relecture": "proofreading",
+      "chemins": "paths",
+      "temps": "time",
+      "passer": "move",
+      "livre": "book"
+    },
+    "p2": {
+      "rendez": "go",
+      "livre": "Book",
+      "mettre": "Lay",
+      "page": "out",
+      "vous": "go",
+      "volets": "tabs",
+      "reglages": "settings",
+      "apercu": "Preview"
+    },
+    "p3": {
+      "reglages": "settings",
+      "police": "font",
+      "taille": "size",
+      "texte": "text",
+      "alignement": "alignment",
+      "juste": "Right",
+      "miniature": "miniature",
+      "voir": "see",
+      "resultat": "result"
+    },
+    "p4": {
+      "bas": "down",
+      "premieres": "opening",
+      "titre": "title",
+      "celle": "authors",
+      "auteurs": "page|3",
+      "prenoms": "names",
+      "fin": "final"
+    },
+    "p5": {
+      "apercu": "Preview",
+      "feuilleter": "leaf",
+      "double": "double"
+    },
+    "p6": {
+      "cliquez": "Click",
+      "mise": "happy",
+      "convient": "layout",
+      "decouvrir": "find",
+      "imprimer": "print",
+      "livre": "book",
+      "rendez": "turn",
+      "onzieme": "eleven"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Book",
+    "Mettre en page": "Laying out the book",
+    "le texte": "the text",
+    "les premières pages": "the opening pages",
+    "la double page": "the double page",
+    "Pour imprimer et partager, rendez-vous au tuto": "To print and share, turn to tutorial",
+    "Tuto suivant : imprimer et partager": "Next tutorial: printing and sharing"
+  }
+}

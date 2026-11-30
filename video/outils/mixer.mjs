@@ -7,11 +7,10 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { pathToFileURL } from "node:url";
+import { dureeFrancaise, LANGUE, VISITE } from "./langue.mjs";
 
-const ICI = path.dirname(fileURLToPath(import.meta.url));
 const PROJET = process.env.VIDEO || "visite";
-const VISITE = path.resolve(ICI, "..", PROJET);
 const FFMPEG = path.join(process.env.HOME, "Projets/hyperframes-shorts/.tools/bin/ffmpeg");
 const args = process.argv.slice(2);
 const volMusique = Number(args.includes("--musique") ? args[args.indexOf("--musique") + 1] : 0.22);
@@ -20,8 +19,9 @@ const require = createRequire(path.join(process.env.HOME, "Projets/you-are-a-her
 const { chromium } = require("playwright");
 const navigateur = await chromium.launch();
 const page = await navigateur.newPage();
-await page.goto(`http://localhost:${process.env.STUDIO_PORT || 4850}/api/projects/${PROJET}/preview/comp/index.html`);
-await page.waitForFunction(() => window.__playerReady === true, null, { timeout: 30000 });
+// une autre langue se lit dans ses fichiers, sans studio
+await page.goto(LANGUE === "fr" ? `http://localhost:${process.env.STUDIO_PORT || 4850}/api/projects/${PROJET}/preview/comp/index.html` : pathToFileURL(path.join(VISITE, "index.html")).href);
+await page.waitForFunction((fr) => (fr ? window.__playerReady === true : !!window.__timelines?.main), LANGUE === "fr", { timeout: 30000 });
 const { voix, bruits } = await page.evaluate(() => ({ voix: window.VOIX, bruits: window.BRUITAGES }));
 await navigateur.close();
 
@@ -40,7 +40,11 @@ filtres.push(`[voix]asplit=2[voixmix][voixcle]`);
 // La musique, abaissée sous la voix
 const iM = voixFichiers.length;
 entrees.push("-i", path.join(VISITE, "son/musique.mp3"));
-filtres.push(`[${iM}:a]aresample=44100,aformat=channel_layouts=stereo,volume=${volMusique},afade=t=in:d=1.2,apad=whole_dur=${voix.duree}[mus]`);
+// une autre langue reprend la musique française, ralentie ou pressée pour que son dernier accord tombe
+// sur le logo, qui est à la même distance de la fin ; au-delà de 6 %, la voix est à retailler
+const tempo = LANGUE === "fr" ? 1 : (dureeFrancaise() - 2.5) / (voix.duree - 2.5);
+if (Math.abs(tempo - 1) > 0.06) console.warn(`musique : tempo ${tempo.toFixed(3)} (plus de 6 %) : rapprocher la durée (${voix.duree.toFixed(1)} s) du français (${dureeFrancaise().toFixed(1)} s)`);
+filtres.push(`[${iM}:a]${tempo === 1 ? "" : `atempo=${tempo.toFixed(4)},`}aresample=44100,aformat=channel_layouts=stereo,volume=${volMusique},afade=t=in:d=1.2,apad=whole_dur=${voix.duree}[mus]`);
 filtres.push(`[mus][voixcle]sidechaincompress=threshold=0.02:ratio=5:attack=60:release=700:makeup=1[musbas]`);
 // Les bruitages
 const sons = [...new Set(bruits.map((b) => b.son))];

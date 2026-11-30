@@ -1,0 +1,103 @@
+{
+  "langue": "de",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "Ein Kind hat seine Szene abgegeben? <break time=\"0.6s\" /> So lesen Sie den Text und geben ihn frei."
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "Gehen Sie zuerst zum „Überblick“. <break time=\"1.0s\" /> Dort finden Sie die Szene mit dem Stempel „Zu prüfen“. <break time=\"0.8s\" /> Klicken Sie auf „Lesen“."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 0.9,
+      "texte": "Der Text erscheint. <break time=\"1.0s\" /> Ihnen fällt ein Fehler oder eine holprige Stelle auf? Das können Sie direkt korrigieren."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Muss der Text noch überarbeitet werden, klicken Sie auf „Überarbeitung anfordern“. <break time=\"1.2s\" /> Mit einer Anmerkung können Sie dem Kind dabei helfen."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2,
+      "texte": "Das Kind findet Ihre Anmerkung, sobald es seine Szene öffnet. <break time=\"1.4s\" /> Dann verbessert es seinen Text und gibt ihn noch einmal ab."
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "Wenn der Text diesmal passt, klicken Sie auf „Text des Schülers freigeben“. <break time=\"0.6s\" /> Für das Kind ist die Szene abgeschlossen, und die App schlägt Ihnen gleich die nächste vor, die zu prüfen ist. <break time=\"0.6s\" /> Wie aus den Szenen Ihr Buch wird, erfahren Sie im achten Tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "remis": "Kind",
+      "scene": "Szene",
+      "voyons": "So",
+      "travail": "ihn"
+    },
+    "p2": {
+      "rendez": "Gehen",
+      "suivi": "Überblick",
+      "retrouvez": "finden",
+      "valider": "prüfen",
+      "cliquez": "Klicken",
+      "sur": "auf",
+      "relire": "Lesen"
+    },
+    "p3": {
+      "texte": "Text",
+      "reperez": "fällt",
+      "faute": "Fehler",
+      "corriger": "korrigieren"
+    },
+    "p4": {
+      "retravaille": "überarbeitet",
+      "cliquez": "klicken",
+      "reprise": "Überarbeitung",
+      "laisser": "Anmerkung"
+    },
+    "p5": {
+      "eleve": "Kind",
+      "retrouve": "findet",
+      "remarque": "Anmerkung",
+      "scene": "Szene",
+      "il": "Dann",
+      "ameliorer": "verbessert",
+      "remettre": "gibt",
+      "nouveau": "noch"
+    },
+    "p6": {
+      "texte": "Text",
+      "convient": "passt",
+      "cliquez": "klicken",
+      "valider": "Text|2",
+      "eleve": "Schülers",
+      "terminee": "abgeschlossen",
+      "propose": "schlägt",
+      "suivante": "nächste",
+      "valider|2": "prüfen",
+      "pour|2": "Wie",
+      "decouvrir": "Buch",
+      "huitieme": "achten"
+    }
+  },
+  "ecran": {
+    "Tuto · Suivi": "Tutorial · Überblick",
+    "Relire et valider": "Lesen und freigeben",
+    "une relecture": "eine Durchsicht",
+    "une remarque": "eine Anmerkung",
+    "un travail validé": "ein freigegebener Text",
+    "Pour composer le livre, rendez-vous au tuto": "Das Buch Korrektur lesen: weiter bei Tutorial",
+    "Tuto suivant : composer le livre": "Nächstes Tutorial: das Buch Korrektur lesen"
+  }
+}

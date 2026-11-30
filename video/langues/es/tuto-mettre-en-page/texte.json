@@ -1,0 +1,104 @@
+{
+  "langue": "es",
+  "passages": [
+    {
+      "id": "p1",
+      "avant": 0.9,
+      "apres": 0.6,
+      "texte": "¿Has terminado la revisión y comprobado los caminos? ¡Ha llegado el momento de pasar a la maquetación del libro!"
+    },
+    {
+      "id": "p2",
+      "avant": 0.6,
+      "apres": 0.8,
+      "texte": "Para empezar, ve a «Libro» y luego a «Maquetar». <break time=\"1.0s\" /> Allí encontrarás dos grandes apartados: «Ajustes del libro» y, al lado, «Vista previa»."
+    },
+    {
+      "id": "p3",
+      "avant": 0.6,
+      "apres": 1.2,
+      "texte": "En los ajustes, elige el tipo de letra, el tamaño del texto y su alineación. <break time=\"1.2s\" /> Justo al lado, una vista previa en miniatura te permite ver el resultado."
+    },
+    {
+      "id": "p4",
+      "avant": 0.6,
+      "apres": 1.0,
+      "texte": "Más abajo puedes personalizar las primeras y las últimas páginas: la portada interior, la página de los autores, con los nombres de tus alumnos, y la página final."
+    },
+    {
+      "id": "p5",
+      "avant": 0.6,
+      "apres": 2.6,
+      "texte": "Pasa después a «Vista previa» para hojear tu libro a doble página, ¡exactamente como si ya estuviera impreso!"
+    },
+    {
+      "id": "p6",
+      "avant": 0.6,
+      "apres": 6,
+      "texte": "¿Te gusta el resultado? <break time=\"0.8s\" /> Entonces haz clic en «La maquetación me convence». <break time=\"1.2s\" /> Y para descubrir cómo imprimir y compartir tu libro, ¡ve al undécimo tutorial!"
+    }
+  ],
+  "mots": {
+    "p1": {
+      "relecture": "revisión",
+      "chemins": "caminos",
+      "temps": "momento",
+      "passer": "pasar",
+      "livre": "libro"
+    },
+    "p2": {
+      "rendez": "ve",
+      "livre": "Libro",
+      "mettre": "Maquetar",
+      "page": "Maquetar",
+      "vous": "Allí",
+      "volets": "apartados",
+      "reglages": "Ajustes",
+      "apercu": "Vista"
+    },
+    "p3": {
+      "reglages": "ajustes",
+      "police": "letra",
+      "taille": "tamaño",
+      "texte": "texto",
+      "alignement": "alineación",
+      "juste": "Justo",
+      "miniature": "miniatura",
+      "voir": "ver",
+      "resultat": "resultado"
+    },
+    "p4": {
+      "bas": "abajo",
+      "premieres": "primeras",
+      "titre": "portada",
+      "celle": "página|2",
+      "auteurs": "autores",
+      "prenoms": "nombres",
+      "fin": "final"
+    },
+    "p5": {
+      "apercu": "Vista",
+      "feuilleter": "hojear",
+      "double": "doble"
+    },
+    "p6": {
+      "cliquez": "clic",
+      "mise": "maquetación",
+      "convient": "convence",
+      "decouvrir": "descubrir",
+      "imprimer": "imprimir",
+      "livre": "libro",
+      "rendez": "ve|2",
+      "onzieme": "undécimo"
+    }
+  },
+  "ecran": {
+    "Tuto · Livre": "Tutorial · Libro",
+    "Mettre en page": "Maquetar el libro",
+    "le texte": "el texto",
+    "les premières pages": "las primeras páginas",
+    "la double page": "la doble página",
+    "Pour imprimer et partager, rendez-vous au tuto": "Para imprimir y compartir, ve al tutorial",
+    "Tuto suivant : imprimer et partager": "Siguiente tutorial: imprimir y compartir"
+  }
+}
