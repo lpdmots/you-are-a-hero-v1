@@ -76,7 +76,7 @@ confirmées par lui le même jour, dont « professeur des écoles français » h
 langues, 107 PDF, A4 et Letter ; « Le livre-jeu et les programmes » refait pour cinq pays, citations vérifiées à la
 source ; la page « Ressources » dans les cinq langues ; les deux fiches sur un livre d'exemple masquées jusqu'au
 lot 11 ; sans migration, rien poussé, le français inchangé ; commandes dans [app/README.md](app/README.md), « Langues,
-lot 9 » ; sept précisions à lui faire confirmer) ; les autres lots attendent son instruction.
+lot 9 » ; ses sept précisions confirmées par lui le 30 novembre 2026) ; les autres lots attendent son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

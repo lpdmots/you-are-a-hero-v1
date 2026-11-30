@@ -6922,7 +6922,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
      numéros au livre traduit (textes rédigés, titres provisoires : « Bouquin Investigates », « The Mist
      Ferry »…, qui se lisent aussi dans les captures de « J'écris sur le site ») ; puis recomposer ces documents.
      Au guide allemand, « Ein Erkundungsblatt » passe au pluriel.
-   - **Précisions prises en construisant, à lui faire confirmer :**
+   - **Précisions prises en construisant, confirmées par le porteur le 30 novembre 2026** (« Oui, les
+     sept ») — ne plus les lui soumettre :
      1. *Letter :* en plus de l'A4 pour l'anglais et l'espagnol, la même feuille réduite de 6 % et centrée ;
         l'A4 seul pour l'allemand et l'italien.
      2. *Anglais :* un seul texte, britannique, pour les deux papiers ; seule la feuille du Common Core est en

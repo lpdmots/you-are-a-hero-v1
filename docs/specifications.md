@@ -14778,7 +14778,7 @@ objection :
   affiche) et, depuis le 28 novembre 2026 sur sa décision (lot 3), leurs
   prénoms à l'écran prennent la cursive scolaire du pays de la classe : Playwrite DE
   Grund, Playwrite ES, Playwrite IT Trad, Playwrite GB J, Playwrite US Trad ;
-  à défaut, FR Trad. *(Pris au lot 9, à confirmer : toutes les feuilles des « Ressources », celles de
+  à défaut, FR Trad. *(Pris au lot 9, confirmé par le porteur le 30 novembre 2026 : toutes les feuilles des « Ressources », celles de
   l'enseignant et des familles comprises, dans la cursive du pays, le « S » de FR Trad s'y lisant « P ».)*
 - **Papier** (Q10) : A4 ou Letter selon le pays, proposé d'après le
   navigateur et modifiable dans « Mon compte », pour tout ce qu'on imprime
@@ -14906,7 +14906,7 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
   plans des Länder et accords de la KMK, LOMLOE, *Indicazioni nazionali*), et
   une version pour les États-Unis (Common Core, écriture narrative,
   extension X1). *(Construites en local les 29 et 30 novembre 2026, lot 9 : 107 PDF ; les deux
-  fiches sur un livre d'exemple attendent leur livre, lot 11. Précisions à confirmer au
+  fiches sur un livre d'exemple attendent leur livre, lot 11. Précisions, confirmées par lui, au
   [plan](plan.md#langues-f16-28-novembre-2026), lot 9.)*
 - **Vidéos :** la visite, la vidéo des aides de l'IA et les douze tutos dans
   chaque langue, soit 56 vidéos, voix ElevenLabs de son forfait ; il peut
