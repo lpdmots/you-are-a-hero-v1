@@ -1,0 +1,293 @@
+fr: Leçon 3 — Écrire une scène
+it: Lezione 3 — Scrivere una scena
+
+fr: Leçon 3 · écrire un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+it: Lezione 3 · scrivere un librogame<span class="seul-a-completer"> · da completare</span>
+
+fr: Écrire une scène
+it: Scrivere una scena
+
+fr: Avant d’écrire, je lis ma consigne et les cases « J’ai pensé à ». Je raconte ensuite ma scène pour que le lecteur la vive comme s’il y était.
+it: Prima di scrivere, leggo la mia consegna e le caselle «Ho pensato a». Poi racconto la mia scena in modo che il lettore la viva come se fosse lì.
+
+fr: <span class="n">1</span>D’où part ma scène, où elle s’arrête
+it: <span class="n">1</span>Da dove parte la mia scena, dove si ferma
+
+fr: Mots à placer : <em>tous · choisir · les scènes d’avant · la suite</em>
+it: Parole da inserire: <em>tutti · scegliere · le scene di prima · il seguito</em>
+
+fr: La scène 12, ma scène 8, puis les choix
+it: La scena 12, la mia scena 8, poi le scelte
+
+fr: Scène 12
+it: Scena 12
+
+fr: Si tu prends la barque, va au 8.
+it: Se prendi la barca, vai all’8.
+
+fr: Scène 8 · ma scène
+it: Scena 8 · la mia scena
+
+fr: Le héros prend la barque… jusqu’au prochain choix.
+it: L’eroe prende la barca… fino alla prossima scelta.
+
+fr: Les choix
+it: Le scelte
+
+fr: Ajoutés par l’enseignant, avec ce que le lecteur gagne ou perd
+it: Le aggiunge l’insegnante, con quello che il lettore guadagna o perde
+
+fr: Je relis <strong><span class="rep">les scènes d’avant</span></strong> pour raccorder ma scène à <strong><span class="rep">tous</span></strong> les chemins d’arrivée.
+it: Rileggo <strong><span class="rep">le scene di prima</span></strong> per collegare la mia scena a <strong><span class="rep">tutti</span></strong> i percorsi che ci arrivano.
+
+fr: Dans une scène à choix, je m’arrête au moment de <span class="colle"><strong><span class="rep">choisir</span></strong> :</span> je laisse le lecteur décider sans dévoiler <span class="colle"><strong><span class="rep">la suite</span></strong>.</span>
+it: In una scena a scelte, mi fermo quando bisogna <span class="colle"><strong><span class="rep">scegliere</span></strong>:</span> lascio decidere il lettore senza svelare <span class="colle"><strong><span class="rep">il seguito</span></strong>.</span>
+
+fr: Certaines scènes commencent l’histoire, la terminent ou conduisent directement à la suite. Ma consigne me l’indique.
+it: Alcune scene aprono o chiudono la storia, o portano dritto al seguito: lo dice la consegna.
+
+fr: <span class="n">2</span>Un modèle pour écrire une scène à choix
+it: <span class="n">2</span>Un modello per scrivere una scena a scelte
+
+fr: Je <strong>raconte l’arrivée</strong> du héros : il fait ce que le lecteur a choisi.
+it: <strong>Racconto l’arrivo</strong> dell’eroe: fa quello che il lettore ha scelto.
+
+fr: Je <strong>décris ce qu’il découvre</strong> : ce qu’il voit, entend, trouve.
+it: <strong>Descrivo quello che scopre</strong>: che cosa vede, sente, trova.
+
+fr: Je <strong>raconte ce qui se passe</strong> : une difficulté, une rencontre, une surprise.
+it: <strong>Racconto che cosa succede</strong>: una difficoltà, un incontro, una sorpresa.
+
+fr: Je <strong>prépare le prochain choix</strong> : il faut décider, et un indice peut aider.
+it: <strong>Preparo la prossima scelta</strong>: bisogna decidere, e un indizio può aiutare.
+
+fr: La scène 8
+it: La scena 8
+
+fr: <span class="r r-marge">1</span>Tu détaches la vieille barque du saule et tu montes à bord. Elle tangue un peu, puis se stabilise.
+it: <span class="r r-marge">1</span>Sleghi la vecchia barca dal salice e sali a bordo. Dondola un po’, poi si ferma.
+
+fr: <span class="r r-marge">2</span>Au fond, sous une couverture humide, tu découvres une lanterne en cuivre. Elle sent encore l’huile.
+it: <span class="r r-marge">2</span>Sul fondo, sotto una coperta umida, scopri una lanterna di rame. Odora ancora di olio.
+
+fr: <span class="r r-marge">3</span>Tu rames de toutes tes forces. Le courant pousse la barque de côté, l’eau clapote contre le bois, et tes bras commencent à brûler. Enfin, la coque racle les galets de l’autre rive.
+it: <span class="r r-marge">3</span>Remi con tutte le tue forze. La corrente spinge la barca di lato, l’acqua sciaborda contro il legno e le braccia cominciano a bruciarti. Finalmente lo scafo striscia sui sassi dell’altra riva.
+
+fr: <span class="r r-marge">4</span>Le soleil touche déjà les collines. Pour rejoindre le village avant la nuit, le sentier de la forêt est le plus court. Mais <u>un long hurlement en monte</u>, et tu frissonnes. Un autre chemin rejoint le village en passant par le vieux moulin.
+it: <span class="r r-marge">4</span>Il sole tocca già le colline. Per arrivare al villaggio prima di notte, il sentiero del bosco è il più corto. Ma di là <u>sale un lungo ululato</u>, e rabbrividisci. Un’altra strada porta al villaggio passando dal vecchio mulino.
+
+fr: Ajoutés par l’enseignant
+it: Scelte aggiunte dall’insegnante
+
+fr: Si tu prends le sentier de la forêt, va au <b>27</b>.
+it: Se prendi il sentiero del bosco, vai al <b>27</b>.
+
+fr: Si tu suis le chemin du moulin, va au <b>15</b>.
+it: Se segui la strada del mulino, vai al <b>15</b>.
+
+fr: La scène 8 est découpée et mélangée : écris dans chaque rond le numéro de son moment.
+it: La scena 8 è stata tagliata e mescolata: scrivi in ogni cerchio il numero del suo momento.
+
+fr: Tu rames de toutes tes forces. Le courant pousse la barque de côté, l’eau clapote contre le bois, et tes bras commencent à brûler. Enfin, la coque racle les galets de l’autre rive.
+it: Remi con tutte le tue forze. La corrente spinge la barca di lato, l’acqua sciaborda contro il legno e le braccia cominciano a bruciarti. Finalmente lo scafo striscia sui sassi dell’altra riva.
+
+fr: Le soleil touche déjà les collines. Pour rejoindre le village avant la nuit, le sentier de la forêt est le plus court. Mais un long hurlement en monte, et tu frissonnes. Un autre chemin rejoint le village en passant par le vieux moulin.
+it: Il sole tocca già le colline. Per arrivare al villaggio prima di notte, il sentiero del bosco è il più corto. Ma di là sale un lungo ululato, e rabbrividisci. Un’altra strada porta al villaggio passando dal vecchio mulino.
+
+fr: Tu détaches la vieille barque du saule et tu montes à bord. Elle tangue un peu, puis se stabilise.
+it: Sleghi la vecchia barca dal salice e sali a bordo. Dondola un po’, poi si ferma.
+
+fr: Au fond, sous une couverture humide, tu découvres une lanterne en cuivre. Elle sent encore l’huile.
+it: Sul fondo, sotto una coperta umida, scopri una lanterna di rame. Odora ancora di olio.
+
+fr: À la fin de la scène, ajoutés par l’enseignant
+it: Alla fine della scena, scelte aggiunte dall’insegnante
+
+fr: Si tu prends le sentier de la forêt, va au <b>27</b>. · Si tu suis le chemin du moulin, va au <b>15</b>.
+it: Se prendi il sentiero del bosco, vai al <b>27</b>. · Se segui la strada del mulino, vai al <b>15</b>.
+
+fr: Il était une classe
+it: Once Upon a Classroom
+
+fr: Leçon 3 · page 1 sur 3 · iletaituneclasse.com
+it: Lezione 3 · pagina 1 di 3 · onceuponaclassroom.com/it
+
+fr: Leçon 3 · écrire une scène<span class="seul-a-completer"> · à compléter</span>
+it: Lezione 3 · scrivere una scena<span class="seul-a-completer"> · da completare</span>
+
+fr: Pour <strong>développer</strong> mon texte, j’ajoute des détails qui font vivre la scène.
+it: Per <strong>arricchire</strong> il mio testo, aggiungo dettagli che fanno vivere la scena.
+
+fr: <span class="n">3</span>Décrire un lieu avec ses sens
+it: <span class="n">3</span>Descrivere un luogo con i sensi
+
+fr: Mots à placer : <em>je sens · je vois · je touche · j’entends</em>
+it: Parole da inserire: <em>annuso · vedo · tocco · sento</em>
+
+fr: Je vois
+it: Vedo
+
+fr: Le soleil touche déjà les collines.
+it: Il sole tocca già le colline.
+
+fr: J’entends
+it: Sento
+
+fr: L’eau clapote contre le bois.
+it: L’acqua sciaborda contro il legno.
+
+fr: Je sens
+it: Annuso
+
+fr: La lanterne sent encore l’huile.
+it: La lanterna odora ancora di olio.
+
+fr: Je touche
+it: Tocco
+
+fr: La couverture est humide.
+it: La coperta è umida.
+
+fr: Deux ou trois détails suffisent : je choisis ceux qui comptent.
+it: Bastano due o tre dettagli: scelgo quelli che contano.
+
+fr: <span class="n">4</span>Faire vivre un personnage
+it: <span class="n">4</span>Far vivere un personaggio
+
+fr: Mots à placer : <em>ce qu’il fait · comment il parle · à quoi il ressemble</em>
+it: Parole da inserire: <em>che cosa fa · come parla · che aspetto ha</em>
+
+fr: Les trois façons de faire vivre le pêcheur
+it: I tre modi di far vivere il pescatore
+
+fr: À quoi il ressemble
+it: Che aspetto ha
+
+fr: Un vieux pêcheur à la barbe grise.
+it: Un vecchio pescatore con la barba grigia.
+
+fr: Ce qu’il fait
+it: Che cosa fa
+
+fr: Il répare son filet, lève les yeux et sourit.
+it: Ripara la rete, alza gli occhi e sorride.
+
+fr: Comment il parle
+it: Come parla
+
+fr: « Tu peux l’utiliser pour traverser », dit-il.
+it: «Puoi usarla per attraversare», dice.
+
+fr: Rappel · le dialogue
+it: Ricorda · il discorso diretto
+
+fr: Les paroles se placent entre guillemets : « … ». Dans un échange, chaque nouvelle réplique commence par un tiret : —. Un verbe de parole dit qui parle : <em>dit, demande, murmure, crie…</em>
+it: Le parole di chi parla vanno tra virgolette: «…». Se il verbo (<em>dice, chiede, grida…</em>) viene prima, ci vogliono i due punti. Quando parla un altro personaggio, si va a capo.
+
+fr: <span class="n">5</span>Montrer une émotion
+it: <span class="n">5</span>Mostrare un’emozione
+
+fr: Je peux faire comprendre une émotion par les <strong>réactions</strong> du héros.
+it: Posso far capire un’emozione con le <strong>reazioni</strong> dell’eroe.
+
+fr: Je nomme
+it: La dico
+
+fr: Je montre
+it: La mostro
+
+fr: Tu as peur.
+it: Hai paura.
+
+fr: Ton cœur bat très fort. Tu recules d’un pas.
+it: Il cuore ti batte fortissimo. Fai un passo indietro.
+
+fr: Tu es en colère.
+it: Provi rabbia.
+
+fr: Tu serres les poings et les dents.
+it: Stringi i pugni e i denti.
+
+fr: Tu es content.
+it: Sei felice.
+
+fr: Tu sautes sur place en riant.
+it: Salti sul posto ridendo.
+
+fr: Je m’entraîne
+it: Mi alleno
+
+fr: Développe ce passage avec au moins deux sens et une émotion à faire deviner.
+it: Arricchisci questo brano con almeno due sensi e un’emozione da far indovinare.
+
+fr: Tu entres dans la grotte. Il fait noir. Tu avances.
+it: Entri nella grotta. È buio. Vai avanti.
+
+fr: Tu entres dans la grotte. L’air est froid et sent la terre mouillée. Quelque part, une goutte tombe : plic… plic… Tu poses la main sur la paroi glissante et tu avances à petits pas, le souffle court.
+it: Entri nella grotta. L’aria è fredda e odora di terra bagnata. Da qualche parte cade una goccia: plic… plic… Appoggi la mano sulla parete scivolosa e vai avanti a piccoli passi, con il fiato corto.
+
+fr: Leçon 3 · page 2 sur 3 · iletaituneclasse.com
+it: Lezione 3 · pagina 2 di 3 · onceuponaclassroom.com/it
+
+fr: <span class="n">6</span>Rester fidèle à notre livre
+it: <span class="n">6</span>Restare fedeli al nostro libro
+
+fr: Mots à placer : <em>noms · demande · temps · façon de raconter</em>
+it: Parole da inserire: <em>nomi · chiedo · tempo · modo di raccontare</em>
+
+fr: Je garde la même <strong><span class="rep">façon de raconter</span></strong> et le même <strong><span class="rep">temps</span></strong> que tout le livre. <span class="contexte-exemple">Dans un livre écrit avec « tu », au présent :</span> <span class="exemple oui">Tu montes dans la barque.</span> <span class="exemple non">Il monta dans la barque.</span>
+it: Tengo lo stesso <strong><span class="rep">modo di raccontare</span></strong> e lo stesso <strong><span class="rep">tempo</span></strong> di tutto il libro. <span class="contexte-exemple">In un libro scritto con il «tu», al presente:</span> <span class="exemple oui">Prendi la barca.</span> <span class="exemple non">Prese la barca.</span>
+
+fr: J’utilise les <strong><span class="rep">noms</span></strong> de la fiche de notre histoire : personnages, lieux, objets.
+it: Uso i <strong><span class="rep">nomi</span></strong> della scheda della nostra storia: personaggi, luoghi, oggetti.
+
+fr: Pour ajouter un personnage ou un objet important, je <strong><span class="rep">demande</span></strong> d’abord.
+it: Per aggiungere un personaggio o un oggetto importante, prima <strong><span class="rep">chiedo</span></strong>.
+
+fr: Si l’on peut arriver par le pont ou en barque, je n’impose pas une arrivée en barque.
+it: Se si può arrivare dal ponte o in barca, non impongo l’arrivo in barca.
+
+fr: Réécris cette phrase avec « tu », au présent : <span class="livre">Il ouvrit la porte et entra dans la cabane.</span>
+it: Riscrivi questa frase con il «tu», al presente: <span class="livre">Lui aprì la porta ed entrò nella capanna.</span>
+
+fr: Tu ouvres la porte et tu entres dans la cabane.
+it: Tu apri la porta ed entri nella capanna.
+
+fr: <span class="n">7</span>Glisser un indice
+it: <span class="n">7</span>Inserire un indizio
+
+fr: Mots à placer : <em>remarque · décider · dévoiler</em>
+it: Parole da inserire: <em>nota · decidere · svelare</em>
+
+fr: L’indice aide le lecteur à <span class="colle"><strong><span class="rep">décider</span></strong>.</span> Le héros le <strong><span class="rep">remarque</span></strong> dans le récit.
+it: L’indizio aiuta il lettore a <span class="colle"><strong><span class="rep">decidere</span></strong>.</span> L’eroe lo <strong><span class="rep">nota</span></strong> nel racconto.
+
+fr: Il fait deviner un danger ou une chance, sans <strong><span class="rep">dévoiler</span></strong> ce qui va arriver. <span class="exemple oui">Un long hurlement monte de la forêt. Tu frissonnes.</span> <span class="exemple non">Ne va pas dans la forêt : il y a des loups.</span>
+it: Fa indovinare un pericolo o un’occasione, senza <strong><span class="rep">svelare</span></strong> che cosa succederà. <span class="exemple oui">Un lungo ululato sale dal bosco. Rabbrividisci.</span> <span class="exemple non">Non andare nel bosco: ci sono i lupi.</span>
+
+fr: Devant deux portes, écris une phrase qui fait deviner un danger derrière l’une d’elles.
+it: Davanti a due porte, scrivi una frase che fa indovinare un pericolo dietro una delle due.
+
+fr: Derrière la porte de gauche, tu entends un grognement sourd.
+it: Dietro la porta di sinistra senti un ringhio cupo.
+
+fr: <span class="n">8</span>Me relire
+it: <span class="n">8</span>Rileggermi
+
+fr: Mots à placer : <em>l’orthographe · l’histoire · ma consigne</em>
+it: Parole da inserire: <em>l’ortografia · la storia · la mia consegna</em>
+
+fr: Je relis <strong><span class="rep">ma consigne</span></strong> et je coche les cases « J’ai pensé à » qui sont dessous.
+it: Rileggo <strong><span class="rep">la mia consegna</span></strong> e segno le caselle «Ho pensato a» che ci sono sotto.
+
+fr: Je relis <span class="colle"><strong><span class="rep">l’histoire</span></strong> :</span> je vérifie les raccords, la fin de ma scène et les indices prévus.
+it: Rileggo <span class="colle"><strong><span class="rep">la storia</span></strong>:</span> controllo i collegamenti, la fine della mia scena e gli indizi previsti.
+
+fr: Ensuite seulement, je corrige <span class="colle"><strong><span class="rep">l’orthographe</span></strong>.</span>
+it: Solo dopo correggo <span class="colle"><strong><span class="rep">l’ortografia</span></strong>.</span>
+
+fr: À toi d’écrire ta scène !
+it: Ora tocca a te scrivere la tua scena!
+
+fr: Leçon 3 · page 3 sur 3 · iletaituneclasse.com
+it: Lezione 3 · pagina 3 di 3 · onceuponaclassroom.com/it

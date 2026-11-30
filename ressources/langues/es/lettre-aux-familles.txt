@@ -1,0 +1,131 @@
+fr: Lettre aux familles
+es: Carta a las familias
+
+fr: École <span class="blanc l60"></span>
+es: Escuela <span class="blanc l60"></span>
+
+fr: Classe <span class="blanc l30"></span>
+es: Clase <span class="blanc l30"></span>
+
+fr: Le <span class="blanc l35"></span>
+es: Fecha <span class="blanc l35"></span>
+
+fr: Notre classe écrit un livre
+es: Nuestra clase escribe un libro
+
+fr: Madame, Monsieur,
+es: Estimadas familias:
+
+fr: Cette année, notre classe va écrire un <strong>livre dont vous êtes le héros</strong> : à la fin de chaque passage, le lecteur choisit ce que fait le héros et se rend au numéro de son choix.
+es: Este año, nuestra clase va a escribir un <strong>librojuego</strong>: al final de cada escena, el lector elige lo que hace el héroe y pasa al número de su opción.
+
+fr: Ce que vont faire les élèves
+es: Lo que van a hacer los alumnos
+
+fr: Découvrir des livres-jeux, en les lisant et en y jouant ensemble.
+es: Descubrir librojuegos, leyéndolos y jugando con ellos en clase.
+
+fr: Inventer ensemble l’univers, le héros et son aventure.
+es: Inventar entre todos el mundo, el héroe y su aventura.
+
+fr: Écrire chacun plusieurs scènes sur une feuille, puis les recopier sur Il était une classe, un site qui rassemble les scènes de toute la classe.
+es: Escribir cada uno varias escenas en papel y copiarlas después en Once Upon a Classroom, un sitio que reúne las escenas de toda la clase.
+
+fr: Se relire, améliorer leurs textes, puis tester les chemins du livre.
+es: Releer y mejorar sus textos y, después, probar los caminos del libro.
+
+fr: Pourquoi ce projet
+es: Por qué este proyecto
+
+fr: Écrire pour de vrais lecteurs donne envie d’écrire, même à ceux pour qui c’est difficile. Les élèves apprennent à écrire long, à se relire et à améliorer leurs textes, ensemble.
+es: Escribir para lectores de verdad da ganas de escribir, incluso a quienes les cuesta. Los alumnos aprenden juntos a escribir textos largos, a releerlos y a mejorarlos.
+
+fr: Le livre
+es: El libro
+
+fr: À la fin du projet, le livre sera imprimé comme un vrai livre. Je vous proposerai de le commander ; l’achat sera facultatif. Il pourra aussi se lire en ligne, et un exemplaire restera dans la classe.
+es: Al final del proyecto, el libro se imprimirá como un libro de verdad. Les propondré encargarlo; la compra será voluntaria. También se podrá leer en línea, y un ejemplar se quedará en la clase.
+
+fr: Merci de me rendre l’autorisation ci-dessous avant le <span class="blanc l30"></span>. Je reste à votre disposition pour toute question.
+es: Les agradezco que me devuelvan la autorización de abajo antes del <span class="blanc l30"></span>. Quedo a su disposición para cualquier duda.
+
+fr: Enseignant(e) de la classe
+es: Docente de la clase
+
+fr: Autorisation · élève : <span class="blanc l70"></span>
+es: Autorización · alumno/a: <span class="blanc l70"></span>
+
+fr: Le livre de la classe est fait pour être lu par les familles, les proches et peut-être d’autres écoles, en livre imprimé et en ligne :
+es: El libro de la clase está hecho para que lo lean las familias, las personas cercanas y quizá otras escuelas, impreso y en línea:
+
+fr: avec un lien réservé aux familles ;
+es: con un enlace reservado a las familias;
+
+fr: dans la bibliothèque publique du site Il était une classe.
+es: en la biblioteca pública del sitio Once Upon a Classroom.
+
+fr: Aucune donnée personnelle n’y figure, en dehors du prénom de votre enfant.
+es: No contiene ningún dato personal, salvo el nombre de pila de su hijo o hija.
+
+fr: <span class="case"></span><strong>J’accepte</strong> <span class="case"></span><strong>Je refuse</strong> que les textes et les éventuels dessins de mon enfant paraissent dans ce livre.
+es: <span class="case"></span><strong>Acepto</strong> <span class="case"></span><strong>No acepto</strong> que los textos y, en su caso, los dibujos de mi hijo o hija aparezcan en este libro.
+
+fr: En cas de refus, votre enfant participera au projet, mais ses textes et ses éventuels dessins ne seront pas publiés.
+es: Si no lo aceptan, su hijo o hija participará en el proyecto, pero sus textos y dibujos no se publicarán.
+
+fr: Nom du représentant légal : <span class="blanc l60"></span> Date : <span class="blanc l30"></span> Signature :
+es: Padre, madre o tutor/a legal: <span class="blanc l60"></span> Fecha: <span class="blanc l30"></span> Firma:
+
+fr: Il était une classe
+es: Once Upon a Classroom
+
+fr: Modèle · avant de photocopier, rayez la façon de lire en ligne qui ne sert pas · iletaituneclasse.com
+es: Modelo · antes de fotocopiar, tacha la forma de lectura en línea que no se use · onceuponaclassroom.com/es
+
+fr: École <span class="blanc l35"></span>
+es: Escuela <span class="blanc l35"></span>
+
+fr: Classe <span class="blanc l18"></span>
+es: Clase <span class="blanc l18"></span>
+
+fr: Le <span class="blanc l22"></span>
+es: Fecha <span class="blanc l22"></span>
+
+fr: Le livre de la classe est prêt !
+es: ¡El libro de la clase está listo!
+
+fr: Le livre écrit par la classe, « <span class="blanc l60"></span> », est terminé. Vous pouvez le commander pour votre enfant.
+es: El libro escrito por la clase, «<span class="blanc l60"></span>», está terminado. Pueden encargarlo para su hijo o hija.
+
+fr: Noir et blanc
+es: Blanco y negro
+
+fr: <span class="blanc l14"></span> € l’exemplaire
+es: Precio: <span class="blanc l14"></span> por ejemplar
+
+fr: Couleur
+es: Color
+
+fr: <strong>L’achat est facultatif.</strong> Chaque élève pourra lire le livre en ligne, et un exemplaire restera dans la classe.
+es: <strong>La compra es voluntaria.</strong> Todos los alumnos podrán leer el libro en línea, y un ejemplar se quedará en la clase.
+
+fr: Merci de me rendre le bon ci-dessous avant le <span class="blanc l22"></span>, avec un chèque à l’ordre de <span class="blanc l50"></span>. Les livres devraient arriver vers le <span class="blanc l22"></span>.
+es: Por favor, devuelvan la hoja de abajo antes del <span class="blanc l22"></span>, con el pago: <span class="blanc l50"></span>. Los libros deberían llegar hacia el <span class="blanc l22"></span>.
+
+fr: Bon de précommande · élève : <span class="blanc l60"></span>
+es: Hoja de reserva · alumno/a: <span class="blanc l60"></span>
+
+fr: <span class="blanc l10"></span> ex.
+es: <span class="blanc l10"></span> ej.
+
+fr: Total
+es: Total
+
+fr: Chèque à l’ordre de <span class="blanc l60"></span>
+es: Forma de pago: <span class="blanc l60"></span>
+
+fr: Signature d’un représentant légal :
+es: Firma del padre, madre o tutor/a legal:
+
+fr: iletaituneclasse.com
+es: onceuponaclassroom.com/es

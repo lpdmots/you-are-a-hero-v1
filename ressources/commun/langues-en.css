@@ -1,0 +1,7 @@
+/* Les documents en anglais (F16, lot 9) : les seules retouches de mise en page que ses textes demandent. */
+/* Leçon 1 : le bas du « g » de « start again at 47 » sortait du dessin */
+html.lecon-1-livre-jeu svg.sauvegarde { overflow: visible; }
+/* Recherches à compléter : de l'air entre la dernière ligne et le pied */
+html:is(.recherche-bouquin, .recherche-passeurs).a-completer .recherche .tete h1 { margin-bottom: 2.5mm; }
+html:is(.recherche-bouquin, .recherche-passeurs).a-completer .recherche .bloc { margin-top: 3mm; }
+html.recherche-bouquin.a-completer .avis { gap: 2mm; }

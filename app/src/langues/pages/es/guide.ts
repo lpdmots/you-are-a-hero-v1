@@ -6,7 +6,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
     "Un librojuego es un relato dividido en escenas numeradas en el que el lector elige cómo sigue: al final de una escena, pasa al número que ha elegido. También se habla de historia interactiva o de ficción interactiva. Escribirlo con tu clase es inventar la aventura entre todos y repartirse después la escritura de las escenas, que el docente enlaza en un solo libro.",
   auteur: "Por Nicolas Coussot, maestro francés de Primaria, seis años de librojuegos con su clase.",
   avantDeCommencer:
-    "Esta guía reúne lo que he aprendido en seis años de librojuegos con mis alumnos, con mis aciertos y mis errores. No son reglas: cada clase es distinta, y seguro que encontrarás otras maneras de hacerlo. Quédate con lo que te sirva. La mayoría de las partes valen también para una historia clásica (→ histoire-classique).",
+    "Esta guía reúne lo que he aprendido en seis años de librojuegos con mis alumnos, con mis aciertos y mis errores. No son reglas: cada clase es distinta, y seguro que encontrarás otras maneras de hacerlo. Quédate con lo que te sirva. Las lecciones, las fichas y los carteles para imprimir están en la página [Recursos](/ressources). La mayoría de las partes valen también para una historia clásica (→ histoire-classique).",
   enBref: [
     { chiffre: "1 a 3 meses", texte: "de escritura con la clase: de seis semanas a tres meses para un primer libro, tres meses para uno grande.", partie: 11 },
     { chiffre: "20 h", texte: "de trabajo para ti en un libro grande: preparar el plan y las consignas, leer, añadir las ilustraciones; no es solo corregir textos.", partie: 11 },
@@ -119,7 +119,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Después, desmonta el mecanismo.",
-          texte: "En una sesión aparte, retoma un libro sencillo: dónde se separan y se juntan los caminos, cómo funcionan los objetos, adónde llevan las opciones. Compara los tipos de opciones que han salido. Pregunta a la clase qué le ha gustado y qué no quiere en su libro: esa lista le servirá para fijar sus reglas.",
+          texte: "En una sesión aparte, retoma un libro sencillo: dónde se separan y se juntan los caminos, cómo funcionan los objetos, adónde llevan las opciones. Compara los tipos de opciones que han salido. Pregunta a la clase qué le ha gustado y qué no quiere en su libro: esa lista le servirá para fijar sus reglas. Unas [fichas de investigación y dos lecciones](/ressources#decouvrir-le-genre) acompañan esta sesión.",
         },
         {
           sorte: "paragraphe",
@@ -199,7 +199,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Una consigna y una lista de comprobación por escena.",
-          texte: "La consigna resume lo que debe pasar; la lista ayuda al alumno a comprobar los elementos que se esperan en su texto.",
+          texte: "La consigna resume lo que debe pasar; la lista ayuda al alumno a comprobar los elementos que se esperan en su texto. La lección [*Escribir una escena*](/ressources#lecon-3-scene) le enseña a construirla.",
         },
         {
           sorte: "exemple",
@@ -318,7 +318,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Cinco ideas para imaginar opciones.",
-          texte: "Ante un obstáculo, los alumnos pueden apoyarse en unas cuantas preguntas para inspirarse:",
+          texte: "Ante un obstáculo, los alumnos pueden apoyarse en unas cuantas preguntas para encontrar ideas (las retoman la lección [*Las opciones*](/ressources#lecon-2-choix) y la ficha [*Mi capítulo*](/ressources#mon-chapitre)):",
         },
         {
           sorte: "liste",
@@ -580,7 +580,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Las autorizaciones.",
-          texte: "Los textos y los dibujos de los alumnos están protegidos por los derechos de autor. Antes de imprimir o difundir el libro, recoge las autorizaciones escritas necesarias de los alumnos y de sus familias, indicando los usos previstos: impresión, lectura en privado o publicación en línea. Pídelas firmadas a principio de curso y no faltará nada el día en que el libro esté listo.",
+          texte: "Los textos y los dibujos de los alumnos están protegidos por los derechos de autor. Antes de imprimir o difundir el libro, recoge las autorizaciones escritas necesarias de los alumnos y de sus familias, indicando los usos previstos: impresión, lectura en privado o publicación en línea. La [carta a las familias](/ressources#lettre-aux-familles) lleva una autorización para recortar: pídela firmada a principio de curso y no faltará nada el día en que el libro esté listo.",
         },
         {
           sorte: "encart",

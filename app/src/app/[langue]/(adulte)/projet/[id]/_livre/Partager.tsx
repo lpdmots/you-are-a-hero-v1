@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
 import { appelerUneAide } from "@/composants/PlusDEtoiles";
 import { Bulle } from "@/composants/Bulle";
@@ -10,8 +10,12 @@ import { PointsASavoir } from "./PointsASavoir";
 import { Icone } from "@/composants/Icone";
 import { useMessage } from "@/composants/Messages";
 import { useAidesIa } from "@/composants/AidesIa";
+import { usePapier } from "@/composants/Papier";
 import { PRESENTATION_MAX } from "@/domaine/bibliotheque";
 import type { RaisonDeRefus } from "@/domaine/livre";
+import type { Papier } from "@/domaine/papier";
+import { couponDeLaLettre } from "@/domaine/ressources";
+import { langueOuSource } from "@/langues/langues";
 import { EDITEUR } from "@/domaine/textes-publics";
 import { commeLeLivre, type NomsDuPartage } from "@/domaine/partage";
 import { couperUnCanal, mettreAJour, noms as reglerNoms, nouveauLien, ouvrirUnCanal, proposer, retirer } from "../../actions-partage";
@@ -46,6 +50,8 @@ export type PublicationAffichee = {
 
 export type PartageAffiche = {
   deClasse: boolean;
+  /** Le papier du compte (F16-AC17), pour le coupon à imprimer ; celui du navigateur tant qu'il n'en a pas choisi */
+  papier: Papier | null;
   /** La règle unique le permet (F11.2) */
   possible: boolean;
   raisons: RaisonDeRefus[];
@@ -80,6 +86,7 @@ const lisible = (adresse: string) => adresse.replace(/^https?:\/\//, "");
 
 export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: PartageAffiche; rappels: string[] }) {
   const t = useTranslations("partage.partager");
+  const coupon = useCoupon(p.papier);
   const dire = useMessage();
   const [ouvert, setOuvert] = useState<Ouvert>(null);
   const [enCours, setEnCours] = useState(false);
@@ -305,7 +312,7 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
             <p>{t("familles.texte")}</p>
             <ul>
               <li>
-                <a className="lien" href="/ressources/lettre-aux-familles-coupon.pdf" target="_blank" rel="noopener">
+                <a className="lien" href={coupon} target="_blank" rel="noopener">
                   <Icone nom="telecharger" />
                   {t("familles.coupon")}
                 </a>
@@ -336,6 +343,9 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
     </div>
   );
 }
+
+/** Le coupon d'autorisation de la lettre aux familles, dans la langue de l'écran et sur le papier de l'adulte (F16-AC17, AC33) */
+const useCoupon = (duCompte: Papier | null): string => couponDeLaLettre(langueOuSource(useLocale()), usePapier(duCompte));
 
 /** Un canal privé et son interrupteur, sans rien de coché d'avance (F15-AC15). */
 function Canal({ nom, detail, actif, desactive, onChanger }: { nom: string; detail: string; actif: boolean; desactive: boolean; onChanger: (oui: boolean) => void }) {
@@ -474,7 +484,7 @@ function Publication({ projetId, p, rappels, ouvert, enCours, onOuvrir, onFermer
   const pub = p.publication;
   const formulaire = (action: string) =>
     ouvert ? (
-      <Proposer projetId={projetId} deClasse={p.deClasse} couverture={p.couverture} rappels={rappels} initiale={pub.presentation} action={action} enCours={enCours} onProposer={onProposer} onAnnuler={onFermer} />
+      <Proposer projetId={projetId} deClasse={p.deClasse} papier={p.papier} couverture={p.couverture} rappels={rappels} initiale={pub.presentation} action={action} enCours={enCours} onProposer={onProposer} onAnnuler={onFermer} />
     ) : null;
   const ouvrirLe = (libelle: string, discret = false) =>
     ouvert ? null : p.possible ? (
@@ -620,11 +630,12 @@ function AdresseDuLivre({ adresse }: { adresse: string }) {
  * phrases, avec « ✦ Proposer » ; les points à relire ; l'attestation selon le mode, seule case à
  * cocher ; la clause des conditions d'utilisation. Sans la coche, rien ne part.
  */
-function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, enCours, onProposer, onAnnuler }: {
-  projetId: string; deClasse: boolean; couverture: { id: string } | null; rappels: string[]; initiale: string; action: string; enCours: boolean;
+function Proposer({ projetId, deClasse, papier, couverture, rappels, initiale, action, enCours, onProposer, onAnnuler }: {
+  projetId: string; deClasse: boolean; papier: Papier | null; couverture: { id: string } | null; rappels: string[]; initiale: string; action: string; enCours: boolean;
   onProposer: (presentation: string, atteste: boolean) => void; onAnnuler: () => void;
 }) {
   const t = useTranslations("partage.partager");
+  const coupon = useCoupon(papier);
   const tm = useTranslations("metier");
   const aides = useAidesIa();
   const dire = useMessage();
@@ -723,7 +734,7 @@ function Proposer({ projetId, deClasse, couverture, rappels, initiale, action, e
           </span>
         </label>
         {deClasse ? (
-          <a className="lien proposer__modele" href="/ressources/lettre-aux-familles-coupon.pdf" target="_blank" rel="noopener">
+          <a className="lien proposer__modele" href={coupon} target="_blank" rel="noopener">
             <Icone nom="telecharger" />
             {t("proposer.autorisation")}
           </a>

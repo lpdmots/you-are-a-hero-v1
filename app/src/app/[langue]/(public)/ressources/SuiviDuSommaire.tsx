@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { TEMPS_DU_PROJET } from "@/domaine/ressources";
 import styles from "./ressources.module.css";
 
 /**
@@ -9,7 +8,7 @@ import styles from "./ressources.module.css";
  * de la fenêtre reçoit `aria-current` dans le sommaire collant (critique du 19 novembre 2026) ; sur tablette et
  * téléphone, une fois le sommaire passé, un bouton « Sommaire » qui dit le temps qu'on lit (retour du 20 novembre 2026).
  */
-export function SuiviDuSommaire() {
+export function SuiviDuSommaire({ numeros, sommaire, temps }: { numeros: Readonly<Partial<Record<string, number>>>; sommaire: string; temps: Record<number, string> }) {
   const [enCours, setEnCours] = useState<string | null>(null);
   const [depasse, setDepasse] = useState(false);
 
@@ -49,11 +48,11 @@ export function SuiviDuSommaire() {
   }, [enCours]);
 
   // Le numéro du temps en cours, s'il en a un (« Pour mener le projet » n'en a pas)
-  const numero = TEMPS_DU_PROJET.find((t) => t.cle === enCours)?.numero;
+  const numero = enCours ? numeros[enCours] : undefined;
   return (
     <a className={styles.versSommaire} href="#sommaire" hidden={!depasse}>
-      Sommaire
-      {numero ? <span className={styles.ou}>· temps {numero}</span> : null}
+      {sommaire}
+      {numero ? <span className={styles.ou}>{temps[numero]}</span> : null}
     </a>
   );
 }

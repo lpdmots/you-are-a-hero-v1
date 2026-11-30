@@ -6,7 +6,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
     "A gamebook is a story split into numbered scenes, in which the reader chooses what happens next: at the end of a scene, they turn to the number they have chosen. It is also called an interactive story or interactive fiction. Writing one with your class means inventing the adventure together, then sharing out the scenes to write, which the teacher links into a single book.",
   auteur: "By Nicolas Coussot, primary teacher from France, six years of gamebooks with his class.",
   avantDeCommencer:
-    "This guide brings together what I have learnt from six years of gamebooks with my pupils, what worked and what didn’t. These are not rules: every class is different, and you will surely find other ways of doing things. Take what is useful to you. Most of it also holds for a classic story (→ histoire-classique).",
+    "This guide brings together what I have learnt from six years of gamebooks with my pupils, what worked and what didn’t. These are not rules: every class is different, and you will surely find other ways of doing things. Take what is useful to you. The lessons, sheets and posters to print are on the [Resources](/ressources) page. Most of it also holds for a classic story (→ histoire-classique).",
   enBref: [
     { chiffre: "1 to 3 months", texte: "of writing with the class: one or two half-terms (six to seven weeks each) for a first book, three months for a big one.", partie: 11 },
     { chiffre: "20 hrs", texte: "of work for you on a big book: preparing the plan and the prompts, reviewing, adding the illustrations; it isn’t all marking.", partie: 11 },
@@ -119,7 +119,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Then take one apart.",
-          texte: "In a separate lesson, go back to a simple book: where the paths split and meet, how the objects work, where the choices lead. Compare the kinds of choices you came across. Ask the class what they enjoyed and what they don’t want in their own book: this list will help them set their rules.",
+          texte: "In a separate lesson, go back to a simple book: where the paths split and meet, how the objects work, where the choices lead. Compare the kinds of choices you came across. Ask the class what they enjoyed and what they don’t want in their own book: this list will help them set their rules. [Research sheets and two lessons](/ressources#decouvrir-le-genre) go with this session.",
         },
         {
           sorte: "paragraphe",
@@ -199,7 +199,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "One prompt and one checklist per scene.",
-          texte: "The prompt sums up what must happen; the checklist helps the pupil check that the features you expect are there.",
+          texte: "The prompt sums up what must happen; the checklist helps the pupil check that the features you expect are there. The lesson [*Writing a scene*](/ressources#lecon-3-scene) shows them how to build it.",
         },
         {
           sorte: "exemple",
@@ -318,7 +318,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Five ways to come up with choices.",
-          texte: "Faced with an obstacle, pupils can use a few questions to find ideas:",
+          texte: "Faced with an obstacle, pupils can use a few questions to find ideas (the lesson [*Choices*](/ressources#lecon-2-choix) and the sheet [*My chapter*](/ressources#mon-chapitre) use them too):",
         },
         {
           sorte: "liste",
@@ -580,7 +580,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Permissions.",
-          texte: "Pupils’ texts and drawings are protected by copyright. Before you print or share the book, get the written permission you need from the pupils and their families, saying how the book will be used: printing, private sharing or publishing online. Have a slip signed at the start of the year, and you will have everything you need when the book is ready.",
+          texte: "Pupils’ texts and drawings are protected by copyright. Before you print or share the book, get the written permission you need from the pupils and their families, saying how the book will be used: printing, private sharing or publishing online. The [letter to families](/ressources#lettre-aux-familles) has a permission slip: have it signed at the start of the year, and you will have everything you need when the book is ready.",
         },
         {
           sorte: "encart",

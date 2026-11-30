@@ -28,7 +28,7 @@ const questions: Question[] = [
   },
   {
     question: "¿Qué material necesito?",
-    reponse: "Un navegador, en los ordenadores o las tabletas de la clase: varios alumnos escriben a la vez, cada uno en su equipo, o por turnos en uno solo.",
+    reponse: "Un navegador, en los ordenadores o las tabletas de la clase: varios alumnos escriben a la vez, cada uno en su equipo, o por turnos en uno solo. Las lecciones, las fichas y los carteles para imprimir están en la página Recursos.",
     ressources: true,
   },
   {

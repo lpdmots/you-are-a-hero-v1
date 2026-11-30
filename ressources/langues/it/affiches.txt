@@ -1,0 +1,161 @@
+fr: Affiches pour la classe
+it: Cartelloni per la classe
+
+fr: Une scène de <span class="insecable">livre-jeu</span>
+it: Una scena di <span class="insecable">librogame</span>
+
+fr: Une scène et ses parties
+it: Una scena e le sue parti
+
+fr: <span class="r r-marge">B</span>Tu arrives au bord de la rivière. Le vieux pont de bois grince dans le vent, et <u class="indice">deux planches sont cassées</u>. Plus loin, une barque est attachée à un arbre.<span class="r r-droite" id="repere-indice">C</span>
+it: <span class="r r-marge">B</span>Arrivi in riva al fiume. Il vecchio ponte di legno scricchiola nel vento, e <u class="indice">due assi sono rotte</u>. Più in là, una barca è legata a un albero.<span class="r r-droite" id="repere-indice">C</span>
+
+fr: Si tu traverses le pont, va au <b>31</b>.<span class="r">E</span>
+it: Se attraversi il ponte, vai al <b>31</b>.<span class="r">E</span>
+
+fr: Si tu prends la barque, va au <b>8</b>.
+it: Se prendi la barca, vai all’<b>8</b>.
+
+fr: le <strong>numéro</strong> de la scène
+it: il <strong>numero</strong> della scena
+
+fr: le <strong>récit</strong> : ce qui arrive au héros
+it: il <strong>racconto</strong>: che cosa succede all’eroe
+
+fr: un <strong>indice</strong>, souligné : il aide à choisir
+it: un <strong>indizio</strong>, sottolineato: aiuta a scegliere
+
+fr: les <strong>choix</strong> : le lecteur décide
+it: le <strong>scelte</strong>: decide il lettore
+
+fr: le <strong>renvoi</strong> : le numéro de la scène à lire ensuite
+it: il <strong>rimando</strong>: a quale numero andare
+
+fr: Il était une classe
+it: Once Upon a Classroom
+
+fr: Affiche 1 sur 4 · iletaituneclasse.com
+it: Cartellone 1 di 4 · onceuponaclassroom.com/it
+
+fr: Les chemins
+it: I percorsi
+
+fr: Trois façons d’organiser les chemins.
+it: Tre modi di organizzare i percorsi.
+
+fr: {1}une scène {2}un choix
+it: {1}una scena {2}una scelta
+
+fr: Trois chemins partent d'une scène et arrivent tous à la même scène
+it: Tre percorsi partono da una scena e arrivano tutti alla stessa scena
+
+fr: Les branches
+it: I rami
+
+fr: Les chemins se séparent, puis rejoignent <strong>une même scène</strong>.
+it: I percorsi si separano, poi si ricongiungono in <strong>una stessa scena</strong>.
+
+fr: Le lecteur part d'une scène vers deux lieux, revient chaque fois, puis continue
+it: Il lettore parte da una scena verso due luoghi, ogni volta torna indietro, poi prosegue
+
+fr: Le carrefour
+it: Il crocevia
+
+fr: On explore, puis <strong>on revient ici</strong> avant de continuer.
+it: Si esplora, poi <strong>si torna qui</strong> prima di proseguire.
+
+fr: Le chemin principal va tout droit ; une scène de plus, facultative, rejoint le même chemin
+it: Il percorso principale va dritto; una scena in più, facoltativa, si ricongiunge allo stesso percorso
+
+fr: Le détour
+it: La deviazione
+
+fr: Une scène en plus, au choix : <strong>un secret, un objet</strong>.
+it: Una scena in più, se si vuole: <strong>un segreto, un oggetto</strong>.
+
+fr: Affiche 2 sur 4 · iletaituneclasse.com
+it: Cartellone 2 di 4 · onceuponaclassroom.com/it
+
+fr: Inventer des choix
+it: Inventare delle scelte
+
+fr: Cinq questions pour trouver des idées.
+it: Cinque domande per trovare idee.
+
+fr: Où aller ?
+it: Dove andare?
+
+fr: Visiter la grotte, ou poursuivre son chemin ?
+it: Visitare la grotta, o proseguire per la propria strada?
+
+fr: Comment agir ?
+it: Come agire?
+
+fr: Escalader le mur, ou convaincre le garde ?
+it: Scalare il muro, o convincere la guardia?
+
+fr: Quel indice utiliser ?
+it: Quale indizio usare?
+
+fr: « Méfie-toi du rouge. » Coffre rouge, ou coffre bleu ?
+it: «Non fidarti del rosso.» Baule rosso, o baule blu?
+
+fr: Que sacrifier ?
+it: Che cosa sacrificare?
+
+fr: Prendre la clé, ou gagner du temps ?
+it: Prendere la chiave, o guadagnare tempo?
+
+fr: Comment réagir ?
+it: Come reagire?
+
+fr: Aider l’inconnu, ou poursuivre sa route ?
+it: Aiutare lo sconosciuto, o continuare il viaggio?
+
+fr: Je dis ce que le héros décide de faire, sans dévoiler ce qui lui arrivera.
+it: Dico che cosa l’eroe decide di fare, senza svelare che cosa gli succederà.
+
+fr: Si tu traverses le vieux pont, va au 31.
+it: Se attraversi il vecchio ponte, vai al 31.
+
+fr: Si tu tombes du pont, va au 31.
+it: Se cadi dal ponte, vai al 31.
+
+fr: Affiche 3 sur 4 · iletaituneclasse.com
+it: Cartellone 3 di 4 · onceuponaclassroom.com/it
+
+fr: J’écris une scène <span class="insecable">à choix</span>
+it: Scrivo una scena <span class="insecable">a scelte</span>
+
+fr: <strong>Je raconte l’arrivée</strong> du héros : il fait ce que le lecteur a choisi.
+it: <strong>Racconto l’arrivo</strong> dell’eroe: fa quello che il lettore ha scelto.
+
+fr: <strong>Je décris ce qu’il découvre</strong> : ce qu’il voit, entend, trouve.
+it: <strong>Descrivo quello che scopre</strong>: che cosa vede, sente, trova.
+
+fr: <strong>Je raconte ce qui se passe</strong> : une difficulté, une rencontre, une surprise.
+it: <strong>Racconto che cosa succede</strong>: una difficoltà, un incontro, una sorpresa.
+
+fr: <strong>Je prépare le prochain choix</strong>, sans dévoiler la suite.
+it: <strong>Preparo la prossima scelta</strong>, senza svelare il seguito.
+
+fr: Je développe
+it: Arricchisco il testo
+
+fr: {1}je vois
+it: {1}vedo
+
+fr: {1}j’entends
+it: {1}sento
+
+fr: {1}je sens
+it: {1}annuso
+
+fr: {1}je touche
+it: {1}tocco
+
+fr: Je montre l’émotion : <span class="livre">« Ton cœur bat très fort. »</span>
+it: Mostro l’emozione: <span class="livre">«Il cuore ti batte fortissimo.»</span>
+
+fr: Affiche 4 sur 4 · iletaituneclasse.com
+it: Cartellone 4 di 4 · onceuponaclassroom.com/it

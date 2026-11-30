@@ -1,0 +1,131 @@
+fr: Lettre aux familles
+en: Letter to families
+
+fr: École <span class="blanc l60"></span>
+en: School <span class="blanc l60"></span>
+
+fr: Classe <span class="blanc l30"></span>
+en: Class <span class="blanc l30"></span>
+
+fr: Le <span class="blanc l35"></span>
+en: Date <span class="blanc l35"></span>
+
+fr: Notre classe écrit un livre
+en: Our class is writing a book
+
+fr: Madame, Monsieur,
+en: Dear parents and carers,
+
+fr: Cette année, notre classe va écrire un <strong>livre dont vous êtes le héros</strong> : à la fin de chaque passage, le lecteur choisit ce que fait le héros et se rend au numéro de son choix.
+en: This year, our class is going to write a <strong>gamebook</strong>: at the end of each scene, the reader chooses what the hero does next and turns to the number given.
+
+fr: Ce que vont faire les élèves
+en: What the pupils will do
+
+fr: Découvrir des livres-jeux, en les lisant et en y jouant ensemble.
+en: Discover gamebooks, by reading and playing them together.
+
+fr: Inventer ensemble l’univers, le héros et son aventure.
+en: Invent the world, the hero and the adventure together.
+
+fr: Écrire chacun plusieurs scènes sur une feuille, puis les recopier sur Il était une classe, un site qui rassemble les scènes de toute la classe.
+en: Write several scenes each on paper, then type them up on Once Upon a Classroom, a website that brings the whole class’s scenes together.
+
+fr: Se relire, améliorer leurs textes, puis tester les chemins du livre.
+en: Reread and improve their writing, then test the paths of the book.
+
+fr: Pourquoi ce projet
+en: Why this project
+
+fr: Écrire pour de vrais lecteurs donne envie d’écrire, même à ceux pour qui c’est difficile. Les élèves apprennent à écrire long, à se relire et à améliorer leurs textes, ensemble.
+en: Writing for real readers makes children want to write, even those who find it hard. Pupils learn to write at length, to reread and to improve their work, together.
+
+fr: Le livre
+en: The book
+
+fr: À la fin du projet, le livre sera imprimé comme un vrai livre. Je vous proposerai de le commander ; l’achat sera facultatif. Il pourra aussi se lire en ligne, et un exemplaire restera dans la classe.
+en: At the end of the project, it will be printed as a real book. You will be able to order a copy if you wish; there is no obligation to buy. It can also be read online, and one copy will stay in the classroom.
+
+fr: Merci de me rendre l’autorisation ci-dessous avant le <span class="blanc l30"></span>. Je reste à votre disposition pour toute question.
+en: Please return the consent slip below by <span class="blanc l30"></span>. Do get in touch if you have any questions.
+
+fr: Enseignant(e) de la classe
+en: Class teacher
+
+fr: Autorisation · élève : <span class="blanc l70"></span>
+en: Consent slip · pupil: <span class="blanc l70"></span>
+
+fr: Le livre de la classe est fait pour être lu par les familles, les proches et peut-être d’autres écoles, en livre imprimé et en ligne :
+en: Our class book is meant to be read by families, friends and perhaps other schools, in print and online:
+
+fr: avec un lien réservé aux familles ;
+en: through a link for families only;
+
+fr: dans la bibliothèque publique du site Il était une classe.
+en: in the public library of the Once Upon a Classroom site.
+
+fr: Aucune donnée personnelle n’y figure, en dehors du prénom de votre enfant.
+en: It contains no personal data other than your child’s first name.
+
+fr: <span class="case"></span><strong>J’accepte</strong> <span class="case"></span><strong>Je refuse</strong> que les textes et les éventuels dessins de mon enfant paraissent dans ce livre.
+en: <span class="case"></span><strong>I agree</strong> <span class="case"></span><strong>I do not agree</strong> to my child’s writing and any drawings appearing in this book.
+
+fr: En cas de refus, votre enfant participera au projet, mais ses textes et ses éventuels dessins ne seront pas publiés.
+en: If you do not agree, your child will still take part in the project, but their writing and any drawings will not be published.
+
+fr: Nom du représentant légal : <span class="blanc l60"></span> Date : <span class="blanc l30"></span> Signature :
+en: Name of parent or carer: <span class="blanc l60"></span> Date: <span class="blanc l30"></span> Signature:
+
+fr: Il était une classe
+en: Once Upon a Classroom
+
+fr: Modèle · avant de photocopier, rayez la façon de lire en ligne qui ne sert pas · iletaituneclasse.com
+en: Template · before photocopying, cross out the way of reading online that you will not use · onceuponaclassroom.com
+
+fr: École <span class="blanc l35"></span>
+en: School <span class="blanc l35"></span>
+
+fr: Classe <span class="blanc l18"></span>
+en: Class <span class="blanc l18"></span>
+
+fr: Le <span class="blanc l22"></span>
+en: Date <span class="blanc l22"></span>
+
+fr: Le livre de la classe est prêt !
+en: Our class book is ready!
+
+fr: Le livre écrit par la classe, « <span class="blanc l60"></span> », est terminé. Vous pouvez le commander pour votre enfant.
+en: The book written by the class, “<span class="blanc l60"></span>”, is finished. You can order a copy for your child.
+
+fr: Noir et blanc
+en: Black and white
+
+fr: <span class="blanc l14"></span> € l’exemplaire
+en: Price: <span class="blanc l14"></span> each
+
+fr: Couleur
+en: Colour
+
+fr: <strong>L’achat est facultatif.</strong> Chaque élève pourra lire le livre en ligne, et un exemplaire restera dans la classe.
+en: <strong>Buying the book is optional.</strong> Every pupil will be able to read it online, and one copy will stay in the classroom.
+
+fr: Merci de me rendre le bon ci-dessous avant le <span class="blanc l22"></span>, avec un chèque à l’ordre de <span class="blanc l50"></span>. Les livres devraient arriver vers le <span class="blanc l22"></span>.
+en: Please return the form below by <span class="blanc l22"></span>, with payment (cash, cheque or online): <span class="blanc l50"></span>. The books should arrive around <span class="blanc l22"></span>.
+
+fr: Bon de précommande · élève : <span class="blanc l60"></span>
+en: Pre-order form · pupil: <span class="blanc l60"></span>
+
+fr: <span class="blanc l10"></span> ex.
+en: copies: <span class="blanc l10"></span>
+
+fr: Total
+en: Total
+
+fr: Chèque à l’ordre de <span class="blanc l60"></span>
+en: Payment by <span class="blanc l60"></span>
+
+fr: Signature d’un représentant légal :
+en: Signature of parent or carer:
+
+fr: iletaituneclasse.com
+en: onceuponaclassroom.com

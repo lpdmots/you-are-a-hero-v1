@@ -1,8 +1,15 @@
+import type { Langue } from "@/langues/langues";
+import type { Papier } from "./papier";
+import livresTraduits from "./livres-traduits.json";
+import noms from "./ressources-noms.json";
+
 /**
- * Les documents à imprimer de la page « Ressources » (F14, « Page « Ressources » », F14-AC55 à AC61).
+ * Les documents à imprimer de la page « Ressources » (F14, « Page « Ressources » », F14-AC55 à AC61 ; F16, lot 9).
  * Leurs sources sont dans `ressources/` à la racine du dépôt ; `node ressources/composer.mjs <cle>` écrit leurs
- * PDF et la vignette de leur première feuille dans `public/ressources/`, que le site sert tels quels. Cette
- * liste dit ce que la page montre : un test vérifie que chaque fichier annoncé existe, et qu'aucun n'est oublié.
+ * PDF et la vignette de leur première feuille dans `public/ressources/`, que le site sert tels quels, et
+ * `--langue en` ceux d'une autre langue dans `public/ressources/en/`. Cette liste dit ce que la page montre : un test
+ * vérifie que chaque fichier annoncé existe, et qu'aucun n'est oublié, dans les cinq langues (F14-AC56, F16-AC33). Les
+ * textes sont dans `langues/pages/<langue>/ressources.ts`.
  */
 
 /** L'adresse de la page */
@@ -10,32 +17,36 @@ export const ADRESSE_DES_RESSOURCES = "/ressources";
 
 /** La date de mise à jour de la page, sans date par document (F14, « Précisions ») */
 export const DATE_DES_RESSOURCES = "2026-11-20";
-
-/**
- * Titre d'onglet, grand titre et description, celle-ci sous 160 signes (Bing, 20 novembre 2026) (F14, « Titre et niveaux ») : le grand titre dit qu'on est sur les
- * ressources, et la page ne borne pas les niveaux (revus par le porteur le 20 novembre 2026).
- */
-export const TITRE_DES_RESSOURCES = "Production d’écrit et projet d’écriture : le livre-jeu en classe";
-export const GRAND_TITRE_DES_RESSOURCES = "Ressources pour un projet d’écriture en classe";
-export const DESCRIPTION_DES_RESSOURCES =
-  "Leçons, fiches de recherche, affiches et lettre aux familles à imprimer pour un projet d’écriture de livre dont vous êtes le héros en classe. Gratuit.";
+/** Celle des autres langues : leurs documents */
+export const DATE_DES_RESSOURCES_TRADUITES = "2026-11-29";
+export const dateDesRessources = (langue: Langue): string => (langue === "fr" ? DATE_DES_RESSOURCES : DATE_DES_RESSOURCES_TRADUITES);
 
 /** La licence des documents (F14, « Accès libre ») */
-export const LICENCE_DES_RESSOURCES = { nom: "CC BY-NC 4.0", adresse: "https://creativecommons.org/licenses/by-nc/4.0/deed.fr" };
+export const NOM_DE_LA_LICENCE = "CC BY-NC 4.0";
 
-/** Une version d'un document : un PDF et le nom de son bouton */
-export type VersionDuDocument = { libelle: string; fichier: string };
+/** Les noms des boutons (`versions` des textes) */
+export type Bouton = "ouvrir" | "lettre" | "coupon" | "fiche" | "corrige" | "exemples" | "aCompleter" | "complete" | "vierge" | "exempleRempli" | "obstacle" | "angleterre" | "etatsUnis";
+export type CleDocument =
+  | "deroule-du-projet"
+  | "programmes"
+  | "lettre-aux-familles"
+  | "recherche-bouquin"
+  | "recherche-passeurs"
+  | "recherche-livre-jeu"
+  | "lecon-1-livre-jeu"
+  | "lecon-2-choix"
+  | "mon-chapitre"
+  | "lecon-3-scene"
+  | "affiches"
+  | "sur-le-site"
+  | "bon-de-precommande";
+export type CleTemps = "mener-le-projet" | "decouvrir-le-genre" | "preparer-l-histoire" | "ecrire-et-relire" | "fabriquer-et-faire-vivre";
 
-export type DocumentAImprimer = {
-  /** Le nom du dossier source, de la vignette et de l'ancre sur la page */
-  cle: string;
-  titre: string;
-  /** À quoi il sert et quand, en une phrase */
-  phrase: string;
-  /** Format, pages, recto verso */
-  format: string;
-  /** Dans l'ordre des boutons, la feuille de l'élève d'abord ; la version complète (`<cle>.pdf`) est celle de la vignette */
-  versions: readonly VersionDuDocument[];
+type Structure = {
+  /** L'ancre sur la page ; aussi le nom du dossier source et de la vignette, sauf `tirage` */
+  cle: CleDocument;
+  /** Dans l'ordre des boutons, la feuille de l'élève d'abord : le bouton, et le fichier français sans `.pdf` */
+  versions: readonly (readonly [Bouton, string])[];
   /** Ne sert qu'avec Il était une classe (F14-AC57) */
   avecLOutil?: true;
   /**
@@ -43,122 +54,79 @@ export type DocumentAImprimer = {
    * sans `.pdf` qui donne la vignette et que la vignette ouvre, et sa feuille posée en largeur.
    */
   tirage?: { fichier: string; paysage?: true };
-  /** Le livre de la bibliothèque du site sur lequel porte le document */
-  livre?: { titre: string; adresse: string };
+  /** Le livre de la bibliothèque du site sur lequel porte le document : il attend sa traduction (F16, lot 11) */
+  livre?: string;
+  /** Un document refait par pays (F16-AC33) : ses feuilles dans chaque autre langue, le premier portant la vignette */
+  parPays?: Record<Exclude<Langue, "fr">, readonly (readonly [Bouton, string, "a4" | "letter"])[]>;
 };
-
-export type TempsDuProjet = {
-  cle: string;
-  /** « Temps 1 »… ; absent pour le bloc « Pour mener le projet » */
-  numero?: number;
-  titre: string;
-  phrase: string;
-  /** Un renvoi après la phrase, vers une autre page (la partie du guide sur la fabrication, au temps 4) */
-  renvoi?: { avant: string; lien: string; adresse: string; apres: string };
-  documents: readonly DocumentAImprimer[];
-};
-
-const pdf = (fichier: string) => `${ADRESSE_DES_RESSOURCES}/${fichier}.pdf`;
-
-/** La vignette d'un document : la première feuille de sa version complète, qu'un clic ouvre (F14-AC56) */
-export const vignetteDe = (d: DocumentAImprimer) => `${ADRESSE_DES_RESSOURCES}/${d.tirage?.fichier ?? d.cle}.jpg`;
-export const versionCompleteDe = (d: DocumentAImprimer) => pdf(d.tirage?.fichier ?? d.cle);
-
-/**
- * Ce que montre la vignette, quand ce n'est pas la version du premier bouton (« Corrigé », « Version complète »,
- * « Exemple rempli ») : la feuille de l'élève passe d'abord, la vignette montre la version complète.
- */
-export const apercuDe = (d: DocumentAImprimer) => (d.versions[0]?.fichier === versionCompleteDe(d) ? undefined : d.versions.find((v) => v.fichier === versionCompleteDe(d))?.libelle);
 
 /** Le bloc d'ouverture, puis les quatre temps du déroulé, les documents dans l'ordre du déroulé */
-export const TEMPS_DU_PROJET: readonly TempsDuProjet[] = [
+const STRUCTURE: readonly { cle: CleTemps; numero?: number; versLeGuide?: true; documents: readonly Structure[] }[] = [
   {
     cle: "mener-le-projet",
-    titre: "Pour mener le projet",
-    phrase: "Deux documents pour l’enseignant, du premier jour au livre imprimé.",
     documents: [
-      {
-        cle: "deroule-du-projet",
-        titre: "Le déroulé du projet",
-        phrase: "Les quatre temps et les quatorze étapes du projet, avec ce qui sert à chacune.",
-        format: "A4 recto verso",
-        versions: [{ libelle: "Ouvrir le PDF", fichier: pdf("deroule-du-projet") }],
-      },
+      { cle: "deroule-du-projet", versions: [["ouvrir", "deroule-du-projet"]] },
       {
         cle: "programmes",
-        titre: "Le livre-jeu et les programmes",
-        phrase: "Ce que le projet fait travailler, en regard des programmes de français des cycles 2 et 3, cités mot pour mot.",
-        format: "A4 recto verso : cycle 3 au recto, cycle 2 au verso",
-        versions: [{ libelle: "Ouvrir le PDF", fichier: pdf("programmes") }],
+        versions: [["ouvrir", "programmes"]],
+        parPays: {
+          en: [
+            ["angleterre", "programmes-angleterre", "a4"],
+            ["etatsUnis", "programmes-etats-unis", "letter"],
+          ],
+          de: [["ouvrir", "programmes-allemagne", "a4"]],
+          es: [["ouvrir", "programmes-espagne", "a4"]],
+          it: [["ouvrir", "programmes-italie", "a4"]],
+        },
       },
     ],
   },
   {
     cle: "decouvrir-le-genre",
     numero: 1,
-    titre: "Découvrir le genre",
-    phrase: "La lettre aux familles part dès le début. Puis on lit des livres-jeux, on cherche comment ils marchent avec la feuille de recherche du livre lu, et une leçon range ce qu’on a trouvé.",
     documents: [
       {
         cle: "lettre-aux-familles",
-        titre: "Lettre aux familles",
-        phrase: "Au début du projet, la lettre qui le présente aux familles, avec le coupon d’autorisation en bas.",
-        format: "A4, une page ; coupon seul, trois par feuille",
         versions: [
-          { libelle: "Lettre et autorisation", fichier: pdf("lettre-aux-familles") },
-          { libelle: "Coupon seul", fichier: pdf("lettre-aux-familles-coupon") },
+          ["lettre", "lettre-aux-familles"],
+          ["coupon", "lettre-aux-familles-coupon"],
         ],
       },
       {
         cle: "recherche-bouquin",
-        titre: "Recherche sur « Bouquin mène l’enquête »",
-        phrase: "Si la classe lit ce livre d’exemple, en ligne sur le site, l’élève le joue, puis cherche comment il est construit : choix, indices, hasard, fins.",
-        livre: { titre: "Lire le livre en ligne", adresse: "/bibliotheque/bouquin-mene-l-enquete" },
-        format: "4 pages A4",
+        livre: "/bibliotheque/bouquin-mene-l-enquete",
         versions: [
-          { libelle: "Fiche de l’élève", fichier: pdf("recherche-bouquin-a-completer") },
-          { libelle: "Corrigé", fichier: pdf("recherche-bouquin") },
+          ["fiche", "recherche-bouquin-a-completer"],
+          ["corrige", "recherche-bouquin"],
         ],
       },
       {
         cle: "recherche-passeurs",
-        titre: "Recherche sur « Les passeurs de brume »",
-        phrase: "La même recherche pour cet autre livre d’exemple, plus long, raconté au passé.",
-        livre: { titre: "Lire le livre en ligne", adresse: "/bibliotheque/les-passeurs-de-brume" },
-        format: "4 pages A4",
+        livre: "/bibliotheque/les-passeurs-de-brume",
         versions: [
-          { libelle: "Fiche de l’élève", fichier: pdf("recherche-passeurs-a-completer") },
-          { libelle: "Corrigé", fichier: pdf("recherche-passeurs") },
+          ["fiche", "recherche-passeurs-a-completer"],
+          ["corrige", "recherche-passeurs"],
         ],
       },
       {
         cle: "recherche-livre-jeu",
-        titre: "Recherche pour tout livre-jeu",
-        phrase: "La même recherche pour tout autre livre dont vous êtes le héros, de la classe, de l’école ou de la bibliothèque du site.",
-        format: "4 pages A4",
         versions: [
-          { libelle: "Fiche de l’élève", fichier: pdf("recherche-livre-jeu-a-completer") },
-          { libelle: "Exemples de réponses", fichier: pdf("recherche-livre-jeu") },
+          ["fiche", "recherche-livre-jeu-a-completer"],
+          ["exemples", "recherche-livre-jeu"],
         ],
       },
       {
         cle: "lecon-1-livre-jeu",
-        titre: "Leçon 1 · Le livre dont tu es le héros",
-        phrase: "Les scènes numérotées, les chemins et les fins, les règles du jeu, qui raconte et à quel temps.",
-        format: "3 pages A4",
         versions: [
-          { libelle: "Version à compléter", fichier: pdf("lecon-1-livre-jeu-a-completer") },
-          { libelle: "Version complète", fichier: pdf("lecon-1-livre-jeu") },
+          ["aCompleter", "lecon-1-livre-jeu-a-completer"],
+          ["complete", "lecon-1-livre-jeu"],
         ],
       },
       {
         cle: "lecon-2-choix",
-        titre: "Leçon 2 · Les choix",
-        phrase: "Inventer des choix qui font réfléchir le lecteur, sans dévoiler la suite.",
-        format: "3 pages A4",
         versions: [
-          { libelle: "Version à compléter", fichier: pdf("lecon-2-choix-a-completer") },
-          { libelle: "Version complète", fichier: pdf("lecon-2-choix") },
+          ["aCompleter", "lecon-2-choix-a-completer"],
+          ["complete", "lecon-2-choix"],
         ],
       },
     ],
@@ -166,18 +134,13 @@ export const TEMPS_DU_PROJET: readonly TempsDuProjet[] = [
   {
     cle: "preparer-l-histoire",
     numero: 2,
-    titre: "Préparer l’histoire",
-    phrase: "La classe invente ensemble l’univers et le héros ; chaque élève prépare ensuite son chapitre.",
     documents: [
       {
         cle: "mon-chapitre",
-        titre: "Mon chapitre",
-        phrase: "L’élève prépare ce qui arrive au héros dans son chapitre, ses obstacles et ce qu’il peut gagner ou perdre.",
-        format: "Feuilles A4 recto verso",
         versions: [
-          { libelle: "Feuille vierge", fichier: pdf("mon-chapitre-a-completer") },
-          { libelle: "Exemple rempli", fichier: pdf("mon-chapitre") },
-          { libelle: "Feuille « Un obstacle »", fichier: pdf("mon-chapitre-obstacles") },
+          ["vierge", "mon-chapitre-a-completer"],
+          ["exempleRempli", "mon-chapitre"],
+          ["obstacle", "mon-chapitre-obstacles"],
         ],
       },
     ],
@@ -185,84 +148,154 @@ export const TEMPS_DU_PROJET: readonly TempsDuProjet[] = [
   {
     cle: "ecrire-et-relire",
     numero: 3,
-    titre: "Écrire et relire",
-    phrase: "Chacun écrit ses scènes, les relit et les reprend, puis teste les chemins, à son rythme.",
     documents: [
       {
         cle: "lecon-3-scene",
-        titre: "Leçon 3 · Écrire une scène",
-        phrase: "Les quatre moments d’une scène à choix, développer, rester fidèle au livre, glisser un indice, se relire.",
-        format: "3 pages A4",
         versions: [
-          { libelle: "Version à compléter", fichier: pdf("lecon-3-scene-a-completer") },
-          { libelle: "Version complète", fichier: pdf("lecon-3-scene") },
+          ["aCompleter", "lecon-3-scene-a-completer"],
+          ["complete", "lecon-3-scene"],
         ],
       },
-      {
-        cle: "affiches",
-        titre: "Quatre affiches pour la classe",
-        phrase: "Une scène de livre-jeu, les chemins, inventer des choix, écrire sa scène : les leçons en grand, lisibles de loin.",
-        format: "4 affiches A4, à agrandir en A3",
-        versions: [{ libelle: "Ouvrir le PDF", fichier: pdf("affiches") }],
-      },
-      {
-        cle: "sur-le-site",
-        titre: "J’écris sur le site",
-        phrase: "Pour l’élève : entrer dans la classe, trouver sa scène, l’écrire, la remettre, la reprendre et tester son chapitre.",
-        format: "A4 recto verso, avec les écrans du site",
-        versions: [{ libelle: "Ouvrir le PDF", fichier: pdf("sur-le-site") }],
-        avecLOutil: true,
-      },
+      { cle: "affiches", versions: [["ouvrir", "affiches"]] },
+      { cle: "sur-le-site", versions: [["ouvrir", "sur-le-site"]], avecLOutil: true },
     ],
   },
   {
     cle: "fabriquer-et-faire-vivre",
     numero: 4,
-    titre: "Fabriquer le livre et le faire vivre",
-    phrase: "On met le livre en page, on l’imprime, on le lit en ligne et on le fait lire, à sa classe ou à une autre.",
-    renvoi: { avant: "Le guide explique comment ", lien: "illustrer, imprimer et partager le livre", adresse: "/guide/ecrire-un-livre-dont-vous-etes-le-heros#illustrer", apres: "." },
-    documents: [
-      {
-        cle: "bon-de-precommande",
-        titre: "Bon de précommande",
-        phrase: "Quand le livre est prêt et son prix connu : les familles le commandent si elles le souhaitent, l’achat restant facultatif.",
-        format: "A5, deux par feuille A4 posée en largeur",
-        tirage: { fichier: "lettre-aux-familles-bon", paysage: true },
-        versions: [{ libelle: "Ouvrir le PDF", fichier: pdf("lettre-aux-familles-bon") }],
-      },
-    ],
+    versLeGuide: true,
+    documents: [{ cle: "bon-de-precommande", versions: [["ouvrir", "lettre-aux-familles-bon"]], tirage: { fichier: "lettre-aux-familles-bon", paysage: true } }],
   },
 ];
 
-/** Tous les documents, dans l'ordre de la page */
-export const DOCUMENTS_A_IMPRIMER: readonly DocumentAImprimer[] = TEMPS_DU_PROJET.flatMap((t) => t.documents);
+/** Une feuille à télécharger : son bouton, son PDF, et son tirage en Letter là où le pays l'emploie */
+export type VersionDuDocument = { libelle: string; fichier: string; papier: "a4" | "letter"; letter?: string };
+
+export type DocumentAImprimer = {
+  cle: CleDocument;
+  titre: string;
+  /** À quoi il sert et quand, en une phrase */
+  phrase: string;
+  /** Format, pages, recto verso */
+  format: string;
+  versions: readonly VersionDuDocument[];
+  vignette: string;
+  /** La version complète, que la vignette montre et ouvre */
+  complete: string;
+  /** Ce que montre la vignette, quand ce n'est pas la version du premier bouton (« Corrigé », « Version complète »…) */
+  apercu?: string;
+  avecLOutil?: true;
+  paysage?: true;
+  livre?: string;
+};
+
+export type TempsDuProjet = {
+  cle: CleTemps;
+  /** « Temps 1 »… ; absent pour le bloc « Pour mener le projet » */
+  numero?: number;
+  titre: string;
+  phrase: string;
+  /** Un renvoi après la phrase, vers la partie du guide sur la fabrication (temps 4) */
+  versLeGuide?: true;
+  documents: readonly DocumentAImprimer[];
+};
+
+/** Les textes de la page, tels que `langues/pages/<langue>/ressources.ts` les donne */
+export type TextesDesRessources = {
+  titre: string;
+  grandTitre: string;
+  description: string;
+  usage: { licence: string };
+  versions: Record<Bouton, string>;
+  temps: Record<CleTemps, { titre: string; phrase: string }>;
+  documents: Record<CleDocument, { titre: string; phrase: string; format: string }>;
+  sansLivres: { tempsDecouvrir: string; rechercheGenerale: string };
+};
+
+/** Les langues dont les documents se tirent aussi en Letter (F16.4) : les pays qui l'emploient lisent l'anglais ou l'espagnol */
+export const AUSSI_EN_LETTER: readonly Langue[] = ["en", "es"];
+
+/** Les livres d'exemple du site existent-ils dans la langue ? Leurs deux feuilles de recherche paraissent alors (F16, lot 11) */
+export const livresTraduitsEn = (langue: Langue): boolean => (livresTraduits as readonly string[]).includes(langue);
+
+/** L'adresse d'un fichier, d'après son nom français sans extension : dans une autre langue, son dossier et son nom à elle */
+const adresse = (langue: Langue, fichier: string, extension: string): string =>
+  langue === "fr" ? `${ADRESSE_DES_RESSOURCES}/${fichier}${extension}` : `${ADRESSE_DES_RESSOURCES}/${langue}/${(noms as Record<string, Partial<Record<Langue, string>>>)[fichier]?.[langue] ?? fichier}${extension}`;
+
+/** Le coupon seul de la lettre aux familles, que « Imprimer et partager » ouvre (F14-AC61), dans la langue et sur le papier de l'adulte (F16-AC17) */
+export const couponDeLaLettre = (langue: Langue, papier: Papier): string => adresse(langue, "lettre-aux-familles-coupon", papier === "letter" && AUSSI_EN_LETTER.includes(langue) ? "-letter.pdf" : ".pdf");
+
+/** Les temps du projet et leurs documents, dans une langue */
+export function tempsDuProjet(langue: Langue, t: TextesDesRessources): readonly TempsDuProjet[] {
+  const avecLivres = livresTraduitsEn(langue);
+  return STRUCTURE.map((temps) => ({
+    cle: temps.cle,
+    ...(temps.numero ? { numero: temps.numero } : {}),
+    titre: t.temps[temps.cle].titre,
+    phrase: temps.cle === "decouvrir-le-genre" && !avecLivres ? t.sansLivres.tempsDecouvrir : t.temps[temps.cle].phrase,
+    ...(temps.versLeGuide ? { versLeGuide: true as const } : {}),
+    documents: temps.documents
+      .filter((d) => !d.livre || avecLivres)
+      .map((d) => {
+        const pays = langue !== "fr" ? d.parPays?.[langue] : undefined;
+        const feuilles: readonly (readonly [Bouton, string, "a4" | "letter"])[] = pays ?? d.versions.map(([b, f]) => [b, f, "a4"] as const);
+        const versions = feuilles.map(([bouton, fichier, papier]) => ({
+          libelle: t.versions[bouton],
+          fichier: adresse(langue, fichier, ".pdf"),
+          papier,
+          ...(!pays && AUSSI_EN_LETTER.includes(langue) ? { letter: adresse(langue, fichier, "-letter.pdf") } : {}),
+        }));
+        const principal = d.tirage?.fichier ?? (pays ? pays[0][1] : d.cle);
+        const complete = adresse(langue, principal, ".pdf");
+        const apercu = versions[0].fichier === complete ? undefined : versions.find((v) => v.fichier === complete)?.libelle;
+        return {
+          cle: d.cle,
+          ...t.documents[d.cle],
+          ...(d.cle === "recherche-livre-jeu" && !avecLivres ? { phrase: t.sansLivres.rechercheGenerale } : {}),
+          versions,
+          vignette: adresse(langue, principal, ".jpg"),
+          complete,
+          ...(apercu ? { apercu } : {}),
+          ...(d.avecLOutil ? { avecLOutil: true as const } : {}),
+          ...(d.tirage?.paysage ? { paysage: true as const } : {}),
+          ...(d.livre ? { livre: d.livre } : {}),
+        };
+      }),
+  }));
+}
+
+/** Tous les documents d'une langue, dans l'ordre de la page */
+export const documentsAImprimer = (langue: Langue, t: TextesDesRessources): readonly DocumentAImprimer[] => tempsDuProjet(langue, t).flatMap((x) => x.documents);
+
+/** Les numéros des temps, pour le sommaire qui suit la lecture */
+export const NUMEROS_DES_TEMPS: Readonly<Partial<Record<string, number>>> = Object.fromEntries(STRUCTURE.filter((t) => t.numero).map((t) => [t.cle, t.numero!]));
 
 /**
  * Les données de la page pour les moteurs et les IA (F14-AC59) : une collection de documents gratuits, chacun avec
- * son PDF principal, sa licence et ses niveaux.
+ * son PDF principal et sa licence. `site` : la racine des fichiers ; `page` : l'adresse de la page dans sa langue.
  */
-export function donneesDesRessources(site: string) {
+export function donneesDesRessources(site: string, page: string, langue: Langue, balise: string, t: TextesDesRessources) {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: TITRE_DES_RESSOURCES,
-    headline: GRAND_TITRE_DES_RESSOURCES,
-    description: DESCRIPTION_DES_RESSOURCES,
-    url: `${site}${ADRESSE_DES_RESSOURCES}`,
-    inLanguage: "fr",
-    dateModified: DATE_DES_RESSOURCES,
+    name: t.titre,
+    headline: t.grandTitre,
+    description: t.description,
+    url: page,
+    inLanguage: balise,
+    dateModified: dateDesRessources(langue),
     isAccessibleForFree: true,
-    license: LICENCE_DES_RESSOURCES.adresse,
-    hasPart: DOCUMENTS_A_IMPRIMER.map((d) => ({
+    license: t.usage.licence,
+    hasPart: documentsAImprimer(langue, t).map((d) => ({
       "@type": "LearningResource",
       name: d.titre,
       description: d.phrase,
-      url: `${site}${versionCompleteDe(d)}`,
+      url: `${site}${d.complete}`,
       encodingFormat: "application/pdf",
-      image: `${site}${vignetteDe(d)}`,
-      inLanguage: "fr",
+      image: `${site}${d.vignette}`,
+      inLanguage: balise,
       isAccessibleForFree: true,
-      license: LICENCE_DES_RESSOURCES.adresse,
+      license: t.usage.licence,
     })),
   };
 }

@@ -1,0 +1,230 @@
+fr: Mon chapitre — préparer ses obstacles et ses choix
+en: My chapter — planning its obstacles and choices
+
+fr: Préparer l’écriture · fiche de l’élève<span class="seul-complet"> · exemple rempli</span>
+en: Planning to write · pupil’s sheet<span class="seul-complet"> · filled-in example</span>
+
+fr: Mon chapitre
+en: My chapter
+
+fr: Avant d’écrire, je prépare mon chapitre : ce qui arrive au héros, les obstacles qu’il rencontre, ce qu’il peut gagner ou perdre.
+en: Before I write, I plan my chapter: what happens to the hero, the obstacles in the way, what there is to gain or lose.
+
+fr: Titre du chapitre
+en: Chapter title
+
+fr: La route du château
+en: The road to the castle
+
+fr: Prénom(s)
+en: First name(s)
+
+fr: Inès et Noé
+en: Ella and Noah
+
+fr: <span class="n">1</span>Mon chapitre en bref
+en: <span class="n">1</span>My chapter in a nutshell
+
+fr: Où se passe-t-il ?
+en: Where does it take place?
+
+fr: Entre la forêt et le château.
+en: Between the forest and the castle.
+
+fr: Qui le héros rencontre-t-il ?
+en: Who does the hero meet?
+
+fr: Un pêcheur, puis le garde du château.
+en: A fisherman, then the castle guard.
+
+fr: Que doit-il réussir dans ce chapitre ?
+en: What must the hero do in this chapter?
+
+fr: Entrer discrètement dans le château avant la nuit et rejoindre l’escalier de la grande tour.
+en: Slip into the castle before dark and reach the stairs of the great tower.
+
+fr: <span class="n">2</span>Le chemin du héros
+en: <span class="n">2</span>The hero’s journey
+
+fr: Le début et la fin sont décidés avec la classe. Entre les deux : <strong>qu’est-ce qui pourrait empêcher le héros de réussir ?</strong> J’imagine plusieurs obstacles. Ensuite, nous choisirons ceux que je garde.
+en: The start and the end are decided with the class. In between: <strong>what could stop the hero from succeeding?</strong> I imagine several obstacles. Then we choose which ones I keep.
+
+fr: Au début <span class="aide-champ">D’où arrive le héros ? Qu’a-t-il avec lui ?</span>
+en: At the start <span class="aide-champ">Where does the hero come from? What are they carrying?</span>
+
+fr: Le héros sort de la forêt avec sa carte dans son sac. Le soleil se couche bientôt.
+en: The hero comes out of the forest with a map in their bag. The sun will soon set.
+
+fr: Obstacle
+en: Obstacle
+
+fr: La rivière à traverser : le pont est cassé.
+en: The river to cross: the bridge is broken.
+
+fr: Le garde qui surveille la porte du château.
+en: The guard watching the castle gate.
+
+fr: Dans la cour, un chien dort devant l’escalier.
+en: In the courtyard, a dog asleep in front of the stairs.
+
+fr: À la fin <span class="aide-champ">Où est le héros ? Vers où repart-il ?</span>
+en: At the end <span class="aide-champ">Where is the hero? Where are they heading?</span>
+
+fr: Le héros est entré dans le château. Il monte vers la grande tour.
+en: The hero is inside the castle, climbing the great tower.
+
+fr: <span class="n">3</span>Ce que le héros peut gagner ou perdre
+en: <span class="n">3</span>What the hero can gain or lose
+
+fr: Il peut gagner <span class="aide-champ">un objet, un ami, des points…</span>
+en: The hero can gain <span class="aide-champ">an object, a friend, points…</span>
+
+fr: Une lanterne, l’aide du pêcheur.
+en: A lantern, the fisherman’s help.
+
+fr: Il peut perdre <span class="aide-champ">un objet, du temps, des points…</span>
+en: The hero can lose <span class="aide-champ">an object, time, points…</span>
+
+fr: Son sac et sa carte, du temps.
+en: The bag and the map, time.
+
+fr: Ensuite, je prépare une feuille pour chaque obstacle gardé.
+en: Then I fill in one sheet for each obstacle I keep.
+
+fr: Il était une classe
+en: Once Upon a Classroom
+
+fr: Mon chapitre · page 1 sur 2 · iletaituneclasse.com
+en: My chapter · page 1 of 2 · onceuponaclassroom.com
+
+fr: Mon chapitre · une feuille par obstacle<span class="seul-complet"> · exemple rempli</span>
+en: My chapter · one sheet per obstacle<span class="seul-complet"> · filled-in example</span>
+
+fr: Un obstacle
+en: An obstacle
+
+fr: Obstacle n°
+en: Obstacle no.
+
+fr: Chapitre
+en: Chapter
+
+fr: Noé
+en: Noah
+
+fr: Qu’est-ce qui empêche le héros d’avancer ? <span class="aide-champ">Où est-il ? Qui ou quoi lui barre la route ?</span>
+en: What is stopping the hero from moving on? <span class="aide-champ">Where is the hero? Who or what is in the way?</span>
+
+fr: À la porte du château, le garde refuse les voyageurs, mais laisse entrer les livraisons de foin.
+en: At the castle gate, the guard turns travellers away but lets in the hay deliveries.
+
+fr: <strong>Trois façons de réagir.</strong> Le lecteur en choisira une.
+en: <strong>Three ways to react,</strong> for the reader to choose from. I use the rules we decided on in class.
+
+fr: Je les dis à voix haute : « Si le héros…, alors… ». J’utilise les règles décidées avec la classe.
+en: I say them out loud: ‘If the hero…, then…’. &nbsp;Ideas: Where should I go? · How could I do it? · Which clue could help? · What am I ready to give up? · How should I react?
+
+fr: Des idées : Où aller ? · Comment agir ? · Quel indice utiliser ? · Que sacrifier ? · Comment réagir ?
+en: ∅
+
+fr: Choix
+en: Choice
+
+fr: Si le héros
+en: If the hero
+
+fr: se cache dans le foin d’une charrette,
+en: hides in a cart full of hay,
+
+fr: alors
+en: then
+
+fr: la charrette entre dans la cour. Il passe sans être vu.
+en: the cart goes into the courtyard and nobody sees the hero.
+
+fr: Ce qui change
+en: What changes
+
+fr: Rien.
+en: Nothing.
+
+fr: Ce qui aide à choisir
+en: What helps
+
+fr: Le garde laisse entrer le foin.
+en: The guard lets hay in.
+
+fr: Ce choix est…
+en: This choice is…
+
+fr: bon
+en: good
+
+fr: mauvais
+en: bad
+
+fr: risqué
+en: risky
+
+fr: coûteux
+en: costly
+
+fr: Suite
+en: Next
+
+fr: continue au n°
+en: carry on to no.
+
+fr: recommence ici
+en: try again here
+
+fr: autre :
+en: other:
+
+fr: attend la relève des gardes,
+en: waits for the guards to change over,
+
+fr: il se glisse dans la cour pendant leur discussion.
+en: the hero slips into the courtyard while they are talking.
+
+fr: Il perd vingt minutes.
+en: It takes twenty minutes.
+
+fr: Le garde : « Relève dans vingt minutes ! »
+en: The guard: ‘We swap in twenty minutes!’
+
+fr: profite d’un moment pour courir,
+en: waits for the right moment and runs,
+
+fr: Dé : 4 à 6, il entre ; 1 à 3, le garde le repousse dehors.
+en: Dice: 4 to 6, the hero gets in; 1 to 3, the guard pushes them back out.
+
+fr: Repoussé, il perd vingt minutes.
+en: If pushed back, twenty minutes lost.
+
+fr: Le garde s’écarte, puis revient vite.
+en: The guard walks off, but soon comes back.
+
+fr: Je vérifie mes choix
+en: I check my choices
+
+fr: Le lecteur comprend ce qu’il peut tenter.
+en: The reader understands what they can try.
+
+fr: Une information ou le bon sens l’aide à choisir.
+en: A clue or common sense helps them choose.
+
+fr: Les conséquences sont variées.
+en: The consequences are varied.
+
+fr: Au moins un choix permet de franchir l’obstacle.
+en: At least one choice gets the hero past the obstacle.
+
+fr: Les dangers importants sont annoncés avant le choix.
+en: Serious dangers are hinted at before the choice.
+
+fr: Mon chapitre · page 2 sur 2, à photocopier pour chaque obstacle · iletaituneclasse.com
+en: My chapter · page 2 of 2, to photocopy for each obstacle · onceuponaclassroom.com
+
+fr: Mon chapitre · un obstacle · iletaituneclasse.com
+en: My chapter · an obstacle · onceuponaclassroom.com

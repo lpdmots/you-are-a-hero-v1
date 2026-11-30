@@ -34,7 +34,7 @@ const CONDICIONES: Document = {
       titre: "Tus contenidos",
       paragraphes: [
         "Los textos, las imágenes y los libros siguen siendo de sus autores. Solo das al editor el derecho de guardarlos, mostrarlos y componerlos para ti, mientras exista tu cuenta.",
-        "Eres responsable de lo que añades y de lo que añaden tus alumnos. Antes de proponer un libro a la biblioteca del sitio, pide a los representantes legales de los alumnos que firmen la autorización de difusión.",
+        "Eres responsable de lo que añades y de lo que añaden tus alumnos. Antes de proponer un libro a la biblioteca del sitio, pide a los representantes legales de los alumnos que firmen la autorización de difusión: hay un modelo en la ayuda.",
       ],
     },
     {

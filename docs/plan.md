@@ -6238,7 +6238,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lots 1 à 4 autorisés le même jour et lots 5 à 8 le 29 novembre, chacun pour lui seul, et construits en
+  lots 1 à 4 autorisés le même jour et lots 5 à 9 le 29 novembre, chacun pour lui seul, et construits en
   local (plus bas) ; les autres attendent son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
@@ -6874,6 +6874,76 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
    Letter, « Le livre-jeu et les programmes » par pays et pour les États-Unis
    (F16-AC33). Sans migration. *Dépend de 2, 3 et 4. Preuve :* le test des
    fichiers de `ressources.ts` passe dans les cinq langues.
+   **Construit en local les 29 et 30 novembre 2026** (autorisé le 29 pour ce lot seul, « lance le
+   lot 9 dans un autre chat »), un commit, sans migration, rien poussé, aucun service payant, aucun
+   appel d'IA payant :
+   - *Documents :* une seule source de mise en page, la page française, inchangée à l'impression ;
+     un catalogue de textes par document et par langue (`ressources/langues/<langue>/`), que le
+     compositeur applique (`textes.mjs`, `composer.mjs --langue`) et refuse incomplet. Les fichiers
+     vont dans `app/public/ressources/<langue>/`, nommés dans la langue
+     (`src/domaine/ressources-noms.json`) : 107 PDF et leurs vignettes. Aucun PDF français n'est
+     recomposé.
+   - *Adaptés, non calqués :* formule du renvoi de chaque langue, élisions italiennes, dialogue
+     comme l'école du pays l'enseigne, prénoms, lettre (registre, « parent or carer »,
+     « Erziehungsberechtigte »…), paiement laissé en blanc à la place du chèque à la coopérative,
+     durées du guide de la langue ; sans monnaie imprimée en anglais et en espagnol.
+   - *« Le livre-jeu et les programmes » par pays,* cinq feuilles propres (`ressources/programmes-*`),
+     textes officiels lus à la source le 29 novembre 2026 : Angleterre (National Curriculum, English,
+     key stages 1 et 2, 50 citations), États-Unis (Common Core ELA, grades 1 à 5, 41 et la notice de
+     droits, demandée par la licence), Allemagne (Bildungsstandards de la KMK dans leur version de
+     2022 et cinq plans pour six Länder, 49), Espagne (Real Decreto 157/2022, et 217/2022 pour 1.º et
+     2.º de ESO, 41), Italie (Indicazioni 2012 de la 2ª à la 5ª, Indicazioni 2025 pour les classes
+     prime, 40). **Chaque citation est retrouvée mot pour mot,** une première fois par le rédacteur,
+     une seconde dans une copie reprise à part sur le site officiel ; registre dans
+     `citations.json`. Cinq citations de Basse-Saxe ne se comparent qu'aux lettres sans accents, le
+     PDF officiel codant mal ses umlauts.
+   - *« J'écris sur le site » :* ses captures refaites dans chaque langue, sur la même histoire
+     d'essai (`langues-fiche-eleve`).
+   - *Page « Ressources » :* dans les cinq langues, textes dans `langues/pages/<langue>/ressources.ts`
+     et structure dans `domaine/ressources.ts` ; encart des programmes du pays ; boutons A4 et Letter
+     accolés, deux liens ; `hreflang`, plan, `llms.txt` (ses PDF), données structurées avec
+     `inLanguage`. Ce que le lot 8 masquait reparaît (menus, pied, accueil, « Aide », renvois du guide, phrase
+     des conditions). Le coupon de « Imprimer et partager » s'ouvre dans la langue et sur le papier de
+     l'adulte.
+   - *Poids :* 19 Mo ajoutés pour les quatre langues (le français en pèse 19 à lui seul), grâce aux images et
+     au logo réduits à leur taille imprimée (les affiches passent de 1,9 Mo à 0,2) ; 3 Mo de captures et
+     de polices en plus dans les sources.
+   - *Français :* la page comparée à celle en ligne — texte, liens, métadonnées, données structurées —
+     inchangée ; PDF et vignettes non touchés.
+   - *Preuve :* `ressources.test.ts` dans les cinq langues (fichiers annoncés et aucun oublié, rédaction
+     complète, aucun mot français repère, fiches des livres masquées) ; vérification (775 tests) et
+     tests contre la base (547) verts ; chaque feuille composée sans débordement, relue en image ;
+     relecture indépendante par langue sur une soixantaine d'images (8 à 8,5 sur 10 avant corrections,
+     9 à 9,3 après), corrigée ; page relue en 1366 et 390 points. Aucun parcours Playwright lancé.
+   - **À accorder au lot 11 :** ajouter la langue à `src/domaine/livres-traduits.json` — elle fait paraître
+     les deux fiches de recherche, la bibliothèque et les livres dans le déroulé et au pied de la
+     recherche générale (lignes `<langue>-livres`), et leurs phrases sur la page — après avoir accordé, dans
+     `langues/<langue>/recherche-bouquin.txt` et `recherche-passeurs.txt`, titres, passages, citations et
+     numéros au livre traduit (textes rédigés, titres provisoires : « Bouquin Investigates », « The Mist
+     Ferry »…, qui se lisent aussi dans les captures de « J'écris sur le site ») ; puis recomposer ces documents.
+     Au guide allemand, « Ein Erkundungsblatt » passe au pluriel.
+   - **Précisions prises en construisant, à lui faire confirmer :**
+     1. *Letter :* en plus de l'A4 pour l'anglais et l'espagnol, la même feuille réduite de 6 % et centrée ;
+        l'A4 seul pour l'allemand et l'italien.
+     2. *Anglais :* un seul texte, britannique, pour les deux papiers ; seule la feuille du Common Core est en
+        anglais américain, en Letter seul.
+     3. *Cursive :* celle de l'école du pays sur toutes les feuilles, lettre et déroulé compris : le « S » de
+        Playwrite FR Trad s'y lit « P » (« Svolgimento », « ESO »). Le logo garde la sienne. Cela étend F16.4.
+     4. *Paiement du livre :* un blanc à remplir à la place du chèque à la coopérative, sans monnaie imprimée en
+        anglais et en espagnol.
+     5. *Programmes :* une feuille par pays, deux boutons en anglais ; six Länder cités en plus de la KMK ; l'ESO
+        et la première année de collège italienne en fin de verso.
+     6. *Recherche générale :* ses exemples de réponses, tirés des livres d'exemple, sont gardés sans nommer
+        les livres.
+     7. *Adresses des fichiers :* `/ressources/<langue>/`, noms de fichiers dans la langue.
+   - *Vu, non repris :* le National Curriculum révisé, annoncé pour consultation le 30 novembre 2026,
+     s'enseignerait en 2028, et l'Italie passe une classe de plus aux Indicazioni 2025 à chaque rentrée
+     (feuilles à reprendre à l'été 2027) ; la licence du Common Core se lit dans une copie archivée, la page
+     d'origine répondant 404 ; LehrplanPLUS ne porte pas de date ; « El rodeo » évoque le spectacle
+     équestre en Amérique latine et « remisión », « turn-to », « Verweis » restent savants pour un enfant (mots du
+     guide et du glossaire) ; en français aussi, la croix d'un exemple barré est elle-même barrée, la carte « Les branches » de la
+     leçon 1 donne des mots voisins de la banque, et une page de leçon finit sur un tiers de blanc ; dans « Imprimer et
+     partager », le modèle d'information des familles garde son adresse française.
 10. **Vidéos.** Captures des écrans traduits, puis la visite, la vidéo des
     aides de l'IA et les douze tutos dans chaque langue (56 vidéos, voix
     ElevenLabs de son forfait, sa voix s'il veut pour l'anglais), avec les

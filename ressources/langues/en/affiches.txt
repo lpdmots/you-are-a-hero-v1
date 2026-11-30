@@ -1,0 +1,161 @@
+fr: Affiches pour la classe
+en: Posters for the classroom
+
+fr: Une scène de <span class="insecable">livre-jeu</span>
+en: A <span class="insecable">gamebook</span> scene
+
+fr: Une scène et ses parties
+en: A scene and its parts
+
+fr: <span class="r r-marge">B</span>Tu arrives au bord de la rivière. Le vieux pont de bois grince dans le vent, et <u class="indice">deux planches sont cassées</u>. Plus loin, une barque est attachée à un arbre.<span class="r r-droite" id="repere-indice">C</span>
+en: <span class="r r-marge">B</span>You come to the edge of the river. The old wooden bridge creaks in the wind, and <u class="indice">two planks are broken</u>. Further on, a boat is tied to a tree.<span class="r r-droite" id="repere-indice">C</span>
+
+fr: Si tu traverses le pont, va au <b>31</b>.<span class="r">E</span>
+en: If you cross the bridge, turn to <b>31</b>.<span class="r">E</span>
+
+fr: Si tu prends la barque, va au <b>8</b>.
+en: If you take the boat, turn to <b>8</b>.
+
+fr: le <strong>numéro</strong> de la scène
+en: the <strong>number</strong> of the scene
+
+fr: le <strong>récit</strong> : ce qui arrive au héros
+en: the <strong>story</strong>: what happens to the hero
+
+fr: un <strong>indice</strong>, souligné : il aide à choisir
+en: a <strong>clue</strong>, underlined: it helps you choose
+
+fr: les <strong>choix</strong> : le lecteur décide
+en: the <strong>choices</strong>: the reader decides
+
+fr: le <strong>renvoi</strong> : le numéro de la scène à lire ensuite
+en: the <strong>turn-to</strong>: the number of the next scene
+
+fr: Il était une classe
+en: Once Upon a Classroom
+
+fr: Affiche 1 sur 4 · iletaituneclasse.com
+en: Poster 1 of 4 · onceuponaclassroom.com
+
+fr: Les chemins
+en: The paths
+
+fr: Trois façons d’organiser les chemins.
+en: Three ways to organise the paths.
+
+fr: {1}une scène {2}un choix
+en: {1}a scene {2}a choice
+
+fr: Trois chemins partent d'une scène et arrivent tous à la même scène
+en: Three paths leave one scene and all arrive at the same scene
+
+fr: Les branches
+en: The branches
+
+fr: Les chemins se séparent, puis rejoignent <strong>une même scène</strong>.
+en: The paths split, then meet at <strong>the same scene</strong>.
+
+fr: Le lecteur part d'une scène vers deux lieux, revient chaque fois, puis continue
+en: The reader goes from one scene to two places, comes back each time, then carries on
+
+fr: Le carrefour
+en: The crossroads
+
+fr: On explore, puis <strong>on revient ici</strong> avant de continuer.
+en: You explore, then <strong>come back here</strong> before carrying on.
+
+fr: Le chemin principal va tout droit ; une scène de plus, facultative, rejoint le même chemin
+en: The main path goes straight on; one extra scene, optional, joins the same path
+
+fr: Le détour
+en: The detour
+
+fr: Une scène en plus, au choix : <strong>un secret, un objet</strong>.
+en: An extra scene, if you choose it: <strong>a secret, an object</strong>.
+
+fr: Affiche 2 sur 4 · iletaituneclasse.com
+en: Poster 2 of 4 · onceuponaclassroom.com
+
+fr: Inventer des choix
+en: Inventing choices
+
+fr: Cinq questions pour trouver des idées.
+en: Five questions to find ideas.
+
+fr: Où aller ?
+en: Where should I go?
+
+fr: Visiter la grotte, ou poursuivre son chemin ?
+en: Visit the cave, or carry on along the path?
+
+fr: Comment agir ?
+en: How could I do it?
+
+fr: Escalader le mur, ou convaincre le garde ?
+en: Climb the wall, or persuade the guard?
+
+fr: Quel indice utiliser ?
+en: Which clue could help?
+
+fr: « Méfie-toi du rouge. » Coffre rouge, ou coffre bleu ?
+en: ‘Beware of red.’ Red chest, or blue chest?
+
+fr: Que sacrifier ?
+en: What am I ready to give up?
+
+fr: Prendre la clé, ou gagner du temps ?
+en: Take the key, or save time?
+
+fr: Comment réagir ?
+en: How should I react?
+
+fr: Aider l’inconnu, ou poursuivre sa route ?
+en: Help the stranger, or carry on?
+
+fr: Je dis ce que le héros décide de faire, sans dévoiler ce qui lui arrivera.
+en: I say what the hero decides to do, without giving away what happens next.
+
+fr: Si tu traverses le vieux pont, va au 31.
+en: If you cross the old bridge, turn to 31.
+
+fr: Si tu tombes du pont, va au 31.
+en: If you fall off the bridge, turn to 31.
+
+fr: Affiche 3 sur 4 · iletaituneclasse.com
+en: Poster 3 of 4 · onceuponaclassroom.com
+
+fr: J’écris une scène <span class="insecable">à choix</span>
+en: I write a scene <span class="insecable">with choices</span>
+
+fr: <strong>Je raconte l’arrivée</strong> du héros : il fait ce que le lecteur a choisi.
+en: <strong>I show how the hero arrives</strong>, doing what the reader chose.
+
+fr: <strong>Je décris ce qu’il découvre</strong> : ce qu’il voit, entend, trouve.
+en: <strong>I describe what the hero discovers</strong>: sights, sounds, things to find.
+
+fr: <strong>Je raconte ce qui se passe</strong> : une difficulté, une rencontre, une surprise.
+en: <strong>I say what happens</strong>: a problem, an encounter, a surprise.
+
+fr: <strong>Je prépare le prochain choix</strong>, sans dévoiler la suite.
+en: <strong>I prepare the next choice</strong>, without giving away what happens next.
+
+fr: Je développe
+en: I add detail
+
+fr: {1}je vois
+en: {1}I see
+
+fr: {1}j’entends
+en: {1}I hear
+
+fr: {1}je sens
+en: {1}I smell
+
+fr: {1}je touche
+en: {1}I touch
+
+fr: Je montre l’émotion : <span class="livre">« Ton cœur bat très fort. »</span>
+en: I show the feeling: <span class="livre">‘Your heart is pounding.’</span>
+
+fr: Affiche 4 sur 4 · iletaituneclasse.com
+en: Poster 4 of 4 · onceuponaclassroom.com

@@ -37,7 +37,7 @@ const conditions: Juridique["conditions"] = {
       titre: "Your content",
       paragraphes: [
         "The texts, images and books remain the property of their authors. You only give the publisher the right to keep them, display them and lay them out for you, for as long as your account exists.",
-        "You are responsible for what you and your pupils put into it. Before offering a book to the site’s library, have the pupils’ parents or guardians sign a permission form.",
+        "You are responsible for what you and your pupils put into it. Before offering a book to the site’s library, have the pupils’ parents or guardians sign the permission form: a template is provided in Help.",
       ],
     },
     {

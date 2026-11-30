@@ -58,7 +58,7 @@ export const aide: PagesPubliques["aide"] = {
     },
     {
       question: "Welche Geräte brauche ich?",
-      reponse: "Einen Browser, auf den Computern oder Tablets der Klasse: Mehrere Kinder schreiben gleichzeitig, jedes an seinem Gerät, oder nacheinander an einem einzigen.",
+      reponse: "Einen Browser, auf den Computern oder Tablets der Klasse: Mehrere Kinder schreiben gleichzeitig, jedes an seinem Gerät, oder nacheinander an einem einzigen. Merkblätter, Arbeitsblätter und Plakate zum Drucken finden Sie auf der Seite „Material“.",
       ressources: true,
     },
     {

@@ -1,0 +1,293 @@
+fr: Leçon 3 — Écrire une scène
+en: Lesson 3 — Writing a scene
+
+fr: Leçon 3 · écrire un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+en: Lesson 3 · writing a gamebook<span class="seul-a-completer"> · fill in the gaps</span>
+
+fr: Écrire une scène
+en: Writing a scene
+
+fr: Avant d’écrire, je lis ma consigne et les cases « J’ai pensé à ». Je raconte ensuite ma scène pour que le lecteur la vive comme s’il y était.
+en: Before I write, I read my prompt and the ‘I remembered to’ boxes. Then I write my scene so that the reader feels they are there.
+
+fr: <span class="n">1</span>D’où part ma scène, où elle s’arrête
+en: <span class="n">1</span>Where my scene starts, where it stops
+
+fr: Mots à placer : <em>tous · choisir · les scènes d’avant · la suite</em>
+en: Word bank: <em>all · choose · the scenes before · what happens next</em>
+
+fr: La scène 12, ma scène 8, puis les choix
+en: Scene 12, my scene 8, then the choices
+
+fr: Scène 12
+en: Scene 12
+
+fr: Si tu prends la barque, va au 8.
+en: If you take the boat, turn to 8.
+
+fr: Scène 8 · ma scène
+en: Scene 8 · my scene
+
+fr: Le héros prend la barque… jusqu’au prochain choix.
+en: The hero takes the boat… up to the next choice.
+
+fr: Les choix
+en: The choices
+
+fr: Ajoutés par l’enseignant, avec ce que le lecteur gagne ou perd
+en: Added by the teacher, with what the reader gains or loses
+
+fr: Je relis <strong><span class="rep">les scènes d’avant</span></strong> pour raccorder ma scène à <strong><span class="rep">tous</span></strong> les chemins d’arrivée.
+en: I reread <strong><span class="rep">the scenes before</span></strong> mine, so that it fits <strong><span class="rep">all</span></strong> the paths into it.
+
+fr: Dans une scène à choix, je m’arrête au moment de <span class="colle"><strong><span class="rep">choisir</span></strong> :</span> je laisse le lecteur décider sans dévoiler <span class="colle"><strong><span class="rep">la suite</span></strong>.</span>
+en: In a scene with choices, I stop when it is time to <span class="colle"><strong><span class="rep">choose</span></strong>:</span> I let the reader decide, without giving away <span class="colle"><strong><span class="rep">what happens next</span></strong>.</span>
+
+fr: Certaines scènes commencent l’histoire, la terminent ou conduisent directement à la suite. Ma consigne me l’indique.
+en: Some scenes start the story, end it or lead straight on. My prompt tells me.
+
+fr: <span class="n">2</span>Un modèle pour écrire une scène à choix
+en: <span class="n">2</span>A model for writing a scene with choices
+
+fr: Je <strong>raconte l’arrivée</strong> du héros : il fait ce que le lecteur a choisi.
+en: I <strong>show how the hero arrives</strong>, doing what the reader chose.
+
+fr: Je <strong>décris ce qu’il découvre</strong> : ce qu’il voit, entend, trouve.
+en: I <strong>describe what the hero discovers</strong>: sights, sounds, things to find.
+
+fr: Je <strong>raconte ce qui se passe</strong> : une difficulté, une rencontre, une surprise.
+en: I <strong>say what happens</strong>: a problem, an encounter, a surprise.
+
+fr: Je <strong>prépare le prochain choix</strong> : il faut décider, et un indice peut aider.
+en: I <strong>prepare the next choice</strong>: there is a decision to make, and a clue can help.
+
+fr: La scène 8
+en: Scene 8
+
+fr: <span class="r r-marge">1</span>Tu détaches la vieille barque du saule et tu montes à bord. Elle tangue un peu, puis se stabilise.
+en: <span class="r r-marge">1</span>You untie the old boat from the willow and climb in. It rocks a little, then steadies.
+
+fr: <span class="r r-marge">2</span>Au fond, sous une couverture humide, tu découvres une lanterne en cuivre. Elle sent encore l’huile.
+en: <span class="r r-marge">2</span>At the bottom, under a damp blanket, you discover a copper lantern. It still smells of oil.
+
+fr: <span class="r r-marge">3</span>Tu rames de toutes tes forces. Le courant pousse la barque de côté, l’eau clapote contre le bois, et tes bras commencent à brûler. Enfin, la coque racle les galets de l’autre rive.
+en: <span class="r r-marge">3</span>You row with all your strength. The current pushes the boat sideways, the water laps against the wood, and your arms begin to burn. At last, the boat scrapes against the pebbles of the far bank.
+
+fr: <span class="r r-marge">4</span>Le soleil touche déjà les collines. Pour rejoindre le village avant la nuit, le sentier de la forêt est le plus court. Mais <u>un long hurlement en monte</u>, et tu frissonnes. Un autre chemin rejoint le village en passant par le vieux moulin.
+en: <span class="r r-marge">4</span>The sun is already sinking behind the hills. The shortest way to the village before dark is the forest trail. But <u>a long howl rises from the trees</u>, and you shiver. Another path leads to the village, past the old mill.
+
+fr: Ajoutés par l’enseignant
+en: Added by the teacher
+
+fr: Si tu prends le sentier de la forêt, va au <b>27</b>.
+en: If you take the forest trail, turn to <b>27</b>.
+
+fr: Si tu suis le chemin du moulin, va au <b>15</b>.
+en: If you follow the mill path, turn to <b>15</b>.
+
+fr: La scène 8 est découpée et mélangée : écris dans chaque rond le numéro de son moment.
+en: Scene 8 has been cut up and mixed up: write the number of the right step in each circle.
+
+fr: Tu rames de toutes tes forces. Le courant pousse la barque de côté, l’eau clapote contre le bois, et tes bras commencent à brûler. Enfin, la coque racle les galets de l’autre rive.
+en: You row with all your strength. The current pushes the boat sideways, the water laps against the wood, and your arms begin to burn. At last, the boat scrapes against the pebbles of the far bank.
+
+fr: Le soleil touche déjà les collines. Pour rejoindre le village avant la nuit, le sentier de la forêt est le plus court. Mais un long hurlement en monte, et tu frissonnes. Un autre chemin rejoint le village en passant par le vieux moulin.
+en: The sun is already sinking behind the hills. The shortest way to the village before dark is the forest trail. But a long howl rises from the trees, and you shiver. Another path leads to the village, past the old mill.
+
+fr: Tu détaches la vieille barque du saule et tu montes à bord. Elle tangue un peu, puis se stabilise.
+en: You untie the old boat from the willow and climb in. It rocks a little, then steadies.
+
+fr: Au fond, sous une couverture humide, tu découvres une lanterne en cuivre. Elle sent encore l’huile.
+en: At the bottom, under a damp blanket, you discover a copper lantern. It still smells of oil.
+
+fr: À la fin de la scène, ajoutés par l’enseignant
+en: At the end of the scene, added by the teacher
+
+fr: Si tu prends le sentier de la forêt, va au <b>27</b>. · Si tu suis le chemin du moulin, va au <b>15</b>.
+en: If you take the forest trail, turn to <b>27</b>. · If you follow the mill path, turn to <b>15</b>.
+
+fr: Il était une classe
+en: Once Upon a Classroom
+
+fr: Leçon 3 · page 1 sur 3 · iletaituneclasse.com
+en: Lesson 3 · page 1 of 3 · onceuponaclassroom.com
+
+fr: Leçon 3 · écrire une scène<span class="seul-a-completer"> · à compléter</span>
+en: Lesson 3 · writing a scene<span class="seul-a-completer"> · fill in the gaps</span>
+
+fr: Pour <strong>développer</strong> mon texte, j’ajoute des détails qui font vivre la scène.
+en: To <strong>develop</strong> my text, I add details that bring the scene to life.
+
+fr: <span class="n">3</span>Décrire un lieu avec ses sens
+en: <span class="n">3</span>Describing a place with my senses
+
+fr: Mots à placer : <em>je sens · je vois · je touche · j’entends</em>
+en: Word bank: <em>I smell · I see · I touch · I hear</em>
+
+fr: Je vois
+en: I see
+
+fr: Le soleil touche déjà les collines.
+en: The sun is already sinking behind the hills.
+
+fr: J’entends
+en: I hear
+
+fr: L’eau clapote contre le bois.
+en: The water laps against the wood.
+
+fr: Je sens
+en: I smell
+
+fr: La lanterne sent encore l’huile.
+en: The lantern still smells of oil.
+
+fr: Je touche
+en: I touch
+
+fr: La couverture est humide.
+en: The blanket is damp.
+
+fr: Deux ou trois détails suffisent : je choisis ceux qui comptent.
+en: Two or three details are enough: I choose the ones that matter.
+
+fr: <span class="n">4</span>Faire vivre un personnage
+en: <span class="n">4</span>Bringing a character to life
+
+fr: Mots à placer : <em>ce qu’il fait · comment il parle · à quoi il ressemble</em>
+en: Word bank: <em>what he does · what he says · what he looks like</em>
+
+fr: Les trois façons de faire vivre le pêcheur
+en: Three ways to bring the fisherman to life
+
+fr: À quoi il ressemble
+en: What he looks like
+
+fr: Un vieux pêcheur à la barbe grise.
+en: An old fisherman with a grey beard.
+
+fr: Ce qu’il fait
+en: What he does
+
+fr: Il répare son filet, lève les yeux et sourit.
+en: He mends his net, looks up and smiles.
+
+fr: Comment il parle
+en: What he says
+
+fr: « Tu peux l’utiliser pour traverser », dit-il.
+en: ‘You can use it to cross,’ he says.
+
+fr: Rappel · le dialogue
+en: Reminder · dialogue
+
+fr: Les paroles se placent entre guillemets : « … ». Dans un échange, chaque nouvelle réplique commence par un tiret : —. Un verbe de parole dit qui parle : <em>dit, demande, murmure, crie…</em>
+en: Put the words a character says inside inverted commas (quotation marks): ‘…’ or “…”. Start a new line each time the speaker changes. A verb tells us who is speaking: <em>says, asks, whispers, shouts…</em>
+
+fr: <span class="n">5</span>Montrer une émotion
+en: <span class="n">5</span>Showing a feeling
+
+fr: Je peux faire comprendre une émotion par les <strong>réactions</strong> du héros.
+en: I can show a feeling through the hero’s <strong>reactions</strong>.
+
+fr: Je nomme
+en: I name it
+
+fr: Je montre
+en: I show it
+
+fr: Tu as peur.
+en: You are afraid.
+
+fr: Ton cœur bat très fort. Tu recules d’un pas.
+en: Your heart is pounding. You take a step back.
+
+fr: Tu es en colère.
+en: You are angry.
+
+fr: Tu serres les poings et les dents.
+en: You clench your fists and grit your teeth.
+
+fr: Tu es content.
+en: You are happy.
+
+fr: Tu sautes sur place en riant.
+en: You jump up and down, laughing.
+
+fr: Je m’entraîne
+en: My turn
+
+fr: Développe ce passage avec au moins deux sens et une émotion à faire deviner.
+en: Add detail to this extract: at least two senses, and a feeling for the reader to guess.
+
+fr: Tu entres dans la grotte. Il fait noir. Tu avances.
+en: You go into the cave. It is dark. You move forward.
+
+fr: Tu entres dans la grotte. L’air est froid et sent la terre mouillée. Quelque part, une goutte tombe : plic… plic… Tu poses la main sur la paroi glissante et tu avances à petits pas, le souffle court.
+en: You go into the cave. The air is cold and smells of wet earth. Somewhere, a drop falls: plip… plip… You put your hand on the slippery wall and tiptoe forward, hardly daring to breathe.
+
+fr: Leçon 3 · page 2 sur 3 · iletaituneclasse.com
+en: Lesson 3 · page 2 of 3 · onceuponaclassroom.com
+
+fr: <span class="n">6</span>Rester fidèle à notre livre
+en: <span class="n">6</span>Staying true to our book
+
+fr: Mots à placer : <em>noms · demande · temps · façon de raconter</em>
+en: Word bank: <em>names · ask · tense · way of telling the story</em>
+
+fr: Je garde la même <strong><span class="rep">façon de raconter</span></strong> et le même <strong><span class="rep">temps</span></strong> que tout le livre. <span class="contexte-exemple">Dans un livre écrit avec « tu », au présent :</span> <span class="exemple oui">Tu montes dans la barque.</span> <span class="exemple non">Il monta dans la barque.</span>
+en: I keep the <strong><span class="rep">way of telling the story</span></strong> and the <strong><span class="rep">tense</span></strong> of our book. <span class="contexte-exemple">In a book written with ‘you’, in the present tense:</span> <span class="exemple oui">You climb into the boat.</span> <span class="exemple non">He climbed into the boat.</span>
+
+fr: J’utilise les <strong><span class="rep">noms</span></strong> de la fiche de notre histoire : personnages, lieux, objets.
+en: I use the <strong><span class="rep">names</span></strong> on our story sheet: characters, places, objects.
+
+fr: Pour ajouter un personnage ou un objet important, je <strong><span class="rep">demande</span></strong> d’abord.
+en: To add an important character or object, I <strong><span class="rep">ask</span></strong> first.
+
+fr: Si l’on peut arriver par le pont ou en barque, je n’impose pas une arrivée en barque.
+en: If the reader can arrive by the bridge or by boat, I don’t say that they came by boat.
+
+fr: Réécris cette phrase avec « tu », au présent : <span class="livre">Il ouvrit la porte et entra dans la cabane.</span>
+en: Rewrite this with ‘you’, in the present tense: <span class="livre">He opened the door and went into the hut.</span>
+
+fr: Tu ouvres la porte et tu entres dans la cabane.
+en: You open the door and go into the hut.
+
+fr: <span class="n">7</span>Glisser un indice
+en: <span class="n">7</span>Slipping in a clue
+
+fr: Mots à placer : <em>remarque · décider · dévoiler</em>
+en: Word bank: <em>notices · decide · giving away</em>
+
+fr: L’indice aide le lecteur à <span class="colle"><strong><span class="rep">décider</span></strong>.</span> Le héros le <strong><span class="rep">remarque</span></strong> dans le récit.
+en: The clue helps the reader to <span class="colle"><strong><span class="rep">decide</span></strong>.</span> The hero <strong><span class="rep">notices</span></strong> it in the story.
+
+fr: Il fait deviner un danger ou une chance, sans <strong><span class="rep">dévoiler</span></strong> ce qui va arriver. <span class="exemple oui">Un long hurlement monte de la forêt. Tu frissonnes.</span> <span class="exemple non">Ne va pas dans la forêt : il y a des loups.</span>
+en: It hints at danger or good luck, without <strong><span class="rep">giving away</span></strong> what will happen. <span class="exemple oui">A long howl rises from the forest. You shiver.</span> <span class="exemple non">Don’t go into the forest: there are wolves.</span>
+
+fr: Devant deux portes, écris une phrase qui fait deviner un danger derrière l’une d’elles.
+en: The hero faces two doors. Write a sentence that hints at a danger behind one of them.
+
+fr: Derrière la porte de gauche, tu entends un grognement sourd.
+en: Behind the left-hand door, you hear a low growl.
+
+fr: <span class="n">8</span>Me relire
+en: <span class="n">8</span>Rereading my text
+
+fr: Mots à placer : <em>l’orthographe · l’histoire · ma consigne</em>
+en: Word bank: <em>the spelling · the story · my prompt</em>
+
+fr: Je relis <strong><span class="rep">ma consigne</span></strong> et je coche les cases « J’ai pensé à » qui sont dessous.
+en: I reread <strong><span class="rep">my prompt</span></strong> and tick the ‘I remembered to’ boxes below it.
+
+fr: Je relis <span class="colle"><strong><span class="rep">l’histoire</span></strong> :</span> je vérifie les raccords, la fin de ma scène et les indices prévus.
+en: I reread <span class="colle"><strong><span class="rep">the story</span></strong>:</span> I check the links, the end of my scene and my clues.
+
+fr: Ensuite seulement, je corrige <span class="colle"><strong><span class="rep">l’orthographe</span></strong>.</span>
+en: Only then do I correct <span class="colle"><strong><span class="rep">the spelling</span></strong>.</span>
+
+fr: À toi d’écrire ta scène !
+en: Now write your scene!
+
+fr: Leçon 3 · page 3 sur 3 · iletaituneclasse.com
+en: Lesson 3 · page 3 of 3 · onceuponaclassroom.com

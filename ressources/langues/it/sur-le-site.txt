@@ -1,0 +1,116 @@
+fr: J'écris sur le site
+it: Scrivo sul sito
+
+fr: {1}Avec Il était une classe · fiche de l’élève
+it: {1}Con Once Upon a Classroom · scheda dell’alunno
+
+fr: J’écris sur le site
+it: Scrivo sul sito
+
+fr: Le site rassemble les scènes de toute la classe. Voici comment y écrire la tienne.
+it: Il sito raccoglie le scene di tutta la classe. Ecco come scriverci la tua.
+
+fr: <span class="n">1</span>J’entre dans la classe
+it: <span class="n">1</span>Entro nella classe
+
+fr: J’ouvre le site <b class="adresse">iletaituneclasse.com/classe</b>. Je tape l’identifiant et le mot de passe de la classe, puis je clique sur <b>Entrer</b>.
+it: Apro il sito <b class="adresse">onceuponaclassroom.com<wbr>/it/classe</b>. Scrivo il nome utente e la password della classe, poi clicco su <b>Entra</b>.
+
+fr: Souvent, l’enseignant l’a déjà fait.
+it: Spesso l’insegnante l’ha già fatto.
+
+fr: Les champs pour entrer dans la classe et le bouton Entrer
+it: Le caselle per entrare nella classe e il pulsante Entra
+
+fr: <span class="n">2</span>Je dis qui je suis
+it: <span class="n">2</span>Dico chi sono
+
+fr: Je clique sur mon prénom, puis je tape mon code secret de quatre chiffres.
+it: Clicco sul mio nome, poi scrivo il mio codice di quattro cifre.
+
+fr: Les prénoms de la classe et les quatre cases du code
+it: I nomi della classe e le quattro caselle del codice
+
+fr: <span class="n">3</span>Je trouve ma scène
+it: <span class="n">3</span>Trovo la mia scena
+
+fr: Dans <b>Mon travail</b>, je clique sur <b>Écrire</b>, à côté de ma scène.
+it: In <b>Il mio lavoro</b> clicco su <b>Scrivi</b>, accanto alla mia scena.
+
+fr: Mon travail : la scène à écrire et son bouton Écrire
+it: Il mio lavoro: la scena da scrivere e il suo pulsante Scrivi
+
+fr: <span class="n">4</span>J’écris ma scène
+it: <span class="n">4</span>Scrivo la mia scena
+
+fr: Je lis <b>la consigne</b>, puis j’écris mon texte : il s’enregistre tout seul. Je coche <b>J’ai pensé à</b> quand c’est fait. En haut, je relis la fin de la scène d’avant.
+it: Leggo <b>la consegna</b>, poi scrivo il mio testo: si salva da solo. Segno le caselle di <b>Ho pensato a</b> man mano. In alto rileggo la fine della scena di prima.
+
+fr: La scène : le texte, la consigne et la liste J’ai pensé à
+it: La scena: il testo, la consegna e la lista Ho pensato a
+
+fr: Il était une classe
+it: Once Upon a Classroom
+
+fr: J’écris sur le site · page 1 sur 2 · iletaituneclasse.com
+it: Scrivo sul sito · pagina 1 di 2 · onceuponaclassroom.com/it
+
+fr: <span class="n">5</span>Je remets ma scène
+it: <span class="n">5</span>Invio la mia scena
+
+fr: Quand j’ai fini, je clique sur <b>Remettre</b>. Pendant que l’enseignant relit, je n’écris plus dedans.
+it: Quando ho finito, clicco su <b>Invia</b>. Mentre l’insegnante rilegge, non ci scrivo più.
+
+fr: J’ai oublié quelque chose ? Je clique sur <b>Modifier encore mon texte</b>.
+it: Ho dimenticato qualcosa? Clicco su <b>Modifica ancora il mio testo</b>.
+
+fr: Le bouton Remettre
+it: Il pulsante Invia
+
+fr: Le bouton Modifier encore mon texte
+it: Il pulsante Modifica ancora il mio testo
+
+fr: <span class="n">6</span>Je reprends après une remarque
+it: <span class="n">6</span>Rivedo il testo dopo un’osservazione
+
+fr: Je lis la remarque de l’enseignant et je clique sur <b>J’ai lu, j’écris</b>. Je corrige mon texte en suivant la remarque, puis je clique de nouveau sur <b>Remettre</b>.
+it: Leggo l’osservazione dell’insegnante e clicco su <b>Ho letto, scrivo</b>. Correggo il mio testo seguendo l’osservazione, poi clicco di nuovo su <b>Invia</b>.
+
+fr: La remarque de l’enseignant et le bouton J’ai lu, j’écris
+it: L’osservazione dell’insegnante e il pulsante Ho letto, scrivo
+
+fr: <span class="n">7</span>Je teste mon chapitre
+it: <span class="n">7</span>Provo il mio capitolo
+
+fr: Dans <b>Lire</b>, je clique sur <b>Lire à l’essai</b>, puis <b>Commencer au début</b>. Je joue mon chapitre comme un lecteur. Pour essayer un autre choix, je clique sur <b>Revenir au passage précédent</b>, ou je choisis un passage dans <b>Parcours</b>.
+it: In <b>Leggi</b> clicco su <b>Lettura di prova</b>, poi <b>Comincia dall’inizio</b>. Gioco il mio capitolo come un lettore. Per provare un’altra scelta, clicco su <b>Torna al paragrafo precedente</b>, o scelgo un paragrafo in <b>Percorso</b>.
+
+fr: L’onglet Lire et Commencer au début
+it: La scheda Leggi e Comincia dall’inizio
+
+fr: Revenir au passage précédent et Parcours
+it: Torna al paragrafo precedente e Percorso
+
+fr: Je vérifie mon chapitre
+it: Controllo il mio capitolo
+
+fr: J’essaie <b>tous les choix</b>, l’un après l’autre.
+it: Provo <b>tutte le scelte</b>, una dopo l’altra.
+
+fr: Si ça ne se raccorde pas, si un nom change ou s’il reste une faute, <b>je corrige ma scène</b>.
+it: Se qualcosa non torna, se un nome cambia o se resta un errore, <b>correggo la mia scena</b>.
+
+fr: Si ma scène est déjà validée, ou si je suis bloqué, ou qu’un choix mène au mauvais endroit, <b>je le dis à l’enseignant</b>.
+it: Se la mia scena è già approvata, se non so come fare, o se una scelta porta nel posto sbagliato, <b>lo dico all’insegnante</b>.
+
+fr: <span class="n">8</span>Je laisse la place
+it: <span class="n">8</span>Lascio il posto
+
+fr: Quand j’ai terminé, je clique sur <b>Changer d’élève</b>.
+it: Quando ho finito, clicco su <b>Cambia alunno</b>.
+
+fr: La barre du haut et le bouton Changer d’élève
+it: La barra in alto e il pulsante Cambia alunno
+
+fr: J’écris sur le site · page 2 sur 2 · iletaituneclasse.com
+it: Scrivo sul sito · pagina 2 di 2 · onceuponaclassroom.com/it

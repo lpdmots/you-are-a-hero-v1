@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The gamebook and the Common Core</title>
+<meta name="papier" content="letter">
+<meta name="vignette" content="non">
+<link rel="stylesheet" href="../commun/feuille.css">
+<link rel="stylesheet" href="../programmes/programmes.css">
+<style>
+/* Le format américain : une vraie mise en page Letter (composer.mjs lit le papier dans l'en-tête). */
+@page { size: Letter; margin: 0 }
+.page { width: 215.9mm; height: 279.4mm }
+.prog h1 { font-size: 20pt; line-height: 1.6; margin: 2mm 0 4mm; white-space: nowrap; }
+.tete img { height: 30mm; }
+.moment { grid-template-columns: 50mm 1fr; gap: 5mm; padding: 2mm 0 2.1mm; }
+.cycle { margin-top: 3.5mm !important; }
+.page:last-child .moment { padding: 3.1mm 0 3.3mm; }
+.cites { gap: 1mm; align-content: start; }
+/* Les codes tels que le document les écrit (W.4.3b), jamais en capitales ; trois codes sur une ligne */
+.cites li { padding-left: 32mm; text-indent: -32mm; }
+.niv { width: 31mm; margin-right: 1mm; font-size: 8pt; line-height: 1; letter-spacing: 0; text-transform: none; }
+.pied { font-size: 8pt; }
+.pied .droite { flex: none; }
+</style>
+</head>
+<body>
+
+<!-- Le livre-jeu et le Common Core (F16, lot 9) : la feuille des programmes pour les États-Unis, en anglais américain
+     (« students ») et au format Letter, grades 3 à 5 au recto, 1 et 2 au verso. À gauche, ce que fait la classe (notre voix) ;
+     à droite, les standards cités mot pour mot, avec leur code écrit comme dans le document (page 8 : « W.5.1a »).
+     Texte lu le 29 novembre 2026 sur corestandards.org (PDF officiel). La mention de droits au pied est celle que demande
+     la licence publique du Common Core. Pas de citation qui ne soit dans citations.json. -->
+
+<section class="page prog">
+  <header class="tete">
+    <div class="tete-texte">
+      <p class="sorte">For the teacher · English language arts, grades 1 to 5</p>
+      <h1>The gamebook and the Common&nbsp;Core</h1>
+      <p class="chapeau">What the project covers, set against the Common Core State Standards. On the left, what the class does. On the right, the standards, quoted word for word, each with its code.</p>
+    </div>
+    <img src="../commun/images/dragon-livre-ouvert.webp" alt="">
+  </header>
+
+  <h2 class="cycle">Grades 3 to 5</h2>
+  <p class="note-cycle">States set their own standards, and some that adopted the Common Core have since revised and renamed theirs, as New York did with its Next Generation standards: check your state’s version.</p>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">1</span>Reading gamebooks</h3>
+      <p>The class plays gamebooks, where the reader chooses what happens next. Then students look at how they are made: choices, numbered sections, endings.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">RL.3.5</span>“Refer to parts of stories, dramas, and poems when writing or speaking about a text, using terms such as chapter, scene, and stanza […]”</li>
+      <li><span class="niv">RL.4.6</span>“Compare and contrast the point of view from which different stories are narrated, including the difference between first- and third-person narrations.”</li>
+      <li><span class="niv">RL.5.5</span>“Explain how a series of chapters, scenes, or stanzas fits together to provide the overall structure of a particular story, drama, or poem.”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">2</span>Inventing the story together</h3>
+      <p>Talking together, the class decides on the world, the hero, what is at stake, and the main steps of the adventure.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">SL.3.1, SL.4.1, SL.5.1</span>“Engage effectively in a range of collaborative discussions […] building on others’ ideas and expressing their own clearly.”</li>
+      <li><span class="niv">SL.3.1d</span>“Explain their own ideas and understanding in light of the discussion.”</li>
+      <li><span class="niv">SL.5.1d</span>“Review the key ideas expressed and draw conclusions in light of information and knowledge gained from the discussions.”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">3</span>Writing your scene</h3>
+      <p>Each student plans a chapter, then writes its scenes, making sure that each one fits the scenes before and after it: first on paper, then on the site.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">W.3.3, W.4.3, W.5.3</span>“Write narratives to develop real or imagined experiences or events using effective technique, descriptive details, and clear event sequences.”</li>
+      <li><span class="niv">W.3.3a</span>“Establish a situation and introduce a narrator and/or characters; organize an event sequence that unfolds naturally.”</li>
+      <li><span class="niv">W.4.3b</span>“Use dialogue and description to develop experiences and events or show the responses of characters to situations.”</li>
+      <li><span class="niv">W.4.3d, W.5.3d</span>“Use concrete words and phrases and sensory details to convey experiences and events precisely.”</li>
+      <li><span class="niv">W.5.3b</span>“Use narrative techniques, such as dialogue, description, and pacing, to develop experiences and events […]”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">4</span>Rereading and improving</h3>
+      <p>The student hands in a scene; the teacher approves it or asks for one precise improvement. Students then play their own chapter as a reader would.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">W.3.5, W.4.5</span>“With guidance and support from peers and adults, develop and strengthen writing as needed by planning, revising, and editing.”</li>
+      <li><span class="niv">W.5.5</span>“[…] develop and strengthen writing as needed by planning, revising, editing, rewriting, or trying a new approach.”</li>
+      <li><span class="niv">W.4.4, W.5.4</span>“Produce clear and coherent writing in which the development and organization are appropriate to task, purpose, and audience.”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">5</span>Writing a book together</h3>
+      <p>Each student writes several scenes. Joined to everyone else’s, they make a long book that real readers will play.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">W.4.6, W.5.6</span>“With some guidance and support from adults, use technology, including the Internet, to produce and publish writing as well as to interact and collaborate with others […]”</li>
+      <li><span class="niv">W.3.10, W.4.10, W.5.10</span>“Write routinely over extended time frames (time for research, reflection, and revision) and shorter time frames […]”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">6</span>Bringing the book to life</h3>
+      <p>Students read the book aloud, to their own class or another, or record it.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">RF.4.4b, RF.5.4b</span>“Read grade-level prose and poetry orally with accuracy, appropriate rate, and expression on successive readings.”</li>
+      <li><span class="niv">SL.3.5</span>“Create engaging audio recordings of stories or poems that demonstrate fluid reading at an understandable pace […]”</li>
+    </ul>
+  </div>
+  <footer class="pied">
+    <img src="../commun/images/once-upon-a-classroom-horizontal.svg" alt="Once Upon a Classroom">
+    <span><i>Common Core State Standards for English Language Arts</i>, K–5 · corestandards.org<br>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</span>
+    <span class="droite">onceuponaclassroom.com<br>Page 1 of 2</span>
+  </footer>
+</section>
+
+<section class="page prog">
+  <h2 class="cycle premier">Grades 1 and 2</h2>
+  <p class="note-cycle">In grade 1, the book is mostly written as a whole class: students say the sentences and the teacher writes them down. In grade 2, students begin to write short scenes themselves, with the teacher’s help.</p>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">1</span>Reading gamebooks</h3>
+      <p>The teacher reads a gamebook to the class, and students vote on every choice.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">RL.1.3</span>“Describe characters, settings, and major events in a story, using key details.”</li>
+      <li><span class="niv">RL.1.6</span>“Identify who is telling the story at various points in a text.”</li>
+      <li><span class="niv">RL.1.9</span>“Compare and contrast the adventures and experiences of characters in stories.”</li>
+      <li><span class="niv">RL.2.3</span>“Describe how characters in a story respond to major events and challenges.”</li>
+      <li><span class="niv">RL.2.5</span>“Describe the overall structure of a story, including describing how the beginning introduces the story and the ending concludes the action.”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">2</span>Inventing the story together</h3>
+      <p>Talking together, the class decides who the hero is, what the hero wants, and which paths there will be.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">SL.1.1, SL.2.1</span>“Participate in collaborative conversations with diverse partners […] with peers and adults in small and larger groups.”</li>
+      <li><span class="niv">SL.1.1b</span>“Build on others’ talk in conversations by responding to the comments of others through multiple exchanges.”</li>
+      <li><span class="niv">SL.2.1b</span>“Build on others’ talk in conversations by linking their comments to the remarks of others.”</li>
+      <li><span class="niv">SL.1.4</span>“Describe people, places, things, and events with relevant details, expressing ideas and feelings clearly.”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">3</span>Writing the scenes</h3>
+      <p>In grade 1, students compose out loud and the teacher writes; they then write a sentence or two of their own. In grade 2, they write short scenes, from a clear prompt.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">W.1.3</span>“Write narratives in which they recount two or more appropriately sequenced events, include some details regarding what happened, use temporal words to signal event order, and provide some sense of closure.”</li>
+      <li><span class="niv">W.2.3</span>“[…] include details to describe actions, thoughts, and feelings, use temporal words to signal event order, and provide a sense of closure.”</li>
+      <li><span class="niv">SL.2.4</span>“Tell a story or recount an experience with appropriate facts and relevant, descriptive details, speaking audibly in coherent sentences.”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">4</span>Rereading and improving</h3>
+      <p>The teacher reads the scene aloud; the class spots what does not work and improves the text.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">W.1.5</span>“With guidance and support from adults, focus on a topic, respond to questions and suggestions from peers, and add details to strengthen writing as needed.”</li>
+      <li><span class="niv">W.2.5</span>“With guidance and support from adults and peers, focus on a topic and strengthen writing as needed by revising and editing.”</li>
+      <li><span class="niv">SL.2.3</span>“Ask and answer questions about what a speaker says in order to clarify comprehension […]”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">5</span>Writing a book together</h3>
+      <p>A long piece of writing led by the teacher, to which everyone adds a part, more and more independently.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">W.1.6, W.2.6</span>“With guidance and support from adults, use a variety of digital tools to produce and publish writing, including in collaboration with peers.”</li>
+      <li><span class="niv">W.1.7, W.2.7</span>“Participate in shared research and writing projects […]”</li>
+      <li><span class="niv">SL.1.5</span>“Add drawings or other visual displays to descriptions when appropriate to clarify ideas, thoughts, and feelings.”</li>
+    </ul>
+  </div>
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">6</span>Bringing the book to life</h3>
+      <p>Students read the book aloud, to their own class or another, or record it.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">RF.1.4b, RF.2.4b</span>“Read grade-level text orally with accuracy, appropriate rate, and expression on successive readings.”</li>
+      <li><span class="niv">RL.2.6</span>“Acknowledge differences in the points of view of characters, including by speaking in a different voice for each character when reading dialogue aloud.”</li>
+      <li><span class="niv">SL.2.5</span>“Create audio recordings of stories or poems […]”</li>
+    </ul>
+  </div>
+  <footer class="pied">
+    <img src="../commun/images/once-upon-a-classroom-horizontal.svg" alt="Once Upon a Classroom">
+    <span><i>Common Core State Standards for English Language Arts</i>, K–5 · corestandards.org<br>© Copyright 2010. National Governors Association Center for Best Practices and Council of Chief State School Officers. All rights reserved.</span>
+    <span class="droite">onceuponaclassroom.com<br>Page 2 of 2</span>
+  </footer>
+</section>
+
+</body>
+</html>

@@ -219,6 +219,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
                 voletDemande: demande.volet === "partager" ? "partager" : undefined,
                 partager: {
                   deClasse,
+                  papier: enseignant.papier,
                   possible: conditions.partage.possible,
                   raisons: conditions.partage.raisons.map(enMotsDuLivre),
                   classes: classesEnCours,

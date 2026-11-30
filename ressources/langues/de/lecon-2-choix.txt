@@ -1,0 +1,284 @@
+fr: Leçon 2 — Les choix
+de: Merkblatt 2 — Die Entscheidungen
+
+fr: Leçon 2 · écrire un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+de: Merkblatt 2 · ein Spielbuch schreiben<span class="seul-a-completer"> · zum Ausfüllen</span>
+
+fr: Les choix
+de: Die Entscheidungen
+
+fr: Les choix sont le cœur du livre-jeu : c’est là que le lecteur joue. Des choix intéressants donnent envie de réfléchir avant de décider.
+de: Die Entscheidungen sind das Herz des Spielbuchs: Hier spielt der Leser. Über spannende Entscheidungen denkt man gern erst nach.
+
+fr: <span class="n">1</span>Écrire des choix intéressants
+de: <span class="n">1</span>Spannende Entscheidungen schreiben
+
+fr: Mots à placer : <em>risque · le conseil · courtes · un indice · la suite · un objet</em>
+de: Setze ein: <em>Risiko · den Rat · kurz · einen Hinweis · wie es weitergeht · einen Gegenstand</em>
+
+fr: Le lecteur a <strong>une raison</strong> de choisir : <strong><span class="rep">un indice</span></strong> dans le texte, <strong><span class="rep">un objet</span></strong> trouvé plus tôt, <strong><span class="rep">le conseil</span></strong> d’un personnage.
+de: Der Leser hat <strong>einen Grund</strong> für seine Entscheidung: <strong><span class="rep">einen Hinweis</span></strong> im Text, <strong><span class="rep">einen Gegenstand</span></strong>, den er vorher gefunden hat, <strong><span class="rep">den Rat</span></strong> einer Figur.
+
+fr: La phrase dit <strong>ce que fait</strong> le héros, sans raconter toute <span class="colle"><strong><span class="rep">la suite</span></strong>.</span> <span class="exemple oui">Si tu traverses le vieux pont, va au 31.</span> <span class="exemple non">Si tu tombes du pont, va au 31.</span>
+de: Der Satz sagt, <strong>was der Held tut</strong>, ohne zu verraten, <span class="colle"><strong><span class="rep">wie es weitergeht</span></strong>.</span> <span class="exemple oui">Wenn du über die alte Brücke gehst, lies weiter bei&nbsp;31.</span> <span class="exemple non">Wenn du von der Brücke fällst, lies weiter bei&nbsp;31.</span>
+
+fr: Les phrases sont <strong><span class="rep">courtes</span></strong>. Pour commencer, on peut écrire : « Si tu…, va au… ».
+de: Die Sätze sind <strong><span class="rep">kurz</span></strong>. Für den Anfang passt: „Wenn du …, lies weiter bei …“.
+
+fr: Deux ou trois choix suffisent souvent. Sans choix, on lit et on continue.
+de: Oft genügen zwei oder drei Entscheidungen. Gibt es keine, liest man einfach weiter.
+
+fr: Avant un danger, un indice aide le lecteur à comprendre le <strong><span class="rep">risque</span></strong>.
+de: Vor einer Gefahr hilft ein Hinweis dem Leser, das <strong><span class="rep">Risiko</span></strong> zu erkennen.
+
+fr: <span class="n">2</span>Cinq pistes pour trouver des choix
+de: <span class="n">2</span>Fünf Ideen für gute Entscheidungen
+
+fr: Mots à placer : <em>faire un compromis · explorer · adopter une attitude · observer et réfléchir · changer de méthode</em>
+de: Setze ein: <em>Abwägen · Erkunden · Eine Haltung wählen · Beobachten und nachdenken · Anders vorgehen</em>
+
+fr: Ces questions donnent des idées. On peut mêler les pistes.
+de: Diese Fragen bringen dich auf Ideen. Du kannst sie auch mischen.
+
+fr: Explorer
+de: Erkunden
+
+fr: Où aller ?
+de: Wohin gehen?
+
+fr: Visiter la grotte mystérieuse, ou poursuivre ton chemin.
+de: Die geheimnisvolle Höhle erforschen oder auf dem Weg bleiben.
+
+fr: Changer de méthode
+de: Anders vorgehen
+
+fr: Comment agir ?
+de: Wie handeln?
+
+fr: Escalader le mur, ou convaincre le garde de te laisser passer.
+de: Über die Mauer klettern oder die Wache überreden, dich durchzulassen.
+
+fr: Observer et réfléchir
+de: Beobachten und nachdenken
+
+fr: Quel indice utiliser ?
+de: Welchen Hinweis nutzen?
+
+fr: Un indice vu plus tôt
+de: Ein Hinweis von vorher
+
+fr: « Méfie-toi du rouge », t’a dit le sorcier. Coffre rouge ou coffre bleu ?
+de: „Hüte dich vor Rot!“, hat der Zauberer gesagt. Rote oder blaue Truhe?
+
+fr: Une énigme à résoudre
+de: Ein Rätsel zum Lösen
+
+fr: La réponse donne le numéro.
+de: Die Lösung ist die Nummer.
+
+fr: Trois araignées : combien de pattes ? Va à ce numéro.
+de: Drei Spinnen: Wie viele Beine? Lies bei dieser Nummer weiter.
+
+fr: Un ciel de nuit avec une lune et douze étoiles à compter
+de: Ein Nachthimmel mit einem Mond und zwölf Sternen zum Zählen
+
+fr: Compte les étoiles, puis va à ce numéro.
+de: Zähl die Sterne und lies bei dieser Nummer weiter.
+
+fr: Faire un compromis
+de: Abwägen
+
+fr: Que sacrifier pour obtenir autre chose ?
+de: Was opfern, um etwas anderes zu bekommen?
+
+fr: Prendre la clé et perdre une heure, ou gagner du temps en renonçant à la clé.
+de: Den Schlüssel holen und eine Stunde verlieren oder auf ihn verzichten und Zeit gewinnen.
+
+fr: Adopter une attitude
+de: Eine Haltung wählen
+
+fr: Comment réagir ?
+de: Wie reagieren?
+
+fr: Aider l’inconnu blessé, ou poursuivre ta mission.
+de: Dem verletzten Fremden helfen oder deinen Auftrag weiterverfolgen.
+
+fr: Il était une classe
+de: Once Upon a Classroom
+
+fr: Leçon 2 · page 1 sur 3 · iletaituneclasse.com
+de: Merkblatt 2 · Seite 1 von 3 · onceuponaclassroom.com/de
+
+fr: Leçon 2 · les choix<span class="seul-a-completer"> · à compléter</span>
+de: Merkblatt 2 · die Entscheidungen<span class="seul-a-completer"> · zum Ausfüllen</span>
+
+fr: <span class="n">3</span>Des conséquences variées
+de: <span class="n">3</span>Verschiedene Folgen
+
+fr: Chaque choix a une <span class="colle"><strong>conséquence</strong>.</span> Voici quatre suites possibles.
+de: Jede Entscheidung hat eine <span class="colle"><strong>Folge</strong>.</span> Hier sind vier mögliche Folgen.
+
+fr: Plus tôt, dans une scène précédente
+de: Vorher, in einer früheren Szene
+
+fr: Un pêcheur t’a confié : « Ma vieille barque est encore solide. Tu peux l’utiliser pour traverser. »
+de: Ein Fischer hat dir verraten: „Mein altes Boot ist noch dicht. Du kannst damit hinüberfahren.“
+
+fr: Une scène et ses quatre choix
+de: Eine Szene und ihre vier Entscheidungen
+
+fr: Tu arrives au bord de la rivière. Il faut la traverser avant la nuit ! Le vieux pont de bois grince, et <u>deux planches sont cassées</u>. <u>L’eau est glacée, le courant puissant</u>. Le gué est <u>à une heure de marche</u>. Sous le saule, tu vois <u>une vieille barque</u>.
+de: Du kommst ans Ufer des Flusses. Du musst vor der Nacht hinüber! Die alte Holzbrücke knarrt, und <u>zwei Bretter sind zerbrochen</u>. <u>Das Wasser ist eiskalt, die Strömung stark</u>. Die Furt ist <u>eine Stunde Fußweg</u> entfernt. Unter der Weide siehst du <u>ein altes Boot</u>.
+
+fr: Si tu traverses le pont, va au <b>31</b>.
+de: Wenn du über die Brücke gehst, lies weiter bei <b>31</b>.
+
+fr: Si tu nages, va au <b>44</b>.
+de: Wenn du schwimmst, lies weiter bei <b>44</b>.
+
+fr: Si tu marches jusqu’au gué, va au <b>20</b>.
+de: Wenn du zur Furt gehst, lies weiter bei <b>20</b>.
+
+fr: Si tu prends la barque, va au <b>8</b>.
+de: Wenn du das Boot nimmst, lies weiter bei <b>8</b>.
+
+fr: Retrouve le <strong>numéro</strong> de chaque scène dans les choix du 12, puis l’<strong>indice</strong> qui permettait de la deviner.
+de: Schreib zu jeder Szene die <strong>Nummer</strong> aus Szene 12 und den <strong>Hinweis</strong>, der sie verrät.
+
+fr: Tu traverses en barque et trouves une lanterne à bord !
+de: Du fährst mit dem Boot hinüber und findest darin eine Laterne!
+
+fr: {1}Le bon choix
+de: {1}Die gute Entscheidung
+
+fr: Le héros <strong>avance</strong> ou gagne quelque chose : un objet, un ami…
+de: Der Held <strong>kommt voran</strong> oder gewinnt etwas: einen Gegenstand, einen Freund …
+
+fr: L’indice :
+de: Der Hinweis:
+
+fr: le conseil du pêcheur rencontré plus tôt.
+de: der Rat, den der Fischer vorher gegeben hat.
+
+fr: Le courant te ramène sur la rive. Ta carte est trempée : raye-la de ton inventaire. Retourne au 12.
+de: Die Strömung treibt dich zurück. Streich die nasse Karte vom Abenteuerblatt. Geh zurück zu&nbsp;12.
+
+fr: {1}Le mauvais choix
+de: {1}Die schlechte Entscheidung
+
+fr: Le héros <strong>perd</strong> quelque chose et n’avance pas… ou c’est une mauvaise fin.
+de: Der Held <strong>verliert</strong> etwas und kommt nicht voran … oder es ist ein schlechtes Ende.
+
+fr: l’eau glacée, le courant.
+de: das eiskalte Wasser, die Strömung.
+
+fr: Lance le dé. De 4 à 6, tu traverses. Sinon, perds 2 points de volonté et retourne au 12.
+de: Würfle. Bei 4 bis 6 kommst du hinüber. Sonst verlierst du 2 Punkte Willenskraft: Geh zurück zu 12.
+
+fr: {1}Le choix risqué
+de: {1}Die riskante Entscheidung
+
+fr: Le héros tente sa chance : souvent, le <strong>dé</strong> décide.
+de: Der Held versucht sein Glück: Oft entscheidet der <strong>Würfel</strong>.
+
+fr: les planches cassées.
+de: die zerbrochenen Bretter.
+
+fr: Le trajet te prend une heure. Tu traverses sans danger, mais la nuit tombe.
+de: Der Weg kostet dich eine Stunde. Du kommst sicher hinüber, aber es wird Nacht.
+
+fr: {1}Le choix coûteux
+de: {1}Die teure Entscheidung
+
+fr: Le héros réussit, mais il <span class="colle"><strong>paie</strong> :</span> du temps, un objet…
+de: Der Held schafft es, aber er <span class="colle"><strong>bezahlt</strong></span> dafür: mit Zeit, mit einem Gegenstand …
+
+fr: une heure de marche.
+de: eine Stunde Fußweg.
+
+fr: Leçon 2 · page 2 sur 3 · iletaituneclasse.com
+de: Merkblatt 2 · Seite 2 von 3 · onceuponaclassroom.com/de
+
+fr: <span class="n">4</span>Pour inventer mes choix
+de: <span class="n">4</span>So erfinde ich Entscheidungen
+
+fr: Mots à placer : <em>varie · obstacle · alors · indice · deux ou trois</em>
+de: Setze ein: <em>verschiedene · Hindernis · dann · Hinweis · zwei oder drei</em>
+
+fr: Je pars d’un <strong><span class="rep">obstacle</span></strong>.
+de: Ich beginne mit einem <strong><span class="rep">Hindernis</span></strong>.
+
+fr: Qu’est-ce qui empêche le héros d’avancer ?
+de: Was hindert den Helden daran, weiterzukommen?
+
+fr: La rivière à traverser avant la nuit.
+de: Der Fluss, über den er vor der Nacht muss.
+
+fr: Je retiens <strong><span class="rep">deux ou trois</span></strong> façons de réagir.
+de: Ich wähle <strong><span class="rep">zwei oder drei</span></strong> Reaktionen aus.
+
+fr: J’en imagine d’abord plusieurs avec les cinq pistes.
+de: Vorher denke ich mir mit den fünf Ideen mehrere aus.
+
+fr: Je garde le pont, le gué et la barque.
+de: Ich nehme die Brücke, die Furt und das Boot.
+
+fr: Je dis : « Si le héros fait ceci, <strong><span class="rep">alors</span></strong>… »
+de: Ich sage: „Wenn der Held das tut, <strong><span class="rep">dann</span></strong> …“
+
+fr: Je le dis à voix haute avant de l’écrire.
+de: Ich sage es laut, bevor ich es aufschreibe.
+
+fr: S’il prend le gué, il traverse après une heure de marche.
+de: Wenn er zur Furt geht, dann kommt er hinüber, braucht aber eine Stunde.
+
+fr: Je <strong><span class="rep">varie</span></strong> les conséquences.
+de: Ich finde <strong><span class="rep">verschiedene</span></strong> Folgen.
+
+fr: Je ne suis pas obligé d’utiliser toutes les sortes de choix.
+de: Ich muss nicht alle Arten von Entscheidungen benutzen.
+
+fr: Le pont est risqué. Le gué est plus long, mais sûr.
+de: Die Brücke ist riskant. Die Furt ist weiter weg, aber sicher.
+
+fr: Je donne un <strong><span class="rep">indice</span></strong> pour aider à décider.
+de: Ich gebe einen <strong><span class="rep">Hinweis</span></strong>, der dem Leser hilft.
+
+fr: Il aide à comprendre une possibilité ou un danger.
+de: Er zeigt eine Möglichkeit oder eine Gefahr.
+
+fr: « Deux planches sont cassées. »
+de: „Zwei Bretter sind zerbrochen.“
+
+fr: J’écris mes phrases de choix.
+de: Ich schreibe meine Entscheidungssätze.
+
+fr: Courtes, claires, sans raconter toute la suite.
+de: Kurz und klar, ohne zu verraten, wie es weitergeht.
+
+fr: Si tu traverses le pont, va au 31.
+de: Wenn du über die Brücke gehst, lies weiter bei 31.
+
+fr: Une rencontre, un secret, une scène drôle… <strong>Une difficulté ne termine pas forcément l’aventure.</strong>
+de: Eine Begegnung, ein Geheimnis, eine lustige Szene … <strong>Nach einer Schwierigkeit ist das Abenteuer nicht unbedingt zu Ende.</strong>
+
+fr: <strong>Ces effets peuvent se combiner.</strong> Le héros peut réussir en perdant un objet ou des points.
+de: <strong>Diese Folgen lassen sich verbinden.</strong> Der Held kann es schaffen und dabei einen Gegenstand oder Punkte verlieren.
+
+fr: Donner envie d’hésiter
+de: Damit der Leser zögert
+
+fr: <strong>Deux solutions peuvent être intéressantes.</strong> Le pont est rapide mais risqué ; le gué est sûr mais long. Le lecteur réfléchit à ce qui compte le plus pour lui.
+de: <strong>Zwei Lösungen können verlockend sein.</strong> Die Brücke ist schnell, aber riskant; die Furt ist sicher, aber weit. Der Leser überlegt, was ihm wichtiger ist.
+
+fr: <strong>Les choix changent ce que vit le héros.</strong> Deux chemins peuvent mener à la réussite, en faisant découvrir des lieux ou des personnages différents.
+de: <strong>Die Entscheidungen ändern, was der Held erlebt.</strong> Zwei Wege können beide zum Erfolg führen und doch andere Orte oder Figuren zeigen.
+
+fr: <strong>Le hasard peut décider du résultat.</strong> Avec un dé, le lecteur peut échouer après avoir choisi de prendre un risque annoncé.
+de: <strong>Der Zufall kann entscheiden, wie es ausgeht.</strong> Mit einem Würfel kann der Leser scheitern, wenn er ein angekündigtes Risiko eingeht.
+
+fr: À toi d’inventer les choix de ton chapitre !
+de: Jetzt erfindest du die Entscheidungen für dein Kapitel!
+
+fr: Leçon 2 · page 3 sur 3 · iletaituneclasse.com
+de: Merkblatt 2 · Seite 3 von 3 · onceuponaclassroom.com/de

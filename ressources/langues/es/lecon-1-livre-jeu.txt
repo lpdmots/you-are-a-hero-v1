@@ -1,0 +1,332 @@
+fr: Leçon 1 — Le livre dont tu es le héros
+es: Lección 1 — El librojuego
+
+fr: Leçon 1 · comment est fait un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+es: Lección 1 · cómo está hecho un librojuego<span class="seul-a-completer"> · para completar</span>
+
+fr: Le livre dont tu es le héros
+es: El librojuego
+
+fr: <span class="n">1</span>Un livre où le lecteur choisit
+es: <span class="n">1</span>Un libro en el que elige el lector
+
+fr: Mots à placer : <em>mélangées · le lecteur · numérotées</em>
+es: Palabras para colocar: <em>mezcladas · el lector · numeradas</em>
+
+fr: Dans un livre dont tu es le héros, c’est <strong><span class="rep">le lecteur</span></strong> qui décide de la suite. Souvent, le livre lui parle avec « tu » : c’est lui, le héros.
+es: En un librojuego, es <strong><span class="rep">el lector</span></strong> quien decide cómo sigue la historia. Muchas veces, el libro le habla de «tú»: el héroe es él.
+
+fr: Le livre est généralement découpé en <strong>scènes <span class="rep">numérotées</span></strong>. Pour continuer, on se rend au numéro associé à notre choix.
+es: El libro suele estar dividido en <strong>escenas <span class="rep">numeradas</span></strong>. Para seguir, se va al número de la opción elegida.
+
+fr: Dans le livre, les scènes sont souvent <strong><span class="rep">mélangées</span></strong> : la scène suivante n’est pas forcément la suite de l’histoire.
+es: En el libro, las escenas suelen estar <strong><span class="rep">mezcladas</span></strong>: la escena siguiente no siempre es la continuación de la historia.
+
+fr: <span class="n">2</span>Dans une scène
+es: <span class="n">2</span>En una escena
+
+fr: Écris la bonne lettre dans chaque rond de la scène.
+es: Escribe la letra correcta en cada círculo de la escena.
+
+fr: un <strong>indice</strong>, qui aide à choisir ;
+es: una <strong>pista</strong>, que ayuda a elegir;
+
+fr: les <strong>choix</strong> ;
+es: las <strong>opciones</strong>;
+
+fr: le <strong>numéro</strong> de la scène ;
+es: el <strong>número</strong> de la escena;
+
+fr: le <strong>renvoi</strong> : le numéro de la scène à lire ensuite ;
+es: la <strong>remisión</strong>: el número al que hay que ir;
+
+fr: le <strong>récit</strong> : ce qui arrive au héros.
+es: el <strong>relato</strong>: lo que vive el héroe.
+
+fr: Exemple de scène
+es: Ejemplo de escena
+
+fr: <span class="r r-marge">E</span>Tu arrives au bord de la rivière. Le vieux pont de bois grince dans le vent, et <span class="r">A</span><u>deux planches sont cassées</u>. Plus loin, une barque est attachée à un arbre.
+es: <span class="r r-marge">E</span>Llegas a la orilla del río. El viejo puente de madera cruje con el viento y <span class="r">A</span><u>hay dos tablas rotas</u>. Más allá, una barca está atada a un árbol.
+
+fr: Si tu traverses le pont, va au <b>31</b>. <span class="r">D</span>
+es: Si cruzas el puente, ve al <b>31</b>. <span class="r">D</span>
+
+fr: Si tu prends la barque, va au <b>8</b>.
+es: Si subes a la barca, ve al <b>8</b>.
+
+fr: <strong>À l’oral</strong> · Si tu prends la barque, à quel numéro dois-tu te rendre ? Ce numéro correspond-il à la page du livre ?
+es: <strong>Para comentar en clase</strong> · Si subes a la barca, ¿a qué número tienes que ir? ¿Es ese el número de la página del libro?
+
+fr: Il était une classe
+es: Once Upon a Classroom
+
+fr: Leçon 1 · page 1 sur 3 · iletaituneclasse.com
+es: Lección 1 · página 1 de 3 · onceuponaclassroom.com/es
+
+fr: <span class="n">3</span>Les chemins
+es: <span class="n">3</span>Los caminos
+
+fr: Mots à placer : <em>le détour · se retrouvent · l’arbre · le carrefour · se séparent · les branches</em>
+es: Palabras para colocar: <em>el rodeo · se juntan · el árbol · el cruce · se separan · las ramas</em>
+
+fr: <strong>Un rond</strong> représente une scène ; <strong>une flèche</strong> indique où aller.
+es: <strong>Un círculo</strong> representa una escena; <strong>una flecha</strong> indica adónde ir.
+
+fr: L’arbre
+es: El árbol
+
+fr: À chaque étape, deux chemins qui ne se rejoignent jamais : trois décisions successives donnent huit fins
+es: En cada paso, dos caminos que nunca se juntan: tres decisiones seguidas dan ocho finales
+
+fr: 8 fins !
+es: ¡8 finales!
+
+fr: C’est le <strong>dessin de tous les chemins</strong> de l’histoire. Ici, chaque étape propose <strong>deux possibilités</strong> qui ne se rejoignent jamais : trois décisions successives donnent <strong>8 fins</strong>. Avec dix, il y en aurait <strong>1 024</strong> !
+es: Es el <strong>dibujo de todos los caminos</strong> de la historia. Aquí, cada paso ofrece <strong>dos posibilidades</strong> que nunca se juntan: tres decisiones seguidas dan <strong>8 finales</strong>. ¡Con diez, habría <strong>1024</strong>!
+
+fr: Les chemins <span class="colle"><strong><span class="rep">se séparent</span></strong>,</span> puis <span class="colle"><strong><span class="rep">se retrouvent</span></strong>.</span> Trois formes à combiner :
+es: Los caminos <span class="colle"><strong><span class="rep">se separan</span></strong></span> y luego <span class="colle"><strong><span class="rep">se juntan</span></strong>.</span> Tres formas que se combinan:
+
+fr: Les branches
+es: Las ramas
+
+fr: Trois chemins partent d'une scène et arrivent tous à la même scène
+es: Tres caminos salen de una escena y los tres llegan a la misma escena
+
+fr: la même scène
+es: la misma escena
+
+fr: Les chemins se séparent, puis se rejoignent à <strong>une même scène</strong>. Le lecteur peut y arriver par des chemins différents.
+es: Los caminos se separan y luego se juntan en <strong>una misma escena</strong>. El lector puede llegar a ella por caminos distintos.
+
+fr: Le carrefour
+es: El cruce
+
+fr: Le lecteur part d'une scène vers deux lieux, revient chaque fois, puis continue
+es: El lector sale de una escena hacia dos lugares, vuelve cada vez y luego sigue
+
+fr: on revient ici
+es: se vuelve aquí
+
+fr: Le lecteur <strong>revient au même endroit</strong> pour essayer d’autres chemins, puis continue. Cela permet d’<strong>explorer un lieu</strong>.
+es: El lector <strong>vuelve al mismo lugar</strong> para probar otros caminos y luego sigue. Así se puede <strong>explorar un lugar</strong>.
+
+fr: Le détour
+es: El rodeo
+
+fr: Le chemin principal va tout droit ; une scène de plus, facultative, rejoint le même chemin
+es: El camino principal va todo recto; una escena más, opcional, vuelve al mismo camino
+
+fr: un secret,
+es: un secreto,
+
+fr: un objet
+es: un objeto
+
+fr: <strong>Une scène en plus</strong>, visitée au choix. On peut y découvrir un secret ou un objet, puis <strong>rejoindre le chemin principal</strong>.
+es: <strong>Una escena más</strong>, que se visita si se quiere. Allí se descubre un secreto o un objeto y luego <strong>se vuelve al camino principal</strong>.
+
+fr: Pour écrire notre livre
+es: Para escribir nuestro libro
+
+fr: Faire se rejoindre des chemins limite le nombre de scènes à écrire. La scène commune doit convenir à <strong>tous ceux qui y arrivent</strong> : après le pont ou la barque, chacun arrive sur l’autre rive.
+es: Cuando los caminos se juntan, hay menos escenas que escribir. La escena común debe valer para <strong>todos los que llegan a ella</strong>: por el puente o en la barca, todos llegan a la otra orilla.
+
+fr: <span class="n">4</span>Les fins
+es: <span class="n">4</span>Los finales
+
+fr: Mots à placer : <em>FIN · sauvegardes · plusieurs</em>
+es: Palabras para colocar: <em>FIN · puntos de guardado · varios</em>
+
+fr: Un livre-jeu peut avoir <strong><span class="rep">plusieurs</span></strong> fins : bonnes, mauvaises, ou entre les deux. Le mot <span class="colle">« <span class="rep">FIN</span> »</span> indique que l’aventure est terminée. On peut alors recommencer.
+es: Un librojuego puede tener <strong><span class="rep">varios</span></strong> finales: buenos, malos o intermedios. La palabra <span class="colle">«<span class="rep">FIN</span>»</span> indica que la aventura se acaba. Entonces se puede volver a empezar.
+
+fr: Certains livres proposent des <strong><span class="rep">sauvegardes</span></strong>.
+es: Algunos libros tienen <strong><span class="rep">puntos de guardado</span></strong>.
+
+fr: Le lecteur note le numéro d’une scène, ses objets et ses points à ce moment-là. S’il perd, il reprend à cette scène avec <strong>ce qu’il avait noté</strong>.
+es: El lector anota el número de una escena, sus objetos y sus puntos en ese momento. Si pierde, sigue desde esa escena con <strong>lo que había anotado</strong>.
+
+fr: Le lecteur note la scène 47 ; après une mauvaise fin, il reprend au 47
+es: El lector anota la escena 47; después de un mal final, sigue desde la 47
+
+fr: sauvegarde
+es: punto de guardado
+
+fr: bonne fin
+es: buen final
+
+fr: mauvaise fin
+es: mal final
+
+fr: on reprend au 47
+es: se sigue desde el 47
+
+fr: Leçon 1 · page 2 sur 3 · iletaituneclasse.com
+es: Lección 1 · página 2 de 3 · onceuponaclassroom.com/es
+
+fr: <span class="n">5</span>Les règles du jeu
+es: <span class="n">5</span>Las reglas del juego
+
+fr: Mots à placer : <em>zéro · le héros · plus tard · des points · compétences · un dé · la même · des objets</em>
+es: Palabras para colocar: <em>cero · el héroe · más tarde · puntos · habilidades · un dado · la misma · objetos</em>
+
+fr: Certains livres ajoutent des règles de jeu. Le lecteur les suit sur sa <strong>feuille d’aventure</strong>.
+es: Algunos libros añaden reglas de juego. El lector lo anota todo en su <strong>hoja de aventura</strong>.
+
+fr: Des objets
+es: Objetos
+
+fr: On les ramasse en chemin et on les garde : une clé, une lanterne… Ils peuvent ouvrir un choix.
+es: Se recogen por el camino y se guardan: una llave, un farol… Pueden abrir una opción.
+
+fr: Si tu as la clé, va au 31.
+es: Si tienes la llave, ve al 31.
+
+fr: On les note pour s’en servir <span class="colle"><strong><span class="rep">plus tard</span></strong>.</span>
+es: Se anotan para usarlos <span class="colle"><strong><span class="rep">más tarde</span></strong>.</span>
+
+fr: Des points
+es: Puntos
+
+fr: Volonté, temps, huile de la lanterne… On en gagne, on en perd.
+es: Voluntad, tiempo, aceite del farol… Se ganan y se pierden.
+
+fr: Enlève 1 à ta volonté.
+es: Resta 1 a tu voluntad.
+
+fr: On dit ce qui se passe à <span class="colle"><strong><span class="rep">zéro</span></strong>.</span>
+es: Se dice qué pasa al llegar a <span class="colle"><strong><span class="rep">cero</span></strong>.</span>
+
+fr: Un dé
+es: Un dado
+
+fr: On le lance : le hasard décide si l’on réussit.
+es: Se tira: el azar decide si sale bien.
+
+fr: De 4 à 6, tu réussis : va au 20. Sinon, va au 9.
+es: De 4 a 6, lo logras: ve al 20. Si no, ve al 9.
+
+fr: Sa règle reste toujours <span class="colle"><strong><span class="rep">la même</span></strong>.</span>
+es: Su regla es siempre <span class="colle"><strong><span class="rep">la misma</span></strong>.</span>
+
+fr: Le héros
+es: El héroe
+
+fr: C’est le personnage que joue le lecteur. Le livre peut en proposer plusieurs au choix.
+es: Es el personaje que juega el lector. El libro puede ofrecer varios para elegir.
+
+fr: Il a ses <span class="colle"><strong><span class="rep">compétences</span></strong> :</span> fort, malin…
+es: Tiene <span class="colle"><strong><span class="rep">habilidades</span></strong>:</span> fuerza, astucia…
+
+fr: Si ton personnage est fort, va au 18.
+es: Si tu personaje es fuerte, ve al 18.
+
+fr: Exemple : trois personnages au choix
+es: Ejemplo: tres personajes para elegir
+
+fr: Éclair : rapidité
+es: Rayo: rapidez
+
+fr: Lina
+es: Lucía
+
+fr: rapide · discrète
+es: rápida · sigilosa
+
+fr: Haltère : force
+es: Pesa: fuerza
+
+fr: Tom
+es: Hugo
+
+fr: fort · courageux
+es: fuerte · valiente
+
+fr: Loupe : curiosité
+es: Lupa: curiosidad
+
+fr: Zoé
+es: Elena
+
+fr: maline · curieuse
+es: astuta · curiosa
+
+fr: Exemple de feuille d'aventure remplie : Lina, rapide ; volonté passée de 5 à 3 ; une lanterne et une clé dans le sac ; sauvegarde à la scène 47 avec 4 points de volonté et une lanterne
+es: Ejemplo de hoja de aventura rellena: Lucía, rápida; la voluntad pasa de 5 a 3; un farol y una llave en la mochila; punto de guardado en la escena 47 con 4 puntos de voluntad y un farol
+
+fr: Feuille d’aventure
+es: Hoja de aventura
+
+fr: Nom
+es: Nombre
+
+fr: Lina, rapide
+es: Lucía, rápida
+
+fr: Volonté
+es: Voluntad
+
+fr: Sac
+es: Mochila
+
+fr: lanterne, clé
+es: farol, llave
+
+fr: Au 47
+es: En el 47
+
+fr: 4 points, lanterne
+es: 4 puntos, farol
+
+fr: Pour commencer, <strong>une seule règle de jeu suffit</strong>.
+es: Para empezar, <strong>basta una sola regla de juego</strong>.
+
+fr: Expliquons-la simplement <strong>au début du livre</strong>.
+es: Expliquémosla de forma sencilla <strong>al principio del libro</strong>.
+
+fr: Chaque objet et chaque capacité prévus doivent être utiles dans l’histoire.
+es: Cada objeto y cada habilidad deben servir para algo en la historia.
+
+fr: Rien ne doit punir le lecteur sans qu’il ait pu l’éviter. S’il choisit à droite ou à gauche <strong>sans aucun indice</strong>, et qu’à gauche un monstre le dévore, <strong>c’est injuste</strong> !
+es: Nada debe castigar al lector sin que haya podido evitarlo. Si elige un lado <strong>sin ninguna pista</strong> y allí lo devora un monstruo, <strong>¡es injusto!</strong>
+
+fr: <span class="n">6</span>Qui raconte ? À quel temps ?
+es: <span class="n">6</span>¿Quién cuenta? ¿En qué tiempo?
+
+fr: Mots à placer : <em>au passé · le lecteur · au présent · un personnage</em>
+es: Palabras para colocar: <em>en pasado · el lector · en presente · un personaje</em>
+
+fr: Qui est le héros ?
+es: ¿Quién es el héroe?
+
+fr: À quel temps ?
+es: ¿En qué tiempo?
+
+fr: Tu ouvres la porte.
+es: Abres la puerta.
+
+fr: le lecteur
+es: el lector
+
+fr: Lina ouvre la porte.
+es: Lucía abre la puerta.
+
+fr: au présent
+es: en presente
+
+fr: un personnage
+es: un personaje
+
+fr: Lina ouvrit la porte.
+es: Lucía abrió la puerta.
+
+fr: au passé
+es: en pasado
+
+fr: Dans tout le livre, on garde <strong>la même façon de raconter</strong> et <strong>le même temps</strong>.
+es: En todo el libro se mantiene <strong>la misma manera de contar</strong> y <strong>el mismo tiempo</strong>.
+
+fr: Leçon 1 · page 3 sur 3 · iletaituneclasse.com
+es: Lección 1 · página 3 de 3 · onceuponaclassroom.com/es

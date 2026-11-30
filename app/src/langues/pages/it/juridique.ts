@@ -41,7 +41,7 @@ const conditions: Document = {
       titre: "I tuoi contenuti",
       paragraphes: [
         "I testi, le immagini e i libri restano dei loro autori. Dai all’editore soltanto il diritto di conservarli, di mostrarli e di comporli per te, finché esiste il tuo account.",
-        "Sei responsabile di quello che tu e i tuoi alunni pubblicate o conservate con lo strumento. Prima di proporre un libro alla biblioteca del sito, fai firmare l’autorizzazione alla diffusione ai rappresentanti legali degli alunni.",
+        "Sei responsabile di quello che tu e i tuoi alunni pubblicate o conservate con lo strumento. Prima di proporre un libro alla biblioteca del sito, fai firmare l’autorizzazione alla diffusione ai rappresentanti legali degli alunni: un modello è fornito nella pagina Aiuto.",
       ],
     },
     {

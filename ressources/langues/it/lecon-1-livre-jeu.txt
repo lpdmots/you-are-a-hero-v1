@@ -1,0 +1,332 @@
+fr: Leçon 1 — Le livre dont tu es le héros
+it: Lezione 1 — Il librogame
+
+fr: Leçon 1 · comment est fait un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+it: Lezione 1 · com’è fatto un librogame<span class="seul-a-completer"> · da completare</span>
+
+fr: Le livre dont tu es le héros
+it: Il librogame
+
+fr: <span class="n">1</span>Un livre où le lecteur choisit
+it: <span class="n">1</span>Un libro in cui il lettore sceglie
+
+fr: Mots à placer : <em>mélangées · le lecteur · numérotées</em>
+it: Parole da inserire: <em>mescolate · il lettore · numerate</em>
+
+fr: Dans un livre dont tu es le héros, c’est <strong><span class="rep">le lecteur</span></strong> qui décide de la suite. Souvent, le livre lui parle avec « tu » : c’est lui, le héros.
+it: In un librogame è <strong><span class="rep">il lettore</span></strong> a decidere come continua la storia. Spesso il libro gli parla dandogli del «tu»: l’eroe è lui.
+
+fr: Le livre est généralement découpé en <strong>scènes <span class="rep">numérotées</span></strong>. Pour continuer, on se rend au numéro associé à notre choix.
+it: Di solito il libro è diviso in <strong>scene <span class="rep">numerate</span></strong>. Per continuare, si va al numero scelto.
+
+fr: Dans le livre, les scènes sont souvent <strong><span class="rep">mélangées</span></strong> : la scène suivante n’est pas forcément la suite de l’histoire.
+it: Nel libro le scene sono spesso <strong><span class="rep">mescolate</span></strong>: la scena dopo non sempre continua la storia.
+
+fr: <span class="n">2</span>Dans une scène
+it: <span class="n">2</span>Dentro una scena
+
+fr: Écris la bonne lettre dans chaque rond de la scène.
+it: Scrivi la lettera giusta in ogni cerchio della scena.
+
+fr: un <strong>indice</strong>, qui aide à choisir ;
+it: un <strong>indizio</strong>, che aiuta a scegliere;
+
+fr: les <strong>choix</strong> ;
+it: le <strong>scelte</strong>;
+
+fr: le <strong>numéro</strong> de la scène ;
+it: il <strong>numero</strong> della scena;
+
+fr: le <strong>renvoi</strong> : le numéro de la scène à lire ensuite ;
+it: il <strong>rimando</strong>: il numero della scena da leggere dopo;
+
+fr: le <strong>récit</strong> : ce qui arrive au héros.
+it: il <strong>racconto</strong>: che cosa succede all’eroe.
+
+fr: Exemple de scène
+it: Esempio di scena
+
+fr: <span class="r r-marge">E</span>Tu arrives au bord de la rivière. Le vieux pont de bois grince dans le vent, et <span class="r">A</span><u>deux planches sont cassées</u>. Plus loin, une barque est attachée à un arbre.
+it: <span class="r r-marge">E</span>Arrivi in riva al fiume. Il vecchio ponte di legno scricchiola nel vento, e <span class="r">A</span><u>due assi sono rotte</u>. Più in là, una barca è legata a un albero.
+
+fr: Si tu traverses le pont, va au <b>31</b>. <span class="r">D</span>
+it: Se attraversi il ponte, vai al <b>31</b>. <span class="r">D</span>
+
+fr: Si tu prends la barque, va au <b>8</b>.
+it: Se prendi la barca, vai all’<b>8</b>.
+
+fr: <strong>À l’oral</strong> · Si tu prends la barque, à quel numéro dois-tu te rendre ? Ce numéro correspond-il à la page du livre ?
+it: <strong>A voce</strong> · Se prendi la barca, a quale numero devi andare? Questo numero corrisponde alla pagina del libro?
+
+fr: Il était une classe
+it: Once Upon a Classroom
+
+fr: Leçon 1 · page 1 sur 3 · iletaituneclasse.com
+it: Lezione 1 · pagina 1 di 3 · onceuponaclassroom.com/it
+
+fr: <span class="n">3</span>Les chemins
+it: <span class="n">3</span>I percorsi
+
+fr: Mots à placer : <em>le détour · se retrouvent · l’arbre · le carrefour · se séparent · les branches</em>
+it: Parole da inserire: <em>la deviazione · si ritrovano · l’albero · il crocevia · si separano · i rami</em>
+
+fr: <strong>Un rond</strong> représente une scène ; <strong>une flèche</strong> indique où aller.
+it: <strong>Un cerchio</strong> rappresenta una scena; <strong>una freccia</strong> indica dove andare.
+
+fr: L’arbre
+it: L’albero
+
+fr: À chaque étape, deux chemins qui ne se rejoignent jamais : trois décisions successives donnent huit fins
+it: A ogni tappa, due percorsi che non si ricongiungono mai: tre decisioni di fila danno otto finali
+
+fr: 8 fins !
+it: 8 finali!
+
+fr: C’est le <strong>dessin de tous les chemins</strong> de l’histoire. Ici, chaque étape propose <strong>deux possibilités</strong> qui ne se rejoignent jamais : trois décisions successives donnent <strong>8 fins</strong>. Avec dix, il y en aurait <strong>1 024</strong> !
+it: È il <strong>disegno di tutti i percorsi</strong> della storia. Qui ogni tappa propone <strong>due possibilità</strong> che non si ricongiungono mai: tre decisioni di fila danno <strong>8 finali</strong>. Con dieci, sarebbero <strong>1024</strong>!
+
+fr: Les chemins <span class="colle"><strong><span class="rep">se séparent</span></strong>,</span> puis <span class="colle"><strong><span class="rep">se retrouvent</span></strong>.</span> Trois formes à combiner :
+it: I percorsi <span class="colle"><strong><span class="rep">si separano</span></strong>,</span> poi <span class="colle"><strong><span class="rep">si ritrovano</span></strong>.</span> Tre forme da combinare:
+
+fr: Les branches
+it: I rami
+
+fr: Trois chemins partent d'une scène et arrivent tous à la même scène
+it: Tre percorsi partono da una scena e arrivano tutti alla stessa scena
+
+fr: la même scène
+it: la stessa scena
+
+fr: Les chemins se séparent, puis se rejoignent à <strong>une même scène</strong>. Le lecteur peut y arriver par des chemins différents.
+it: I percorsi si separano, poi si ricongiungono in <strong>una stessa scena</strong>. Il lettore può arrivarci da strade diverse.
+
+fr: Le carrefour
+it: Il crocevia
+
+fr: Le lecteur part d'une scène vers deux lieux, revient chaque fois, puis continue
+it: Il lettore parte da una scena verso due luoghi, ogni volta torna indietro, poi prosegue
+
+fr: on revient ici
+it: si torna qui
+
+fr: Le lecteur <strong>revient au même endroit</strong> pour essayer d’autres chemins, puis continue. Cela permet d’<strong>explorer un lieu</strong>.
+it: Il lettore <strong>torna nello stesso punto</strong> per provare altre strade, poi prosegue. Così può <strong>esplorare un luogo</strong>.
+
+fr: Le détour
+it: La deviazione
+
+fr: Le chemin principal va tout droit ; une scène de plus, facultative, rejoint le même chemin
+it: Il percorso principale va dritto; una scena in più, facoltativa, si ricongiunge allo stesso percorso
+
+fr: un secret,
+it: un segreto,
+
+fr: un objet
+it: un oggetto
+
+fr: <strong>Une scène en plus</strong>, visitée au choix. On peut y découvrir un secret ou un objet, puis <strong>rejoindre le chemin principal</strong>.
+it: <strong>Una scena in più</strong>, se il lettore vuole. Lì può scoprire un segreto o un oggetto, poi <strong>ritrova il percorso principale</strong>.
+
+fr: Pour écrire notre livre
+it: Per scrivere il nostro libro
+
+fr: Faire se rejoindre des chemins limite le nombre de scènes à écrire. La scène commune doit convenir à <strong>tous ceux qui y arrivent</strong> : après le pont ou la barque, chacun arrive sur l’autre rive.
+it: Se i percorsi si ricongiungono, ci sono meno scene da scrivere. La scena comune deve andare bene per <strong>tutti quelli che ci arrivano</strong>: dopo il ponte o la barca, tutti arrivano sull’altra riva.
+
+fr: <span class="n">4</span>Les fins
+it: <span class="n">4</span>I finali
+
+fr: Mots à placer : <em>FIN · sauvegardes · plusieurs</em>
+it: Parole da inserire: <em>FINE · salvataggi · diversi</em>
+
+fr: Un livre-jeu peut avoir <strong><span class="rep">plusieurs</span></strong> fins : bonnes, mauvaises, ou entre les deux. Le mot <span class="colle">« <span class="rep">FIN</span> »</span> indique que l’aventure est terminée. On peut alors recommencer.
+it: Un librogame può avere <strong><span class="rep">diversi</span></strong> finali: belli, brutti o così così. La parola <span class="colle">«<span class="rep">FINE</span>»</span> indica che l’avventura è terminata. Allora si può ricominciare.
+
+fr: Certains livres proposent des <strong><span class="rep">sauvegardes</span></strong>.
+it: In alcuni libri ci sono dei <strong><span class="rep">salvataggi</span></strong>.
+
+fr: Le lecteur note le numéro d’une scène, ses objets et ses points à ce moment-là. S’il perd, il reprend à cette scène avec <strong>ce qu’il avait noté</strong>.
+it: Il lettore annota il numero di una scena, i suoi oggetti e i suoi punti in quel momento. Se perde, riparte da quella scena con <strong>quello che aveva annotato</strong>.
+
+fr: Le lecteur note la scène 47 ; après une mauvaise fin, il reprend au 47
+it: Il lettore annota la scena 47; dopo un brutto finale, riparte dal 47
+
+fr: sauvegarde
+it: salvataggio
+
+fr: bonne fin
+it: bel finale
+
+fr: mauvaise fin
+it: brutto finale
+
+fr: on reprend au 47
+it: si riparte dal 47
+
+fr: Leçon 1 · page 2 sur 3 · iletaituneclasse.com
+it: Lezione 1 · pagina 2 di 3 · onceuponaclassroom.com/it
+
+fr: <span class="n">5</span>Les règles du jeu
+it: <span class="n">5</span>Le regole del gioco
+
+fr: Mots à placer : <em>zéro · le héros · plus tard · des points · compétences · un dé · la même · des objets</em>
+it: Parole da inserire: <em>zero · l’eroe · più tardi · i punti · abilità · un dado · la stessa · gli oggetti</em>
+
+fr: Certains livres ajoutent des règles de jeu. Le lecteur les suit sur sa <strong>feuille d’aventure</strong>.
+it: Alcuni libri aggiungono delle regole. Il lettore le segue sulla sua <strong>scheda d’avventura</strong>.
+
+fr: Des objets
+it: Gli oggetti
+
+fr: On les ramasse en chemin et on les garde : une clé, une lanterne… Ils peuvent ouvrir un choix.
+it: Si raccolgono lungo la strada e si tengono: una chiave, una lanterna… Possono sbloccare una scelta.
+
+fr: Si tu as la clé, va au 31.
+it: Se hai la chiave, vai al 31.
+
+fr: On les note pour s’en servir <span class="colle"><strong><span class="rep">plus tard</span></strong>.</span>
+it: Si annotano per usarli <span class="colle"><strong><span class="rep">più tardi</span></strong>.</span>
+
+fr: Des points
+it: I punti
+
+fr: Volonté, temps, huile de la lanterne… On en gagne, on en perd.
+it: Volontà, tempo, olio della lanterna… Si guadagnano e si perdono.
+
+fr: Enlève 1 à ta volonté.
+it: Togli 1 alla tua volontà.
+
+fr: On dit ce qui se passe à <span class="colle"><strong><span class="rep">zéro</span></strong>.</span>
+it: Il libro dice cosa succede a <span class="colle"><strong><span class="rep">zero</span></strong>.</span>
+
+fr: Un dé
+it: Un dado
+
+fr: On le lance : le hasard décide si l’on réussit.
+it: Si lancia: il caso decide se l’eroe ce la fa.
+
+fr: De 4 à 6, tu réussis : va au 20. Sinon, va au 9.
+it: Da 4 a 6, ce la fai: vai al 20. Altrimenti, vai al 9.
+
+fr: Sa règle reste toujours <span class="colle"><strong><span class="rep">la même</span></strong>.</span>
+it: La sua regola resta sempre <span class="colle"><strong><span class="rep">la stessa</span></strong>.</span>
+
+fr: Le héros
+it: L’eroe
+
+fr: C’est le personnage que joue le lecteur. Le livre peut en proposer plusieurs au choix.
+it: È il personaggio con cui gioca il lettore. Il libro può proporne più di uno.
+
+fr: Il a ses <span class="colle"><strong><span class="rep">compétences</span></strong> :</span> fort, malin…
+it: Ha le sue <span class="colle"><strong><span class="rep">abilità</span></strong>:</span> è forte, furbo…
+
+fr: Si ton personnage est fort, va au 18.
+it: Se il tuo personaggio è forte, vai al 18.
+
+fr: Exemple : trois personnages au choix
+it: Esempio: tre personaggi a scelta
+
+fr: Éclair : rapidité
+it: Fulmine: velocità
+
+fr: Lina
+it: Giulia
+
+fr: rapide · discrète
+it: veloce · attenta
+
+fr: Haltère : force
+it: Manubrio: forza
+
+fr: Tom
+it: Luca
+
+fr: fort · courageux
+it: forte · coraggioso
+
+fr: Loupe : curiosité
+it: Lente: curiosità
+
+fr: Zoé
+it: Anna
+
+fr: maline · curieuse
+it: furba · curiosa
+
+fr: Exemple de feuille d'aventure remplie : Lina, rapide ; volonté passée de 5 à 3 ; une lanterne et une clé dans le sac ; sauvegarde à la scène 47 avec 4 points de volonté et une lanterne
+it: Esempio di scheda d’avventura compilata: Giulia, veloce; volontà scesa da 5 a 3; una lanterna e una chiave nello zaino; salvataggio alla scena 47 con 4 punti di volontà e una lanterna
+
+fr: Feuille d’aventure
+it: Scheda d’avventura
+
+fr: Nom
+it: Nome
+
+fr: Lina, rapide
+it: Giulia, veloce
+
+fr: Volonté
+it: Volontà
+
+fr: Sac
+it: Zaino
+
+fr: lanterne, clé
+it: lanterna, chiave
+
+fr: Au 47
+it: Al 47
+
+fr: 4 points, lanterne
+it: 4 punti, lanterna
+
+fr: Pour commencer, <strong>une seule règle de jeu suffit</strong>.
+it: Per cominciare, <strong>basta una sola regola</strong>.
+
+fr: Expliquons-la simplement <strong>au début du livre</strong>.
+it: Spieghiamola in modo semplice <strong>all’inizio del libro</strong>.
+
+fr: Chaque objet et chaque capacité prévus doivent être utiles dans l’histoire.
+it: Ogni oggetto e ogni abilità devono servire nella storia.
+
+fr: Rien ne doit punir le lecteur sans qu’il ait pu l’éviter. S’il choisit à droite ou à gauche <strong>sans aucun indice</strong>, et qu’à gauche un monstre le dévore, <strong>c’est injuste</strong> !
+it: Niente deve punire il lettore senza che abbia potuto evitarlo. Se sceglie destra o sinistra <strong>senza nessun indizio</strong>, e a sinistra un mostro lo divora, <strong>non è giusto</strong>!
+
+fr: <span class="n">6</span>Qui raconte ? À quel temps ?
+it: <span class="n">6</span>Chi racconta? In quale tempo?
+
+fr: Mots à placer : <em>au passé · le lecteur · au présent · un personnage</em>
+it: Parole da inserire: <em>al passato · il lettore · al presente · un personaggio</em>
+
+fr: Qui est le héros ?
+it: Chi è l’eroe?
+
+fr: À quel temps ?
+it: In quale tempo?
+
+fr: Tu ouvres la porte.
+it: Tu apri la porta.
+
+fr: le lecteur
+it: il lettore
+
+fr: Lina ouvre la porte.
+it: Giulia apre la porta.
+
+fr: au présent
+it: al presente
+
+fr: un personnage
+it: un personaggio
+
+fr: Lina ouvrit la porte.
+it: Giulia aprì la porta.
+
+fr: au passé
+it: al passato
+
+fr: Dans tout le livre, on garde <strong>la même façon de raconter</strong> et <strong>le même temps</strong>.
+it: In tutto il libro si tengono <strong>lo stesso modo di raccontare</strong> e <strong>lo stesso tempo</strong>.
+
+fr: Leçon 1 · page 3 sur 3 · iletaituneclasse.com
+it: Lezione 1 · pagina 3 di 3 · onceuponaclassroom.com/it

@@ -1,0 +1,350 @@
+fr: J’enquête sur un livre-jeu - Bouquin mène l’enquête
+it: Indago su un librogame - Bouquin indaga
+
+fr: Bouquin mène l’enquête · Recherche<span class="seul-complet"> · Corrigé</span>
+it: Bouquin indaga · Ricerca<span class="seul-complet"> · Soluzioni</span>
+
+fr: Explorer les chemins
+it: Esplorare i percorsi
+
+fr: Lis et joue une première fois. Puis garde le livre ouvert : retourne dans les passages pour explorer d’autres chemins.
+it: Leggi e gioca una prima volta. Poi, a libro aperto, esplora altri percorsi.
+
+fr: <span class="n">1</span>Je reconstruis le début
+it: <span class="n">1</span>Ricostruisco l’inizio
+
+fr: Explore tous les chemins de « Qui a pris le livre ? » jusqu’au couloir noir. Écris les noms proposés dans les cases. Utilise chaque nom une fois. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+it: Esplora tutti i percorsi da «Chi ha preso il libro?» fino al corridoio buio. Scrivi nelle caselle i nomi proposti. Usa ogni nome una volta. <span class="aller" title="Scena da rileggere nel libro">n. 24</span>
+
+fr: <strong>Scènes à placer :</strong> Pacha le chat ? · Le couloir noir · Cracher du feu · Jacasse la pie ? · Voler · La porte fermée · Raté : il retombe · Miette la souris ? · Passer dessous
+it: <strong>Scene da inserire:</strong> Pascià il gatto? · Il corridoio buio · Sputare fuoco · Ciarla la gazza? · Volare · La porta chiusa · Niente: cade giù · Miette la topina? · Passare sotto
+
+fr: Une case représente une scène. Une flèche indique où le récit peut continuer.
+it: Una casella rappresenta una scena. Una freccia indica dove può continuare il racconto.
+
+fr: L’arbre du début : depuis « Qui a pris le livre ? », trois chemins (Pacha le chat, Miette la souris, Jacasse la pie) se retrouvent à la porte fermée ; de la porte, « Passer dessous », « Cracher du feu », « Voler » (puis « Raté : il retombe ») et la chaise, tout droit, mènent tous au couloir noir
+it: L’albero dell’inizio: da «Chi ha preso il libro?», tre percorsi (Pascià il gatto, Miette la topina, Ciarla la gazza) si ritrovano alla porta chiusa; dalla porta, «Passare sotto», «Sputare fuoco», «Volare» (poi «Niente: cade giù») e la sedia, dritto, portano tutti al corridoio buio
+
+fr: Qui a pris le livre ?
+it: Chi ha preso il libro?
+
+fr: Pacha le chat ?
+it: Pascià il gatto?
+
+fr: Miette la souris ?
+it: Miette la topina?
+
+fr: Jacasse la pie ?
+it: Ciarla la gazza?
+
+fr: La porte fermée
+it: La porta chiusa
+
+fr: Passer dessous
+it: Passare sotto
+
+fr: Cracher du feu
+it: Sputare fuoco
+
+fr: Voler
+it: Volare
+
+fr: Raté : il retombe
+it: Niente: cade giù
+
+fr: Le couloir noir
+it: Il corridoio buio
+
+fr: Quel choix permet de passer directement de la porte au couloir ? <span class="aller" title="Scène à relire dans le livre">n° 15</span>
+it: Quale scelta permette di passare direttamente dalla porta al corridoio? <span class="aller" title="Scena da rileggere nel libro">n. 15</span>
+
+fr: Pousser une chaise.
+it: Spingere una sedia.
+
+fr: Quel choix peut ajouter une scène en cas d’échec ? Pourquoi ? <span class="aller" title="Scène à relire dans le livre">n° 15</span>
+it: Quale scelta può aggiungere una scena, se va male? Perché? <span class="aller" title="Scena da rileggere nel libro">n. 15</span>
+
+fr: Voler : si le dé donne 1 ou 2, Bouquin retombe.
+it: Volare: se il dado dà 1 o 2, Bouquin cade giù.
+
+fr: Colorie les cases où plusieurs chemins se rejoignent.
+it: Colora le caselle in cui più percorsi si ricongiungono.
+
+fr: Colorier « La porte fermée » et « Le couloir noir ». Les trois suspects peuvent être intervertis, ainsi que « Passer dessous » et « Cracher du feu ».
+it: Colorare «La porta chiusa» e «Il corridoio buio». I tre sospetti si possono scambiare, e così «Passare sotto» e «Sputare fuoco».
+
+fr: Si les chemins ne se rejoignaient jamais, faudrait-il écrire plus ou moins de scènes ? Pourquoi ?
+it: Se i percorsi non si ricongiungessero mai, bisognerebbe scrivere più scene o meno scene? Perché?
+
+fr: Plus de scènes : chaque branche continuerait séparément. En se rejoignant, les chemins partagent une même suite.
+it: Più scene: ogni ramo continuerebbe per conto suo. Ricongiungendosi, i percorsi hanno lo stesso seguito.
+
+fr: <span class="n">2</span>Je distingue le héros et le lecteur
+it: <span class="n">2</span>Distinguo l’eroe e il lettore
+
+fr: « Bouquin descend de l’étagère. » <span class="aller" title="Scène à relire dans le livre">n° 1</span>
+it: «Bouquin scende dallo scaffale.» <span class="aller" title="Scena da rileggere nel libro">n. 1</span>
+
+fr: « À ton avis, qui a pris le livre ? » <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+it: «Secondo te, chi ha preso il libro?» <span class="aller" title="Scena da rileggere nel libro">n. 24</span>
+
+fr: Dans cette histoire, qui est le héros ? <span class="cases"><span class="cocher">le lecteur (« tu »)</span><span class="cocher coche">un personnage (« il » ou « elle »)</span></span>
+it: In questa storia, chi è l’eroe? <span class="cases"><span class="cocher">il lettore («tu»)</span><span class="cocher coche">un personaggio («lui» o «lei»)</span></span>
+
+fr: Le récit est au : <span class="cases"><span class="cocher coche">présent</span><span class="cocher">passé</span></span>
+it: Il racconto è al: <span class="cases"><span class="cocher coche">presente</span><span class="cocher">passato</span></span>
+
+fr: Dans la seconde phrase, « ton » désigne <span class="rep">le lecteur</span>.
+it: Nella seconda frase, «te» indica <span class="rep">il lettore</span>.
+
+fr: Il était une classe
+it: Once Upon a Classroom
+
+fr: Recherche · page 1 sur 4 · iletaituneclasse.com/bibliotheque
+it: Ricerca · pagina 1 di 4 · onceuponaclassroom.com/it/biblioteca
+
+fr: Examiner les choix
+it: Esaminare le scelte
+
+fr: Observe cet extrait. Appuie-toi sur ses indices pour expliquer ce que tu choisirais.
+it: Osserva questo brano. Usa i suoi indizi per spiegare che cosa sceglieresti.
+
+fr: <span class="n">3</span>Je repère comment continuer
+it: <span class="n">3</span>Capisco come continuare
+
+fr: Peu à peu, les yeux de Bouquin s’habituent au noir. Par terre, dans la poussière, il découvre une longue trace : Miette a traîné le livre jusqu’ici. <span class="indice surligne">Il doit être bien lourd pour elle !</span> Bouquin la suit sur la pointe des pattes, jusqu’au bout du couloir. Là, le concierge a passé le balai : la trace s’arrête net.
+it: Un po’ alla volta, gli occhi di Bouquin si abituano al buio. Per terra, nella polvere, scopre una lunga traccia: Miette ha trascinato il libro fin qui. <span class="indice surligne">Dev’essere proprio pesante per lei!</span> Bouquin la segue in punta di zampe, fino in fondo al corridoio. Lì il custode ha passato la scopa: la traccia finisce di colpo.
+
+fr: Bouquin regarde autour de lui. Trois chemins s’offrent à lui. L’escalier monte à l’étage. Juste devant, c’est la loge du concierge, <span class="indice surligne">où habite Pacha</span>. Et sur sa droite, il y a la porte de la bibliothèque.
+it: Bouquin si guarda intorno. Ha davanti tre strade. La scala sale al piano di sopra. Proprio di fronte c’è la guardiola del custode, <span class="indice surligne">dove abita Pascià</span>. E alla sua destra c’è la porta della biblioteca.
+
+fr: Monter l’escalier : va au <span class="numero-repere">16</span>.
+it: Salire la scala: vai al <span class="numero-repere">16</span>.
+
+fr: Aller à la loge du concierge : va au <span class="numero-repere">9</span>.
+it: Andare alla guardiola del custode: vai al <span class="numero-repere">9</span>.
+
+fr: Entrer dans la bibliothèque : va au <span class="numero-repere">2</span>.
+it: Entrare in biblioteca: vai al <span class="numero-repere">2</span>.
+
+fr: Souligne les choix. Dans chaque choix, entoure le numéro qui indique où continuer.
+it: Sottolinea le scelte. In ogni scelta, cerchia il numero che indica dove continuare.
+
+fr: Les choix se trouvent <span class="rep">après</span> le récit.
+it: Le scelte si trovano <span class="rep">dopo</span> il racconto.
+
+fr: Sur un livre imprimé, que fais-tu après avoir choisi ?
+it: In un libro stampato, che cosa fai dopo aver scelto?
+
+fr: Je vais à la scène qui porte le numéro associé à mon choix.
+it: Vado alla scena con il numero della mia scelta.
+
+fr: Le numéro du renvoi est-il forcément le numéro d’une page du livre ? <span class="cases"><span class="cocher">oui</span><span class="cocher coche">non</span></span>
+it: Il numero del rimando è per forza il numero di una pagina del libro? <span class="cases"><span class="cocher">sì</span><span class="cocher coche">no</span></span>
+
+fr: Le renvoi indique le numéro d’une scène, qui peut être différent du numéro de la page. En lecture en ligne, on clique sur le choix.
+it: Il rimando indica il numero di una scena, che può essere diverso dal numero della pagina. Online si clicca sulla scelta.
+
+fr: <span class="n">4</span>Je donne mon avis et je le justifie
+it: <span class="n">4</span>Do il mio parere e lo spiego
+
+fr: Pour chaque choix :<br>a. Coche « bon » ou « mauvais ».<br>b. Cherche les indices dans l’extrait et surligne-les.<br>c. Explique pourquoi tu ferais ce choix ou non.
+it: Per ogni scelta:<br>a. Segna «giusta» o «sbagliata».<br>b. Cerca gli indizi nel brano ed evidenziali.<br>c. Spiega perché faresti o no questa scelta.
+
+fr: Monter l’escalier
+it: Salire la scala
+
+fr: bon
+it: giusta
+
+fr: mauvais
+it: sbagliata
+
+fr: Je ne monterais pas : le livre semble trop lourd pour Miette.
+it: Non salirei: il libro sembra troppo pesante per Miette.
+
+fr: Aller à la loge du concierge
+it: Andare alla guardiola del custode
+
+fr: Je n’irais pas : Miette éviterait le chat qui habite dans la loge.
+it: Non ci andrei: Miette eviterebbe il gatto che abita nella guardiola.
+
+fr: Entrer dans la bibliothèque
+it: Entrare in biblioteca
+
+fr: J’irais : c’est la piste la plus probable si on écarte les deux autres.
+it: Ci andrei: è la pista più probabile, se si scartano le altre due.
+
+fr: On juge ici les pistes pour retrouver Miette. Accepter toute formulation qui relie le choix aux indices : le poids du livre, la présence de Pacha, puis l’élimination des deux autres pistes.
+it: Qui si giudicano le piste per ritrovare Miette. Accettare qualsiasi formulazione che colleghi la scelta agli indizi: il peso del libro, la presenza di Pascià, poi l’esclusione delle altre due piste.
+
+fr: Recherche · page 2 sur 4 · iletaituneclasse.com/bibliotheque
+it: Ricerca · pagina 2 di 4 · onceuponaclassroom.com/it/biblioteca
+
+fr: Des indices… et du hasard
+it: Gli indizi… e il caso
+
+fr: Certains choix se préparent en observant ou en se souvenant. Pour d’autres, il faut tenter sa chance.
+it: Per alcune scelte si osserva o si ricorda. Per altre si tenta la fortuna.
+
+fr: <span class="n">5</span>Je relie un indice à un choix
+it: <span class="n">5</span>Collego un indizio a una scelta
+
+fr: Sur le bureau · Lis l’extrait. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+it: Sulla cattedra · Leggi il brano. <span class="aller" title="Scena da rileggere nel libro">n. 24</span>
+
+fr: Dans cette poudre, Bouquin découvre de toutes petites traces de pattes, avec <span class="indice">un long trait fin qui court entre elles</span>.
+it: In quella polvere Bouquin scopre delle impronte piccolissime, con <span class="indice">un segno lungo e sottile che corre in mezzo</span>.
+
+fr: Souligne l’indice. Quel suspect te fait-il choisir ? Explique.
+it: Sottolinea l’indizio. Quale sospetto ti fa scegliere? Spiega.
+
+fr: Miette : le long trait fait penser à la queue de la souris.
+it: Miette: il segno lungo fa pensare alla coda della topina.
+
+fr: Au pied de la lampe · Souviens-toi du début du livre. <span class="aller" title="Scène à relire dans le livre">n° 17</span>
+it: Ai piedi della lampada · Ricordati l’inizio del libro. <span class="aller" title="Scena da rileggere nel libro">n. 17</span>
+
+fr: Au pied de la lampe, Bouquin découvre trois pistes. La première est semée de miettes de papier bleu, la deuxième de feuilles de classeur, la troisième de miettes de papier rouge.
+it: Ai piedi della lampada, Bouquin scopre tre piste. La prima è cosparsa di briciole di carta blu, la seconda di fogli di quaderno, la terza di briciole di carta rossa.
+
+fr: Je suivrais <span class="rep">les miettes rouges</span>.
+it: Seguirei <span class="rep">le briciole rosse</span>.
+
+fr: Quel détail lu plus tôt t’aide à choisir ? <span class="aller" title="Scène à relire dans le livre">n° 1</span>
+it: Quale dettaglio letto prima ti aiuta a scegliere? <span class="aller" title="Scena da rileggere nel libro">n. 1</span>
+
+fr: Le livre de la maîtresse est rouge.
+it: Il libro della maestra è rosso.
+
+fr: Dans le couloir noir · Retourne dans le livre. <span class="aller" title="Scène à relire dans le livre">n° 10</span>
+it: Nel corridoio buio · Torna nel libro. <span class="aller" title="Scena da rileggere nel libro">n. 10</span>
+
+fr: Quel indice avertit Bouquin qu’allumer la lumière est risqué ?
+it: Quale indizio avverte Bouquin che accendere la luce è rischioso?
+
+fr: La télévision et sa lueur bleue indiquent que le concierge est encore là.
+it: La televisione e la sua luce azzurra dicono che il custode è ancora lì.
+
+fr: Faire préciser le lien à l’oral : la lumière peut attirer le concierge, qui risque de découvrir Bouquin.
+it: Far precisare il legame a voce: la luce può attirare il custode, che rischia di scoprire Bouquin.
+
+fr: <span class="n">6</span>Je découvre ce que décide le dé
+it: <span class="n">6</span>Scopro che cosa decide il dado
+
+fr: Avant de choisir de voler vers la poignée, sait-on déjà que Bouquin vole mal ? Quel passage nous l’apprend ?
+it: Prima di scegliere di volare verso la maniglia, si sa già che Bouquin vola male? Come lo sai?
+
+fr: Oui. Au début, Jacasse se moque de lui : ses ailes sont trop petites pour bien voler.
+it: Sì. All’inizio Ciarla lo prende in giro: ha le ali troppo piccole per volare bene.
+
+fr: Relis ensuite le passage où Bouquin vole vers la poignée, puis complète le tableau. <span class="aller" title="Scène à relire dans le livre">n° 23</span>
+it: Poi rileggi la scena in cui Bouquin vola verso la maniglia, e completa la tabella. <span class="aller" title="Scena da rileggere nel libro">n. 23</span>
+
+fr: Résultat du dé
+it: Risultato del dado
+
+fr: Ce qui arrive à Bouquin
+it: Che cosa succede a Bouquin
+
+fr: 1 ou 2
+it: 1 o 2
+
+fr: Il retombe.
+it: Cade giù.
+
+fr: 3, 4, 5 ou 6
+it: 3, 4, 5 o 6
+
+fr: Il atteint la poignée et ouvre la porte.
+it: Arriva alla maniglia e apre la porta.
+
+fr: <strong>À l’oral.</strong> Pourquoi peut-on dire que voler est un choix risqué ?
+it: <strong>A voce.</strong> Perché si può dire che volare è una scelta rischiosa?
+
+fr: La réussite n’est pas certaine : le dé peut faire échouer Bouquin. En cas de chute, il perd du temps.
+it: Non è sicuro riuscirci: il dado può far fallire Bouquin. Se cade, perde tempo.
+
+fr: Recherche · page 3 sur 4 · iletaituneclasse.com/bibliotheque
+it: Ricerca · pagina 3 di 4 · onceuponaclassroom.com/it/biblioteca
+
+fr: Jouer avec les règles
+it: Giocare con le regole
+
+fr: Observe le compteur, compare les fins, puis donne ton avis sur la façon de jouer.
+it: Osserva il contatore, confronta i finali, poi dai il tuo parere sul modo di giocare.
+
+fr: <span class="n">7</span>Je comprends le compteur
+it: <span class="n">7</span>Capisco il contatore
+
+fr: Voici une règle du livre. Applique-la dans les deux situations du tableau : calcule le nouveau temps, puis coche la suite.
+it: Ecco una regola del libro. Applicala ai due casi della tabella: calcola il nuovo tempo e segna il seguito.
+
+fr: Ajoute 1 à ton temps.
+it: Aggiungi 1 al tuo tempo.
+
+fr: Si ton temps est à 3, va au 20. Sinon, va au 2.
+it: Se il tuo tempo è a 3, vai al 20. Altrimenti, vai al 2.
+
+fr: Ici, au 20, Bouquin arrive trop tard. Au 2, l’enquête continue.
+it: Qui, al 20, Bouquin arriva troppo tardi. Al 2, l’indagine continua.
+
+fr: Temps avant
+it: Tempo prima
+
+fr: Temps après + 1
+it: Tempo dopo + 1
+
+fr: La suite à suivre
+it: Il seguito
+
+fr: continuer
+it: continuare
+
+fr: arriver trop tard
+it: arrivare troppo tardi
+
+fr: Le compteur augmente quand Bouquin perd du temps. Il ne représente pas le temps qu’il lui reste.
+it: Il contatore aumenta quando Bouquin perde tempo. Non rappresenta il tempo che gli resta.
+
+fr: <span class="n">8</span>Je compare les fins
+it: <span class="n">8</span>Confronto i finali
+
+fr: Retourne dans le livre pour découvrir les deux fins. Pour chacune, indique ce qui arrive au livre de la maîtresse. <span class="aller" title="Scène à relire dans le livre">n° 22 · n° 20</span>
+it: Scopri i due finali nel libro. Per ciascuno, scrivi che cosa succede al libro della maestra. <span class="aller" title="Scena da rileggere nel libro">n. 22 · n. 20</span>
+
+fr: Bouquin arrive à temps
+it: Bouquin arriva in tempo
+
+fr: Le livre revient sur le bureau, avec un coin grignoté.
+it: Il libro torna sulla cattedra, con un angolo rosicchiato.
+
+fr: Bouquin arrive trop tard
+it: Bouquin arriva troppo tardi
+
+fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
+it: Miette ha mangiato le ultime pagine. Bouquin scrive un nuovo finale.
+
+fr: Après la fin où Bouquin arrive trop tard, que peux-tu faire pour essayer un autre chemin ?
+it: Dopo il finale in cui Bouquin arriva troppo tardi, che cosa puoi fare per provare un altro percorso?
+
+fr: Recommencer au début et faire d’autres choix.
+it: Ricominciare dall’inizio e fare altre scelte.
+
+fr: <strong>À l’oral.</strong> Tous les mauvais choix font-ils finir l’aventure immédiatement ? Appuie-toi sur un exemple.
+it: <strong>A voce.</strong> Tutte le scelte sbagliate fanno finire subito l’avventura? Fai un esempio.
+
+fr: Non. Un détour peut seulement coûter du temps : on continue tant que le compteur n’a pas atteint 3.
+it: No. Una deviazione può costare solo tempo: si continua finché il contatore non arriva a 3.
+
+fr: <span class="n">9</span>Je donne mon avis de joueur
+it: <span class="n">9</span>Do il mio parere di giocatore
+
+fr: Qu’est-ce qui t’a plu ou déplu dans la façon de jouer ? Donne un exemple du livre.
+it: Che cosa ti è piaciuto o non ti è piaciuto nel modo di giocare? Fai un esempio del libro.
+
+fr: Réponse personnelle, positive ou négative, justifiée par un exemple du livre.
+it: Risposta personale, positiva o negativa, spiegata con un esempio del libro.
+
+fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
+it: Ricerca · pagina 4 di 4 · onceuponaclassroom.com/it/biblioteca

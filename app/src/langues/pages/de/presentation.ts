@@ -48,7 +48,7 @@ export const presentation: PagesPubliques["presentation"] = {
     accueil: ["Startseite", "die App, die beiden Arten von Geschichten, ein Projekt in drei Phasen, Bücher aus einer Klasse, die Preise."],
     bibliotheque: ["Die Bibliothek", "Spielbücher und Geschichten, von Klassen mit der App geschrieben, kostenlos online zu lesen, ohne Konto; vorerst auf Französisch."],
     aide: ["Hilfe", "häufige Fragen (Alter der Kinder, Dauer eines Projekts, Geräte, Preise) und Vorlagen zum Herunterladen."],
-    ressources: "Merkblätter, Arbeitsblätter, Plakate und Elternbrief zum Drucken, kostenlos, nach den Phasen des Projekts geordnet.",
+    ressources: "Merkblätter, Erkundungsblätter, Plakate und Elternbrief zum Drucken, kostenlos, nach den Phasen des Projekts geordnet, mit den Bezügen zum Lehrplan.",
     guide: "die Methode eines Grundschullehrers in fünfzehn Fragen, vom Lesen von Spielbüchern bis zum Druck; mit seinen echten Zahlen (sechs Jahre Bücher, zwei Bücher mit 213 und 323 Szenen).",
     auteurSeul: "für Erwachsene, die ihr Spielbuch allein schreiben, ohne Klasse; die Wege, das Schreiben der Szenen, das PDF zum Drucken.",
     professeurs: "für Fremdsprachenlehrkräfte: die Sprache des Buches, die der Oberfläche, was jedes Niveau schreibt.",

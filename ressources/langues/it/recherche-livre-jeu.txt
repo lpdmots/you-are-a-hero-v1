@@ -1,0 +1,324 @@
+fr: J’enquête sur un livre-jeu — recherche générale
+it: Indago su un librogame — ricerca generale
+
+fr: Mon livre-jeu · Recherche<span class="seul-complet"> · Repères pour l’enseignant</span>
+it: Il mio librogame · Ricerca<span class="seul-complet"> · Indicazioni per l’insegnante</span>
+
+fr: Explorer les chemins
+it: Esplorare i percorsi
+
+fr: Lis et joue, puis explore d’autres chemins. Garde le livre ouvert pour chercher comment il est construit.
+it: Leggi e gioca, poi esplora altri percorsi. Tieni aperto il libro: com’è fatto?
+
+fr: <span class="n">1</span>Mon livre
+it: <span class="n">1</span>Il mio libro
+
+fr: Titre : <span class="rep large">Titre du livre choisi</span>
+it: Titolo: <span class="rep large">Titolo del libro scelto</span>
+
+fr: Je l’ai lu : <span class="cases"><span class="cocher">seul</span><span class="cocher">en classe</span><span class="cocher">sur papier</span><span class="cocher">en ligne</span></span>
+it: L’ho letto: <span class="cases"><span class="cocher">per conto mio</span><span class="cocher">in classe</span><span class="cocher">su carta</span><span class="cocher">online</span></span>
+
+fr: Ton livre a <span class="num"> </span> pages et <span class="num"> </span> scènes numérotées.
+it: Il tuo libro ha <span class="num"> </span> pagine e <span class="num"> </span> scene numerate.
+
+fr: Les numéros des scènes ne suivent pas ceux des pages : un livre de 100 pages peut compter 300 scènes. Le dernier numéro donne le nombre de scènes. En ligne, il n’y a pas de pages : la case reste vide.
+it: I numeri delle scene non seguono quelli delle pagine: un libro di 100 pagine può avere 300 scene. L’ultimo numero dice quante scene ci sono. Online non ci sono pagine: la casella resta vuota.
+
+fr: Les réponses écrites à la main sont des exemples, tirés de « Bouquin mène l’enquête » et des « Passeurs de brume » : celles de l’élève dépendent du livre lu.
+it: Le risposte scritte a mano sono esempi: quelle dell’alunno dipendono dal libro letto.
+
+fr: <span class="n">2</span>Je représente les chemins
+it: <span class="n">2</span>Rappresento i percorsi
+
+fr: Pars du début de l’histoire. Dessine les scènes et leurs choix, jusqu’à 6 à 8 scènes.
+it: Parti dall’inizio della storia. Disegna le scene e le loro scelte, fino a 6-8 scene.
+
+fr: Exemple inventé
+it: Esempio inventato
+
+fr: {1}une scène et son numéro
+it: {1}una scena e il suo numero
+
+fr: {1}un choix
+it: {1}una scelta
+
+fr: La scène 1 mène au 15 ou au 8. Ces deux scènes mènent au 23.
+it: La scena 1 porta al 15 o all’8. Queste due scene portano al 23.
+
+fr: Le dessin dépend du livre. On regarde : le départ au début de l’histoire, les numéros, le sens des flèches, chaque scène dessinée une seule fois (l’exemple montre deux flèches qui arrivent au même rond). Ne pas exiger de chemins qui se rejoignent si le début n’en contient pas.
+it: Il disegno dipende dal libro. Si guarda: la partenza all’inizio della storia, i numeri, il verso delle frecce, ogni scena disegnata una volta sola (nell’esempio due frecce arrivano allo stesso cerchio). Non pretendere percorsi che si ricongiungono, se all’inizio non ce ne sono.
+
+fr: Colorie les scènes où plusieurs chemins se rejoignent, s’il y en a.
+it: Colora le scene in cui più percorsi si ricongiungono, se ce ne sono.
+
+fr: Dans l’exemple : le 23, où arrivent deux flèches.
+it: Nell’esempio: il 23, dove arrivano due frecce.
+
+fr: Dans ton livre, les chemins se rejoignent : <span class="cases"><span class="cocher">souvent</span><span class="cocher">parfois</span><span class="cocher">jamais</span></span>
+it: Nel tuo libro i percorsi si ricongiungono: <span class="cases"><span class="cocher">spesso</span><span class="cocher">a volte</span><span class="cocher">mai</span></span>
+
+fr: À ton avis, pourquoi l’auteur a-t-il fait ainsi ?
+it: Secondo te, perché l’autore ha fatto così?
+
+fr: Pour ne pas écrire trop de scènes : sans cela, chaque branche continuerait de son côté. En se rejoignant, les chemins partagent la même suite.
+it: Per non scrivere troppe scene: altrimenti ogni ramo continuerebbe per conto suo. Ricongiungendosi, i percorsi hanno lo stesso seguito.
+
+fr: Il était une classe
+it: Once Upon a Classroom
+
+fr: Recherche · page 1 sur 4 · iletaituneclasse.com/bibliotheque
+it: Ricerca · pagina 1 di 4 · onceuponaclassroom.com/it
+it-livres: Ricerca · pagina 1 di 4 · onceuponaclassroom.com/it/biblioteca
+
+fr: Examiner les choix
+it: Esaminare le scelte
+
+fr: Garde le livre ouvert : retourne dans les scènes pour observer leurs choix.
+it: Tieni il libro aperto: torna nelle scene per osservare le loro scelte.
+
+fr: <span class="n">3</span>Je repère comment continuer
+it: <span class="n">3</span>Capisco come continuare
+
+fr: Choisis une scène qui propose au moins deux choix.
+it: Scegli una scena che propone almeno due scelte.
+
+fr: Scène étudiée (numéro ou titre) : <span class="rep large">Les deux passages</span>
+it: Scena studiata (numero o titolo): <span class="rep large">I due passaggi</span>
+
+fr: Combien de choix propose-t-elle ? <span class="num"> </span>
+it: Quante scelte propone? <span class="num"> </span>
+
+fr: Où sont-ils placés ? <span class="cases"><span class="cocher">au début</span><span class="cocher">au milieu</span><span class="cocher">à la fin</span><span class="cocher">ailleurs</span></span>
+it: Dove si trovano? <span class="cases"><span class="cocher">all’inizio</span><span class="cocher">in mezzo</span><span class="cocher">alla fine</span><span class="cocher">altrove</span></span>
+
+fr: Comment sais-tu où lire la suite ?
+it: Come fai a sapere dove leggere il seguito?
+
+fr: Chaque choix donne un numéro : je vais à la scène qui le porte.
+it: Ogni scelta dà un numero: vado alla scena con quel numero.
+
+fr: Selon le livre : renvoi à un numéro ou à une page, lien à cliquer, consigne. Aucune case n’est cochée d’avance.
+it: A seconda del libro: rimando a un numero o a una pagina, link da cliccare, consegna. Nessuna casella è già segnata.
+
+fr: <span class="n">4</span>Je cherche des choix différents
+it: <span class="n">4</span>Cerco scelte diverse
+
+fr: Dans ton livre, cherche un choix qui fait décider le héros : où aller, comment agir, comment réagir. Recopie-le ou résume-le. Lis sa suite, puis coche (plusieurs cases possibles). Si tu n’en trouves pas, laisse le cadre vide.
+it: Cerca nel tuo libro scelte in cui l’eroe decide dove andare, come agire, come reagire. Copiale o riassumile. Leggi il seguito, poi segna le caselle (anche più di una). Se non ne trovi, lascia vuoto.
+
+fr: Où aller ?
+it: Dove andare?
+
+fr: un lieu ou un chemin à choisir
+it: un luogo o una strada da scegliere
+
+fr: Scène : <span class="rep scene">n° 4</span>
+it: Scena: <span class="rep scene">n. 4</span>
+
+fr: Le choix :
+it: La scelta:
+
+fr: Suivre le bras entouré de roseaux.
+it: Seguire il canale tra le canne.
+
+fr: Ce qui aide à choisir : <span class="cocher">un indice</span><span class="cocher">le bon sens</span><span class="cocher">un objet</span><span class="cocher">rien</span><span class="autre"><span class="cocher">autre :</span><span class="blanc"></span></span>
+it: Che cosa aiuta: <span class="cocher">un indizio</span><span class="cocher">il buon senso</span><span class="cocher">un oggetto</span><span class="cocher">niente</span><span class="autre"><span class="cocher">altro:</span><span class="blanc"></span></span>
+
+fr: Ce choix : <span class="cocher">fait avancer</span><span class="cocher">coûte quelque chose</span><span class="cocher">dépend du hasard</span>
+it: Questa scelta: <span class="cocher">fa andare avanti</span><span class="cocher">costa qualcosa</span><span class="cocher">dipende dal caso</span>
+
+fr: Comment agir ?
+it: Come agire?
+
+fr: plusieurs façons de passer un obstacle
+it: vari modi di superare un ostacolo
+
+fr: Scène : <span class="rep scene">La porte fermée</span>
+it: Scena: <span class="rep scene">La porta chiusa</span>
+
+fr: Voler jusqu’à la poignée.
+it: Volare fino alla maniglia.
+
+fr: Comment réagir ?
+it: Come reagire?
+
+fr: face à un personnage ou à un danger
+it: davanti a un personaggio o a un pericolo
+
+fr: Scène : <span class="rep scene">Dans la clairière</span>
+it: Scena: <span class="rep scene">Nella radura</span>
+
+fr: Prendre le temps d’observer la lumière.
+it: Fermarsi a osservare la luce.
+
+fr: Souvent, un indice aide à choisir : une phrase lue dans la scène ou plus tôt, un détail d’une image. Donne un exemple de ton livre : recopie l’indice et explique comment il aide. S’il n’y en a pas, écris-le.
+it: Spesso un indizio aiuta a scegliere: una frase letta nella scena o prima, un dettaglio di un’immagine. Fai un esempio del tuo libro: copia l’indizio e spiega come aiuta. Se non ci sono indizi, scrivilo.
+
+fr: Sur le lac, le père de Lou a dit plus tôt : « L’eau qui frissonne cache des dents. » Cela avertit Lou des rochers et l’aide à choisir l’eau sombre.
+it: Sul lago, il padre di Lou ha detto prima: «L’acqua che trema nasconde i denti». Così Lou sa che ci sono scogli e sceglie l’acqua scura.
+
+fr: Exemples tirés des « Passeurs de brume » et de « Bouquin mène l’enquête ». Les trois questions reprennent trois des pistes de la leçon 2 (explorer, changer de méthode, adopter une attitude). « Fait avancer » et « coûte quelque chose » peuvent être cochées ensemble. « Rien » : un choix au hasard, sans rien pour décider, que la leçon 1 juge injuste s’il mène à une mauvaise fin.
+it: Le tre domande riprendono tre spunti della lezione 2 (esplorare, cambiare metodo, scegliere un atteggiamento). «Fa andare avanti» e «costa qualcosa» si possono segnare insieme. «Niente»: una scelta a caso, senza nulla per decidere, che la lezione 1 giudica ingiusta se porta a un brutto finale.
+
+fr: Recherche · page 2 sur 4 · iletaituneclasse.com/bibliotheque
+it: Ricerca · pagina 2 di 4 · onceuponaclassroom.com/it
+it-livres: Ricerca · pagina 2 di 4 · onceuponaclassroom.com/it/biblioteca
+
+fr: Les règles et le héros
+it: Le regole e l’eroe
+
+fr: Cherche ce qui décide de la suite, puis observe le héros. Retourne dans le livre pour répondre.
+it: Cerca che cosa decide il seguito, poi osserva l’eroe. Torna nel libro per rispondere.
+
+fr: <span class="n">5</span>Je découvre les règles du jeu
+it: <span class="n">5</span>Scopro le regole del gioco
+
+fr: Que faut-il faire dans ce livre ? Coche tout ce qui convient.
+it: Che cosa bisogna fare in questo libro? Segna tutte le risposte giuste.
+
+fr: compter des points ou une réserve
+it: contare punti o scorte
+
+fr: noter des objets ou des informations
+it: annotare oggetti o informazioni
+
+fr: lancer un dé
+it: lanciare un dado
+
+fr: choisir son héros et ses compétences
+it: scegliere l’eroe e le sue abilità
+
+fr: rien de tout cela
+it: niente di tutto questo
+
+fr: autre :
+it: altro:
+
+fr: consulter une table, tirer une carte…
+it: consultare una tabella, pescare una carta…
+
+fr: Trouve un passage où la suite dépend d’un objet, d’un dé, d’un nombre de points ou d’une compétence. De quoi dépend-elle ? Que se passe-t-il dans chaque cas ? S’il n’y en a pas, écris-le.
+it: Trova un punto in cui il seguito dipende da un oggetto, da un dado, da un numero di punti o da un’abilità. Da che cosa dipende? Che cosa succede in ogni caso? Se non c’è, scrivilo.
+
+fr: « Si ton temps est à 3, va au 20. Sinon, va au 2. » La suite dépend du temps perdu : à 3, Bouquin arrive trop tard ; sinon, l’enquête continue.
+it: «Se il tuo tempo è a 3, vai al 20. Altrimenti, vai al 2.» Il seguito dipende dal tempo perso: a 3, Bouquin arriva troppo tardi; altrimenti l’indagine continua.
+
+fr: Trouve un choix qui tourne mal pour le héros. Que lui arrive-t-il ?
+it: Trova una scelta che finisce male per l’eroe. Che cosa gli succede?
+
+fr: Voler vers la poignée : si le dé donne 1 ou 2, Bouquin retombe et perd du temps.
+it: Volare verso la maniglia: se il dado dà 1 o 2, Bouquin cade giù e perde tempo.
+
+fr: <strong>À l’oral.</strong> Un choix qui tourne mal fait-il toujours finir l’aventure ? Donne un exemple de ton livre.
+it: <strong>A voce.</strong> Una scelta che finisce male fa sempre terminare l’avventura? Fai un esempio del tuo libro.
+
+fr: Exemples tirés de « Bouquin mène l’enquête ». Souvent, un choix qui tourne mal coûte un détour, du temps ou des points, puis l’aventure continue. Si le livre a un compteur, faire dire ce qui arrive quand il est au bout (zéro, maximum) : ce n’est pas toujours un échec immédiat.
+it: Spesso una scelta che finisce male costa una deviazione, del tempo o dei punti, poi l’avventura continua. Se il libro ha un contatore, far dire che cosa succede quando arriva al limite (zero, massimo): non è sempre una sconfitta immediata.
+
+fr: <span class="n">6</span>Je découvre le héros
+it: <span class="n">6</span>Scopro l’eroe
+
+fr: Dans cette histoire, qui est le héros ? <span class="rep large">Bouquin, un petit dragon</span>
+it: In questa storia, chi è l’eroe? <span class="rep large">Bouquin, un piccolo drago</span>
+
+fr: Que doit-il réussir ?
+it: Che cosa deve riuscire a fare?
+
+fr: Retrouver le livre de la maîtresse avant qu’il ne soit trop tard.
+it: Ritrovare il libro della maestra prima che sia troppo tardi.
+
+fr: Pour parler de lui, le récit dit : <span class="cases"><span class="cocher">je</span><span class="cocher">tu</span><span class="cocher">il / elle</span><span class="cocher">autre</span></span>
+it: Per parlare di lui, il racconto dice: <span class="cases"><span class="cocher">io</span><span class="cocher">tu</span><span class="cocher">lui / lei</span><span class="cocher">altro</span></span>
+
+fr: Le récit est surtout au : <span class="cases"><span class="cocher">présent</span><span class="cocher">passé</span></span>
+it: Il racconto è soprattutto al: <span class="cases"><span class="cocher">presente</span><span class="cocher">passato</span></span>
+
+fr: Le héros a-t-il une force ou une faiblesse qui compte dans un choix ? <span class="cases"><span class="cocher">oui</span><span class="cocher">non</span></span><br>Si oui, donne un exemple.
+it: L’eroe ha un punto forte o debole che conta in una scelta? <span class="cases"><span class="cocher">sì</span><span class="cocher">no</span></span><br>Se sì, fai un esempio.
+
+fr: Bouquin vole mal : voler vers la poignée est risqué, c’est le dé qui décide.
+it: Bouquin vola male: volare verso la maniglia è rischioso, decide il dado.
+
+fr: Le héros est le personnage dont le lecteur décide les actions. Avec « tu », le récit s’adresse au lecteur dans le rôle du héros.
+it: L’eroe è il personaggio di cui il lettore decide le azioni. Con il «tu», il racconto si rivolge al lettore nel ruolo dell’eroe.
+
+fr: Recherche · page 3 sur 4 · iletaituneclasse.com/bibliotheque
+it: Ricerca · pagina 3 di 4 · onceuponaclassroom.com/it
+it-livres: Ricerca · pagina 3 di 4 · onceuponaclassroom.com/it/biblioteca
+
+fr: Les fins et mon avis
+it: I finali e il mio parere
+
+fr: Compare les fins que tu as trouvées, puis donne ton avis de joueur.
+it: Confronta i finali che hai trovato, poi dai il tuo parere di giocatore.
+
+fr: <span class="n">7</span>Je compare les fins
+it: <span class="n">7</span>Confronto i finali
+
+fr: Combien de fins as-tu découvertes ? <span class="num"> </span>
+it: Quanti finali hai scoperto? <span class="num"> </span>
+
+fr: Présente jusqu’à trois fins. Indique leur numéro ou leur titre, coche si le héros a réussi sa mission, puis écris ce qui lui arrive.
+it: Presenta fino a tre finali. Scrivi il loro numero o titolo, segna se l’eroe è riuscito nella sua missione, poi scrivi che cosa gli succede.
+
+fr: La fin (numéro ou titre)
+it: Il finale (numero o titolo)
+
+fr: A-t-il réussi ?
+it: Ci è riuscito?
+
+fr: Ce qui arrive au héros
+it: Che cosa succede all’eroe
+
+fr: Bouquin arrive à temps
+it: Bouquin arriva in tempo
+
+fr: oui
+it: sì
+
+fr: en partie
+it: in parte
+
+fr: non
+it: no
+
+fr: Le livre revient sur le bureau, avec un coin grignoté.
+it: Il libro torna sulla cattedra, con un angolo rosicchiato.
+
+fr: Bouquin arrive trop tard
+it: Bouquin arriva troppo tardi
+
+fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
+it: Miette ha mangiato le ultime pagine. Bouquin scrive un nuovo finale.
+
+fr: Après une fin, que peux-tu faire pour essayer un autre chemin ?
+it: Dopo un finale, che cosa puoi fare per provare un altro percorso?
+
+fr: Recommencer au début et faire d’autres choix.
+it: Ricominciare dall’inizio e fare altre scelte.
+
+fr: Selon le livre : recommencer, reprendre à une sauvegarde ou à une étape indiquée. Compter les fins découvertes, sans exiger de tout explorer : une seule suffit. « En partie » : le héros réussit une chose et en manque une autre.
+it: A seconda del libro: ricominciare, ripartire da un salvataggio o da una tappa indicata. Contare i finali scoperti, senza pretendere di esplorare tutto: ne basta uno. «In parte»: l’eroe riesce in una cosa e ne manca un’altra.
+
+fr: <span class="n">8</span>Je donne mon avis de joueur
+it: <span class="n">8</span>Do il mio parere di giocatore
+
+fr: Qu’est-ce qui t’a plu dans la façon de jouer ? Donne un exemple du livre.
+it: Che cosa ti è piaciuto nel modo di giocare? Fai un esempio del libro.
+
+fr: J’ai aimé lancer le dé pour voler : on ne sait pas si Bouquin va réussir.
+it: Mi è piaciuto lanciare il dado per volare: non si sa se Bouquin ce la farà.
+
+fr: Qu’est-ce qui t’a déplu, ou que changerais-tu ?
+it: Che cosa non ti è piaciuto, o che cosa cambieresti?
+
+fr: J’aurais voulu une troisième fin.
+it: Avrei voluto un terzo finale.
+
+fr: Tout avis appuyé sur un exemple du livre est recevable, positif ou négatif.
+it: Va bene qualsiasi parere basato su un esempio del libro, positivo o negativo.
+
+fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
+it: Ricerca · pagina 4 di 4 · onceuponaclassroom.com/it
+it-livres: Ricerca · pagina 4 di 4 · onceuponaclassroom.com/it/biblioteca

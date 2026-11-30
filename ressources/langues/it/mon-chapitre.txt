@@ -1,0 +1,230 @@
+fr: Mon chapitre — préparer ses obstacles et ses choix
+it: Il mio capitolo — preparare gli ostacoli e le scelte
+
+fr: Préparer l’écriture · fiche de l’élève<span class="seul-complet"> · exemple rempli</span>
+it: Preparare la scrittura · scheda dell’alunno<span class="seul-complet"> · esempio compilato</span>
+
+fr: Mon chapitre
+it: Il mio capitolo
+
+fr: Avant d’écrire, je prépare mon chapitre : ce qui arrive au héros, les obstacles qu’il rencontre, ce qu’il peut gagner ou perdre.
+it: Prima di scrivere, preparo il mio capitolo: che cosa succede all’eroe, quali ostacoli incontra, che cosa può guadagnare o perdere.
+
+fr: Titre du chapitre
+it: Titolo del capitolo
+
+fr: La route du château
+it: La strada del castello
+
+fr: Prénom(s)
+it: Nome/i
+
+fr: Inès et Noé
+it: Irene e Matteo
+
+fr: <span class="n">1</span>Mon chapitre en bref
+it: <span class="n">1</span>Il mio capitolo in breve
+
+fr: Où se passe-t-il ?
+it: Dove si svolge?
+
+fr: Entre la forêt et le château.
+it: Tra il bosco e il castello.
+
+fr: Qui le héros rencontre-t-il ?
+it: Chi incontra l’eroe?
+
+fr: Un pêcheur, puis le garde du château.
+it: Un pescatore, poi la guardia del castello.
+
+fr: Que doit-il réussir dans ce chapitre ?
+it: Che cosa deve riuscire a fare in questo capitolo?
+
+fr: Entrer discrètement dans le château avant la nuit et rejoindre l’escalier de la grande tour.
+it: Entrare di nascosto nel castello prima di notte e arrivare alla scala della grande torre.
+
+fr: <span class="n">2</span>Le chemin du héros
+it: <span class="n">2</span>La strada dell’eroe
+
+fr: Le début et la fin sont décidés avec la classe. Entre les deux : <strong>qu’est-ce qui pourrait empêcher le héros de réussir ?</strong> J’imagine plusieurs obstacles. Ensuite, nous choisirons ceux que je garde.
+it: L’inizio e la fine si decidono con la classe. In mezzo: <strong>che cosa potrebbe impedire all’eroe di riuscirci?</strong> Immagino più ostacoli. Poi sceglieremo insieme quelli da tenere.
+
+fr: Au début <span class="aide-champ">D’où arrive le héros ? Qu’a-t-il avec lui ?</span>
+it: All’inizio <span class="aide-champ">Da dove arriva l’eroe? Che cosa ha con sé?</span>
+
+fr: Le héros sort de la forêt avec sa carte dans son sac. Le soleil se couche bientôt.
+it: L’eroe esce dal bosco con la mappa nello zaino. Il sole sta per tramontare.
+
+fr: Obstacle
+it: Ostacolo
+
+fr: La rivière à traverser : le pont est cassé.
+it: Il fiume da attraversare: il ponte è rotto.
+
+fr: Le garde qui surveille la porte du château.
+it: La guardia che sorveglia la porta del castello.
+
+fr: Dans la cour, un chien dort devant l’escalier.
+it: Nel cortile, un cane dorme davanti alla scala.
+
+fr: À la fin <span class="aide-champ">Où est le héros ? Vers où repart-il ?</span>
+it: Alla fine <span class="aide-champ">Dov’è l’eroe? Verso dove riparte?</span>
+
+fr: Le héros est entré dans le château. Il monte vers la grande tour.
+it: L’eroe è entrato nel castello. Sale verso la grande torre.
+
+fr: <span class="n">3</span>Ce que le héros peut gagner ou perdre
+it: <span class="n">3</span>Che cosa può guadagnare o perdere l’eroe
+
+fr: Il peut gagner <span class="aide-champ">un objet, un ami, des points…</span>
+it: Può guadagnare <span class="aide-champ">un oggetto, un amico, dei punti…</span>
+
+fr: Une lanterne, l’aide du pêcheur.
+it: Una lanterna, l’aiuto del pescatore.
+
+fr: Il peut perdre <span class="aide-champ">un objet, du temps, des points…</span>
+it: Può perdere <span class="aide-champ">un oggetto, tempo, dei punti…</span>
+
+fr: Son sac et sa carte, du temps.
+it: Lo zaino e la mappa, tempo.
+
+fr: Ensuite, je prépare une feuille pour chaque obstacle gardé.
+it: Poi preparo un foglio per ogni ostacolo che tengo.
+
+fr: Il était une classe
+it: Once Upon a Classroom
+
+fr: Mon chapitre · page 1 sur 2 · iletaituneclasse.com
+it: Il mio capitolo · pagina 1 di 2 · onceuponaclassroom.com/it
+
+fr: Mon chapitre · une feuille par obstacle<span class="seul-complet"> · exemple rempli</span>
+it: Il mio capitolo · un foglio per ogni ostacolo<span class="seul-complet"> · esempio compilato</span>
+
+fr: Un obstacle
+it: Un ostacolo
+
+fr: Obstacle n°
+it: Ostacolo n.
+
+fr: Chapitre
+it: Capitolo
+
+fr: Noé
+it: Matteo
+
+fr: Qu’est-ce qui empêche le héros d’avancer ? <span class="aide-champ">Où est-il ? Qui ou quoi lui barre la route ?</span>
+it: Che cosa impedisce all’eroe di andare avanti? <span class="aide-champ">Dov’è? Chi o che cosa lo ferma?</span>
+
+fr: À la porte du château, le garde refuse les voyageurs, mais laisse entrer les livraisons de foin.
+it: Alla porta del castello la guardia non fa passare i viaggiatori, ma lascia entrare i carri di fieno.
+
+fr: <strong>Trois façons de réagir.</strong> Le lecteur en choisira une.
+it: <strong>Tre modi di reagire.</strong> Il lettore ne sceglierà uno.
+
+fr: Je les dis à voix haute : « Si le héros…, alors… ». J’utilise les règles décidées avec la classe.
+it: Li dico ad alta voce: «Se l’eroe…, allora…». Uso le regole decise con la classe.
+
+fr: Des idées : Où aller ? · Comment agir ? · Quel indice utiliser ? · Que sacrifier ? · Comment réagir ?
+it: Idee: Dove andare? · Come agire? · Quale indizio usare? · Che cosa sacrificare? · Come reagire?
+
+fr: Choix
+it: Scelta
+
+fr: Si le héros
+it: Se l’eroe
+
+fr: se cache dans le foin d’une charrette,
+it: si nasconde nel fieno di un carro,
+
+fr: alors
+it: allora
+
+fr: la charrette entre dans la cour. Il passe sans être vu.
+it: il carro entra nel cortile. Lui passa senza essere visto.
+
+fr: Ce qui change
+it: Che cosa cambia
+
+fr: Rien.
+it: Niente.
+
+fr: Ce qui aide à choisir
+it: Che cosa aiuta
+
+fr: Le garde laisse entrer le foin.
+it: La guardia lascia entrare il fieno.
+
+fr: Ce choix est…
+it: La scelta è…
+
+fr: bon
+it: giusta
+
+fr: mauvais
+it: sbagliata
+
+fr: risqué
+it: rischiosa
+
+fr: coûteux
+it: costosa
+
+fr: Suite
+it: Seguito
+
+fr: continue au n°
+it: continua al n.
+
+fr: recommence ici
+it: ricomincia qui
+
+fr: autre :
+it: altro:
+
+fr: attend la relève des gardes,
+it: aspetta il cambio della guardia,
+
+fr: il se glisse dans la cour pendant leur discussion.
+it: entra in cortile mentre le guardie parlano.
+
+fr: Il perd vingt minutes.
+it: Perde venti minuti.
+
+fr: Le garde : « Relève dans vingt minutes ! »
+it: La guardia: «Il cambio tra venti minuti!»
+
+fr: profite d’un moment pour courir,
+it: coglie il momento giusto per correre,
+
+fr: Dé : 4 à 6, il entre ; 1 à 3, le garde le repousse dehors.
+it: Dado: da 4 a 6, entra; da 1 a 3, la guardia lo caccia fuori.
+
+fr: Repoussé, il perd vingt minutes.
+it: Se lo caccia, perde venti minuti.
+
+fr: Le garde s’écarte, puis revient vite.
+it: La guardia si allontana, poi torna subito.
+
+fr: Je vérifie mes choix
+it: Controllo le mie scelte
+
+fr: Le lecteur comprend ce qu’il peut tenter.
+it: Il lettore capisce che cosa può tentare.
+
+fr: Une information ou le bon sens l’aide à choisir.
+it: Un’informazione o il buon senso lo aiuta a scegliere.
+
+fr: Les conséquences sont variées.
+it: Le conseguenze sono diverse.
+
+fr: Au moins un choix permet de franchir l’obstacle.
+it: Almeno una scelta permette di superare l’ostacolo.
+
+fr: Les dangers importants sont annoncés avant le choix.
+it: I pericoli importanti sono annunciati prima della scelta.
+
+fr: Mon chapitre · page 2 sur 2, à photocopier pour chaque obstacle · iletaituneclasse.com
+it: Il mio capitolo · pagina 2 di 2, da fotocopiare per ogni ostacolo · onceuponaclassroom.com/it
+
+fr: Mon chapitre · un obstacle · iletaituneclasse.com
+it: Il mio capitolo · un ostacolo · onceuponaclassroom.com/it

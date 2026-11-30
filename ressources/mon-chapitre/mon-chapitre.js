@@ -16,6 +16,7 @@ if (!new URLSearchParams(location.search).has("a-completer")) {
 if (new URLSearchParams(location.search).has("obstacles")) {
   const [chapitre, obstacle] = document.querySelectorAll(".page");
   chapitre.remove();
-  obstacle.querySelector(".pied .droite").textContent = "Mon chapitre · un obstacle · iletaituneclasse.com";
+  const pied = obstacle.querySelector(".pied .droite");
+  pied.textContent = pied.dataset.seul;
   obstacle.after(obstacle.cloneNode(true));
 }

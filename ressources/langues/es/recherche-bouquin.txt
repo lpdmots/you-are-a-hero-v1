@@ -1,0 +1,350 @@
+fr: J’enquête sur un livre-jeu - Bouquin mène l’enquête
+es: Investigo un librojuego - Bouquin investiga
+
+fr: Bouquin mène l’enquête · Recherche<span class="seul-complet"> · Corrigé</span>
+es: Bouquin investiga · Investigación<span class="seul-complet"> · Respuestas</span>
+
+fr: Explorer les chemins
+es: Explorar los caminos
+
+fr: Lis et joue une première fois. Puis garde le livre ouvert : retourne dans les passages pour explorer d’autres chemins.
+es: Lee y juega una primera vez. Después, deja el libro abierto: vuelve a las escenas para explorar otros caminos.
+
+fr: <span class="n">1</span>Je reconstruis le début
+es: <span class="n">1</span>Reconstruyo el principio
+
+fr: Explore tous les chemins de « Qui a pris le livre ? » jusqu’au couloir noir. Écris les noms proposés dans les cases. Utilise chaque nom une fois. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+es: Explora todos los caminos desde «¿Quién se llevó el libro?» hasta el pasillo oscuro. Escribe los nombres en las casillas. Usa cada nombre una vez. <span class="aller" title="Escena que hay que releer en el libro">n.º 24</span>
+
+fr: <strong>Scènes à placer :</strong> Pacha le chat ? · Le couloir noir · Cracher du feu · Jacasse la pie ? · Voler · La porte fermée · Raté : il retombe · Miette la souris ? · Passer dessous
+es: <strong>Escenas para colocar:</strong> ¿Pacha el gato? · El pasillo oscuro · Escupir fuego · ¿Jacasse la urraca? · Volar · La puerta cerrada · Falla: se cae · ¿Miette la ratona? · Pasar por debajo
+
+fr: Une case représente une scène. Une flèche indique où le récit peut continuer.
+es: Una casilla representa una escena. Una flecha indica por dónde puede seguir el relato.
+
+fr: L’arbre du début : depuis « Qui a pris le livre ? », trois chemins (Pacha le chat, Miette la souris, Jacasse la pie) se retrouvent à la porte fermée ; de la porte, « Passer dessous », « Cracher du feu », « Voler » (puis « Raté : il retombe ») et la chaise, tout droit, mènent tous au couloir noir
+es: El árbol del principio: desde «¿Quién se llevó el libro?», tres caminos (Pacha el gato, Miette la ratona, Jacasse la urraca) se juntan en la puerta cerrada; desde la puerta, «Pasar por debajo», «Escupir fuego», «Volar» (y después «Falla: se cae») y la silla, en línea recta, llevan todos al pasillo oscuro
+
+fr: Qui a pris le livre ?
+es: ¿Quién se llevó el libro?
+
+fr: Pacha le chat ?
+es: ¿Pacha el gato?
+
+fr: Miette la souris ?
+es: ¿Miette la ratona?
+
+fr: Jacasse la pie ?
+es: ¿Jacasse la urraca?
+
+fr: La porte fermée
+es: La puerta cerrada
+
+fr: Passer dessous
+es: Pasar por debajo
+
+fr: Cracher du feu
+es: Escupir fuego
+
+fr: Voler
+es: Volar
+
+fr: Raté : il retombe
+es: Falla: se cae
+
+fr: Le couloir noir
+es: El pasillo oscuro
+
+fr: Quel choix permet de passer directement de la porte au couloir ? <span class="aller" title="Scène à relire dans le livre">n° 15</span>
+es: ¿Qué opción permite pasar directamente de la puerta al pasillo? <span class="aller" title="Escena que hay que releer en el libro">n.º 15</span>
+
+fr: Pousser une chaise.
+es: Empujar una silla.
+
+fr: Quel choix peut ajouter une scène en cas d’échec ? Pourquoi ? <span class="aller" title="Scène à relire dans le livre">n° 15</span>
+es: ¿Qué opción puede añadir una escena si sale mal? ¿Por qué? <span class="aller" title="Escena que hay que releer en el libro">n.º 15</span>
+
+fr: Voler : si le dé donne 1 ou 2, Bouquin retombe.
+es: Volar: si sale 1 o 2 en el dado, Bouquin se cae.
+
+fr: Colorie les cases où plusieurs chemins se rejoignent.
+es: Colorea las casillas donde se juntan varios caminos.
+
+fr: Colorier « La porte fermée » et « Le couloir noir ». Les trois suspects peuvent être intervertis, ainsi que « Passer dessous » et « Cracher du feu ».
+es: Colorear «La puerta cerrada» y «El pasillo oscuro». Los tres sospechosos se pueden intercambiar, igual que «Pasar por debajo» y «Escupir fuego».
+
+fr: Si les chemins ne se rejoignaient jamais, faudrait-il écrire plus ou moins de scènes ? Pourquoi ?
+es: Si los caminos no se juntaran nunca, ¿habría que escribir más o menos escenas? ¿Por qué?
+
+fr: Plus de scènes : chaque branche continuerait séparément. En se rejoignant, les chemins partagent une même suite.
+es: Más escenas: cada rama seguiría por separado. Al juntarse, los caminos comparten una misma continuación.
+
+fr: <span class="n">2</span>Je distingue le héros et le lecteur
+es: <span class="n">2</span>Distingo al héroe del lector
+
+fr: « Bouquin descend de l’étagère. » <span class="aller" title="Scène à relire dans le livre">n° 1</span>
+es: «Bouquin baja del estante». <span class="aller" title="Escena que hay que releer en el libro">n.º 1</span>
+
+fr: « À ton avis, qui a pris le livre ? » <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+es: «En tu opinión, ¿quién se llevó el libro?» <span class="aller" title="Escena que hay que releer en el libro">n.º 24</span>
+
+fr: Dans cette histoire, qui est le héros ? <span class="cases"><span class="cocher">le lecteur (« tu »)</span><span class="cocher coche">un personnage (« il » ou « elle »)</span></span>
+es: En esta historia, ¿quién es el héroe? <span class="cases"><span class="cocher">el lector («tú»)</span><span class="cocher coche">un personaje («él» o «ella»)</span></span>
+
+fr: Le récit est au : <span class="cases"><span class="cocher coche">présent</span><span class="cocher">passé</span></span>
+es: El relato está en: <span class="cases"><span class="cocher coche">presente</span><span class="cocher">pasado</span></span>
+
+fr: Dans la seconde phrase, « ton » désigne <span class="rep">le lecteur</span>.
+es: En la segunda frase, «tu» se refiere <span class="rep">al lector</span>.
+
+fr: Il était une classe
+es: Once Upon a Classroom
+
+fr: Recherche · page 1 sur 4 · iletaituneclasse.com/bibliotheque
+es: Investigación · página 1 de 4 · onceuponaclassroom.com/es/biblioteca
+
+fr: Examiner les choix
+es: Examinar las opciones
+
+fr: Observe cet extrait. Appuie-toi sur ses indices pour expliquer ce que tu choisirais.
+es: Observa este fragmento. Apóyate en sus pistas para explicar qué elegirías.
+
+fr: <span class="n">3</span>Je repère comment continuer
+es: <span class="n">3</span>Descubro cómo seguir
+
+fr: Peu à peu, les yeux de Bouquin s’habituent au noir. Par terre, dans la poussière, il découvre une longue trace : Miette a traîné le livre jusqu’ici. <span class="indice surligne">Il doit être bien lourd pour elle !</span> Bouquin la suit sur la pointe des pattes, jusqu’au bout du couloir. Là, le concierge a passé le balai : la trace s’arrête net.
+es: Poco a poco, los ojos de Bouquin se acostumbran a la oscuridad. En el suelo, entre el polvo, descubre un largo rastro: Miette ha arrastrado el libro hasta aquí. <span class="indice surligne">¡Debe de pesarle mucho!</span> Bouquin lo sigue de puntillas hasta el final del pasillo. Allí, el conserje ha barrido: el rastro se corta de golpe.
+
+fr: Bouquin regarde autour de lui. Trois chemins s’offrent à lui. L’escalier monte à l’étage. Juste devant, c’est la loge du concierge, <span class="indice surligne">où habite Pacha</span>. Et sur sa droite, il y a la porte de la bibliothèque.
+es: Bouquin mira a su alrededor. Se abren tres caminos ante él. La escalera sube al piso de arriba. Justo enfrente está el cuarto del conserje, <span class="indice surligne">donde vive Pacha</span>. Y a su derecha, la puerta de la biblioteca.
+
+fr: Monter l’escalier : va au <span class="numero-repere">16</span>.
+es: Subir la escalera: ve al <span class="numero-repere">16</span>.
+
+fr: Aller à la loge du concierge : va au <span class="numero-repere">9</span>.
+es: Ir al cuarto del conserje: ve al <span class="numero-repere">9</span>.
+
+fr: Entrer dans la bibliothèque : va au <span class="numero-repere">2</span>.
+es: Entrar en la biblioteca: ve al <span class="numero-repere">2</span>.
+
+fr: Souligne les choix. Dans chaque choix, entoure le numéro qui indique où continuer.
+es: Subraya las opciones. En cada una, rodea el número que indica por dónde seguir.
+
+fr: Les choix se trouvent <span class="rep">après</span> le récit.
+es: Las opciones están <span class="rep">después</span> del relato.
+
+fr: Sur un livre imprimé, que fais-tu après avoir choisi ?
+es: En un libro impreso, ¿qué haces después de elegir?
+
+fr: Je vais à la scène qui porte le numéro associé à mon choix.
+es: Voy a la escena que lleva el número de mi opción.
+
+fr: Le numéro du renvoi est-il forcément le numéro d’une page du livre ? <span class="cases"><span class="cocher">oui</span><span class="cocher coche">non</span></span>
+es: El número de la remisión, ¿es siempre el número de una página del libro? <span class="cases"><span class="cocher">sí</span><span class="cocher coche">no</span></span>
+
+fr: Le renvoi indique le numéro d’une scène, qui peut être différent du numéro de la page. En lecture en ligne, on clique sur le choix.
+es: La remisión indica el número de una escena, que puede no ser el de la página. En la lectura en línea, se hace clic en la opción.
+
+fr: <span class="n">4</span>Je donne mon avis et je le justifie
+es: <span class="n">4</span>Doy mi opinión y la justifico
+
+fr: Pour chaque choix :<br>a. Coche « bon » ou « mauvais ».<br>b. Cherche les indices dans l’extrait et surligne-les.<br>c. Explique pourquoi tu ferais ce choix ou non.
+es: Para cada opción:<br>a. Marca «buena» o «mala».<br>b. Busca las pistas en el fragmento y resáltalas.<br>c. Explica por qué la elegirías o no.
+
+fr: Monter l’escalier
+es: Subir la escalera
+
+fr: bon
+es: buena
+
+fr: mauvais
+es: mala
+
+fr: Je ne monterais pas : le livre semble trop lourd pour Miette.
+es: No subiría: el libro parece demasiado pesado para Miette.
+
+fr: Aller à la loge du concierge
+es: Ir al cuarto del conserje
+
+fr: Je n’irais pas : Miette éviterait le chat qui habite dans la loge.
+es: No iría: Miette evitaría al gato que vive en el cuarto.
+
+fr: Entrer dans la bibliothèque
+es: Entrar en la biblioteca
+
+fr: J’irais : c’est la piste la plus probable si on écarte les deux autres.
+es: Iría: es el camino más probable si se descartan los otros dos.
+
+fr: On juge ici les pistes pour retrouver Miette. Accepter toute formulation qui relie le choix aux indices : le poids du livre, la présence de Pacha, puis l’élimination des deux autres pistes.
+es: Aquí se valoran los caminos para encontrar a Miette. Aceptar toda formulación que relacione la opción con las pistas: el peso del libro, la presencia de Pacha y el descarte de los otros dos caminos.
+
+fr: Recherche · page 2 sur 4 · iletaituneclasse.com/bibliotheque
+es: Investigación · página 2 de 4 · onceuponaclassroom.com/es/biblioteca
+
+fr: Des indices… et du hasard
+es: Pistas… y azar
+
+fr: Certains choix se préparent en observant ou en se souvenant. Pour d’autres, il faut tenter sa chance.
+es: Algunas opciones se preparan observando o recordando. En otras, hay que probar suerte.
+
+fr: <span class="n">5</span>Je relie un indice à un choix
+es: <span class="n">5</span>Relaciono una pista con una opción
+
+fr: Sur le bureau · Lis l’extrait. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+es: Sobre el escritorio · Lee el fragmento. <span class="aller" title="Escena que hay que releer en el libro">n.º 24</span>
+
+fr: Dans cette poudre, Bouquin découvre de toutes petites traces de pattes, avec <span class="indice">un long trait fin qui court entre elles</span>.
+es: En ese polvo, Bouquin descubre unas huellas diminutas, con <span class="indice">una larga línea fina que corre entre ellas</span>.
+
+fr: Souligne l’indice. Quel suspect te fait-il choisir ? Explique.
+es: Subraya la pista. ¿A qué sospechoso te hace elegir? Explícalo.
+
+fr: Miette : le long trait fait penser à la queue de la souris.
+es: A Miette: la larga línea fina recuerda a la cola de la ratona.
+
+fr: Au pied de la lampe · Souviens-toi du début du livre. <span class="aller" title="Scène à relire dans le livre">n° 17</span>
+es: Al pie de la lámpara · Recuerda el principio del libro. <span class="aller" title="Escena que hay que releer en el libro">n.º 17</span>
+
+fr: Au pied de la lampe, Bouquin découvre trois pistes. La première est semée de miettes de papier bleu, la deuxième de feuilles de classeur, la troisième de miettes de papier rouge.
+es: Al pie de la lámpara, Bouquin descubre tres rastros. El primero es de miguitas de papel azul; el segundo, de hojas de carpeta; el tercero, de miguitas de papel rojo.
+
+fr: Je suivrais <span class="rep">les miettes rouges</span>.
+es: Yo seguiría <span class="rep">las miguitas rojas</span>.
+
+fr: Quel détail lu plus tôt t’aide à choisir ? <span class="aller" title="Scène à relire dans le livre">n° 1</span>
+es: ¿Qué detalle leído antes te ayuda a elegir? <span class="aller" title="Escena que hay que releer en el libro">n.º 1</span>
+
+fr: Le livre de la maîtresse est rouge.
+es: El libro de la maestra es rojo.
+
+fr: Dans le couloir noir · Retourne dans le livre. <span class="aller" title="Scène à relire dans le livre">n° 10</span>
+es: En el pasillo oscuro · Vuelve al libro. <span class="aller" title="Escena que hay que releer en el libro">n.º 10</span>
+
+fr: Quel indice avertit Bouquin qu’allumer la lumière est risqué ?
+es: ¿Qué pista avisa a Bouquin de que encender la luz es arriesgado?
+
+fr: La télévision et sa lueur bleue indiquent que le concierge est encore là.
+es: La televisión y su luz azul indican que el conserje sigue allí.
+
+fr: Faire préciser le lien à l’oral : la lumière peut attirer le concierge, qui risque de découvrir Bouquin.
+es: Hacer que precisen la relación oralmente: la luz puede atraer al conserje, que podría descubrir a Bouquin.
+
+fr: <span class="n">6</span>Je découvre ce que décide le dé
+es: <span class="n">6</span>Descubro lo que decide el dado
+
+fr: Avant de choisir de voler vers la poignée, sait-on déjà que Bouquin vole mal ? Quel passage nous l’apprend ?
+es: Antes de elegir volar hacia la manija, ¿se sabe ya que Bouquin vuela mal? ¿Qué escena nos lo dice?
+
+fr: Oui. Au début, Jacasse se moque de lui : ses ailes sont trop petites pour bien voler.
+es: Sí. Al principio, Jacasse se burla de él: sus alas son demasiado pequeñas para volar bien.
+
+fr: Relis ensuite le passage où Bouquin vole vers la poignée, puis complète le tableau. <span class="aller" title="Scène à relire dans le livre">n° 23</span>
+es: Relee después la escena en la que Bouquin vuela hacia la manija y completa la tabla. <span class="aller" title="Escena que hay que releer en el libro">n.º 23</span>
+
+fr: Résultat du dé
+es: Resultado del dado
+
+fr: Ce qui arrive à Bouquin
+es: Lo que le pasa a Bouquin
+
+fr: 1 ou 2
+es: 1 o 2
+
+fr: Il retombe.
+es: Se cae.
+
+fr: 3, 4, 5 ou 6
+es: 3, 4, 5 o 6
+
+fr: Il atteint la poignée et ouvre la porte.
+es: Llega a la manija y abre la puerta.
+
+fr: <strong>À l’oral.</strong> Pourquoi peut-on dire que voler est un choix risqué ?
+es: <strong>Para comentar en clase.</strong> ¿Por qué se puede decir que volar es una opción arriesgada?
+
+fr: La réussite n’est pas certaine : le dé peut faire échouer Bouquin. En cas de chute, il perd du temps.
+es: No es seguro que salga bien: el dado puede hacer fallar a Bouquin. Si se cae, pierde tiempo.
+
+fr: Recherche · page 3 sur 4 · iletaituneclasse.com/bibliotheque
+es: Investigación · página 3 de 4 · onceuponaclassroom.com/es/biblioteca
+
+fr: Jouer avec les règles
+es: Jugar con las reglas
+
+fr: Observe le compteur, compare les fins, puis donne ton avis sur la façon de jouer.
+es: Observa el contador, compara los finales y da tu opinión sobre la manera de jugar.
+
+fr: <span class="n">7</span>Je comprends le compteur
+es: <span class="n">7</span>Entiendo el contador
+
+fr: Voici une règle du livre. Applique-la dans les deux situations du tableau : calcule le nouveau temps, puis coche la suite.
+es: Esta es una regla del libro. Aplícala en las dos situaciones de la tabla: calcula el nuevo tiempo y marca la continuación.
+
+fr: Ajoute 1 à ton temps.
+es: Suma 1 a tu tiempo.
+
+fr: Si ton temps est à 3, va au 20. Sinon, va au 2.
+es: Si tu tiempo es 3, ve al 20. Si no, ve al 2.
+
+fr: Ici, au 20, Bouquin arrive trop tard. Au 2, l’enquête continue.
+es: Aquí, en el 20, Bouquin llega demasiado tarde. En el 2, la investigación sigue.
+
+fr: Temps avant
+es: Tiempo antes
+
+fr: Temps après + 1
+es: Tiempo después (+ 1)
+
+fr: La suite à suivre
+es: La continuación
+
+fr: continuer
+es: seguir
+
+fr: arriver trop tard
+es: llegar tarde
+
+fr: Le compteur augmente quand Bouquin perd du temps. Il ne représente pas le temps qu’il lui reste.
+es: El contador aumenta cuando Bouquin pierde tiempo. No representa el tiempo que le queda.
+
+fr: <span class="n">8</span>Je compare les fins
+es: <span class="n">8</span>Comparo los finales
+
+fr: Retourne dans le livre pour découvrir les deux fins. Pour chacune, indique ce qui arrive au livre de la maîtresse. <span class="aller" title="Scène à relire dans le livre">n° 22 · n° 20</span>
+es: Vuelve a los dos finales. En cada uno, ¿qué le pasa al libro de la maestra? <span class="aller" title="Escena que hay que releer en el libro">n.º 22 · n.º 20</span>
+
+fr: Bouquin arrive à temps
+es: Bouquin llega a tiempo
+
+fr: Le livre revient sur le bureau, avec un coin grignoté.
+es: El libro vuelve al escritorio, con una esquina roída.
+
+fr: Bouquin arrive trop tard
+es: Bouquin llega demasiado tarde
+
+fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
+es: Miette se comió las últimas páginas. Bouquin escribe un nuevo final.
+
+fr: Après la fin où Bouquin arrive trop tard, que peux-tu faire pour essayer un autre chemin ?
+es: Después del final en el que Bouquin llega demasiado tarde, ¿qué puedes hacer para probar otro camino?
+
+fr: Recommencer au début et faire d’autres choix.
+es: Volver a empezar y elegir otras opciones.
+
+fr: <strong>À l’oral.</strong> Tous les mauvais choix font-ils finir l’aventure immédiatement ? Appuie-toi sur un exemple.
+es: <strong>Para comentar en clase.</strong> ¿Todas las malas opciones acaban enseguida con la aventura? Apóyate en un ejemplo.
+
+fr: Non. Un détour peut seulement coûter du temps : on continue tant que le compteur n’a pas atteint 3.
+es: No. Un rodeo puede costar solo tiempo: se sigue mientras el contador no llegue a 3.
+
+fr: <span class="n">9</span>Je donne mon avis de joueur
+es: <span class="n">9</span>Doy mi opinión de jugador
+
+fr: Qu’est-ce qui t’a plu ou déplu dans la façon de jouer ? Donne un exemple du livre.
+es: ¿Qué te ha gustado o no de la manera de jugar? Da un ejemplo del libro.
+
+fr: Réponse personnelle, positive ou négative, justifiée par un exemple du livre.
+es: Respuesta personal, positiva o negativa, justificada con un ejemplo del libro.
+
+fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
+es: Investigación · página 4 de 4 · onceuponaclassroom.com/es/biblioteca

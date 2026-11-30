@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Das Spielbuch und der Lehrplan</title>
+<meta name="papier" content="a4">
+<link rel="stylesheet" href="../commun/feuille.css">
+<link rel="stylesheet" href="../programmes/programmes.css">
+<style>
+  .moment { grid-template-columns: 47mm 1fr; gap: 5mm; }
+  .cites { gap: 0.9mm; align-content: start; }
+  .cites li { padding-left: 25mm; text-indent: -25mm; }
+  .niv { width: 23mm; font-size: 8pt; line-height: 1.32; letter-spacing: 0; text-transform: none; }
+  .prog:not(.laender) .cites li { padding-left: 22mm; text-indent: -22mm; }
+  .prog:not(.laender) .niv { width: 20mm; }
+  .ref { color: var(--graphite-3); font-size: 8pt; white-space: nowrap; }
+  .quellen { font-size: 8pt; line-height: 1.3; color: var(--graphite-2); margin: 1mm 0 2mm !important; }
+  .pied { font-size: 8pt; }
+  .pied .droite { white-space: nowrap; }
+  .n { font-size: 8pt; }
+  .cites { font-size: 8.25pt; line-height: 1.3; }
+  .cites li { text-wrap: pretty; }
+  .prog .cycle { padding-bottom: 3mm; }
+  .laender .moment { padding: 1.7mm 0 1.8mm; }
+  .projet p { font-size: 8.5pt; line-height: 1.3; }
+  .note-cycle { font-size: 9pt; margin-top: 1.6mm !important; }
+  .insecable { white-space: nowrap; }
+  .moment { padding: 1.9mm 0 2mm; }
+</style>
+</head>
+<body>
+
+<!-- Les liens avec les programmes allemands (F16, lot 9) : au recto les Bildungsstandards de la KMK, communes aux seize Länder ;
+     au verso cinq plans de Länder (six Länder), les mêmes six moments. À droite, les textes cités mot pour mot, avec leur page
+     ou leur rubrique ; chaque citation est dans citations.json. Textes lus le 29 novembre 2026 aux adresses de ce fichier :
+     KMK, Beschluss vom 15.10.2004 i.d.F. vom 23.06.2022 (cinq Kompetenzbereiche, non plus quatre) ;
+     Bayern, LehrplanPLUS Deutsch 3/4 (une modernisation est au programme de l'ISB 2026/27 : à relire ensuite) ;
+     NRW, Lehrplan du 01.07.2021 (les attentes non partagées en colonnes valent pour les deux étapes) ;
+     Baden-Württemberg, V2 du 29.02.2024, en vigueur pour les classes 1 à 4 depuis 2026/27 (table d'implémentation),
+     seules des compétences numérotées sont citées, jamais la colonne « Denkanstöße » ;
+     Niedersachsen, Kerncurriculum 2025, en vigueur depuis le 01.08.2025 ; Berlin et Brandenburg, Teil C 2023, niveau C. -->
+
+<!-- ————— Recto : Bildungsstandards ————— -->
+<section class="page prog">
+  <header class="tete">
+    <div class="tete-texte">
+      <p class="sorte">Für die Lehrkraft · Deutsch, Grundschule</p>
+      <h1>Das Spielbuch und der Lehrplan</h1>
+      <p class="chapeau">Was das Projekt übt und was die geltenden Vorgaben für das Fach Deutsch dazu sagen. Links steht, was die Klasse tut, rechts stehen die amtlichen Texte im Wortlaut, mit Seite oder Abschnitt.</p>
+    </div>
+    <img src="../commun/images/dragon-livre-ouvert.webp" alt="">
+  </header>
+
+  <h2 class="cycle">Bildungsstandards · Ende der Klasse 4</h2>
+  <p class="note-cycle">Regelstandards, in allen 16 Ländern verbindlich. Vor jedem Zitat steht der Kompetenzbereich.</p>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">1</span>Spielbücher lesen</h3>
+      <p>Die Klasse spielt Spielbücher, in denen die Leser entscheiden, wie es weitergeht. Danach untersucht sie, wie sie gebaut sind: Entscheidungen, Verweise, Wege, Enden.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Texte, Medien</span>„wählen Bücher und Texte unterschiedlicher medialer Form auf der Basis von Interessen und Vorlieben sowie aufgabenbezogen aus; sie begründen und bewerten ihre Auswahl“ <span class="ref">S. 18</span></li>
+      <li><span class="niv">Texte, Medien</span>„ordnen typische Beispiele einer Gattung zu (u.&nbsp;a. Märchen, Fabel, Gedicht, Comic) und entwickeln gattungsspezifische Leseerwartungen“ <span class="ref">S. 18</span></li>
+      <li><span class="niv">Texte, Medien</span>„vollziehen die Handlungslogik erzählender Texte nach“ <span class="ref">S. 18</span></li>
+      <li><span class="niv">Lesen</span>„nutzen bei digitalen Texten Navigationsstrukturen (u.&nbsp;a. Hyperlinks) zur Gewinnung von Textinformationen“ <span class="ref">S. 17</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">2</span>Die Geschichte gemeinsam erfinden</h3>
+      <p>Im Gespräch legt die Klasse Welt, Hauptfigur, Ziel und die großen Etappen fest.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Sprechen</span>„beteiligen sich an vertrauten und überschaubaren Gesprächssituationen mit verständlichen, zuhörerbezogenen, themenbezogenen und konstruktiven Beiträgen“ <span class="ref">S. 12</span></li>
+      <li><span class="niv">Sprechen</span>„beachten (gemeinsam entwickelte) Gesprächsregeln; achten auf eine wertschätzende Gesprächsatmosphäre“ <span class="ref">S. 12</span></li>
+      <li><span class="niv">Schreiben</span>„führen einzelne Planungsschritte (Inhalt, Aufbau) kooperativ durch“ <span class="ref">S. 15</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">3</span>Die eigene Szene schreiben</h3>
+      <p>Jedes Kind plant sein Kapitel und schreibt dann seine Szenen, erst ins Heft, dann auf der Website. Jede Szene muss zu denen passen, die zu ihr führen und auf sie folgen.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Schreiben</span>„sammeln Ideen, ordnen Informationen und fertigen eine Gliederung an, z.&nbsp;B. numerische Gliederung, Cluster, Mindmap“ <span class="ref">S. 14</span></li>
+      <li><span class="niv">Schreiben</span>„stellen Überlegungen zu den Adressaten (konkret, bekannt), deren thematischem Vorwissen und ihren angenommenen Lesezielen an“ <span class="ref">S. 14</span></li>
+      <li><span class="niv">Schreiben</span>„formulieren einfache Texte verständlich, kohärenzstiftend, strukturiert und sprachlich angemessen“ <span class="ref">S. 15</span></li>
+      <li><span class="niv">Schreiben</span>„Ausdrücken: Sich selbst, Erlebtes und Erdachtes, Gedanken und Gefühle […], z.&nbsp;B. in den Textsorten: Erlebniserzählung, Fantasieerzählung, Selbstportrait, Gedicht“ <span class="ref">S. 15</span></li>
+      <li><span class="niv">Schreiben</span>„schreiben Texte in leserlicher Handschrift und mithilfe digitaler Schreibwerkzeuge“ <span class="ref">S. 13</span></li>
+      <li><span class="niv">Sprache</span>„untersuchen und gestalten die Rollen von Sprecher/Schreiber – Hörer/Leser“ <span class="ref">S. 20</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">4</span>Lesen, prüfen, überarbeiten</h3>
+      <p>Das Kind gibt seine Szene ab. Sie geben sie frei oder bitten gezielt um eine Überarbeitung. Dann liest das Kind sein Kapitel probe wie ein Leser.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Schreiben</span>„Die Schülerinnen und Schüler können auf Textteile bezogene Hinweise (bspw. von der Lehrkraft oder von Mitschülerinnen und Mitschülern) einarbeiten und Überarbeitungsstrategien anwenden.“ <span class="ref">S. 15</span></li>
+      <li><span class="niv">Schreiben</span>„holen Text-Feedback ein und formulieren selbst auch Feedback zu Texten anderer“ <span class="ref">S. 15</span></li>
+      <li><span class="niv">Schreiben</span>„kennen erste Überarbeitungsstrategien (z.&nbsp;B. Text als ersten Entwurf begreifen, sich den Textentwurf laut vorlesen, Planungsnotizen zur Überprüfung des Textes nutzen) und wenden diese an“ <span class="ref">S. 16</span></li>
+      <li><span class="niv">Schreiben</span>„überprüfen und korrigieren Texte auf orthografische Richtigkeit“ <span class="ref">S. 14</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">5</span>Gemeinsam ein Buch schreiben</h3>
+      <p>Jedes Kind schreibt mehrere Szenen. Zusammen ergeben sie ein langes Buch für echte Leser.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Schreiben</span>„Sie verfassen für konkrete und überwiegend bekannte Leserinnen und Leser adressatenorientiert einfache Texte zu bekannten Textsorten […].“ <span class="ref">S. 13</span></li>
+      <li><span class="niv">Schreiben</span>„Sie nutzen Formen kooperativen Schreibens, digitale Schreibwerkzeuge und Schreibstrategien.“ <span class="ref">S. 13</span></li>
+      <li><span class="niv">Texte, Medien</span>„nutzen digitale Werkzeuge für die Gestaltung eigener medialer Produkte […]“ <span class="ref">S. 19</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">6</span>Das Buch vorlesen</h3>
+      <p>Die Kinder lesen ihr Buch vor, der eigenen Klasse oder einer anderen.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Lesen</span>„lesen dem Lernstand entsprechende Texte nach Vorbereitung sinngestaltend vor“ <span class="ref">S. 16</span></li>
+      <li><span class="niv">Sprechen</span>„planen und gestalten unter Anleitung Formen des szenischen Sprechens und Spielens, z.&nbsp;B. szenische Lesung […]“ <span class="ref">S. 13</span></li>
+    </ul>
+  </div>
+
+  <footer class="pied">
+    <img src="../commun/images/once-upon-a-classroom-horizontal.svg" alt="Once Upon a Classroom">
+    <span>Bildungsstandards für das Fach Deutsch, Primarbereich, Beschluss der Kultusministerkonferenz vom 15.10.2004, i.d.F. vom 23.06.2022 · kmk.org</span>
+    <span class="droite">onceuponaclassroom.com/de<br>Seite 1 von 2</span>
+  </footer>
+</section>
+
+<!-- ————— Verso : les Länder ————— -->
+<section class="page prog laender">
+  <h2 class="cycle premier">Lehrpläne der Länder · Klassen 3 und 4</h2>
+  <p class="note-cycle">Fünf Lehrpläne aus sechs Ländern. Ihr Land fehlt? Die Bildungsstandards auf Seite 1 gelten auch dort.</p>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">1</span>Spielbücher lesen</h3>
+      <p>Sie lesen ein Spielbuch vor, die Klasse stimmt bei jeder Entscheidung ab.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Bayern</span>„zeigen in Geschichten, welche Ereignisse die Handlung in Gang bringen und die Erzählung interessant machen […] und nutzen ihre Einsichten beim Schreiben eigener Texte.“ <span class="ref">D3/4 2.4</span></li>
+      <li><span class="niv">NRW</span>„untersuchen erzählerische Elemente (Handlungsschritte, Figuren und <span class="insecable">-beziehungen)</span> in literarischen Texten […]“ <span class="ref">S. 24</span></li>
+      <li><span class="niv">Baden-Württ.</span>„literarische Handlungsstränge nachvollziehen […]“ <span class="ref">3.2.1.6 (11)</span></li>
+      <li><span class="niv">Niedersachsen</span>„erkennen die Handlungslogik erzählender Texte und geben sie wieder.“ <span class="ref">S. 28</span></li>
+      <li><span class="niv">Berlin/Bbg.</span>„bei digitalen Texten Navigationsstrukturen (u.&nbsp;a. Hyperlinks) nutzen“ <span class="ref">S. 27</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">2</span>Die Geschichte gemeinsam erfinden</h3>
+      <p>Die Klasse sammelt Ideen, wählt aus und hält fest, was gelten soll.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Bayern</span>„beteiligen sich verständlich und zuhörerbezogen an Gesprächen: Sie erzählen von Erlebtem und Erfundenem, […] machen Vorschläge […]“ <span class="ref">D3/4 1.3</span></li>
+      <li><span class="niv">NRW</span>„setzen Strategien zur Ideenfindung ein (Entwicklung von Ideen und Wissen im Austausch mit anderen, […])“ <span class="ref">S. 22</span></li>
+      <li><span class="niv">Niedersachsen</span>„entwickeln und strukturieren Schreibideen.“ <span class="ref">S. 22</span></li>
+      <li><span class="niv">Berlin/Bbg.</span>„Texte kooperativ planen (Schreibkonferenz)“ <span class="ref">S. 23</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">3</span>Die eigene Szene schreiben</h3>
+      <p>Jede Szene erzählt ein Ereignis und endet meist mit einer Entscheidung. Wer sie liest, soll verstehen, worum es geht.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Bayern</span>„bauen ihre eigenen erzählenden Texte sinnvoll auf (z.&nbsp;B. Erzählsituation – Ereignis – Ausgang) und stellen ein erzählenswertes Ereignis ins Zentrum.“ <span class="ref">D3/4 3.2</span></li>
+      <li><span class="niv">NRW</span>„verfassen Texte strategiegeleitet (Nutzung von Planungsnotizen […])“ <span class="ref">S. 22</span></li>
+      <li><span class="niv">Baden-Württ.</span>„eigene Texte planen und Überlegungen zu den Adressaten und deren Vorwissen anstellen“ <span class="ref">3.2.1.1 (2)</span></li>
+      <li><span class="niv">Niedersachsen</span>„formulieren Texte verständlich, strukturiert, sprachlich angemessen für konkrete und benannte Adressatinnen bzw. Adressaten.“ <span class="ref">S. 22</span></li>
+      <li><span class="niv">Berlin/Bbg.</span>„sprachliche Mittel und Zeitformen gezielt auswählen und nutzen“ <span class="ref">S. 24</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">4</span>Lesen, prüfen, überarbeiten</h3>
+      <p>Ihre Anmerkungen und die der anderen Kinder helfen, den Text besser zu machen.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Bayern</span>„nehmen zentrale Anregungen für die Überarbeitung auf und setzen sich dazu jeweils ein konkretes Überarbeitungsziel (z.&nbsp;B. Erhöhung der Lebendigkeit und Spannung).“ <span class="ref">D3/4 3.3</span></li>
+      <li><span class="niv">NRW</span>„beraten über die Wirkung ihrer Textentwürfe auf der Grundlage von Schreibkriterien (u.&nbsp;a. in Schreibkonferenzen)“ <span class="ref">S. 22</span></li>
+      <li><span class="niv">Baden-Württ.</span>„sich gegenseitig mündliches und schriftliches Feedback für die Überarbeitung der Textproduktion geben und nutzen“ <span class="ref">3.2.1.1 (9)</span></li>
+      <li><span class="niv">Niedersachsen</span>„überarbeiten Texte zunehmend strategiegeleitet auf Grundlage von Rückmeldungen und Kriterien.“ <span class="ref">S. 23</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">5</span>Gemeinsam ein Buch schreiben</h3>
+      <p>Aus den Szenen aller Kinder wird ein Buch, gedruckt oder online zu lesen.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Bayern</span>„gestalten ihren fertigen Text ansprechend und passend zur Textfunktion (z.&nbsp;B. indem sie Absätze schaffen oder Bilder hinzufügen […])“ <span class="ref">D3/4 3.3</span></li>
+      <li><span class="niv">NRW</span>„gestalten Texte für die Endfassung einer (digitalen) Veröffentlichung/Präsentation“ <span class="ref">S. 22</span></li>
+      <li><span class="niv">Baden-Württ.</span>„Texte für die Veröffentlichung überarbeiten […] (zum Beispiel Klassentagebuch, Geschichtenheft […])“ <span class="ref">3.2.1.1 (11)</span></li>
+      <li><span class="niv">Niedersachsen</span>„überarbeiten ihre Texte hinsichtlich Rechtschreibung, Schrift sowie äußerer Form und bereiten sie für Veröffentlichungen vor.“ <span class="ref">S. 23</span></li>
+    </ul>
+  </div>
+
+  <div class="moment">
+    <div class="projet">
+      <h3><span class="n">6</span>Das Buch vorlesen</h3>
+      <p>Die Kinder üben ihre Szenen und lesen sie vor Publikum.</p>
+    </div>
+    <ul class="cites">
+      <li><span class="niv">Bayern</span>„zeigen beim geübten Lesevortrag ihr Verständnis durch gezielte Variation in Tempo, Lautstärke und sinnunterstützende Betonung […]“ <span class="ref">D3/4 2.2</span></li>
+      <li><span class="niv">NRW</span>„stellen Texte vorlesend und rezitierend vor (u.&nbsp;a. Geschichten, Gedichte)“ <span class="ref">S. 20</span></li>
+      <li><span class="niv">Baden-Württ.</span>„einen Lesevortrag vorbereiten und halten (zum Beispiel Gestaltendes Sprechen, Vorlesen, szenisches Lesen)“ <span class="ref">3.2.1.8 (4)</span></li>
+      <li><span class="niv">Niedersachsen</span>„lesen selbst gewählte literarische Texte nach Vorbereitung flüssig und sinngestaltend vor.“ <span class="ref">S. 30</span></li>
+      <li><span class="niv">Berlin/Bbg.</span>„Texte zum Vorlesen vorbereiten und Vorlese-/Vortragshilfen beim Vortragen nutzen“ <span class="ref">S. 26</span></li>
+    </ul>
+  </div>
+
+  <p class="quellen"><b>Bayern</b> LehrplanPLUS Grundschule, Fachlehrplan Deutsch 3/4, lehrplanplus.bayern.de · <b>NRW</b> Lehrplan Deutsch für die Primarstufe, RdErl. v. 01.07.2021, Ende der Klasse 4, lehrplannavigator.nrw.de · <b>Baden-Württemberg</b> Bildungsplan der Grundschule, Deutsch, 23.03.2016 i. d. F. v. 29.02.2024 (V2), Klassen 3/4, bildungsplaene-bw.de · <b>Niedersachsen</b> Kerncurriculum Grundschule, Deutsch, 2025, Ende von Schuljahrgang 4, cuvo.nibis.de · <b>Berlin, Brandenburg</b> Rahmenlehrplan 1–10, Teil C Deutsch, 2023, Niveaustufe C, bildungsserver.berlin-brandenburg.de</p>
+  <footer class="pied">
+    <img src="../commun/images/once-upon-a-classroom-horizontal.svg" alt="Once Upon a Classroom">
+    <span>Stand der Texte: November 2026. „[…]“ zeigt eine Kürzung an.</span>
+    <span class="droite">onceuponaclassroom.com/de<br>Seite 2 von 2</span>
+  </footer>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+fr: Affiches pour la classe
+es: Carteles para la clase
+
+fr: Une scène de <span class="insecable">livre-jeu</span>
+es: Una escena de <span class="insecable">librojuego</span>
+
+fr: Une scène et ses parties
+es: Una escena y sus partes
+
+fr: <span class="r r-marge">B</span>Tu arrives au bord de la rivière. Le vieux pont de bois grince dans le vent, et <u class="indice">deux planches sont cassées</u>. Plus loin, une barque est attachée à un arbre.<span class="r r-droite" id="repere-indice">C</span>
+es: <span class="r r-marge">B</span>Llegas a la orilla del río. El viejo puente de madera cruje con el viento y <u class="indice">hay dos tablas rotas</u>. Más allá, una barca está atada a un árbol.<span class="r r-droite" id="repere-indice">C</span>
+
+fr: Si tu traverses le pont, va au <b>31</b>.<span class="r">E</span>
+es: Si cruzas el puente, ve al <b>31</b>.<span class="r">E</span>
+
+fr: Si tu prends la barque, va au <b>8</b>.
+es: Si subes a la barca, ve al <b>8</b>.
+
+fr: le <strong>numéro</strong> de la scène
+es: el <strong>número</strong> de la escena
+
+fr: le <strong>récit</strong> : ce qui arrive au héros
+es: el <strong>relato</strong>: lo que vive el héroe
+
+fr: un <strong>indice</strong>, souligné : il aide à choisir
+es: una <strong>pista</strong>, subrayada: ayuda a elegir
+
+fr: les <strong>choix</strong> : le lecteur décide
+es: las <strong>opciones</strong>: el lector decide
+
+fr: le <strong>renvoi</strong> : le numéro de la scène à lire ensuite
+es: la <strong>remisión</strong>: el número al que hay que ir
+
+fr: Il était une classe
+es: Once Upon a Classroom
+
+fr: Affiche 1 sur 4 · iletaituneclasse.com
+es: Cartel 1 de 4 · onceuponaclassroom.com/es
+
+fr: Les chemins
+es: Los caminos
+
+fr: Trois façons d’organiser les chemins.
+es: Tres maneras de organizar los caminos.
+
+fr: {1}une scène {2}un choix
+es: {1}una escena {2}una opción
+
+fr: Trois chemins partent d'une scène et arrivent tous à la même scène
+es: Tres caminos salen de una escena y los tres llegan a la misma escena
+
+fr: Les branches
+es: Las ramas
+
+fr: Les chemins se séparent, puis rejoignent <strong>une même scène</strong>.
+es: Los caminos se separan y luego se juntan en <strong>una misma escena</strong>.
+
+fr: Le lecteur part d'une scène vers deux lieux, revient chaque fois, puis continue
+es: El lector sale de una escena hacia dos lugares, vuelve cada vez y luego sigue
+
+fr: Le carrefour
+es: El cruce
+
+fr: On explore, puis <strong>on revient ici</strong> avant de continuer.
+es: Se explora y luego <strong>se vuelve aquí</strong> antes de seguir.
+
+fr: Le chemin principal va tout droit ; une scène de plus, facultative, rejoint le même chemin
+es: El camino principal va todo recto; una escena más, opcional, vuelve al mismo camino
+
+fr: Le détour
+es: El rodeo
+
+fr: Une scène en plus, au choix : <strong>un secret, un objet</strong>.
+es: Una escena más, si se quiere: <strong>un secreto, un objeto</strong>.
+
+fr: Affiche 2 sur 4 · iletaituneclasse.com
+es: Cartel 2 de 4 · onceuponaclassroom.com/es
+
+fr: Inventer des choix
+es: Inventar opciones
+
+fr: Cinq questions pour trouver des idées.
+es: Cinco preguntas para encontrar ideas.
+
+fr: Où aller ?
+es: ¿Adónde ir?
+
+fr: Visiter la grotte, ou poursuivre son chemin ?
+es: ¿Visitar la cueva o seguir el camino?
+
+fr: Comment agir ?
+es: ¿Cómo actuar?
+
+fr: Escalader le mur, ou convaincre le garde ?
+es: ¿Escalar el muro o convencer al guardia?
+
+fr: Quel indice utiliser ?
+es: ¿Qué pista usar?
+
+fr: « Méfie-toi du rouge. » Coffre rouge, ou coffre bleu ?
+es: «Desconfía del rojo». ¿Cofre rojo o cofre azul?
+
+fr: Que sacrifier ?
+es: ¿Qué sacrificar?
+
+fr: Prendre la clé, ou gagner du temps ?
+es: ¿Tomar la llave o ganar tiempo?
+
+fr: Comment réagir ?
+es: ¿Cómo reaccionar?
+
+fr: Aider l’inconnu, ou poursuivre sa route ?
+es: ¿Ayudar al desconocido o seguir adelante?
+
+fr: Je dis ce que le héros décide de faire, sans dévoiler ce qui lui arrivera.
+es: Digo lo que el héroe decide hacer, sin revelar lo que le va a pasar.
+
+fr: Si tu traverses le vieux pont, va au 31.
+es: Si cruzas el viejo puente, ve al 31.
+
+fr: Si tu tombes du pont, va au 31.
+es: Si te caes del puente, ve al 31.
+
+fr: Affiche 3 sur 4 · iletaituneclasse.com
+es: Cartel 3 de 4 · onceuponaclassroom.com/es
+
+fr: J’écris une scène <span class="insecable">à choix</span>
+es: Escribo una escena <span class="insecable">con opciones</span>
+
+fr: <strong>Je raconte l’arrivée</strong> du héros : il fait ce que le lecteur a choisi.
+es: <strong>Cuento la llegada</strong> del héroe: hace lo que el lector eligió.
+
+fr: <strong>Je décris ce qu’il découvre</strong> : ce qu’il voit, entend, trouve.
+es: <strong>Describo lo que descubre</strong>: lo que ve, oye o encuentra.
+
+fr: <strong>Je raconte ce qui se passe</strong> : une difficulté, une rencontre, une surprise.
+es: <strong>Cuento lo que pasa</strong>: una dificultad, un encuentro, una sorpresa.
+
+fr: <strong>Je prépare le prochain choix</strong>, sans dévoiler la suite.
+es: <strong>Preparo las opciones</strong>, sin revelar la continuación.
+
+fr: Je développe
+es: Amplío mi texto
+
+fr: {1}je vois
+es: {1}veo
+
+fr: {1}j’entends
+es: {1}oigo
+
+fr: {1}je sens
+es: {1}huelo
+
+fr: {1}je touche
+es: {1}toco
+
+fr: Je montre l’émotion : <span class="livre">« Ton cœur bat très fort. »</span>
+es: Muestro la emoción: <span class="livre">«El corazón te late muy fuerte».</span>
+
+fr: Affiche 4 sur 4 · iletaituneclasse.com
+es: Cartel 4 de 4 · onceuponaclassroom.com/es

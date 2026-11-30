@@ -1,0 +1,350 @@
+fr: J’enquête sur un livre-jeu - Bouquin mène l’enquête
+de: Ich untersuche ein Spielbuch – Bouquin ermittelt
+
+fr: Bouquin mène l’enquête · Recherche<span class="seul-complet"> · Corrigé</span>
+de: Bouquin ermittelt · Erkundung<span class="seul-complet"> · Lösungen</span>
+
+fr: Explorer les chemins
+de: Die Wege erkunden
+
+fr: Lis et joue une première fois. Puis garde le livre ouvert : retourne dans les passages pour explorer d’autres chemins.
+de: Lies und spiel ein erstes Mal. Lass dann das Buch offen: Geh in die Abschnitte zurück und erkunde andere Wege.
+
+fr: <span class="n">1</span>Je reconstruis le début
+de: <span class="n">1</span>Ich baue den Anfang nach
+
+fr: Explore tous les chemins de « Qui a pris le livre ? » jusqu’au couloir noir. Écris les noms proposés dans les cases. Utilise chaque nom une fois. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+de: Erkunde alle Wege von „Wer hat das Buch genommen?“ bis zum dunklen Flur. Schreib die Namen in die Kästchen, jeden einmal. <span class="aller" title="Szene im Buch nachlesen">Nr. 24</span>
+
+fr: <strong>Scènes à placer :</strong> Pacha le chat ? · Le couloir noir · Cracher du feu · Jacasse la pie ? · Voler · La porte fermée · Raté : il retombe · Miette la souris ? · Passer dessous
+de: <strong>Szenen zum Einsetzen:</strong> Pascha, der Kater? · Der dunkle Flur · Feuer spucken · Schwatz, die Elster? · Fliegen · Die geschlossene Tür · Er fällt herunter · Miette, die Maus? · Unten durch
+
+fr: Une case représente une scène. Une flèche indique où le récit peut continuer.
+de: Ein Kästchen steht für eine Szene. Ein Pfeil zeigt, wo die Erzählung weitergehen kann.
+
+fr: L’arbre du début : depuis « Qui a pris le livre ? », trois chemins (Pacha le chat, Miette la souris, Jacasse la pie) se retrouvent à la porte fermée ; de la porte, « Passer dessous », « Cracher du feu », « Voler » (puis « Raté : il retombe ») et la chaise, tout droit, mènent tous au couloir noir
+de: Der Baum des Anfangs: Von „Wer hat das Buch genommen?“ führen drei Wege (Pascha, der Kater, Miette, die Maus, Schwatz, die Elster) zur geschlossenen Tür; von der Tür führen „Unten durch“, „Feuer spucken“, „Fliegen“ (dann „Er fällt herunter“) und geradeaus der Stuhl alle in den dunklen Flur
+
+fr: Qui a pris le livre ?
+de: Wer hat das Buch genommen?
+
+fr: Pacha le chat ?
+de: Pascha, der Kater?
+
+fr: Miette la souris ?
+de: Miette, die Maus?
+
+fr: Jacasse la pie ?
+de: Schwatz, die Elster?
+
+fr: La porte fermée
+de: Die geschlossene Tür
+
+fr: Passer dessous
+de: Unten durch
+
+fr: Cracher du feu
+de: Feuer spucken
+
+fr: Voler
+de: Fliegen
+
+fr: Raté : il retombe
+de: Er fällt herunter
+
+fr: Le couloir noir
+de: Der dunkle Flur
+
+fr: Quel choix permet de passer directement de la porte au couloir ? <span class="aller" title="Scène à relire dans le livre">n° 15</span>
+de: Mit welcher Entscheidung kommt man von der Tür direkt in den Flur? <span class="aller" title="Szene im Buch nachlesen">Nr. 15</span>
+
+fr: Pousser une chaise.
+de: Einen Stuhl schieben.
+
+fr: Quel choix peut ajouter une scène en cas d’échec ? Pourquoi ? <span class="aller" title="Scène à relire dans le livre">n° 15</span>
+de: Welche Entscheidung kann eine Szene mehr bringen, wenn sie misslingt? Warum? <span class="aller" title="Szene im Buch nachlesen">Nr. 15</span>
+
+fr: Voler : si le dé donne 1 ou 2, Bouquin retombe.
+de: Fliegen: Zeigt der Würfel 1 oder 2, fällt Bouquin herunter.
+
+fr: Colorie les cases où plusieurs chemins se rejoignent.
+de: Male die Kästchen an, in denen sich mehrere Wege treffen.
+
+fr: Colorier « La porte fermée » et « Le couloir noir ». Les trois suspects peuvent être intervertis, ainsi que « Passer dessous » et « Cracher du feu ».
+de: Anzumalen sind „Die geschlossene Tür“ und „Der dunkle Flur“. Die drei Verdächtigen sind vertauschbar, ebenso „Unten durch“ und „Feuer spucken“.
+
+fr: Si les chemins ne se rejoignaient jamais, faudrait-il écrire plus ou moins de scènes ? Pourquoi ?
+de: Wären mehr oder weniger Szenen nötig, wenn sich die Wege nie träfen? Warum?
+
+fr: Plus de scènes : chaque branche continuerait séparément. En se rejoignant, les chemins partagent une même suite.
+de: Mehr: Jeder Zweig ginge für sich weiter. Treffen sich die Wege, geht es gemeinsam weiter.
+
+fr: <span class="n">2</span>Je distingue le héros et le lecteur
+de: <span class="n">2</span>Ich unterscheide Held und Leser
+
+fr: « Bouquin descend de l’étagère. » <span class="aller" title="Scène à relire dans le livre">n° 1</span>
+de: „Bouquin klettert vom Regal.“ <span class="aller" title="Szene im Buch nachlesen">Nr. 1</span>
+
+fr: « À ton avis, qui a pris le livre ? » <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+de: „Was meinst du: Wer hat das Buch genommen?“ <span class="aller" title="Szene im Buch nachlesen">Nr. 24</span>
+
+fr: Dans cette histoire, qui est le héros ? <span class="cases"><span class="cocher">le lecteur (« tu »)</span><span class="cocher coche">un personnage (« il » ou « elle »)</span></span>
+de: Wer ist in dieser Geschichte der Held? <span class="cases"><span class="cocher">der Leser („du“)</span><span class="cocher coche">eine Figur („er“ oder „sie“)</span></span>
+
+fr: Le récit est au : <span class="cases"><span class="cocher coche">présent</span><span class="cocher">passé</span></span>
+de: Die Zeitform ist: <span class="cases"><span class="cocher coche">Gegenwart</span><span class="cocher">Vergangenheit</span></span>
+
+fr: Dans la seconde phrase, « ton » désigne <span class="rep">le lecteur</span>.
+de: Im zweiten Satz ist mit „du“ gemeint: <span class="rep">der Leser</span>
+
+fr: Il était une classe
+de: Once Upon a Classroom
+
+fr: Recherche · page 1 sur 4 · iletaituneclasse.com/bibliotheque
+de: Erkundung · Seite 1 von 4 · onceuponaclassroom.com/de/bibliothek
+
+fr: Examiner les choix
+de: Die Entscheidungen untersuchen
+
+fr: Observe cet extrait. Appuie-toi sur ses indices pour expliquer ce que tu choisirais.
+de: Sieh dir diesen Ausschnitt an. Erkläre mit seinen Hinweisen, was du wählen würdest.
+
+fr: <span class="n">3</span>Je repère comment continuer
+de: <span class="n">3</span>Ich finde heraus, wie es weitergeht
+
+fr: Peu à peu, les yeux de Bouquin s’habituent au noir. Par terre, dans la poussière, il découvre une longue trace : Miette a traîné le livre jusqu’ici. <span class="indice surligne">Il doit être bien lourd pour elle !</span> Bouquin la suit sur la pointe des pattes, jusqu’au bout du couloir. Là, le concierge a passé le balai : la trace s’arrête net.
+de: Nach und nach gewöhnen sich Bouquins Augen an das Dunkel. Im Staub am Boden ist eine lange Spur: Miette hat das Buch bis hierher geschleppt. <span class="indice surligne">Es muss sehr schwer für sie sein!</span> Bouquin folgt der Spur auf Zehenspitzen bis zum Ende des Flurs. Dort hat der Hausmeister gefegt: keine Spur mehr.
+
+fr: Bouquin regarde autour de lui. Trois chemins s’offrent à lui. L’escalier monte à l’étage. Juste devant, c’est la loge du concierge, <span class="indice surligne">où habite Pacha</span>. Et sur sa droite, il y a la porte de la bibliothèque.
+de: Bouquin sieht sich um. Drei Wege liegen vor ihm. Die Treppe führt nach oben. Direkt vor ihm ist die Hausmeisterloge, <span class="indice surligne">in der Pascha wohnt</span>. Und rechts ist die Tür zur Bibliothek.
+
+fr: Monter l’escalier : va au <span class="numero-repere">16</span>.
+de: Die Treppe hinaufsteigen: Lies weiter bei <span class="numero-repere">16</span>.
+
+fr: Aller à la loge du concierge : va au <span class="numero-repere">9</span>.
+de: Zur Hausmeisterloge gehen: Lies weiter bei <span class="numero-repere">9</span>.
+
+fr: Entrer dans la bibliothèque : va au <span class="numero-repere">2</span>.
+de: In die Bibliothek gehen: Lies weiter bei <span class="numero-repere">2</span>.
+
+fr: Souligne les choix. Dans chaque choix, entoure le numéro qui indique où continuer.
+de: Unterstreiche die Entscheidungen. Kreise in jeder die Nummer ein, die zeigt, wo es weitergeht.
+
+fr: Les choix se trouvent <span class="rep">après</span> le récit.
+de: Die Entscheidungen stehen <span class="rep">nach</span> der Erzählung.
+
+fr: Sur un livre imprimé, que fais-tu après avoir choisi ?
+de: Was tust du in einem gedruckten Buch, wenn du gewählt hast?
+
+fr: Je vais à la scène qui porte le numéro associé à mon choix.
+de: Ich gehe zu der Szene, deren Nummer zu meiner Entscheidung gehört.
+
+fr: Le numéro du renvoi est-il forcément le numéro d’une page du livre ? <span class="cases"><span class="cocher">oui</span><span class="cocher coche">non</span></span>
+de: Ist die Nummer des Verweises immer auch eine Seitenzahl des Buches? <span class="cases"><span class="cocher">ja</span><span class="cocher coche">nein</span></span>
+
+fr: Le renvoi indique le numéro d’une scène, qui peut être différent du numéro de la page. En lecture en ligne, on clique sur le choix.
+de: Der Verweis nennt die Nummer einer Szene, die nicht die Seitenzahl sein muss. Beim Online-Lesen klickt man die Entscheidung an.
+
+fr: <span class="n">4</span>Je donne mon avis et je le justifie
+de: <span class="n">4</span>Ich sage meine Meinung und begründe sie
+
+fr: Pour chaque choix :<br>a. Coche « bon » ou « mauvais ».<br>b. Cherche les indices dans l’extrait et surligne-les.<br>c. Explique pourquoi tu ferais ce choix ou non.
+de: Für jede Entscheidung:<br>a. Kreuze „gut“ oder „schlecht“ an.<br>b. Suche die Hinweise im Ausschnitt und markiere sie.<br>c. Erkläre, warum du so entscheiden würdest oder nicht.
+
+fr: Monter l’escalier
+de: Die Treppe hinaufsteigen
+
+fr: bon
+de: gut
+
+fr: mauvais
+de: schlecht
+
+fr: Je ne monterais pas : le livre semble trop lourd pour Miette.
+de: Ich würde nicht hinaufgehen: Das Buch ist wohl zu schwer für Miette.
+
+fr: Aller à la loge du concierge
+de: Zur Hausmeisterloge gehen
+
+fr: Je n’irais pas : Miette éviterait le chat qui habite dans la loge.
+de: Da würde ich nicht hingehen: Miette meidet den Kater, der dort wohnt.
+
+fr: Entrer dans la bibliothèque
+de: In die Bibliothek gehen
+
+fr: J’irais : c’est la piste la plus probable si on écarte les deux autres.
+de: Da würde ich hingehen: Die beiden anderen Spuren passen nicht, diese ist am wahrscheinlichsten.
+
+fr: On juge ici les pistes pour retrouver Miette. Accepter toute formulation qui relie le choix aux indices : le poids du livre, la présence de Pacha, puis l’élimination des deux autres pistes.
+de: Beurteilt werden hier die Spuren, um Miette zu finden. Lassen Sie jede Antwort gelten, die die Entscheidung mit den Hinweisen verbindet: das Gewicht des Buches, Pascha, dann das Ausschließen der beiden anderen Spuren.
+
+fr: Recherche · page 2 sur 4 · iletaituneclasse.com/bibliotheque
+de: Erkundung · Seite 2 von 4 · onceuponaclassroom.com/de/bibliothek
+
+fr: Des indices… et du hasard
+de: Hinweise … und Zufall
+
+fr: Certains choix se préparent en observant ou en se souvenant. Pour d’autres, il faut tenter sa chance.
+de: Manche Entscheidungen bereitet man vor, indem man beobachtet oder sich erinnert. Bei anderen muss man sein Glück versuchen.
+
+fr: <span class="n">5</span>Je relie un indice à un choix
+de: <span class="n">5</span>Ich verbinde einen Hinweis mit einer Entscheidung
+
+fr: Sur le bureau · Lis l’extrait. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+de: Auf dem Tisch · Lies den Ausschnitt. <span class="aller" title="Szene im Buch nachlesen">Nr. 24</span>
+
+fr: Dans cette poudre, Bouquin découvre de toutes petites traces de pattes, avec <span class="indice">un long trait fin qui court entre elles</span>.
+de: In diesem Staub entdeckt Bouquin winzige Pfotenspuren, mit <span class="indice">einem langen, dünnen Strich dazwischen</span>.
+
+fr: Souligne l’indice. Quel suspect te fait-il choisir ? Explique.
+de: Unterstreiche den Hinweis. Welchen Verdächtigen wählst du deshalb? Erkläre.
+
+fr: Miette : le long trait fait penser à la queue de la souris.
+de: Miette: Der lange Strich erinnert an den Schwanz der Maus.
+
+fr: Au pied de la lampe · Souviens-toi du début du livre. <span class="aller" title="Scène à relire dans le livre">n° 17</span>
+de: Am Fuß der Lampe · Erinnere dich an den Anfang des Buches. <span class="aller" title="Szene im Buch nachlesen">Nr. 17</span>
+
+fr: Au pied de la lampe, Bouquin découvre trois pistes. La première est semée de miettes de papier bleu, la deuxième de feuilles de classeur, la troisième de miettes de papier rouge.
+de: Am Fuß der Lampe entdeckt Bouquin drei Spuren. Auf der ersten liegen blaue Papierkrümel, auf der zweiten Blätter aus einem Ordner, auf der dritten rote Papierkrümel.
+
+fr: Je suivrais <span class="rep">les miettes rouges</span>.
+de: Ich würde <span class="rep">den roten Krümeln</span> folgen.
+
+fr: Quel détail lu plus tôt t’aide à choisir ? <span class="aller" title="Scène à relire dans le livre">n° 1</span>
+de: Welche Einzelheit von vorher hilft dir dabei? <span class="aller" title="Szene im Buch nachlesen">Nr. 1</span>
+
+fr: Le livre de la maîtresse est rouge.
+de: Das Buch der Lehrerin ist rot.
+
+fr: Dans le couloir noir · Retourne dans le livre. <span class="aller" title="Scène à relire dans le livre">n° 10</span>
+de: Im dunklen Flur · Schau im Buch nach. <span class="aller" title="Szene im Buch nachlesen">Nr. 10</span>
+
+fr: Quel indice avertit Bouquin qu’allumer la lumière est risqué ?
+de: Welcher Hinweis zeigt Bouquin, dass es riskant ist, Licht zu machen?
+
+fr: La télévision et sa lueur bleue indiquent que le concierge est encore là.
+de: Der Fernseher und sein blauer Schein zeigen, dass der Hausmeister noch da ist.
+
+fr: Faire préciser le lien à l’oral : la lumière peut attirer le concierge, qui risque de découvrir Bouquin.
+de: Lassen Sie den Zusammenhang mündlich erklären: Das Licht kann den Hausmeister anlocken, und der könnte Bouquin entdecken.
+
+fr: <span class="n">6</span>Je découvre ce que décide le dé
+de: <span class="n">6</span>Ich entdecke, was der Würfel entscheidet
+
+fr: Avant de choisir de voler vers la poignée, sait-on déjà que Bouquin vole mal ? Quel passage nous l’apprend ?
+de: Weiß man vor dem Flug zur Klinke schon, dass Bouquin schlecht fliegt? An welcher Stelle erfährt man es?
+
+fr: Oui. Au début, Jacasse se moque de lui : ses ailes sont trop petites pour bien voler.
+de: Ja. Am Anfang lacht Schwatz ihn aus: Seine Flügel sind zu klein, um gut zu fliegen.
+
+fr: Relis ensuite le passage où Bouquin vole vers la poignée, puis complète le tableau. <span class="aller" title="Scène à relire dans le livre">n° 23</span>
+de: Lies die Stelle noch einmal, an der Bouquin zur Klinke fliegt, und fülle die Tabelle aus. <span class="aller" title="Szene im Buch nachlesen">Nr. 23</span>
+
+fr: Résultat du dé
+de: Was der Würfel zeigt
+
+fr: Ce qui arrive à Bouquin
+de: Was Bouquin passiert
+
+fr: 1 ou 2
+de: 1 oder 2
+
+fr: Il retombe.
+de: Er fällt herunter.
+
+fr: 3, 4, 5 ou 6
+de: 3, 4, 5 oder 6
+
+fr: Il atteint la poignée et ouvre la porte.
+de: Er erreicht die Klinke und öffnet die Tür.
+
+fr: <strong>À l’oral.</strong> Pourquoi peut-on dire que voler est un choix risqué ?
+de: <strong>Mündlich.</strong> Warum kann man sagen, dass Fliegen eine riskante Entscheidung ist?
+
+fr: La réussite n’est pas certaine : le dé peut faire échouer Bouquin. En cas de chute, il perd du temps.
+de: Es ist nicht sicher, dass es gelingt: Der Würfel kann Bouquin scheitern lassen. Wenn er fällt, verliert er Zeit.
+
+fr: Recherche · page 3 sur 4 · iletaituneclasse.com/bibliotheque
+de: Erkundung · Seite 3 von 4 · onceuponaclassroom.com/de/bibliothek
+
+fr: Jouer avec les règles
+de: Mit den Regeln spielen
+
+fr: Observe le compteur, compare les fins, puis donne ton avis sur la façon de jouer.
+de: Sieh dir den Zähler an, vergleiche die Enden und sag, wie dir das Spielen gefallen hat.
+
+fr: <span class="n">7</span>Je comprends le compteur
+de: <span class="n">7</span>Ich verstehe den Zähler
+
+fr: Voici une règle du livre. Applique-la dans les deux situations du tableau : calcule le nouveau temps, puis coche la suite.
+de: Das ist eine Regel des Buches. Wende sie in den zwei Situationen der Tabelle an: Rechne die neue Zeit aus und kreuze an, wie es weitergeht.
+
+fr: Ajoute 1 à ton temps.
+de: Zähl 1 zu deiner Zeit dazu.
+
+fr: Si ton temps est à 3, va au 20. Sinon, va au 2.
+de: Wenn deine Zeit bei 3 ist, lies weiter bei 20. Sonst lies weiter bei 2.
+
+fr: Ici, au 20, Bouquin arrive trop tard. Au 2, l’enquête continue.
+de: Bei 20 kommt Bouquin zu spät. Bei 2 geht die Suche weiter.
+
+fr: Temps avant
+de: Zeit vorher
+
+fr: Temps après + 1
+de: Zeit nach „+ 1“
+
+fr: La suite à suivre
+de: So geht es weiter
+
+fr: continuer
+de: die Suche geht weiter
+
+fr: arriver trop tard
+de: Bouquin kommt zu spät
+
+fr: Le compteur augmente quand Bouquin perd du temps. Il ne représente pas le temps qu’il lui reste.
+de: Der Zähler steigt, wenn Bouquin Zeit verliert. Er zeigt nicht, wie viel Zeit noch bleibt.
+
+fr: <span class="n">8</span>Je compare les fins
+de: <span class="n">8</span>Ich vergleiche die Enden
+
+fr: Retourne dans le livre pour découvrir les deux fins. Pour chacune, indique ce qui arrive au livre de la maîtresse. <span class="aller" title="Scène à relire dans le livre">n° 22 · n° 20</span>
+de: Finde die beiden Enden. Schreib zu jedem, was mit dem Buch der Lehrerin passiert. <span class="aller" title="Szene im Buch nachlesen">Nr. 22 · Nr. 20</span>
+
+fr: Bouquin arrive à temps
+de: Bouquin kommt rechtzeitig
+
+fr: Le livre revient sur le bureau, avec un coin grignoté.
+de: Das Buch liegt wieder auf dem Tisch, mit einer angeknabberten Ecke.
+
+fr: Bouquin arrive trop tard
+de: Bouquin kommt zu spät
+
+fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
+de: Miette hat die letzten Seiten gefressen. Bouquin schreibt ein neues Ende.
+
+fr: Après la fin où Bouquin arrive trop tard, que peux-tu faire pour essayer un autre chemin ?
+de: Bouquin ist zu spät gekommen: Wie kannst du einen anderen Weg ausprobieren?
+
+fr: Recommencer au début et faire d’autres choix.
+de: Von vorn anfangen und andere Entscheidungen treffen.
+
+fr: <strong>À l’oral.</strong> Tous les mauvais choix font-ils finir l’aventure immédiatement ? Appuie-toi sur un exemple.
+de: <strong>Mündlich.</strong> Beenden alle schlechten Entscheidungen das Abenteuer sofort? Begründe mit einem Beispiel.
+
+fr: Non. Un détour peut seulement coûter du temps : on continue tant que le compteur n’a pas atteint 3.
+de: Nein. Ein Umweg kann nur Zeit kosten: Man macht weiter, solange der Zähler nicht bei 3 ist.
+
+fr: <span class="n">9</span>Je donne mon avis de joueur
+de: <span class="n">9</span>Ich sage meine Meinung zum Spiel
+
+fr: Qu’est-ce qui t’a plu ou déplu dans la façon de jouer ? Donne un exemple du livre.
+de: Was hat dir am Spielen gefallen oder nicht gefallen? Gib ein Beispiel aus dem Buch.
+
+fr: Réponse personnelle, positive ou négative, justifiée par un exemple du livre.
+de: Persönliche Antwort, positiv oder negativ, mit einem Beispiel aus dem Buch begründet.
+
+fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
+de: Erkundung · Seite 4 von 4 · onceuponaclassroom.com/de/bibliothek

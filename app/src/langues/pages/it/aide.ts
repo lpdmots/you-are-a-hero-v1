@@ -29,7 +29,7 @@ const questions: Question[] = [
   },
   {
     question: "Che cosa serve in classe?",
-    reponse: "Un browser, sui computer o sui tablet della classe: più alunni scrivono nello stesso momento, ciascuno alla sua postazione, oppure a turno su un solo computer.",
+    reponse: "Un browser, sui computer o sui tablet della classe: più alunni scrivono nello stesso momento, ciascuno alla sua postazione, oppure a turno su un solo computer. Le lezioni, le schede e i cartelloni da stampare sono nella pagina Risorse.",
     ressources: true,
   },
   {

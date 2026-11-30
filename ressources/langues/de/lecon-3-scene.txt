@@ -1,0 +1,293 @@
+fr: Leçon 3 — Écrire une scène
+de: Merkblatt 3 — Eine Szene schreiben
+
+fr: Leçon 3 · écrire un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+de: Merkblatt 3 · ein Spielbuch schreiben<span class="seul-a-completer"> · zum Ausfüllen</span>
+
+fr: Écrire une scène
+de: Eine Szene schreiben
+
+fr: Avant d’écrire, je lis ma consigne et les cases « J’ai pensé à ». Je raconte ensuite ma scène pour que le lecteur la vive comme s’il y était.
+de: Erst lese ich meinen Schreibauftrag und die Liste „Daran habe ich gedacht“. Dann erzähle ich so, dass der Leser alles miterlebt.
+
+fr: <span class="n">1</span>D’où part ma scène, où elle s’arrête
+de: <span class="n">1</span>Wo meine Szene anfängt und wo sie aufhört
+
+fr: Mots à placer : <em>tous · choisir · les scènes d’avant · la suite</em>
+de: Setze ein: <em>allen · Entscheiden · die Szenen davor · wie es weitergeht</em>
+
+fr: La scène 12, ma scène 8, puis les choix
+de: Szene 12, meine Szene 8, dann die Entscheidungen
+
+fr: Scène 12
+de: Szene 12
+
+fr: Si tu prends la barque, va au 8.
+de: Wenn du das Boot nimmst, lies weiter bei 8.
+
+fr: Scène 8 · ma scène
+de: Szene 8 · meine Szene
+
+fr: Le héros prend la barque… jusqu’au prochain choix.
+de: Der Held nimmt das Boot … bis zur nächsten Entscheidung.
+
+fr: Les choix
+de: Die Entscheidungen
+
+fr: Ajoutés par l’enseignant, avec ce que le lecteur gagne ou perd
+de: Von der Lehrkraft ergänzt, mit allem, was man gewinnt oder verliert
+
+fr: Je relis <strong><span class="rep">les scènes d’avant</span></strong> pour raccorder ma scène à <strong><span class="rep">tous</span></strong> les chemins d’arrivée.
+de: Ich lese <span class="colle"><strong><span class="rep">die Szenen davor</span></strong>:</span> Meine Szene muss zu <strong><span class="rep">allen</span></strong> Wegen passen.
+
+fr: Dans une scène à choix, je m’arrête au moment de <span class="colle"><strong><span class="rep">choisir</span></strong> :</span> je laisse le lecteur décider sans dévoiler <span class="colle"><strong><span class="rep">la suite</span></strong>.</span>
+de: In einer Szene mit Entscheidungen höre ich vor dem <span class="colle"><strong><span class="rep">Entscheiden</span></strong></span> auf: Ich lasse den Leser wählen und verrate nicht, <span class="colle"><strong><span class="rep">wie es weitergeht</span></strong>.</span>
+
+fr: Certaines scènes commencent l’histoire, la terminent ou conduisent directement à la suite. Ma consigne me l’indique.
+de: Manche Szenen beginnen die Geschichte, beenden sie oder führen direkt weiter. Das steht dann in meinem Schreibauftrag.
+
+fr: <span class="n">2</span>Un modèle pour écrire une scène à choix
+de: <span class="n">2</span>So schreibe ich eine Szene mit Entscheidungen
+
+fr: Je <strong>raconte l’arrivée</strong> du héros : il fait ce que le lecteur a choisi.
+de: Ich <strong>erzähle, wie der Held ankommt</strong>: Er tut, was der Leser gewählt hat.
+
+fr: Je <strong>décris ce qu’il découvre</strong> : ce qu’il voit, entend, trouve.
+de: Ich <strong>beschreibe, was er entdeckt</strong>: was er sieht, hört, findet.
+
+fr: Je <strong>raconte ce qui se passe</strong> : une difficulté, une rencontre, une surprise.
+de: Ich <strong>erzähle, was passiert</strong>: eine Schwierigkeit, eine Begegnung, eine Überraschung.
+
+fr: Je <strong>prépare le prochain choix</strong> : il faut décider, et un indice peut aider.
+de: Ich <strong>bereite die nächste Entscheidung vor</strong>: Man muss wählen, ein Hinweis kann helfen.
+
+fr: La scène 8
+de: Szene 8
+
+fr: <span class="r r-marge">1</span>Tu détaches la vieille barque du saule et tu montes à bord. Elle tangue un peu, puis se stabilise.
+de: <span class="r r-marge">1</span>Du bindest das alte Boot von der Weide los und steigst ein. Es schaukelt ein wenig, dann liegt es ruhig.
+
+fr: <span class="r r-marge">2</span>Au fond, sous une couverture humide, tu découvres une lanterne en cuivre. Elle sent encore l’huile.
+de: <span class="r r-marge">2</span>Auf dem Boden, unter einer feuchten Decke, entdeckst du eine Laterne aus Kupfer. Sie riecht noch nach Öl.
+
+fr: <span class="r r-marge">3</span>Tu rames de toutes tes forces. Le courant pousse la barque de côté, l’eau clapote contre le bois, et tes bras commencent à brûler. Enfin, la coque racle les galets de l’autre rive.
+de: <span class="r r-marge">3</span>Du ruderst mit aller Kraft. Die Strömung drückt das Boot zur Seite, das Wasser plätschert gegen das Holz, und deine Arme fangen an zu brennen. Endlich schrammt das Boot über die Kiesel am anderen Ufer.
+
+fr: <span class="r r-marge">4</span>Le soleil touche déjà les collines. Pour rejoindre le village avant la nuit, le sentier de la forêt est le plus court. Mais <u>un long hurlement en monte</u>, et tu frissonnes. Un autre chemin rejoint le village en passant par le vieux moulin.
+de: <span class="r r-marge">4</span>Die Sonne berührt schon die Hügel. Du willst vor der Nacht im Dorf sein. Der Waldpfad ist der kürzeste Weg. Aber <u>aus dem Wald dringt ein langes Heulen</u>, und du bekommst eine Gänsehaut. Ein anderer Weg führt an der alten Mühle vorbei ins Dorf.
+
+fr: Ajoutés par l’enseignant
+de: Von der Lehrkraft ergänzt
+
+fr: Si tu prends le sentier de la forêt, va au <b>27</b>.
+de: Wenn du den Waldpfad nimmst, lies weiter bei <b>27</b>.
+
+fr: Si tu suis le chemin du moulin, va au <b>15</b>.
+de: Wenn du dem Weg zur Mühle folgst, lies weiter bei <b>15</b>.
+
+fr: La scène 8 est découpée et mélangée : écris dans chaque rond le numéro de son moment.
+de: Szene 8 ist zerschnitten und gemischt: Schreib in jeden Kreis die passende Nummer.
+
+fr: Tu rames de toutes tes forces. Le courant pousse la barque de côté, l’eau clapote contre le bois, et tes bras commencent à brûler. Enfin, la coque racle les galets de l’autre rive.
+de: Du ruderst mit aller Kraft. Die Strömung drückt das Boot zur Seite, das Wasser plätschert gegen das Holz, und deine Arme fangen an zu brennen. Endlich schrammt das Boot über die Kiesel am anderen Ufer.
+
+fr: Le soleil touche déjà les collines. Pour rejoindre le village avant la nuit, le sentier de la forêt est le plus court. Mais un long hurlement en monte, et tu frissonnes. Un autre chemin rejoint le village en passant par le vieux moulin.
+de: Die Sonne berührt schon die Hügel. Du willst vor der Nacht im Dorf sein. Der Waldpfad ist der kürzeste Weg. Aber aus dem Wald dringt ein langes Heulen, und du bekommst eine Gänsehaut. Ein anderer Weg führt an der alten Mühle vorbei ins Dorf.
+
+fr: Tu détaches la vieille barque du saule et tu montes à bord. Elle tangue un peu, puis se stabilise.
+de: Du bindest das alte Boot von der Weide los und steigst ein. Es schaukelt ein wenig, dann liegt es ruhig.
+
+fr: Au fond, sous une couverture humide, tu découvres une lanterne en cuivre. Elle sent encore l’huile.
+de: Auf dem Boden, unter einer feuchten Decke, entdeckst du eine Laterne aus Kupfer. Sie riecht noch nach Öl.
+
+fr: À la fin de la scène, ajoutés par l’enseignant
+de: Am Ende der Szene, von der Lehrkraft ergänzt
+
+fr: Si tu prends le sentier de la forêt, va au <b>27</b>. · Si tu suis le chemin du moulin, va au <b>15</b>.
+de: Wenn du den Waldpfad nimmst, lies weiter bei <b>27</b>. · Wenn du dem Weg zur Mühle folgst, lies weiter bei <b>15</b>.
+
+fr: Il était une classe
+de: Once Upon a Classroom
+
+fr: Leçon 3 · page 1 sur 3 · iletaituneclasse.com
+de: Merkblatt 3 · Seite 1 von 3 · onceuponaclassroom.com/de
+
+fr: Leçon 3 · écrire une scène<span class="seul-a-completer"> · à compléter</span>
+de: Merkblatt 3 · eine Szene schreiben<span class="seul-a-completer"> · zum Ausfüllen</span>
+
+fr: Pour <strong>développer</strong> mon texte, j’ajoute des détails qui font vivre la scène.
+de: Um meinen Text <strong>auszubauen</strong>, füge ich Einzelheiten hinzu, die die Szene lebendig machen.
+
+fr: <span class="n">3</span>Décrire un lieu avec ses sens
+de: <span class="n">3</span>Einen Ort mit allen Sinnen beschreiben
+
+fr: Mots à placer : <em>je sens · je vois · je touche · j’entends</em>
+de: Setze ein: <em>Ich rieche · Ich sehe · Ich fühle · Ich höre</em>
+
+fr: Je vois
+de: Ich sehe
+
+fr: Le soleil touche déjà les collines.
+de: Die Sonne berührt schon die Hügel.
+
+fr: J’entends
+de: Ich höre
+
+fr: L’eau clapote contre le bois.
+de: Das Wasser plätschert gegen das Holz.
+
+fr: Je sens
+de: Ich rieche
+
+fr: La lanterne sent encore l’huile.
+de: Die Laterne riecht noch nach Öl.
+
+fr: Je touche
+de: Ich fühle
+
+fr: La couverture est humide.
+de: Die Decke ist feucht.
+
+fr: Deux ou trois détails suffisent : je choisis ceux qui comptent.
+de: Zwei oder drei Einzelheiten genügen: Ich wähle die wichtigen aus.
+
+fr: <span class="n">4</span>Faire vivre un personnage
+de: <span class="n">4</span>Eine Figur lebendig machen
+
+fr: Mots à placer : <em>ce qu’il fait · comment il parle · à quoi il ressemble</em>
+de: Setze ein: <em>Was sie tut · Wie sie spricht · Wie sie aussieht</em>
+
+fr: Les trois façons de faire vivre le pêcheur
+de: Drei Arten, den Fischer lebendig zu machen
+
+fr: À quoi il ressemble
+de: Wie sie aussieht
+
+fr: Un vieux pêcheur à la barbe grise.
+de: Ein alter Fischer mit grauem Bart.
+
+fr: Ce qu’il fait
+de: Was sie tut
+
+fr: Il répare son filet, lève les yeux et sourit.
+de: Er flickt sein Netz, blickt auf und lächelt.
+
+fr: Comment il parle
+de: Wie sie spricht
+
+fr: « Tu peux l’utiliser pour traverser », dit-il.
+de: „Du kannst damit hinüberfahren“, sagt er.
+
+fr: Rappel · le dialogue
+de: Merke · die wörtliche Rede
+
+fr: Les paroles se placent entre guillemets : « … ». Dans un échange, chaque nouvelle réplique commence par un tiret : —. Un verbe de parole dit qui parle : <em>dit, demande, murmure, crie…</em>
+de: Was jemand sagt, steht zwischen Anführungszeichen: „…“. Spricht eine andere Figur, beginne ich eine neue Zeile. Der Begleitsatz sagt, wer spricht: <em>sagt, fragt, flüstert, ruft …</em>
+
+fr: <span class="n">5</span>Montrer une émotion
+de: <span class="n">5</span>Ein Gefühl zeigen
+
+fr: Je peux faire comprendre une émotion par les <strong>réactions</strong> du héros.
+de: Was der Held fühlt, kann ich durch seine <strong>Reaktionen</strong> zeigen.
+
+fr: Je nomme
+de: Ich nenne es
+
+fr: Je montre
+de: Ich zeige es
+
+fr: Tu as peur.
+de: Du hast Angst.
+
+fr: Ton cœur bat très fort. Tu recules d’un pas.
+de: Dein Herz schlägt wild. Du weichst einen Schritt zurück.
+
+fr: Tu es en colère.
+de: Du bist wütend.
+
+fr: Tu serres les poings et les dents.
+de: Du ballst die Fäuste und beißt die Zähne zusammen.
+
+fr: Tu es content.
+de: Du freust dich.
+
+fr: Tu sautes sur place en riant.
+de: Du hüpfst auf der Stelle und lachst.
+
+fr: Je m’entraîne
+de: Ich übe
+
+fr: Développe ce passage avec au moins deux sens et une émotion à faire deviner.
+de: Schreib diese Stelle ausführlicher, mit mindestens zwei Sinnen und einem Gefühl, das man errät.
+
+fr: Tu entres dans la grotte. Il fait noir. Tu avances.
+de: Du gehst in die Höhle. Es ist dunkel. Du gehst weiter.
+
+fr: Tu entres dans la grotte. L’air est froid et sent la terre mouillée. Quelque part, une goutte tombe : plic… plic… Tu poses la main sur la paroi glissante et tu avances à petits pas, le souffle court.
+de: Du gehst in die Höhle. Die Luft ist kalt und riecht nach nasser Erde. Irgendwo fällt ein Tropfen: plitsch … plitsch … Du legst die Hand an die glitschige Wand und machst kleine Schritte. Du hältst den Atem an.
+
+fr: Leçon 3 · page 2 sur 3 · iletaituneclasse.com
+de: Merkblatt 3 · Seite 2 von 3 · onceuponaclassroom.com/de
+
+fr: <span class="n">6</span>Rester fidèle à notre livre
+de: <span class="n">6</span>Unserem Buch treu bleiben
+
+fr: Mots à placer : <em>noms · demande · temps · façon de raconter</em>
+de: Setze ein: <em>Namen · frage · Zeitform · Erzählweise</em>
+
+fr: Je garde la même <strong><span class="rep">façon de raconter</span></strong> et le même <strong><span class="rep">temps</span></strong> que tout le livre. <span class="contexte-exemple">Dans un livre écrit avec « tu », au présent :</span> <span class="exemple oui">Tu montes dans la barque.</span> <span class="exemple non">Il monta dans la barque.</span>
+de: Ich erzähle in derselben <strong><span class="rep">Zeitform</span></strong> und bleibe bei unserer <span class="colle"><strong><span class="rep">Erzählweise</span></strong>.</span> <span class="contexte-exemple">In einem Buch mit „du“ und in der Gegenwart:</span> <span class="exemple oui">Du steigst ins Boot.</span> <span class="exemple non">Er stieg ins Boot.</span>
+
+fr: J’utilise les <strong><span class="rep">noms</span></strong> de la fiche de notre histoire : personnages, lieux, objets.
+de: Ich benutze die <strong><span class="rep">Namen</span></strong> aus unserem Steckbrief: Figuren, Orte, Gegenstände.
+
+fr: Pour ajouter un personnage ou un objet important, je <strong><span class="rep">demande</span></strong> d’abord.
+de: Bevor ich etwas Wichtiges dazuerfinde, <strong><span class="rep">frage</span></strong> ich nach.
+
+fr: Si l’on peut arriver par le pont ou en barque, je n’impose pas une arrivée en barque.
+de: Kann man über die Brücke oder mit dem Boot kommen, schreibe ich nicht nur vom Boot.
+
+fr: Réécris cette phrase avec « tu », au présent : <span class="livre">Il ouvrit la porte et entra dans la cabane.</span>
+de: Schreib diesen Satz mit „du“ und in der Gegenwart: <span class="livre">Er öffnete die Tür und betrat die Hütte.</span>
+
+fr: Tu ouvres la porte et tu entres dans la cabane.
+de: Du öffnest die Tür und betrittst die Hütte.
+
+fr: <span class="n">7</span>Glisser un indice
+de: <span class="n">7</span>Einen Hinweis verstecken
+
+fr: Mots à placer : <em>remarque · décider · dévoiler</em>
+de: Setze ein: <em>bemerkt · entscheiden · verraten</em>
+
+fr: L’indice aide le lecteur à <span class="colle"><strong><span class="rep">décider</span></strong>.</span> Le héros le <strong><span class="rep">remarque</span></strong> dans le récit.
+de: Der Hinweis hilft dem Leser, sich zu <span class="colle"><strong><span class="rep">entscheiden</span></strong>.</span> Der Held <strong><span class="rep">bemerkt</span></strong> ihn.
+
+fr: Il fait deviner un danger ou une chance, sans <strong><span class="rep">dévoiler</span></strong> ce qui va arriver. <span class="exemple oui">Un long hurlement monte de la forêt. Tu frissonnes.</span> <span class="exemple non">Ne va pas dans la forêt : il y a des loups.</span>
+de: Er lässt eine Gefahr oder eine Chance ahnen, ohne zu <strong><span class="rep">verraten</span></strong>, was passiert. <span class="exemple oui">Aus dem Wald dringt ein langes Heulen. Du bekommst eine Gänsehaut.</span> <span class="exemple non">Geh nicht in den Wald: Dort sind Wölfe.</span>
+
+fr: Devant deux portes, écris une phrase qui fait deviner un danger derrière l’une d’elles.
+de: Du stehst vor zwei Türen: Schreib einen Satz, der hinter einer von ihnen eine Gefahr ahnen lässt.
+
+fr: Derrière la porte de gauche, tu entends un grognement sourd.
+de: Hinter der linken Tür hörst du ein dumpfes Knurren.
+
+fr: <span class="n">8</span>Me relire
+de: <span class="n">8</span>Meinen Text prüfen
+
+fr: Mots à placer : <em>l’orthographe · l’histoire · ma consigne</em>
+de: Setze ein: <em>die Rechtschreibung · die Geschichte · meinen Schreibauftrag</em>
+
+fr: Je relis <strong><span class="rep">ma consigne</span></strong> et je coche les cases « J’ai pensé à » qui sont dessous.
+de: Ich lese <strong><span class="rep">meinen Schreibauftrag</span></strong> und hake „Daran habe ich gedacht“ ab.
+
+fr: Je relis <span class="colle"><strong><span class="rep">l’histoire</span></strong> :</span> je vérifie les raccords, la fin de ma scène et les indices prévus.
+de: Ich prüfe <span class="colle"><strong><span class="rep">die Geschichte</span></strong>:</span> die Anschlüsse, das Ende meiner Szene, die Hinweise.
+
+fr: Ensuite seulement, je corrige <span class="colle"><strong><span class="rep">l’orthographe</span></strong>.</span>
+de: Erst danach verbessere ich <span class="colle"><strong><span class="rep">die Rechtschreibung</span></strong>.</span>
+
+fr: À toi d’écrire ta scène !
+de: Jetzt schreibst du deine Szene!
+
+fr: Leçon 3 · page 3 sur 3 · iletaituneclasse.com
+de: Merkblatt 3 · Seite 3 von 3 · onceuponaclassroom.com/de

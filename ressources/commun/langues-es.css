@@ -1,0 +1,8 @@
+/* Retouches propres à l'espagnol (F16, lot 9) : des mots plus longs dans les dessins, et pas de monnaie imprimée, les
+   documents se tirant aussi pour l'Amérique latine. */
+/* Leçon 1 : « ¡8 finales! » et « se sigue desde el 47 » dépassent un peu le cadre de leur dessin */
+html.lecon-1-livre-jeu :is(.carte svg, .sauvegarde) { overflow: visible; }
+/* « Escribo una escena / con opciones » sur deux lignes */
+html.affiches .affiche h1.deux-lignes { font-size: 34pt; }
+/* La première page tient avec l'adresse sur deux lignes */
+html.sur-le-site .fiche h1 { margin-bottom: 4mm; }

@@ -1,0 +1,6 @@
+/* Les documents en italien (F16, lot 9) : les seules retouches de mise en page que ses textes demandent. */
+/* Les noms des cinq pistes (« Trovare un compromesso »…) passent à la ligne à côté de leur signe, non dessous */
+html.lecon-2-choix .cartes.trois .carte-titre { flex-wrap: nowrap; }
+/* Le dernier cadre des avis touchait le filet du pied */
+html.recherche-bouquin.a-completer .avis { gap: 2mm; }
+html.recherche-bouquin.a-completer .avis-choix { padding: 1.5mm 3mm; }

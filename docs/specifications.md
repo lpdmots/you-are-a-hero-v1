@@ -13376,6 +13376,10 @@ les révisions qui suivent :
     bien utiliser le site ») : ni « du CE1 au CM2 », ni âge ; seuls les cycles
     2 et 3 de l'encart des programmes les nomment, puisque ce sont ceux des
     textes cités.
+  - *Dans les autres langues* (F16, lot 9, 29 et 30 novembre 2026) : la même page et les mêmes
+    règles, les documents rédigés dans chaque langue et les programmes du pays ; les PDF
+    français et leurs adresses ne changent pas. Les documents d'une langue sont servis sous
+    `/ressources/<langue>/` ; le [plan](plan.md#langues-f16-28-novembre-2026), lot 9, dit le reste.
   - *Précisions prises sans lui être soumises* : une date de mise à jour de
     la page, sans date par document ; l'adresse canonique, l'image de
     partage et les données de la page (titre, description, date) comme le
@@ -14774,7 +14778,8 @@ objection :
   affiche) et, depuis le 28 novembre 2026 sur sa décision (lot 3), leurs
   prénoms à l'écran prennent la cursive scolaire du pays de la classe : Playwrite DE
   Grund, Playwrite ES, Playwrite IT Trad, Playwrite GB J, Playwrite US Trad ;
-  à défaut, FR Trad.
+  à défaut, FR Trad. *(Pris au lot 9, à confirmer : toutes les feuilles des « Ressources », celles de
+  l'enseignant et des familles comprises, dans la cursive du pays, le « S » de FR Trad s'y lisant « P ».)*
 - **Papier** (Q10) : A4 ou Letter selon le pays, proposé d'après le
   navigateur et modifiable dans « Mon compte », pour tout ce qu'on imprime
   chez soi (fiches de rédaction, affiche, étiquettes, fiche de l'histoire,
@@ -14900,7 +14905,9 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
   les programmes » refait par pays (National Curriculum en Angleterre,
   plans des Länder et accords de la KMK, LOMLOE, *Indicazioni nazionali*), et
   une version pour les États-Unis (Common Core, écriture narrative,
-  extension X1).
+  extension X1). *(Construites en local les 29 et 30 novembre 2026, lot 9 : 107 PDF ; les deux
+  fiches sur un livre d'exemple attendent leur livre, lot 11. Précisions à confirmer au
+  [plan](plan.md#langues-f16-28-novembre-2026), lot 9.)*
 - **Vidéos :** la visite, la vidéo des aides de l'IA et les douze tutos dans
   chaque langue, soit 56 vidéos, voix ElevenLabs de son forfait ; il peut
   prêter sa propre voix à l'anglais. Chaque vidéo a ses sous-titres, tirés
@@ -15081,7 +15088,9 @@ la maestra Rossi à Bologne.
   classe est fermée, alors le refus s'affiche en italien.
 - **F16-AC33 — Ressources :** étant donné la page des ressources en anglais,
   alors chaque document se télécharge en anglais, et « Le livre-jeu et les
-  programmes » existe pour l'Angleterre et pour les États-Unis.
+  programmes » existe pour l'Angleterre et pour les États-Unis. Une fiche sur un
+  livre d'exemple n'y paraît qu'avec son livre en anglais (lot 11). En anglais et en
+  espagnol, chaque document est proposé en A4 et en Letter.
 - **F16-AC34 — Vidéos sous-titrées :** étant donné un tuto de l'« Aide » en
   allemand ou en français, alors il a sa voix et ses sous-titres dans cette
   langue.

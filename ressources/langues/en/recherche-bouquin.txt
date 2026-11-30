@@ -1,0 +1,350 @@
+fr: J’enquête sur un livre-jeu - Bouquin mène l’enquête
+en: Investigating a gamebook - Bouquin Investigates
+
+fr: Bouquin mène l’enquête · Recherche<span class="seul-complet"> · Corrigé</span>
+en: Bouquin Investigates · Research<span class="seul-complet"> · Answers</span>
+
+fr: Explorer les chemins
+en: Exploring the paths
+
+fr: Lis et joue une première fois. Puis garde le livre ouvert : retourne dans les passages pour explorer d’autres chemins.
+en: Read and play once. Then keep the book open: go back to the scenes to explore other paths.
+
+fr: <span class="n">1</span>Je reconstruis le début
+en: <span class="n">1</span>I rebuild the beginning
+
+fr: Explore tous les chemins de « Qui a pris le livre ? » jusqu’au couloir noir. Écris les noms proposés dans les cases. Utilise chaque nom une fois. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+en: Explore all the paths from ‘Who took the book?’ to the dark corridor. Write the names below in the boxes. Use each name once. <span class="aller" title="Scene to reread in the book">no. 24</span>
+
+fr: <strong>Scènes à placer :</strong> Pacha le chat ? · Le couloir noir · Cracher du feu · Jacasse la pie ? · Voler · La porte fermée · Raté : il retombe · Miette la souris ? · Passer dessous
+en: <strong>Scenes to place:</strong> Pasha the cat? · The dark corridor · Breathe fire · Chatter the magpie? · Fly · The closed door · Oops: he falls · Miette the mouse? · Crawl under
+
+fr: Une case représente une scène. Une flèche indique où le récit peut continuer.
+en: A box is a scene. An arrow shows where the story can go next.
+
+fr: L’arbre du début : depuis « Qui a pris le livre ? », trois chemins (Pacha le chat, Miette la souris, Jacasse la pie) se retrouvent à la porte fermée ; de la porte, « Passer dessous », « Cracher du feu », « Voler » (puis « Raté : il retombe ») et la chaise, tout droit, mènent tous au couloir noir
+en: The tree of the beginning: from ‘Who took the book?’, three paths (Pasha the cat, Miette the mouse, Chatter the magpie) meet at the closed door; from the door, ‘Crawl under’, ‘Breathe fire’, ‘Fly’ (then ‘Oops: he falls’) and the chair, straight on, all lead to the dark corridor
+
+fr: Qui a pris le livre ?
+en: Who took the book?
+
+fr: Pacha le chat ?
+en: Pasha the cat?
+
+fr: Miette la souris ?
+en: Miette the mouse?
+
+fr: Jacasse la pie ?
+en: Chatter the magpie?
+
+fr: La porte fermée
+en: The closed door
+
+fr: Passer dessous
+en: Crawl under
+
+fr: Cracher du feu
+en: Breathe fire
+
+fr: Voler
+en: Fly
+
+fr: Raté : il retombe
+en: Oops: he falls
+
+fr: Le couloir noir
+en: The dark corridor
+
+fr: Quel choix permet de passer directement de la porte au couloir ? <span class="aller" title="Scène à relire dans le livre">n° 15</span>
+en: Which choice takes you straight from the door to the corridor? <span class="aller" title="Scene to reread in the book">no. 15</span>
+
+fr: Pousser une chaise.
+en: Push a chair.
+
+fr: Quel choix peut ajouter une scène en cas d’échec ? Pourquoi ? <span class="aller" title="Scène à relire dans le livre">n° 15</span>
+en: Which choice can add a scene if it fails? Why? <span class="aller" title="Scene to reread in the book">no. 15</span>
+
+fr: Voler : si le dé donne 1 ou 2, Bouquin retombe.
+en: Fly: if the dice shows 1 or 2, Bouquin falls back down.
+
+fr: Colorie les cases où plusieurs chemins se rejoignent.
+en: Colour in the boxes where several paths meet.
+
+fr: Colorier « La porte fermée » et « Le couloir noir ». Les trois suspects peuvent être intervertis, ainsi que « Passer dessous » et « Cracher du feu ».
+en: Colour in ‘The closed door’ and ‘The dark corridor’. The three suspects can be swapped round, and so can ‘Crawl under’ and ‘Breathe fire’.
+
+fr: Si les chemins ne se rejoignaient jamais, faudrait-il écrire plus ou moins de scènes ? Pourquoi ?
+en: If the paths never met, would there be more scenes to write or fewer? Why?
+
+fr: Plus de scènes : chaque branche continuerait séparément. En se rejoignant, les chemins partagent une même suite.
+en: More scenes: each branch would go on separately. When they meet, the paths share what happens next.
+
+fr: <span class="n">2</span>Je distingue le héros et le lecteur
+en: <span class="n">2</span>The hero or the reader?
+
+fr: « Bouquin descend de l’étagère. » <span class="aller" title="Scène à relire dans le livre">n° 1</span>
+en: ‘Bouquin climbs down from the shelf.’ <span class="aller" title="Scene to reread in the book">no. 1</span>
+
+fr: « À ton avis, qui a pris le livre ? » <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+en: ‘Who do you think took the book?’ <span class="aller" title="Scene to reread in the book">no. 24</span>
+
+fr: Dans cette histoire, qui est le héros ? <span class="cases"><span class="cocher">le lecteur (« tu »)</span><span class="cocher coche">un personnage (« il » ou « elle »)</span></span>
+en: In this story, who is the hero? <span class="cases"><span class="cocher">the reader (‘you’)</span><span class="cocher coche">a character (‘he’ or ‘she’)</span></span>
+
+fr: Le récit est au : <span class="cases"><span class="cocher coche">présent</span><span class="cocher">passé</span></span>
+en: The story is in the: <span class="cases"><span class="cocher coche">present</span><span class="cocher">past</span></span>
+
+fr: Dans la seconde phrase, « ton » désigne <span class="rep">le lecteur</span>.
+en: In the second sentence, ‘you’ refers to <span class="rep">the reader</span>.
+
+fr: Il était une classe
+en: Once Upon a Classroom
+
+fr: Recherche · page 1 sur 4 · iletaituneclasse.com/bibliotheque
+en: Research · page 1 of 4 · onceuponaclassroom.com/library
+
+fr: Examiner les choix
+en: Looking at the choices
+
+fr: Observe cet extrait. Appuie-toi sur ses indices pour expliquer ce que tu choisirais.
+en: Look at this extract. Use its clues to explain what you would choose.
+
+fr: <span class="n">3</span>Je repère comment continuer
+en: <span class="n">3</span>I find out how to carry on
+
+fr: Peu à peu, les yeux de Bouquin s’habituent au noir. Par terre, dans la poussière, il découvre une longue trace : Miette a traîné le livre jusqu’ici. <span class="indice surligne">Il doit être bien lourd pour elle !</span> Bouquin la suit sur la pointe des pattes, jusqu’au bout du couloir. Là, le concierge a passé le balai : la trace s’arrête net.
+en: Little by little, Bouquin’s eyes get used to the dark. On the floor, in the dust, he discovers a long trail: Miette dragged the book this way. <span class="indice surligne">It must be very heavy for her!</span> Bouquin follows it on tiptoe, to the end of the corridor. There, the caretaker has swept the floor: the trail stops dead.
+
+fr: Bouquin regarde autour de lui. Trois chemins s’offrent à lui. L’escalier monte à l’étage. Juste devant, c’est la loge du concierge, <span class="indice surligne">où habite Pacha</span>. Et sur sa droite, il y a la porte de la bibliothèque.
+en: Bouquin looks around. There are three ways to go. The stairs lead up to the next floor. Right in front of him is the caretaker’s lodge, <span class="indice surligne">where Pasha lives</span>. And on his right is the library door.
+
+fr: Monter l’escalier : va au <span class="numero-repere">16</span>.
+en: Climb the stairs: turn to <span class="numero-repere">16</span>.
+
+fr: Aller à la loge du concierge : va au <span class="numero-repere">9</span>.
+en: Go to the caretaker’s lodge: turn to <span class="numero-repere">9</span>.
+
+fr: Entrer dans la bibliothèque : va au <span class="numero-repere">2</span>.
+en: Go into the library: turn to <span class="numero-repere">2</span>.
+
+fr: Souligne les choix. Dans chaque choix, entoure le numéro qui indique où continuer.
+en: Underline the choices. In each choice, circle the number that tells you where to carry on.
+
+fr: Les choix se trouvent <span class="rep">après</span> le récit.
+en: The choices come <span class="rep">after</span> the story.
+
+fr: Sur un livre imprimé, que fais-tu après avoir choisi ?
+en: In a printed book, what do you do once you have chosen?
+
+fr: Je vais à la scène qui porte le numéro associé à mon choix.
+en: I go to the scene with the number that goes with my choice.
+
+fr: Le numéro du renvoi est-il forcément le numéro d’une page du livre ? <span class="cases"><span class="cocher">oui</span><span class="cocher coche">non</span></span>
+en: Is the number to turn to always a page number? <span class="cases"><span class="cocher">yes</span><span class="cocher coche">no</span></span>
+
+fr: Le renvoi indique le numéro d’une scène, qui peut être différent du numéro de la page. En lecture en ligne, on clique sur le choix.
+en: It gives the number of a scene, which can be different from the page number. When reading online, you click on the choice.
+
+fr: <span class="n">4</span>Je donne mon avis et je le justifie
+en: <span class="n">4</span>I give my opinion and explain why
+
+fr: Pour chaque choix :<br>a. Coche « bon » ou « mauvais ».<br>b. Cherche les indices dans l’extrait et surligne-les.<br>c. Explique pourquoi tu ferais ce choix ou non.
+en: For each choice:<br>a. Tick ‘good’ or ‘bad’.<br>b. Find the clues in the extract and highlight them.<br>c. Explain why you would make this choice or not.
+
+fr: Monter l’escalier
+en: Climb the stairs
+
+fr: bon
+en: good
+
+fr: mauvais
+en: bad
+
+fr: Je ne monterais pas : le livre semble trop lourd pour Miette.
+en: I wouldn’t go up: the book seems too heavy for Miette.
+
+fr: Aller à la loge du concierge
+en: Go to the caretaker’s lodge
+
+fr: Je n’irais pas : Miette éviterait le chat qui habite dans la loge.
+en: I wouldn’t go: Miette would avoid the cat that lives in the lodge.
+
+fr: Entrer dans la bibliothèque
+en: Go into the library
+
+fr: J’irais : c’est la piste la plus probable si on écarte les deux autres.
+en: I would go: it is the most likely trail if you rule out the other two.
+
+fr: On juge ici les pistes pour retrouver Miette. Accepter toute formulation qui relie le choix aux indices : le poids du livre, la présence de Pacha, puis l’élimination des deux autres pistes.
+en: Here, pupils judge the trails for finding Miette. Accept any wording that links the choice to the clues: the weight of the book, Pasha’s presence, then ruling out the other two trails.
+
+fr: Recherche · page 2 sur 4 · iletaituneclasse.com/bibliotheque
+en: Research · page 2 of 4 · onceuponaclassroom.com/library
+
+fr: Des indices… et du hasard
+en: Clues… and chance
+
+fr: Certains choix se préparent en observant ou en se souvenant. Pour d’autres, il faut tenter sa chance.
+en: For some choices, looking or remembering helps you. For others, you have to take a chance.
+
+fr: <span class="n">5</span>Je relie un indice à un choix
+en: <span class="n">5</span>I link a clue to a choice
+
+fr: Sur le bureau · Lis l’extrait. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
+en: On the desk · Read the extract. <span class="aller" title="Scene to reread in the book">no. 24</span>
+
+fr: Dans cette poudre, Bouquin découvre de toutes petites traces de pattes, avec <span class="indice">un long trait fin qui court entre elles</span>.
+en: In this powder, Bouquin discovers tiny little paw prints, with <span class="indice">a long thin line running between them</span>.
+
+fr: Souligne l’indice. Quel suspect te fait-il choisir ? Explique.
+en: Underline the clue. Which suspect does it point to? Explain.
+
+fr: Miette : le long trait fait penser à la queue de la souris.
+en: Miette: the long line looks like the mouse’s tail.
+
+fr: Au pied de la lampe · Souviens-toi du début du livre. <span class="aller" title="Scène à relire dans le livre">n° 17</span>
+en: At the foot of the lamp · Remember the start of the book. <span class="aller" title="Scene to reread in the book">no. 17</span>
+
+fr: Au pied de la lampe, Bouquin découvre trois pistes. La première est semée de miettes de papier bleu, la deuxième de feuilles de classeur, la troisième de miettes de papier rouge.
+en: At the foot of the lamp, Bouquin discovers three trails. The first is scattered with crumbs of blue paper, the second with sheets from a folder, the third with crumbs of red paper.
+
+fr: Je suivrais <span class="rep">les miettes rouges</span>.
+en: I would follow <span class="rep">the red crumbs</span>.
+
+fr: Quel détail lu plus tôt t’aide à choisir ? <span class="aller" title="Scène à relire dans le livre">n° 1</span>
+en: Which detail that you read earlier helps you choose? <span class="aller" title="Scene to reread in the book">no. 1</span>
+
+fr: Le livre de la maîtresse est rouge.
+en: The teacher’s book is red.
+
+fr: Dans le couloir noir · Retourne dans le livre. <span class="aller" title="Scène à relire dans le livre">n° 10</span>
+en: In the dark corridor · Go back to the book. <span class="aller" title="Scene to reread in the book">no. 10</span>
+
+fr: Quel indice avertit Bouquin qu’allumer la lumière est risqué ?
+en: Which clue warns Bouquin that turning on the light is risky?
+
+fr: La télévision et sa lueur bleue indiquent que le concierge est encore là.
+en: The television and its blue glow show that the caretaker is still there.
+
+fr: Faire préciser le lien à l’oral : la lumière peut attirer le concierge, qui risque de découvrir Bouquin.
+en: Ask pupils to explain the link out loud: the light may attract the caretaker, who might discover Bouquin.
+
+fr: <span class="n">6</span>Je découvre ce que décide le dé
+en: <span class="n">6</span>I discover what the dice decides
+
+fr: Avant de choisir de voler vers la poignée, sait-on déjà que Bouquin vole mal ? Quel passage nous l’apprend ?
+en: Before choosing to fly up to the handle, do you already know that Bouquin is bad at flying? Which scene tells you?
+
+fr: Oui. Au début, Jacasse se moque de lui : ses ailes sont trop petites pour bien voler.
+en: Yes. At the start, Chatter makes fun of him: his wings are too small to fly well.
+
+fr: Relis ensuite le passage où Bouquin vole vers la poignée, puis complète le tableau. <span class="aller" title="Scène à relire dans le livre">n° 23</span>
+en: Then reread the scene where Bouquin flies up to the handle, and complete the table. <span class="aller" title="Scene to reread in the book">no. 23</span>
+
+fr: Résultat du dé
+en: Dice roll
+
+fr: Ce qui arrive à Bouquin
+en: What happens to Bouquin
+
+fr: 1 ou 2
+en: 1 or 2
+
+fr: Il retombe.
+en: He falls back down.
+
+fr: 3, 4, 5 ou 6
+en: 3, 4, 5 or 6
+
+fr: Il atteint la poignée et ouvre la porte.
+en: He reaches the handle and opens the door.
+
+fr: <strong>À l’oral.</strong> Pourquoi peut-on dire que voler est un choix risqué ?
+en: <strong>Talk about it.</strong> Why can we say that flying is a risky choice?
+
+fr: La réussite n’est pas certaine : le dé peut faire échouer Bouquin. En cas de chute, il perd du temps.
+en: Success isn’t certain: the dice can make Bouquin fail. If he falls, he loses time.
+
+fr: Recherche · page 3 sur 4 · iletaituneclasse.com/bibliotheque
+en: Research · page 3 of 4 · onceuponaclassroom.com/library
+
+fr: Jouer avec les règles
+en: Playing by the rules
+
+fr: Observe le compteur, compare les fins, puis donne ton avis sur la façon de jouer.
+en: Look at the counter, compare the endings, then give your opinion as a player.
+
+fr: <span class="n">7</span>Je comprends le compteur
+en: <span class="n">7</span>I understand the counter
+
+fr: Voici une règle du livre. Applique-la dans les deux situations du tableau : calcule le nouveau temps, puis coche la suite.
+en: Here is one of the book’s rules. Use it in the two situations in the table: work out the new time, then tick what comes next.
+
+fr: Ajoute 1 à ton temps.
+en: Add 1 to your time.
+
+fr: Si ton temps est à 3, va au 20. Sinon, va au 2.
+en: If your time is at 3, turn to 20. If not, turn to 2.
+
+fr: Ici, au 20, Bouquin arrive trop tard. Au 2, l’enquête continue.
+en: Here, at 20, Bouquin arrives too late. At 2, the investigation goes on.
+
+fr: Temps avant
+en: Time before
+
+fr: Temps après + 1
+en: Time after + 1
+
+fr: La suite à suivre
+en: What comes next
+
+fr: continuer
+en: carry on
+
+fr: arriver trop tard
+en: arrive too late
+
+fr: Le compteur augmente quand Bouquin perd du temps. Il ne représente pas le temps qu’il lui reste.
+en: The counter goes up when Bouquin loses time. It does not show how much time he has left.
+
+fr: <span class="n">8</span>Je compare les fins
+en: <span class="n">8</span>I compare the endings
+
+fr: Retourne dans le livre pour découvrir les deux fins. Pour chacune, indique ce qui arrive au livre de la maîtresse. <span class="aller" title="Scène à relire dans le livre">n° 22 · n° 20</span>
+en: Go back to the book to discover both endings. For each one, say what happens to the teacher’s book. <span class="aller" title="Scene to reread in the book">no. 22 · no. 20</span>
+
+fr: Bouquin arrive à temps
+en: Bouquin arrives in time
+
+fr: Le livre revient sur le bureau, avec un coin grignoté.
+en: The book is back on the desk, with one corner nibbled.
+
+fr: Bouquin arrive trop tard
+en: Bouquin arrives too late
+
+fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
+en: Miette has eaten the last pages. Bouquin writes a new ending.
+
+fr: Après la fin où Bouquin arrive trop tard, que peux-tu faire pour essayer un autre chemin ?
+en: After the ending where Bouquin arrives too late, what can you do to try another path?
+
+fr: Recommencer au début et faire d’autres choix.
+en: Start again from the beginning and make other choices.
+
+fr: <strong>À l’oral.</strong> Tous les mauvais choix font-ils finir l’aventure immédiatement ? Appuie-toi sur un exemple.
+en: <strong>Talk about it.</strong> Do all bad choices end the adventure straight away? Give an example.
+
+fr: Non. Un détour peut seulement coûter du temps : on continue tant que le compteur n’a pas atteint 3.
+en: No. A detour may only cost some time: you carry on as long as the counter hasn’t reached 3.
+
+fr: <span class="n">9</span>Je donne mon avis de joueur
+en: <span class="n">9</span>I give my opinion as a player
+
+fr: Qu’est-ce qui t’a plu ou déplu dans la façon de jouer ? Donne un exemple du livre.
+en: What did you like or dislike about playing this book? Give an example from the book.
+
+fr: Réponse personnelle, positive ou négative, justifiée par un exemple du livre.
+en: A personal answer, positive or negative, backed up with an example from the book.
+
+fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
+en: Research · page 4 of 4 · onceuponaclassroom.com/library

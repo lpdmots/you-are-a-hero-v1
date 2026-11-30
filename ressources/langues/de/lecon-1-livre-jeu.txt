@@ -1,0 +1,332 @@
+fr: Leçon 1 — Le livre dont tu es le héros
+de: Merkblatt 1 — Das Spielbuch: Du entscheidest
+
+fr: Leçon 1 · comment est fait un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+de: Merkblatt 1 · so ist ein Spielbuch gebaut<span class="seul-a-completer"> · zum Ausfüllen</span>
+
+fr: Le livre dont tu es le héros
+de: Das Spielbuch: Du entscheidest
+
+fr: <span class="n">1</span>Un livre où le lecteur choisit
+de: <span class="n">1</span>Ein Buch, in dem der Leser entscheidet
+
+fr: Mots à placer : <em>mélangées · le lecteur · numérotées</em>
+de: Setze ein: <em>gemischt · der Leser · nummerierten</em>
+
+fr: Dans un livre dont tu es le héros, c’est <strong><span class="rep">le lecteur</span></strong> qui décide de la suite. Souvent, le livre lui parle avec « tu » : c’est lui, le héros.
+de: In einem Spielbuch bestimmt <strong><span class="rep">der Leser</span></strong>, wie es weitergeht. Oft spricht das Buch ihn mit „du“ an: Dann ist er selbst der Held.
+
+fr: Le livre est généralement découpé en <strong>scènes <span class="rep">numérotées</span></strong>. Pour continuer, on se rend au numéro associé à notre choix.
+de: Das Buch besteht meist aus <strong><span class="rep">nummerierten</span> Szenen</strong>. Um weiterzulesen, sucht man die Nummer, die zur eigenen Entscheidung gehört.
+
+fr: Dans le livre, les scènes sont souvent <strong><span class="rep">mélangées</span></strong> : la scène suivante n’est pas forcément la suite de l’histoire.
+de: Im Buch sind die Szenen oft <strong><span class="rep">gemischt</span></strong>: Die nächste Szene im Buch erzählt nicht unbedingt, wie die Geschichte weitergeht.
+
+fr: <span class="n">2</span>Dans une scène
+de: <span class="n">2</span>In einer Szene
+
+fr: Écris la bonne lettre dans chaque rond de la scène.
+de: Schreib in jeden Kreis der Szene den richtigen Buchstaben.
+
+fr: un <strong>indice</strong>, qui aide à choisir ;
+de: ein <strong>Hinweis</strong>, der beim Entscheiden hilft;
+
+fr: les <strong>choix</strong> ;
+de: die <strong>Entscheidungen</strong>;
+
+fr: le <strong>numéro</strong> de la scène ;
+de: die <strong>Nummer</strong> der Szene;
+
+fr: le <strong>renvoi</strong> : le numéro de la scène à lire ensuite ;
+de: der <strong>Verweis</strong>: die Nummer der Szene, die man als Nächstes liest;
+
+fr: le <strong>récit</strong> : ce qui arrive au héros.
+de: die <strong>Erzählung</strong>: was der Held erlebt.
+
+fr: Exemple de scène
+de: Beispiel einer Szene
+
+fr: <span class="r r-marge">E</span>Tu arrives au bord de la rivière. Le vieux pont de bois grince dans le vent, et <span class="r">A</span><u>deux planches sont cassées</u>. Plus loin, une barque est attachée à un arbre.
+de: <span class="r r-marge">E</span>Du kommst ans Ufer des Flusses. Die alte Holzbrücke knarrt im Wind, und <span class="r">A</span><u>zwei Bretter sind zerbrochen</u>. Weiter hinten ist ein Boot an einem Baum festgebunden.
+
+fr: Si tu traverses le pont, va au <b>31</b>. <span class="r">D</span>
+de: Wenn du über die Brücke gehst, lies weiter bei <b>31</b>. <span class="r">D</span>
+
+fr: Si tu prends la barque, va au <b>8</b>.
+de: Wenn du das Boot nimmst, lies weiter bei <b>8</b>.
+
+fr: <strong>À l’oral</strong> · Si tu prends la barque, à quel numéro dois-tu te rendre ? Ce numéro correspond-il à la page du livre ?
+de: <strong>Mündlich</strong> · Du nimmst das Boot: Bei welcher Nummer liest du weiter? Ist das auch die Seitenzahl im Buch?
+
+fr: Il était une classe
+de: Once Upon a Classroom
+
+fr: Leçon 1 · page 1 sur 3 · iletaituneclasse.com
+de: Merkblatt 1 · Seite 1 von 3 · onceuponaclassroom.com/de
+
+fr: <span class="n">3</span>Les chemins
+de: <span class="n">3</span>Die Wege
+
+fr: Mots à placer : <em>le détour · se retrouvent · l’arbre · le carrefour · se séparent · les branches</em>
+de: Setze ein: <em>der Umweg · treffen sich · der Baum · die Kreuzung · trennen sich · die Zweige</em>
+
+fr: <strong>Un rond</strong> représente une scène ; <strong>une flèche</strong> indique où aller.
+de: <strong>Ein Kreis</strong> steht für eine Szene, <strong>ein Pfeil</strong> zeigt, wohin es geht.
+
+fr: L’arbre
+de: Der Baum
+
+fr: À chaque étape, deux chemins qui ne se rejoignent jamais : trois décisions successives donnent huit fins
+de: Bei jedem Schritt zwei Wege, die sich nie wieder treffen: Drei Entscheidungen hintereinander ergeben acht Enden
+
+fr: 8 fins !
+de: 8 Enden
+
+fr: C’est le <strong>dessin de tous les chemins</strong> de l’histoire. Ici, chaque étape propose <strong>deux possibilités</strong> qui ne se rejoignent jamais : trois décisions successives donnent <strong>8 fins</strong>. Avec dix, il y en aurait <strong>1 024</strong> !
+de: Er <strong>zeigt alle Wege</strong> der Geschichte. Hier gibt es bei jedem Schritt <strong>zwei Möglichkeiten</strong>, die sich nie wieder treffen: Drei Entscheidungen hintereinander ergeben <strong>8 Enden</strong>. Bei zehn wären es <strong>1024</strong>!
+
+fr: Les chemins <span class="colle"><strong><span class="rep">se séparent</span></strong>,</span> puis <span class="colle"><strong><span class="rep">se retrouvent</span></strong>.</span> Trois formes à combiner :
+de: Die Wege <strong><span class="rep">trennen sich</span></strong> und <strong><span class="rep">treffen sich</span></strong> später wieder. Drei Formen:
+
+fr: Les branches
+de: Die Zweige
+
+fr: Trois chemins partent d'une scène et arrivent tous à la même scène
+de: Drei Wege gehen von einer Szene aus und führen alle zur selben Szene
+
+fr: la même scène
+de: dieselbe Szene
+
+fr: Les chemins se séparent, puis se rejoignent à <strong>une même scène</strong>. Le lecteur peut y arriver par des chemins différents.
+de: Die Wege trennen sich und führen wieder zu <strong>derselben Szene</strong>. Der Leser kann auf verschiedenen Wegen dorthin gelangen.
+
+fr: Le carrefour
+de: Die Kreuzung
+
+fr: Le lecteur part d'une scène vers deux lieux, revient chaque fois, puis continue
+de: Der Leser geht von einer Szene aus an zwei Orte, kehrt jedes Mal zurück und geht dann weiter
+
+fr: on revient ici
+de: hierher zurück
+
+fr: Le lecteur <strong>revient au même endroit</strong> pour essayer d’autres chemins, puis continue. Cela permet d’<strong>explorer un lieu</strong>.
+de: Der Leser <strong>kommt an denselben Ort zurück</strong>, probiert andere Wege aus und geht weiter. So <strong>erkundet man einen Ort</strong>.
+
+fr: Le détour
+de: Der Umweg
+
+fr: Le chemin principal va tout droit ; une scène de plus, facultative, rejoint le même chemin
+de: Der Hauptweg geht geradeaus; eine zusätzliche Szene, wenn man will, führt wieder auf denselben Weg
+
+fr: un secret,
+de: ein Geheimnis,
+
+fr: un objet
+de: ein Gegenstand
+
+fr: <strong>Une scène en plus</strong>, visitée au choix. On peut y découvrir un secret ou un objet, puis <strong>rejoindre le chemin principal</strong>.
+de: <strong>Eine Szene mehr</strong>, wenn man will: Man entdeckt etwas und kommt dann <strong>auf den Hauptweg zurück</strong>.
+
+fr: Pour écrire notre livre
+de: Für unser Buch
+
+fr: Faire se rejoindre des chemins limite le nombre de scènes à écrire. La scène commune doit convenir à <strong>tous ceux qui y arrivent</strong> : après le pont ou la barque, chacun arrive sur l’autre rive.
+de: Wenn sich Wege wieder treffen, sind weniger Szenen zu schreiben. Die gemeinsame Szene muss für <strong>alle passen, die dort ankommen</strong>: Brücke oder Boot, alle sind am anderen Ufer.
+
+fr: <span class="n">4</span>Les fins
+de: <span class="n">4</span>Die Enden
+
+fr: Mots à placer : <em>FIN · sauvegardes · plusieurs</em>
+de: Setze ein: <em>ENDE · Speicherpunkte · mehrere</em>
+
+fr: Un livre-jeu peut avoir <strong><span class="rep">plusieurs</span></strong> fins : bonnes, mauvaises, ou entre les deux. Le mot <span class="colle">« <span class="rep">FIN</span> »</span> indique que l’aventure est terminée. On peut alors recommencer.
+de: Ein Spielbuch kann <strong><span class="rep">mehrere</span></strong> Enden haben: gute, schlechte oder etwas dazwischen. Das Wort <span class="colle">„<span class="rep">ENDE</span>“</span> heißt: Das Abenteuer ist vorbei. Man kann neu beginnen.
+
+fr: Certains livres proposent des <strong><span class="rep">sauvegardes</span></strong>.
+de: Manche Bücher haben <strong><span class="rep">Speicherpunkte</span></strong>.
+
+fr: Le lecteur note le numéro d’une scène, ses objets et ses points à ce moment-là. S’il perd, il reprend à cette scène avec <strong>ce qu’il avait noté</strong>.
+de: Der Leser notiert die Nummer der Szene, seine Gegenstände und seine Punkte in diesem Moment. Verliert er, macht er bei dieser Szene weiter, mit dem, <strong>was er notiert hat</strong>.
+
+fr: Le lecteur note la scène 47 ; après une mauvaise fin, il reprend au 47
+de: Der Leser notiert Szene 47; nach einem schlechten Ende macht er bei 47 weiter
+
+fr: sauvegarde
+de: Speicherpunkt
+
+fr: bonne fin
+de: gutes Ende
+
+fr: mauvaise fin
+de: schlechtes Ende
+
+fr: on reprend au 47
+de: weiter bei 47
+
+fr: Leçon 1 · page 2 sur 3 · iletaituneclasse.com
+de: Merkblatt 1 · Seite 2 von 3 · onceuponaclassroom.com/de
+
+fr: <span class="n">5</span>Les règles du jeu
+de: <span class="n">5</span>Die Spielregeln
+
+fr: Mots à placer : <em>zéro · le héros · plus tard · des points · compétences · un dé · la même · des objets</em>
+de: Setze ein: <em>null · der Held · später · Punkte · Fähigkeiten · der Würfel · gleich · Gegenstände</em>
+
+fr: Certains livres ajoutent des règles de jeu. Le lecteur les suit sur sa <strong>feuille d’aventure</strong>.
+de: Manche Bücher haben auch Spielregeln. Der Leser führt dazu sein <strong>Abenteuerblatt</strong>.
+
+fr: Des objets
+de: Gegenstände
+
+fr: On les ramasse en chemin et on les garde : une clé, une lanterne… Ils peuvent ouvrir un choix.
+de: Man sammelt sie unterwegs: einen Schlüssel, eine Laterne … Sie öffnen neue Wege.
+
+fr: Si tu as la clé, va au 31.
+de: Wenn du den Schlüssel hast, lies weiter bei 31.
+
+fr: On les note pour s’en servir <span class="colle"><strong><span class="rep">plus tard</span></strong>.</span>
+de: Man notiert sie für <span class="colle"><strong><span class="rep">später</span></strong>.</span>
+
+fr: Des points
+de: Punkte
+
+fr: Volonté, temps, huile de la lanterne… On en gagne, on en perd.
+de: Willenskraft, Zeit, Öl für die Laterne … Man gewinnt welche, man verliert welche.
+
+fr: Enlève 1 à ta volonté.
+de: Zieh 1 von deiner Willenskraft ab.
+
+fr: On dit ce qui se passe à <span class="colle"><strong><span class="rep">zéro</span></strong>.</span>
+de: Was passiert bei <span class="colle"><strong><span class="rep">null</span></strong>?</span>
+
+fr: Un dé
+de: Der Würfel
+
+fr: On le lance : le hasard décide si l’on réussit.
+de: Man würfelt: Der Zufall entscheidet.
+
+fr: De 4 à 6, tu réussis : va au 20. Sinon, va au 9.
+de: Bei 4 bis 6 lies weiter bei 20. Sonst lies weiter bei 9.
+
+fr: Sa règle reste toujours <span class="colle"><strong><span class="rep">la même</span></strong>.</span>
+de: Seine Regel bleibt immer <span class="colle"><strong><span class="rep">gleich</span></strong>.</span>
+
+fr: Le héros
+de: Der Held
+
+fr: C’est le personnage que joue le lecteur. Le livre peut en proposer plusieurs au choix.
+de: Das ist die Figur, die der Leser spielt. Manchmal hat er mehrere zur Wahl.
+
+fr: Il a ses <span class="colle"><strong><span class="rep">compétences</span></strong> :</span> fort, malin…
+de: Sie hat <span class="colle"><strong><span class="rep">Fähigkeiten</span></strong>:</span> stark, schlau …
+
+fr: Si ton personnage est fort, va au 18.
+de: Wenn deine Figur stark ist, lies weiter bei 18.
+
+fr: Exemple : trois personnages au choix
+de: Beispiel: drei Figuren zur Wahl
+
+fr: Éclair : rapidité
+de: Blitz: Schnelligkeit
+
+fr: Lina
+de: Lina
+
+fr: rapide · discrète
+de: schnell · leise
+
+fr: Haltère : force
+de: Hantel: Kraft
+
+fr: Tom
+de: Tom
+
+fr: fort · courageux
+de: stark · mutig
+
+fr: Loupe : curiosité
+de: Lupe: Neugier
+
+fr: Zoé
+de: Mia
+
+fr: maline · curieuse
+de: schlau · neugierig
+
+fr: Exemple de feuille d'aventure remplie : Lina, rapide ; volonté passée de 5 à 3 ; une lanterne et une clé dans le sac ; sauvegarde à la scène 47 avec 4 points de volonté et une lanterne
+de: Beispiel eines ausgefüllten Abenteuerblatts: Lina, schnell; Wille von 5 auf 3 gesunken; eine Laterne und ein Schlüssel in der Tasche; Speicherpunkt bei Szene 47 mit 4 Punkten Willenskraft und einer Laterne
+
+fr: Feuille d’aventure
+de: Abenteuerblatt
+
+fr: Nom
+de: Name
+
+fr: Lina, rapide
+de: Lina, schnell
+
+fr: Volonté
+de: Wille
+
+fr: Sac
+de: Tasche
+
+fr: lanterne, clé
+de: Laterne, Schlüssel
+
+fr: Au 47
+de: Bei 47
+
+fr: 4 points, lanterne
+de: 4 Punkte, Laterne
+
+fr: Pour commencer, <strong>une seule règle de jeu suffit</strong>.
+de: Für den Anfang <strong>genügt eine einzige Spielregel</strong>.
+
+fr: Expliquons-la simplement <strong>au début du livre</strong>.
+de: Wir erklären sie <strong>am Anfang des Buches</strong>.
+
+fr: Chaque objet et chaque capacité prévus doivent être utiles dans l’histoire.
+de: Jeder Gegenstand und jede Fähigkeit muss in der Geschichte zu etwas gut sein.
+
+fr: Rien ne doit punir le lecteur sans qu’il ait pu l’éviter. S’il choisit à droite ou à gauche <strong>sans aucun indice</strong>, et qu’à gauche un monstre le dévore, <strong>c’est injuste</strong> !
+de: Man darf den Leser nicht ohne Vorwarnung bestrafen. Rechts oder links, <strong>ganz ohne Hinweis</strong>, und links frisst ihn ein Monster: <strong>Das ist unfair</strong>!
+
+fr: <span class="n">6</span>Qui raconte ? À quel temps ?
+de: <span class="n">6</span>Wie wird erzählt? In welcher Zeitform?
+
+fr: Mots à placer : <em>au passé · le lecteur · au présent · un personnage</em>
+de: Setze ein: <em>Vergangenheit · der Leser · Gegenwart · eine Figur</em>
+
+fr: Qui est le héros ?
+de: Wer ist der Held?
+
+fr: À quel temps ?
+de: In welcher Zeitform?
+
+fr: Tu ouvres la porte.
+de: Du öffnest die Tür.
+
+fr: le lecteur
+de: der Leser
+
+fr: Lina ouvre la porte.
+de: Lina öffnet die Tür.
+
+fr: au présent
+de: Gegenwart
+
+fr: un personnage
+de: eine Figur
+
+fr: Lina ouvrit la porte.
+de: Lina öffnete die Tür.
+
+fr: au passé
+de: Vergangenheit
+
+fr: Dans tout le livre, on garde <strong>la même façon de raconter</strong> et <strong>le même temps</strong>.
+de: Im ganzen Buch bleiben <strong>die Erzählweise</strong> und <strong>die Zeitform</strong> gleich.
+
+fr: Leçon 1 · page 3 sur 3 · iletaituneclasse.com
+de: Merkblatt 1 · Seite 3 von 3 · onceuponaclassroom.com/de

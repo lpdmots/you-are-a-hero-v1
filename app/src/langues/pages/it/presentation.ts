@@ -48,7 +48,7 @@ export const presentation: PagesPubliques["presentation"] = {
     accueil: ["Pagina iniziale", "lo strumento, i due tipi di storia, un progetto in tre fasi, due libri scritti da una classe, i prezzi."],
     bibliotheque: ["La biblioteca", "librogame e storie classiche scritti da classi con lo strumento, da leggere online gratis e senza account; per ora in francese."],
     aide: ["Aiuto", "le domande frequenti (età degli alunni, durata di un progetto, attrezzatura, prezzi) e i modelli da scaricare."],
-    ressources: "lezioni, schede e cartelloni da stampare, gratuiti, ordinati per fase del progetto.",
+    ressources: "lezioni, schede di ricerca, cartelloni e lettera alle famiglie da stampare, gratuiti, ordinati per fase del progetto, con i legami con le Indicazioni nazionali.",
     guide: "il metodo di un maestro di scuola primaria, in quindici domande, dalla lettura di librogame alla stampa; con i suoi numeri reali (sei anni di libri, due libri di 213 e 323 scene).",
     auteurSeul: "per un adulto che scrive da solo il suo librogame, senza classe; i percorsi, la scrittura delle scene, il PDF da stampare.",
     professeurs: "per gli insegnanti di lingue: la lingua del libro, quella delle schermate, che cosa scrive ogni livello.",

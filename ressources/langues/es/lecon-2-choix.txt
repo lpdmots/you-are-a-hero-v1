@@ -1,0 +1,284 @@
+fr: Leçon 2 — Les choix
+es: Lección 2 — Las opciones
+
+fr: Leçon 2 · écrire un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+es: Lección 2 · escribir un librojuego<span class="seul-a-completer"> · para completar</span>
+
+fr: Les choix
+es: Las opciones
+
+fr: Les choix sont le cœur du livre-jeu : c’est là que le lecteur joue. Des choix intéressants donnent envie de réfléchir avant de décider.
+es: Las opciones son el corazón del librojuego: ahí es donde juega el lector. Si son interesantes, dan ganas de pensar antes de decidir.
+
+fr: <span class="n">1</span>Écrire des choix intéressants
+es: <span class="n">1</span>Escribir opciones interesantes
+
+fr: Mots à placer : <em>risque · le conseil · courtes · un indice · la suite · un objet</em>
+es: Palabras para colocar: <em>riesgo · el consejo · cortas · una pista · la continuación · un objeto</em>
+
+fr: Le lecteur a <strong>une raison</strong> de choisir : <strong><span class="rep">un indice</span></strong> dans le texte, <strong><span class="rep">un objet</span></strong> trouvé plus tôt, <strong><span class="rep">le conseil</span></strong> d’un personnage.
+es: El lector tiene <strong>una razón</strong> para elegir: <strong><span class="rep">una pista</span></strong> en el texto, <strong><span class="rep">un objeto</span></strong> encontrado antes, <strong><span class="rep">el consejo</span></strong> de un personaje.
+
+fr: La phrase dit <strong>ce que fait</strong> le héros, sans raconter toute <span class="colle"><strong><span class="rep">la suite</span></strong>.</span> <span class="exemple oui">Si tu traverses le vieux pont, va au 31.</span> <span class="exemple non">Si tu tombes du pont, va au 31.</span>
+es: La frase dice <strong>lo que hace</strong> el héroe, sin contar toda <span class="colle"><strong><span class="rep">la continuación</span></strong>.</span> <span class="exemple oui">Si cruzas el viejo puente, ve al 31.</span> <span class="exemple non">Si te caes del puente, ve al 31.</span>
+
+fr: Les phrases sont <strong><span class="rep">courtes</span></strong>. Pour commencer, on peut écrire : « Si tu…, va au… ».
+es: Las frases son <strong><span class="rep">cortas</span></strong>. Para empezar, se puede escribir: «Si…, ve al…».
+
+fr: Deux ou trois choix suffisent souvent. Sans choix, on lit et on continue.
+es: Dos o tres opciones suelen bastar. Si no hay opciones, se lee y se sigue.
+
+fr: Avant un danger, un indice aide le lecteur à comprendre le <strong><span class="rep">risque</span></strong>.
+es: Antes de un peligro, una pista ayuda al lector a entender el <strong><span class="rep">riesgo</span></strong>.
+
+fr: <span class="n">2</span>Cinq pistes pour trouver des choix
+es: <span class="n">2</span>Cinco ideas para encontrar opciones
+
+fr: Mots à placer : <em>faire un compromis · explorer · adopter une attitude · observer et réfléchir · changer de méthode</em>
+es: Palabras para colocar: <em>renunciar a algo · explorar · adoptar una actitud · observar y pensar · cambiar de método</em>
+
+fr: Ces questions donnent des idées. On peut mêler les pistes.
+es: Estas preguntas dan ideas. Las ideas se pueden mezclar.
+
+fr: Explorer
+es: Explorar
+
+fr: Où aller ?
+es: ¿Adónde ir?
+
+fr: Visiter la grotte mystérieuse, ou poursuivre ton chemin.
+es: Visitar la cueva misteriosa o seguir tu camino.
+
+fr: Changer de méthode
+es: Cambiar de método
+
+fr: Comment agir ?
+es: ¿Cómo actuar?
+
+fr: Escalader le mur, ou convaincre le garde de te laisser passer.
+es: Escalar el muro o convencer al guardia de que te deje pasar.
+
+fr: Observer et réfléchir
+es: Observar y pensar
+
+fr: Quel indice utiliser ?
+es: ¿Qué pista usar?
+
+fr: Un indice vu plus tôt
+es: Una pista vista antes
+
+fr: « Méfie-toi du rouge », t’a dit le sorcier. Coffre rouge ou coffre bleu ?
+es: «Desconfía del rojo», te dijo el hechicero. ¿Cofre rojo o cofre azul?
+
+fr: Une énigme à résoudre
+es: Un enigma para resolver
+
+fr: La réponse donne le numéro.
+es: La respuesta da el número.
+
+fr: Trois araignées : combien de pattes ? Va à ce numéro.
+es: Tres arañas: ¿cuántas patas? Ve a ese número.
+
+fr: Un ciel de nuit avec une lune et douze étoiles à compter
+es: Un cielo nocturno con una luna y doce estrellas para contar
+
+fr: Compte les étoiles, puis va à ce numéro.
+es: Cuenta las estrellas y ve a ese número.
+
+fr: Faire un compromis
+es: Renunciar a algo
+
+fr: Que sacrifier pour obtenir autre chose ?
+es: ¿Qué sacrificar para conseguir otra cosa?
+
+fr: Prendre la clé et perdre une heure, ou gagner du temps en renonçant à la clé.
+es: Tomar la llave y perder una hora, o dejarla y ganar tiempo.
+
+fr: Adopter une attitude
+es: Adoptar una actitud
+
+fr: Comment réagir ?
+es: ¿Cómo reaccionar?
+
+fr: Aider l’inconnu blessé, ou poursuivre ta mission.
+es: Ayudar al desconocido herido o seguir con tu misión.
+
+fr: Il était une classe
+es: Once Upon a Classroom
+
+fr: Leçon 2 · page 1 sur 3 · iletaituneclasse.com
+es: Lección 2 · página 1 de 3 · onceuponaclassroom.com/es
+
+fr: Leçon 2 · les choix<span class="seul-a-completer"> · à compléter</span>
+es: Lección 2 · las opciones<span class="seul-a-completer"> · para completar</span>
+
+fr: <span class="n">3</span>Des conséquences variées
+es: <span class="n">3</span>Consecuencias variadas
+
+fr: Chaque choix a une <span class="colle"><strong>conséquence</strong>.</span> Voici quatre suites possibles.
+es: Cada opción tiene una <span class="colle"><strong>consecuencia</strong>.</span> Estas son cuatro continuaciones posibles.
+
+fr: Plus tôt, dans une scène précédente
+es: Antes, en una escena anterior
+
+fr: Un pêcheur t’a confié : « Ma vieille barque est encore solide. Tu peux l’utiliser pour traverser. »
+es: Un pescador te dijo: «Mi vieja barca todavía aguanta. Puedes usarla para cruzar».
+
+fr: Une scène et ses quatre choix
+es: Una escena y sus cuatro opciones
+
+fr: Tu arrives au bord de la rivière. Il faut la traverser avant la nuit ! Le vieux pont de bois grince, et <u>deux planches sont cassées</u>. <u>L’eau est glacée, le courant puissant</u>. Le gué est <u>à une heure de marche</u>. Sous le saule, tu vois <u>une vieille barque</u>.
+es: Llegas a la orilla del río. ¡Hay que cruzarlo antes de que anochezca! El viejo puente de madera cruje y <u>hay dos tablas rotas</u>. <u>El agua está helada y la corriente es fuerte</u>. El vado está <u>a una hora de camino</u>. Bajo el sauce ves <u>una vieja barca</u>.
+
+fr: Si tu traverses le pont, va au <b>31</b>.
+es: Si cruzas el puente, ve al <b>31</b>.
+
+fr: Si tu nages, va au <b>44</b>.
+es: Si nadas, ve al <b>44</b>.
+
+fr: Si tu marches jusqu’au gué, va au <b>20</b>.
+es: Si caminas hasta el vado, ve al <b>20</b>.
+
+fr: Si tu prends la barque, va au <b>8</b>.
+es: Si subes a la barca, ve al <b>8</b>.
+
+fr: Retrouve le <strong>numéro</strong> de chaque scène dans les choix du 12, puis l’<strong>indice</strong> qui permettait de la deviner.
+es: Busca en las opciones del 12 el <strong>número</strong> de cada escena y después la <strong>pista</strong> que permitía adivinarla.
+
+fr: Tu traverses en barque et trouves une lanterne à bord !
+es: ¡Cruzas en la barca y encuentras un farol a bordo!
+
+fr: {1}Le bon choix
+es: {1}La buena opción
+
+fr: Le héros <strong>avance</strong> ou gagne quelque chose : un objet, un ami…
+es: El héroe <strong>avanza</strong> o gana algo: un objeto, un amigo…
+
+fr: L’indice :
+es: La pista:
+
+fr: le conseil du pêcheur rencontré plus tôt.
+es: el consejo del pescador que encontraste antes.
+
+fr: Le courant te ramène sur la rive. Ta carte est trempée : raye-la de ton inventaire. Retourne au 12.
+es: La corriente te devuelve a la orilla. Tu mapa está empapado: táchalo de tu inventario. Vuelve al 12.
+
+fr: {1}Le mauvais choix
+es: {1}La mala opción
+
+fr: Le héros <strong>perd</strong> quelque chose et n’avance pas… ou c’est une mauvaise fin.
+es: El héroe <strong>pierde</strong> algo y no avanza… o es un mal final.
+
+fr: l’eau glacée, le courant.
+es: el agua helada, la corriente.
+
+fr: Lance le dé. De 4 à 6, tu traverses. Sinon, perds 2 points de volonté et retourne au 12.
+es: Tira el dado. De 4 a 6, cruzas. Si no, pierdes 2 puntos de voluntad y vuelves al 12.
+
+fr: {1}Le choix risqué
+es: {1}La opción arriesgada
+
+fr: Le héros tente sa chance : souvent, le <strong>dé</strong> décide.
+es: El héroe prueba suerte: muchas veces decide el <strong>dado</strong>.
+
+fr: les planches cassées.
+es: las tablas rotas.
+
+fr: Le trajet te prend une heure. Tu traverses sans danger, mais la nuit tombe.
+es: El trayecto te lleva una hora. Cruzas sin peligro, pero anochece.
+
+fr: {1}Le choix coûteux
+es: {1}La opción costosa
+
+fr: Le héros réussit, mais il <span class="colle"><strong>paie</strong> :</span> du temps, un objet…
+es: El héroe lo logra, pero <span class="colle"><strong>paga</strong>:</span> tiempo, un objeto…
+
+fr: une heure de marche.
+es: una hora de camino.
+
+fr: Leçon 2 · page 2 sur 3 · iletaituneclasse.com
+es: Lección 2 · página 2 de 3 · onceuponaclassroom.com/es
+
+fr: <span class="n">4</span>Pour inventer mes choix
+es: <span class="n">4</span>Para inventar mis opciones
+
+fr: Mots à placer : <em>varie · obstacle · alors · indice · deux ou trois</em>
+es: Palabras para colocar: <em>variadas · obstáculo · entonces · pista · dos o tres</em>
+
+fr: Je pars d’un <strong><span class="rep">obstacle</span></strong>.
+es: Parto de un <strong><span class="rep">obstáculo</span></strong>.
+
+fr: Qu’est-ce qui empêche le héros d’avancer ?
+es: ¿Qué le impide avanzar al héroe?
+
+fr: La rivière à traverser avant la nuit.
+es: El río que hay que cruzar antes de que anochezca.
+
+fr: Je retiens <strong><span class="rep">deux ou trois</span></strong> façons de réagir.
+es: Elijo <strong><span class="rep">dos o tres</span></strong> maneras de reaccionar.
+
+fr: J’en imagine d’abord plusieurs avec les cinq pistes.
+es: Primero imagino varias con las cinco ideas.
+
+fr: Je garde le pont, le gué et la barque.
+es: Me quedo con el puente, el vado y la barca.
+
+fr: Je dis : « Si le héros fait ceci, <strong><span class="rep">alors</span></strong>… »
+es: Digo: «Si el héroe hace esto, <strong><span class="rep">entonces</span></strong>…».
+
+fr: Je le dis à voix haute avant de l’écrire.
+es: Lo digo en voz alta antes de escribirlo.
+
+fr: S’il prend le gué, il traverse après une heure de marche.
+es: Si va por el vado, cruza después de caminar una hora.
+
+fr: Je <strong><span class="rep">varie</span></strong> les conséquences.
+es: Busco consecuencias <strong><span class="rep">variadas</span></strong>.
+
+fr: Je ne suis pas obligé d’utiliser toutes les sortes de choix.
+es: No hace falta usar todos los tipos de opciones.
+
+fr: Le pont est risqué. Le gué est plus long, mais sûr.
+es: El puente es arriesgado. El vado es más largo, pero seguro.
+
+fr: Je donne un <strong><span class="rep">indice</span></strong> pour aider à décider.
+es: Doy una <strong><span class="rep">pista</span></strong> para ayudar a decidir.
+
+fr: Il aide à comprendre une possibilité ou un danger.
+es: Ayuda a entender una posibilidad o un peligro.
+
+fr: « Deux planches sont cassées. »
+es: «Hay dos tablas rotas».
+
+fr: J’écris mes phrases de choix.
+es: Escribo mis frases de opción.
+
+fr: Courtes, claires, sans raconter toute la suite.
+es: Cortas, claras, sin contar toda la continuación.
+
+fr: Si tu traverses le pont, va au 31.
+es: Si cruzas el puente, ve al 31.
+
+fr: Une rencontre, un secret, une scène drôle… <strong>Une difficulté ne termine pas forcément l’aventure.</strong>
+es: Un encuentro, un secreto, una escena divertida… <strong>Una dificultad no siempre acaba con la aventura.</strong>
+
+fr: <strong>Ces effets peuvent se combiner.</strong> Le héros peut réussir en perdant un objet ou des points.
+es: <strong>Estos efectos se pueden combinar.</strong> El héroe puede lograrlo y perder un objeto o puntos.
+
+fr: Donner envie d’hésiter
+es: Hacer dudar al lector
+
+fr: <strong>Deux solutions peuvent être intéressantes.</strong> Le pont est rapide mais risqué ; le gué est sûr mais long. Le lecteur réfléchit à ce qui compte le plus pour lui.
+es: <strong>Dos soluciones pueden ser interesantes.</strong> El puente es rápido pero arriesgado; el vado es seguro pero largo. El lector piensa en lo que más le importa.
+
+fr: <strong>Les choix changent ce que vit le héros.</strong> Deux chemins peuvent mener à la réussite, en faisant découvrir des lieux ou des personnages différents.
+es: <strong>Las opciones cambian lo que vive el héroe.</strong> Dos caminos pueden llevar al éxito y mostrar lugares o personajes distintos.
+
+fr: <strong>Le hasard peut décider du résultat.</strong> Avec un dé, le lecteur peut échouer après avoir choisi de prendre un risque annoncé.
+es: <strong>El azar puede decidir el resultado.</strong> Con un dado, el lector puede fracasar después de correr un riesgo anunciado.
+
+fr: À toi d’inventer les choix de ton chapitre !
+es: ¡Ahora inventa tú las opciones de tu capítulo!
+
+fr: Leçon 2 · page 3 sur 3 · iletaituneclasse.com
+es: Lección 2 · página 3 de 3 · onceuponaclassroom.com/es

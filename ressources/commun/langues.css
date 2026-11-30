@@ -1,0 +1,27 @@
+/* Les documents dans les autres langues (F16, lot 9) : chargée par composer.mjs après les feuilles du document français,
+   qui ne la lit pas. La main est la cursive scolaire du pays (F16.4), feuilles de l'enseignant et des familles comprises :
+   le « S » de Playwrite FR Trad s'y lit « P » (« Segundo », « Svolgimento », « ESO »). Le logo garde la main de l'identité. */
+@font-face { font-family: "Playwrite GB"; src: url("polices/playwrite-gb-j.woff2") format("woff2"); font-weight: 300 400; }
+@font-face { font-family: "Playwrite US"; src: url("polices/playwrite-us-trad.woff2") format("woff2"); font-weight: 300 400; }
+@font-face { font-family: "Playwrite DE"; src: url("polices/playwrite-de-grund.woff2") format("woff2"); font-weight: 300 400; }
+@font-face { font-family: "Playwrite ES"; src: url("polices/playwrite-es.woff2") format("woff2"); font-weight: 300 400; }
+@font-face { font-family: "Playwrite IT"; src: url("polices/playwrite-it-trad.woff2") format("woff2"); font-weight: 300 400; }
+html:lang(en) { --f-main: "Playwrite GB", cursive; }
+html:lang(de) { --f-main: "Playwrite DE", cursive; }
+html:lang(es) { --f-main: "Playwrite ES", cursive; }
+html:lang(it) { --f-main: "Playwrite IT", cursive; }
+html.programmes-etats-unis { --f-main: "Playwrite US", cursive; }
+/* Les noms écrits dans l'arbre des recherches : la feuille française y nomme Playwrite en dur */
+.arbre-porte .a-trouver text { font-family: var(--f-main); }
+/* L'adresse de l'entrée des élèves, plus longue, peut passer à la ligne */
+html.sur-le-site .adresse { white-space: normal; }
+/* Le bon de précommande sans monnaie imprimée, en anglais et en espagnol, qui servent dans plusieurs pays : le tableau
+   français écrit « × ___ € » et « = ___ € » */
+html:lang(en).lettre-aux-familles .commande :is(tr:not(.total) td:nth-child(n + 3), .total td:last-child),
+html:lang(es).lettre-aux-familles .commande :is(tr:not(.total) td:nth-child(n + 3), .total td:last-child) { font-size: 0; }
+html:is(:lang(en), :lang(es)).lettre-aux-familles .commande :is(tr:not(.total) td:nth-child(n + 3), .total td:last-child) .blanc,
+html:is(:lang(en), :lang(es)).lettre-aux-familles .commande td:is(:nth-child(3), :nth-child(4))::before,
+html:is(:lang(en), :lang(es)).lettre-aux-familles .commande .total td:last-child::before { font-size: 9.6pt; }
+html:is(:lang(en), :lang(es)).lettre-aux-familles .commande td:nth-child(3)::before { content: "× "; }
+html:is(:lang(en), :lang(es)).lettre-aux-familles .commande td:nth-child(4)::before,
+html:is(:lang(en), :lang(es)).lettre-aux-familles .commande .total td:last-child::before { content: "= "; }

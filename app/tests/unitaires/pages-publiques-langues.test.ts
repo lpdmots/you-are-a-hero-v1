@@ -5,7 +5,7 @@ import { adresseDeLaCapture } from "@/domaine/captures";
 import { ANCRES, donneesDuGuide, imagesDuGuide, morceaux } from "@/domaine/guide";
 import { LANGUES_DU_DOMAINE, LIGNES_DU_PLAN, planDesLangues, robotsDesLangues, soeursMontrees } from "@/domaine/moteurs";
 import { lireOffre } from "@/domaine/offre";
-import { estPageMesuree, languesDeLaPage, LANGUES_DES_RESSOURCES, PAGES_PUBLIQUES, pagesPubliquesEn } from "@/domaine/pages-publiques";
+import { estPageMesuree, LANGUES_DES_RESSOURCES, PAGES_PUBLIQUES, pagesPubliquesEn } from "@/domaine/pages-publiques";
 import { donneesDeLAccueil, donneesDeLAide, llmsTxt } from "@/domaine/presentation";
 import { ADRESSE_DES_PROFESSEURS, SPECIMENS, specimensPour } from "@/domaine/professeurs";
 import { documentDuJour, type Document } from "@/domaine/textes-publics";
@@ -73,7 +73,7 @@ describe("F16-AC37 — Textes complets des pages publiques (lot 8)", () => {
 
   it.each(AUTRES)("aucun texte n'est vide en %s, sauf ce qui l'est par nature", (langue) => {
     const vides = textes(PAGES[langue]).filter(([, t]) => !t.trim()).map(([c]) => c);
-    expect(vides.filter((c) => !/^(accueil\.insecable|aide\.questions\[\d+\]\.guide|juridique\.faitFoi\.(avant|apres)|guide\.couverturesEnFrancais|.*\.(avant|apres))$/.test(c))).toEqual([]);
+    expect(vides.filter((c) => !/^(accueil\.insecable|aide\.questions\[\d+\]\.guide|juridique\.faitFoi\.(avant|apres)|guide\.couverturesEnFrancais|ressources\.(papiers|versions)\.(a4|letter|angleterre|etatsUnis)|.*\.(avant|apres))$/.test(c))).toEqual([]);
     expect(PAGES[langue].juridique.faitFoi.lien).not.toBe("");
     expect(PAGES[langue].guide.couverturesEnFrancais).not.toBe("");
   });
@@ -164,10 +164,6 @@ describe("F16-AC05 — hreflang et plan du site", () => {
   it("chaque page du plan désigne ses sœurs dans les cinq langues, et x-default mène à la page anglaise", () => {
     for (const { page } of LIGNES_DU_PLAN) {
       const soeurs = soeursMontrees(page, SITES);
-      if (languesDeLaPage(page).length === 1) {
-        expect(Object.keys(soeurs)).toEqual(["fr"]);
-        continue;
-      }
       expect(Object.keys(soeurs)).toEqual([...LANGUES, "x-default"]);
       expect(soeurs["x-default"]).toBe(soeurs.en);
       for (const langue of LANGUES) {
@@ -225,14 +221,16 @@ describe("F16-AC05 — hreflang et plan du site", () => {
 });
 
 describe("llms.txt et données structurées", () => {
-  it("llms.txt dans chaque langue : les pages de cette langue, sans document ni vidéo qui n'existe pas", () => {
+  it("llms.txt dans chaque langue : les pages de cette langue et ses documents, sans vidéo ni document d'une autre langue", () => {
     for (const langue of AUTRES) {
       const t = llmsTxt(OFFRE, SITES, langue, true);
       expect(t).toMatch(/^# Once Upon a Classroom/);
       expect(t).toContain(`(${adresseDansLaLangue(langue, ADRESSE_DES_PROFESSEURS, SITES)})`);
       expect(t).toContain("contact@onceuponaclassroom.com");
-      expect(t).not.toContain(".pdf");
-      expect(t).not.toContain(`(${adresseDansLaLangue(langue, "/ressources", SITES)})`);
+      expect(t).toContain(`(${adresseDansLaLangue(langue, "/ressources", SITES)})`);
+      const pdf = [...t.matchAll(/\]\((\S+?\.pdf)\)/g)].map((m) => m[1]);
+      expect(pdf.length).toBeGreaterThan(15);
+      for (const f of pdf) expect(f.startsWith(`${SITES.langues}/ressources/${langue}/`), f).toBe(true);
       for (const autre of LANGUES.filter((l) => l !== langue)) expect(t).toContain(`(${adresseDansLaLangue(autre, "/", SITES)})`);
     }
   });

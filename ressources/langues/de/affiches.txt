@@ -1,0 +1,161 @@
+fr: Affiches pour la classe
+de: Plakate für die Klasse
+
+fr: Une scène de <span class="insecable">livre-jeu</span>
+de: Eine Szene im <span class="insecable">Spielbuch</span>
+
+fr: Une scène et ses parties
+de: Eine Szene und ihre Teile
+
+fr: <span class="r r-marge">B</span>Tu arrives au bord de la rivière. Le vieux pont de bois grince dans le vent, et <u class="indice">deux planches sont cassées</u>. Plus loin, une barque est attachée à un arbre.<span class="r r-droite" id="repere-indice">C</span>
+de: <span class="r r-marge">B</span>Du kommst ans Ufer des Flusses. Die alte Holzbrücke knarrt im Wind, und <u class="indice">zwei Bretter sind zerbrochen</u>. Weiter hinten ist ein Boot an einem Baum festgebunden.<span class="r r-droite" id="repere-indice">C</span>
+
+fr: Si tu traverses le pont, va au <b>31</b>.<span class="r">E</span>
+de: Wenn du über die Brücke gehst, lies weiter bei <b>31</b>.<span class="r">E</span>
+
+fr: Si tu prends la barque, va au <b>8</b>.
+de: Wenn du das Boot nimmst, lies weiter bei <b>8</b>.
+
+fr: le <strong>numéro</strong> de la scène
+de: die <strong>Nummer</strong> der Szene
+
+fr: le <strong>récit</strong> : ce qui arrive au héros
+de: die <strong>Erzählung</strong>: was der Held erlebt
+
+fr: un <strong>indice</strong>, souligné : il aide à choisir
+de: ein <strong>Hinweis</strong>, der beim Entscheiden hilft
+
+fr: les <strong>choix</strong> : le lecteur décide
+de: die <strong>Entscheidungen</strong>: Der Leser wählt
+
+fr: le <strong>renvoi</strong> : le numéro de la scène à lire ensuite
+de: der <strong>Verweis</strong>: die Nummer zum Weiterlesen
+
+fr: Il était une classe
+de: Once Upon a Classroom
+
+fr: Affiche 1 sur 4 · iletaituneclasse.com
+de: Plakat 1 von 4 · onceuponaclassroom.com/de
+
+fr: Les chemins
+de: Die Wege
+
+fr: Trois façons d’organiser les chemins.
+de: Drei Formen für unsere Wege.
+
+fr: {1}une scène {2}un choix
+de: {1}eine Szene {2}eine Entscheidung
+
+fr: Trois chemins partent d'une scène et arrivent tous à la même scène
+de: Drei Wege gehen von einer Szene aus und führen alle zur selben Szene
+
+fr: Les branches
+de: Die Zweige
+
+fr: Les chemins se séparent, puis rejoignent <strong>une même scène</strong>.
+de: Die Wege trennen sich und führen wieder zu <strong>derselben Szene</strong>.
+
+fr: Le lecteur part d'une scène vers deux lieux, revient chaque fois, puis continue
+de: Der Leser geht von einer Szene aus an zwei Orte, kehrt jedes Mal zurück und geht dann weiter
+
+fr: Le carrefour
+de: Die Kreuzung
+
+fr: On explore, puis <strong>on revient ici</strong> avant de continuer.
+de: Man erkundet, <strong>kommt zurück</strong> und geht dann weiter.
+
+fr: Le chemin principal va tout droit ; une scène de plus, facultative, rejoint le même chemin
+de: Der Hauptweg geht geradeaus; eine zusätzliche Szene, wenn man will, führt wieder auf denselben Weg
+
+fr: Le détour
+de: Der Umweg
+
+fr: Une scène en plus, au choix : <strong>un secret, un objet</strong>.
+de: Wer will, entdeckt <strong>ein Geheimnis, einen Gegenstand</strong>.
+
+fr: Affiche 2 sur 4 · iletaituneclasse.com
+de: Plakat 2 von 4 · onceuponaclassroom.com/de
+
+fr: Inventer des choix
+de: Entscheidungen erfinden
+
+fr: Cinq questions pour trouver des idées.
+de: Fünf Fragen, um Ideen zu finden.
+
+fr: Où aller ?
+de: Wohin gehen?
+
+fr: Visiter la grotte, ou poursuivre son chemin ?
+de: Die Höhle erforschen oder auf dem Weg bleiben?
+
+fr: Comment agir ?
+de: Wie handeln?
+
+fr: Escalader le mur, ou convaincre le garde ?
+de: Über die Mauer klettern oder die Wache überreden?
+
+fr: Quel indice utiliser ?
+de: Welchen Hinweis nutzen?
+
+fr: « Méfie-toi du rouge. » Coffre rouge, ou coffre bleu ?
+de: „Hüte dich vor Rot!“ Rote Truhe oder blaue Truhe?
+
+fr: Que sacrifier ?
+de: Was opfern?
+
+fr: Prendre la clé, ou gagner du temps ?
+de: Den Schlüssel holen oder Zeit gewinnen?
+
+fr: Comment réagir ?
+de: Wie reagieren?
+
+fr: Aider l’inconnu, ou poursuivre sa route ?
+de: Dem Fremden helfen oder weitergehen?
+
+fr: Je dis ce que le héros décide de faire, sans dévoiler ce qui lui arrivera.
+de: Ich sage, wofür sich der Held entscheidet, und verrate nicht, was ihm passiert.
+
+fr: Si tu traverses le vieux pont, va au 31.
+de: Wenn du über die alte Brücke gehst, lies weiter bei 31.
+
+fr: Si tu tombes du pont, va au 31.
+de: Wenn du von der Brücke fällst, lies weiter bei 31.
+
+fr: Affiche 3 sur 4 · iletaituneclasse.com
+de: Plakat 3 von 4 · onceuponaclassroom.com/de
+
+fr: J’écris une scène <span class="insecable">à choix</span>
+de: Eine Szene <span class="insecable">mit Entscheidungen</span>
+
+fr: <strong>Je raconte l’arrivée</strong> du héros : il fait ce que le lecteur a choisi.
+de: <strong>Ich erzähle, wie der Held ankommt</strong>: Er tut, was der Leser gewählt hat.
+
+fr: <strong>Je décris ce qu’il découvre</strong> : ce qu’il voit, entend, trouve.
+de: <strong>Ich beschreibe, was er entdeckt</strong>: was er sieht, hört, findet.
+
+fr: <strong>Je raconte ce qui se passe</strong> : une difficulté, une rencontre, une surprise.
+de: <strong>Ich erzähle, was passiert</strong>: eine Schwierigkeit, eine Begegnung, eine Überraschung.
+
+fr: <strong>Je prépare le prochain choix</strong>, sans dévoiler la suite.
+de: <strong>Ich bereite die nächste Entscheidung vor</strong> und verrate nicht, wie es weitergeht.
+
+fr: Je développe
+de: Ich baue meinen Text aus
+
+fr: {1}je vois
+de: {1}ich sehe
+
+fr: {1}j’entends
+de: {1}ich höre
+
+fr: {1}je sens
+de: {1}ich rieche
+
+fr: {1}je touche
+de: {1}ich fühle
+
+fr: Je montre l’émotion : <span class="livre">« Ton cœur bat très fort. »</span>
+de: Ich zeige das Gefühl: <span class="livre">„Dein Herz schlägt wild.“</span>
+
+fr: Affiche 4 sur 4 · iletaituneclasse.com
+de: Plakat 4 von 4 · onceuponaclassroom.com/de

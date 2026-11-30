@@ -1,0 +1,214 @@
+fr: Le déroulé du projet
+en: Project outline
+
+fr: Mener le projet · pour l’enseignant
+en: Running the project · for the teacher
+
+fr: Quatre temps, de la découverte du genre au livre imprimé, et ce qui sert à chaque étape. La durée de chacune dépend du livre et de la classe : un premier livre s’écrit en une ou deux périodes, un grand livre en trois mois environ. Les liens avec les programmes sont sur une feuille à part : <a href="https://iletaituneclasse.com/ressources/programmes.pdf"><cite>Le livre-jeu et les programmes</cite></a>.
+en: Four stages, from discovering the genre to the printed book, and what helps at each step. How long each one takes depends on the book and the class: a first book takes one or two half-terms, a big book about three months. Links with the curriculum are on separate sheets: <a href="https://iletaituneclasse.com/ressources/programmes.pdf"><cite>The gamebook and the curriculum</cite></a>.
+
+fr: {1}À imprimer
+en: {1}To print
+
+fr: {1}Sur le site
+en: ∅
+en-livres: {1}On the site
+
+fr: {1}Dans Il était une classe
+en: {1}In Once Upon a Classroom
+
+fr: <span class="ia">✦</span>Avec l’IA, facultative ; les élèves n’y ont pas accès
+en: <span class="ia">✦</span>With AI, optional; pupils have no access to it
+
+fr: <span class="t">Temps 1</span>Découvrir le genre
+en: <span class="t">Stage 1</span>Discover the genre
+
+fr: <span class="n">1</span>Jouer ensemble
+en: <span class="n">1</span>Play together
+
+fr: Lisez des livres-jeux à voix haute ; la classe vote à chaque choix, puis rejoue pour explorer d’autres chemins. On joue sans analyser, en partant de livres très simples.
+en: Read gamebooks aloud; the class votes on every choice, then plays again to explore other paths. You play without analysing, starting with very simple books.
+
+fr: <a href="https://iletaituneclasse.com/bibliotheque">La bibliothèque</a> : des livres à lire en ligne, à projeter au tableau
+en: ∅
+en-livres: <a href="https://iletaituneclasse.com/bibliotheque">The library</a>: books to read online and show on the board
+
+fr: Livres d’exemple : <cite>Bouquin mène l’enquête</cite>, <cite>Les passeurs de brume</cite>
+en: ∅
+en-livres: Example books: <cite>Bouquin Investigates</cite>, <cite>The Mist Ferry</cite>
+
+fr: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles.pdf">Lettre aux familles</a>, au début du projet, l’autorisation en bas
+en: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles.pdf">Letter to families</a>, at the start of the project, with the consent slip at the bottom
+
+fr: <span class="n">2</span>Chercher comment c’est fait
+en: <span class="n">2</span>Find out how it is made
+
+fr: Livre ouvert, les élèves observent les chemins, les choix, les règles et les fins. Notez ce qu’ils ont aimé et ce qu’ils ne veulent pas dans leur livre : cette liste servira à fixer vos règles.
+en: With the book open, pupils look at the paths, the choices, the rules and the endings. Note what they enjoyed and what they don’t want in their own book: this list will help you set your rules.
+
+fr: Recherche sur <cite>Bouquin mène l’enquête</cite>
+en: ∅
+en-livres: Research on <cite>Bouquin Investigates</cite>
+
+fr: Recherche sur <cite>Les passeurs de brume</cite>
+en: ∅
+en-livres: Research on <cite>The Mist Ferry</cite>
+
+fr: Recherche pour tout livre‑jeu
+en: Research on any gamebook
+
+fr: <span class="n">3</span>Mettre en ordre ce qu’on a trouvé
+en: <span class="n">3</span>Put the findings in order
+
+fr: La leçon structure les découvertes : les scènes, l’arbre et ses chemins, les fins, les règles du jeu, qui raconte. Puis les choix, leurs pistes et leurs conséquences.
+en: The lesson gives structure to what they found: the scenes, the tree and its paths, the endings, the rules of the game, who tells the story. Then the choices, the ways to find them and their consequences.
+
+fr: Leçon 1 · <cite>Le livre dont tu es le héros</cite>
+en: Lesson 1 · <cite>What is a gamebook?</cite>
+
+fr: Leçon 2 · <cite>Les choix</cite>
+en: Lesson 2 · <cite>Choices</cite>
+
+fr: <span class="t">Temps 2</span>Préparer l’histoire
+en: <span class="t">Stage 2</span>Prepare the story
+
+fr: <span class="n">4</span>Inventer l’histoire ensemble
+en: <span class="n">4</span>Invent the story together
+
+fr: L’univers, le héros et sa quête, puis les grandes étapes de l’aventure. Fixez l’enjeu, pas toutes les solutions. Décidez des règles communes : un héros ou plusieurs, la personne et le temps du récit, la façon d’échouer, les règles du jeu. Pour un premier livre, un seul mécanisme de jeu suffit souvent.
+en: The world, the hero and their quest, then the main stages of the adventure. Settle the stakes, not every solution. Decide on shared rules: one hero or several, first, second or third person, the tense, how the reader can fail, the rules of the game. For a first book, a single game mechanism is often enough.
+
+fr: La Préparation, projetée au tableau : questions, <span class="ia">✦</span> idées proposées, ce que la classe retient
+en: Preparation, shown on the board: questions, <span class="ia">✦</span> suggested ideas, what the class keeps
+
+fr: La fiche de l’histoire à imprimer pour chaque élève : personnages, parties, objets
+en: The story sheet to print for each pupil: characters, parts, objects
+
+fr: <span class="n">5</span>Découper et confier les chapitres
+en: <span class="n">5</span>Divide up and share out the chapters
+
+fr: Les grandes parties, puis les chapitres. Chaque élève en prend un, seul ou à deux. Fixez ensemble d’où arrive le héros et où il repart ; l’élève invente ce qui se passe entre les deux.
+en: The main parts, then the chapters. Each pupil takes one, alone or in a pair. Decide together where the hero comes from and where they go next; the pupil invents what happens in between.
+
+fr: Parties et chapitres, les élèves de chaque chapitre
+en: Parts and chapters, the pupils for each chapter
+
+fr: <span class="n">6</span>Préparer son chapitre
+en: <span class="n">6</span>Plan their chapter
+
+fr: Sans rien rédiger, l’élève imagine plusieurs obstacles. Vous choisissez avec lui ceux qu’il garde ; pour chacun, il prépare trois façons de réagir et leurs conséquences.
+en: Without writing it up, the pupil imagines several obstacles. You choose together which ones to keep; for each one, they plan three ways to react and what follows.
+
+fr: Fiche <cite>Mon chapitre</cite>
+en: The sheet <cite>My chapter</cite>
+
+fr: Feuille <cite>Un obstacle</cite>
+en: The sheet <cite>An obstacle</cite>
+
+fr: La leçon 2 reste à portée de main.
+en: Lesson 2 stays within reach.
+
+fr: Il était une classe
+en: Once Upon a Classroom
+
+fr: Le déroulé du projet · page 1 sur 2 · iletaituneclasse.com
+en: Project outline · page 1 of 2 · onceuponaclassroom.com
+
+fr: <span class="t">Temps 3</span>Écrire et relire
+en: <span class="t">Stage 3</span>Write and review
+
+fr: Écriture, relecture et essais se répètent au fil des scènes ; chacun avance à son rythme.
+en: Writing, reviewing and testing go on scene after scene; everyone works at their own pace.
+
+fr: <span class="n">7</span>Mettre en place les scènes <span class="qui">vous</span>
+en: <span class="n">7</span>Set up the scenes <span class="qui">you</span>
+
+fr: D’après les fiches des élèves : les scènes de chaque chapitre, leurs liens, une consigne et une liste de vérification par scène. C’est l’étape la plus longue pour vous.
+en: From the pupils’ sheets: the scenes of each chapter, their links, a writing prompt and a checklist for each scene. This is the longest step for you.
+
+fr: « Chemins », pour construire les scènes et leurs liens, ou <span class="ia">✦</span> en proposer plusieurs d’un coup
+en: “Paths”, to build the scenes and their links, or <span class="ia">✦</span> suggest several at once
+
+fr: « <span class="ia">✦</span> Formuler » : la consigne et sa liste, d’après votre idée
+en: “<span class="ia">✦</span> Reword”: the prompt and its checklist, from your idea
+
+fr: <span class="n">8</span>Écrire une scène
+en: <span class="n">8</span>Write a scene
+
+fr: L’élève écrit au brouillon d’après sa consigne, puis se relit avec la liste de vérification de sa consigne. Vous vérifiez le contenu ; il corrige son orthographe, puis saisit son texte sur l’ordinateur et le remet.
+en: The pupil writes a draft from the prompt, then rereads it with the checklist that goes with it. You check the content; they correct the spelling, then type up the text and hand it in.
+
+fr: Les fiches de rédaction : consigne et liste, par élève ou par chapitre
+en: The writing sheets: prompt and checklist, by pupil or by chapter
+
+fr: Leçon 3 · <cite>Écrire une scène</cite>
+en: Lesson 3 · <cite>Writing a scene</cite>
+
+fr: <a href="https://iletaituneclasse.com/ressources/affiches.pdf">Quatre affiches pour la classe</a> : la scène, les chemins, les choix, écrire
+en: <a href="https://iletaituneclasse.com/ressources/affiches.pdf">Four posters for the classroom</a>: the scene, the paths, choices, writing
+
+fr: <a href="https://iletaituneclasse.com/ressources/sur-le-site.pdf">Fiche de l’élève <cite>J’écris sur le site</cite></a>, de l’entrée dans la classe au test du chapitre
+en: <a href="https://iletaituneclasse.com/ressources/sur-le-site.pdf">Pupil’s sheet <cite>I write on the site</cite></a>, from opening the class to testing the chapter
+
+fr: <span class="n">9</span>Relire et faire reprendre
+en: <span class="n">9</span>Review and ask for improvements
+
+fr: Après la remise, vous validez la scène ou demandez une reprise ciblée. L’histoire d’abord, l’orthographe ensuite. Plutôt qu’un texte plus long, demandez de développer un point précis : un lieu, un dialogue, une émotion.
+en: Once a scene is handed in, you approve it or ask for one precise improvement. The story first, the spelling afterwards. Rather than a longer text, ask the pupil to develop one point: a place, some dialogue, a feeling.
+
+fr: Le Suivi, la remarque de reprise, <span class="ia">✦</span> la correction de l’orthographe
+en: Progress, the comment asking for improvements, <span class="ia">✦</span> spelling correction
+
+fr: <span class="n">10</span>Tester les chemins
+en: <span class="n">10</span>Test the paths
+
+fr: Chaque élève joue son chapitre comme un lecteur et corrige ce qui ne raccorde pas. Vous jouez le livre entier, plusieurs fois : les liens entre chapitres, les blocages, la difficulté.
+en: Each pupil plays their chapter like a reader and corrects whatever doesn’t join up. You play the whole book, several times: the links between chapters, the dead ends, the difficulty.
+
+fr: La lecture d’essai, et « Vérifier les chemins » dans le Livre
+en: The test read, and “Check the paths” in Book
+
+fr: <span class="t">Temps 4</span>Fabriquer le livre et le faire vivre
+en: <span class="t">Stage 4</span>Make the book and bring it to its readers
+
+fr: <span class="n">11</span>Illustrer et mettre en page
+en: <span class="n">11</span>Illustrate and lay out
+
+fr: Des dessins d’élèves ou des images créées avec l’IA, dans un style commun ; une couverture soignée. Les numéros se fixent à la toute fin.
+en: Pupils’ drawings or images created with AI, in one shared style; a carefully made cover. The numbers are only settled at the very end.
+
+fr: Les images, importées ou <span class="ia">✦</span> créées, la couverture, « Mettre en page » dans le Livre
+en: The images, uploaded or <span class="ia">✦</span> created, the cover, “Lay out” in Book
+
+fr: <span class="n">12</span>Préparer la commande et la diffusion
+en: <span class="n">12</span>Prepare for ordering and sharing
+
+fr: Présentez le livre, proposez la précommande, en noir et blanc ou en couleur, l’achat restant facultatif. Vérifiez les autorisations, rendues au début du projet, avant d’imprimer ou de diffuser.
+en: Show the book and take pre-orders, in black and white or in colour, with no obligation to buy. Check the consent slips, returned at the start of the project, before you print or share.
+
+fr: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles-bon.pdf">Bon de précommande</a>, deux par feuille, quand le prix du livre est connu
+en: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles-bon.pdf">Pre-order form</a>, two per sheet, once the price of the book is known
+
+fr: <span class="n">13</span>Imprimer
+en: <span class="n">13</span>Print
+
+fr: Un exemplaire d’essai d’abord, pour vérifier et corriger. Avant les vacances d’été, prévoyez sa réception, le temps des corrections, puis la livraison de la commande finale.
+en: A test copy first, to check and correct. Before the summer holidays, allow time for it to arrive, for the corrections, then for the final order to be delivered.
+
+fr: Le PDF prêt pour l’imprimeur
+en: The PDF, ready for the printer
+
+fr: <span class="n">14</span>Faire vivre le livre
+en: <span class="n">14</span>Bring the book to its readers
+
+fr: Une lecture dans votre classe ou dans une autre, un exemplaire à la bibliothèque de l’école, le livre en ligne pour ceux qui ne l’ont pas acheté.
+en: A reading in your class or another, a copy in the school library, the book online for those who did not buy it.
+
+fr: Le partage privé, avec les comptes des élèves, ou dans la bibliothèque du site
+en: Private sharing, with pupils’ accounts, or in the site’s library
+
+fr: La méthode en détail, étape par étape : <a href="https://iletaituneclasse.com/guide">le guide</a>, <span class="adresse">iletaituneclasse.com/guide</span>
+en: The method in detail, step by step: <a href="https://iletaituneclasse.com/guide">the guide</a>, <span class="adresse">onceuponaclassroom.com</span>
+
+fr: Le déroulé du projet · page 2 sur 2 · iletaituneclasse.com
+en: Project outline · page 2 of 2 · onceuponaclassroom.com

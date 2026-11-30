@@ -27,7 +27,7 @@ const questions: PagesPubliques["aide"]["questions"] = [
   },
   {
     question: "What equipment do I need?",
-    reponse: "A web browser, on the classroom computers or tablets: several pupils write at the same time, each on their own screen, or take turns on a single one.",
+    reponse: "A web browser, on the classroom computers or tablets: several pupils write at the same time, each on their own screen, or take turns on a single one. Lessons, sheets and posters to print are on the Resources page.",
     ressources: true,
   },
   {
@@ -114,7 +114,7 @@ export const aide: PagesPubliques["aide"] = {
   ressources: "Resources",
   ressourcesPour: "Lessons, sheets and posters to print.",
   documents: "Documents for the school",
-  lettre: "Letter to families and permission slip",
+  lettre: "Letter to families and consent slip",
   lettrePour: "To be signed before you print the book or offer it to the library.",
   ecrire: "Write to the creator",
   support: "Once Upon a Classroom is made by a teacher with a class of his own: a reply may take a few days.",

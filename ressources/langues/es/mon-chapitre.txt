@@ -1,0 +1,230 @@
+fr: Mon chapitre — préparer ses obstacles et ses choix
+es: Mi capítulo — preparar sus obstáculos y sus opciones
+
+fr: Préparer l’écriture · fiche de l’élève<span class="seul-complet"> · exemple rempli</span>
+es: Preparar la escritura · ficha del alumno<span class="seul-complet"> · ejemplo completado</span>
+
+fr: Mon chapitre
+es: Mi capítulo
+
+fr: Avant d’écrire, je prépare mon chapitre : ce qui arrive au héros, les obstacles qu’il rencontre, ce qu’il peut gagner ou perdre.
+es: Antes de escribir, preparo mi capítulo: lo que le pasa al héroe, los obstáculos que encuentra, lo que puede ganar o perder.
+
+fr: Titre du chapitre
+es: Título del capítulo
+
+fr: La route du château
+es: El camino del castillo
+
+fr: Prénom(s)
+es: Nombre(s)
+
+fr: Inès et Noé
+es: Inés y Diego
+
+fr: <span class="n">1</span>Mon chapitre en bref
+es: <span class="n">1</span>Mi capítulo en pocas palabras
+
+fr: Où se passe-t-il ?
+es: ¿Dónde ocurre?
+
+fr: Entre la forêt et le château.
+es: Entre el bosque y el castillo.
+
+fr: Qui le héros rencontre-t-il ?
+es: ¿Con quién se encuentra el héroe?
+
+fr: Un pêcheur, puis le garde du château.
+es: Con un pescador y después con el guardia del castillo.
+
+fr: Que doit-il réussir dans ce chapitre ?
+es: ¿Qué tiene que lograr en este capítulo?
+
+fr: Entrer discrètement dans le château avant la nuit et rejoindre l’escalier de la grande tour.
+es: Entrar en secreto en el castillo antes de que anochezca y llegar a la escalera de la torre.
+
+fr: <span class="n">2</span>Le chemin du héros
+es: <span class="n">2</span>El camino del héroe
+
+fr: Le début et la fin sont décidés avec la classe. Entre les deux : <strong>qu’est-ce qui pourrait empêcher le héros de réussir ?</strong> J’imagine plusieurs obstacles. Ensuite, nous choisirons ceux que je garde.
+es: El principio y el final se deciden con la clase. Entre los dos: <strong>¿qué podría impedir que el héroe lo logre?</strong> Imagino varios obstáculos. Después elegiremos con cuáles me quedo.
+
+fr: Au début <span class="aide-champ">D’où arrive le héros ? Qu’a-t-il avec lui ?</span>
+es: Al principio <span class="aide-champ">¿De dónde llega el héroe? ¿Qué lleva?</span>
+
+fr: Le héros sort de la forêt avec sa carte dans son sac. Le soleil se couche bientôt.
+es: El héroe sale del bosque con su mapa en la mochila. Pronto se pondrá el sol.
+
+fr: Obstacle
+es: Obstáculo
+
+fr: La rivière à traverser : le pont est cassé.
+es: Hay que cruzar el río: el puente está roto.
+
+fr: Le garde qui surveille la porte du château.
+es: El guardia que vigila la puerta del castillo.
+
+fr: Dans la cour, un chien dort devant l’escalier.
+es: En el patio, un perro duerme ante la escalera.
+
+fr: À la fin <span class="aide-champ">Où est le héros ? Vers où repart-il ?</span>
+es: Al final <span class="aide-champ">¿Dónde está el héroe? ¿Hacia dónde va?</span>
+
+fr: Le héros est entré dans le château. Il monte vers la grande tour.
+es: El héroe ya está en el castillo. Sube hacia la torre.
+
+fr: <span class="n">3</span>Ce que le héros peut gagner ou perdre
+es: <span class="n">3</span>Lo que el héroe puede ganar o perder
+
+fr: Il peut gagner <span class="aide-champ">un objet, un ami, des points…</span>
+es: Puede ganar <span class="aide-champ">un objeto, un amigo, puntos…</span>
+
+fr: Une lanterne, l’aide du pêcheur.
+es: Un farol, la ayuda del pescador.
+
+fr: Il peut perdre <span class="aide-champ">un objet, du temps, des points…</span>
+es: Puede perder <span class="aide-champ">un objeto, tiempo, puntos…</span>
+
+fr: Son sac et sa carte, du temps.
+es: Su mochila y su mapa, tiempo.
+
+fr: Ensuite, je prépare une feuille pour chaque obstacle gardé.
+es: Después, preparo una hoja por cada obstáculo elegido.
+
+fr: Il était une classe
+es: Once Upon a Classroom
+
+fr: Mon chapitre · page 1 sur 2 · iletaituneclasse.com
+es: Mi capítulo · página 1 de 2 · onceuponaclassroom.com/es
+
+fr: Mon chapitre · une feuille par obstacle<span class="seul-complet"> · exemple rempli</span>
+es: Mi capítulo · una hoja por obstáculo<span class="seul-complet"> · ejemplo completado</span>
+
+fr: Un obstacle
+es: Un obstáculo
+
+fr: Obstacle n°
+es: Obstáculo n.º
+
+fr: Chapitre
+es: Capítulo
+
+fr: Noé
+es: Diego
+
+fr: Qu’est-ce qui empêche le héros d’avancer ? <span class="aide-champ">Où est-il ? Qui ou quoi lui barre la route ?</span>
+es: ¿Qué le impide avanzar al héroe? <span class="aide-champ">¿Dónde está? ¿Quién o qué le cierra el paso?</span>
+
+fr: À la porte du château, le garde refuse les voyageurs, mais laisse entrer les livraisons de foin.
+es: En la puerta del castillo, el guardia no deja pasar a los viajeros, pero sí las carretas de heno.
+
+fr: <strong>Trois façons de réagir.</strong> Le lecteur en choisira une.
+es: <strong>Tres maneras de reaccionar.</strong> El lector elegirá una.
+
+fr: Je les dis à voix haute : « Si le héros…, alors… ». J’utilise les règles décidées avec la classe.
+es: Las digo en voz alta: «Si el héroe…, entonces…». Uso las reglas decididas con la clase.
+
+fr: Des idées : Où aller ? · Comment agir ? · Quel indice utiliser ? · Que sacrifier ? · Comment réagir ?
+es: Ideas: ¿Adónde ir? · ¿Cómo actuar? · ¿Qué pista usar? · ¿Qué sacrificar? · ¿Cómo reaccionar?
+
+fr: Choix
+es: Opción
+
+fr: Si le héros
+es: Si el héroe
+
+fr: se cache dans le foin d’une charrette,
+es: se esconde en el heno de una carreta,
+
+fr: alors
+es: entonces
+
+fr: la charrette entre dans la cour. Il passe sans être vu.
+es: la carreta entra en el patio. Pasa sin que lo vean.
+
+fr: Ce qui change
+es: Lo que cambia
+
+fr: Rien.
+es: Nada.
+
+fr: Ce qui aide à choisir
+es: Ayuda a elegir
+
+fr: Le garde laisse entrer le foin.
+es: El guardia deja entrar el heno.
+
+fr: Ce choix est…
+es: La opción es
+
+fr: bon
+es: buena
+
+fr: mauvais
+es: mala
+
+fr: risqué
+es: arriesgada
+
+fr: coûteux
+es: costosa
+
+fr: Suite
+es: Después
+
+fr: continue au n°
+es: sigue en el n.º
+
+fr: recommence ici
+es: vuelve aquí
+
+fr: autre :
+es: otra cosa:
+
+fr: attend la relève des gardes,
+es: espera el cambio de guardia,
+
+fr: il se glisse dans la cour pendant leur discussion.
+es: se cuela en el patio mientras hablan.
+
+fr: Il perd vingt minutes.
+es: Pierde veinte minutos.
+
+fr: Le garde : « Relève dans vingt minutes ! »
+es: El guardia: «¡Cambio en veinte minutos!».
+
+fr: profite d’un moment pour courir,
+es: aprovecha un descuido para correr,
+
+fr: Dé : 4 à 6, il entre ; 1 à 3, le garde le repousse dehors.
+es: Dado: de 4 a 6, entra; de 1 a 3, el guardia lo echa fuera.
+
+fr: Repoussé, il perd vingt minutes.
+es: Si lo echan, pierde veinte minutos.
+
+fr: Le garde s’écarte, puis revient vite.
+es: El guardia se aleja y vuelve enseguida.
+
+fr: Je vérifie mes choix
+es: Reviso mis opciones
+
+fr: Le lecteur comprend ce qu’il peut tenter.
+es: El lector entiende lo que puede intentar.
+
+fr: Une information ou le bon sens l’aide à choisir.
+es: Una información o el sentido común lo ayudan a elegir.
+
+fr: Les conséquences sont variées.
+es: Las consecuencias son variadas.
+
+fr: Au moins un choix permet de franchir l’obstacle.
+es: Al menos una opción permite superar el obstáculo.
+
+fr: Les dangers importants sont annoncés avant le choix.
+es: Los peligros importantes se anuncian antes de elegir.
+
+fr: Mon chapitre · page 2 sur 2, à photocopier pour chaque obstacle · iletaituneclasse.com
+es: Mi capítulo · página 2 de 2, para fotocopiar por cada obstáculo · onceuponaclassroom.com/es
+
+fr: Mon chapitre · un obstacle · iletaituneclasse.com
+es: Mi capítulo · un obstáculo · onceuponaclassroom.com/es

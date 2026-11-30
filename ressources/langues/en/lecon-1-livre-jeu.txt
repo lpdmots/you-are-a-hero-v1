@@ -1,0 +1,332 @@
+fr: Leçon 1 — Le livre dont tu es le héros
+en: Lesson 1 — What is a gamebook?
+
+fr: Leçon 1 · comment est fait un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+en: Lesson 1 · how a gamebook is made<span class="seul-a-completer"> · fill in the gaps</span>
+
+fr: Le livre dont tu es le héros
+en: What is a gamebook?
+
+fr: <span class="n">1</span>Un livre où le lecteur choisit
+en: <span class="n">1</span>A book where the reader chooses
+
+fr: Mots à placer : <em>mélangées · le lecteur · numérotées</em>
+en: Word bank: <em>mixed up · the reader · numbered</em>
+
+fr: Dans un livre dont tu es le héros, c’est <strong><span class="rep">le lecteur</span></strong> qui décide de la suite. Souvent, le livre lui parle avec « tu » : c’est lui, le héros.
+en: In a gamebook, <strong><span class="rep">the reader</span></strong> decides what happens next. Often, the book speaks to the reader as ‘you’: the reader is the hero.
+
+fr: Le livre est généralement découpé en <strong>scènes <span class="rep">numérotées</span></strong>. Pour continuer, on se rend au numéro associé à notre choix.
+en: The book is usually divided into <strong><span class="rep">numbered</span> scenes</strong>. To carry on, you turn to the number that goes with your choice.
+
+fr: Dans le livre, les scènes sont souvent <strong><span class="rep">mélangées</span></strong> : la scène suivante n’est pas forcément la suite de l’histoire.
+en: In the book, the scenes are often <strong><span class="rep">mixed up</span></strong>: the next scene on the page isn’t always the next part of the story.
+
+fr: <span class="n">2</span>Dans une scène
+en: <span class="n">2</span>In a scene
+
+fr: Écris la bonne lettre dans chaque rond de la scène.
+en: Write the correct letter in each circle of the scene.
+
+fr: un <strong>indice</strong>, qui aide à choisir ;
+en: a <strong>clue</strong>, which helps you choose;
+
+fr: les <strong>choix</strong> ;
+en: the <strong>choices</strong>;
+
+fr: le <strong>numéro</strong> de la scène ;
+en: the <strong>number</strong> of the scene;
+
+fr: le <strong>renvoi</strong> : le numéro de la scène à lire ensuite ;
+en: the <strong>turn-to</strong>: the number of the scene to read next;
+
+fr: le <strong>récit</strong> : ce qui arrive au héros.
+en: the <strong>story</strong>: what happens to the hero.
+
+fr: Exemple de scène
+en: Example of a scene
+
+fr: <span class="r r-marge">E</span>Tu arrives au bord de la rivière. Le vieux pont de bois grince dans le vent, et <span class="r">A</span><u>deux planches sont cassées</u>. Plus loin, une barque est attachée à un arbre.
+en: <span class="r r-marge">E</span>You come to the edge of the river. The old wooden bridge creaks in the wind, and <span class="r">A</span><u>two planks are broken</u>. Further on, a boat is tied to a tree.
+
+fr: Si tu traverses le pont, va au <b>31</b>. <span class="r">D</span>
+en: If you cross the bridge, turn to <b>31</b>. <span class="r">D</span>
+
+fr: Si tu prends la barque, va au <b>8</b>.
+en: If you take the boat, turn to <b>8</b>.
+
+fr: <strong>À l’oral</strong> · Si tu prends la barque, à quel numéro dois-tu te rendre ? Ce numéro correspond-il à la page du livre ?
+en: <strong>Talk about it</strong> · If you take the boat, which number do you turn to? Is it the same as the page number in the book?
+
+fr: Il était une classe
+en: Once Upon a Classroom
+
+fr: Leçon 1 · page 1 sur 3 · iletaituneclasse.com
+en: Lesson 1 · page 1 of 3 · onceuponaclassroom.com
+
+fr: <span class="n">3</span>Les chemins
+en: <span class="n">3</span>The paths
+
+fr: Mots à placer : <em>le détour · se retrouvent · l’arbre · le carrefour · se séparent · les branches</em>
+en: Word bank: <em>the detour · meet again · the tree · the crossroads · split · the branches</em>
+
+fr: <strong>Un rond</strong> représente une scène ; <strong>une flèche</strong> indique où aller.
+en: <strong>A circle</strong> is a scene; <strong>an arrow</strong> shows where to go.
+
+fr: L’arbre
+en: The tree
+
+fr: À chaque étape, deux chemins qui ne se rejoignent jamais : trois décisions successives donnent huit fins
+en: At each step, two paths that never meet again: three decisions in a row give eight endings
+
+fr: 8 fins !
+en: <tspan style="font-size:.78em">8 endings!</tspan>
+
+fr: C’est le <strong>dessin de tous les chemins</strong> de l’histoire. Ici, chaque étape propose <strong>deux possibilités</strong> qui ne se rejoignent jamais : trois décisions successives donnent <strong>8 fins</strong>. Avec dix, il y en aurait <strong>1 024</strong> !
+en: It is the <strong>drawing of all the paths</strong> in the story. Here, each step offers <strong>two possibilities</strong> that never meet again: three decisions in a row give <strong>8 endings</strong>. Ten would give <strong>1,024</strong>!
+
+fr: Les chemins <span class="colle"><strong><span class="rep">se séparent</span></strong>,</span> puis <span class="colle"><strong><span class="rep">se retrouvent</span></strong>.</span> Trois formes à combiner :
+en: The paths <span class="colle"><strong><span class="rep">split</span></strong>,</span> then <span class="colle"><strong><span class="rep">meet again</span></strong>.</span> Three shapes to combine:
+
+fr: Les branches
+en: The branches
+
+fr: Trois chemins partent d'une scène et arrivent tous à la même scène
+en: Three paths leave one scene and all arrive at the same scene
+
+fr: la même scène
+en: the same scene
+
+fr: Les chemins se séparent, puis se rejoignent à <strong>une même scène</strong>. Le lecteur peut y arriver par des chemins différents.
+en: Several paths leave one scene and all lead to <strong>one shared scene</strong>. The reader can get there in different ways.
+
+fr: Le carrefour
+en: The crossroads
+
+fr: Le lecteur part d'une scène vers deux lieux, revient chaque fois, puis continue
+en: The reader goes from one scene to two places, comes back each time, then carries on
+
+fr: on revient ici
+en: come back here
+
+fr: Le lecteur <strong>revient au même endroit</strong> pour essayer d’autres chemins, puis continue. Cela permet d’<strong>explorer un lieu</strong>.
+en: The reader <strong>comes back to the same place</strong> to try other paths, then carries on. This is a way to <strong>explore a place</strong>.
+
+fr: Le détour
+en: The detour
+
+fr: Le chemin principal va tout droit ; une scène de plus, facultative, rejoint le même chemin
+en: The main path goes straight on; one extra scene, optional, joins the same path
+
+fr: un secret,
+en: a secret,
+
+fr: un objet
+en: an object
+
+fr: <strong>Une scène en plus</strong>, visitée au choix. On peut y découvrir un secret ou un objet, puis <strong>rejoindre le chemin principal</strong>.
+en: <strong>An extra scene</strong>, if the reader chooses it. You can discover a secret or an object there, then <strong>rejoin the main path</strong>.
+
+fr: Pour écrire notre livre
+en: When we write our book
+
+fr: Faire se rejoindre des chemins limite le nombre de scènes à écrire. La scène commune doit convenir à <strong>tous ceux qui y arrivent</strong> : après le pont ou la barque, chacun arrive sur l’autre rive.
+en: When paths meet, there are fewer scenes to write. The shared scene must work for <strong>everyone who gets there</strong>: after the bridge or the boat, everybody arrives on the other bank.
+
+fr: <span class="n">4</span>Les fins
+en: <span class="n">4</span>The endings
+
+fr: Mots à placer : <em>FIN · sauvegardes · plusieurs</em>
+en: Word bank: <em>THE END · save points · several</em>
+
+fr: Un livre-jeu peut avoir <strong><span class="rep">plusieurs</span></strong> fins : bonnes, mauvaises, ou entre les deux. Le mot <span class="colle">« <span class="rep">FIN</span> »</span> indique que l’aventure est terminée. On peut alors recommencer.
+en: A gamebook can have <strong><span class="rep">several</span></strong> endings: good, bad or in between. The words <span class="colle">‘<span class="rep">THE END</span>’</span> show that the adventure is over. You can then start again.
+
+fr: Certains livres proposent des <strong><span class="rep">sauvegardes</span></strong>.
+en: Some books have <strong><span class="rep">save points</span></strong>.
+
+fr: Le lecteur note le numéro d’une scène, ses objets et ses points à ce moment-là. S’il perd, il reprend à cette scène avec <strong>ce qu’il avait noté</strong>.
+en: The reader writes down the number of a scene, and their objects and points at that moment. If they lose, they start again from that scene with <strong>what they wrote down</strong>.
+
+fr: Le lecteur note la scène 47 ; après une mauvaise fin, il reprend au 47
+en: The reader writes down scene 47; after a bad ending, they start again at 47
+
+fr: sauvegarde
+en: save point
+
+fr: bonne fin
+en: good ending
+
+fr: mauvaise fin
+en: bad ending
+
+fr: on reprend au 47
+en: start again at 47
+
+fr: Leçon 1 · page 2 sur 3 · iletaituneclasse.com
+en: Lesson 1 · page 2 of 3 · onceuponaclassroom.com
+
+fr: <span class="n">5</span>Les règles du jeu
+en: <span class="n">5</span>The rules of the game
+
+fr: Mots à placer : <em>zéro · le héros · plus tard · des points · compétences · un dé · la même · des objets</em>
+en: Word bank: <em>zero · the hero · later · points · skills · the dice · the same · objects</em>
+
+fr: Certains livres ajoutent des règles de jeu. Le lecteur les suit sur sa <strong>feuille d’aventure</strong>.
+en: Some books add game rules. The reader keeps a record on an <strong>adventure sheet</strong>.
+
+fr: Des objets
+en: Objects
+
+fr: On les ramasse en chemin et on les garde : une clé, une lanterne… Ils peuvent ouvrir un choix.
+en: You pick them up along the way: a key, a lantern… They can unlock a choice.
+
+fr: Si tu as la clé, va au 31.
+en: If you have the key, turn to 31.
+
+fr: On les note pour s’en servir <span class="colle"><strong><span class="rep">plus tard</span></strong>.</span>
+en: You write them down to use <span class="colle"><strong><span class="rep">later</span></strong>.</span>
+
+fr: Des points
+en: Points
+
+fr: Volonté, temps, huile de la lanterne… On en gagne, on en perd.
+en: Willpower, time, lantern oil… You gain some and you lose some.
+
+fr: Enlève 1 à ta volonté.
+en: Take 1 off your willpower.
+
+fr: On dit ce qui se passe à <span class="colle"><strong><span class="rep">zéro</span></strong>.</span>
+en: Rules say what happens at <span class="colle"><strong><span class="rep">zero</span></strong>.</span>
+
+fr: Un dé
+en: The dice
+
+fr: On le lance : le hasard décide si l’on réussit.
+en: You roll it: chance decides if you succeed.
+
+fr: De 4 à 6, tu réussis : va au 20. Sinon, va au 9.
+en: From 4 to 6, you succeed: turn to 20. If not, turn to 9.
+
+fr: Sa règle reste toujours <span class="colle"><strong><span class="rep">la même</span></strong>.</span>
+en: The rule always stays <span class="colle"><strong><span class="rep">the same</span></strong>.</span>
+
+fr: Le héros
+en: The hero
+
+fr: C’est le personnage que joue le lecteur. Le livre peut en proposer plusieurs au choix.
+en: This is the character the reader plays. The book can offer several to choose from.
+
+fr: Il a ses <span class="colle"><strong><span class="rep">compétences</span></strong> :</span> fort, malin…
+en: The hero has <span class="colle"><strong><span class="rep">skills</span></strong>:</span> strong, clever…
+
+fr: Si ton personnage est fort, va au 18.
+en: If your character is strong, turn to 18.
+
+fr: Exemple : trois personnages au choix
+en: Example: three characters to choose from
+
+fr: Éclair : rapidité
+en: Lightning bolt: speed
+
+fr: Lina
+en: Lily
+
+fr: rapide · discrète
+en: quick · quiet
+
+fr: Haltère : force
+en: Dumbbell: strength
+
+fr: Tom
+en: Tom
+
+fr: fort · courageux
+en: strong · brave
+
+fr: Loupe : curiosité
+en: Magnifying glass: curiosity
+
+fr: Zoé
+en: Zoe
+
+fr: maline · curieuse
+en: clever · curious
+
+fr: Exemple de feuille d'aventure remplie : Lina, rapide ; volonté passée de 5 à 3 ; une lanterne et une clé dans le sac ; sauvegarde à la scène 47 avec 4 points de volonté et une lanterne
+en: Example of an adventure sheet filled in: Lily, quick; willpower down from 5 to 3; a lantern and a key in the bag; save point at scene 47 with 4 willpower points and a lantern
+
+fr: Feuille d’aventure
+en: Adventure sheet
+
+fr: Nom
+en: Name
+
+fr: Lina, rapide
+en: Lily, quick
+
+fr: Volonté
+en: <span style="font-size:.86em">Willpower</span>
+
+fr: Sac
+en: Bag
+
+fr: lanterne, clé
+en: lantern, key
+
+fr: Au 47
+en: At 47
+
+fr: 4 points, lanterne
+en: 4 points, lantern
+
+fr: Pour commencer, <strong>une seule règle de jeu suffit</strong>.
+en: To begin with, <strong>one game rule is enough</strong>.
+
+fr: Expliquons-la simplement <strong>au début du livre</strong>.
+en: We explain it simply <strong>at the start of the book</strong>.
+
+fr: Chaque objet et chaque capacité prévus doivent être utiles dans l’histoire.
+en: Every object and every skill we plan must be useful in the story.
+
+fr: Rien ne doit punir le lecteur sans qu’il ait pu l’éviter. S’il choisit à droite ou à gauche <strong>sans aucun indice</strong>, et qu’à gauche un monstre le dévore, <strong>c’est injuste</strong> !
+en: Don’t punish readers for something they couldn’t avoid. If they must choose left or right <strong>with no clue at all</strong>, and a monster on the left eats them, <strong>it’s not fair</strong>!
+
+fr: <span class="n">6</span>Qui raconte ? À quel temps ?
+en: <span class="n">6</span>Who tells the story? In which tense?
+
+fr: Mots à placer : <em>au passé · le lecteur · au présent · un personnage</em>
+en: Word bank: <em>the past tense · the reader · the present tense · a character</em>
+
+fr: Qui est le héros ?
+en: Who is the hero?
+
+fr: À quel temps ?
+en: In which tense?
+
+fr: Tu ouvres la porte.
+en: You open the door.
+
+fr: le lecteur
+en: the reader
+
+fr: Lina ouvre la porte.
+en: Lily opens the door.
+
+fr: au présent
+en: the present tense
+
+fr: un personnage
+en: a character
+
+fr: Lina ouvrit la porte.
+en: Lily opened the door.
+
+fr: au passé
+en: the past tense
+
+fr: Dans tout le livre, on garde <strong>la même façon de raconter</strong> et <strong>le même temps</strong>.
+en: All through the book, we keep <strong>the same way of telling the story</strong> and <strong>the same tense</strong>.
+
+fr: Leçon 1 · page 3 sur 3 · iletaituneclasse.com
+en: Lesson 1 · page 3 of 3 · onceuponaclassroom.com

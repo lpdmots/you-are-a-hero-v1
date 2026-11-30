@@ -49,11 +49,10 @@ export const PAGES_PUBLIQUES: readonly string[] = [
 export const contactPublic = (langue: Langue): string => (langue === "fr" ? EDITEUR.contact : "contact@onceuponaclassroom.com");
 
 /**
- * Les langues dont une page se montre aux moteurs (F16, lot 8) : toutes, sauf les « Ressources », qui n'ont encore leurs
- * documents qu'en français (une langue s'y ajoute avec ses documents, au lot 9). Ailleurs, la page dit où les trouver,
- * hors du plan du site et des sœurs.
+ * Les langues dont une page se montre aux moteurs (F16, lot 8) : toutes. Les « Ressources » n'avaient leurs documents
+ * qu'en français jusqu'au lot 9 ; cette liste a fait reparaître la page, ses liens, ses menus et sa ligne du plan.
  */
-export const LANGUES_DES_RESSOURCES: readonly Langue[] = ["fr"];
+export const LANGUES_DES_RESSOURCES: readonly Langue[] = LANGUES;
 export const languesDeLaPage = (page: string): readonly Langue[] => (page === ADRESSE_DES_RESSOURCES ? LANGUES_DES_RESSOURCES : LANGUES);
 export const pagesPubliquesEn = (langue: Langue): readonly string[] => PAGES_PUBLIQUES.filter((p) => languesDeLaPage(p).includes(langue));
 

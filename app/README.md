@@ -426,7 +426,7 @@ déclare :
 
 - une vidéo de l'« Aide » : sa clé dans `CLES_POSEES` (`src/domaine/tutos.ts`), ses fichiers
   dans `public/tutos/<langue>/` ; la visite : `VISITES` (`Accueil.tsx`) ;
-- les documents : la langue dans `LANGUES_DES_RESSOURCES` (`src/domaine/pages-publiques.ts`) ;
+- les documents : parus dans les quatre langues au lot 9 (plus bas) ;
 - une capture : posée avec ses dimensions dans `src/langues/pages/captures.json` par
 
 ```bash
@@ -458,6 +458,44 @@ points 2 à 4 après le déploiement d'ouverture (lot 12).**
    donne la page allemande comme adresse canonique ; « Demander une indexation » pour les quatre
    accueils et les quatre guides.
 4. **Bing Webmaster Tools** (facultatif) : importer la propriété depuis Search Console.
+
+## Langues, lot 9 : les documents à imprimer
+
+Une seule source par document, la page française de `ressources/<nom>/` (à la racine du dépôt) ; ses textes dans une
+autre langue sont dans `ressources/langues/<langue>/<nom>.txt` : sous chaque ligne `fr:`, la rédaction. `∅` retire l'élément
+dans cette langue ; une ligne `de-livres:` prend la place de `de:` une fois les livres d'exemple traduits (lot 11). Un
+texte français changé demande sa rédaction dans les quatre langues : le compositeur refuse un texte manquant.
+Les programmes ont une source par pays (`ressources/programmes-allemagne/`…), leurs citations dans `citations.json`.
+
+Depuis la racine du dépôt (`V1/`) :
+
+```bash
+node ressources/composer.mjs lecon-1-livre-jeu --langue de
+```
+
+écrit les PDF et la vignette dans `app/public/ressources/de/`, sous les noms de `src/domaine/ressources-noms.json` (A4, et
+Letter en anglais et en espagnol). Pour relire sans rien écrire dans `public`, en images couleur et gris :
+
+```bash
+node ressources/composer.mjs lecon-1-livre-jeu --langue de --controle-seul /tmp/relire
+```
+
+Après une retouche de la source française, le catalogue à compléter :
+
+```bash
+node ressources/extraire.mjs lecon-1-livre-jeu de
+```
+
+Les captures de « J'écris sur le site », contre le serveur local (`LANGUE=de` pour une seule langue) :
+
+```bash
+npx playwright test --config playwright.local.config.ts langues-fiche-eleve
+```
+
+Retouches de mise en page propres à une langue : `ressources/commun/langues-<langue>.css` ; communes : `langues.css`. Les
+pages rendues se relisent par `npx playwright test --config playwright.local.config.ts captures/ressources`. Au lot 11 :
+`src/domaine/livres-traduits.json`, puis recomposer `deroule-du-projet`, `recherche-livre-jeu`, `recherche-bouquin` et
+`recherche-passeurs` (voir le plan, lot 9). Rien à régler chez un fournisseur.
 
 ## Étape 9, lot 3 : les étoiles
 

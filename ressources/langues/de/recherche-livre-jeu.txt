@@ -1,0 +1,324 @@
+fr: J’enquête sur un livre-jeu — recherche générale
+de: Ich untersuche ein Spielbuch — Erkundung für jedes Buch
+
+fr: Mon livre-jeu · Recherche<span class="seul-complet"> · Repères pour l’enseignant</span>
+de: Mein Spielbuch · Erkundung<span class="seul-complet"> · Beispiele für die Lehrkraft</span>
+
+fr: Explorer les chemins
+de: Die Wege erkunden
+
+fr: Lis et joue, puis explore d’autres chemins. Garde le livre ouvert pour chercher comment il est construit.
+de: Lies und spiel, dann erkunde andere Wege. Lass das Buch offen und finde heraus, wie es gebaut ist.
+
+fr: <span class="n">1</span>Mon livre
+de: <span class="n">1</span>Mein Buch
+
+fr: Titre : <span class="rep large">Titre du livre choisi</span>
+de: Titel: <span class="rep large">Titel des gewählten Buches</span>
+
+fr: Je l’ai lu : <span class="cases"><span class="cocher">seul</span><span class="cocher">en classe</span><span class="cocher">sur papier</span><span class="cocher">en ligne</span></span>
+de: Ich habe es gelesen: <span class="cases"><span class="cocher">allein</span><span class="cocher">in der Klasse</span><span class="cocher">auf Papier</span><span class="cocher">online</span></span>
+
+fr: Ton livre a <span class="num"> </span> pages et <span class="num"> </span> scènes numérotées.
+de: Dein Buch hat <span class="num"> </span> Seiten und <span class="num"> </span> nummerierte Szenen.
+
+fr: Les numéros des scènes ne suivent pas ceux des pages : un livre de 100 pages peut compter 300 scènes. Le dernier numéro donne le nombre de scènes. En ligne, il n’y a pas de pages : la case reste vide.
+de: Die Nummern der Szenen folgen nicht den Seitenzahlen: Ein Buch mit 100 Seiten kann 300 Szenen haben. Die letzte Nummer zeigt, wie viele Szenen es sind. Online gibt es keine Seiten: Das Feld bleibt leer.
+
+fr: Les réponses écrites à la main sont des exemples, tirés de « Bouquin mène l’enquête » et des « Passeurs de brume » : celles de l’élève dépendent du livre lu.
+de: Die handschriftlichen Antworten sind Beispiele: Was die Kinder antworten, hängt von ihrem Buch ab.
+
+fr: <span class="n">2</span>Je représente les chemins
+de: <span class="n">2</span>Ich zeichne die Wege
+
+fr: Pars du début de l’histoire. Dessine les scènes et leurs choix, jusqu’à 6 à 8 scènes.
+de: Beginne am Anfang der Geschichte. Zeichne 6 bis 8 Szenen mit ihren Entscheidungen.
+
+fr: Exemple inventé
+de: Erfundenes Beispiel
+
+fr: {1}une scène et son numéro
+de: {1}eine Szene und ihre Nummer
+
+fr: {1}un choix
+de: {1}eine Entscheidung
+
+fr: La scène 1 mène au 15 ou au 8. Ces deux scènes mènent au 23.
+de: Szene 1 führt zu 15 oder zu 8. Diese beiden Szenen führen zu 23.
+
+fr: Le dessin dépend du livre. On regarde : le départ au début de l’histoire, les numéros, le sens des flèches, chaque scène dessinée une seule fois (l’exemple montre deux flèches qui arrivent au même rond). Ne pas exiger de chemins qui se rejoignent si le début n’en contient pas.
+de: Die Zeichnung hängt vom Buch ab. Wichtig sind: der Start am Anfang der Geschichte, die Nummern, die Richtung der Pfeile, jede Szene nur einmal gezeichnet (im Beispiel kommen zwei Pfeile beim selben Kreis an). Verlangen Sie keine Wege, die sich treffen, wenn der Anfang keine enthält.
+
+fr: Colorie les scènes où plusieurs chemins se rejoignent, s’il y en a.
+de: Male die Szenen an, in denen sich mehrere Wege treffen, wenn es welche gibt.
+
+fr: Dans l’exemple : le 23, où arrivent deux flèches.
+de: Im Beispiel: die 23, wo zwei Pfeile ankommen.
+
+fr: Dans ton livre, les chemins se rejoignent : <span class="cases"><span class="cocher">souvent</span><span class="cocher">parfois</span><span class="cocher">jamais</span></span>
+de: In deinem Buch treffen sich die Wege: <span class="cases"><span class="cocher">oft</span><span class="cocher">manchmal</span><span class="cocher">nie</span></span>
+
+fr: À ton avis, pourquoi l’auteur a-t-il fait ainsi ?
+de: Was meinst du: Warum ist das Buch so geschrieben?
+
+fr: Pour ne pas écrire trop de scènes : sans cela, chaque branche continuerait de son côté. En se rejoignant, les chemins partagent la même suite.
+de: Damit es nicht zu viele Szenen werden: Sonst ginge jeder Zweig für sich weiter. Treffen sich die Wege, geht es gemeinsam weiter.
+
+fr: Il était une classe
+de: Once Upon a Classroom
+
+fr: Recherche · page 1 sur 4 · iletaituneclasse.com/bibliotheque
+de: Erkundung · Seite 1 von 4 · onceuponaclassroom.com/de
+de-livres: Erkundung · Seite 1 von 4 · onceuponaclassroom.com/de/bibliothek
+
+fr: Examiner les choix
+de: Die Entscheidungen untersuchen
+
+fr: Garde le livre ouvert : retourne dans les scènes pour observer leurs choix.
+de: Lass das Buch offen: Schau in den Szenen nach, welche Entscheidungen es gibt.
+
+fr: <span class="n">3</span>Je repère comment continuer
+de: <span class="n">3</span>Ich finde heraus, wie es weitergeht
+
+fr: Choisis une scène qui propose au moins deux choix.
+de: Wähle eine Szene mit mindestens zwei Entscheidungen.
+
+fr: Scène étudiée (numéro ou titre) : <span class="rep large">Les deux passages</span>
+de: Untersuchte Szene (Nummer oder Titel): <span class="rep large">Die zwei Durchfahrten</span>
+
+fr: Combien de choix propose-t-elle ? <span class="num"> </span>
+de: Wie viele Entscheidungen hat sie? <span class="num"> </span>
+
+fr: Où sont-ils placés ? <span class="cases"><span class="cocher">au début</span><span class="cocher">au milieu</span><span class="cocher">à la fin</span><span class="cocher">ailleurs</span></span>
+de: Wo stehen sie? <span class="cases"><span class="cocher">am Anfang</span><span class="cocher">in der Mitte</span><span class="cocher">am Ende</span><span class="cocher">woanders</span></span>
+
+fr: Comment sais-tu où lire la suite ?
+de: Woher weißt du, wo du weiterliest?
+
+fr: Chaque choix donne un numéro : je vais à la scène qui le porte.
+de: Zu jeder Entscheidung gehört eine Nummer: Ich gehe zu der Szene mit dieser Nummer.
+
+fr: Selon le livre : renvoi à un numéro ou à une page, lien à cliquer, consigne. Aucune case n’est cochée d’avance.
+de: Je nach Buch: Verweis auf eine Nummer oder eine Seite, Link zum Anklicken, Anweisung. Kein Kästchen ist vorab angekreuzt.
+
+fr: <span class="n">4</span>Je cherche des choix différents
+de: <span class="n">4</span>Ich suche verschiedene Entscheidungen
+
+fr: Dans ton livre, cherche un choix qui fait décider le héros : où aller, comment agir, comment réagir. Recopie-le ou résume-le. Lis sa suite, puis coche (plusieurs cases possibles). Si tu n’en trouves pas, laisse le cadre vide.
+de: Suche in deinem Buch zu jeder Frage eine Entscheidung des Helden. Schreib sie ab oder fasse sie zusammen. Lies, wie es weitergeht, und kreuze an (auch mehrere Kästchen). Findest du keine, lass das Feld leer.
+
+fr: Où aller ?
+de: Wohin gehen?
+
+fr: un lieu ou un chemin à choisir
+de: einen Ort oder einen Weg wählen
+
+fr: Scène : <span class="rep scene">n° 4</span>
+de: Szene: <span class="rep scene">Nr. 4</span>
+
+fr: Le choix :
+de: Die Entscheidung:
+
+fr: Suivre le bras entouré de roseaux.
+de: Dem Arm mit dem Schilf folgen.
+
+fr: Ce qui aide à choisir : <span class="cocher">un indice</span><span class="cocher">le bon sens</span><span class="cocher">un objet</span><span class="cocher">rien</span><span class="autre"><span class="cocher">autre :</span><span class="blanc"></span></span>
+de: Was hilft: <span class="cocher">ein Hinweis</span><span class="cocher">Nachdenken</span><span class="cocher">ein Gegenstand</span><span class="cocher">nichts</span><span class="autre"><span class="cocher">anderes:</span><span class="blanc"></span></span>
+
+fr: Ce choix : <span class="cocher">fait avancer</span><span class="cocher">coûte quelque chose</span><span class="cocher">dépend du hasard</span>
+de: Diese Entscheidung: <span class="cocher">bringt voran</span><span class="cocher">kostet etwas</span><span class="cocher">hängt vom Zufall ab</span>
+
+fr: Comment agir ?
+de: Wie handeln?
+
+fr: plusieurs façons de passer un obstacle
+de: mehrere Arten, ein Hindernis zu überwinden
+
+fr: Scène : <span class="rep scene">La porte fermée</span>
+de: Szene: <span class="rep scene">Die geschlossene Tür</span>
+
+fr: Voler jusqu’à la poignée.
+de: Zur Klinke fliegen.
+
+fr: Comment réagir ?
+de: Wie reagieren?
+
+fr: face à un personnage ou à un danger
+de: auf eine Figur oder eine Gefahr
+
+fr: Scène : <span class="rep scene">Dans la clairière</span>
+de: Szene: <span class="rep scene">Auf der Lichtung</span>
+
+fr: Prendre le temps d’observer la lumière.
+de: Sich Zeit nehmen und das Licht beobachten.
+
+fr: Souvent, un indice aide à choisir : une phrase lue dans la scène ou plus tôt, un détail d’une image. Donne un exemple de ton livre : recopie l’indice et explique comment il aide. S’il n’y en a pas, écris-le.
+de: Oft hilft ein Hinweis: ein Satz in der Szene oder davor, eine Einzelheit im Bild. Gib ein Beispiel aus deinem Buch: Schreib den Hinweis ab und erkläre, wie er hilft. Gibt es keinen, schreib das auf.
+
+fr: Sur le lac, le père de Lou a dit plus tôt : « L’eau qui frissonne cache des dents. » Cela avertit Lou des rochers et l’aide à choisir l’eau sombre.
+de: Vorher hat Lous Vater gesagt: „Wasser, das zittert, hat Zähne.“ Das warnt Lou auf dem See vor den Felsen. Er wählt das dunkle Wasser.
+
+fr: Exemples tirés des « Passeurs de brume » et de « Bouquin mène l’enquête ». Les trois questions reprennent trois des pistes de la leçon 2 (explorer, changer de méthode, adopter une attitude). « Fait avancer » et « coûte quelque chose » peuvent être cochées ensemble. « Rien » : un choix au hasard, sans rien pour décider, que la leçon 1 juge injuste s’il mène à une mauvaise fin.
+de: Die Antworten sind Beispiele. Die drei Fragen greifen drei der fünf Ideen aus Merkblatt 2 auf (erkunden, anders vorgehen, eine Haltung wählen). „Bringt voran“ und „kostet etwas“ können zusammen angekreuzt werden. „Nichts“: eine Entscheidung auf gut Glück, die Merkblatt 1 unfair nennt, wenn sie zu einem schlechten Ende führt.
+
+fr: Recherche · page 2 sur 4 · iletaituneclasse.com/bibliotheque
+de: Erkundung · Seite 2 von 4 · onceuponaclassroom.com/de
+de-livres: Erkundung · Seite 2 von 4 · onceuponaclassroom.com/de/bibliothek
+
+fr: Les règles et le héros
+de: Die Regeln und der Held
+
+fr: Cherche ce qui décide de la suite, puis observe le héros. Retourne dans le livre pour répondre.
+de: Finde heraus, was bestimmt, wie es weitergeht, und lerne den Helden kennen. Die Antworten stehen im Buch.
+
+fr: <span class="n">5</span>Je découvre les règles du jeu
+de: <span class="n">5</span>Ich entdecke die Spielregeln
+
+fr: Que faut-il faire dans ce livre ? Coche tout ce qui convient.
+de: Was muss man in diesem Buch tun? Kreuze alles an, was stimmt.
+
+fr: compter des points ou une réserve
+de: Punkte oder einen Vorrat zählen
+
+fr: noter des objets ou des informations
+de: Gegenstände oder Informationen notieren
+
+fr: lancer un dé
+de: würfeln
+
+fr: choisir son héros et ses compétences
+de: einen Helden und seine Fähigkeiten wählen
+
+fr: rien de tout cela
+de: nichts davon
+
+fr: autre :
+de: anderes:
+
+fr: consulter une table, tirer une carte…
+de: in einer Tabelle nachsehen, eine Karte ziehen …
+
+fr: Trouve un passage où la suite dépend d’un objet, d’un dé, d’un nombre de points ou d’une compétence. De quoi dépend-elle ? Que se passe-t-il dans chaque cas ? S’il n’y en a pas, écris-le.
+de: Finde eine Stelle, an der es von einem Gegenstand, vom Würfel, von Punkten oder von einer Fähigkeit abhängt, wie es weitergeht. Wovon genau? Was passiert jeweils? Gibt es keine, schreib das auf.
+
+fr: « Si ton temps est à 3, va au 20. Sinon, va au 2. » La suite dépend du temps perdu : à 3, Bouquin arrive trop tard ; sinon, l’enquête continue.
+de: „Wenn deine Zeit bei 3 ist, lies weiter bei 20. Sonst lies weiter bei 2.“ Es hängt von der verlorenen Zeit ab: Bei 3 kommt Bouquin zu spät, sonst geht die Suche weiter.
+
+fr: Trouve un choix qui tourne mal pour le héros. Que lui arrive-t-il ?
+de: Finde eine Entscheidung, die für den Helden schlecht ausgeht. Was passiert ihm?
+
+fr: Voler vers la poignée : si le dé donne 1 ou 2, Bouquin retombe et perd du temps.
+de: Zur Klinke fliegen: Bei 1 oder 2 fällt Bouquin herunter und verliert Zeit.
+
+fr: <strong>À l’oral.</strong> Un choix qui tourne mal fait-il toujours finir l’aventure ? Donne un exemple de ton livre.
+de: <strong>Mündlich.</strong> Ist das Abenteuer nach einer schlechten Entscheidung immer zu Ende? Gib ein Beispiel aus deinem Buch.
+
+fr: Exemples tirés de « Bouquin mène l’enquête ». Souvent, un choix qui tourne mal coûte un détour, du temps ou des points, puis l’aventure continue. Si le livre a un compteur, faire dire ce qui arrive quand il est au bout (zéro, maximum) : ce n’est pas toujours un échec immédiat.
+de: Die Antworten sind Beispiele. Oft kostet eine schlechte Entscheidung einen Umweg, Zeit oder Punkte, dann geht das Abenteuer weiter. Gibt es einen Zähler, fragen Sie, was an seinem Ende (null, Höchstwert) geschieht: Nicht immer ist gleich alles verloren.
+
+fr: <span class="n">6</span>Je découvre le héros
+de: <span class="n">6</span>Ich lerne den Helden kennen
+
+fr: Dans cette histoire, qui est le héros ? <span class="rep large">Bouquin, un petit dragon</span>
+de: Wer ist in dieser Geschichte der Held? <span class="rep large">Bouquin, ein kleiner Drache</span>
+
+fr: Que doit-il réussir ?
+de: Was muss er schaffen?
+
+fr: Retrouver le livre de la maîtresse avant qu’il ne soit trop tard.
+de: Das Buch der Lehrerin finden, bevor es zu spät ist.
+
+fr: Pour parler de lui, le récit dit : <span class="cases"><span class="cocher">je</span><span class="cocher">tu</span><span class="cocher">il / elle</span><span class="cocher">autre</span></span>
+de: Im Text steht für ihn: <span class="cases"><span class="cocher">ich</span><span class="cocher">du</span><span class="cocher">er / sie</span><span class="cocher">anders</span></span>
+
+fr: Le récit est surtout au : <span class="cases"><span class="cocher">présent</span><span class="cocher">passé</span></span>
+de: Die Zeitform ist meist: <span class="cases"><span class="cocher">Gegenwart</span><span class="cocher">Vergangenheit</span></span>
+
+fr: Le héros a-t-il une force ou une faiblesse qui compte dans un choix ? <span class="cases"><span class="cocher">oui</span><span class="cocher">non</span></span><br>Si oui, donne un exemple.
+de: Hat der Held eine Stärke oder Schwäche, die bei einer Entscheidung wichtig ist? <span class="cases"><span class="cocher">ja</span><span class="cocher">nein</span></span><br>Wenn ja, gib ein Beispiel.
+
+fr: Bouquin vole mal : voler vers la poignée est risqué, c’est le dé qui décide.
+de: Bouquin fliegt schlecht: Zur Klinke zu fliegen ist riskant, der Würfel entscheidet.
+
+fr: Le héros est le personnage dont le lecteur décide les actions. Avec « tu », le récit s’adresse au lecteur dans le rôle du héros.
+de: Der Held ist die Figur, deren Handlungen der Leser bestimmt. Mit „du“ wird der Leser in der Rolle des Helden angesprochen.
+
+fr: Recherche · page 3 sur 4 · iletaituneclasse.com/bibliotheque
+de: Erkundung · Seite 3 von 4 · onceuponaclassroom.com/de
+de-livres: Erkundung · Seite 3 von 4 · onceuponaclassroom.com/de/bibliothek
+
+fr: Les fins et mon avis
+de: Die Enden und meine Meinung
+
+fr: Compare les fins que tu as trouvées, puis donne ton avis de joueur.
+de: Vergleiche die Enden, die du gefunden hast, und sag deine Meinung zum Spiel.
+
+fr: <span class="n">7</span>Je compare les fins
+de: <span class="n">7</span>Ich vergleiche die Enden
+
+fr: Combien de fins as-tu découvertes ? <span class="num"> </span>
+de: Wie viele Enden hast du entdeckt? <span class="num"> </span>
+
+fr: Présente jusqu’à trois fins. Indique leur numéro ou leur titre, coche si le héros a réussi sa mission, puis écris ce qui lui arrive.
+de: Stelle bis zu drei Enden vor. Schreib ihre Nummer oder ihren Titel auf, kreuze an, ob der Held seinen Auftrag geschafft hat, und schreib, was ihm passiert.
+
+fr: La fin (numéro ou titre)
+de: Das Ende (Nummer oder Titel)
+
+fr: A-t-il réussi ?
+de: Geschafft?
+
+fr: Ce qui arrive au héros
+de: Was dem Helden passiert
+
+fr: Bouquin arrive à temps
+de: Bouquin kommt rechtzeitig
+
+fr: oui
+de: ja
+
+fr: en partie
+de: zum Teil
+
+fr: non
+de: nein
+
+fr: Le livre revient sur le bureau, avec un coin grignoté.
+de: Das Buch liegt wieder auf dem Tisch, mit einer angeknabberten Ecke.
+
+fr: Bouquin arrive trop tard
+de: Bouquin kommt zu spät
+
+fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
+de: Miette hat die letzten Seiten gefressen. Bouquin schreibt ein neues Ende.
+
+fr: Après une fin, que peux-tu faire pour essayer un autre chemin ?
+de: Was kannst du nach einem Ende tun, um einen anderen Weg auszuprobieren?
+
+fr: Recommencer au début et faire d’autres choix.
+de: Von vorn anfangen und andere Entscheidungen treffen.
+
+fr: Selon le livre : recommencer, reprendre à une sauvegarde ou à une étape indiquée. Compter les fins découvertes, sans exiger de tout explorer : une seule suffit. « En partie » : le héros réussit une chose et en manque une autre.
+de: Je nach Buch: neu beginnen, an einem Speicherpunkt oder einer angegebenen Stelle weitermachen. Zählen Sie die entdeckten Enden, ohne zu verlangen, dass alles erkundet wird: Eins genügt. „Zum Teil“: Der Held schafft das eine und das andere nicht.
+
+fr: <span class="n">8</span>Je donne mon avis de joueur
+de: <span class="n">8</span>Ich sage meine Meinung zum Spiel
+
+fr: Qu’est-ce qui t’a plu dans la façon de jouer ? Donne un exemple du livre.
+de: Was hat dir am Spielen gefallen? Gib ein Beispiel aus dem Buch.
+
+fr: J’ai aimé lancer le dé pour voler : on ne sait pas si Bouquin va réussir.
+de: Mir hat gefallen, dass man zum Fliegen würfelt: Man weiß nicht, ob Bouquin es schafft.
+
+fr: Qu’est-ce qui t’a déplu, ou que changerais-tu ?
+de: Was hat dir nicht gefallen, oder was würdest du ändern?
+
+fr: J’aurais voulu une troisième fin.
+de: Ich hätte gern ein drittes Ende gehabt.
+
+fr: Tout avis appuyé sur un exemple du livre est recevable, positif ou négatif.
+de: Jede Meinung zählt, positiv oder negativ, wenn sie sich auf ein Beispiel aus dem Buch stützt.
+
+fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
+de: Erkundung · Seite 4 von 4 · onceuponaclassroom.com/de
+de-livres: Erkundung · Seite 4 von 4 · onceuponaclassroom.com/de/bibliothek

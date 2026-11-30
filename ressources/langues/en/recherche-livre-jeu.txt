@@ -1,0 +1,324 @@
+fr: J’enquête sur un livre-jeu — recherche générale
+en: Investigating a gamebook — research on any gamebook
+
+fr: Mon livre-jeu · Recherche<span class="seul-complet"> · Repères pour l’enseignant</span>
+en: My gamebook · Research<span class="seul-complet"> · Notes for the teacher</span>
+
+fr: Explorer les chemins
+en: Exploring the paths
+
+fr: Lis et joue, puis explore d’autres chemins. Garde le livre ouvert pour chercher comment il est construit.
+en: Read and play, then explore other paths. Keep the book open to find out how it is made.
+
+fr: <span class="n">1</span>Mon livre
+en: <span class="n">1</span>My book
+
+fr: Titre : <span class="rep large">Titre du livre choisi</span>
+en: Title: <span class="rep large">Title of the chosen book</span>
+
+fr: Je l’ai lu : <span class="cases"><span class="cocher">seul</span><span class="cocher">en classe</span><span class="cocher">sur papier</span><span class="cocher">en ligne</span></span>
+en: I read it: <span class="cases"><span class="cocher">on my own</span><span class="cocher">in class</span><span class="cocher">on paper</span><span class="cocher">online</span></span>
+
+fr: Ton livre a <span class="num"> </span> pages et <span class="num"> </span> scènes numérotées.
+en: Your book has <span class="num"> </span> pages and <span class="num"> </span> numbered scenes.
+
+fr: Les numéros des scènes ne suivent pas ceux des pages : un livre de 100 pages peut compter 300 scènes. Le dernier numéro donne le nombre de scènes. En ligne, il n’y a pas de pages : la case reste vide.
+en: The scene numbers don’t follow the page numbers: a 100-page book can have 300 scenes. The last number gives the number of scenes. Online, there are no pages: the box stays empty.
+
+fr: Les réponses écrites à la main sont des exemples, tirés de « Bouquin mène l’enquête » et des « Passeurs de brume » : celles de l’élève dépendent du livre lu.
+en: The handwritten answers are examples: the pupil’s own depend on the book they read.
+
+fr: <span class="n">2</span>Je représente les chemins
+en: <span class="n">2</span>I draw the paths
+
+fr: Pars du début de l’histoire. Dessine les scènes et leurs choix, jusqu’à 6 à 8 scènes.
+en: Start from the beginning of the story. Draw 6 to 8 scenes, with their choices.
+
+fr: Exemple inventé
+en: Made-up example
+
+fr: {1}une scène et son numéro
+en: {1}a scene and its number
+
+fr: {1}un choix
+en: {1}a choice
+
+fr: La scène 1 mène au 15 ou au 8. Ces deux scènes mènent au 23.
+en: Scene 1 leads to 15 or to 8. Both of these scenes lead to 23.
+
+fr: Le dessin dépend du livre. On regarde : le départ au début de l’histoire, les numéros, le sens des flèches, chaque scène dessinée une seule fois (l’exemple montre deux flèches qui arrivent au même rond). Ne pas exiger de chemins qui se rejoignent si le début n’en contient pas.
+en: The drawing depends on the book. Check that it starts at the beginning of the story, that the numbers and the arrows are right, and that each scene is drawn only once (the example shows two arrows reaching the same circle). Don’t insist on paths that meet if the beginning has none.
+
+fr: Colorie les scènes où plusieurs chemins se rejoignent, s’il y en a.
+en: Colour in the scenes where several paths meet, if there are any.
+
+fr: Dans l’exemple : le 23, où arrivent deux flèches.
+en: In the example: 23, where two arrows arrive.
+
+fr: Dans ton livre, les chemins se rejoignent : <span class="cases"><span class="cocher">souvent</span><span class="cocher">parfois</span><span class="cocher">jamais</span></span>
+en: In your book, the paths meet: <span class="cases"><span class="cocher">often</span><span class="cocher">sometimes</span><span class="cocher">never</span></span>
+
+fr: À ton avis, pourquoi l’auteur a-t-il fait ainsi ?
+en: Why do you think the author did this?
+
+fr: Pour ne pas écrire trop de scènes : sans cela, chaque branche continuerait de son côté. En se rejoignant, les chemins partagent la même suite.
+en: To avoid writing too many scenes: otherwise, each branch would go on separately. When they meet, the paths share what happens next.
+
+fr: Il était une classe
+en: Once Upon a Classroom
+
+fr: Recherche · page 1 sur 4 · iletaituneclasse.com/bibliotheque
+en: Research · page 1 of 4 · onceuponaclassroom.com
+en-livres: Research · page 1 of 4 · onceuponaclassroom.com/library
+
+fr: Examiner les choix
+en: Looking at the choices
+
+fr: Garde le livre ouvert : retourne dans les scènes pour observer leurs choix.
+en: Keep the book open: go back to the scenes to look at their choices.
+
+fr: <span class="n">3</span>Je repère comment continuer
+en: <span class="n">3</span>I find out how to carry on
+
+fr: Choisis une scène qui propose au moins deux choix.
+en: Pick a scene with at least two choices.
+
+fr: Scène étudiée (numéro ou titre) : <span class="rep large">Les deux passages</span>
+en: Scene studied (number or title): <span class="rep large">The two channels</span>
+
+fr: Combien de choix propose-t-elle ? <span class="num"> </span>
+en: How many choices does it have? <span class="num"> </span>
+
+fr: Où sont-ils placés ? <span class="cases"><span class="cocher">au début</span><span class="cocher">au milieu</span><span class="cocher">à la fin</span><span class="cocher">ailleurs</span></span>
+en: Where are they? <span class="cases"><span class="cocher">at the start</span><span class="cocher">in the middle</span><span class="cocher">at the end</span><span class="cocher">elsewhere</span></span>
+
+fr: Comment sais-tu où lire la suite ?
+en: How do you know where to read next?
+
+fr: Chaque choix donne un numéro : je vais à la scène qui le porte.
+en: Each choice gives a number: I go to the scene with that number.
+
+fr: Selon le livre : renvoi à un numéro ou à une page, lien à cliquer, consigne. Aucune case n’est cochée d’avance.
+en: Depending on the book: a number or page to turn to, a link to click, an instruction. No box is ticked in advance.
+
+fr: <span class="n">4</span>Je cherche des choix différents
+en: <span class="n">4</span>I look for different choices
+
+fr: Dans ton livre, cherche un choix qui fait décider le héros : où aller, comment agir, comment réagir. Recopie-le ou résume-le. Lis sa suite, puis coche (plusieurs cases possibles). Si tu n’en trouves pas, laisse le cadre vide.
+en: In your book, find one choice of each kind: where to go, how to do it, how to react. Copy it or sum it up. Read what happens next, then tick (you can tick more than one box). If you can’t find one, leave it blank.
+
+fr: Où aller ?
+en: Where should I go?
+
+fr: un lieu ou un chemin à choisir
+en: a place or a path to choose
+
+fr: Scène : <span class="rep scene">n° 4</span>
+en: Scene: <span class="rep scene">no. 4</span>
+
+fr: Le choix :
+en: The choice:
+
+fr: Suivre le bras entouré de roseaux.
+en: Follow the channel with the reeds.
+
+fr: Ce qui aide à choisir : <span class="cocher">un indice</span><span class="cocher">le bon sens</span><span class="cocher">un objet</span><span class="cocher">rien</span><span class="autre"><span class="cocher">autre :</span><span class="blanc"></span></span>
+en: What helps: <span class="cocher">a clue</span><span class="cocher">common sense</span><span class="cocher">an object</span><span class="cocher">nothing</span><span class="autre"><span class="cocher">other:</span><span class="blanc"></span></span>
+
+fr: Ce choix : <span class="cocher">fait avancer</span><span class="cocher">coûte quelque chose</span><span class="cocher">dépend du hasard</span>
+en: This choice: <span class="cocher">moves the hero forward</span><span class="cocher">costs something</span><span class="cocher">depends on chance</span>
+
+fr: Comment agir ?
+en: How could I do it?
+
+fr: plusieurs façons de passer un obstacle
+en: several ways to get past an obstacle
+
+fr: Scène : <span class="rep scene">La porte fermée</span>
+en: Scene: <span class="rep scene">The closed door</span>
+
+fr: Voler jusqu’à la poignée.
+en: Fly up to the handle.
+
+fr: Comment réagir ?
+en: How should I react?
+
+fr: face à un personnage ou à un danger
+en: faced with a character or a danger
+
+fr: Scène : <span class="rep scene">Dans la clairière</span>
+en: Scene: <span class="rep scene">In the clearing</span>
+
+fr: Prendre le temps d’observer la lumière.
+en: Take time to look at the light.
+
+fr: Souvent, un indice aide à choisir : une phrase lue dans la scène ou plus tôt, un détail d’une image. Donne un exemple de ton livre : recopie l’indice et explique comment il aide. S’il n’y en a pas, écris-le.
+en: Often, a clue helps you choose: a sentence in this scene or an earlier one, a detail in a picture. Give an example from your book: copy the clue and explain how it helps. If there isn’t one, say so.
+
+fr: Sur le lac, le père de Lou a dit plus tôt : « L’eau qui frissonne cache des dents. » Cela avertit Lou des rochers et l’aide à choisir l’eau sombre.
+en: On the lake, Lou’s father said earlier: ‘Water that shivers is hiding its teeth.’ It warns Lou about the rocks and helps him choose the dark water.
+
+fr: Exemples tirés des « Passeurs de brume » et de « Bouquin mène l’enquête ». Les trois questions reprennent trois des pistes de la leçon 2 (explorer, changer de méthode, adopter une attitude). « Fait avancer » et « coûte quelque chose » peuvent être cochées ensemble. « Rien » : un choix au hasard, sans rien pour décider, que la leçon 1 juge injuste s’il mène à une mauvaise fin.
+en: The three questions come from three of the five ways in lesson 2 (explore, try another way, choose an attitude). ‘Moves the hero forward’ and ‘costs something’ can both be ticked. ‘Nothing’: a random choice, with nothing to go on, which lesson 1 calls unfair if it leads to a bad ending.
+
+fr: Recherche · page 2 sur 4 · iletaituneclasse.com/bibliotheque
+en: Research · page 2 of 4 · onceuponaclassroom.com
+en-livres: Research · page 2 of 4 · onceuponaclassroom.com/library
+
+fr: Les règles et le héros
+en: The rules and the hero
+
+fr: Cherche ce qui décide de la suite, puis observe le héros. Retourne dans le livre pour répondre.
+en: Find out what decides what happens next, then look at the hero. Go back to the book to answer.
+
+fr: <span class="n">5</span>Je découvre les règles du jeu
+en: <span class="n">5</span>I discover the rules of the game
+
+fr: Que faut-il faire dans ce livre ? Coche tout ce qui convient.
+en: What do you have to do in this book? Tick everything that applies.
+
+fr: compter des points ou une réserve
+en: count points or supplies
+
+fr: noter des objets ou des informations
+en: write down objects or information
+
+fr: lancer un dé
+en: roll the dice
+
+fr: choisir son héros et ses compétences
+en: choose your hero and their skills
+
+fr: rien de tout cela
+en: none of these
+
+fr: autre :
+en: other:
+
+fr: consulter une table, tirer une carte…
+en: look at a table, draw a card…
+
+fr: Trouve un passage où la suite dépend d’un objet, d’un dé, d’un nombre de points ou d’une compétence. De quoi dépend-elle ? Que se passe-t-il dans chaque cas ? S’il n’y en a pas, écris-le.
+en: Find a scene where what happens next depends on an object, the dice, a number of points or a skill. What does it depend on? What happens in each case? If there isn’t one, say so.
+
+fr: « Si ton temps est à 3, va au 20. Sinon, va au 2. » La suite dépend du temps perdu : à 3, Bouquin arrive trop tard ; sinon, l’enquête continue.
+en: ‘If your time is at 3, turn to 20. If not, turn to 2.’ It depends on the time lost: at 3, Bouquin arrives too late; if not, the investigation goes on.
+
+fr: Trouve un choix qui tourne mal pour le héros. Que lui arrive-t-il ?
+en: Find a choice that goes wrong for the hero. What happens?
+
+fr: Voler vers la poignée : si le dé donne 1 ou 2, Bouquin retombe et perd du temps.
+en: Flying up to the handle: if the dice shows 1 or 2, Bouquin falls back down and loses time.
+
+fr: <strong>À l’oral.</strong> Un choix qui tourne mal fait-il toujours finir l’aventure ? Donne un exemple de ton livre.
+en: <strong>Talk about it.</strong> Does a choice that goes wrong always end the adventure? Give an example from your book.
+
+fr: Exemples tirés de « Bouquin mène l’enquête ». Souvent, un choix qui tourne mal coûte un détour, du temps ou des points, puis l’aventure continue. Si le livre a un compteur, faire dire ce qui arrive quand il est au bout (zéro, maximum) : ce n’est pas toujours un échec immédiat.
+en: Often, a choice that goes wrong costs a detour, some time or points, then the adventure goes on. If the book has a counter, ask what happens when it reaches its limit (zero, maximum): it isn’t always an immediate failure.
+
+fr: <span class="n">6</span>Je découvre le héros
+en: <span class="n">6</span>I discover the hero
+
+fr: Dans cette histoire, qui est le héros ? <span class="rep large">Bouquin, un petit dragon</span>
+en: In this story, who is the hero? <span class="rep large">Bouquin, a little dragon</span>
+
+fr: Que doit-il réussir ?
+en: What must the hero do?
+
+fr: Retrouver le livre de la maîtresse avant qu’il ne soit trop tard.
+en: Find the teacher’s book before it is too late.
+
+fr: Pour parler de lui, le récit dit : <span class="cases"><span class="cocher">je</span><span class="cocher">tu</span><span class="cocher">il / elle</span><span class="cocher">autre</span></span>
+en: To talk about the hero, the story says: <span class="cases"><span class="cocher">I</span><span class="cocher">you</span><span class="cocher">he / she</span><span class="cocher">other</span></span>
+
+fr: Le récit est surtout au : <span class="cases"><span class="cocher">présent</span><span class="cocher">passé</span></span>
+en: The story is mostly in the: <span class="cases"><span class="cocher">present</span><span class="cocher">past</span></span>
+
+fr: Le héros a-t-il une force ou une faiblesse qui compte dans un choix ? <span class="cases"><span class="cocher">oui</span><span class="cocher">non</span></span><br>Si oui, donne un exemple.
+en: Does the hero have a strength or a weakness that matters in a choice? <span class="cases"><span class="cocher">yes</span><span class="cocher">no</span></span><br>If so, give an example.
+
+fr: Bouquin vole mal : voler vers la poignée est risqué, c’est le dé qui décide.
+en: Bouquin is bad at flying: flying up to the handle is risky, and the dice decides.
+
+fr: Le héros est le personnage dont le lecteur décide les actions. Avec « tu », le récit s’adresse au lecteur dans le rôle du héros.
+en: The hero is the character whose actions the reader decides. With ‘you’, the story speaks to the reader as if they were the hero.
+
+fr: Recherche · page 3 sur 4 · iletaituneclasse.com/bibliotheque
+en: Research · page 3 of 4 · onceuponaclassroom.com
+en-livres: Research · page 3 of 4 · onceuponaclassroom.com/library
+
+fr: Les fins et mon avis
+en: The endings and my opinion
+
+fr: Compare les fins que tu as trouvées, puis donne ton avis de joueur.
+en: Compare the endings you found, then give your opinion as a player.
+
+fr: <span class="n">7</span>Je compare les fins
+en: <span class="n">7</span>I compare the endings
+
+fr: Combien de fins as-tu découvertes ? <span class="num"> </span>
+en: How many endings have you discovered? <span class="num"> </span>
+
+fr: Présente jusqu’à trois fins. Indique leur numéro ou leur titre, coche si le héros a réussi sa mission, puis écris ce qui lui arrive.
+en: Choose up to three endings. Give their number or title, tick whether the hero’s mission succeeded, then write what happens to the hero.
+
+fr: La fin (numéro ou titre)
+en: The ending (number or title)
+
+fr: A-t-il réussi ?
+en: Did the hero succeed?
+
+fr: Ce qui arrive au héros
+en: What happens to the hero
+
+fr: Bouquin arrive à temps
+en: Bouquin arrives in time
+
+fr: oui
+en: yes
+
+fr: en partie
+en: partly
+
+fr: non
+en: no
+
+fr: Le livre revient sur le bureau, avec un coin grignoté.
+en: The book is back on the desk, with one corner nibbled.
+
+fr: Bouquin arrive trop tard
+en: Bouquin arrives too late
+
+fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
+en: Miette has eaten the last pages. Bouquin writes a new ending.
+
+fr: Après une fin, que peux-tu faire pour essayer un autre chemin ?
+en: After an ending, what can you do to try another path?
+
+fr: Recommencer au début et faire d’autres choix.
+en: Start again from the beginning and make other choices.
+
+fr: Selon le livre : recommencer, reprendre à une sauvegarde ou à une étape indiquée. Compter les fins découvertes, sans exiger de tout explorer : une seule suffit. « En partie » : le héros réussit une chose et en manque une autre.
+en: Depending on the book: start again, or go back to a save point or a given step. Count the endings discovered, without insisting on exploring everything: one is enough. ‘Partly’: the hero succeeds at one thing and misses another.
+
+fr: <span class="n">8</span>Je donne mon avis de joueur
+en: <span class="n">8</span>I give my opinion as a player
+
+fr: Qu’est-ce qui t’a plu dans la façon de jouer ? Donne un exemple du livre.
+en: What did you like about playing this book? Give an example from the book.
+
+fr: J’ai aimé lancer le dé pour voler : on ne sait pas si Bouquin va réussir.
+en: I liked rolling the dice to fly: you don’t know if Bouquin will make it.
+
+fr: Qu’est-ce qui t’a déplu, ou que changerais-tu ?
+en: What didn’t you like, or what would you change?
+
+fr: J’aurais voulu une troisième fin.
+en: I would have liked a third ending.
+
+fr: Tout avis appuyé sur un exemple du livre est recevable, positif ou négatif.
+en: Any opinion backed up with an example from the book is valid, whether positive or negative.
+
+fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
+en: Research · page 4 of 4 · onceuponaclassroom.com
+en-livres: Research · page 4 of 4 · onceuponaclassroom.com/library

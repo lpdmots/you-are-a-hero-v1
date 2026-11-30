@@ -1,0 +1,131 @@
+fr: Lettre aux familles
+de: Elternbrief
+
+fr: École <span class="blanc l60"></span>
+de: Schule <span class="blanc l60"></span>
+
+fr: Classe <span class="blanc l30"></span>
+de: Klasse <span class="blanc l30"></span>
+
+fr: Le <span class="blanc l35"></span>
+de: Datum <span class="blanc l35"></span>
+
+fr: Notre classe écrit un livre
+de: Unsere Klasse schreibt ein Buch
+
+fr: Madame, Monsieur,
+de: Liebe Eltern und Sorgeberechtigte,
+
+fr: Cette année, notre classe va écrire un <strong>livre dont vous êtes le héros</strong> : à la fin de chaque passage, le lecteur choisit ce que fait le héros et se rend au numéro de son choix.
+de: in diesem Schuljahr schreibt unsere Klasse ein <strong>Spielbuch</strong>: Am Ende jedes Abschnitts entscheidet der Leser, was der Held tut, und liest bei der Nummer seiner Entscheidung weiter.
+
+fr: Ce que vont faire les élèves
+de: Was die Kinder tun
+
+fr: Découvrir des livres-jeux, en les lisant et en y jouant ensemble.
+de: Sie lernen Spielbücher kennen, lesen und spielen sie gemeinsam.
+
+fr: Inventer ensemble l’univers, le héros et son aventure.
+de: Sie erfinden zusammen die Welt, den Helden und sein Abenteuer.
+
+fr: Écrire chacun plusieurs scènes sur une feuille, puis les recopier sur Il était une classe, un site qui rassemble les scènes de toute la classe.
+de: Jedes Kind schreibt mehrere Szenen auf Papier und tippt sie dann auf Once Upon a Classroom ab, einer Website, die die Szenen der ganzen Klasse sammelt.
+
+fr: Se relire, améliorer leurs textes, puis tester les chemins du livre.
+de: Sie prüfen und verbessern ihre Texte und testen die Wege des Buches.
+
+fr: Pourquoi ce projet
+de: Warum dieses Projekt
+
+fr: Écrire pour de vrais lecteurs donne envie d’écrire, même à ceux pour qui c’est difficile. Les élèves apprennent à écrire long, à se relire et à améliorer leurs textes, ensemble.
+de: Für echte Leser zu schreiben macht Lust aufs Schreiben, auch Kindern, denen es schwerfällt. Sie lernen, längere Texte zu schreiben, zu prüfen und zu verbessern, und das gemeinsam.
+
+fr: Le livre
+de: Das Buch
+
+fr: À la fin du projet, le livre sera imprimé comme un vrai livre. Je vous proposerai de le commander ; l’achat sera facultatif. Il pourra aussi se lire en ligne, et un exemplaire restera dans la classe.
+de: Am Ende wird es als richtiges Buch gedruckt. Sie können es dann bestellen, der Kauf ist freiwillig. Man kann es auch online lesen, und ein Exemplar bleibt in der Klasse.
+
+fr: Merci de me rendre l’autorisation ci-dessous avant le <span class="blanc l30"></span>. Je reste à votre disposition pour toute question.
+de: Bitte geben Sie die Einwilligung unten bis zum <span class="blanc l30"></span> ab. Fragen beantworte ich gern.
+
+fr: Enseignant(e) de la classe
+de: Klassenlehrerin / Klassenlehrer
+
+fr: Autorisation · élève : <span class="blanc l70"></span>
+de: Einwilligung · Schüler/in: <span class="blanc l70"></span>
+
+fr: Le livre de la classe est fait pour être lu par les familles, les proches et peut-être d’autres écoles, en livre imprimé et en ligne :
+de: Das Buch der Klasse ist für die Familien, Verwandte, Freunde und vielleicht andere Schulen gedacht, gedruckt und online:
+
+fr: avec un lien réservé aux familles ;
+de: über einen Link nur für die Familien;
+
+fr: dans la bibliothèque publique du site Il était une classe.
+de: in der öffentlichen Bibliothek der Website Once Upon a Classroom.
+
+fr: Aucune donnée personnelle n’y figure, en dehors du prénom de votre enfant.
+de: Außer dem Vornamen Ihres Kindes enthält es keine personenbezogenen Daten.
+
+fr: <span class="case"></span><strong>J’accepte</strong> <span class="case"></span><strong>Je refuse</strong> que les textes et les éventuels dessins de mon enfant paraissent dans ce livre.
+de: <span class="case"></span><strong>Ja</strong> <span class="case"></span><strong>Nein</strong> &nbsp; Die Texte und eventuelle Zeichnungen meines Kindes dürfen in diesem Buch erscheinen.
+
+fr: En cas de refus, votre enfant participera au projet, mais ses textes et ses éventuels dessins ne seront pas publiés.
+de: Bei „Nein“ macht Ihr Kind beim Projekt mit, aber seine Texte und Zeichnungen werden nicht veröffentlicht.
+
+fr: Nom du représentant légal : <span class="blanc l60"></span> Date : <span class="blanc l30"></span> Signature :
+de: Erziehungsberechtigte/r: <span class="blanc l50"></span> Datum: <span class="blanc l22"></span> Unterschrift:
+
+fr: Il était une classe
+de: Once Upon a Classroom
+
+fr: Modèle · avant de photocopier, rayez la façon de lire en ligne qui ne sert pas · iletaituneclasse.com
+de: Vorlage · Streichen Sie vor dem Kopieren den Online-Weg, den Sie nicht nutzen · onceuponaclassroom.com/de
+
+fr: École <span class="blanc l35"></span>
+de: Schule <span class="blanc l35"></span>
+
+fr: Classe <span class="blanc l18"></span>
+de: Klasse <span class="blanc l18"></span>
+
+fr: Le <span class="blanc l22"></span>
+de: Datum <span class="blanc l22"></span>
+
+fr: Le livre de la classe est prêt !
+de: Unser Buch ist fertig!
+
+fr: Le livre écrit par la classe, « <span class="blanc l60"></span> », est terminé. Vous pouvez le commander pour votre enfant.
+de: das Buch unserer Klasse, „<span class="blanc l60"></span>“, ist fertig. Sie können es für Ihr Kind bestellen.
+
+fr: Noir et blanc
+de: Schwarz-weiß
+
+fr: <span class="blanc l14"></span> € l’exemplaire
+de: <span class="blanc l14"></span> € pro Buch
+
+fr: Couleur
+de: Farbig
+
+fr: <strong>L’achat est facultatif.</strong> Chaque élève pourra lire le livre en ligne, et un exemplaire restera dans la classe.
+de: <strong>Der Kauf ist freiwillig.</strong> Alle Kinder können das Buch online lesen, und ein Exemplar bleibt in der Klasse.
+
+fr: Merci de me rendre le bon ci-dessous avant le <span class="blanc l22"></span>, avec un chèque à l’ordre de <span class="blanc l50"></span>. Les livres devraient arriver vers le <span class="blanc l22"></span>.
+de: Bitte geben Sie den Bestellschein bis zum <span class="blanc l22"></span> ab und bezahlen Sie so: <span class="blanc l50"></span>. Die Bücher kommen etwa am <span class="blanc l22"></span>.
+
+fr: Bon de précommande · élève : <span class="blanc l60"></span>
+de: Bestellschein · Schüler/in: <span class="blanc l60"></span>
+
+fr: <span class="blanc l10"></span> ex.
+de: <span class="blanc l10"></span> Ex.
+
+fr: Total
+de: Summe
+
+fr: Chèque à l’ordre de <span class="blanc l60"></span>
+de: Zahlung: <span class="blanc l60"></span>
+
+fr: Signature d’un représentant légal :
+de: Unterschrift (Erziehungsberechtigte/r):
+
+fr: iletaituneclasse.com
+de: onceuponaclassroom.com/de

@@ -1,0 +1,284 @@
+fr: Leçon 2 — Les choix
+it: Lezione 2 — Le scelte
+
+fr: Leçon 2 · écrire un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+it: Lezione 2 · scrivere un librogame<span class="seul-a-completer"> · da completare</span>
+
+fr: Les choix
+it: Le scelte
+
+fr: Les choix sont le cœur du livre-jeu : c’est là que le lecteur joue. Des choix intéressants donnent envie de réfléchir avant de décider.
+it: Le scelte sono il cuore del librogame: è lì che il lettore gioca. Se sono interessanti, fanno venire voglia di riflettere prima di decidere.
+
+fr: <span class="n">1</span>Écrire des choix intéressants
+it: <span class="n">1</span>Scrivere scelte interessanti
+
+fr: Mots à placer : <em>risque · le conseil · courtes · un indice · la suite · un objet</em>
+it: Parole da inserire: <em>rischio · il consiglio · brevi · un indizio · il seguito · un oggetto</em>
+
+fr: Le lecteur a <strong>une raison</strong> de choisir : <strong><span class="rep">un indice</span></strong> dans le texte, <strong><span class="rep">un objet</span></strong> trouvé plus tôt, <strong><span class="rep">le conseil</span></strong> d’un personnage.
+it: Il lettore ha <strong>un motivo</strong> per scegliere: <strong><span class="rep">un indizio</span></strong> nel testo, <strong><span class="rep">un oggetto</span></strong> trovato prima, <strong><span class="rep">il consiglio</span></strong> di un personaggio.
+
+fr: La phrase dit <strong>ce que fait</strong> le héros, sans raconter toute <span class="colle"><strong><span class="rep">la suite</span></strong>.</span> <span class="exemple oui">Si tu traverses le vieux pont, va au 31.</span> <span class="exemple non">Si tu tombes du pont, va au 31.</span>
+it: La frase dice <strong>che cosa fa</strong> l’eroe, senza raccontare tutto <span class="colle"><strong><span class="rep">il seguito</span></strong>.</span> <span class="exemple oui">Se attraversi il vecchio ponte, vai al 31.</span> <span class="exemple non">Se cadi dal ponte, vai al 31.</span>
+
+fr: Les phrases sont <strong><span class="rep">courtes</span></strong>. Pour commencer, on peut écrire : « Si tu…, va au… ».
+it: Le frasi sono <strong><span class="rep">brevi</span></strong>. Per cominciare si può scrivere: «Se…, vai al…».
+
+fr: Deux ou trois choix suffisent souvent. Sans choix, on lit et on continue.
+it: Spesso bastano due o tre scelte. Se non ci sono scelte, si legge e si va avanti.
+
+fr: Avant un danger, un indice aide le lecteur à comprendre le <strong><span class="rep">risque</span></strong>.
+it: Prima di un pericolo, un indizio aiuta il lettore a capire il <strong><span class="rep">rischio</span></strong>.
+
+fr: <span class="n">2</span>Cinq pistes pour trouver des choix
+it: <span class="n">2</span>Cinque spunti per trovare delle scelte
+
+fr: Mots à placer : <em>faire un compromis · explorer · adopter une attitude · observer et réfléchir · changer de méthode</em>
+it: Parole da inserire: <em>trovare un compromesso · esplorare · scegliere un atteggiamento · osservare e riflettere · cambiare metodo</em>
+
+fr: Ces questions donnent des idées. On peut mêler les pistes.
+it: Queste domande danno delle idee. Gli spunti si possono mescolare.
+
+fr: Explorer
+it: Esplorare
+
+fr: Où aller ?
+it: Dove andare?
+
+fr: Visiter la grotte mystérieuse, ou poursuivre ton chemin.
+it: Visitare la grotta misteriosa, o proseguire per la tua strada.
+
+fr: Changer de méthode
+it: Cambiare metodo
+
+fr: Comment agir ?
+it: Come agire?
+
+fr: Escalader le mur, ou convaincre le garde de te laisser passer.
+it: Scalare il muro, o convincere la guardia a farti passare.
+
+fr: Observer et réfléchir
+it: Osservare e riflettere
+
+fr: Quel indice utiliser ?
+it: Quale indizio usare?
+
+fr: Un indice vu plus tôt
+it: Un indizio visto prima
+
+fr: « Méfie-toi du rouge », t’a dit le sorcier. Coffre rouge ou coffre bleu ?
+it: «Non fidarti del rosso», ti ha detto lo stregone. Baule rosso o baule blu?
+
+fr: Une énigme à résoudre
+it: Un enigma da risolvere
+
+fr: La réponse donne le numéro.
+it: La risposta dà il numero.
+
+fr: Trois araignées : combien de pattes ? Va à ce numéro.
+it: Tre ragni: quante zampe? Vai a quel numero.
+
+fr: Un ciel de nuit avec une lune et douze étoiles à compter
+it: Un cielo notturno con una luna e dodici stelle da contare
+
+fr: Compte les étoiles, puis va à ce numéro.
+it: Conta le stelle, poi vai a quel numero.
+
+fr: Faire un compromis
+it: Trovare un compromesso
+
+fr: Que sacrifier pour obtenir autre chose ?
+it: Che cosa sacrificare per ottenere altro?
+
+fr: Prendre la clé et perdre une heure, ou gagner du temps en renonçant à la clé.
+it: Prendere la chiave e perdere un’ora, o guadagnare tempo rinunciando alla chiave.
+
+fr: Adopter une attitude
+it: Scegliere un atteggiamento
+
+fr: Comment réagir ?
+it: Come reagire?
+
+fr: Aider l’inconnu blessé, ou poursuivre ta mission.
+it: Aiutare lo sconosciuto ferito, o continuare la tua missione.
+
+fr: Il était une classe
+it: Once Upon a Classroom
+
+fr: Leçon 2 · page 1 sur 3 · iletaituneclasse.com
+it: Lezione 2 · pagina 1 di 3 · onceuponaclassroom.com/it
+
+fr: Leçon 2 · les choix<span class="seul-a-completer"> · à compléter</span>
+it: Lezione 2 · le scelte<span class="seul-a-completer"> · da completare</span>
+
+fr: <span class="n">3</span>Des conséquences variées
+it: <span class="n">3</span>Conseguenze diverse
+
+fr: Chaque choix a une <span class="colle"><strong>conséquence</strong>.</span> Voici quatre suites possibles.
+it: Ogni scelta ha una <span class="colle"><strong>conseguenza</strong>.</span> Ecco quattro seguiti possibili.
+
+fr: Plus tôt, dans une scène précédente
+it: Prima, in una scena precedente
+
+fr: Un pêcheur t’a confié : « Ma vieille barque est encore solide. Tu peux l’utiliser pour traverser. »
+it: Un pescatore ti ha confidato: «La mia vecchia barca è ancora solida. Puoi usarla per attraversare».
+
+fr: Une scène et ses quatre choix
+it: Una scena e le sue quattro scelte
+
+fr: Tu arrives au bord de la rivière. Il faut la traverser avant la nuit ! Le vieux pont de bois grince, et <u>deux planches sont cassées</u>. <u>L’eau est glacée, le courant puissant</u>. Le gué est <u>à une heure de marche</u>. Sous le saule, tu vois <u>une vieille barque</u>.
+it: Arrivi in riva al fiume. Devi attraversarlo prima di notte! Il vecchio ponte di legno scricchiola, e <u>due assi sono rotte</u>. <u>L’acqua è gelida, la corrente forte</u>. Il guado è <u>a un’ora di cammino</u>. Sotto il salice vedi <u>una vecchia barca</u>.
+
+fr: Si tu traverses le pont, va au <b>31</b>.
+it: Se attraversi il ponte, vai al <b>31</b>.
+
+fr: Si tu nages, va au <b>44</b>.
+it: Se vai a nuoto, vai al <b>44</b>.
+
+fr: Si tu marches jusqu’au gué, va au <b>20</b>.
+it: Se cammini fino al guado, vai al <b>20</b>.
+
+fr: Si tu prends la barque, va au <b>8</b>.
+it: Se prendi la barca, vai all’<b>8</b>.
+
+fr: Retrouve le <strong>numéro</strong> de chaque scène dans les choix du 12, puis l’<strong>indice</strong> qui permettait de la deviner.
+it: Trova il <strong>numero</strong> di ogni scena nelle scelte del 12, poi l’<strong>indizio</strong> che permetteva di indovinarla.
+
+fr: Tu traverses en barque et trouves une lanterne à bord !
+it: Attraversi in barca e a bordo trovi una lanterna!
+
+fr: {1}Le bon choix
+it: {1}La scelta giusta
+
+fr: Le héros <strong>avance</strong> ou gagne quelque chose : un objet, un ami…
+it: L’eroe <strong>va avanti</strong> o guadagna qualcosa: un oggetto, un amico…
+
+fr: L’indice :
+it: L’indizio:
+
+fr: le conseil du pêcheur rencontré plus tôt.
+it: il consiglio del pescatore incontrato prima.
+
+fr: Le courant te ramène sur la rive. Ta carte est trempée : raye-la de ton inventaire. Retourne au 12.
+it: La corrente ti riporta a riva. La tua mappa è fradicia: cancellala dall’inventario. Torna al 12.
+
+fr: {1}Le mauvais choix
+it: {1}La scelta sbagliata
+
+fr: Le héros <strong>perd</strong> quelque chose et n’avance pas… ou c’est une mauvaise fin.
+it: L’eroe <strong>perde</strong> qualcosa e non va avanti… oppure è un brutto finale.
+
+fr: l’eau glacée, le courant.
+it: l’acqua gelida, la corrente.
+
+fr: Lance le dé. De 4 à 6, tu traverses. Sinon, perds 2 points de volonté et retourne au 12.
+it: Lancia il dado. Da 4 a 6, attraversi. Altrimenti, perdi 2 punti di volontà e torna al 12.
+
+fr: {1}Le choix risqué
+it: {1}La scelta rischiosa
+
+fr: Le héros tente sa chance : souvent, le <strong>dé</strong> décide.
+it: L’eroe tenta la fortuna: spesso decide il <strong>dado</strong>.
+
+fr: les planches cassées.
+it: le assi rotte.
+
+fr: Le trajet te prend une heure. Tu traverses sans danger, mais la nuit tombe.
+it: Il cammino dura un’ora. Attraversi senza pericolo, ma scende la notte.
+
+fr: {1}Le choix coûteux
+it: {1}La scelta costosa
+
+fr: Le héros réussit, mais il <span class="colle"><strong>paie</strong> :</span> du temps, un objet…
+it: L’eroe ce la fa, ma <span class="colle"><strong>paga</strong>:</span> tempo, un oggetto…
+
+fr: une heure de marche.
+it: un’ora di cammino.
+
+fr: Leçon 2 · page 2 sur 3 · iletaituneclasse.com
+it: Lezione 2 · pagina 2 di 3 · onceuponaclassroom.com/it
+
+fr: <span class="n">4</span>Pour inventer mes choix
+it: <span class="n">4</span>Per inventare le mie scelte
+
+fr: Mots à placer : <em>varie · obstacle · alors · indice · deux ou trois</em>
+it: Parole da inserire: <em>diverse · ostacolo · allora · indizio · due o tre</em>
+
+fr: Je pars d’un <strong><span class="rep">obstacle</span></strong>.
+it: Parto da un <strong><span class="rep">ostacolo</span></strong>.
+
+fr: Qu’est-ce qui empêche le héros d’avancer ?
+it: Che cosa impedisce all’eroe di andare avanti?
+
+fr: La rivière à traverser avant la nuit.
+it: Il fiume da attraversare prima di notte.
+
+fr: Je retiens <strong><span class="rep">deux ou trois</span></strong> façons de réagir.
+it: Tengo <strong><span class="rep">due o tre</span></strong> modi di reagire.
+
+fr: J’en imagine d’abord plusieurs avec les cinq pistes.
+it: Prima ne immagino tanti con i cinque spunti.
+
+fr: Je garde le pont, le gué et la barque.
+it: Tengo il ponte, il guado e la barca.
+
+fr: Je dis : « Si le héros fait ceci, <strong><span class="rep">alors</span></strong>… »
+it: Dico: «Se l’eroe fa questo, <strong><span class="rep">allora</span></strong>…»
+
+fr: Je le dis à voix haute avant de l’écrire.
+it: Lo dico ad alta voce prima di scriverlo.
+
+fr: S’il prend le gué, il traverse après une heure de marche.
+it: Se va al guado, attraversa dopo un’ora di cammino.
+
+fr: Je <strong><span class="rep">varie</span></strong> les conséquences.
+it: Invento conseguenze <strong><span class="rep">diverse</span></strong>.
+
+fr: Je ne suis pas obligé d’utiliser toutes les sortes de choix.
+it: Non devo per forza usare tutti i tipi di scelta.
+
+fr: Le pont est risqué. Le gué est plus long, mais sûr.
+it: Il ponte è rischioso. Il guado è più lungo, ma sicuro.
+
+fr: Je donne un <strong><span class="rep">indice</span></strong> pour aider à décider.
+it: Do un <strong><span class="rep">indizio</span></strong> per aiutare a decidere.
+
+fr: Il aide à comprendre une possibilité ou un danger.
+it: Aiuta a capire una possibilità o un pericolo.
+
+fr: « Deux planches sont cassées. »
+it: «Due assi sono rotte.»
+
+fr: J’écris mes phrases de choix.
+it: Scrivo le mie frasi di scelta.
+
+fr: Courtes, claires, sans raconter toute la suite.
+it: Brevi, chiare, senza raccontare tutto il seguito.
+
+fr: Si tu traverses le pont, va au 31.
+it: Se attraversi il ponte, vai al 31.
+
+fr: Une rencontre, un secret, une scène drôle… <strong>Une difficulté ne termine pas forcément l’aventure.</strong>
+it: Un incontro, un segreto, una scena buffa… <strong>Una difficoltà non fa per forza finire l’avventura.</strong>
+
+fr: <strong>Ces effets peuvent se combiner.</strong> Le héros peut réussir en perdant un objet ou des points.
+it: <strong>Questi effetti si possono combinare.</strong> L’eroe può farcela perdendo un oggetto o dei punti.
+
+fr: Donner envie d’hésiter
+it: Far esitare il lettore
+
+fr: <strong>Deux solutions peuvent être intéressantes.</strong> Le pont est rapide mais risqué ; le gué est sûr mais long. Le lecteur réfléchit à ce qui compte le plus pour lui.
+it: <strong>Due soluzioni possono essere tutte e due interessanti.</strong> Il ponte è rapido ma rischioso; il guado è sicuro ma lungo. Il lettore pensa a quello che conta di più per lui.
+
+fr: <strong>Les choix changent ce que vit le héros.</strong> Deux chemins peuvent mener à la réussite, en faisant découvrir des lieux ou des personnages différents.
+it: <strong>Le scelte cambiano quello che vive l’eroe.</strong> Due strade possono portare al successo, facendo scoprire luoghi o personaggi diversi.
+
+fr: <strong>Le hasard peut décider du résultat.</strong> Avec un dé, le lecteur peut échouer après avoir choisi de prendre un risque annoncé.
+it: <strong>Il caso può decidere il risultato.</strong> Con un dado, il lettore può fallire dopo aver scelto di correre un rischio annunciato.
+
+fr: À toi d’inventer les choix de ton chapitre !
+it: Ora tocca a te inventare le scelte del tuo capitolo!
+
+fr: Leçon 2 · page 3 sur 3 · iletaituneclasse.com
+it: Lezione 2 · pagina 3 di 3 · onceuponaclassroom.com/it

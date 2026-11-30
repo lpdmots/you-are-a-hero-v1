@@ -1,0 +1,214 @@
+fr: Le déroulé du projet
+de: Der Projektablauf
+
+fr: Mener le projet · pour l’enseignant
+de: Das Projekt leiten · für die Lehrkraft
+
+fr: Quatre temps, de la découverte du genre au livre imprimé, et ce qui sert à chaque étape. La durée de chacune dépend du livre et de la classe : un premier livre s’écrit en une ou deux périodes, un grand livre en trois mois environ. Les liens avec les programmes sont sur une feuille à part : <a href="https://iletaituneclasse.com/ressources/programmes.pdf"><cite>Le livre-jeu et les programmes</cite></a>.
+de: Vier Phasen, vom Kennenlernen des Genres bis zum gedruckten Buch, und was Sie bei jedem Schritt brauchen. Die Dauer hängt von Buch und Klasse ab: Ein erstes Buch entsteht in sechs bis vierzehn Wochen, ein großes in etwa drei Monaten. Die Bezüge zum Lehrplan stehen auf einem eigenen Blatt: <a href="https://iletaituneclasse.com/ressources/programmes.pdf"><cite>Das Spielbuch und der Lehrplan</cite></a>.
+
+fr: {1}À imprimer
+de: {1}Zum Drucken
+
+fr: {1}Sur le site
+de: ∅
+de-livres: {1}Auf der Website
+
+fr: {1}Dans Il était une classe
+de: {1}In Once Upon a Classroom
+
+fr: <span class="ia">✦</span>Avec l’IA, facultative ; les élèves n’y ont pas accès
+de: <span class="ia">✦</span>Mit KI, optional, nur für die Lehrkraft
+
+fr: <span class="t">Temps 1</span>Découvrir le genre
+de: <span class="t">Phase 1</span>Das Genre entdecken
+
+fr: <span class="n">1</span>Jouer ensemble
+de: <span class="n">1</span>Gemeinsam spielen
+
+fr: Lisez des livres-jeux à voix haute ; la classe vote à chaque choix, puis rejoue pour explorer d’autres chemins. On joue sans analyser, en partant de livres très simples.
+de: Lesen Sie Spielbücher vor; die Klasse stimmt bei jeder Entscheidung ab und spielt noch einmal, um andere Wege zu erkunden. Hier wird nur gespielt, noch nicht untersucht; beginnen Sie mit ganz einfachen Büchern.
+
+fr: <a href="https://iletaituneclasse.com/bibliotheque">La bibliothèque</a> : des livres à lire en ligne, à projeter au tableau
+de: ∅
+de-livres: <a href="https://iletaituneclasse.com/bibliotheque">Die Bibliothek</a>: Bücher zum Online-Lesen, zum Projizieren an die Tafel
+
+fr: Livres d’exemple : <cite>Bouquin mène l’enquête</cite>, <cite>Les passeurs de brume</cite>
+de: ∅
+de-livres: Beispielbücher: <cite>Bouquin ermittelt</cite>, <cite>Die Nebelfähre</cite>
+
+fr: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles.pdf">Lettre aux familles</a>, au début du projet, l’autorisation en bas
+de: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles.pdf">Elternbrief</a>, zu Beginn des Projekts, mit der Einwilligung unten
+
+fr: <span class="n">2</span>Chercher comment c’est fait
+de: <span class="n">2</span>Untersuchen, wie es gemacht ist
+
+fr: Livre ouvert, les élèves observent les chemins, les choix, les règles et les fins. Notez ce qu’ils ont aimé et ce qu’ils ne veulent pas dans leur livre : cette liste servira à fixer vos règles.
+de: Mit offenem Buch untersuchen die Kinder Wege, Entscheidungen, Regeln und Enden. Notieren Sie, was ihnen gefallen hat und was sie in ihrem Buch nicht wollen: Aus dieser Liste entstehen Ihre Regeln.
+
+fr: Recherche sur <cite>Bouquin mène l’enquête</cite>
+de: ∅
+de-livres: Erkundung zu <cite>Bouquin ermittelt</cite>
+
+fr: Recherche sur <cite>Les passeurs de brume</cite>
+de: ∅
+de-livres: Erkundung zu <cite>Die Nebelfähre</cite>
+
+fr: Recherche pour tout livre‑jeu
+de: Erkundung für jedes Spielbuch
+
+fr: <span class="n">3</span>Mettre en ordre ce qu’on a trouvé
+de: <span class="n">3</span>Ergebnisse festhalten
+
+fr: La leçon structure les découvertes : les scènes, l’arbre et ses chemins, les fins, les règles du jeu, qui raconte. Puis les choix, leurs pistes et leurs conséquences.
+de: Das Merkblatt ordnet die Entdeckungen: die Szenen, den Baum und seine Wege, die Enden, die Spielregeln, die Erzählweise. Dann die Entscheidungen, die fünf Ideen und die Folgen.
+
+fr: Leçon 1 · <cite>Le livre dont tu es le héros</cite>
+de: Merkblatt 1 · <cite>Das Spielbuch: Du entscheidest</cite>
+
+fr: Leçon 2 · <cite>Les choix</cite>
+de: Merkblatt 2 · <cite>Die Entscheidungen</cite>
+
+fr: <span class="t">Temps 2</span>Préparer l’histoire
+de: <span class="t">Phase 2</span>Die Geschichte vorbereiten
+
+fr: <span class="n">4</span>Inventer l’histoire ensemble
+de: <span class="n">4</span>Die Geschichte gemeinsam erfinden
+
+fr: L’univers, le héros et sa quête, puis les grandes étapes de l’aventure. Fixez l’enjeu, pas toutes les solutions. Décidez des règles communes : un héros ou plusieurs, la personne et le temps du récit, la façon d’échouer, les règles du jeu. Pour un premier livre, un seul mécanisme de jeu suffit souvent.
+de: Die Welt, der Held und sein Ziel, dann die großen Etappen des Abenteuers. Legen Sie das Ziel fest, nicht alle Lösungen. Bestimmen Sie gemeinsame Regeln: ein Held oder mehrere, Erzählperson und Zeitform, wie man verlieren kann, die Spielregeln. Für ein erstes Buch genügt oft eine einzige Spielregel.
+
+fr: La Préparation, projetée au tableau : questions, <span class="ia">✦</span> idées proposées, ce que la classe retient
+de: Die Vorbereitung, an die Tafel projiziert: Fragen, <span class="ia">✦</span> vorgeschlagene Ideen, was die Klasse festhält
+
+fr: La fiche de l’histoire à imprimer pour chaque élève : personnages, parties, objets
+de: Der Steckbrief der Geschichte, zum Ausdrucken für jedes Kind: Figuren, Teile, Gegenstände
+
+fr: <span class="n">5</span>Découper et confier les chapitres
+de: <span class="n">5</span>Aufteilen und die Kapitel vergeben
+
+fr: Les grandes parties, puis les chapitres. Chaque élève en prend un, seul ou à deux. Fixez ensemble d’où arrive le héros et où il repart ; l’élève invente ce qui se passe entre les deux.
+de: Die großen Teile, dann die Kapitel. Jedes Kind übernimmt eins, allein oder zu zweit. Legen Sie gemeinsam fest, woher der Held kommt und wohin er weitergeht; was dazwischen geschieht, erfindet das Kind.
+
+fr: Parties et chapitres, les élèves de chaque chapitre
+de: Teile und Kapitel, die Kinder jedes Kapitels
+
+fr: <span class="n">6</span>Préparer son chapitre
+de: <span class="n">6</span>Das eigene Kapitel vorbereiten
+
+fr: Sans rien rédiger, l’élève imagine plusieurs obstacles. Vous choisissez avec lui ceux qu’il garde ; pour chacun, il prépare trois façons de réagir et leurs conséquences.
+de: Noch ohne zu schreiben, denkt sich das Kind mehrere Hindernisse aus. Sie wählen mit ihm aus, welche bleiben; zu jedem bereitet es drei Reaktionen und ihre Folgen vor.
+
+fr: Fiche <cite>Mon chapitre</cite>
+de: Arbeitsblatt <cite>Mein Kapitel</cite>
+
+fr: Feuille <cite>Un obstacle</cite>
+de: Blatt <cite>Ein Hindernis</cite>
+
+fr: La leçon 2 reste à portée de main.
+de: Merkblatt 2 bleibt griffbereit.
+
+fr: Il était une classe
+de: Once Upon a Classroom
+
+fr: Le déroulé du projet · page 1 sur 2 · iletaituneclasse.com
+de: Der Projektablauf · Seite 1 von 2 · onceuponaclassroom.com/de
+
+fr: <span class="t">Temps 3</span>Écrire et relire
+de: <span class="t">Phase 3</span>Schreiben und überarbeiten
+
+fr: Écriture, relecture et essais se répètent au fil des scènes ; chacun avance à son rythme.
+de: Schreiben, Überarbeiten und Testen wiederholen sich Szene für Szene; jedes Kind arbeitet in seinem Tempo.
+
+fr: <span class="n">7</span>Mettre en place les scènes <span class="qui">vous</span>
+de: <span class="n">7</span>Die Szenen anlegen <span class="qui">Sie</span>
+
+fr: D’après les fiches des élèves : les scènes de chaque chapitre, leurs liens, une consigne et une liste de vérification par scène. C’est l’étape la plus longue pour vous.
+de: Nach den Blättern der Kinder: die Szenen jedes Kapitels, ihre Verbindungen, ein Schreibauftrag und eine Checkliste pro Szene. Das ist für Sie der längste Schritt.
+
+fr: « Chemins », pour construire les scènes et leurs liens, ou <span class="ia">✦</span> en proposer plusieurs d’un coup
+de: „Wege“, um Szenen und Verbindungen zu bauen, oder <span class="ia">✦</span> gleich mehrere vorschlagen lassen
+
+fr: « <span class="ia">✦</span> Formuler » : la consigne et sa liste, d’après votre idée
+de: „<span class="ia">✦</span> Formulieren“: Schreibauftrag und Checkliste, nach Ihrer Idee
+
+fr: <span class="n">8</span>Écrire une scène
+de: <span class="n">8</span>Eine Szene schreiben
+
+fr: L’élève écrit au brouillon d’après sa consigne, puis se relit avec la liste de vérification de sa consigne. Vous vérifiez le contenu ; il corrige son orthographe, puis saisit son texte sur l’ordinateur et le remet.
+de: Das Kind schreibt einen Entwurf nach seinem Schreibauftrag und prüft ihn mit der Checkliste. Sie prüfen den Inhalt; das Kind korrigiert die Rechtschreibung, tippt den Text am Computer ab und gibt ihn ab.
+
+fr: Les fiches de rédaction : consigne et liste, par élève ou par chapitre
+de: Die Arbeitsblätter: Schreibauftrag und Checkliste, pro Kind oder pro Kapitel
+
+fr: Leçon 3 · <cite>Écrire une scène</cite>
+de: Merkblatt 3 · <cite>Eine Szene schreiben</cite>
+
+fr: <a href="https://iletaituneclasse.com/ressources/affiches.pdf">Quatre affiches pour la classe</a> : la scène, les chemins, les choix, écrire
+de: <a href="https://iletaituneclasse.com/ressources/affiches.pdf">Vier Plakate für die Klasse</a>: Szene, Wege, Entscheidungen, Schreiben
+
+fr: <a href="https://iletaituneclasse.com/ressources/sur-le-site.pdf">Fiche de l’élève <cite>J’écris sur le site</cite></a>, de l’entrée dans la classe au test du chapitre
+de: <a href="https://iletaituneclasse.com/ressources/sur-le-site.pdf">Arbeitsblatt <cite>Ich schreibe auf der Website</cite></a>, vom Öffnen der Klasse bis zum Test
+
+fr: <span class="n">9</span>Relire et faire reprendre
+de: <span class="n">9</span>Lesen und überarbeiten lassen
+
+fr: Après la remise, vous validez la scène ou demandez une reprise ciblée. L’histoire d’abord, l’orthographe ensuite. Plutôt qu’un texte plus long, demandez de développer un point précis : un lieu, un dialogue, une émotion.
+de: Nach der Abgabe geben Sie die Szene frei oder bitten gezielt um eine Überarbeitung. Erst die Geschichte, dann die Rechtschreibung. Verlangen Sie nicht einfach mehr Text, sondern etwas Bestimmtes: einen Ort, einen Dialog, ein Gefühl.
+
+fr: Le Suivi, la remarque de reprise, <span class="ia">✦</span> la correction de l’orthographe
+de: Der Überblick, die Anmerkung zur Überarbeitung, <span class="ia">✦</span> die Korrektur der Rechtschreibung
+
+fr: <span class="n">10</span>Tester les chemins
+de: <span class="n">10</span>Die Wege testen
+
+fr: Chaque élève joue son chapitre comme un lecteur et corrige ce qui ne raccorde pas. Vous jouez le livre entier, plusieurs fois : les liens entre chapitres, les blocages, la difficulté.
+de: Jedes Kind spielt sein Kapitel wie ein Leser und verbessert, was nicht zusammenpasst. Sie spielen das ganze Buch mehrmals: Übergänge zwischen den Kapiteln, Sackgassen, Schwierigkeit.
+
+fr: La lecture d’essai, et « Vérifier les chemins » dans le Livre
+de: Das Probelesen und „Wege prüfen“ im Buch
+
+fr: <span class="t">Temps 4</span>Fabriquer le livre et le faire vivre
+de: <span class="t">Phase 4</span>Das Buch machen und lesen lassen
+
+fr: <span class="n">11</span>Illustrer et mettre en page
+de: <span class="n">11</span>Illustrieren und gestalten
+
+fr: Des dessins d’élèves ou des images créées avec l’IA, dans un style commun ; une couverture soignée. Les numéros se fixent à la toute fin.
+de: Zeichnungen der Kinder oder mit KI erstellte Bilder, in einem gemeinsamen Stil; ein schöner Umschlag. Die Nummern werden erst ganz am Ende festgelegt.
+
+fr: Les images, importées ou <span class="ia">✦</span> créées, la couverture, « Mettre en page » dans le Livre
+de: Die Bilder, hochgeladen oder <span class="ia">✦</span> erstellt, der Umschlag, „Layout“ im Buch
+
+fr: <span class="n">12</span>Préparer la commande et la diffusion
+de: <span class="n">12</span>Bestellung und Veröffentlichung vorbereiten
+
+fr: Présentez le livre, proposez la précommande, en noir et blanc ou en couleur, l’achat restant facultatif. Vérifiez les autorisations, rendues au début du projet, avant d’imprimer ou de diffuser.
+de: Stellen Sie das Buch vor und bieten Sie an, es vorzubestellen, schwarz-weiß oder farbig; der Kauf bleibt freiwillig. Prüfen Sie vor Druck und Veröffentlichung die Einwilligungen.
+
+fr: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles-bon.pdf">Bon de précommande</a>, deux par feuille, quand le prix du livre est connu
+de: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles-bon.pdf">Bestellschein</a>, zwei pro Blatt, wenn der Preis des Buches feststeht
+
+fr: <span class="n">13</span>Imprimer
+de: <span class="n">13</span>Drucken
+
+fr: Un exemplaire d’essai d’abord, pour vérifier et corriger. Avant les vacances d’été, prévoyez sa réception, le temps des corrections, puis la livraison de la commande finale.
+de: Zuerst ein Probeexemplar, zum Prüfen und Korrigieren. Planen Sie vor den Sommerferien Zeit für seine Lieferung, für Korrekturen und für die Lieferung der endgültigen Bestellung ein.
+
+fr: Le PDF prêt pour l’imprimeur
+de: Das druckfertige PDF
+
+fr: <span class="n">14</span>Faire vivre le livre
+de: <span class="n">14</span>Das Buch unter die Leute bringen
+
+fr: Une lecture dans votre classe ou dans une autre, un exemplaire à la bibliothèque de l’école, le livre en ligne pour ceux qui ne l’ont pas acheté.
+de: Eine Lesung in Ihrer oder einer anderen Klasse, ein Exemplar für die Schulbücherei, das Buch online für alle, die es nicht gekauft haben.
+
+fr: Le partage privé, avec les comptes des élèves, ou dans la bibliothèque du site
+de: Das private Teilen mit den Zugängen der Kinder oder die Bibliothek der Website
+
+fr: La méthode en détail, étape par étape : <a href="https://iletaituneclasse.com/guide">le guide</a>, <span class="adresse">iletaituneclasse.com/guide</span>
+de: Die Methode im Einzelnen, Schritt für Schritt: <a href="https://iletaituneclasse.com/guide">der Leitfaden</a>, <span class="adresse">onceuponaclassroom.com/de</span>
+
+fr: Le déroulé du projet · page 2 sur 2 · iletaituneclasse.com
+de: Der Projektablauf · Seite 2 von 2 · onceuponaclassroom.com/de

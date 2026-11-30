@@ -7,7 +7,7 @@ import { ADRESSE_DE_L_AUTEUR_SEUL } from "./auteur-seul";
 import { enEuros, type Offre } from "./offre";
 import { ADRESSE_DU_GUIDE, contactPublic } from "./pages-publiques";
 import { ADRESSE_DES_PROFESSEURS } from "./professeurs";
-import { ADRESSE_DES_RESSOURCES, DOCUMENTS_A_IMPRIMER, TITRE_DES_RESSOURCES } from "./ressources";
+import { ADRESSE_DES_RESSOURCES, documentsAImprimer } from "./ressources";
 import { EDITEUR } from "./textes-publics";
 import { afficheDe, dureeIso, numeroDe, TUTOS_POSES_LE, videoDe, videosPosees } from "./tutos";
 
@@ -46,7 +46,7 @@ export function llmsTxt(offre: Offre, site: string | Sites, langue: Langue = "fr
   const prix = prixEn(langue);
   const etoiles = `- ${offre.paiementOuvert ? l.etoilesVendues(offre, prix) : l.etoiles(offre)}`;
   const cout = offre.livrePayant ? [`- ${l.gratuitJusqua(offre)}`, `- ${l.pass(offre, prix)}`, etoiles] : [`- ${l.gratuit}`, etoiles];
-  const documents = langue === "fr" ? DOCUMENTS_A_IMPRIMER : [];
+  const documents = documentsAImprimer(langue, p.ressources);
   const base = langue === "fr" ? sites.fr : sites.langues;
   return [
     `# ${NOM_DU_SITE[langue]}`,
@@ -84,7 +84,7 @@ export function llmsTxt(offre: Offre, site: string | Sites, langue: Langue = "fr
     ligne(l.accueil[0], "/", l.accueil[1]),
     ligne(l.bibliotheque[0], "/bibliotheque", l.bibliotheque[1]),
     ligne(l.aide[0], "/aide", l.aide[1]),
-    ...(documents.length ? [ligne(TITRE_DES_RESSOURCES.replace("\u00a0", " "), ADRESSE_DES_RESSOURCES, l.ressources)] : []),
+    ligne(p.ressources.titre.replace("\u00a0", " "), ADRESSE_DES_RESSOURCES, l.ressources),
     ligne(p.guide.texte.titre, ADRESSE_DU_GUIDE, l.guide),
     ligne(p.auteurSeul.titre, ADRESSE_DE_L_AUTEUR_SEUL, l.auteurSeul),
     ligne(p.professeurs.titre, ADRESSE_DES_PROFESSEURS, l.professeurs),
@@ -95,16 +95,17 @@ export function llmsTxt(offre: Offre, site: string | Sites, langue: Langue = "fr
     "",
     // Les mêmes pages dans les autres langues, une fois les langues ouvertes (F16.2)
     ...(autresLangues ? [`## ${l.autresLangues}`, "", ...LANGUES.filter((x) => x !== langue).map((x) => `- [${NOM_DU_SITE[x]} — ${NOMS_DES_LANGUES[x]}](${adresseDansLaLangue(x, "/", sites)})`), ""] : []),
-    ...(documents.length
-      ? [
-          `## ${l.documents}`,
-          "",
-          `${l.documentsTexte.avant}[${l.documentsTexte.lien}](${adresse(ADRESSE_DES_RESSOURCES)})${l.documentsTexte.apres}`,
-          "",
-          ...documents.flatMap((d) => d.versions.map((v) => `- [${d.versions.length > 1 ? `${d.titre} (${v.libelle})` : d.titre}](${base}${v.fichier})${deux} ${d.phrase}`)),
-          "",
-        ]
-      : []),
+    `## ${l.documents}`,
+    "",
+    `${l.documentsTexte.avant}[${l.documentsTexte.lien}](${adresse(ADRESSE_DES_RESSOURCES)})${l.documentsTexte.apres}`,
+    "",
+    ...documents.flatMap((d) =>
+      d.versions.flatMap((v) => {
+        const nom = d.versions.length > 1 ? `${d.titre} (${v.libelle})` : d.titre;
+        return [`- [${nom}](${base}${v.fichier})${deux} ${d.phrase}`, ...(v.letter ? [`- [${nom}, ${p.ressources.papiers.letter}](${base}${v.letter})`] : [])];
+      }),
+    ),
+    "",
   ].join("\n");
 }
 

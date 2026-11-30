@@ -1,0 +1,284 @@
+fr: Leçon 2 — Les choix
+en: Lesson 2 — Choices
+
+fr: Leçon 2 · écrire un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+en: Lesson 2 · writing a gamebook<span class="seul-a-completer"> · fill in the gaps</span>
+
+fr: Les choix
+en: Choices
+
+fr: Les choix sont le cœur du livre-jeu : c’est là que le lecteur joue. Des choix intéressants donnent envie de réfléchir avant de décider.
+en: Choices are the heart of a gamebook: that’s when the reader plays. Interesting choices make you want to think before you decide.
+
+fr: <span class="n">1</span>Écrire des choix intéressants
+en: <span class="n">1</span>Writing interesting choices
+
+fr: Mots à placer : <em>risque · le conseil · courtes · un indice · la suite · un objet</em>
+en: Word bank: <em>risk · advice · short · a clue · what happens next · an object</em>
+
+fr: Le lecteur a <strong>une raison</strong> de choisir : <strong><span class="rep">un indice</span></strong> dans le texte, <strong><span class="rep">un objet</span></strong> trouvé plus tôt, <strong><span class="rep">le conseil</span></strong> d’un personnage.
+en: The reader has <strong>a reason</strong> to choose: <strong><span class="rep">a clue</span></strong> in the text, <strong><span class="rep">an object</span></strong> found earlier, <strong><span class="rep">advice</span></strong> from a character.
+
+fr: La phrase dit <strong>ce que fait</strong> le héros, sans raconter toute <span class="colle"><strong><span class="rep">la suite</span></strong>.</span> <span class="exemple oui">Si tu traverses le vieux pont, va au 31.</span> <span class="exemple non">Si tu tombes du pont, va au 31.</span>
+en: The sentence says <strong>what the hero does</strong>, without giving away <span class="colle"><strong><span class="rep">what happens next</span></strong>.</span> <span class="exemple oui">If you cross the old bridge, turn to 31.</span> <span class="exemple non">If you fall off the bridge, turn to 31.</span>
+
+fr: Les phrases sont <strong><span class="rep">courtes</span></strong>. Pour commencer, on peut écrire : « Si tu…, va au… ».
+en: The sentences are <strong><span class="rep">short</span></strong>. To begin with, you can write: ‘If you…, turn to…’
+
+fr: Deux ou trois choix suffisent souvent. Sans choix, on lit et on continue.
+en: Two or three choices are often enough. If there is no choice, the reader just carries on.
+
+fr: Avant un danger, un indice aide le lecteur à comprendre le <strong><span class="rep">risque</span></strong>.
+en: Before a dangerous choice, a clue helps the reader see the <strong><span class="rep">risk</span></strong>.
+
+fr: <span class="n">2</span>Cinq pistes pour trouver des choix
+en: <span class="n">2</span>Five ways to find choices
+
+fr: Mots à placer : <em>faire un compromis · explorer · adopter une attitude · observer et réfléchir · changer de méthode</em>
+en: Word bank: <em>make a trade-off · explore · choose an attitude · look and think · try another way</em>
+
+fr: Ces questions donnent des idées. On peut mêler les pistes.
+en: These questions give you ideas. You can mix them.
+
+fr: Explorer
+en: Explore
+
+fr: Où aller ?
+en: Where should I go?
+
+fr: Visiter la grotte mystérieuse, ou poursuivre ton chemin.
+en: Visit the mysterious cave, or carry on along your path.
+
+fr: Changer de méthode
+en: Try another way
+
+fr: Comment agir ?
+en: How could I do it?
+
+fr: Escalader le mur, ou convaincre le garde de te laisser passer.
+en: Climb the wall, or persuade the guard to let you through.
+
+fr: Observer et réfléchir
+en: Look and think
+
+fr: Quel indice utiliser ?
+en: Which clue could help?
+
+fr: Un indice vu plus tôt
+en: A clue seen earlier
+
+fr: « Méfie-toi du rouge », t’a dit le sorcier. Coffre rouge ou coffre bleu ?
+en: ‘Beware of red,’ the wizard told you. Red chest or blue chest?
+
+fr: Une énigme à résoudre
+en: A riddle to solve
+
+fr: La réponse donne le numéro.
+en: The answer is the number to turn to.
+
+fr: Trois araignées : combien de pattes ? Va à ce numéro.
+en: Three spiders: how many legs? Turn to that number.
+
+fr: Un ciel de nuit avec une lune et douze étoiles à compter
+en: A night sky with a moon and twelve stars to count
+
+fr: Compte les étoiles, puis va à ce numéro.
+en: Count the stars, then turn to that number.
+
+fr: Faire un compromis
+en: Make a trade-off
+
+fr: Que sacrifier pour obtenir autre chose ?
+en: What am I ready to give up?
+
+fr: Prendre la clé et perdre une heure, ou gagner du temps en renonçant à la clé.
+en: Take the key and lose an hour, or save time and leave the key behind.
+
+fr: Adopter une attitude
+en: Choose an attitude
+
+fr: Comment réagir ?
+en: How should I react?
+
+fr: Aider l’inconnu blessé, ou poursuivre ta mission.
+en: Help the injured stranger, or carry on with your mission.
+
+fr: Il était une classe
+en: Once Upon a Classroom
+
+fr: Leçon 2 · page 1 sur 3 · iletaituneclasse.com
+en: Lesson 2 · page 1 of 3 · onceuponaclassroom.com
+
+fr: Leçon 2 · les choix<span class="seul-a-completer"> · à compléter</span>
+en: Lesson 2 · choices<span class="seul-a-completer"> · fill in the gaps</span>
+
+fr: <span class="n">3</span>Des conséquences variées
+en: <span class="n">3</span>Different consequences
+
+fr: Chaque choix a une <span class="colle"><strong>conséquence</strong>.</span> Voici quatre suites possibles.
+en: Every choice has a <span class="colle"><strong>consequence</strong>.</span> Here are four possible ones.
+
+fr: Plus tôt, dans une scène précédente
+en: Earlier, in a previous scene
+
+fr: Un pêcheur t’a confié : « Ma vieille barque est encore solide. Tu peux l’utiliser pour traverser. »
+en: A fisherman told you: ‘My old boat doesn’t leak. You can use it to cross.’
+
+fr: Une scène et ses quatre choix
+en: A scene and its four choices
+
+fr: Tu arrives au bord de la rivière. Il faut la traverser avant la nuit ! Le vieux pont de bois grince, et <u>deux planches sont cassées</u>. <u>L’eau est glacée, le courant puissant</u>. Le gué est <u>à une heure de marche</u>. Sous le saule, tu vois <u>une vieille barque</u>.
+en: You come to the edge of the river. You must cross it before dark! The old wooden bridge creaks, and <u>two planks are broken</u>. <u>The water is icy and the current strong</u>. The ford is <u>an hour’s walk away</u>. Under the willow, you see <u>an old boat</u>.
+
+fr: Si tu traverses le pont, va au <b>31</b>.
+en: If you cross the bridge, turn to <b>31</b>.
+
+fr: Si tu nages, va au <b>44</b>.
+en: If you swim, turn to <b>44</b>.
+
+fr: Si tu marches jusqu’au gué, va au <b>20</b>.
+en: If you walk to the ford, turn to <b>20</b>.
+
+fr: Si tu prends la barque, va au <b>8</b>.
+en: If you take the boat, turn to <b>8</b>.
+
+fr: Retrouve le <strong>numéro</strong> de chaque scène dans les choix du 12, puis l’<strong>indice</strong> qui permettait de la deviner.
+en: Use the choices in scene 12 to find each scene’s <strong>number</strong>. Then write the <strong>clue</strong> that hinted at it.
+
+fr: Tu traverses en barque et trouves une lanterne à bord !
+en: You cross by boat and find a lantern on board!
+
+fr: {1}Le bon choix
+en: {1}The good choice
+
+fr: Le héros <strong>avance</strong> ou gagne quelque chose : un objet, un ami…
+en: The hero <strong>moves forward</strong> or gains something: an object, a friend…
+
+fr: L’indice :
+en: The clue:
+
+fr: le conseil du pêcheur rencontré plus tôt.
+en: the fisherman’s advice, earlier.
+
+fr: Le courant te ramène sur la rive. Ta carte est trempée : raye-la de ton inventaire. Retourne au 12.
+en: The current carries you back to the bank. Your map is soaked: cross it off your inventory. Go back to 12.
+
+fr: {1}Le mauvais choix
+en: {1}The bad choice
+
+fr: Le héros <strong>perd</strong> quelque chose et n’avance pas… ou c’est une mauvaise fin.
+en: The hero <strong>loses</strong> something and gets no further… or it’s a bad ending.
+
+fr: l’eau glacée, le courant.
+en: the icy water, the current.
+
+fr: Lance le dé. De 4 à 6, tu traverses. Sinon, perds 2 points de volonté et retourne au 12.
+en: Roll the dice. From 4 to 6, you get across. If not, lose 2 willpower points and go back to 12.
+
+fr: {1}Le choix risqué
+en: {1}The risky choice
+
+fr: Le héros tente sa chance : souvent, le <strong>dé</strong> décide.
+en: The hero takes a chance: often, the <strong>dice</strong> decides.
+
+fr: les planches cassées.
+en: the broken planks.
+
+fr: Le trajet te prend une heure. Tu traverses sans danger, mais la nuit tombe.
+en: The journey takes you an hour. You cross safely, but night is falling.
+
+fr: {1}Le choix coûteux
+en: {1}The costly choice
+
+fr: Le héros réussit, mais il <span class="colle"><strong>paie</strong> :</span> du temps, un objet…
+en: The hero succeeds, but <span class="colle"><strong>pays</strong>:</span> some time, an object…
+
+fr: une heure de marche.
+en: the hour’s walk.
+
+fr: Leçon 2 · page 2 sur 3 · iletaituneclasse.com
+en: Lesson 2 · page 2 of 3 · onceuponaclassroom.com
+
+fr: <span class="n">4</span>Pour inventer mes choix
+en: <span class="n">4</span>How I invent my choices
+
+fr: Mots à placer : <em>varie · obstacle · alors · indice · deux ou trois</em>
+en: Word bank: <em>vary · obstacle · then · clue · two or three</em>
+
+fr: Je pars d’un <strong><span class="rep">obstacle</span></strong>.
+en: I start from an <strong><span class="rep">obstacle</span></strong>.
+
+fr: Qu’est-ce qui empêche le héros d’avancer ?
+en: What is stopping the hero from moving on?
+
+fr: La rivière à traverser avant la nuit.
+en: The river to cross before dark.
+
+fr: Je retiens <strong><span class="rep">deux ou trois</span></strong> façons de réagir.
+en: I keep <strong><span class="rep">two or three</span></strong> ways to react.
+
+fr: J’en imagine d’abord plusieurs avec les cinq pistes.
+en: First, I imagine several, with the five ways.
+
+fr: Je garde le pont, le gué et la barque.
+en: I keep the bridge, the ford and the boat.
+
+fr: Je dis : « Si le héros fait ceci, <strong><span class="rep">alors</span></strong>… »
+en: I say: ‘If the hero does this, <strong><span class="rep">then</span></strong>…’
+
+fr: Je le dis à voix haute avant de l’écrire.
+en: I say it out loud before I write it.
+
+fr: S’il prend le gué, il traverse après une heure de marche.
+en: If the hero goes to the ford, then it takes an hour’s walk.
+
+fr: Je <strong><span class="rep">varie</span></strong> les conséquences.
+en: I <strong><span class="rep">vary</span></strong> the consequences.
+
+fr: Je ne suis pas obligé d’utiliser toutes les sortes de choix.
+en: I don’t have to use every kind of choice.
+
+fr: Le pont est risqué. Le gué est plus long, mais sûr.
+en: The bridge is risky. The ford is longer, but safe.
+
+fr: Je donne un <strong><span class="rep">indice</span></strong> pour aider à décider.
+en: I give a <strong><span class="rep">clue</span></strong> to help the reader decide.
+
+fr: Il aide à comprendre une possibilité ou un danger.
+en: It hints at danger or good luck.
+
+fr: « Deux planches sont cassées. »
+en: ‘Two planks are broken.’
+
+fr: J’écris mes phrases de choix.
+en: I write my choice sentences.
+
+fr: Courtes, claires, sans raconter toute la suite.
+en: Short and clear, without giving everything away.
+
+fr: Si tu traverses le pont, va au 31.
+en: If you cross the bridge, turn&nbsp;to&nbsp;31.
+
+fr: Une rencontre, un secret, une scène drôle… <strong>Une difficulté ne termine pas forcément l’aventure.</strong>
+en: An encounter, a secret, a funny scene… <strong>A setback doesn’t always end the adventure.</strong>
+
+fr: <strong>Ces effets peuvent se combiner.</strong> Le héros peut réussir en perdant un objet ou des points.
+en: <strong>Effects can be combined.</strong> The hero can succeed but lose an object or some points.
+
+fr: Donner envie d’hésiter
+en: Making the reader think twice
+
+fr: <strong>Deux solutions peuvent être intéressantes.</strong> Le pont est rapide mais risqué ; le gué est sûr mais long. Le lecteur réfléchit à ce qui compte le plus pour lui.
+en: <strong>Two solutions can both be interesting.</strong> The bridge is quick but risky; the ford is safe but slow. The reader thinks about what matters most.
+
+fr: <strong>Les choix changent ce que vit le héros.</strong> Deux chemins peuvent mener à la réussite, en faisant découvrir des lieux ou des personnages différents.
+en: <strong>Choices change the hero’s adventure.</strong> Two paths can both lead to success, but take the hero to different places and characters.
+
+fr: <strong>Le hasard peut décider du résultat.</strong> Avec un dé, le lecteur peut échouer après avoir choisi de prendre un risque annoncé.
+en: <strong>Chance can decide the result.</strong> The reader was warned about the risk, but the dice can still make them fail.
+
+fr: À toi d’inventer les choix de ton chapitre !
+en: Now invent the choices for your chapter!
+
+fr: Leçon 2 · page 3 sur 3 · iletaituneclasse.com
+en: Lesson 2 · page 3 of 3 · onceuponaclassroom.com

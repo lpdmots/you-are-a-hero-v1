@@ -1,0 +1,214 @@
+fr: Le déroulé du projet
+it: Lo svolgimento del progetto
+
+fr: Mener le projet · pour l’enseignant
+it: Guidare il progetto · per l’insegnante
+
+fr: Quatre temps, de la découverte du genre au livre imprimé, et ce qui sert à chaque étape. La durée de chacune dépend du livre et de la classe : un premier livre s’écrit en une ou deux périodes, un grand livre en trois mois environ. Les liens avec les programmes sont sur une feuille à part : <a href="https://iletaituneclasse.com/ressources/programmes.pdf"><cite>Le livre-jeu et les programmes</cite></a>.
+it: Quattro fasi, dalla scoperta del genere al libro stampato, e che cosa serve a ogni tappa. La durata di ciascuna dipende dal libro e dalla classe: un primo libro si scrive in un periodo che va da sei a quattordici settimane, un libro lungo in circa tre mesi. I collegamenti con i programmi sono in un foglio a parte: <a href="https://iletaituneclasse.com/ressources/programmes.pdf"><cite>Il librogame e le Indicazioni nazionali</cite></a>.
+
+fr: {1}À imprimer
+it: {1}Da stampare
+
+fr: {1}Sur le site
+it: ∅
+it-livres: {1}Sul sito
+
+fr: {1}Dans Il était une classe
+it: {1}Su Once Upon a Classroom
+
+fr: <span class="ia">✦</span>Avec l’IA, facultative ; les élèves n’y ont pas accès
+it: <span class="ia">✦</span>Con l’IA, facoltativa; gli alunni non la usano
+
+fr: <span class="t">Temps 1</span>Découvrir le genre
+it: <span class="t">Fase 1</span>Scoprire il genere
+
+fr: <span class="n">1</span>Jouer ensemble
+it: <span class="n">1</span>Giocare insieme
+
+fr: Lisez des livres-jeux à voix haute ; la classe vote à chaque choix, puis rejoue pour explorer d’autres chemins. On joue sans analyser, en partant de livres très simples.
+it: Leggi librogame ad alta voce; la classe vota a ogni scelta, poi rigioca per esplorare altri percorsi. Si gioca senza analizzare, partendo da libri molto semplici.
+
+fr: <a href="https://iletaituneclasse.com/bibliotheque">La bibliothèque</a> : des livres à lire en ligne, à projeter au tableau
+it: ∅
+it-livres: <a href="https://iletaituneclasse.com/bibliotheque">La biblioteca</a>: libri da leggere online, da proiettare sulla LIM
+
+fr: Livres d’exemple : <cite>Bouquin mène l’enquête</cite>, <cite>Les passeurs de brume</cite>
+it: ∅
+it-livres: Libri d’esempio: <cite>Bouquin indaga</cite>, <cite>Il traghetto della nebbia</cite>
+
+fr: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles.pdf">Lettre aux familles</a>, au début du projet, l’autorisation en bas
+it: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles.pdf">Lettera alle famiglie</a>, all’inizio del progetto, con l’autorizzazione in fondo
+
+fr: <span class="n">2</span>Chercher comment c’est fait
+it: <span class="n">2</span>Cercare com’è fatto
+
+fr: Livre ouvert, les élèves observent les chemins, les choix, les règles et les fins. Notez ce qu’ils ont aimé et ce qu’ils ne veulent pas dans leur livre : cette liste servira à fixer vos règles.
+it: Con il libro aperto, gli alunni osservano i percorsi, le scelte, le regole e i finali. Annota che cosa è piaciuto e che cosa non vogliono nel loro libro: questo elenco servirà a fissare le vostre regole.
+
+fr: Recherche sur <cite>Bouquin mène l’enquête</cite>
+it: ∅
+it-livres: Ricerca su <cite>Bouquin indaga</cite>
+
+fr: Recherche sur <cite>Les passeurs de brume</cite>
+it: ∅
+it-livres: Ricerca su <cite>Il traghetto della nebbia</cite>
+
+fr: Recherche pour tout livre‑jeu
+it: Ricerca per qualsiasi librogame
+
+fr: <span class="n">3</span>Mettre en ordre ce qu’on a trouvé
+it: <span class="n">3</span>Mettere ordine in quello che si è trovato
+
+fr: La leçon structure les découvertes : les scènes, l’arbre et ses chemins, les fins, les règles du jeu, qui raconte. Puis les choix, leurs pistes et leurs conséquences.
+it: La lezione dà una struttura alle scoperte: le scene, l’albero e i suoi percorsi, i finali, le regole del gioco, chi racconta. Poi le scelte, gli spunti e le conseguenze.
+
+fr: Leçon 1 · <cite>Le livre dont tu es le héros</cite>
+it: Lezione 1 · <cite>Il librogame</cite>
+
+fr: Leçon 2 · <cite>Les choix</cite>
+it: Lezione 2 · <cite>Le scelte</cite>
+
+fr: <span class="t">Temps 2</span>Préparer l’histoire
+it: <span class="t">Fase 2</span>Preparare la storia
+
+fr: <span class="n">4</span>Inventer l’histoire ensemble
+it: <span class="n">4</span>Inventare insieme la storia
+
+fr: L’univers, le héros et sa quête, puis les grandes étapes de l’aventure. Fixez l’enjeu, pas toutes les solutions. Décidez des règles communes : un héros ou plusieurs, la personne et le temps du récit, la façon d’échouer, les règles du jeu. Pour un premier livre, un seul mécanisme de jeu suffit souvent.
+it: Il mondo, l’eroe e la sua missione, poi le grandi tappe dell’avventura. Fissa la sfida, non tutte le soluzioni. Decidete le regole comuni: un eroe o più di uno, la persona e il tempo del racconto, come si può fallire, le regole del gioco. Per un primo libro, spesso basta un solo meccanismo di gioco.
+
+fr: La Préparation, projetée au tableau : questions, <span class="ia">✦</span> idées proposées, ce que la classe retient
+it: La Preparazione, proiettata sulla LIM: domande, <span class="ia">✦</span> idee proposte, che cosa decide la classe
+
+fr: La fiche de l’histoire à imprimer pour chaque élève : personnages, parties, objets
+it: La scheda della storia da stampare per ogni alunno: personaggi, parti, oggetti
+
+fr: <span class="n">5</span>Découper et confier les chapitres
+it: <span class="n">5</span>Dividere e affidare i capitoli
+
+fr: Les grandes parties, puis les chapitres. Chaque élève en prend un, seul ou à deux. Fixez ensemble d’où arrive le héros et où il repart ; l’élève invente ce qui se passe entre les deux.
+it: Le grandi parti, poi i capitoli. Ogni alunno ne prende uno, da solo o in coppia. Fissate insieme da dove arriva l’eroe e da dove riparte; l’alunno inventa che cosa succede in mezzo.
+
+fr: Parties et chapitres, les élèves de chaque chapitre
+it: Parti e capitoli, gli alunni di ogni capitolo
+
+fr: <span class="n">6</span>Préparer son chapitre
+it: <span class="n">6</span>Preparare il proprio capitolo
+
+fr: Sans rien rédiger, l’élève imagine plusieurs obstacles. Vous choisissez avec lui ceux qu’il garde ; pour chacun, il prépare trois façons de réagir et leurs conséquences.
+it: Senza scrivere il testo, l’alunno immagina più ostacoli. Scegli con lui quelli da tenere; per ciascuno prepara tre modi di reagire e le loro conseguenze.
+
+fr: Fiche <cite>Mon chapitre</cite>
+it: Scheda <cite>Il mio capitolo</cite>
+
+fr: Feuille <cite>Un obstacle</cite>
+it: Foglio <cite>Un ostacolo</cite>
+
+fr: La leçon 2 reste à portée de main.
+it: La lezione 2 resta a portata di mano.
+
+fr: Il était une classe
+it: Once Upon a Classroom
+
+fr: Le déroulé du projet · page 1 sur 2 · iletaituneclasse.com
+it: Lo svolgimento del progetto · pagina 1 di 2 · onceuponaclassroom.com/it
+
+fr: <span class="t">Temps 3</span>Écrire et relire
+it: <span class="t">Fase 3</span>Scrivere e rileggere
+
+fr: Écriture, relecture et essais se répètent au fil des scènes ; chacun avance à son rythme.
+it: Scrittura, rilettura e prove si ripetono scena dopo scena; ciascuno va avanti al suo ritmo.
+
+fr: <span class="n">7</span>Mettre en place les scènes <span class="qui">vous</span>
+it: <span class="n">7</span>Costruire le scene <span class="qui">tu</span>
+
+fr: D’après les fiches des élèves : les scènes de chaque chapitre, leurs liens, une consigne et une liste de vérification par scène. C’est l’étape la plus longue pour vous.
+it: In base alle schede degli alunni: le scene di ogni capitolo, i loro collegamenti, una consegna e una lista di controllo per scena. È la tappa più lunga per te.
+
+fr: « Chemins », pour construire les scènes et leurs liens, ou <span class="ia">✦</span> en proposer plusieurs d’un coup
+it: «Percorsi», per costruire le scene e i loro collegamenti, o <span class="ia">✦</span> proporne diverse in una volta
+
+fr: « <span class="ia">✦</span> Formuler » : la consigne et sa liste, d’après votre idée
+it: «<span class="ia">✦</span> Riformula»: la consegna e la sua lista, a partire dalla tua idea
+
+fr: <span class="n">8</span>Écrire une scène
+it: <span class="n">8</span>Scrivere una scena
+
+fr: L’élève écrit au brouillon d’après sa consigne, puis se relit avec la liste de vérification de sa consigne. Vous vérifiez le contenu ; il corrige son orthographe, puis saisit son texte sur l’ordinateur et le remet.
+it: L’alunno scrive in brutta seguendo la consegna, poi si rilegge con la sua lista di controllo. Tu controlli il contenuto; lui corregge l’ortografia, poi copia il testo al computer e lo invia.
+
+fr: Les fiches de rédaction : consigne et liste, par élève ou par chapitre
+it: Le schede di scrittura: consegna e lista, per alunno o per capitolo
+
+fr: Leçon 3 · <cite>Écrire une scène</cite>
+it: Lezione 3 · <cite>Scrivere una scena</cite>
+
+fr: <a href="https://iletaituneclasse.com/ressources/affiches.pdf">Quatre affiches pour la classe</a> : la scène, les chemins, les choix, écrire
+it: <a href="https://iletaituneclasse.com/ressources/affiches.pdf">Quattro cartelloni per la classe</a>: la scena, i percorsi, le scelte, scrivere
+
+fr: <a href="https://iletaituneclasse.com/ressources/sur-le-site.pdf">Fiche de l’élève <cite>J’écris sur le site</cite></a>, de l’entrée dans la classe au test du chapitre
+it: <a href="https://iletaituneclasse.com/ressources/sur-le-site.pdf">Scheda dell’alunno <cite>Scrivo sul sito</cite></a>, dall’ingresso nella classe alla prova del capitolo
+
+fr: <span class="n">9</span>Relire et faire reprendre
+it: <span class="n">9</span>Rileggere e far rivedere
+
+fr: Après la remise, vous validez la scène ou demandez une reprise ciblée. L’histoire d’abord, l’orthographe ensuite. Plutôt qu’un texte plus long, demandez de développer un point précis : un lieu, un dialogue, une émotion.
+it: Dopo l’invio, approvi la scena o chiedi una revisione mirata. Prima la storia, poi l’ortografia. Più che un testo più lungo, chiedi di sviluppare un punto preciso: un luogo, un dialogo, un’emozione.
+
+fr: Le Suivi, la remarque de reprise, <span class="ia">✦</span> la correction de l’orthographe
+it: Il Monitoraggio, l’osservazione per la revisione, <span class="ia">✦</span> la correzione dell’ortografia
+
+fr: <span class="n">10</span>Tester les chemins
+it: <span class="n">10</span>Provare i percorsi
+
+fr: Chaque élève joue son chapitre comme un lecteur et corrige ce qui ne raccorde pas. Vous jouez le livre entier, plusieurs fois : les liens entre chapitres, les blocages, la difficulté.
+it: Ogni alunno gioca il suo capitolo come un lettore e corregge quello che non torna. Tu giochi tutto il libro, più volte: i collegamenti tra capitoli, i blocchi, la difficoltà.
+
+fr: La lecture d’essai, et « Vérifier les chemins » dans le Livre
+it: La lettura di prova, e «Verificare i percorsi» nel Libro
+
+fr: <span class="t">Temps 4</span>Fabriquer le livre et le faire vivre
+it: <span class="t">Fase 4</span>Fare il libro e farlo vivere
+
+fr: <span class="n">11</span>Illustrer et mettre en page
+it: <span class="n">11</span>Illustrare e impaginare
+
+fr: Des dessins d’élèves ou des images créées avec l’IA, dans un style commun ; une couverture soignée. Les numéros se fixent à la toute fin.
+it: Disegni degli alunni o immagini create con l’IA, in uno stile comune; una copertina curata. I numeri si fissano solo alla fine.
+
+fr: Les images, importées ou <span class="ia">✦</span> créées, la couverture, « Mettre en page » dans le Livre
+it: Le immagini, importate o <span class="ia">✦</span> create, la copertina, «Impaginare» nel Libro
+
+fr: <span class="n">12</span>Préparer la commande et la diffusion
+it: <span class="n">12</span>Preparare l’ordine e la diffusione
+
+fr: Présentez le livre, proposez la précommande, en noir et blanc ou en couleur, l’achat restant facultatif. Vérifiez les autorisations, rendues au début du projet, avant d’imprimer ou de diffuser.
+it: Presenta il libro e proponi la prenotazione, in bianco e nero o a colori; l’acquisto resta facoltativo. Controlla le autorizzazioni, restituite all’inizio del progetto, prima di stampare o diffondere.
+
+fr: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles-bon.pdf">Bon de précommande</a>, deux par feuille, quand le prix du livre est connu
+it: <a href="https://iletaituneclasse.com/ressources/lettre-aux-familles-bon.pdf">Modulo di prenotazione</a>, due per foglio, quando si sa il prezzo del libro
+
+fr: <span class="n">13</span>Imprimer
+it: <span class="n">13</span>Stampare
+
+fr: Un exemplaire d’essai d’abord, pour vérifier et corriger. Avant les vacances d’été, prévoyez sa réception, le temps des corrections, puis la livraison de la commande finale.
+it: Prima una copia di prova, per controllare e correggere. Calcola i tempi prima delle vacanze estive: l’arrivo di questa copia, le correzioni, poi la consegna dell’ordine definitivo.
+
+fr: Le PDF prêt pour l’imprimeur
+it: Il PDF pronto per la stampa
+
+fr: <span class="n">14</span>Faire vivre le livre
+it: <span class="n">14</span>Far vivere il libro
+
+fr: Une lecture dans votre classe ou dans une autre, un exemplaire à la bibliothèque de l’école, le livre en ligne pour ceux qui ne l’ont pas acheté.
+it: Una lettura nella tua classe o in un’altra, una copia nella biblioteca della scuola, il libro online per chi non l’ha comprato.
+
+fr: Le partage privé, avec les comptes des élèves, ou dans la bibliothèque du site
+it: La condivisione privata, con gli accessi degli alunni, o nella biblioteca del sito
+
+fr: La méthode en détail, étape par étape : <a href="https://iletaituneclasse.com/guide">le guide</a>, <span class="adresse">iletaituneclasse.com/guide</span>
+it: Il metodo nei dettagli, tappa dopo tappa: <a href="https://iletaituneclasse.com/guide">la guida</a>, <span class="adresse">onceuponaclassroom.com/it</span>
+
+fr: Le déroulé du projet · page 2 sur 2 · iletaituneclasse.com
+it: Lo svolgimento del progetto · pagina 2 di 2 · onceuponaclassroom.com/it

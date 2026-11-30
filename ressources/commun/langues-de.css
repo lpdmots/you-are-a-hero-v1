@@ -1,0 +1,15 @@
+/* Retouches propres à l'allemand (F16, lot 9) : des mots plus longs dans les dessins et les cartes. */
+/* « schlechtes Ende » dans son cadre */
+html.lecon-1-livre-jeu .sauvegarde g[font-family="Andika"] text { font-size: 8.6px; }
+/* « Beobachten und nachdenken » à côté de son dessin, sur deux lignes */
+html.lecon-2-choix:not(.a-completer) .cartes.trois .carte-titre { flex-wrap: nowrap; }
+html.lecon-2-choix:not(.a-completer) .cartes.trois .carte-titre .rep { white-space: normal; }
+/* Affiche 1 : le choix et son repère sur une ligne, dans la marge de droite */
+html.affiches .scene .choix p { margin-right: -18mm; font-size: 19.5pt; }
+/* Les deux recherches sur un livre : le départ de l'arbre un peu plus petit */
+html.recherche-bouquin .arbre-porte text.donne { font-size: 3.1px; }
+/* Le rond à remplir reste au bout de son choix */
+html.lecon-1-livre-jeu.a-completer .choix p { font-size: 10pt; white-space: nowrap; }
+html.lecon-1-livre-jeu.a-completer .choix p .r { margin: 0 0 0 1mm; }
+/* Recherche « Bouquin », feuille de l'élève : de l'air au-dessus du pied */
+html.recherche-bouquin.a-completer .arbre-porte svg { max-height: 76mm; }

@@ -64,6 +64,7 @@
   color: var(--graphite-3);
 }
 .usage a {
+  white-space: nowrap;
   color: var(--graphite-2);
 }
 .dragon {
@@ -290,6 +291,32 @@
 .versions :global(.ic) {
   width: 16px;
   height: 16px;
+}
+
+/* Deux papiers pour une feuille (F16.4) : le bouton de l'A4, puis le même PDF en Letter, accolé */
+.deuxPapiers {
+  display: inline-flex;
+  max-width: 100%;
+}
+.deuxPapiers :global(.btn):first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.deuxPapiers .letter {
+  flex: none;
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  font-weight: 500;
+  color: var(--graphite-2);
+}
+.deuxPapiers :global(.btn):is(:hover, :focus-visible) {
+  position: relative;
+  z-index: 1;
+}
+.papier {
+  font-weight: 500;
+  color: var(--graphite-3);
 }
 
 /* Une ressource qui ne sert qu'avec l'outil (F14-AC57) : la marque du dragon-livre et son nom */

@@ -12,7 +12,7 @@ export const guide: PagesPubliques["guide"] = {
       "Un librogame, o libro-gioco, è un racconto diviso in scene numerate in cui il lettore sceglie come proseguire: alla fine di una scena va al numero della sua scelta. Si parla anche di storia interattiva o di racconto a bivi. Scriverlo con la classe significa inventare insieme l’avventura, poi dividersi la scrittura delle scene, che l’insegnante collega in un solo libro.",
     auteur: "Di Nicolas Coussot, maestro francese di scuola primaria, sei anni di librogame con la sua classe.",
     avantDeCommencer:
-      "Questa guida raccoglie quello che ho imparato in sei anni di librogame con i miei alunni: quello che è riuscito e quello che ho sbagliato. Non sono regole: ogni classe è diversa, e troverai di certo altri modi di procedere. Prendi quello che ti serve. La maggior parte delle domande vale anche per una storia classica (→ histoire-classique).",
+      "Questa guida raccoglie quello che ho imparato in sei anni di librogame con i miei alunni: quello che è riuscito e quello che ho sbagliato. Non sono regole: ogni classe è diversa, e troverai di certo altri modi di procedere. Prendi quello che ti serve. Le lezioni, le schede e i cartelloni da stampare sono nella pagina [Risorse](/ressources). La maggior parte delle domande vale anche per una storia classica (→ histoire-classique).",
     enBref: [
       { chiffre: "1-3 mesi", texte: "di scrittura con la classe: da sei a quattordici settimane per un primo libro, tre mesi per un libro lungo.", partie: 11 },
       { chiffre: "20 ore", texte: "di lavoro per te su un libro lungo: preparare la struttura del libro e le consegne, rileggere, aggiungere le illustrazioni; non solo correggere testi.", partie: 11 },
@@ -135,7 +135,7 @@ export const guide: PagesPubliques["guide"] = {
             sorte: "paragraphe",
             tete: "Poi smontate il meccanismo.",
             texte:
-              "In un’altra lezione, riprendete un libro semplice: dove i percorsi si separano e si ricongiungono, come funzionano gli oggetti, dove portano le scelte. Confrontate i tipi di scelte incontrati. Chiedi alla classe che cosa le è piaciuto e che cosa non vuole nel suo libro: questo elenco le servirà per fissare le sue regole.",
+              "In un’altra lezione, riprendete un libro semplice: dove i percorsi si separano e si ricongiungono, come funzionano gli oggetti, dove portano le scelte. Confrontate i tipi di scelte incontrati. Chiedi alla classe che cosa le è piaciuto e che cosa non vuole nel suo libro: questo elenco le servirà per fissare le sue regole. Una [scheda di ricerca e due lezioni da stampare](/ressources#decouvrir-le-genre) accompagnano questo lavoro.",
           },
           {
             sorte: "paragraphe",
@@ -226,7 +226,7 @@ export const guide: PagesPubliques["guide"] = {
           {
             sorte: "paragraphe",
             tete: "Una consegna e una lista di controllo per ogni scena.",
-            texte: "La consegna riassume che cosa deve succedere; la lista aiuta l’alunno a controllare gli elementi di scrittura richiesti.",
+            texte: "La consegna riassume che cosa deve succedere; la lista aiuta l’alunno a controllare gli elementi di scrittura richiesti. La lezione [*Scrivere una scena*](/ressources#lecon-3-scene) gli mostra come costruirla.",
           },
           {
             sorte: "exemple",
@@ -355,7 +355,7 @@ export const guide: PagesPubliques["guide"] = {
           {
             sorte: "paragraphe",
             tete: "Cinque spunti per immaginare le scelte.",
-            texte: "Davanti a un ostacolo, gli alunni possono aiutarsi con qualche domanda per trovare idee:",
+            texte: "Davanti a un ostacolo, gli alunni possono aiutarsi con qualche domanda per trovare idee (le riprendono la lezione [*Le scelte*](/ressources#lecon-2-choix) e la scheda [*Il mio capitolo*](/ressources#mon-chapitre)):",
           },
           {
             sorte: "liste",
@@ -364,7 +364,7 @@ export const guide: PagesPubliques["guide"] = {
               "**Cambiare metodo** — *Come agire?* Scalare un muro o convincere la guardia a farti passare.",
               "**Osservare e riflettere** — *Quale indizio usare?* Esaminare i simboli di una porta o provare ad aprirla subito.",
               "**Trovare un compromesso** — *Che cosa sacrificare per ottenere altro?* Attraversare una zona pericolosa per recuperare un oggetto o guadagnare tempo evitandola.",
-              "**Assumere un atteggiamento** — *Come reagire?* Aiutare uno sconosciuto o continuare la missione.",
+              "**Scegliere un atteggiamento** — *Come reagire?* Aiutare uno sconosciuto o continuare la missione.",
             ],
           },
           {
@@ -651,7 +651,7 @@ export const guide: PagesPubliques["guide"] = {
             sorte: "paragraphe",
             tete: "Le autorizzazioni.",
             texte:
-              "I testi e i disegni degli alunni sono protetti dal diritto d’autore. Prima di stampare o di diffondere il libro, chiedi le autorizzazioni scritte necessarie agli alunni e alle loro famiglie, precisando gli usi previsti: stampa, condivisione privata o pubblicazione online. Falle firmare già a inizio anno: il giorno in cui il libro sarà pronto non mancherà niente.",
+              "I testi e i disegni degli alunni sono protetti dal diritto d’autore. Prima di stampare o di diffondere il libro, chiedi le autorizzazioni scritte necessarie agli alunni e alle loro famiglie, precisando gli usi previsti: stampa, condivisione privata o pubblicazione online. La [lettera alle famiglie](/ressources#lettre-aux-familles) contiene l’autorizzazione da ritagliare: falla firmare già a inizio anno, e il giorno in cui il libro sarà pronto non mancherà niente.",
           },
           {
             sorte: "encart",

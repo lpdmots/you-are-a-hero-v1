@@ -48,7 +48,7 @@ export const presentation: PagesPubliques["presentation"] = {
     accueil: ["Inicio", "la herramienta, los dos tipos de historia, un proyecto en tres pasos, libros de clase, los precios."],
     bibliotheque: ["La biblioteca", "librojuegos e historias clásicas escritos por clases con la herramienta, para leer en línea gratis, sin cuenta; de momento, en francés."],
     aide: ["Ayuda", "las preguntas frecuentes (edad de los alumnos, duración de un proyecto, material, precio) y los modelos para descargar."],
-    ressources: "lecciones, fichas de trabajo, carteles y carta a las familias para imprimir, gratis, ordenados por momento del proyecto; de momento, en francés.",
+    ressources: "lecciones, fichas de investigación, carteles y carta a las familias para imprimir, gratis, ordenados por momento del proyecto, con la relación con el currículo.",
     guide: "el método de un maestro de Primaria, en quince preguntas, de la lectura de librojuegos a la impresión; con sus cifras reales (seis años de libros, dos libros de 213 y 323 escenas).",
     auteurSeul: "para un adulto que escribe por su cuenta su librojuego, sin clase; los caminos, la escritura de las escenas, el PDF para imprimir.",
     professeurs: "para docentes de idiomas: el idioma del libro, el de las pantallas, lo que escribe cada nivel.",

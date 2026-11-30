@@ -1,0 +1,230 @@
+fr: Mon chapitre — préparer ses obstacles et ses choix
+de: Mein Kapitel — Hindernisse und Entscheidungen vorbereiten
+
+fr: Préparer l’écriture · fiche de l’élève<span class="seul-complet"> · exemple rempli</span>
+de: Das Schreiben vorbereiten · Arbeitsblatt<span class="seul-complet"> · ausgefülltes Beispiel</span>
+
+fr: Mon chapitre
+de: Mein Kapitel
+
+fr: Avant d’écrire, je prépare mon chapitre : ce qui arrive au héros, les obstacles qu’il rencontre, ce qu’il peut gagner ou perdre.
+de: Vor dem Schreiben bereite ich mein Kapitel vor: was der Held erlebt, auf welche Hindernisse er stößt, was er gewinnen oder verlieren kann.
+
+fr: Titre du chapitre
+de: Titel des Kapitels
+
+fr: La route du château
+de: Der Weg zum Schloss
+
+fr: Prénom(s)
+de: Vorname(n)
+
+fr: Inès et Noé
+de: Emma und Noah
+
+fr: <span class="n">1</span>Mon chapitre en bref
+de: <span class="n">1</span>Mein Kapitel in Kürze
+
+fr: Où se passe-t-il ?
+de: Wo spielt es?
+
+fr: Entre la forêt et le château.
+de: Zwischen dem Wald und dem Schloss.
+
+fr: Qui le héros rencontre-t-il ?
+de: Wen trifft der Held?
+
+fr: Un pêcheur, puis le garde du château.
+de: Einen Fischer, dann die Wache am Schloss.
+
+fr: Que doit-il réussir dans ce chapitre ?
+de: Was muss er in diesem Kapitel schaffen?
+
+fr: Entrer discrètement dans le château avant la nuit et rejoindre l’escalier de la grande tour.
+de: Vor der Nacht heimlich ins Schloss kommen und die Treppe zum großen Turm erreichen.
+
+fr: <span class="n">2</span>Le chemin du héros
+de: <span class="n">2</span>Der Weg des Helden
+
+fr: Le début et la fin sont décidés avec la classe. Entre les deux : <strong>qu’est-ce qui pourrait empêcher le héros de réussir ?</strong> J’imagine plusieurs obstacles. Ensuite, nous choisirons ceux que je garde.
+de: Anfang und Ende legen wir mit der Klasse fest. Und dazwischen: <strong>Was könnte den Helden daran hindern, es zu schaffen?</strong> Ich denke mir mehrere Hindernisse aus. Dann wählen wir aus, welche ich behalte.
+
+fr: Au début <span class="aide-champ">D’où arrive le héros ? Qu’a-t-il avec lui ?</span>
+de: Am Anfang <span class="aide-champ">Woher kommt der Held? Was hat er dabei?</span>
+
+fr: Le héros sort de la forêt avec sa carte dans son sac. Le soleil se couche bientôt.
+de: Der Held kommt mit seiner Karte im Rucksack aus dem Wald. Bald geht die Sonne unter.
+
+fr: Obstacle
+de: Hindernis
+
+fr: La rivière à traverser : le pont est cassé.
+de: Der Fluss: Die Brücke ist kaputt.
+
+fr: Le garde qui surveille la porte du château.
+de: Die Wache am Schlosstor.
+
+fr: Dans la cour, un chien dort devant l’escalier.
+de: Im Hof schläft ein Hund vor der Treppe.
+
+fr: À la fin <span class="aide-champ">Où est le héros ? Vers où repart-il ?</span>
+de: Am Ende <span class="aide-champ">Wo ist der Held? Wohin geht er weiter?</span>
+
+fr: Le héros est entré dans le château. Il monte vers la grande tour.
+de: Der Held ist im Schloss. Er steigt zum großen Turm hinauf.
+
+fr: <span class="n">3</span>Ce que le héros peut gagner ou perdre
+de: <span class="n">3</span>Was der Held gewinnen oder verlieren kann
+
+fr: Il peut gagner <span class="aide-champ">un objet, un ami, des points…</span>
+de: Er kann gewinnen <span class="aide-champ">Dinge, Freunde, Punkte …</span>
+
+fr: Une lanterne, l’aide du pêcheur.
+de: Eine Laterne, die Hilfe des Fischers.
+
+fr: Il peut perdre <span class="aide-champ">un objet, du temps, des points…</span>
+de: Er kann verlieren <span class="aide-champ">Dinge, Zeit, Punkte …</span>
+
+fr: Son sac et sa carte, du temps.
+de: Seinen Rucksack und seine Karte, Zeit.
+
+fr: Ensuite, je prépare une feuille pour chaque obstacle gardé.
+de: Danach bereite ich für jedes ausgewählte Hindernis ein Blatt vor.
+
+fr: Il était une classe
+de: Once Upon a Classroom
+
+fr: Mon chapitre · page 1 sur 2 · iletaituneclasse.com
+de: Mein Kapitel · Seite 1 von 2 · onceuponaclassroom.com/de
+
+fr: Mon chapitre · une feuille par obstacle<span class="seul-complet"> · exemple rempli</span>
+de: Mein Kapitel · ein Blatt pro Hindernis<span class="seul-complet"> · ausgefülltes Beispiel</span>
+
+fr: Un obstacle
+de: Ein Hindernis
+
+fr: Obstacle n°
+de: Hindernis Nr.
+
+fr: Chapitre
+de: Kapitel
+
+fr: Noé
+de: Noah
+
+fr: Qu’est-ce qui empêche le héros d’avancer ? <span class="aide-champ">Où est-il ? Qui ou quoi lui barre la route ?</span>
+de: Was hindert den Helden am Weitergehen? <span class="aide-champ">Wo ist er? Wer oder was versperrt den Weg?</span>
+
+fr: À la porte du château, le garde refuse les voyageurs, mais laisse entrer les livraisons de foin.
+de: Am Schlosstor lässt die Wache keine Reisenden durch, aber die Karren mit Heu dürfen hinein.
+
+fr: <strong>Trois façons de réagir.</strong> Le lecteur en choisira une.
+de: <strong>Drei Reaktionen.</strong> Der Leser wählt eine davon.
+
+fr: Je les dis à voix haute : « Si le héros…, alors… ». J’utilise les règles décidées avec la classe.
+de: Ich sage sie laut: „Wenn der Held …, dann …“. Ich benutze die Spielregeln unseres Buches.
+
+fr: Des idées : Où aller ? · Comment agir ? · Quel indice utiliser ? · Que sacrifier ? · Comment réagir ?
+de: Ideen: Wohin gehen? · Wie handeln? · Welchen Hinweis nutzen? · Was opfern? · Wie reagieren?
+
+fr: Choix
+de: Wahl
+
+fr: Si le héros
+de: Wenn der Held
+
+fr: se cache dans le foin d’une charrette,
+de: sich im Heu auf einem Karren versteckt,
+
+fr: alors
+de: dann
+
+fr: la charrette entre dans la cour. Il passe sans être vu.
+de: fährt der Karren in den Hof. Niemand sieht den Helden.
+
+fr: Ce qui change
+de: Was sich ändert
+
+fr: Rien.
+de: Nichts.
+
+fr: Ce qui aide à choisir
+de: Was dem Leser hilft
+
+fr: Le garde laisse entrer le foin.
+de: Die Wache lässt das Heu durch.
+
+fr: Ce choix est…
+de: Das ist …
+
+fr: bon
+de: gut
+
+fr: mauvais
+de: schlecht
+
+fr: risqué
+de: riskant
+
+fr: coûteux
+de: teuer
+
+fr: Suite
+de: Danach
+
+fr: continue au n°
+de: weiter bei Nr.
+
+fr: recommence ici
+de: noch einmal hier
+
+fr: autre :
+de: anderes:
+
+fr: attend la relève des gardes,
+de: auf die Ablösung der Wache wartet,
+
+fr: il se glisse dans la cour pendant leur discussion.
+de: schlüpft er in den Hof, während die Wachen reden.
+
+fr: Il perd vingt minutes.
+de: Er verliert zwanzig Minuten.
+
+fr: Le garde : « Relève dans vingt minutes ! »
+de: Die Wache: „Ablösung in zwanzig Minuten!“
+
+fr: profite d’un moment pour courir,
+de: einen Moment abpasst und losrennt,
+
+fr: Dé : 4 à 6, il entre ; 1 à 3, le garde le repousse dehors.
+de: Würfel: Bei 4 bis 6 ist er drin, bei 1 bis 3 jagt ihn die Wache weg.
+
+fr: Repoussé, il perd vingt minutes.
+de: Verjagt: Er verliert zwanzig Minuten.
+
+fr: Le garde s’écarte, puis revient vite.
+de: Die Wache geht nur kurz weg.
+
+fr: Je vérifie mes choix
+de: Ich prüfe meine Entscheidungen
+
+fr: Le lecteur comprend ce qu’il peut tenter.
+de: Der Leser versteht, was er tun kann.
+
+fr: Une information ou le bon sens l’aide à choisir.
+de: Ein Hinweis oder Nachdenken hilft ihm.
+
+fr: Les conséquences sont variées.
+de: Die Folgen sind verschieden.
+
+fr: Au moins un choix permet de franchir l’obstacle.
+de: Mindestens eine Entscheidung führt weiter.
+
+fr: Les dangers importants sont annoncés avant le choix.
+de: Große Gefahren werden vor der Entscheidung angekündigt.
+
+fr: Mon chapitre · page 2 sur 2, à photocopier pour chaque obstacle · iletaituneclasse.com
+de: Mein Kapitel · Seite 2 von 2, für jedes Hindernis kopieren · onceuponaclassroom.com/de
+
+fr: Mon chapitre · un obstacle · iletaituneclasse.com
+de: Mein Kapitel · ein Hindernis · onceuponaclassroom.com/de

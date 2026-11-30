@@ -1,0 +1,293 @@
+fr: Leçon 3 — Écrire une scène
+es: Lección 3 — Escribir una escena
+
+fr: Leçon 3 · écrire un livre-jeu<span class="seul-a-completer"> · à compléter</span>
+es: Lección 3 · escribir un librojuego<span class="seul-a-completer"> · para completar</span>
+
+fr: Écrire une scène
+es: Escribir una escena
+
+fr: Avant d’écrire, je lis ma consigne et les cases « J’ai pensé à ». Je raconte ensuite ma scène pour que le lecteur la vive comme s’il y était.
+es: Antes de escribir, leo mi consigna y las casillas de «Me he acordado de». Luego cuento mi escena como si el lector estuviera allí.
+
+fr: <span class="n">1</span>D’où part ma scène, où elle s’arrête
+es: <span class="n">1</span>Dónde empieza mi escena y dónde se detiene
+
+fr: Mots à placer : <em>tous · choisir · les scènes d’avant · la suite</em>
+es: Palabras para colocar: <em>todos · elegir · las escenas anteriores · la continuación</em>
+
+fr: La scène 12, ma scène 8, puis les choix
+es: La escena 12, mi escena 8 y después las opciones
+
+fr: Scène 12
+es: Escena 12
+
+fr: Si tu prends la barque, va au 8.
+es: Si subes a la barca, ve al 8.
+
+fr: Scène 8 · ma scène
+es: Escena 8 · mi escena
+
+fr: Le héros prend la barque… jusqu’au prochain choix.
+es: El héroe sube a la barca… hasta el momento de elegir.
+
+fr: Les choix
+es: Las opciones
+
+fr: Ajoutés par l’enseignant, avec ce que le lecteur gagne ou perd
+es: Añadidas por el docente, con lo que el lector gana o pierde
+
+fr: Je relis <strong><span class="rep">les scènes d’avant</span></strong> pour raccorder ma scène à <strong><span class="rep">tous</span></strong> les chemins d’arrivée.
+es: Releo <strong><span class="rep">las escenas anteriores</span></strong> para enlazar mi escena con <strong><span class="rep">todos</span></strong> los caminos de llegada.
+
+fr: Dans une scène à choix, je m’arrête au moment de <span class="colle"><strong><span class="rep">choisir</span></strong> :</span> je laisse le lecteur décider sans dévoiler <span class="colle"><strong><span class="rep">la suite</span></strong>.</span>
+es: En una escena con opciones, me detengo en el momento de <span class="colle"><strong><span class="rep">elegir</span></strong>:</span> dejo decidir al lector sin revelar <span class="colle"><strong><span class="rep">la continuación</span></strong>.</span>
+
+fr: Certaines scènes commencent l’histoire, la terminent ou conduisent directement à la suite. Ma consigne me l’indique.
+es: Algunas escenas empiezan o terminan la historia, o llevan directamente a otra. Lo dice mi consigna.
+
+fr: <span class="n">2</span>Un modèle pour écrire une scène à choix
+es: <span class="n">2</span>Un modelo para escribir una escena con opciones
+
+fr: Je <strong>raconte l’arrivée</strong> du héros : il fait ce que le lecteur a choisi.
+es: <strong>Cuento la llegada</strong> del héroe: hace lo que el lector eligió.
+
+fr: Je <strong>décris ce qu’il découvre</strong> : ce qu’il voit, entend, trouve.
+es: <strong>Describo lo que descubre</strong>: lo que ve, oye o encuentra.
+
+fr: Je <strong>raconte ce qui se passe</strong> : une difficulté, une rencontre, une surprise.
+es: <strong>Cuento lo que pasa</strong>: una dificultad, un encuentro, una sorpresa.
+
+fr: Je <strong>prépare le prochain choix</strong> : il faut décider, et un indice peut aider.
+es: <strong>Preparo las opciones</strong>: hay que decidir, y una pista puede ayudar.
+
+fr: La scène 8
+es: La escena 8
+
+fr: <span class="r r-marge">1</span>Tu détaches la vieille barque du saule et tu montes à bord. Elle tangue un peu, puis se stabilise.
+es: <span class="r r-marge">1</span>Desatas del sauce la vieja barca y subes a bordo. Se balancea un poco y luego se estabiliza.
+
+fr: <span class="r r-marge">2</span>Au fond, sous une couverture humide, tu découvres une lanterne en cuivre. Elle sent encore l’huile.
+es: <span class="r r-marge">2</span>En el fondo, bajo una manta húmeda, descubres un farol de cobre. Todavía huele a aceite.
+
+fr: <span class="r r-marge">3</span>Tu rames de toutes tes forces. Le courant pousse la barque de côté, l’eau clapote contre le bois, et tes bras commencent à brûler. Enfin, la coque racle les galets de l’autre rive.
+es: <span class="r r-marge">3</span>Remas con todas tus fuerzas. La corriente empuja la barca hacia un lado, el agua chapotea contra la madera y los brazos empiezan a arderte. Por fin, el casco raspa las piedras de la otra orilla.
+
+fr: <span class="r r-marge">4</span>Le soleil touche déjà les collines. Pour rejoindre le village avant la nuit, le sentier de la forêt est le plus court. Mais <u>un long hurlement en monte</u>, et tu frissonnes. Un autre chemin rejoint le village en passant par le vieux moulin.
+es: <span class="r r-marge">4</span>El sol ya roza las colinas. Para llegar al pueblo antes de que anochezca, el sendero del bosque es el más corto. Pero <u>de allí sale un largo aullido</u> y te estremeces. Otro camino llega al pueblo pasando por el viejo molino.
+
+fr: Ajoutés par l’enseignant
+es: Añadidas por el docente
+
+fr: Si tu prends le sentier de la forêt, va au <b>27</b>.
+es: Si tomas el sendero del bosque, ve al <b>27</b>.
+
+fr: Si tu suis le chemin du moulin, va au <b>15</b>.
+es: Si sigues el camino del molino, ve al <b>15</b>.
+
+fr: La scène 8 est découpée et mélangée : écris dans chaque rond le numéro de son moment.
+es: La escena 8 está cortada y desordenada: escribe en cada círculo el número de su momento.
+
+fr: Tu rames de toutes tes forces. Le courant pousse la barque de côté, l’eau clapote contre le bois, et tes bras commencent à brûler. Enfin, la coque racle les galets de l’autre rive.
+es: Remas con todas tus fuerzas. La corriente empuja la barca hacia un lado, el agua chapotea contra la madera y los brazos empiezan a arderte. Por fin, el casco raspa las piedras de la otra orilla.
+
+fr: Le soleil touche déjà les collines. Pour rejoindre le village avant la nuit, le sentier de la forêt est le plus court. Mais un long hurlement en monte, et tu frissonnes. Un autre chemin rejoint le village en passant par le vieux moulin.
+es: El sol ya roza las colinas. Para llegar al pueblo antes de que anochezca, el sendero del bosque es el más corto. Pero de allí sale un largo aullido y te estremeces. Otro camino llega al pueblo pasando por el viejo molino.
+
+fr: Tu détaches la vieille barque du saule et tu montes à bord. Elle tangue un peu, puis se stabilise.
+es: Desatas del sauce la vieja barca y subes a bordo. Se balancea un poco y luego se estabiliza.
+
+fr: Au fond, sous une couverture humide, tu découvres une lanterne en cuivre. Elle sent encore l’huile.
+es: En el fondo, bajo una manta húmeda, descubres un farol de cobre. Todavía huele a aceite.
+
+fr: À la fin de la scène, ajoutés par l’enseignant
+es: Al final de la escena, añadidas por el docente
+
+fr: Si tu prends le sentier de la forêt, va au <b>27</b>. · Si tu suis le chemin du moulin, va au <b>15</b>.
+es: Si tomas el sendero del bosque, ve al <b>27</b>. · Si sigues el camino del molino, ve al <b>15</b>.
+
+fr: Il était une classe
+es: Once Upon a Classroom
+
+fr: Leçon 3 · page 1 sur 3 · iletaituneclasse.com
+es: Lección 3 · página 1 de 3 · onceuponaclassroom.com/es
+
+fr: Leçon 3 · écrire une scène<span class="seul-a-completer"> · à compléter</span>
+es: Lección 3 · escribir una escena<span class="seul-a-completer"> · para completar</span>
+
+fr: Pour <strong>développer</strong> mon texte, j’ajoute des détails qui font vivre la scène.
+es: Para <strong>ampliar</strong> mi texto, añado detalles que dan vida a la escena.
+
+fr: <span class="n">3</span>Décrire un lieu avec ses sens
+es: <span class="n">3</span>Describir un lugar con los sentidos
+
+fr: Mots à placer : <em>je sens · je vois · je touche · j’entends</em>
+es: Palabras para colocar: <em>huelo · veo · toco · oigo</em>
+
+fr: Je vois
+es: Veo
+
+fr: Le soleil touche déjà les collines.
+es: El sol ya roza las colinas.
+
+fr: J’entends
+es: Oigo
+
+fr: L’eau clapote contre le bois.
+es: El agua chapotea contra la madera.
+
+fr: Je sens
+es: Huelo
+
+fr: La lanterne sent encore l’huile.
+es: El farol todavía huele a aceite.
+
+fr: Je touche
+es: Toco
+
+fr: La couverture est humide.
+es: La manta está húmeda.
+
+fr: Deux ou trois détails suffisent : je choisis ceux qui comptent.
+es: Dos o tres detalles bastan: elijo los que importan.
+
+fr: <span class="n">4</span>Faire vivre un personnage
+es: <span class="n">4</span>Dar vida a un personaje
+
+fr: Mots à placer : <em>ce qu’il fait · comment il parle · à quoi il ressemble</em>
+es: Palabras para colocar: <em>lo que hace · cómo habla · qué aspecto tiene</em>
+
+fr: Les trois façons de faire vivre le pêcheur
+es: Las tres maneras de dar vida al pescador
+
+fr: À quoi il ressemble
+es: Qué aspecto tiene
+
+fr: Un vieux pêcheur à la barbe grise.
+es: Un viejo pescador de barba gris.
+
+fr: Ce qu’il fait
+es: Lo que hace
+
+fr: Il répare son filet, lève les yeux et sourit.
+es: Repara su red, levanta la vista y sonríe.
+
+fr: Comment il parle
+es: Cómo habla
+
+fr: « Tu peux l’utiliser pour traverser », dit-il.
+es: —Puedes usarla para cruzar —dice.
+
+fr: Rappel · le dialogue
+es: Recuerda · el diálogo
+
+fr: Les paroles se placent entre guillemets : « … ». Dans un échange, chaque nouvelle réplique commence par un tiret : —. Un verbe de parole dit qui parle : <em>dit, demande, murmure, crie…</em>
+es: Cuando habla un personaje, empiezo una línea nueva con una raya (—) pegada a la palabra. Otra raya anuncia quién habla, con un verbo de habla: <em>dice, pregunta, grita…</em>
+
+fr: <span class="n">5</span>Montrer une émotion
+es: <span class="n">5</span>Mostrar una emoción
+
+fr: Je peux faire comprendre une émotion par les <strong>réactions</strong> du héros.
+es: Puedo hacer entender una emoción con las <strong>reacciones</strong> del héroe.
+
+fr: Je nomme
+es: La nombro
+
+fr: Je montre
+es: La muestro
+
+fr: Tu as peur.
+es: Tienes miedo.
+
+fr: Ton cœur bat très fort. Tu recules d’un pas.
+es: El corazón te late muy fuerte. Das un paso atrás.
+
+fr: Tu es en colère.
+es: Sientes rabia.
+
+fr: Tu serres les poings et les dents.
+es: Aprietas los puños y los dientes.
+
+fr: Tu es content.
+es: Sientes alegría.
+
+fr: Tu sautes sur place en riant.
+es: Das saltos y te ríes.
+
+fr: Je m’entraîne
+es: Practico
+
+fr: Développe ce passage avec au moins deux sens et une émotion à faire deviner.
+es: Amplía este fragmento con al menos dos sentidos y una emoción que haya que adivinar.
+
+fr: Tu entres dans la grotte. Il fait noir. Tu avances.
+es: Entras en la cueva. Está oscuro. Avanzas.
+
+fr: Tu entres dans la grotte. L’air est froid et sent la terre mouillée. Quelque part, une goutte tombe : plic… plic… Tu poses la main sur la paroi glissante et tu avances à petits pas, le souffle court.
+es: Entras en la cueva. El aire es frío y huele a tierra mojada. En algún sitio cae una gota: plic… plic… Apoyas la mano en la pared resbaladiza y avanzas despacito, casi sin respirar.
+
+fr: Leçon 3 · page 2 sur 3 · iletaituneclasse.com
+es: Lección 3 · página 2 de 3 · onceuponaclassroom.com/es
+
+fr: <span class="n">6</span>Rester fidèle à notre livre
+es: <span class="n">6</span>Ser fiel a nuestro libro
+
+fr: Mots à placer : <em>noms · demande · temps · façon de raconter</em>
+es: Palabras para colocar: <em>nombres · pregunto · tiempo · manera de contar</em>
+
+fr: Je garde la même <strong><span class="rep">façon de raconter</span></strong> et le même <strong><span class="rep">temps</span></strong> que tout le livre. <span class="contexte-exemple">Dans un livre écrit avec « tu », au présent :</span> <span class="exemple oui">Tu montes dans la barque.</span> <span class="exemple non">Il monta dans la barque.</span>
+es: Mantengo la misma <strong><span class="rep">manera de contar</span></strong> y el mismo <strong><span class="rep">tiempo</span></strong> que el libro. <span class="contexte-exemple">En un libro escrito con «tú», en presente:</span> <span class="exemple oui">Subes a la barca.</span> <span class="exemple non">Él subió a la barca.</span>
+
+fr: J’utilise les <strong><span class="rep">noms</span></strong> de la fiche de notre histoire : personnages, lieux, objets.
+es: Uso los <strong><span class="rep">nombres</span></strong> de la ficha de nuestra historia: personajes, lugares, objetos.
+
+fr: Pour ajouter un personnage ou un objet important, je <strong><span class="rep">demande</span></strong> d’abord.
+es: Para añadir un personaje o un objeto importante, primero <strong><span class="rep">pregunto</span></strong>.
+
+fr: Si l’on peut arriver par le pont ou en barque, je n’impose pas une arrivée en barque.
+es: Si se puede llegar por el puente o en barca, no impongo una llegada en barca.
+
+fr: Réécris cette phrase avec « tu », au présent : <span class="livre">Il ouvrit la porte et entra dans la cabane.</span>
+es: Vuelve a escribir esta frase con «tú», en presente: <span class="livre">Él abrió la puerta y entró en la cabaña.</span>
+
+fr: Tu ouvres la porte et tu entres dans la cabane.
+es: Abres la puerta y entras en la cabaña.
+
+fr: <span class="n">7</span>Glisser un indice
+es: <span class="n">7</span>Dejar una pista
+
+fr: Mots à placer : <em>remarque · décider · dévoiler</em>
+es: Palabras para colocar: <em>descubre · decidir · revelar</em>
+
+fr: L’indice aide le lecteur à <span class="colle"><strong><span class="rep">décider</span></strong>.</span> Le héros le <strong><span class="rep">remarque</span></strong> dans le récit.
+es: La pista ayuda al lector a <span class="colle"><strong><span class="rep">decidir</span></strong>.</span> El héroe la <strong><span class="rep">descubre</span></strong> en el relato.
+
+fr: Il fait deviner un danger ou une chance, sans <strong><span class="rep">dévoiler</span></strong> ce qui va arriver. <span class="exemple oui">Un long hurlement monte de la forêt. Tu frissonnes.</span> <span class="exemple non">Ne va pas dans la forêt : il y a des loups.</span>
+es: Deja adivinar un peligro o una oportunidad, sin <strong><span class="rep">revelar</span></strong> lo que va a pasar. <span class="exemple oui">Un largo aullido sale del bosque. Te estremeces.</span> <span class="exemple non">No vayas al bosque: hay lobos.</span>
+
+fr: Devant deux portes, écris une phrase qui fait deviner un danger derrière l’une d’elles.
+es: Hay dos puertas. Escribe una frase que deje adivinar un peligro detrás de una de ellas.
+
+fr: Derrière la porte de gauche, tu entends un grognement sourd.
+es: Detrás de la puerta de la izquierda, oyes un gruñido sordo.
+
+fr: <span class="n">8</span>Me relire
+es: <span class="n">8</span>Releer mi texto
+
+fr: Mots à placer : <em>l’orthographe · l’histoire · ma consigne</em>
+es: Palabras para colocar: <em>la ortografía · la historia · mi consigna</em>
+
+fr: Je relis <strong><span class="rep">ma consigne</span></strong> et je coche les cases « J’ai pensé à » qui sont dessous.
+es: Releo <strong><span class="rep">mi consigna</span></strong> y marco las casillas de «Me he acordado de» que están debajo.
+
+fr: Je relis <span class="colle"><strong><span class="rep">l’histoire</span></strong> :</span> je vérifie les raccords, la fin de ma scène et les indices prévus.
+es: Releo <span class="colle"><strong><span class="rep">la historia</span></strong>:</span> compruebo los enlaces, el final de mi escena y las pistas previstas.
+
+fr: Ensuite seulement, je corrige <span class="colle"><strong><span class="rep">l’orthographe</span></strong>.</span>
+es: Solo después corrijo <span class="colle"><strong><span class="rep">la ortografía</span></strong>.</span>
+
+fr: À toi d’écrire ta scène !
+es: ¡Ahora escribe tú tu escena!
+
+fr: Leçon 3 · page 3 sur 3 · iletaituneclasse.com
+es: Lección 3 · página 3 de 3 · onceuponaclassroom.com/es

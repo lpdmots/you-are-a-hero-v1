@@ -38,7 +38,7 @@ const conditions: Document = {
       titre: "Was Sie einstellen",
       paragraphes: [
         "Texte, Bilder und Bücher gehören weiter ihren Urhebern. Sie geben dem Herausgeber nur das Recht, sie für Sie zu speichern, anzuzeigen und als Buch zu gestalten, solange Ihr Konto besteht.",
-        "Sie sind verantwortlich für das, was Sie und Ihre Schülerinnen und Schüler einstellen. Bevor Sie ein Buch für die Bibliothek der Website vorschlagen, lassen Sie die Einwilligung zur Veröffentlichung von den Sorgeberechtigten unterschreiben.",
+        "Sie sind verantwortlich für das, was Sie und Ihre Schülerinnen und Schüler einstellen. Bevor Sie ein Buch für die Bibliothek der Website vorschlagen, lassen Sie die Einwilligung zur Veröffentlichung von den Sorgeberechtigten unterschreiben: Eine Vorlage finden Sie in der Hilfe.",
       ],
     },
     {
