@@ -5,31 +5,31 @@
       "id": "p01",
       "avant": 1.2,
       "apres": 1.7,
-      "texte": "Stellen Sie sich vor: Ihre Klasse schreibt dieses Jahr ihr eigenes Buch! <break time=\"0.5s\" /> Eine klassische Geschichte… oder ein Spielbuch, in dem der Leser seinen Weg wählt."
+      "texte": "Stellen Sie sich vor: Ihre Klasse schreibt dieses Jahr ihr eigenes Buch! <break time=\"0.3s\" /> Eine klassische Geschichte… oder ein Spielbuch, in dem der Leser seinen Weg wählt."
     },
     {
       "id": "p07",
       "avant": 0.9,
       "apres": 1.9,
-      "texte": "Alles beginnt an der Tafel. <break time=\"0.5s\" /> Schritt für Schritt erfindet die Klasse die Welt, die Helden, das Ziel und die Orte des Abenteuers. <break time=\"0.6s\" /> Die Klasse macht Vorschläge. <break time=\"0.4s\" /> Sie halten das Beste fest. <break time=\"0.7s\" /> Und fehlt einmal der Einfall, hat die KI neue Ideen für Sie."
+      "texte": "Alles beginnt an der Tafel. <break time=\"0.3s\" /> Schritt für Schritt erfindet die Klasse die Welt, die Helden, das Ziel und die Orte des Abenteuers. <break time=\"0.4s\" /> Die Klasse macht Vorschläge. <break time=\"0.3s\" /> Sie halten das Beste fest. <break time=\"0.4s\" /> Und fehlt einmal der Einfall, hat die KI neue Ideen für Sie."
     },
     {
       "id": "p18",
       "avant": 0.9,
       "apres": 1.5,
-      "texte": "Dann bekommt jedes Kind seine Szenen. <break time=\"0.4s\" /> Es schreibt sie zuerst von Hand in sein Heft. <break time=\"0.5s\" /> Danach tippt es sie am Computer der Klasse ab. <break time=\"0.7s\" /> In einem Spielbuch endet jede Szene mit Entscheidungen. <break time=\"0.5s\" /> Dem Licht im Nebel folgen? <break time=\"0.4s\" /> Oder stehen bleiben?"
+      "texte": "Dann bekommt jedes Kind seine Szenen. <break time=\"0.3s\" /> Es schreibt sie zuerst von Hand in sein Heft. <break time=\"0.3s\" /> Danach tippt es sie am Computer der Klasse ab. <break time=\"0.4s\" /> In einem Spielbuch endet jede Szene mit Entscheidungen. <break time=\"0.3s\" /> Dem Licht im Nebel folgen? <break time=\"0.3s\" /> Oder stehen bleiben?"
     },
     {
       "id": "p26",
       "avant": 0.6,
       "apres": 1.9,
-      "texte": "Ein Kind gibt seine Szene ab. <break time=\"0.6s\" /> Sie lesen sie. <break time=\"0.4s\" /> Ihre Anmerkung sagt, was noch zu überarbeiten ist. <break time=\"1.0s\" /> Dann geben Sie den Text frei. <break time=\"0.6s\" /> Nun illustrieren Sie ihn: mit einer Zeichnung aus der Klasse oder einem Bild von der KI. <break time=\"0.8s\" /> Und auf einen Blick sehen Sie, wie weit die ganze Klasse ist."
+      "texte": "Ein Kind gibt seine Szene ab. <break time=\"0.4s\" /> Sie lesen sie. <break time=\"0.3s\" /> Ihre Anmerkung sagt, was noch zu überarbeiten ist. <break time=\"0.5s\" /> Dann geben Sie den Text frei. <break time=\"0.4s\" /> Nun illustrieren Sie ihn: mit einer Zeichnung aus der Klasse oder einem Bild von der KI. <break time=\"0.4s\" /> Und auf einen Blick sehen Sie, wie weit die ganze Klasse ist."
     },
     {
       "id": "p34",
       "avant": 0.9,
       "apres": 1.1,
-      "texte": "Jetzt kommt der schönste Moment. <break time=\"0.6s\" /> Bei einem Spielbuch nummeriert die App die Abschnitte und prüft, ob jeder Weg irgendwohin führt. <break time=\"0.6s\" /> Dann gestaltet sie die Seiten. <break time=\"0.8s\" /> Und schon wird das Buch gedruckt. <break time=\"0.4s\" /> Oder online gelesen, gemütlich zu Hause."
+      "texte": "Jetzt kommt der schönste Moment. <break time=\"0.4s\" /> Bei einem Spielbuch nummeriert die App die Abschnitte und prüft, ob jeder Weg irgendwohin führt. <break time=\"0.4s\" /> Dann gestaltet sie die Seiten. <break time=\"0.4s\" /> Und schon wird das Buch gedruckt. <break time=\"0.3s\" /> Oder online gelesen, gemütlich zu Hause."
     },
     {
       "id": "fin",
@@ -286,5 +286,10 @@
     "\"En cours\"": "\"In Arbeit\"",
     ">Texte vide<": ">Noch leer<"
   },
-  "style": "html body #s-p01 h1 { font-size: 43px; }\nhtml body #s-fin .phrase-fin { font-size: 100px; }\nhtml body #s-fin .correction { left: 0; font-size: 82px; }\nhtml body #s-p26 .rangee .tampon { font-size: 19px; }"
+  "style": "html body #s-p01 h1 { font-size: 43px; }\nhtml body #s-fin .phrase-fin { font-size: 100px; }\nhtml body #s-fin .correction { left: 0; font-size: 82px; }\nhtml body #s-p26 .rangee .tampon { font-size: 19px; }\n#s-p34 .page p.coupe { text-align-last: left !important; }\n#s-fin .z { left: -95px !important; top: -25px !important; }",
+  "musique": {
+    "fichier": "visite.mp3",
+    "accord": 96,
+    "avantFin": 4.7
+  }
 }

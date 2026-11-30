@@ -17,7 +17,7 @@ window.SCENES.p6 = (tl, t0) => {
 
   // « le texte vous convient ? » : le paragraphe que Sacha a ajouté
   U.viser(tl, id, { x: 256, y: 366, l: 760, h: 220 }, 1.7, T(0.9), 0.9);
-  U.cadre(tl, id, { x: 316, y: 472, l: 680, h: 70 }, Math.max(m("texte") - 0.1, T(1.6)), 1.1, 5);
+  U.cadre(tl, id, U.fichier("scene-remise").boites.paragraphe ?? { x: 316, y: 472, l: 680, h: 70 }, Math.max(m("texte") - 0.1, T(1.6)), 1.1, 5);
 
   // « Valider le travail élève »
   U.viser(tl, id, { x: 1013, y: 160, l: 400, h: 230 }, 1.9, m("convient") + 0.2, 0.9);

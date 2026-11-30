@@ -87,11 +87,12 @@
   },
   "ecran": {
     "Tuto · Mon travail": "Tutorial · Mi trabajo",
-    "Faire écrire la classe": "Poner a escribir a la clase",
+    "Faire écrire la classe": "Poner a escribir a la clase",
     "une consigne": "una consigna",
     "une scène": "una escena",
     "un texte remis": "un texto entregado",
     "Pour relire et valider, rendez-vous au tuto": "Para revisar y validar, ve al tutorial",
     "Tuto suivant : relire et valider": "Siguiente tutorial: revisar y validar"
-  }
+  },
+  "style": "#s-p1 .sous { top: 616px !important; }"
 }

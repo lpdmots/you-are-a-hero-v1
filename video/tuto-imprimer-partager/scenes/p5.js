@@ -38,10 +38,28 @@ window.SCENES.p5 = (tl, t0) => {
   // la présentation, ligne après ligne (lignes mesurées sur les captures)
   U.viser(tl, id, { x: 280, y: 400, l: 620, h: 260 }, 1.9, tProposer + 0.2, 0.7);
   const tTape = tProposer + 0.75;
-  const l1 = U.taper(tl, id, "presentation", { x: 300, y: 522, l: 488, h: 22 }, tTape, 0.95, 16, 0, true);
-  const l2 = U.taper(tl, id, "presentation", { x: 300, y: 545, l: 382, h: 20 }, tTape + 1.0, 0.75, 13, 0);
+  // (dans une autre langue : autant de lignes que le spec en a mesuré, frappées dans le même temps)
+  const places = U.fichier("presentation").boites;
+  const mesurees = Object.keys(places).filter((c) => /^ligne\d+$/.test(c)).map((c) => places[c]);
+  const lignes = mesurees.length
+    ? mesurees.map((b, i) => {
+        const tout = mesurees.reduce((a, x) => a + x.l, 0), avant = mesurees.slice(0, i).reduce((a, x) => a + x.l, 0);
+        return { b, t: (1.75 * avant) / tout, d: (1.75 * b.l) / tout - 0.05, pas: Math.max(3, Math.round((29 * b.l) / tout)) };
+      })
+    : [{ b: { x: 300, y: 522, l: 488, h: 22 }, t: 0, d: 0.95, pas: 16 }, { b: { x: 300, y: 545, l: 382, h: 20 }, t: 1.0, d: 0.75, pas: 13 }];
+  // l'exemple du champ, plus long dans certaines langues, s'efface en entier sous la première frappe
+  if (mesurees.length) {
+    const f = document.getElementById(`${id}-feuille`), champ = places.presentation, v = document.createElement("div");
+    v.className = "morceau";
+    v.id = `${id}-vide`;
+    v.style.cssText = `left:${champ.x + 2}px;top:${champ.y + 3}px;width:${Math.max(...mesurees.map((b) => b.x + b.l)) - champ.x}px;height:${champ.h - 6}px;background:#fff`;
+    f.insertBefore(v, f.querySelector(".clic-app"));
+    tl.set(`#${v.id}`, { opacity: 1 }, tTape);
+    tl.set(`#${v.id}`, { opacity: 0 }, tTape + 1.8);
+  }
+  const tapees = lignes.map((l, i) => U.taper(tl, id, "presentation", l.b, tTape + l.t, l.d, l.pas, 0, i === 0));
   U.montrer(tl, id, "presentation", tTape + 1.8, 0.001);
-  U.ranger(tl, [l1, l2], tTape + 1.85);
+  U.ranger(tl, tapees, tTape + 1.85);
 
   // la page descend : l'autorisation et « Proposer le livre »
   const yBas = U.fichier("presentation-bas").boites._fenetre.y;
@@ -54,7 +72,8 @@ window.SCENES.p5 = (tl, t0) => {
   U.viser(tl, id, { x: 280, y: 220, l: 620, h: 370 }, 1.7, tDescente, 0.8);
 
   const atteste = U.boite("presentation-bas", "atteste");
-  const pAtteste = { x: atteste.x + 22, y: atteste.y + 23 };
+  const caseAtteste = U.fichier("presentation-bas").boites.caseAtteste;
+  const pAtteste = caseAtteste ? U.point(caseAtteste) : { x: atteste.x + 22, y: atteste.y + 23 };
   U.aller(tl, id, pAtteste, tDescente + 0.5, 0.45);
   U.montrer(tl, id, "survol-atteste", tDescente + 0.9, 0.1);
   const tAtteste = tDescente + 1.05;

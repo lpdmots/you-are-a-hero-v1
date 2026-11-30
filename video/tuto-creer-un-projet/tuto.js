@@ -100,7 +100,7 @@ window.TUTO = (() => {
       v.style.cssText = `left:${b.x + 3}px;top:${b.y + 3}px;width:${b.l - 6}px;height:${b.h - 6}px;background:#fff;border-radius:6px`;
       f.insertBefore(v, f.querySelector(".clic-app"));
       tl.set(`#${v.id}`, { opacity: 1 }, t);
-      tl.set(`#${v.id}`, { opacity: 0 }, t + d + 0.5);
+      tl.set(`#${v.id}`, { opacity: 0 }, t + d + (B.langue ? 0.05 : 0.5)); // dans les autres langues, dès la fin de la frappe
     }
     const m = document.createElement("div");
     m.className = "morceau";

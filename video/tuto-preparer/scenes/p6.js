@@ -14,14 +14,14 @@ window.SCENES.p6 = (tl, t0) => {
 
   // « Grandes étapes », dans la ligne (le curseur est resté sur Enjeu)
   const etapes = U.point(U.boite("enjeu", "etapes"));
-  tl.set(`#${id}-curseur`, { x: U.boite("enjeu", "enjeu").x + 48, y: 48, opacity: 1 }, t0);
+  tl.set(`#${id}-curseur`, { ...(window.LANGUE ? U.point(U.boite("personnages", "enjeu")) : { x: U.boite("enjeu", "enjeu").x + 48, y: 48 }), opacity: 1 }, t0);
   U.aller(tl, id, etapes, T(0.2), 0.8, true);
   const tEtapes = Math.max(m("grandes") - 0.1, T(1.1));
   U.cliquer(tl, id, etapes, tEtapes);
   U.montrer(tl, id, "grandes-etapes", tEtapes + 0.15, 0.3);
 
   // les parties sous « Nous retenons… »
-  U.viser(tl, id, { x: 711, y: 268, l: 646, h: 430 }, 1.5, tEtapes + 0.4, 1.1);
+  U.viser(tl, id, { ...U.boite("grandes-etapes", "retenons"), h: 430 }, 1.5, tEtapes + 0.4, 1.1);
 
   // « Ajouter une partie » : le titre s'écrit, la partie arrive
   const ajouter = U.point(U.boite("grandes-etapes", "ajouter"), 0.3);

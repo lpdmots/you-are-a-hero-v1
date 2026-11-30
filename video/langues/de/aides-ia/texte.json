@@ -5,49 +5,50 @@
       "id": "p1",
       "avant": 0.9,
       "apres": 0.7,
-      "texte": "Mit einer ganzen Klasse ein Buch schreiben, das braucht Zeit! <break time=\"0.6s\" /> Zum Glück kann Ihnen die KI an mehreren Stellen helfen. <break time=\"0.6s\" /> Aber Ihre Schüler schreiben ihre Texte immer selbst. <break time=\"0.6s\" /> Die Schaltflächen mit dem Stern? Die sehen nur Sie. <break time=\"0.6s\" /> Nehmen wir eine Szene als Beispiel."
+      "texte": "Mit einer ganzen Klasse ein Buch schreiben, das braucht Zeit! <break time=\"0.5s\" /> Zum Glück kann Ihnen die KI an mehreren Stellen helfen. <break time=\"0.5s\" /> Aber Ihre Schüler schreiben ihre Texte immer selbst. <break time=\"0.5s\" /> Die Schaltflächen mit dem Stern? Die sehen nur Sie. <break time=\"0.5s\" /> Nehmen wir eine Szene als Beispiel."
     },
     {
       "id": "p2",
       "avant": 0.8,
-      "apres": 8.4,
+      "apres": 9.3,
       "texte": "Diese Szene hat noch keinen Schreibauftrag. <break time=\"0.6s\" /> Diktieren Sie, was Ihnen einfällt."
     },
     {
       "id": "p2b",
       "avant": 0.3,
       "apres": 2,
-      "texte": "Klicken Sie dann auf „Formulieren“. <break time=\"0.6s\" /> Die KI macht daraus einen Auftrag für Ihre Schüler, mit einer Checkliste. <break time=\"0.6s\" /> Sie können ihn noch anpassen, dann klicken Sie auf „Übernehmen“."
+      "texte": "Klicken Sie dann auf „Formulieren“. <break time=\"1.2s\" /> Die KI macht daraus einen Auftrag für Ihre Schüler, mit einer Checkliste. <break time=\"0.4s\" /> Sie können ihn noch anpassen. <break time=\"0.5s\" /> Dann klicken Sie auf „Übernehmen“."
     },
     {
       "id": "p3",
       "avant": 0.6,
       "apres": 2.4,
-      "texte": "Wie geht es weiter? Klicken Sie auf „Mit KI bauen“ und bitten Sie um drei Entscheidungen. <break time=\"0.6s\" /> Die KI kennt schon Ihre Vorbereitung, Ihre Figuren und Ihren Plan: Sie müssen nichts noch einmal erklären! <break time=\"0.6s\" /> Die neuen Szenen erscheinen dann gestrichelt, jede mit ihrem Schreibauftrag. <break time=\"0.6s\" /> Und nichts wird ohne Ihre Zustimmung hinzugefügt."
+      "texte": "Wie geht es weiter? Klicken Sie auf „Mit KI bauen“ und bitten Sie um drei Entscheidungen. <break time=\"1.2s\" /> Die KI kennt schon Ihre Vorbereitung, Ihre Figuren und Ihren Plan. <break time=\"0.6s\" /> Sie müssen nichts noch einmal erklären! <break time=\"1.1s\" /> Die neuen Szenen erscheinen dann gestrichelt, jede mit ihrem Schreibauftrag. <break time=\"0.5s\" /> Und nichts wird ohne Ihre Zustimmung hinzugefügt.",
+      "prise": 1
     },
     {
       "id": "p4",
       "avant": 1.2,
       "apres": 2.8,
-      "texte": "Jetzt ist Ida mit dem Schreiben dran. <break time=\"2.2s\" /> Und auf ihrem Bildschirm kein einziger Stern: Die Geschichte schreibt sie selbst!"
+      "texte": "Jetzt ist Ida mit dem Schreiben dran. <break time=\"2.7s\" /> Und auf ihrem Bildschirm kein einziger Stern: Die Geschichte schreibt sie selbst!"
     },
     {
       "id": "p5",
       "avant": 1.2,
       "apres": 2.6,
-      "texte": "Gibt sie ihre Szene ab, klicken Sie auf „Korrigieren“. <break time=\"0.8s\" /> Sie wählen, was die KI korrigieren soll: hier nur die Rechtschreibung. <break time=\"2.8s\" /> Die Änderungen erscheinen direkt im Text. <break time=\"1.4s\" /> Nun können Sie ablehnen, was Ihnen nicht gefällt, und alles andere übernehmen."
+      "texte": "Gibt sie ihre Szene ab, klicken Sie auf „Korrigieren“. <break time=\"0.8s\" /> Sie wählen, was die KI korrigieren soll: hier nur die Rechtschreibung. <break time=\"3.3s\" /> Die Änderungen erscheinen direkt im Text. <break time=\"1.4s\" /> Nun können Sie ablehnen, was Ihnen nicht gefällt, und alles andere übernehmen."
     },
     {
       "id": "p6",
       "avant": 0.6,
       "apres": 2.6,
-      "texte": "Zum Schluss fehlt noch das Bild! <break time=\"3.0s\" /> Die KI schlägt eine Beschreibung vor, fügt die Porträts Ihrer Figuren hinzu und erstellt ein Bild im Stil Ihres Buches. <break time=\"3.4s\" /> Und hier sind Timo und Pip, genau so, wie die Klasse sie sich vorgestellt hat."
+      "texte": "Zum Schluss fehlt noch das Bild! <break time=\"4.3s\" /> Die KI schlägt eine Beschreibung vor. <break time=\"0.6s\" /> Sie fügt die Porträts Ihrer Figuren hinzu und erstellt ein Bild im Stil Ihres Buches. <break time=\"2.3s\" /> Und hier sind Timo und Pip, genau so, wie die Klasse sie sich vorgestellt hat."
     },
     {
       "id": "p7",
       "avant": 0.8,
       "apres": 5.5,
-      "texte": "All diese Hilfen haben zehn Sterne gekostet. <break time=\"0.6s\" /> Zum Ausprobieren haben Sie schon dreißig Sterne auf Ihrem Konto. <break time=\"0.6s\" /> Und wenn Sie weitermachen möchten: Hundert Sterne kosten fünf Euro. <break time=\"0.6s\" /> Also, probieren Sie es bei Ihrer nächsten Szene aus!"
+      "texte": "All diese Hilfen haben zehn Sterne gekostet. <break time=\"1.6s\" /> Zum Ausprobieren haben Sie schon dreißig Sterne auf Ihrem Konto. <break time=\"0.6s\" /> Und wenn Sie weitermachen möchten: Hundert Sterne kosten fünf Euro. <break time=\"0.6s\" /> Also, probieren Sie es bei Ihrer nächsten Szene aus!"
     }
   ],
   "mots": {
@@ -122,7 +123,7 @@
     "p6": {
       "place": "Schluss",
       "illustration": "Bild",
-      "ia": "KI",
+      "ia": "Bild",
       "portraits": "Porträts",
       "cree": "erstellt",
       "image": "Bild|2",
@@ -156,6 +157,9 @@
     "/>Timéo</figure>": "/>Timo</figure>",
     "/>Pic</figure>": "/>Pip</figure>",
     "<h4>Votre plan</h4><ul><li>Le vieux coffre</li><li>Le sentier interdit</li><li>La rivière aux reflets</li><li>Les grottes chantantes</li></ul>": "<h4>Ihr Plan</h4><ul><li>Die alte Truhe</li><li>Der verbotene Pfad</li><li>Der glitzernde Fluss</li><li>Die singenden Höhlen</li></ul>",
-    "<b>${Math.round(secondes)} secondes</b> plus tard…": "<b>${Math.round(secondes)} Sekunden</b> später…"
-  }
+    "<b>${Math.round(secondes)} secondes</b> plus tard…": "<b>${Math.round(secondes)} Sekunden</b> später…",
+    "« ${D.mots": "„${D.mots",
+    ".join(\" \")} »</span>": ".join(\" \")}“</span>"
+  },
+  "style": "html #s-p7 .suite { left: 130px; width: 1400px; }"
 }

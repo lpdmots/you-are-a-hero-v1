@@ -14,7 +14,7 @@ window.SCENES.p4 = (tl, t0) => {
   U.arrivee(tl, id, t0, "droite");
 
   // « Mon travail » : le titre de la page, sur son nom
-  const titre = { x: 745, y: 192, l: 185, h: 44 }; // mesuré sur la capture mon-travail
+  const titre = U.fichier("mon-travail").boites.titre ?? { x: 745, y: 192, l: 185, h: 44 }; // mesuré sur la capture mon-travail
   U.viser(tl, id, { x: 97, y: 150, l: 1240, h: 430 }, 1.15, T(1.0), 1.0);
   U.cadre(tl, id, titre, m("mon") - 0.15, 1.2, 6);
 

@@ -44,15 +44,19 @@ window.SCENES.p5 = (tl, t0) => {
   U.viser(tl, id, { x: 97, y: 220, l: 1232, h: 430 }, 1.12, tLu + 0.25, 0.8);
 
   // un clic à la fin du texte, puis un paragraphe de plus (le temps saute : il s'écrit en entier)
-  const pFin = { x: 252, y: 490 };
+  // (dans les autres langues, les places viennent des captures)
+  const mesuree = (nom, quoi, enFrancais) => U.fichier(nom).boites[quoi] ?? enFrancais;
+  const derniere = mesuree("copie-focus", "fin1", { x: 162, y: 476, l: 86, h: 20 });
+  const pFin = { x: derniere.x + derniere.l + 4, y: derniere.y + derniere.h * 0.7 };
   U.aller(tl, id, pFin, tLu + 0.5, 0.5, true);
   const tCopie = Math.max(m("il") - 0.1, tLu + 1.1);
   U.cliquer(tl, id, pFin, tCopie);
   U.montrer(tl, id, "copie-focus", tCopie + 0.1, 0);
   U.cacherCurseur(tl, id, tCopie + 0.25);
-  U.viser(tl, id, { x: 150, y: 420, l: 780, h: 200 }, 1.55, tCopie, 0.8);
+  const ecrit = mesuree("ajout-enregistre", "frappe1", { x: 158, y: 524, l: 760, h: 36 });
+  U.viser(tl, id, { x: 150, y: ecrit.y - 104, l: 780, h: 200 }, 1.55, tCopie, 0.8);
   const tTexte = Math.max(m("ameliorer") - 0.1, tCopie + 0.3);
-  const ligne1 = U.taper(tl, id, "ajout-enregistre", { x: 158, y: 524, l: 760, h: 36 }, tTexte, 1.3, 22, 0);
+  const ligne1 = U.taper(tl, id, "ajout-enregistre", ecrit, tTexte, 1.3, 22, 0);
   U.montrer(tl, id, "ajout-enregistre", tTexte + 1.35, 0.5);
   U.ranger(tl, [ligne1], tTexte + 1.9);
 
@@ -69,7 +73,7 @@ window.SCENES.p5 = (tl, t0) => {
   U.cacherCurseur(tl, id, tRemettre + 0.4);
   // « C'est remis ! » et le tampon « À valider »
   U.viser(tl, id, { x: 97, y: 100, l: 1240, h: 580 }, 1.1, tRemettre + 0.3, 0.8);
-  const tampon = { x: 1222, y: 124, l: 93, h: 31 }; // mesuré sur la capture remise
+  const tampon = mesuree("remise", "tampon", { x: 1222, y: 124, l: 93, h: 31 }); // mesuré sur la capture remise
   U.cadre(tl, id, tampon, tRemettre + 0.9, 1.0, 5);
   U.depart(tl, id, fin);
 };

@@ -65,14 +65,19 @@ window.SCENES.p6 = (tl, t0) => {
   const description = U.boite("description", "description"), badges = U.boite("description", "badges");
   U.viser(tl, id, { x: creer.x - 20, y: description.y - 60, l: creer.l + 40, h: badges.y + badges.h - description.y + 90 }, 1.75, tDescription - 0.1, 0.9);
   // « y joint les portraits de vos personnages » : les badges de Timéo et de Pic
-  U.cadre(tl, id, { x: badges.x - 4, y: badges.y + 14, l: 270, h: badges.h - 10 }, Math.max(m("portraits") - 0.2, tDescription + 0.7), 1.6, 5);
+  const tPortraits = Math.max(m("portraits") - 0.2, tDescription + 0.7);
+  // une description plus longue pousse les badges sous l'écran : le panneau descend (la capture d'après, déjà descendue)
+  const descendu = badges.y + badges.h > 800;
+  const vus = descendu ? U.boite("survol-creer-l-image", "badges") : badges;
+  if (descendu) U.montrer(tl, id, "survol-creer-l-image", tPortraits - 0.25, 0.2);
+  U.cadre(tl, id, window.LANGUE ? { x: vus.x - 4, y: vus.y + 24, l: 270, h: vus.h - 26 } : { x: vus.x - 4, y: vus.y + 14, l: 270, h: vus.h - 10 }, tPortraits, window.LANGUE && !descendu ? Math.min(1.6, Math.max(m("cree") - 0.6, tDescription + 1.6) + 0.25 - tPortraits) : 1.6, 5);
 
   // « et crée une image » : « ✦ Créer l'image », puis le temps saute
   const creerLImage = U.boite("survol-creer-l-image", "creerLImage");
   const pCreer = U.point(creerLImage, 0.45);
   const tVers = Math.max(m("cree") - 0.6, tDescription + 1.6);
   U.aller(tl, id, pCreer, tVers, 0.6);
-  U.montrer(tl, id, "survol-creer-l-image", tVers + 0.55, 0);
+  if (!descendu) U.montrer(tl, id, "survol-creer-l-image", tVers + 0.55, 0);
   const tCreer = Math.max(m("image") + 0.2, tVers + 0.9);
   U.cliquer(tl, id, pCreer, tCreer);
   U.montrer(tl, id, "image-attente", tCreer + 0.15, 0);

@@ -4,9 +4,17 @@ import { resolve } from "node:path";
 import { test, type Locator, type Page } from "@playwright/test";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
-  adultePret, aller, choixAuto, creerClasse, elevesDe, inscrire, lireCodes, ouvrirLaClasse, semerAttribution, semerBlocs, semerPartie,
-  semerProjet, semerTexte, service, sql, supprimerComptes, taperCode, type Compte,
+  aller, choixAuto, elevesDe, semerAttribution, semerBlocs, semerPartie,
+  semerProjet, semerTexte, service, sql, supprimerComptes, type Compte,
 } from "../parcours/outils";
+import {
+  ADRESSE_DE_LA_PROF, ATTRIBUTIONS, CHANGEMENT_REFUSE, CHAPITRES, CHOIX, CLASSE, CONSIGNES_SEMEES, DEBUT_DU_TEXTE_D_INES, DEMANDE, ELEVES, eleve, ENJEU,
+  PARTIES, PERSONNAGES, PHRASE_POUR_L_IA_SIMULEE, PROF, RESUME_DE_LA_RIVIERE, RETOUCHES, SCENE_DE_LA_RIVIERE, SCENES_DU_COFFRE,
+  TEXTE_D_INES, TEXTE_DE_SACHA, TITRE_DE_L_HISTOIRE, UNIVERS, VISUELS,
+} from "./histoire-des-tutos";
+import {
+  adulteDuTuto, codesDuTuto, creerClasseDuTuto, DOMAINE, ECRAN, entrerDuTuto, inscrireDuTuto, L_dans, LANGUE, lignesDuTexte, selon, textes, type Boite,
+} from "./langue-des-tutos";
 
 /**
  * Les vrais écrans de la vidéo « Gagner du temps avec l'IA » (V1/video/aides-ia/SCRIPT.md), hors
@@ -21,58 +29,54 @@ import {
  *   gardés dans video/aides-ia/portraits/ et déposés à chaque jeu :
  *     PORTRAITS=1 VRAIE_IA=1 ADRESSE=http://localhost:4840 npx playwright test … aides-ia
  *
+ *   Dans une autre langue (F16, lot 10) : LANGUE=de devant, la même commande, les mêmes adresses ; tout s'écrit dans
+ *   video/langues/de/aides-ia/. La dictée y est celle de propre/son/dictee.wav ; les portraits restent ceux du français.
+ *
  * Le script refuse de partir si le serveur n'est pas dans le mode annoncé : aucun appel payé par
  * mégarde. ARRET=<étape> arrête après cette étape ; ARBRE=1 écrit l'arbre d'accessibilité des écrans.
  * Il écrit captures/NN-<nom>.png, boites.json / boites.js, et mesures.json : le solde après chaque
  * aide, sa durée, et le journal des appels du compte d'essai (supprimé à la fin).
  */
-const video = resolve(__dirname, "../../../video/aides-ia");
+const video = resolve(__dirname, "../../../video", LANGUE === "fr" ? "aides-ia" : `langues/${LANGUE}/aides-ia`);
 const dossier = `${video}/captures`;
-const portraits = `${video}/portraits`;
+/** L'enregistrement que le navigateur prend pour le micro */
+const voixDictee = LANGUE === "fr" ? `${video}/son/dictee.wav` : `${video}/propre/son/dictee.wav`;
+const portraits = resolve(__dirname, "../../../video/aides-ia/portraits");
 const arbres = resolve(__dirname, "../../test-results/captures/aides-ia-arbres");
 const ADRESSE = process.env.ADRESSE ?? "http://localhost:3101";
+/** L'adresse que visite le navigateur : le domaine des langues, hors du français */
+const SITE = LANGUE === "fr" ? ADRESSE : ADRESSE.replace("://localhost", "://onceuponaclassroom.localhost");
 const VRAIE = process.env.VRAIE_IA === "1";
 const ARRET = process.env.ARRET ?? "";
+if (process.env.PORTRAITS && LANGUE !== "fr") throw new Error("Les portraits ne se créent qu'une fois, en français.");
 const LARGEUR = 1440;
 const HAUTEUR = 810;
-const CLASSE = "CM2 des Tilleuls";
-const TITRE = "Le secret de la forêt bleue";
-const ELEVES = [
-  "Inès", "Mathis", "Léna", "Noah", "Jade", "Adam", "Louise", "Sacha", "Chloé", "Yanis", "Emma", "Rayan",
-  "Lina", "Hugo", "Manon", "Ilyes", "Rose", "Tom", "Zoé", "Nolan", "Anna", "Elio", "Maëlys", "Gabin",
-];
-const COFFRE = ["Le grenier de Timéo", "La carte qui brille", "Pic l’écureuil", "La cuisine endormie"];
-const CHAPITRE = "La rivière aux reflets";
-const SCENE = "Au bord de la rivière";
-/** La phrase dictée, approximative exprès (SCRIPT.md) ; tapée si la dictée ne se capture pas */
-const DICTEE = "Timéo et Pic arrivent à la rivière. Ils veulent traverser. Ça se passe la nuit.";
-const DEMANDE = "Ajoute trois choix.";
-/** « Vous pouvez l'ajuster » : un verbe de la consigne proposée remplacé par un autre, selon ce que l'IA a écrit */
-const RETOUCHES: [string, string][] = [["explique", "imagine"], ["Explique", "Imagine"], ["dis", "imagine"], ["Dis", "Imagine"], ["raconte", "imagine"], ["Raconte", "Imagine"], ["passe", "produit"]];
-/** Le texte d'Inès, inventé, avec sept fautes d'orthographe ; phrase après phrase */
-const TEXTE_INES = [
-  "Timéo et Pic arrive au bord de la rivière.",
-  " L’eau brille comme si il y avait des étoile dedans.",
-  " Pic a peur de tombé, il s’acroche au pull de Timéo.",
-  " De l’autre coté, on voit le chemin bleu qui continu entre les arbres.",
-  " Timéo cherche un moyen de traversé.",
-  // En IA simulée, la correction ne connaît que quelques fautes : une phrase de plus, pour la mise au point seulement
-  ...(VRAIE ? [] : [" Soudin, la grote ouvri ses pied."]),
-];
-const PERSONNAGES = [
-  {
-    cle: "timeo", nom: "Timéo", autres_noms: [] as string[], heros: true,
-    description: "Timéo, 10 ans, vit au village des racines. Curieux et courageux, mais il a peur du noir.",
-    fiche: "Garçon de dix ans, cheveux bruns en bataille, yeux noisette, taches de rousseur. Pull vert sapin un peu trop grand, pantalon brun, bottines. Un petit sac à dos rouge sur le dos, une petite lanterne à la main.",
-  },
-  {
-    cle: "pic", nom: "Pic", autres_noms: ["l’écureuil"], heros: false,
-    description: "Pic, un écureuil qui parle, l’ami de Timéo. Bavard, prudent, toujours perché sur son épaule.",
-    fiche: "Petit écureuil roux au ventre crème, grande queue touffue, oreilles à pinceaux, yeux noirs brillants. Un foulard bleu noué autour du cou.",
-  },
-];
+const SCENE = SCENE_DE_LA_RIVIERE;
+/** Le texte d'Inès, phrase après phrase ; en IA simulée, une phrase de plus (la correction ne connaît que quelques fautes) */
+const TEXTE_INES = [...TEXTE_D_INES, ...(VRAIE ? [] : [PHRASE_POUR_L_IA_SIMULEE])];
 
-type Boite = { x: number; y: number; l: number; h: number };
+/** Un libellé du catalogue dont les valeurs ({n}, {prof}…) peuvent être n'importe quoi ; exact : le texte entier, sinon une partie */
+const echapper = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function motif(francais: string, exact = false, dans = ".*"): RegExp {
+  const un = textes(francais).map((t) => {
+    let sortie = "";
+    let fond = 0;
+    for (const c of t) {
+      if (c === "{") { if (fond === 0) sortie += "\u0000"; fond += 1; }
+      else if (c === "}") fond -= 1;
+      else if (fond === 0) sortie += c;
+    }
+    return echapper(sortie).replaceAll("\u0000", dans);
+  }).join("|");
+  return new RegExp(exact ? `^\\s*(?:${un})\\s*$` : un);
+}
+/** Le libellé, en tête du texte */
+const L_debut = (francais: string, valeurs?: Record<string, unknown>) => new RegExp(`^\\s*(?:${textes(francais, valeurs).map(echapper).join("|")})(?!\\p{L})`, "u");
+/** « 20 ✦ pour les aides », dans le menu du nom (et, en français, tout texte qui le dit) */
+const SOLDE = LANGUE === "fr" ? "pour les aides" : motif("<b>{etoiles}</b> pour les aides");
+/** « Degré 1 · Orthographe » : le nom du degré peut changer */
+const DEGRE_1 = new RegExp(`^\\s*(?:${textes("Degré {degre} · {nom}", { degre: 1, nom: "\u0001" }).map((t) => echapper(t.split("\u0001")[0])).join("|")})`);
+
 const boites: Record<string, Record<string, Boite>> = {};
 type Mesure = { aide: string; ms: number; solde: number };
 const mesures: Mesure[] = [];
@@ -135,17 +139,17 @@ async function boiteDansChamp(champ: Locator, a: number, b: number): Promise<Boi
 
 /** Nettoie l'écran : badge du serveur de développement, messages, adresse locale. */
 async function nettoyer(page: Page, messages: boolean): Promise<void> {
-  await page.evaluate((garder) => {
+  await page.evaluate(({ garder, domaine, courriel }) => {
     document.querySelectorAll("nextjs-portal").forEach((e) => e.remove());
     document.querySelectorAll(".react-flow__attribution").forEach((e) => e.remove());
     document.querySelectorAll<HTMLElement>(".message").forEach((m) => (m.style.visibility = garder ? "" : "hidden"));
     const parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let t = parcours.nextNode(); t; t = parcours.nextNode()) {
-      if (t.nodeValue && /localhost:\d{4}/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/localhost:\d{4}/g, "iletaituneclasse.com");
+      if (t.nodeValue && /localhost:\d{4}/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/(?:onceuponaclassroom\.)?localhost:\d{4}/g, domaine);
       // L'adresse du compte d'essai, dans le menu du nom
-      if (t.nodeValue && /parcours-[0-9a-f-]+@exemple\.test/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/parcours-[0-9a-f-]+@exemple\.test/g, "c.laurent@ecole-tilleuls.fr");
+      if (t.nodeValue && /parcours-[0-9a-f-]+@exemple\.test/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/parcours-[0-9a-f-]+@exemple\.test/g, courriel);
     }
-  }, messages);
+  }, { garder: messages, domaine: DOMAINE, courriel: ADRESSE_DE_LA_PROF });
 }
 
 type Options = {
@@ -181,6 +185,11 @@ async function capturer(page: Page, nom: string, cibles: Record<string, Locator>
     if (b) places[quoi] = b;
   }
   Object.assign(places, o.boites ?? {});
+  // les cartes proposées, de gauche à droite (en français, l'ordre du document)
+  if (LANGUE !== "fr" && places.proposee3) {
+    const trois = [places.proposee1, places.proposee2, places.proposee3].sort((a, b) => a.x - b.x);
+    trois.forEach((b, i) => (places[`proposee${i + 1}`] = b));
+  }
   places._fenetre = { x: 0, y: await page.evaluate(() => window.scrollY), l: LARGEUR, h: HAUTEUR };
   boites[cle] = places;
   await page.screenshot({ path: `${dossier}/${cle}.png` });
@@ -240,7 +249,9 @@ async function surveillerLesAides(page: Page): Promise<void> {
     async (route) => {
       if (route.request().method() !== "POST") return route.continue();
       const t0 = Date.now();
-      const reponse = await route.fetch({ timeout: 240_000 });
+      // sur le domaine des langues, le serveur local se croit à « localhost » et refuserait l'origine de la page
+      const enTetes = LANGUE === "fr" ? undefined : { ...(await route.request().allHeaders()), origin: ADRESSE };
+      const reponse = await route.fetch({ timeout: 240_000, ...(enTetes ? { headers: enTetes } : {}) });
       derniereDuree = Date.now() - t0;
       if (retenue) await retenue;
       await route.fulfill({ response: reponse });
@@ -313,7 +324,7 @@ async function mesurer(compte: Compte, aide: string, ms: number, appels: number)
 
 async function ecrireLesDonnees(compte: Compte | null): Promise<void> {
   const version = Date.now();
-  const donnees = JSON.stringify({ largeur: LARGEUR, hauteur: HAUTEUR, densite: 2, version, ecrans: boites }, null, 2);
+  const donnees = JSON.stringify({ largeur: LARGEUR, hauteur: HAUTEUR, densite: 2, ...(LANGUE === "fr" ? {} : { langue: LANGUE }), version, ecrans: boites }, null, 2);
   writeFileSync(`${dossier}/boites.json`, donnees);
   const journal = compte
     ? await sql(
@@ -334,58 +345,35 @@ async function ecrireLesDonnees(compte: Compte | null): Promise<void> {
 
 /** L'histoire des tutos, telle que les tutos 4 à 7 la laissent, plus la première scène de « La rivière aux reflets ». */
 async function semerLHistoire(page: Page) {
-  const { compte, base } = await adultePret(page);
+  const { compte, base } = await adulteDuTuto(page, PROF);
   await base.from("enseignants").update({
-    nom_affiche: "Mme Laurent",
     voisines: false,
-    aides_masquees: ["classes", "preparation", "plan", "suivi", "livre-chemins", "livre-relire"],
+    aides_masquees: ["classes", "preparation", "plan", "suivi", "livre-chemins", "livre-relire", "video-ia"],
   }).eq("id", compte.id);
-  const classe = await creerClasse(page, CLASSE);
-  await inscrire(page, classe.id, ELEVES);
-  const codes = await lireCodes(page, classe.id);
-  const projet = await semerProjet(base, compte, "classe", "choix", TITRE, classe.id);
+  const classe = await creerClasseDuTuto(page, CLASSE);
+  await inscrireDuTuto(page, classe.id, ELEVES);
+  const codes = await codesDuTuto(page, classe.id);
+  const projet = await semerProjet(base, compte, "classe", "choix", TITRE_DE_L_HISTOIRE, classe.id);
   // Timéo est un héros nommé, dessiné dans les images (par défaut, le héros est le lecteur : jamais dessiné)
-  await base.from("projets").update({ visuel_defaut: "foret", heros_absent: false }).eq("id", projet);
-  await base.from("preparations").update({
-    univers: "Une immense forêt dont les arbres deviennent bleus la nuit. Au cœur de la forêt, un village caché sous les racines d’un arbre géant.",
-    enjeu: "Retrouver la pierre de lune avant la fin de l’hiver. Sans elle, la forêt perdra sa couleur bleue et le village sera découvert.",
-  }).eq("projet_id", projet);
-  const village = await semerPartie(base, projet, "Le village des racines", [{ titre: "La fête des lucioles" }, { titre: "Le vieux coffre", scenes: COFFRE }], "jardin");
-  const foret = await semerPartie(base, projet, "La forêt de la nuit", [{ titre: "Le sentier interdit" }, { titre: CHAPITRE, scenes: [SCENE] }, { titre: "Les grottes chantantes" }], "foret");
-  const coeur = await semerPartie(base, projet, "Le cœur de la forêt", [{ titre: "La pierre de lune" }, { titre: "Le gardien de la pierre" }], "temple");
+  await base.from("projets").update({ visuel_defaut: "foret", heros_absent: false, langue: selon({ fr: "fr", en: "en-GB", de: "de", es: "es", it: "it" }) }).eq("id", projet);
+  await base.from("preparations").update({ univers: UNIVERS, enjeu: ENJEU }).eq("projet_id", projet);
+  const village = await semerPartie(base, projet, PARTIES.village, [{ titre: CHAPITRES.fete }, { titre: CHAPITRES.coffre, scenes: SCENES_DU_COFFRE }], "jardin");
+  const foret = await semerPartie(base, projet, PARTIES.foret, [{ titre: CHAPITRES.sentier }, { titre: CHAPITRES.riviere, scenes: [SCENE] }, { titre: CHAPITRES.grottes }], "foret");
+  const coeur = await semerPartie(base, projet, PARTIES.coeur, [{ titre: CHAPITRES.pierre }, { titre: CHAPITRES.gardien }], "temple");
   const chapitres = [...village.chapitres, ...foret.chapitres, ...coeur.chapitres];
-  const [fete, coffre, sentier, riviere, grottes, pierre, gardien] = chapitres.map((c) => c.id);
-  const visuels: [string, string][] = [[fete, "etang"], [coffre, "village"], [sentier, "foret"], [riviere, "riviere"], [grottes, "grotte"], [pierre, "temple"], [gardien, "montagne"]];
-  for (const [id, cle] of visuels) await base.from("chapitres").update({ visuel_defaut: cle }).eq("id", id);
-  await base.from("chapitres").update({ resume: "Une rivière qui brille sous la lune. Ses reflets montrent des chemins qui n’existent pas." }).eq("id", riviere);
+  const cles = ["fete", "coffre", "sentier", "riviere", "grottes", "pierre", "gardien"] as const;
+  const riviere = chapitres[3].id;
+  for (const [i, cle] of cles.entries()) await base.from("chapitres").update({ visuel_defaut: VISUELS[cle] }).eq("id", chapitres[i].id);
+  await base.from("chapitres").update({ resume: RESUME_DE_LA_RIVIERE.join("") }).eq("id", riviere);
   const eleves = await elevesDe(base, classe.id);
-  const groupe = (prenoms: string[]) => prenoms.map((p) => ({ eleve: eleves[p].id }));
-  await semerAttribution(base, fete, groupe(["Mathis", "Adam", "Louise"]));
-  await semerAttribution(base, coffre, groupe(["Sacha", "Léna", "Yanis"]));
-  await semerAttribution(base, sentier, groupe(["Jade", "Rayan", "Lina"]));
-  await semerAttribution(base, riviere, groupe(["Chloé", "Emma", "Hugo", "Inès"]));
-  await semerAttribution(base, grottes, groupe(["Noah", "Manon", "Ilyes"]));
-  await semerAttribution(base, pierre, groupe(["Rose", "Tom", "Zoé", "Nolan"]));
-  await semerAttribution(base, gardien, groupe(["Anna", "Elio", "Maëlys", "Gabin"]));
+  for (const [i, cle] of cles.entries()) await semerAttribution(base, chapitres[i].id, ATTRIBUTIONS[cle].map((p) => ({ eleve: eleves[p].id })));
   // « Le vieux coffre », écrit aux tutos 5 à 7 : ses chemins, ses consignes, deux textes
   const [grenier, brille, pic, cuisine] = chapitres[1].scenes;
-  await semerBlocs(base, grenier, [
-    choixAuto("Ouvrir le coffre", brille), choixAuto("Appeler Pic à l’aide", pic), choixAuto("Redescendre sans bruit", cuisine),
-  ]);
-  await semerBlocs(base, pic, [choixAuto("Ouvrir le coffre avec Pic", brille)]);
-  const consignes: [string, string][] = [
-    [grenier, "Timéo monte au grenier avec Pic. Décris le grenier : la poussière, les vieux objets, et le coffre dans un coin."],
-    [brille, "Timéo ouvre le vieux coffre du grenier. Raconte ce qu’il trouve au fond : une carte qui brille dans le noir. Que montre-t-elle ?"],
-    [pic, "Timéo appelle Pic. L’écureuil arrive en courant : que dit-il à Timéo ?"],
-    [cuisine, "Timéo redescend sans faire de bruit. Raconte la cuisine endormie, la nuit."],
-  ];
+  await semerBlocs(base, grenier, [brille, pic, cuisine].map((vers, i) => choixAuto(CHOIX.grenier[i], vers)));
+  await semerBlocs(base, pic, [choixAuto(CHOIX.pic[0], brille)]);
+  const consignes: [string, string][] = [[grenier, CONSIGNES_SEMEES.grenier], [brille, CONSIGNES_SEMEES.carte], [pic, CONSIGNES_SEMEES.pic], [cuisine, CONSIGNES_SEMEES.cuisine]];
   for (const [id, consigne] of consignes) await base.from("scenes").update({ consigne }).eq("id", id);
-  await semerTexte(base, brille, [
-    "Timéo souleva le couvercle du vieux coffre. Il grinça si fort que Pic sursauta.",
-    "Au fond, sous une vieille couverture, une carte brillait dans le noir.",
-    "Timéo avait un peu peur, mais il la déplia doucement. Un chemin bleu s’allumait sur le papier !",
-    "Le chemin traversait la forêt jusqu’à la rivière aux reflets. Au bout, une petite lune dessinée brillait plus fort que tout le reste.",
-  ]);
+  await semerTexte(base, brille, TEXTE_DE_SACHA);
   // Les personnages et leurs portraits, créés une fois par l'application (PORTRAITS=1)
   for (const [rang, p] of PERSONNAGES.entries()) {
     const fichier = [`${portraits}/${p.cle}.png`, `${portraits}/${p.cle}.jpg`].find((f) => existsSync(f));
@@ -399,16 +387,15 @@ async function semerLHistoire(page: Page) {
 }
 
 test.use({
-  baseURL: ADRESSE,
+  ...ECRAN,
+  baseURL: SITE,
   actionTimeout: 15_000,
-  viewport: { width: LARGEUR, height: HAUTEUR },
-  deviceScaleFactor: 2,
   permissions: ["microphone"],
   launchOptions: {
     args: [
       "--use-fake-ui-for-media-stream",
       "--use-fake-device-for-media-stream",
-      ...(existsSync(`${video}/son/dictee.wav`) ? [`--use-file-for-fake-audio-capture=${video}/son/dictee.wav%noloop`] : []),
+      ...(existsSync(voixDictee) ? [`--use-file-for-fake-audio-capture=${voixDictee}%noloop`] : []),
     ],
   },
 });
@@ -429,20 +416,20 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   const fin = async () => {};
   try {
 
-  const colonne = page.getByRole("navigation").filter({ has: page.getByRole("link", { name: "Parties et chapitres" }) }).first();
+  const colonne = page.getByRole("navigation").filter({ has: page.getByRole("link", { name: L_dans("Parties et chapitres") }) }).first();
   const carte = (titre: string) => page.locator(".carte-chemin", { has: page.locator(".carte-chemin__titre", { hasText: titre }) });
   const schema = page.locator(".react-flow").first();
   const panneau = page.locator(".panneau-chemin");
-  const consigne = panneau.getByLabel(/^Consigne/).first();
-  const micro = panneau.getByRole("button", { name: "Dicter" });
-  const formuler = panneau.getByRole("button", { name: "Formuler" });
+  const consigne = panneau.getByLabel(L_debut("Consigne")).first();
+  const micro = panneau.getByRole("button", { name: L_dans("Dicter") });
+  const formuler = panneau.getByRole("button", { name: L_dans("Formuler") });
   const propose = panneau.locator(".ia-propose--consigne");
-  const construire = panneau.getByRole("button", { name: "Construire avec l’IA" });
+  const construire = panneau.getByRole("button", { name: L_dans("Construire avec l’IA") });
   const lieux = () => ({
     colonne, schema, carte: carte(SCENE), panneau, consigne, micro, formuler, construire, propose,
-    proposee: propose.getByLabel("Consigne proposée"),
+    proposee: propose.getByLabel(L_dans("Consigne proposée")),
     listeProposee: propose.locator(".verif, ul, ol").first(),
-    utiliser: propose.getByRole("button", { name: "Utiliser" }),
+    utiliser: propose.getByRole("button", { name: L_dans("Utiliser") }),
     liste: panneau.locator(".verif").first(),
     choix: panneau.locator(".panneau-chemin__choix"),
   });
@@ -462,7 +449,7 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   await consigne.click();
   await micro.click();
   const debutDictee = Date.now();
-  const secondesDeDictee = existsSync(`${video}/son/dictee.wav`) ? Number(process.env.DICTEE_S ?? 6) : 3;
+  const secondesDeDictee = existsSync(voixDictee) ? Number(process.env.DICTEE_S ?? 6) : 3;
   for (let s = 1; s <= secondesDeDictee; s += 1) {
     await panneau.locator(".dictee__temps", { hasText: `0:${String(s).padStart(2, "0")}` }).waitFor({ timeout: 5000 });
     await capturer(page, `dictee-${s}`, lieux(), { survol: "tenue", vite: true });
@@ -495,11 +482,15 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   await mesurer(compte, "consigne", ms, (appels += 1));
   await page.waitForTimeout(800);
   await capturer(page, "consigne-proposee", lieux());
-  writeFileSync(`${dossier}/consigne-proposee.txt`, `${await lieux().proposee.inputValue()}\n— ${(await propose.getByLabel("Élément proposé").evaluateAll((e) => e.map((c) => (c as HTMLInputElement).value))).join(" / ")}`);
+  writeFileSync(`${dossier}/consigne-proposee.txt`, `${await lieux().proposee.inputValue()}\n— ${(await propose.getByLabel(L_dans("Élément proposé")).evaluateAll((e) => e.map((c) => (c as HTMLInputElement).value))).join(" / ")}`);
   // Un mot retouché dans la consigne proposée : le premier de ces mots que la vraie réponse contient
   const proposee = lieux().proposee;
   const textePropose = await proposee.inputValue();
-  const retouche = RETOUCHES.map(([mot, nouveau]) => ({ mot, nouveau, i: textePropose.search(new RegExp(`(?<!\\p{L})${mot}(?!\\p{L})`, "u")) })).find((r) => r.i >= 0);
+  const retouche = RETOUCHES.map(([mot, nouveau]) => {
+    const trouve = new RegExp(`(?<!\\p{L})${mot}(?!\\p{L})`, "u").exec(textePropose);
+    return { mot: trouve?.[0] ?? mot, nouveau, i: trouve?.index ?? -1 };
+  }).find((r) => r.i >= 0);
+  if (!retouche && VRAIE && LANGUE !== "fr") throw new Error(`Aucun mot à retoucher dans : ${textePropose}`);
   if (retouche) {
     const place = await boiteDansChamp(proposee, retouche.i, retouche.i + retouche.mot.length);
     await page.mouse.move(place.x + place.l / 2, place.y + place.h / 2);
@@ -524,13 +515,13 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   // 3 — « Construire avec l'IA », « Ajoute trois choix. », la proposition en pointillé, l'ajout
   const bloc = page.locator(".panneau-bloc");
   const demande = bloc.getByRole("textbox").first();
-  const proposer = bloc.getByRole("button", { name: /Proposer/ });
+  const proposer = bloc.getByRole("button", { name: L_dans("Proposer") });
   const proposees = page.locator(".carte-chemin--proposee");
-  const ajouter = bloc.getByRole("button", { name: /^Ajouter \d/ });
+  const ajouter = bloc.getByRole("button", { name: motif("Ajouter {quoi}", true, "\\D*\\d.*") }).last();
   const blocs = () => ({
     colonne, schema, carte: carte(SCENE), bloc, demande, proposer, ajouter,
     proposee1: proposees.nth(0), proposee2: proposees.nth(1), proposee3: proposees.nth(2),
-    accord: bloc.getByText("Rien n’est ajouté avant votre accord"),
+    accord: bloc.getByText(L_dans("Les scènes se dessinent en pointillé sur le schéma. Rien n’est ajouté avant votre accord.")),
     tete: bloc.locator("h2, header").first(),
   });
   await capturer(page, "survol-construire", lieux(), { survol: construire });
@@ -541,7 +532,8 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   await demande.click();
   await capturer(page, "bloc-focus", blocs(), { survol: "tenue" });
   await demande.pressSequentially(DEMANDE, { delay: 15 });
-  await capturer(page, "bloc-demande", blocs(), { survol: "tenue" });
+  const boiteDemande = (await lignesDuTexte(demande))[0];
+  await capturer(page, "bloc-demande", blocs(), { survol: "tenue", boites: { texteDemande: boiteDemande } });
   await capturer(page, "survol-proposer", blocs(), { survol: proposer });
   const zoneProposer = await zoneDe([proposer]);
   lacher = retenir();
@@ -558,7 +550,7 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   if (ARRET === "bloc") return fin();
 
   // Une fiche en entier : son titre, sa consigne, puis sa liste (le panneau défile)
-  const listeDeLaFiche = bloc.getByText("Liste proposée").first();
+  const listeDeLaFiche = bloc.getByText(L_dans("Liste proposée")).first();
   if (await listeDeLaFiche.count()) {
     await listeDeLaFiche.evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" }));
     await page.waitForTimeout(600);
@@ -575,12 +567,10 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   if (ARRET === "ajout") return fin();
 
   // 4 — Saut du temps : Inès s'occupe de la scène ; son écran, sans étincelles, son texte, « Remettre »
-  await base.from("scenes").update({ prise_par_eleve: h.eleves["Inès"].id }).eq("id", scene);
-  const contexte = await browser.newContext({ baseURL: ADRESSE, locale: "fr-FR", timezoneId: "Europe/Paris", viewport: { width: LARGEUR, height: HAUTEUR }, deviceScaleFactor: 2 });
+  await base.from("scenes").update({ prise_par_eleve: h.eleves[eleve("Inès")].id }).eq("id", scene);
+  const contexte = await browser.newContext({ ...ECRAN, baseURL: SITE });
   const e = await contexte.newPage();
-  await ouvrirLaClasse(e, h.classe.identifiant, h.classe.motDePasse);
-  await taperCode(e, "Inès", h.codes["Inès"]);
-  await e.waitForURL(/\/travail$/);
+  await entrerDuTuto(e, h.classe, eleve("Inès"), h.codes[eleve("Inès")]);
   await aller(e, `/travail/scene/${scene}`);
   await e.locator("html[data-pret]").waitFor();
   const copieE = e.locator('.copie__texte[contenteditable="true"]');
@@ -591,7 +581,7 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
     barre: e.getByRole("toolbar").first(),
     consigne: e.locator(".consigne, [class*='consigne']").first(),
     liste: e.locator(".verif").first(),
-    remettre: e.getByRole("button", { name: /^Remettre/ }),
+    remettre: e.getByRole("button", { name: L_dans("Remettre à {prof}{nomDonne, select, other {}}", { prof: PROF, nomDonne: "oui" }) }),
     pied: e.locator(".copie__pied"),
     cote: e.locator("aside").first(),
   });
@@ -603,8 +593,9 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   for (const [i, phrase] of TEXTE_INES.entries()) {
     await e.keyboard.type(phrase, { delay: 8 });
     await e.waitForTimeout(400);
-    if (i === 0 && !(await copieE.innerText()).includes("Timéo et Pic arrive")) throw new Error("Le texte d'Inès ne s'écrit pas dans la copie.");
-    await capturer(e, `ines-texte-${i + 1}`, chezInes(), { survol: "tenue" });
+    if (i === 0 && !(await copieE.innerText()).includes(DEBUT_DU_TEXTE_D_INES)) throw new Error("Le texte d'Inès ne s'écrit pas dans la copie.");
+    const ligne: Record<string, Boite> = i === 0 ? { ligne: (await lignesDuTexte(copieE.locator("p").first()))[0] } : {};
+    await capturer(e, `ines-texte-${i + 1}`, chezInes(), { survol: "tenue", boites: ligne });
   }
   await e.waitForTimeout(3000); // « Enregistré »
   await capturer(e, "ines-enregistre", chezInes());
@@ -614,7 +605,7 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   await capturer(e, "ines-cochee", chezInes());
   await capturer(e, "ines-survol-remettre", chezInes(), { survol: chezInes().remettre });
   await chezInes().remettre.click();
-  await e.getByText("relit ce texte").waitFor();
+  await e.getByText(L_dans("{prof} relit ce texte.", { prof: PROF })).or(e.getByText(L_dans("{prof} relit ton texte.", { prof: PROF }))).first().waitFor();
   await e.waitForTimeout(1200);
   await capturer(e, "ines-remise", { ...chezInes(), etat: e.locator(".copie__etat") });
   await contexte.close();
@@ -628,27 +619,27 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   await page.waitForTimeout(1500);
   const corriger = page.locator(".corriger").getByRole("button").first();
   const degre = page.locator(".corriger summary").first();
-  const garder = page.getByRole("button", { name: "Garder les changements" });
+  const garder = page.getByRole("button", { name: L_dans("Garder les changements") });
   const marques = page.locator(".corr-texte .corr");
   const laScene = () => ({
     colonne, copie, corriger, degre, garder,
-    barre: page.getByRole("toolbar", { name: "Outils de la copie" }),
+    barre: page.getByRole("toolbar", { name: L_dans("Outils de la copie") }),
     tampon: page.locator("summary.tampon--menu").first(),
-    menu: page.getByRole("group", { name: "Degré de correction" }),
-    degre1: page.getByRole("menuitemradio", { name: /^Degré 1 ·/ }),
+    menu: page.getByRole("group", { name: L_dans("Degré de correction") }),
+    degre1: page.getByRole("menuitemradio", { name: DEGRE_1 }),
     texte: page.locator(".corr-texte"),
     compte: page.locator(".corr-compte"),
-    inserer: page.getByRole("toolbar", { name: "Outils de la copie" }).getByRole("button", { name: "Insérer" }),
+    inserer: page.getByRole("toolbar", { name: L_dans("Outils de la copie") }).getByRole("button", { name: L_dans("Insérer") }),
     consigne: page.locator(".carnet-fiche").first(),
   });
   await capturer(page, "scene-a-valider", laScene());
   await capturer(page, "survol-degre", laScene(), { survol: degre });
   await degre.click();
-  await page.getByRole("menuitemradio", { name: /^Degré 1 ·/ }).waitFor();
+  await page.getByRole("menuitemradio", { name: DEGRE_1 }).waitFor();
   await page.waitForTimeout(500);
   await capturer(page, "degres", laScene(), { survol: "tenue" });
-  await capturer(page, "survol-degre-1", laScene(), { survol: page.getByRole("menuitemradio", { name: /^Degré 1 ·/ }) });
-  await page.getByRole("menuitemradio", { name: /^Degré 1 ·/ }).click();
+  await capturer(page, "survol-degre-1", laScene(), { survol: page.getByRole("menuitemradio", { name: DEGRE_1 }) });
+  await page.getByRole("menuitemradio", { name: DEGRE_1 }).click();
   await page.waitForTimeout(600);
   await capturer(page, "degre-1", laScene());
   await capturer(page, "survol-corriger", laScene(), { survol: corriger });
@@ -660,11 +651,13 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   await page.waitForTimeout(1000);
   const changements = await marques.count();
   const lesMarques = async () => Object.fromEntries(await Promise.all(Array.from({ length: changements }, async (_, i) => [`marque${i + 1}`, marques.nth(i)] as const)));
-  await capturer(page, "correction", { ...laScene(), ...(await lesMarques()) });
+  // les mots du décompte seulement, sans l'aide qui suit
+  const compteMots = (await lignesDuTexte(page.locator(".corr-compte"), 0, await page.locator(".corr-compte").evaluate((e) => e.firstChild?.nodeValue?.length ?? 0)))[0];
+  await capturer(page, "correction", { ...laScene(), ...(await lesMarques()) }, { boites: compteMots ? { compteMots } : {} });
   writeFileSync(`${dossier}/correction.txt`, (await marques.evaluateAll((m) => m.map((c) => c.getAttribute("aria-label")))).join("\n"));
   // Le changement refusé : « si il » s'il a été touché (une élision plus qu'une faute), sinon le dernier
   const noms = await marques.evaluateAll((m) => m.map((c) => c.getAttribute("aria-label") ?? ""));
-  const iRefus = Math.max(0, noms.findIndex((nom) => /si il|s[’']il/.test(nom)) >= 0 ? noms.findIndex((nom) => /si il|s[’']il/.test(nom)) : noms.length - 1);
+  const iRefus = Math.max(0, noms.findIndex((nom) => CHANGEMENT_REFUSE.test(nom)) >= 0 ? noms.findIndex((nom) => CHANGEMENT_REFUSE.test(nom)) : noms.length - 1);
   await capturer(page, "survol-refus", { ...laScene(), ...(await lesMarques()), refus: marques.nth(iRefus) }, { survol: marques.nth(iRefus) });
   await marques.nth(iRefus).click();
   await page.waitForTimeout(500);
@@ -692,31 +685,31 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   await capturer(page, "scene-corrigee", laScene(), { survol: "tenue" });
   await capturer(page, "survol-inserer", laScene(), { survol: laScene().inserer });
   await laScene().inserer.click();
-  const menuInserer = page.getByRole("menu", { name: "Insérer" });
-  const entreeImage = menuInserer.getByRole("menuitem", { name: /^Image\b/ });
+  const menuInserer = page.getByRole("menu", { name: L_dans("Insérer") });
+  const entreeImage = menuInserer.getByRole("menuitem", { name: L_debut("Image") });
   await entreeImage.waitFor();
   await page.waitForTimeout(400);
   await capturer(page, "menu-inserer", { ...laScene(), menu: menuInserer, image: entreeImage }, { survol: "tenue" });
   await capturer(page, "survol-image", { ...laScene(), menu: menuInserer, image: entreeImage }, { survol: entreeImage });
   await entreeImage.click();
-  const creerUne = page.getByRole("button", { name: "Créer une image" }).first();
+  const creerUne = page.getByRole("button", { name: L_dans("Créer une image") }).first();
   await creerUne.waitFor();
   await page.waitForTimeout(800);
   await capturer(page, "fiche-image", { ...laScene(), creerUne });
   await capturer(page, "survol-creer-une", { ...laScene(), creerUne }, { survol: creerUne });
   await creerUne.click();
-  const creer = page.getByRole("region", { name: "Créer une image" });
+  const creer = page.getByRole("region", { name: L_dans("Créer une image") });
   await creer.waitFor();
   await page.waitForTimeout(1000);
-  const decrire = creer.getByRole("button", { name: "Proposer la description" });
-  const creerLImage = creer.getByRole("button", { name: "Créer l’image" });
-  const proposition = creer.getByRole("group", { name: /Proposition/ });
+  const decrire = creer.getByRole("button", { name: L_dans("Proposer la description avec l’IA") });
+  const creerLImage = creer.getByRole("button", { name: L_dans("Créer l’image") });
+  const proposition = creer.getByRole("group", { name: L_dans("Proposition") });
   const lImage = () => ({
     ...laScene(), creer, decrire, creerLImage, proposition,
-    description: creer.getByLabel("Ce que montre l’image"),
-    badges: creer.getByRole("group", { name: "Dans l’image" }),
+    description: creer.getByLabel(L_dans("Ce que montre l’image")),
+    badges: creer.getByRole("group", { name: L_dans("Dans l’image") }),
     image: proposition.getByRole("img").first(),
-    garderLImage: proposition.getByRole("button", { name: "Garder" }),
+    garderLImage: proposition.getByRole("button", { name: L_dans("Garder") }),
   });
   await capturer(page, "creer-une-image", lImage());
   await capturer(page, "survol-decrire", lImage(), { survol: decrire });
@@ -762,9 +755,9 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   await page.locator("html[data-pret]").waitFor();
   await copie.waitFor();
   await page.waitForTimeout(2000);
-  const nom = page.locator("#colonne-adulte summary", { hasText: "Mme Laurent" }).first();
+  const nom = page.locator("#colonne-adulte summary", { hasText: PROF }).first();
   // La consigne et sa liste, dépliées : la scène finie se lit d'un coup
-  const fiche = page.locator("details", { has: page.getByRole("heading", { name: /^Consigne/ }) }).first();
+  const fiche = page.locator("details", { has: page.getByRole("heading", { name: L_debut("Consigne") }) }).first();
   await fiche.locator("summary").click();
   await page.waitForTimeout(600);
   await capturer(page, "scene-finie", { ...laScene(), imageBloc: copie.locator(".image-bloc"), nom });
@@ -772,7 +765,7 @@ test("Gagner du temps avec l'IA : les écrans de la vidéo", async ({ page, brow
   await capturer(page, "survol-nom", { ...laScene(), nom }, { survol: nom });
   await nom.click();
   await page.waitForTimeout(800);
-  await capturer(page, "menu-du-nom", { ...laScene(), nom, solde: page.getByText("pour les aides").first() }, { survol: "tenue" });
+  await capturer(page, "menu-du-nom", { ...laScene(), nom, solde: page.locator("#colonne-adulte").getByText(SOLDE).first() }, { survol: "tenue" });
   } finally {
     // Même si le jeu s'arrête en route : ce qui a été dépensé se lit dans mesures.json
     await ecrireLesDonnees(compte);

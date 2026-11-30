@@ -16,13 +16,14 @@ window.SCENES.p3 = (tl, t0) => {
 
   // la page, restée en bas, remonte sur la deuxième partie, en haut de la fenêtre (618 points) :
   // sa carte « Ajouter un chapitre » entière
-  const plan = U.page(tl, id, "plan", 232, 931, t0);
-  plan.aller(618, T(0.1), 1.2);
+  const plan = U.page(tl, id, "plan", 232, U.boite("plan", "_fenetre").h - U.HT, t0);
+  const yForet = U.boite("reglages", "_fenetre").y; // 618 points en français
+  plan.aller(yForet, T(0.1), 1.2);
   U.viser(tl, id, { x: 240, y: 0, l: 1180, h: 500 }, 1.3, T(0.4), 1.2);
 
   // « Ajouter un chapitre », au bout de la partie (sa place dans la fenêtre descendue)
   const ajPage = U.boite("plan", "ajouterForet");
-  const aj = { ...ajPage, y: ajPage.y - 618 };
+  const aj = { ...ajPage, y: ajPage.y - yForet };
   const pAj = U.point(aj, 0.5, 0.45);
   U.cadre(tl, id, aj, m("ajouter", 2) - 0.1, 1.6, 6);
   U.aller(tl, id, pAj, m("ajouter", 2) + 0.3, 0.8);
@@ -51,7 +52,8 @@ window.SCENES.p3 = (tl, t0) => {
   U.cliquer(tl, id, pResume, tResume);
   U.montrer(tl, id, "resume-focus", tResume + 0.1, 0);
   U.cacherCurseur(tl, id, tResume + 0.3);
-  const ligne = (n) => ({ x: resume.x + 8, y: resume.y + 9 + 21 * n, l: resume.l - 40, h: 21 });
+  // (dans les autres langues, la place des lignes vient de la capture)
+  const ligne = (n) => U.fichier("resume-2").boites[`ligne${n + 1}`] ?? { x: resume.x + 8, y: resume.y + 9 + 21 * n, l: resume.l - 40, h: 21 };
   const tL1 = tResume + 0.3;
   const m1 = U.taper(tl, id, "resume-2", ligne(0), tL1, 1.05, 16, 0);
   const m2 = U.taper(tl, id, "resume-2", ligne(1), tL1 + 1.15, 0.95, 14, 0);
@@ -62,7 +64,8 @@ window.SCENES.p3 = (tl, t0) => {
   // « Choisir une image » : les visuels proposés, la rivière
   const choisir = U.boite("reglages", "choisir");
   const pChoisir = U.point(choisir);
-  U.viser(tl, id, { x: 1005, y: 110, l: 420, h: 450 }, 1.85, tRempli - 0.1, 0.7, 960, 560);
+  // (hors du français, un peu plus bas : le titre du panneau, parfois sur deux lignes, reste entier)
+  U.viser(tl, id, { x: 1005, y: 110, l: 420, h: 450 }, 1.85, tRempli - 0.1, 0.7, 960, window.BOITES.langue ? 590 : 560);
   U.aller(tl, id, pChoisir, tRempli + 0.05, 0.6, true);
   const tChoisir = Math.max(m("choisissez") + 0.2, tRempli + 0.5);
   U.cliquer(tl, id, pChoisir, tChoisir);
@@ -103,6 +106,6 @@ window.SCENES.p3 = (tl, t0) => {
   U.cadre(tl, id, { x: carte.x - 292, y: carte.y, l: carte.l, h: carte.h }, tFermer + 0.45, 1.0, 6);
 
   // le temps saute : trois chapitres de plus, la page entière à la même hauteur
-  const rempli = U.page(tl, id, "plan-rempli", 232, 618, fin - 0.7);
+  const rempli = U.page(tl, id, "plan-rempli", 232, yForet, fin - 0.7);
   rempli.montrer(fin - 0.7, 0.45);
 };

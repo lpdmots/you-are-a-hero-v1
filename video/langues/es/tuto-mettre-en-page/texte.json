@@ -16,7 +16,7 @@
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 1.2,
+      "apres": 1.4,
       "texte": "En los ajustes, elige el tipo de letra, el tamaño del texto y su alineación. <break time=\"1.2s\" /> Justo al lado, una vista previa en miniatura te permite ver el resultado."
     },
     {
@@ -28,7 +28,7 @@
     {
       "id": "p5",
       "avant": 0.6,
-      "apres": 2.6,
+      "apres": 2.2,
       "texte": "Pasa después a «Vista previa» para hojear tu libro a doble página, ¡exactamente como si ya estuviera impreso!"
     },
     {
@@ -60,7 +60,7 @@
       "reglages": "ajustes",
       "police": "letra",
       "taille": "tamaño",
-      "texte": "texto",
+      "texte": "del",
       "alignement": "alineación",
       "juste": "Justo",
       "miniature": "miniatura",
@@ -87,7 +87,7 @@
       "convient": "convence",
       "decouvrir": "descubrir",
       "imprimer": "imprimir",
-      "livre": "libro",
+      "livre": "compartir",
       "rendez": "ve|2",
       "onzieme": "undécimo"
     }
@@ -100,5 +100,6 @@
     "la double page": "la doble página",
     "Pour imprimer et partager, rendez-vous au tuto": "Para imprimir y compartir, ve al tutorial",
     "Tuto suivant : imprimer et partager": "Siguiente tutorial: imprimir y compartir"
-  }
+  },
+  "style": "#s-p1 #p1-entete .titre { font-size: 84px; }"
 }

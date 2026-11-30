@@ -22,20 +22,20 @@
     {
       "id": "p4",
       "avant": 0.6,
-      "apres": 2.6,
+      "apres": 3.2,
       "texte": "If the text needs some more work, click on “Ask for improvements”. <break time=\"1.2s\" /> You can also leave a comment to help guide the pupil."
     },
     {
       "id": "p5",
       "avant": 0.6,
-      "apres": 2,
-      "texte": "At their end, your pupil finds your comment when they open the scene. <break time=\"1.4s\" /> They can then improve their text and hand it in to you again."
+      "apres": 2.3,
+      "texte": "At their end, your pupil finds your comment when they open the scene. <break time=\"2.4s\" /> They can then improve their text and hand it in to you again."
     },
     {
       "id": "p6",
       "avant": 0.6,
       "apres": 6,
-      "texte": "This time, if the text looks right to you, click on “Approve the pupil's work”. <break time=\"0.6s\" /> The scene is finished for them, and the app immediately offers you the next one to approve. <break time=\"0.6s\" /> To find out how to put your book together, turn to tutorial eight!"
+      "texte": "This time, if the text looks right to you, click on “Approve the pupil's work”. <break time=\"0.6s\" /> The scene is finished for them, and the app immediately offers you the next one to approve. <break time=\"0.6s\" /> To find out how to proofread your book, turn to tutorial eight!"
     }
   ],
   "mots": {
@@ -97,7 +97,7 @@
     "une relecture": "a review",
     "une remarque": "a comment",
     "un travail validé": "approved work",
-    "Pour composer le livre, rendez-vous au tuto": "To put the book together, turn to tutorial",
-    "Tuto suivant : composer le livre": "Next tutorial: putting the book together"
+    "Pour composer le livre, rendez-vous au tuto": "To proofread the book, turn to tutorial",
+    "Tuto suivant : composer le livre": "Next tutorial: proofreading the book"
   }
 }

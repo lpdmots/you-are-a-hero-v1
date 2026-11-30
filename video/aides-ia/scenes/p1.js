@@ -22,7 +22,7 @@ window.SCENES.p1 = (tl, t0) => {
     img.style.cssText = `left:${-b.x * e}px;top:${-b.y * e}px;width:${1440 * e}px;height:${f.boites._fenetre.h * e}px`;
   };
   // le texte d'Inès, ses fautes barrées et corrigées (de la première à la dernière ligne marquée)
-  const m1 = U.boite("correction", "marque1"), m7 = U.boite("correction", "marque7");
+  const m1 = U.boite("correction", "marque1"), m7 = window.AIDES.derniereMarque();
   poser("#p1-correction", "correction", { x: 304, y: m1.y - 14, l: 690, h: m7.y + m7.h - m1.y + 28 }, 720);
   // l'image de la scène, telle qu'elle est posée dans le texte
   const image = U.boite("image-gardee", "imageBloc");

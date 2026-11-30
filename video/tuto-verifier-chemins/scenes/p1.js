@@ -16,6 +16,9 @@ window.SCENES.p1 = (tl, t0) => {
   };
   poser("#p1-fiche", "verifie", 256, 176, 335 / 385);
   poser("#p1-page", "lecture-1", 331, 34, 406 / 680);
+  // une page plus courte dans une autre langue (771 points en français, les 460 px de p1.html) s'arrête à son bord
+  const hautePage = window.TUTO.boite("lecture-1", "article").h;
+  if (hautePage !== 771) document.querySelector("#p1-page").style.height = `${(hautePage * 406) / 680}px`;
 
   tl.fromTo(q("titre"), { clipPath: "inset(-20% 105% -20% -5%)" }, { clipPath: "inset(-20% -5% -20% -5%)", duration: 1.0, ease: "power2.inOut" }, T(0.15));
   tl.fromTo(q("sur"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, T(0.5));

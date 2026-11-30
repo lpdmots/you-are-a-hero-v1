@@ -46,7 +46,8 @@ window.SCENES.p3 = (tl, t0) => {
   const feuille = document.getElementById(`${id}-feuille`);
   feuille.insertBefore(blanc, feuille.querySelector(".clic-app"));
   tl.set(`#${blanc.id}`, { opacity: 1 }, tTape);
-  const tape = U.taper(tl, id, "survol-proposer", { x: demande.x + 6, y: demande.y + 6, l: 170, h: 44 }, tTape, 0.9, 19, 0);
+  const ecrite = U.fichier("bloc-demande").boites.texteDemande;
+  const tape = U.taper(tl, id, "survol-proposer", ecrite ? { x: ecrite.x - 3, y: ecrite.y - 4, l: ecrite.l + 6, h: ecrite.h + 8 } : { x: demande.x + 6, y: demande.y + 6, l: 170, h: 44 }, tTape, 0.9, 19, 0);
   // « ✦ Proposer »
   const proposer = U.boite("bloc-vide", "proposer");
   const pProposer = U.point(proposer, 0.45);

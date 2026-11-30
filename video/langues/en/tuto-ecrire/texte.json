@@ -16,7 +16,7 @@
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 2,
+      "apres": 3.1,
       "texte": "Add a writing prompt to explain what the pupil needs to write about. <break time=\"2.0s\" /> Just below, a short checklist will help them look over their work."
     },
     {

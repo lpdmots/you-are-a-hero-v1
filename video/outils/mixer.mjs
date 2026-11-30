@@ -42,7 +42,11 @@ const iM = voixFichiers.length;
 entrees.push("-i", path.join(VISITE, "son/musique.mp3"));
 // une autre langue reprend la musique française, ralentie ou pressée pour que son dernier accord tombe
 // sur le logo, qui est à la même distance de la fin ; au-delà de 6 %, la voix est à retailler
-const tempo = LANGUE === "fr" ? 1 : (dureeFrancaise() - 2.5) / (voix.duree - 2.5);
+// "musique" dans texte.json : une musique commune aux langues (langues/musiques/), l'instant de son dernier accord et sa
+// distance voulue à la fin
+const propre = LANGUE === "fr" ? null : JSON.parse(fs.readFileSync(path.join(VISITE, "texte.json"), "utf8")).musique;
+if (propre) entrees[entrees.length - 1] = path.resolve(VISITE, "../../musiques", propre.fichier);
+const tempo = LANGUE === "fr" ? 1 : propre ? propre.accord / (voix.duree - propre.avantFin) : (dureeFrancaise() - 2.5) / (voix.duree - 2.5);
 if (Math.abs(tempo - 1) > 0.06) console.warn(`musique : tempo ${tempo.toFixed(3)} (plus de 6 %) : rapprocher la durée (${voix.duree.toFixed(1)} s) du français (${dureeFrancaise().toFixed(1)} s)`);
 filtres.push(`[${iM}:a]${tempo === 1 ? "" : `atempo=${tempo.toFixed(4)},`}aresample=44100,aformat=channel_layouts=stereo,volume=${volMusique},afade=t=in:d=1.2,apad=whole_dur=${voix.duree}[mus]`);
 filtres.push(`[mus][voixcle]sidechaincompress=threshold=0.02:ratio=5:attack=60:release=700:makeup=1[musbas]`);

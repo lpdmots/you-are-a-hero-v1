@@ -16,7 +16,7 @@
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 2,
+      "apres": 2.6,
       "texte": "Aggiungi una consegna per spiegare all'alunno che cosa raccontare. <break time=\"2.0s\" /> Subito sotto, una breve lista di controllo lo aiuterà a rileggersi."
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "id": "p6",
-      "avant": 0.6,
+      "avant": 1.2,
       "apres": 6,
       "texte": "Tu ritrovi la scena in «Monitoraggio», con il timbro «Da approvare». <break time=\"1.4s\" /> E per scoprire come rileggerla, correggerla e approvarla, vai al settimo tutorial!"
     }
@@ -64,7 +64,7 @@
       "scene": "scena",
       "chapitre": "capitolo",
       "je": "Mi|2",
-      "occupe": "occupo",
+      "occupe": "questa",
       "camarades": "compagni",
       "prise": "presa"
     },
@@ -87,7 +87,7 @@
   },
   "ecran": {
     "Tuto · Mon travail": "Tutorial · Il mio lavoro",
-    "Faire écrire la classe": "Fai scrivere la classe",
+    "Faire écrire la classe": "Fai scrivere la classe",
     "une consigne": "una consegna",
     "une scène": "una scena",
     "un texte remis": "un testo inviato",

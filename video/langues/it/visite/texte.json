@@ -5,31 +5,31 @@
       "id": "p01",
       "avant": 1.2,
       "apres": 1.7,
-      "texte": "E se quest'anno la tua classe scrivesse un libro tutto suo? <break time=\"0.5s\" /> Una storia classica… <break time=\"0.3s\" /> Oppure un librogame, in cui è il lettore a scegliere la strada."
+      "texte": "E se quest'anno la tua classe scrivesse un libro tutto suo? <break time=\"0.3s\" /> Una storia classica… <break time=\"0.3s\" /> Oppure un librogame, in cui è il lettore a scegliere la strada."
     },
     {
       "id": "p07",
       "avant": 0.9,
       "apres": 1.9,
-      "texte": "Tutto comincia alla lavagna. <break time=\"0.5s\" /> Passo dopo passo, la classe immagina il mondo, gli eroi, la sfida e i grandi luoghi dell'avventura. <break time=\"0.6s\" /> Gli alunni propongono. <break time=\"0.4s\" /> Tu scegli quali tenere. <break time=\"0.7s\" /> E se l'ispirazione manca, l'IA suggerisce delle idee."
+      "texte": "Tutto comincia alla lavagna. <break time=\"0.3s\" /> Passo dopo passo, la classe immagina il mondo, gli eroi, la sfida e i grandi luoghi dell'avventura. <break time=\"0.4s\" /> Gli alunni propongono. <break time=\"0.3s\" /> Tu scegli quali tenere. <break time=\"0.4s\" /> E se l'ispirazione manca, l'IA suggerisce delle idee."
     },
     {
       "id": "p18",
       "avant": 0.9,
       "apres": 1.5,
-      "texte": "Ogni alunno riceve poi le sue scene. <break time=\"0.4s\" /> Le scrive prima sul quaderno. <break time=\"0.6s\" /> Poi le ricopia sui computer della classe. <break time=\"0.7s\" /> In un librogame, ogni scena finisce con delle scelte. <break time=\"0.5s\" /> Seguire la luce nella nebbia? <break time=\"0.4s\" /> Oppure restare immobile."
+      "texte": "Ogni alunno riceve poi le sue scene. <break time=\"0.3s\" /> Le scrive prima sul quaderno. <break time=\"0.4s\" /> Poi le ricopia sui computer della classe. <break time=\"0.4s\" /> In un librogame, ogni scena finisce con delle scelte. <break time=\"0.3s\" /> Seguire la luce nella nebbia? <break time=\"0.3s\" /> Oppure restare immobile?"
     },
     {
       "id": "p26",
       "avant": 0.6,
       "apres": 1.9,
-      "texte": "L'alunno ti invia la scena. <break time=\"0.6s\" /> Tu la rileggi. <break time=\"0.4s\" /> Lasci un'osservazione, se c'è qualcosa da rivedere. <break time=\"1.0s\" /> Poi la approvi. <break time=\"0.6s\" /> Dopo, la illustri: con un disegno della classe, o un'immagine creata dall'IA. <break time=\"0.8s\" /> E con un colpo d'occhio vedi a che punto è tutta la classe."
+      "texte": "L'alunno ti invia la scena. <break time=\"0.4s\" /> Tu la rileggi. <break time=\"0.3s\" /> Lasci un'osservazione, se c'è qualcosa da rivedere. <break time=\"0.5s\" /> Poi la approvi. <break time=\"0.4s\" /> Dopo, la illustri: con un disegno della classe, o un'immagine creata dall'IA. <break time=\"0.4s\" /> E con un colpo d'occhio vedi a che punto è tutta la classe."
     },
     {
       "id": "p34",
       "avant": 0.9,
       "apres": 1.1,
-      "texte": "Arriva il momento più bello. <break time=\"0.6s\" /> Per un librogame, l'applicazione numera i paragrafi. <break time=\"0.3s\" /> Verifica che ogni percorso porti da qualche parte. <break time=\"0.6s\" /> Poi impagina il libro. <break time=\"0.8s\" /> Non resta che stamparlo. <break time=\"0.4s\" /> Oppure leggerlo online, a casa."
+      "texte": "Arriva il momento più bello. <break time=\"0.4s\" /> Per un librogame, l'applicazione numera i paragrafi. <break time=\"0.3s\" /> Verifica che ogni percorso porti da qualche parte. <break time=\"0.4s\" /> Poi impagina il libro. <break time=\"0.4s\" /> Non resta che stamparlo. <break time=\"0.3s\" /> Oppure leggerlo online, a casa."
     },
     {
       "id": "fin",
@@ -95,7 +95,7 @@
       "une": "una",
       "fois": "volta",
       "classe": "classe",
-      "ecrit": "scrisse",
+      "ecrit": "il",
       "livre": "libro"
     }
   },
@@ -240,7 +240,7 @@
     "Rien à installer": "Niente da installare",
     "Z": "Z"
   },
-  "style": "#fin-w3 { display: none !important; }",
+  "style": "#fin-w3 { display: none !important; }\n#s-p34 .page p.coupe { text-align-last: left !important; }\n#s-fin .z { left: -95px !important; top: -25px !important; }",
   "scripts": {
     "\"Île — la clairière aux pierres\"": "\"Isola — la radura delle pietre\"",
     "\"Île — pour rien\"": "\"Isola — per niente\"",
@@ -283,5 +283,10 @@
     "\"À reprendre\"": "\"Da rivedere\"",
     "\"En cours\"": "\"In corso\"",
     "Texte vide": "Testo vuoto"
+  },
+  "musique": {
+    "fichier": "visite.mp3",
+    "accord": 96,
+    "avantFin": 4.7
   }
 }

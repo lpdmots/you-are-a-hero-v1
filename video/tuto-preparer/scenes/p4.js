@@ -11,7 +11,7 @@ window.SCENES.p4 = (tl, t0) => {
   U.reprendre(tl, id, "p3", t0);
 
   // la liste des idées, qui va s'allonger
-  U.viser(tl, id, { x: 60, y: 410, l: 620, h: 360 }, 1.45, T(0.1), 1.1);
+  U.viser(tl, id, { x: 60, y: U.boite("projection", "idees").y - 42, l: 620, h: 360 }, 1.45, T(0.1), 1.1);
 
   // « Noter une idée », puis la première idée, tapée
   const noter = U.point(U.boite("projection", "noter"), 0.4);
@@ -36,7 +36,7 @@ window.SCENES.p4 = (tl, t0) => {
   }
 
   // retenir : la coche des deux premières
-  const coche = (i) => ({ x: 89, y: 501 + 41 * (i - 1) });
+  const coche = (i) => U.point(U.boite(`retenue-${i}`, "coche"));
   U.aller(tl, id, coche(1), Math.max(m("retenir") - 0.8, t + 0.2), 0.7);
   const tCoche1 = Math.max(m("retenir") + 0.05, t + 1.0);
   U.cliquer(tl, id, coche(1), tCoche1);
@@ -48,8 +48,8 @@ window.SCENES.p4 = (tl, t0) => {
   U.cacherCurseur(tl, id, tCoche2 + 0.35);
 
   // les garder pour en reparler plus tard : les deux idées sans coche
-  const i3 = U.boite("retenue-2", "idee3");
-  U.cadre(tl, id, { x: i3.x, y: i3.y, l: i3.l, h: 80 }, Math.max(m("garder") - 0.1, tCoche2 + 0.3), 1.6, 4);
+  const i3 = U.boite("retenue-2", "idee3"), i4 = U.boite("retenue-2", "idee4");
+  U.cadre(tl, id, { x: i3.x, y: i3.y, l: i3.l, h: i4.y + i4.h - i3.y }, Math.max(m("garder") - 0.1, tCoche2 + 0.3), 1.6, 4);
 
   // ou les écarter : la souris sur la dernière, « Écarter »
   const ecarter = U.boite("survol-ecarter", "ecarter");

@@ -36,7 +36,9 @@ window.SCENES.p2 = (tl, t0) => {
   U.cacherCurseur(tl, id, tAj + 0.4);
   // « Chemins », la bascule qui paraît avec la première carte, puis la carte
   U.viser(tl, id, { x: 400, y: 40, l: 900, h: 330 }, 1.45, tAj + 0.3, 1.0);
-  const bascule = { x: 1092, y: 73, l: 107, h: 37 }; // mesurée sur la capture premiere-carte
+  // (dans les autres langues, la place vient de la capture)
+  const mesuree = (nom, quoi, enFrancais) => U.fichier(nom).boites[quoi] ?? enFrancais;
+  const bascule = mesuree("premiere-carte", "chemins", { x: 1092, y: 73, l: 107, h: 37 }); // mesurée sur la capture premiere-carte
   U.cadre(tl, id, bascule, Math.max(m("chemins") - 0.1, tAj + 0.8), 1.0, 4);
   const carte = U.boite("premiere-carte", "carte");
   U.cadre(tl, id, carte, Math.max(m("carte") - 0.2, tAj + 1.9), 1.3, 6);
@@ -63,7 +65,7 @@ window.SCENES.p2 = (tl, t0) => {
   U.ranger(tl, [mTitre], tTitre + 0.3 + dTitre + 0.1);
 
   // la croix du panneau : retour au plan
-  const croix = { x: 1386, y: 200, l: 22, h: 22 }; // mesurée sur la capture panneau
+  const croix = mesuree("panneau", "croix", { x: 1386, y: 200, l: 22, h: 22 }); // mesurée sur la capture panneau
   const pCroix = U.point(croix);
   const tFin = tTitre + 0.3 + dTitre + 0.2;
   U.aller(tl, id, pCroix, tFin, 0.6, true);

@@ -40,7 +40,7 @@ export const colonne: Catalogue["colonne"] = {
       relire: "Lesen und freigeben",
       relireLivre: "Das Buch Korrektur lesen",
       verifierChemins: "Die Wege prüfen",
-      mettreEnPage: "Das Buch setzen",
+      mettreEnPage: "Das Layout gestalten",
       imprimerPartager: "Drucken und teilen",
       aidesIa: "KI spart Zeit",
     },

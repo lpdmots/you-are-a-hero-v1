@@ -59,7 +59,7 @@ window.SCENES.p5 = (tl, t0) => {
   U.montrer(tl, id, "correction", tReponse, 0.35);
   window.bruit("stylo", tReponse, 0.8);
   solde.descendre(tl, 1, tReponse + 0.6);
-  const m1 = U.boite("correction", "marque1"), m7 = U.boite("correction", "marque7");
+  const m1 = U.boite("correction", "marque1"), m7 = A.derniereMarque();
   const texte = { x: 256, y: m1.y - 40, l: 743, h: m7.y + m7.h - m1.y + 80 };
   U.viser(tl, id, texte, 2.0, tReponse - 0.2, 1.0);
   U.cadre(tl, id, m1, Math.max(m("apparaissent") - 0.1, tReponse + 0.6), 0.9, 3);
@@ -67,6 +67,9 @@ window.SCENES.p5 = (tl, t0) => {
 
   // « À vous de refuser » : un clic sur un changement le refuse ; le décompte suit
   const refus = U.boite("survol-refus", "refus"), compte = U.boite("correction", "compte"), garder = U.boite("correction", "garder");
+  // les mots du décompte (« 6 changements sur 7 »)
+  const mots = U.fichier("correction").boites.compteMots;
+  const decompte = mots ? { x: mots.x - 4, y: compte.y - 4, l: mots.l + 8, h: compte.h + 8 } : { x: compte.x - 4, y: compte.y - 4, l: 190, h: compte.h + 8 };
   const pRefus = U.point(refus, 0.5);
   U.viser(tl, id, { x: 256, y: m7.y - 90, l: 743, h: garder.y + garder.h - m7.y + 130 }, 1.7, m("vous", 3) - 0.7, 0.9);
   U.aller(tl, id, pRefus, m("vous", 3) - 0.5, 0.7);
@@ -74,13 +77,13 @@ window.SCENES.p5 = (tl, t0) => {
   const tRefus = m("refuser") + 0.3;
   U.cliquer(tl, id, pRefus, tRefus);
   U.montrer(tl, id, "refuse", tRefus + 0.12, 0.15);
-  U.cadre(tl, id, { x: compte.x - 4, y: compte.y - 4, l: 190, h: compte.h + 8 }, tRefus + 0.45, 0.9, 4);
+  U.cadre(tl, id, decompte, tRefus + 0.45, 0.9, 4);
   // un second clic le rétablit : c'était une vraie faute, elle sera corrigée
   const tRetabli = Math.max(m("pas") + 0.2, tRefus + 1.5);
   U.montrer(tl, id, "survol-retablir", tRetabli - 0.25, 0);
   U.cliquer(tl, id, pRefus, tRetabli);
   U.montrer(tl, id, "retabli", tRetabli + 0.12, 0.15);
-  U.cadre(tl, id, { x: compte.x - 4, y: compte.y - 4, l: 190, h: compte.h + 8 }, tRetabli + 0.4, 0.8, 4);
+  U.cadre(tl, id, decompte, tRetabli + 0.4, 0.8, 4);
   // « et de garder les autres » : « ✓ Garder les changements »
   const pGarder = U.point(garder, 0.5);
   const tVersGarder = Math.max(m("garder") + 0.2, tRetabli + 0.9);

@@ -46,7 +46,10 @@ window.SCENES.p3 = (tl, t0) => {
 
   // ces deux choix sont définitifs : « Projet de classe », « Récit à choix », « ne se changent pas ensuite »
   // les étiquettes et leur phrase seulement, sans le filet au-dessus (mesuré sur la capture)
-  const recap = { x: 483, y: 557, l: 330, h: 56 };
-  U.viser(tl, id, recap, 1.9, Math.max(m("attention") - 0.4, tSuite2 + 0.3), 1.1);
+  const { etiquettes } = U.fichier("titre-vide").boites;
+  const recap = etiquettes ?? { x: 483, y: 557, l: 330, h: 56 };
+  // dans les autres langues, plus bas sur la feuille (la langue du livre est au-dessus) : son bord reste hors de l'écran
+  const cy = etiquettes ? Math.max(540, 1080 - 1.9 * (U.HT - recap.y - recap.h / 2)) : 540;
+  U.viser(tl, id, etiquettes ? { ...recap, l: 384 } : recap, 1.9, Math.max(m("attention") - 0.4, tSuite2 + 0.3), 1.1, 960, cy);
   U.cadre(tl, id, recap, m("deux") - 0.1, 2.6, 10);
 };

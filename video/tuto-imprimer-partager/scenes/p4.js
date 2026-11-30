@@ -21,7 +21,8 @@ window.SCENES.p4 = (tl, t0) => {
   U.montrer(tl, id, "rappel-lien", tInter + 0.12, 0.2);
   // la case, puis « Créer le lien »
   const relu = U.boite("rappel-lien", "relu");
-  const pRelu = { x: relu.x + 22, y: relu.y + relu.h / 2 };
+  const caseRelu = U.fichier("rappel-lien").boites.caseRelu;
+  const pRelu = caseRelu ? U.point(caseRelu) : { x: relu.x + 22, y: relu.y + relu.h / 2 };
   U.aller(tl, id, pRelu, tInter + 0.35, 0.45, true);
   U.montrer(tl, id, "survol-relu-lien", tInter + 0.75, 0.1);
   const tRelu = tInter + 0.95;

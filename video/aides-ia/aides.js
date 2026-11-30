@@ -105,5 +105,11 @@ window.AIDES = (() => {
     tl.set(`#${c.id}`, { opacity: 0 }, t + d);
   }
 
-  return { IA, apres, duree, solde, dictee, saut, note, attente };
+  /** La dernière marque de la correction (la septième en français) */
+  const derniereMarque = () => {
+    const b = window.TUTO.fichier("correction").boites;
+    return b[`marque${Math.max(...Object.keys(b).filter((c) => /^marque\d+$/.test(c)).map((c) => +c.slice(6)))}`];
+  };
+
+  return { derniereMarque, IA, apres, duree, solde, dictee, saut, note, attente };
 })();

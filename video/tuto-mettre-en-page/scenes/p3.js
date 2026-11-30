@@ -32,5 +32,5 @@ window.SCENES.p3 = (tl, t0) => {
   const tResultat = m("voir") - 0.2;
   U.montrer(tl, id, "grande-petit", tResultat, 0.5);
   // la page du récit, mesurée sur la capture : le texte plus grand, un choix passé à la page suivante
-  U.cadre(tl, id, { x: 1218, y: 277, l: 172, h: 238 }, m("resultat") + 0.1, Math.min(1.6, fin - m("resultat") - 0.2), 4);
+  U.cadre(tl, id, U.fichier("grande-petit").boites.petitRecit ?? { x: 1218, y: 277, l: 172, h: 238 }, m("resultat") + 0.1, Math.min(1.6, fin - m("resultat") - 0.2), 4);
 };

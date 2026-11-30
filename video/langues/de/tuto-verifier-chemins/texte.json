@@ -16,7 +16,7 @@
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 4.2,
+      "apres": 4.9,
       "texte": "Eine Entscheidung führt ins Leere? <break time=\"0.8s\" /> Öffnen Sie einfach die Szene und wählen Sie die richtige Fortsetzung."
     },
     {
@@ -66,7 +66,7 @@
     },
     "p4": {
       "aucun": "kein",
-      "bien": "Absicht",
+      "bien": "vielleicht|2",
       "cliquez": "Klicken",
       "voulu|2": "gewollt"
     },
@@ -94,7 +94,7 @@
     "un choix à relier": "eine offene Entscheidung",
     "« C’est voulu »": "„Das ist so gewollt“",
     "une lecture d’essai": "ein Probelesen",
-    "Pour mettre en page, rendez-vous au tuto": "Das Buch setzen: weiter bei Tutorial",
-    "Tuto suivant : mettre en page": "Nächstes Tutorial: das Buch setzen"
+    "Pour mettre en page, rendez-vous au tuto": "Das Layout gestalten: weiter bei Tutorial",
+    "Tuto suivant : mettre en page": "Nächstes Tutorial: das Layout gestalten"
   }
 }

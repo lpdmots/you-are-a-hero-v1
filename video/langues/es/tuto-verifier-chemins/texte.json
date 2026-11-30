@@ -16,13 +16,13 @@
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 4.2,
+      "apres": 4.7,
       "texte": "¿Una opción no lleva a ninguna parte? <break time=\"0.8s\" /> Basta con abrir la escena y enlazar la opción con su continuación."
     },
     {
       "id": "p4",
       "avant": 0.6,
-      "apres": 2.4,
+      "apres": 2.85,
       "texte": "¿Y si ningún camino lleva a una escena? <break time=\"0.8s\" /> Quizá sea un olvido, o quizá lo hayas querido así: en ese caso, haz clic en «Es a propósito»."
     },
     {
@@ -48,7 +48,7 @@
     "p2": {
       "rendez": "ve",
       "livre": "Libro",
-      "verifier": "Comprobar",
+      "verifier": "los",
       "chemins": "caminos",
       "analyse": "analiza",
       "automatiquement": "automáticamente",

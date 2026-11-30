@@ -5,37 +5,37 @@
       "id": "p01",
       "avant": 1.2,
       "apres": 1.7,
-      "texte": "What if, this year, your class wrote its very own book? <break time=\"0.5s\" /> A classic story? <break time=\"0.3s\" /> Or a gamebook, where the reader chooses the path."
+      "texte": "What if, this year, your class wrote its very own book? <break time=\"0.3s\" /> A classic story? <break time=\"0.3s\" /> Or a gamebook, where the reader chooses the path."
     },
     {
       "id": "p07",
       "avant": 0.9,
       "apres": 1.9,
-      "texte": "It all begins at the board. <break time=\"0.5s\" /> Step by step, the class dreams up the world, the heroes, what's at stake, and the places where the adventure leads. <break time=\"0.6s\" /> Your pupils share their ideas. <break time=\"0.4s\" /> You choose. <break time=\"0.7s\" /> And if inspiration runs dry, AI whispers a few more."
+      "texte": "It all begins at the board. <break time=\"0.3s\" /> Step by step, the class dreams up the world, the heroes, what's at stake, and the places where the adventure leads. <break time=\"0.4s\" /> Your pupils share their ideas. <break time=\"0.3s\" /> You choose. <break time=\"0.4s\" /> And if inspiration runs dry, AI whispers a few more."
     },
     {
       "id": "p18",
       "avant": 0.9,
       "apres": 1.5,
-      "texte": "Next, every pupil is given their own scenes. <break time=\"0.4s\" /> First, they write in an exercise book. <break time=\"0.5s\" /> Then they type it all up on the class computers. <break time=\"0.7s\" /> In a gamebook, every scene ends with choices. <break time=\"0.5s\" /> Follow the light into the mist? <break time=\"0.4s\" /> Or stay still?"
+      "texte": "Next, every pupil is given their own scenes. <break time=\"0.3s\" /> First, they write in an exercise book. <break time=\"0.3s\" /> Then they type it all up on the class computers. <break time=\"0.4s\" /> In a gamebook, every scene ends with choices. <break time=\"0.3s\" /> Follow the light into the mist? <break time=\"0.3s\" /> Or stay still?"
     },
     {
       "id": "p26",
       "avant": 0.6,
       "apres": 1.9,
-      "texte": "A pupil hands in their scene. <break time=\"0.6s\" /> You review it. <break time=\"0.4s\" /> You leave a comment if it needs improving. <break time=\"1.0s\" /> Then you approve it. <break time=\"0.6s\" /> Next, you illustrate it: with a drawing from the class, or an image created by AI. <break time=\"0.8s\" /> And at a glance, you can see how the whole class is getting on."
+      "texte": "A pupil hands in their scene. <break time=\"0.4s\" /> You review it. <break time=\"0.3s\" /> You leave a comment if it needs improving. <break time=\"0.5s\" /> Then you approve it. <break time=\"0.4s\" /> Next, you illustrate it: with a drawing from the class, or an image created by AI. <break time=\"0.4s\" /> And at a glance, you can see how the whole class is getting on."
     },
     {
       "id": "p34",
       "avant": 0.9,
       "apres": 1.1,
-      "texte": "Now comes the best part. <break time=\"0.6s\" /> For a gamebook, the app numbers the sections. <break time=\"0.3s\" /> It checks that every path leads somewhere. <break time=\"0.6s\" /> Then it lays out the whole book. <break time=\"0.8s\" /> All that's left to do is print it. <break time=\"0.4s\" /> Or read it online, at home."
+      "texte": "Now comes the best part. <break time=\"0.4s\" /> For a gamebook, the app numbers the sections. <break time=\"0.3s\" /> It checks that every path leads somewhere. <break time=\"0.4s\" /> Then it lays out the whole book. <break time=\"0.4s\" /> All that's left to do is print it. <break time=\"0.3s\" /> Or read it online, at home."
     },
     {
       "id": "fin",
       "avant": 0.7,
       "apres": 4.2,
-      "texte": "Once upon a time, a class… <break time=\"0.5s\" /> wrote its own book!"
+      "texte": "Once upon a time, a class… <break time=\"0.3s\" /> wrote its own book!"
     }
   ],
   "mots": {
@@ -95,7 +95,7 @@
       "une": "a",
       "fois": "time",
       "classe": "class",
-      "ecrit": "wrote",
+      "ecrit": "own",
       "livre": "book"
     }
   },
@@ -157,7 +157,7 @@
     "Partie 3": "Part 3",
     "La Tour des Brumes": "The Tower of Mists",
     "Pour voir la classe écrire, rendez-vous au": "To see the class writing, turn to",
-    "Jeudi 16 octobre": "Thursday 16 October",
+    "Jeudi 16 octobre": "16 October 2026",
     "Lou éteignit sa lanterne.": "Lou put out his lantern.",
     "Soudain, dans la brume,": "Suddenly, in the mist,",
     "une lumière apparut. On": "a light appeared, like",
@@ -203,7 +203,7 @@
     "Lou se sentit tout bête. Elle le savait, elle ! Vite, il baissa la flamme et lança la barque dans le bras étroit. Elle fila entre les roseaux, sur les traces de la chouette.": "Lou felt rather silly. She had known all along! Quickly, he turned down the flame and steered the boat into the narrow channel. It sped between the reeds, following the owl.",
     "Retire une réserve d’huile.": "Cross off one flask of oil.",
     "Si tu n’avais plus de réserve à retirer, rends-toi au": "If you had no flask left to cross off, turn to",
-    ". Sinon, rends-toi au": ". If not, turn to",
+    ". Sinon, rends-toi au": ". Otherwise, turn to",
     "Lou garda la lanterne allumée et traversa la clairière. Elle était immense : il lui fallut longtemps pour en voir le bout. Rien ne se passa. Pas un souffle de brume n’y pénétra, et la lune éclairait si bien qu’il y voyait presque comme en plein jour. La petite flamme buvait l’huile, et Lou la regardait faire en soupirant.": "Lou kept the lantern lit and crossed the clearing. It was huge: it took him a long time to reach the end of it. Nothing happened. Not a wisp of mist crept in, and the moon shone so brightly that he could see almost as well as in daylight. The little flame drank the oil, and Lou watched it with a sigh.",
     "Au bout de la clairière, le chemin replongeait dans la brume, vers la tour. Lou le reprit.": "At the end of the clearing, the path plunged back into the mist, towards the tower. Lou followed it.",
     "Garder la lanterne allumée : rends-toi au": "Keep the lantern lit: turn to",
@@ -281,5 +281,11 @@
     "\"Lina\"": "\"Lily\"",
     "\"Malo\"": "\"Max\"",
     "Texte vide<span": "Not started<span"
-  }
+  },
+  "musique": {
+    "fichier": "visite.mp3",
+    "accord": 96,
+    "avantFin": 4.7
+  },
+  "style": "#s-p34 .page p.coupe { text-align-last: left !important; }\n#s-fin .z { left: -95px !important; top: -25px !important; }"
 }

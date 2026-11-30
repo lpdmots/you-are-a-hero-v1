@@ -4,25 +4,25 @@
     {
       "id": "p1",
       "avant": 0.9,
-      "apres": 0.6,
-      "texte": "Proofreading done and paths checked? <break time=\"0.6s\" /> Then it's time to move on to laying out your book!"
+      "apres": 0.8,
+      "texte": "Have you finished proofreading and checked all the paths? <break time=\"0.6s\" /> Then it's time to move on to laying out your book!"
     },
     {
       "id": "p2",
       "avant": 0.6,
-      "apres": 0.8,
-      "texte": "To get started, go to “Book”, then “Lay out”. <break time=\"1.0s\" /> There you'll find two tabs: “Book settings” and “Preview”."
+      "apres": 1.0,
+      "texte": "To get started, go to “Book”, then “Lay out”. <break time=\"1.4s\" /> There you'll find two tabs: “Book settings” and “Preview”."
     },
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 1.2,
+      "apres": 1.4,
       "texte": "In the settings, choose the font, the size of the text and its alignment. <break time=\"1.2s\" /> Right beside them, a miniature preview of the book lets you see the result."
     },
     {
       "id": "p4",
       "avant": 0.6,
-      "apres": 1.0,
+      "apres": 1.2,
       "texte": "Further down, you can personalise the opening and closing pages: the title page, the authors' page, with your pupils' first names, and the final page."
     },
     {
@@ -34,8 +34,8 @@
     {
       "id": "p6",
       "avant": 0.6,
-      "apres": 6,
-      "texte": "Pleased with the way it looks? <break time=\"0.8s\" /> Click on “I'm happy with the layout”. <break time=\"1.2s\" /> And to find out how to print and share your book, turn to tutorial eleven!"
+      "apres": 6.6,
+      "texte": "Are you pleased with the way it looks? <break time=\"0.8s\" /> Then click on “I'm happy with the layout”. <break time=\"1.5s\" /> And to find out how to print and share your book with everyone, turn to tutorial eleven!"
     }
   ],
   "mots": {

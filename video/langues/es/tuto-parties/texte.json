@@ -16,7 +16,7 @@
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 4.8,
+      "apres": 5.2,
       "texte": "Para añadir un capítulo, haz clic en «Añadir un capítulo» debajo de la parte que quieras. <break time=\"1.0s\" /> Ponle un título, añade un resumen si lo deseas y, después, elige una imagen."
     },
     {
@@ -29,7 +29,7 @@
       "id": "p5",
       "avant": 0.6,
       "apres": 0.8,
-      "texte": "Ya solo queda repartir el trabajo. <break time=\"0.8s\" /> Haz clic en «Asignar alumnos» y selecciona a quienes escribirán este capítulo. <break time=\"2.0s\" /> Cada uno tendrá acceso únicamente a los capítulos que se le han asignado."
+      "texte": "Ya solo queda repartir el trabajo. <break time=\"0.8s\" /> Haz clic en «Asignar alumnos» y selecciona a quienes escribirán este capítulo. <break time=\"4.0s\" /> Cada uno tendrá acceso únicamente a los capítulos que se le han asignado."
     },
     {
       "id": "p6",
@@ -84,5 +84,6 @@
     "des élèves": "alumnos",
     "Pour construire les chemins, rendez-vous au tuto": "Para construir los caminos, ve al tutorial",
     "Tuto suivant : construire les chemins": "Siguiente tutorial: construir los caminos"
-  }
+  },
+  "style": "#s-p1 .sur { top: 346px !important; } #s-p1 .entete { top: 400px !important; } #s-p1 .sous { top: 560px !important; }"
 }

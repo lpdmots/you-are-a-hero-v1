@@ -27,12 +27,29 @@ window.SCENES.p4 = (tl, t0) => {
 
   // la remarque, ligne après ligne (lignes mesurées sur les captures)
   const t1 = Math.max(m("laisser") - 0.2, tReprise + 1.2);
-  const a = U.taper(tl, id, "remarque-1", { x: 1048, y: 285, l: 275, h: 20 }, t1, 1.15, 18, 0);
-  const b = U.taper(tl, id, "remarque-1", { x: 1048, y: 306, l: 46, h: 18 }, t1 + 1.2, 0.2, 4, 0);
-  U.montrer(tl, id, "remarque-1", t1 + 1.42, 0);
-  const c = U.taper(tl, id, "remarque-2", { x: 1094, y: 306, l: 222, h: 18 }, t1 + 1.45, 0.85, 14, 0);
-  U.montrer(tl, id, "remarque-2", t1 + 2.32, 0);
-  U.ranger(tl, [a, b, c], t1 + 2.4);
+  // (dans les autres langues, les lignes de chaque frappe viennent des captures, dans le même temps)
+  const lignesDe = (nom) => Object.entries(U.fichier(nom).boites).filter(([c, b]) => /^frappe\d/.test(c) && b.l > 6).map(([, b]) => b);
+  const ailleurs = [...lignesDe("remarque-1"), ...lignesDe("remarque-2")].reduce((s, b) => s + b.l, 0);
+  if (ailleurs) {
+    let tFrappe = t1;
+    const ecrits = [];
+    for (const nom of ["remarque-1", "remarque-2"]) {
+      for (const b of lignesDe(nom)) {
+        const d = (2.2 * b.l) / ailleurs;
+        ecrits.push(U.taper(tl, id, nom, b, tFrappe, d, Math.max(4, Math.round(b.l / 15)), 0));
+        tFrappe += d + 0.03;
+      }
+      U.montrer(tl, id, nom, tFrappe, 0);
+    }
+    U.ranger(tl, ecrits, t1 + 2.4);
+  } else {
+    const a = U.taper(tl, id, "remarque-1", { x: 1048, y: 285, l: 275, h: 20 }, t1, 1.15, 18, 0);
+    const b = U.taper(tl, id, "remarque-1", { x: 1048, y: 306, l: 46, h: 18 }, t1 + 1.2, 0.2, 4, 0);
+    U.montrer(tl, id, "remarque-1", t1 + 1.42, 0);
+    const c = U.taper(tl, id, "remarque-2", { x: 1094, y: 306, l: 222, h: 18 }, t1 + 1.45, 0.85, 14, 0);
+    U.montrer(tl, id, "remarque-2", t1 + 2.32, 0);
+    U.ranger(tl, [a, b, c], t1 + 2.4);
+  }
 
   // « Demander la reprise »
   const demander = U.boite("remarque-2", "demander");

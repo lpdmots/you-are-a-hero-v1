@@ -10,6 +10,12 @@ window.SCENES.p1 = (tl, t0) => {
   // deux morceaux de captures (leur version : le studio ne garde pas l'ancienne), en points × échelle
   const poser = (sel, nom, x, y, e) => {
     const img = document.querySelector(`${sel} img`);
+    // dans les autres langues, la place et la taille du morceau viennent de la capture
+    const la = window.TUTO.fichier(nom).boites.morceau;
+    if (la) {
+      [x, y] = [la.x, la.y];
+      Object.assign(document.querySelector(sel).style, { width: `${la.l * e}px`, height: `${la.h * e}px` });
+    }
     img.src = window.TUTO.fichier(nom).src;
     img.style.cssText = `left:${-x * e}px;top:${-y * e}px;width:${1440 * e}px;height:${810 * e}px`;
   };

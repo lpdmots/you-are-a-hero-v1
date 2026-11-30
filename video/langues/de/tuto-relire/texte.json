@@ -9,14 +9,14 @@
     },
     {
       "id": "p2",
-      "avant": 0.6,
+      "avant": 1.2,
       "apres": 1.2,
       "texte": "Gehen Sie zuerst zum „Überblick“. <break time=\"1.0s\" /> Dort finden Sie die Szene mit dem Stempel „Zu prüfen“. <break time=\"0.8s\" /> Klicken Sie auf „Lesen“."
     },
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 0.9,
+      "apres": 1.5,
       "texte": "Der Text erscheint. <break time=\"1.0s\" /> Ihnen fällt ein Fehler oder eine holprige Stelle auf? Das können Sie direkt korrigieren."
     },
     {
@@ -33,7 +33,7 @@
     },
     {
       "id": "p6",
-      "avant": 0.6,
+      "avant": 1.1,
       "apres": 6,
       "texte": "Wenn der Text diesmal passt, klicken Sie auf „Text des Schülers freigeben“. <break time=\"0.6s\" /> Für das Kind ist die Szene abgeschlossen, und die App schlägt Ihnen gleich die nächste vor, die zu prüfen ist. <break time=\"0.6s\" /> Wie aus den Szenen Ihr Buch wird, erfahren Sie im achten Tutorial!"
     }
@@ -63,7 +63,7 @@
     "p4": {
       "retravaille": "überarbeitet",
       "cliquez": "klicken",
-      "reprise": "Überarbeitung",
+      "reprise": "anfordern",
       "laisser": "Anmerkung"
     },
     "p5": {
@@ -94,9 +94,9 @@
   "ecran": {
     "Tuto · Suivi": "Tutorial · Überblick",
     "Relire et valider": "Lesen und freigeben",
-    "une relecture": "eine Durchsicht",
+    "une relecture": "eine Korrektur",
     "une remarque": "eine Anmerkung",
-    "un travail validé": "ein freigegebener Text",
+    "un travail validé": "eine Freigabe",
     "Pour composer le livre, rendez-vous au tuto": "Das Buch Korrektur lesen: weiter bei Tutorial",
     "Tuto suivant : composer le livre": "Nächstes Tutorial: das Buch Korrektur lesen"
   }

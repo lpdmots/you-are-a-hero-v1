@@ -1,14 +1,19 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { test, type Locator, type Page } from "@playwright/test";
+import { aller, choixAuto, elevesDe, recit, semerAttribution, semerBlocs, semerPartie, semerProjet, semerTexte, sql, supprimerComptes } from "../parcours/outils";
 import {
-  adultePret, aller, choixAuto, creerClasse, elevesDe, inscrire, lireCodes, ouvrirLaClasse, semerAttribution, semerBlocs, semerPartie,
-  semerProjet, semerTexte, sql, supprimerComptes, taperCode,
-} from "../parcours/outils";
+  AJOUT_DE_SACHA as AJOUT, ATTRIBUTIONS, CHAPITRES, CHOIX, CLASSE, CONSIGNES_SEMEES as CONSIGNES, DEBUT_DE_L_AJOUT, DESCRIPTION_DU_HEROS, eleve, ELEVES, ENJEU,
+  FAUTE_CORRIGEE as CORRIGE, FAUTE_DE_SACHA as FAUTE, HEROS, LISTE, PARTIES, PROF, REMARQUE, SCENES as TITRES, SCENES_DU_COFFRE as SCENES,
+  TEXTE_DE_LENA as TEXTE_LENA, TEXTE_DE_YANIS as TEXTE_YANIS, TEXTE_REMIS_PAR_SACHA as TEXTE, TITRE_DE_L_HISTOIRE, UNIVERS,
+} from "./histoire-des-tutos";
+import {
+  adulteDuTuto, type Boite, codesDuTuto, creerClasseDuTuto, dossierDesCaptures, ECRAN, ecrireBoites, entrerDuTuto, inscrireDuTuto, L, L_dans, LANGUE,
+  lignesDuTexte, remplacerAdresse, textes,
+} from "./langue-des-tutos";
 
 /**
  * Les vrais écrans du tuto « Relire et valider » (V1/video/tuto-relire/SCRIPT.md), joués sur la
  * base locale : npx playwright test --config playwright.local.config.ts tuto-relire
+ * (LANGUE=de devant : dans cette langue)
  *
  * Même méthode que tuto-ecrire.spec.ts : chaque écran en PNG (1440 × 810, densité 2) et
  * boites.json / boites.js, la place de ce que la vidéo vise. Ce n'est pas un test.
@@ -19,45 +24,16 @@ import {
  * la fin. Les aides de l'IA sont éteintes. La classe se crée par l'écran : Sacha se connecte avec
  * son vrai code.
  */
-const dossier = resolve(__dirname, "../../../video/tuto-relire/captures");
+const dossier = dossierDesCaptures("tuto-relire");
 const LARGEUR = 1440;
 const HAUTEUR = 810;
-const CLASSE = "CM2 des Tilleuls";
-const TITRE = "Le secret de la forêt bleue";
-const ELEVES = [
-  "Inès", "Mathis", "Léna", "Noah", "Jade", "Adam", "Louise", "Sacha", "Chloé", "Yanis", "Emma", "Rayan",
-  "Lina", "Hugo", "Manon", "Ilyes", "Rose", "Tom", "Zoé", "Nolan", "Anna", "Elio", "Maëlys", "Gabin",
-];
-const CHAPITRE = "Le vieux coffre";
-const SCENES = ["Le grenier de Timéo", "La carte qui brille", "Pic l’écureuil", "La cuisine endormie"];
-const SCENE = SCENES[1];
-const CONSIGNE = "Timéo ouvre le vieux coffre du grenier. Raconte ce qu’il trouve au fond : une carte qui brille dans le noir. Que montre-t-elle ?";
-const LISTE = ["décrire le coffre et la carte", "dire ce que ressent Timéo", "les majuscules et les points"];
-// Le texte remis par Sacha (tuto 6), avec une faute : « brillé », que l'enseignante corrige
-const FAUTE = "brillé";
-const CORRIGE = "brillait";
-const TEXTE = [
-  "Timéo souleva le couvercle du vieux coffre. Il grinça si fort que Pic sursauta.",
-  `Au fond, sous une vieille couverture, une carte ${FAUTE} dans le noir.`,
-  "Timéo avait un peu peur, mais il la déplia doucement. Un chemin bleu s’allumait sur le papier !",
-];
-// La remarque, ligne après ligne (le champ passe à la ligne de lui-même)
-const REMARQUE = ["Bravo pour ton début ! Raconte aussi ce que montre", " la carte : où mène le chemin bleu ?"];
-// Ce que Sacha ajoute après la remarque
-const AJOUT = "Le chemin traversait la forêt jusqu’à la rivière aux reflets. Au bout, une petite lune dessinée brillait plus fort que tout le reste.";
-// La suivante à valider : la scène de Yanis
-const TEXTE_YANIS = [
-  "Pic arriva en courant, la queue toute gonflée.",
-  "« Timéo ! Ne descends pas sans moi, je connais ce coffre ! »",
-];
-const TEXTE_LENA = ["Timéo grimpa l’échelle du grenier, sa lampe à la main. Pic le suivait, perché sur son épaule."];
-const AUTRES: Record<string, string> = {
-  [SCENES[0]]: "Timéo monte au grenier avec Pic. Décris le grenier : la poussière, les vieux objets, et le coffre dans un coin.",
-  [SCENES[2]]: "Timéo appelle Pic. L’écureuil arrive en courant : que dit-il à Timéo ?",
-  [SCENES[3]]: "Timéo redescend sans faire de bruit. Raconte la cuisine endormie, la nuit.",
-};
+const SCENE = TITRES.carte;
+const [SACHA, LENA, YANIS] = [eleve("Sacha"), eleve("Léna"), eleve("Yanis")];
+const AUTRES: Record<string, string> = { [TITRES.grenier]: CONSIGNES.grenier, [TITRES.pic]: CONSIGNES.pic, [TITRES.cuisine]: CONSIGNES.cuisine };
+/** Le début d'un libellé de l'écran, dans la langue */
+const commence = (francais: string, valeurs?: Record<string, unknown>) => new RegExp(`^\\s*(?:${textes(francais, valeurs).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`);
+const REMETTRE = L("Remettre à {prof}{nomDonne, select, other {}}", { prof: PROF, nomDonne: "oui" });
 
-type Boite = { x: number; y: number; l: number; h: number };
 const boites: Record<string, Record<string, Boite>> = {};
 let n = 0;
 
@@ -93,15 +69,20 @@ async function boiteDuMot(page: Page, conteneur: string, mot: string): Promise<B
 /** Nettoie l'écran : badge du serveur de développement, messages, adresse locale. */
 async function nettoyer(page: Page, messages = false): Promise<void> {
   await page.evaluate((garder) => {
-    document.querySelectorAll("nextjs-portal").forEach((e) => e.remove());
     document.querySelectorAll(".react-flow__attribution").forEach((e) => e.remove());
     if (!garder) document.querySelectorAll<HTMLElement>(".message").forEach((m) => (m.style.visibility = "hidden"));
-    const parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let t = parcours.nextNode(); t; t = parcours.nextNode()) {
-      if (t.nodeValue && /localhost:(3100|4840)/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/localhost:(3100|4840)/g, "iletaituneclasse.com");
-    }
   }, messages);
+  await remplacerAdresse(page);
 }
+
+/** Les boîtes mesurées dans les autres langues ; en français, la vidéo garde ses mesures d'origine */
+type Mesures = () => Promise<Record<string, Boite>>;
+const autour = (b: Boite | null, marge: number): Boite => {
+  if (!b) throw new Error("Élément hors de l'écran.");
+  return { x: b.x - marge, y: b.y - marge, l: b.l + 2 * marge, h: b.h + 2 * marge };
+};
+/** Plusieurs lignes, en boîtes numérotées : « frappe1 », « frappe2 »… */
+const numerotees = (nom: string, lignes: Boite[]): Record<string, Boite> => Object.fromEntries(lignes.map((l, i) => [`${nom}${i + 1}`, l]));
 
 /**
  * Un écran, et la place des éléments que la vidéo désigne. survol : la souris reste sur cet
@@ -110,6 +91,7 @@ async function nettoyer(page: Page, messages = false): Promise<void> {
  */
 async function capturer(
   page: Page, nom: string, cibles: Record<string, Locator> = {}, survol?: Locator | "tenue", mots: Record<string, [string, string]> = {},
+  mesures?: Mesures,
 ): Promise<void> {
   n += 1;
   const cle = `${String(n).padStart(2, "0")}-${nom}`;
@@ -128,6 +110,7 @@ async function capturer(
     const b = await boiteDuMot(page, sel, mot);
     if (b) places[quoi] = b;
   }
+  if (LANGUE !== "fr" && mesures) Object.assign(places, await mesures());
   places._fenetre = { x: 0, y: await page.evaluate(() => window.scrollY), l: LARGEUR, h: HAUTEUR };
   boites[cle] = places;
   await page.screenshot({ path: `${dossier}/${cle}.png` });
@@ -145,39 +128,33 @@ async function remettre(scene: string, eleve: string, ilYA: string): Promise<voi
   );
 }
 
-test.use({ viewport: { width: LARGEUR, height: HAUTEUR }, deviceScaleFactor: 2 });
+test.use(ECRAN);
 test.afterAll(async () => {
   await supprimerComptes();
 });
 
 test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
   test.setTimeout(400_000);
-  rmSync(dossier, { recursive: true, force: true });
-  mkdirSync(dossier, { recursive: true });
-  const { compte, base } = await adultePret(page);
-  await base.from("enseignants").update({
-    nom_affiche: "Mme Laurent",
-    reglages_ia: { proposer: false },
-    aides_masquees: ["classes", "preparation", "plan", "suivi", "livre-chemins", "livre-relire"],
-  }).eq("id", compte.id);
-  const classe = await creerClasse(page, CLASSE);
-  await inscrire(page, classe.id, ELEVES);
-  const codes = await lireCodes(page, classe.id);
-  const projet = await semerProjet(base, compte, "classe", "choix", TITRE, classe.id);
-  await base.from("projets").update({ visuel_defaut: "foret" }).eq("id", projet);
+  const { compte, base } = await adulteDuTuto(page, PROF);
+  await base.from("enseignants").update({ reglages_ia: { proposer: false } }).eq("id", compte.id);
+  const classe = await creerClasseDuTuto(page, CLASSE);
+  await inscrireDuTuto(page, classe.id, ELEVES);
+  const codes = await codesDuTuto(page, classe.id);
+  const projet = await semerProjet(base, compte, "classe", "choix", TITRE_DE_L_HISTOIRE, classe.id);
+  await base.from("projets").update({ visuel_defaut: "foret", ...(LANGUE === "fr" ? {} : { langue: LANGUE === "en" ? "en-GB" : LANGUE }) }).eq("id", projet);
 
   // Le plan tel que les tutos 4 à 6 le laissent
   await base.from("preparations").update({
-    univers: "Une immense forêt dont les arbres deviennent bleus la nuit. Au cœur de la forêt, un village caché sous les racines d’un arbre géant.",
-    enjeu: "Retrouver la pierre de lune avant la fin de l’hiver. Sans elle, la forêt perdra sa couleur bleue et le village sera découvert.",
+    univers: UNIVERS,
+    enjeu: ENJEU,
   }).eq("projet_id", projet);
   await base.from("personnages").insert({
-    projet_id: projet, enseignant_id: compte.id, nom: "Timéo", heros: true, rang: 0,
-    description: "Timéo, 10 ans, vit au village des racines. Curieux et courageux, mais il a peur du noir. Son ami : Pic, un écureuil qui parle.",
+    projet_id: projet, enseignant_id: compte.id, nom: HEROS, heros: true, rang: 0,
+    description: DESCRIPTION_DU_HEROS,
   });
-  const village = await semerPartie(base, projet, "Le village des racines", [{ titre: "La fête des lucioles" }, { titre: CHAPITRE, scenes: SCENES }], "jardin");
-  const foret = await semerPartie(base, projet, "La forêt de la nuit", [{ titre: "Le sentier interdit" }, { titre: "La rivière aux reflets" }, { titre: "Les grottes chantantes" }], "foret");
-  const coeur = await semerPartie(base, projet, "Le cœur de la forêt", [{ titre: "La pierre de lune" }, { titre: "Le gardien de la pierre" }], "temple");
+  const village = await semerPartie(base, projet, PARTIES.village, [{ titre: CHAPITRES.fete }, { titre: CHAPITRES.coffre, scenes: SCENES }], "jardin");
+  const foret = await semerPartie(base, projet, PARTIES.foret, [{ titre: CHAPITRES.sentier }, { titre: CHAPITRES.riviere }, { titre: CHAPITRES.grottes }], "foret");
+  const coeur = await semerPartie(base, projet, PARTIES.coeur, [{ titre: CHAPITRES.pierre }, { titre: CHAPITRES.gardien }], "temple");
   const chapitres = [...village.chapitres, ...foret.chapitres, ...coeur.chapitres];
   const ids = chapitres.map((c) => c.id);
   const [fete, coffre, sentier, riviere, grottes, pierre, gardien] = ids;
@@ -185,40 +162,46 @@ test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
   for (const [id, cle] of visuels) await base.from("chapitres").update({ visuel_defaut: cle }).eq("id", id);
   const eleves = await elevesDe(base, classe.id);
   const groupe = (prenoms: string[]) => prenoms.map((p) => ({ eleve: eleves[p].id }));
-  await semerAttribution(base, fete, groupe(["Mathis", "Adam", "Louise"]));
-  await semerAttribution(base, coffre, groupe(["Sacha", "Léna", "Yanis"]));
-  await semerAttribution(base, sentier, groupe(["Jade", "Rayan", "Lina"]));
-  await semerAttribution(base, riviere, groupe(["Chloé", "Emma", "Hugo", "Inès"]));
-  await semerAttribution(base, grottes, groupe(["Noah", "Manon", "Ilyes"]));
-  await semerAttribution(base, pierre, groupe(["Rose", "Tom", "Zoé", "Nolan"]));
-  await semerAttribution(base, gardien, groupe(["Anna", "Elio", "Maëlys", "Gabin"]));
+  await semerAttribution(base, fete, groupe(ATTRIBUTIONS.fete));
+  await semerAttribution(base, coffre, groupe(ATTRIBUTIONS.coffre));
+  await semerAttribution(base, sentier, groupe(ATTRIBUTIONS.sentier));
+  await semerAttribution(base, riviere, groupe(ATTRIBUTIONS.riviere));
+  await semerAttribution(base, grottes, groupe(ATTRIBUTIONS.grottes));
+  await semerAttribution(base, pierre, groupe(ATTRIBUTIONS.pierre));
+  await semerAttribution(base, gardien, groupe(ATTRIBUTIONS.gardien));
 
   // Les chemins du tuto 5
   const [grenier, brille, pic, cuisine] = chapitres[1].scenes;
   await semerBlocs(base, grenier, [
-    choixAuto("Ouvrir le coffre", brille), choixAuto("Appeler Pic à l’aide", pic), choixAuto("Redescendre sans bruit", cuisine),
+    choixAuto(CHOIX.grenier[0], brille), choixAuto(CHOIX.grenier[1], pic), choixAuto(CHOIX.grenier[2], cuisine),
   ]);
-  await semerBlocs(base, pic, [choixAuto("Ouvrir le coffre avec Pic", brille)]);
+  await semerBlocs(base, pic, [choixAuto(CHOIX.pic[0], brille)]);
   for (const [titre, consigne] of Object.entries(AUTRES)) {
     const id = chapitres[1].scenes[SCENES.indexOf(titre)];
     await base.from("scenes").update({ consigne }).eq("id", id);
   }
   // Le tuto 6 : la consigne et la liste de « La carte qui brille », le texte de Sacha, ses coches, sa remise
-  await base.from("scenes").update({ consigne: CONSIGNE, verification: LISTE }).eq("id", brille);
+  await base.from("scenes").update({ consigne: CONSIGNES.carte, verification: LISTE }).eq("id", brille);
   await semerTexte(base, brille, TEXTE);
   // les coches de l'élève : la colonne n'est pas ouverte au compte adulte
   await sql("update scenes set verification_cochee = $2 where id = $1", [brille, LISTE]);
   // Léna écrit encore la sienne (la scène voisine, au-dessus de la copie, n'est pas vide)
-  await base.from("scenes").update({ prise_par_eleve: eleves["Léna"].id }).eq("id", grenier);
+  await base.from("scenes").update({ prise_par_eleve: eleves[LENA].id }).eq("id", grenier);
   await semerTexte(base, grenier, TEXTE_LENA);
   // Yanis a remis la sienne un peu avant Sacha : la suivante à valider
   await semerTexte(base, pic, TEXTE_YANIS);
-  await remettre(pic, eleves["Yanis"].id, "40 minutes");
-  await remettre(brille, eleves["Sacha"].id, "25 minutes");
+  await remettre(pic, eleves[YANIS].id, "40 minutes");
+  await remettre(brille, eleves[SACHA].id, "25 minutes");
 
-  const colonne = page.getByRole("navigation").filter({ has: page.getByRole("link", { name: "Parties et chapitres" }) }).first();
+  // ailleurs qu'en français (où semer les textes avait effacé les choix, le rendu étant fait), « Chemins » garde les siens
+  if (LANGUE !== "fr") {
+    await semerBlocs(base, grenier, [...TEXTE_LENA.map((t) => recit(t)), choixAuto(CHOIX.grenier[0], brille), choixAuto(CHOIX.grenier[1], pic), choixAuto(CHOIX.grenier[2], cuisine)]);
+    await semerBlocs(base, pic, [...TEXTE_YANIS.map((t) => recit(t)), choixAuto(CHOIX.pic[0], brille)]);
+  }
+
+  const colonne = page.getByRole("navigation").filter({ has: page.getByRole("link", { name: L("Parties et chapitres") }) }).first();
   const carte = (titre: string) => page.locator(".carte-chemin", { has: page.locator(".carte-chemin__titre", { hasText: titre }) });
-  const suivi = colonne.getByRole("link", { name: /^Suivi/ });
+  const suivi = colonne.getByRole("link", { name: commence("Suivi") });
 
   // 2 — « Chemins » du chapitre, là où le tuto 6 s'arrête, puis le Suivi, la scène « À valider », « Relire »
   await aller(page, `/projet/${projet}/chapitre/${coffre}`);
@@ -226,15 +209,20 @@ test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
   await page.waitForTimeout(1500);
   await capturer(page, "chemins", { colonne, suivi, brille: carte(SCENE) });
   await capturer(page, "survol-suivi", { colonne, suivi }, suivi);
+  // la page de la scène reste celle du français, sans scène voisine au-dessus du texte
+  if (LANGUE !== "fr") {
+    await semerTexte(base, grenier, TEXTE_LENA);
+    await semerTexte(base, pic, TEXTE_YANIS);
+  }
   await suivi.click();
   await page.waitForURL(/\/suivi/);
   await page.locator("html[data-pret]").waitFor();
   await page.waitForTimeout(1500);
   const ligne = page.locator("tr").filter({ hasText: SCENE }).last();
-  const relire = ligne.getByRole("link", { name: /^Relire/ });
+  const relire = ligne.getByRole("link", { name: L_dans("Relire {ref}", { ref: "" }) });
   const lignes = () => ({
     colonne, suivi, ligne, tampon: ligne.locator(".tampon, [class*='tampon']").first(), relire,
-    lignePic: page.locator("tr").filter({ hasText: "Pic l’écureuil" }).last(),
+    lignePic: page.locator("tr").filter({ hasText: TITRES.pic }).last(),
     table: page.locator("table.table-scenes").first(),
   });
   await capturer(page, "suivi", lignes());
@@ -251,16 +239,19 @@ test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
   const lieux = () => ({
     copie, fiche,
     tampon: page.locator("summary.tampon--menu").first(),
-    valider: fiche.getByRole("button", { name: "Valider le travail élève" }),
-    reprise: fiche.getByRole("button", { name: /^Demander une reprise/ }),
+    valider: fiche.getByRole("button", { name: L("Valider le travail élève") }),
+    reprise: fiche.getByRole("button", { name: L("Demander une reprise…") }),
     remis: fiche.locator("p").first(),
     remarque: page.locator("#remarque"),
-    demander: fiche.getByRole("button", { name: "Demander la reprise" }),
-    suivante: fiche.getByRole("link", { name: /^Suivante à valider/ }),
+    demander: fiche.getByRole("button", { name: L("Demander la reprise") }),
+    suivante: fiche.getByRole("link", { name: commence("Suivante à valider : {ref}", { ref: "" }) }),
     ficheRemarque: page.locator(".carnet-fiche--retour"),
   });
   const mots = { faute: ['.copie__texte[contenteditable="true"]', FAUTE] as [string, string] };
-  await capturer(page, "scene", lieux(), undefined, mots);
+  await capturer(page, "scene", lieux(), undefined, mots, async () => {
+    const f = autour(await boite(fiche), 8);
+    return { morceau: f, ligneFaute: (await lignesDuTexte(copie.locator("p").nth(1)))[0] };
+  });
   const b = await boiteDuMot(page, '.copie__texte[contenteditable="true"]', FAUTE);
   if (!b) throw new Error("mot introuvable");
   await page.mouse.move(b.x + b.l / 2, b.y + b.h / 2);
@@ -283,10 +274,13 @@ test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
   await page.locator("#remarque").waitFor();
   await page.waitForTimeout(600);
   await capturer(page, "remarque-focus", lieux(), "tenue");
+  let ecrite = 0;
   for (const [i, morceau] of REMARQUE.entries()) {
     await page.locator("#remarque").pressSequentially(morceau, { delay: 15 });
     await page.waitForTimeout(300);
-    await capturer(page, `remarque-${i + 1}`, lieux(), "tenue");
+    const debut = ecrite;
+    ecrite += morceau.length;
+    await capturer(page, `remarque-${i + 1}`, lieux(), "tenue", {}, async () => numerotees("frappe", await lignesDuTexte(page.locator("#remarque"), debut, ecrite)));
   }
   await capturer(page, "survol-demander", lieux(), lieux().demander);
   await lieux().demander.click();
@@ -295,12 +289,9 @@ test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
   await capturer(page, "reprise-demandee", lieux());
 
   // 5 — Sacha, sur son ordinateur : « Mon travail », sa scène, la remarque en grand, puis la copie
-  const contexte = await browser.newContext({ locale: "fr-FR", timezoneId: "Europe/Paris", viewport: { width: LARGEUR, height: HAUTEUR }, deviceScaleFactor: 2 });
+  const contexte = await browser.newContext(ECRAN);
   const s = await contexte.newPage();
-  await ouvrirLaClasse(s, classe.identifiant, classe.motDePasse);
-  await taperCode(s, "Sacha", codes.Sacha);
-  await s.waitForURL(/\/travail$/);
-  await s.locator("html[data-pret]").waitFor();
+  await entrerDuTuto(s, classe, SACHA, codes[SACHA]);
   await s.waitForTimeout(1200);
   const mien = s.locator("section[aria-labelledby='t-mien']");
   const ouvrir = mien.getByRole("link").filter({ hasText: /\S/ }).first();
@@ -311,8 +302,8 @@ test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
   await s.locator("html[data-pret]").waitFor();
   await s.waitForTimeout(1500);
   const grand = s.locator(".retour-grand");
-  const lu = grand.getByRole("button", { name: /J’ai lu/ });
-  await capturer(s, "remarque-en-grand", { grand, lu, texte: grand.locator(".retour-grand__texte") });
+  const lu = grand.getByRole("button", { name: L_dans("J’ai lu, j’écris") });
+  await capturer(s, "remarque-en-grand", { grand, lu, texte: grand.locator(".retour-grand__texte") }, undefined, {}, async () => ({ morceau: autour(await boite(grand), 8) }));
   await capturer(s, "survol-lu", { grand, lu }, lu);
   await lu.click();
   const copieS = s.locator('.copie__texte[contenteditable="true"]');
@@ -322,7 +313,7 @@ test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
     copie: copieS,
     ficheRemarque: s.locator(".carnet-fiche--retour, [class*='retour']").first(),
     liste: s.locator(".verif").first(),
-    remettre: s.getByRole("button", { name: /^Remettre/ }),
+    remettre: s.getByRole("button", { name: REMETTRE }),
     pied: s.locator(".copie__pied"),
     dernier: copieS.locator("p").last(),
   });
@@ -331,27 +322,32 @@ test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
   const dernier = await boite(copieS.locator("p").last());
   if (!dernier) throw new Error("dernier paragraphe introuvable");
   await s.mouse.click(dernier.x + dernier.l - 4, dernier.y + dernier.h - 6);
-  await s.keyboard.press("End");
+  // ailleurs, la page est plus haute (la consigne y est dépliée) : « Fin » la ferait descendre, et le clic suffit
+  if (LANGUE === "fr") await s.keyboard.press("End");
   await s.waitForTimeout(300);
-  await capturer(s, "copie-focus", lieuxS(), "tenue");
+  await capturer(s, "copie-focus", lieuxS(), "tenue", {}, async () => numerotees("fin", (await lignesDuTexte(copieS.locator("p").last())).slice(-1)));
   await s.keyboard.press("Enter");
   await s.keyboard.type(AJOUT, { delay: 10 });
   await s.waitForTimeout(500);
   await capturer(s, "ajout", lieuxS(), "tenue");
   await s.waitForTimeout(3000); // « Enregistré »
-  await capturer(s, "ajout-enregistre", lieuxS());
+  await capturer(s, "ajout-enregistre", lieuxS(), undefined, {}, async () => numerotees("frappe", (await lignesDuTexte(copieS.locator("p").last())).map((l) => ({ x: l.x - 3, y: l.y - 4, l: l.l + 6, h: l.h + 8 }))));
   await capturer(s, "survol-remettre", lieuxS(), lieuxS().remettre);
   await lieuxS().remettre.click();
-  await s.getByText("relit ce texte").waitFor();
+  await s.getByText(L_dans("{prof} relit ton texte.", { prof: PROF })).first().waitFor();
   await s.waitForTimeout(1200);
-  await capturer(s, "remise", { ...lieuxS(), etat: s.locator(".copie__etat") });
+  await capturer(s, "remise", { ...lieuxS(), etat: s.locator(".copie__etat") }, undefined, {}, async () => ({ tampon: autour(await boite(s.locator(".tampon")), 0) }));
 
   // 6 — Chez l'enseignante : la scène de nouveau « À valider », « Valider le travail élève », la suivante
   await page.reload();
   await page.locator("html[data-pret]").waitFor();
   await copie.waitFor();
   await page.waitForTimeout(1500);
-  await capturer(page, "scene-remise", lieux(), undefined, { ajout: ['.copie__texte[contenteditable="true"]', "Le chemin traversait"] });
+  await capturer(page, "scene-remise", lieux(), undefined, { ajout: ['.copie__texte[contenteditable="true"]', DEBUT_DE_L_AJOUT] }, async () => {
+    const l = await lignesDuTexte(copie.locator("p").nth(TEXTE.length));
+    const droite = Math.max(...l.map((b) => b.x + b.l));
+    return { paragraphe: { x: l[0].x - 4, y: l[0].y - 5, l: droite - l[0].x + 8, h: l.at(-1)!.y + l.at(-1)!.h - l[0].y + 10 } };
+  });
   await capturer(page, "survol-valider", lieux(), lieux().valider);
   await lieux().valider.click();
   await lieux().suivante.waitFor();
@@ -360,7 +356,5 @@ test("Relire et valider : les écrans du tuto", async ({ page, browser }) => {
   await capturer(page, "survol-suivante", lieux(), lieux().suivante);
 
   await contexte.close();
-  const donnees = JSON.stringify({ largeur: LARGEUR, hauteur: HAUTEUR, densite: 2, version: Date.now(), ecrans: boites }, null, 2);
-  writeFileSync(`${dossier}/boites.json`, donnees);
-  writeFileSync(`${dossier}/boites.js`, `// Écrit par app/tests/captures/tuto-relire.spec.ts — ne pas modifier\nwindow.BOITES = ${donnees};\n`);
+  ecrireBoites(dossier, "tuto-relire.spec.ts", boites);
 });

@@ -17,7 +17,7 @@
       "id": "p3",
       "avant": 0.6,
       "apres": 0.9,
-      "texte": "Después, ve a «Libro» y luego a «Revisar». <break time=\"1.0s\" /> La aplicación te guía en cuatro tareas: primero comprueba que todas las escenas están escritas, y después te señala los errores importantes y los puntos por confirmar."
+      "texte": "Después, ve a «Libro» y luego a «Revisar». <break time=\"1.0s\" /> La aplicación te guía en cuatro tareas: primero comprueba que todas las escenas están escritas, y después te señala los errores graves y los puntos por confirmar."
     },
     {
       "id": "p4",

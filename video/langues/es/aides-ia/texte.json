@@ -10,44 +10,44 @@
     {
       "id": "p2",
       "avant": 0.8,
-      "apres": 8.4,
+      "apres": 9.3,
       "texte": "Esta escena todavía no tiene consigna. <break time=\"0.6s\" /> Dicta tu idea tal como se te ocurra."
     },
     {
       "id": "p2b",
       "avant": 0.3,
       "apres": 2,
-      "texte": "Después, haz clic en «Redactar». <break time=\"0.8s\" /> La IA prepara una consigna para tus alumnos, con su lista de comprobación. <break time=\"0.8s\" /> Puedes ajustarla si hace falta y luego hacer clic en «Usar»."
+      "texte": "Después, haz clic en «Redactar». <break time=\"1.3s\" /> La IA prepara una consigna para tus alumnos, con su lista de comprobación. <break time=\"0.4s\" /> Puedes ajustarla si hace falta. <break time=\"0.3s\" /> Luego, haz clic en «Usar»."
     },
     {
       "id": "p3",
       "avant": 0.6,
       "apres": 2.4,
-      "texte": "Para imaginar la continuación, haz clic en «Construir con la IA» y pídele tres opciones. <break time=\"0.6s\" /> Ya conoce tu preparación, tus personajes y tu plan: ¡no hace falta volver a explicárselo todo! <break time=\"0.6s\" /> Las nuevas escenas aparecen con línea de puntos, cada una con su consigna. <break time=\"0.6s\" /> Y no se añade nada sin tu acuerdo."
+      "texte": "Para imaginar la continuación, haz clic en «Construir con la IA» y pídele tres opciones. <break time=\"1.7s\" /> Ya conoce tu preparación, tus personajes y tu plan. <break time=\"0.5s\" /> ¡No hace falta volver a explicárselo todo! <break time=\"0.8s\" /> Las nuevas escenas aparecen con línea de puntos, cada una con su consigna. <break time=\"0.5s\" /> Y no se añade nada sin tu acuerdo."
     },
     {
       "id": "p4",
       "avant": 1.2,
       "apres": 2.8,
-      "texte": "Ahora le toca a Inés ponerse a escribir. <break time=\"2.2s\" /> Y en su pantalla, ninguna estrella: ¡la historia la escribe ella!"
+      "texte": "Ahora le toca a Inés ponerse a escribir. <break time=\"2.6s\" /> Y en su pantalla, ninguna estrella: ¡la historia la escribe ella!"
     },
     {
       "id": "p5",
       "avant": 1.2,
       "apres": 2.6,
-      "texte": "Cuando te entregue su escena, haz clic en «Corregir». <break time=\"0.8s\" /> Tú eliges lo que la IA debe corregir: aquí, solo la ortografía. <break time=\"2.8s\" /> Los cambios propuestos aparecen directamente en el texto. <break time=\"1.4s\" /> Te toca a ti rechazar los que no te convenzan y mantener los demás."
+      "texte": "Cuando te entregue su escena, haz clic en «Corregir». <break time=\"0.8s\" /> Tú eliges lo que la IA debe corregir: aquí, solo la ortografía. <break time=\"3.2s\" /> Los cambios propuestos aparecen directamente en el texto. <break time=\"1.4s\" /> Te toca a ti rechazar los que no te convenzan y mantener los demás."
     },
     {
       "id": "p6",
       "avant": 0.6,
       "apres": 2.6,
-      "texte": "Para terminar, ¡llega la ilustración! <break time=\"3.0s\" /> La IA propone una descripción, añade los retratos de tus personajes y crea una imagen con el estilo de tu libro. <break time=\"3.4s\" /> Y aquí están Teo y Pico, tal como los imaginó la clase."
+      "texte": "Para terminar, ¡llega la ilustración! <break time=\"4.3s\" /> La IA propone una descripción. <break time=\"0.4s\" /> Añade los retratos de tus personajes y crea una imagen con el estilo de tu libro. <break time=\"2.4s\" /> Y aquí están Teo y Pico, tal como los imaginó la clase."
     },
     {
       "id": "p7",
       "avant": 0.8,
       "apres": 5.5,
-      "texte": "Todas estas ayudas han gastado diez estrellas. <break time=\"0.5s\" /> Para probarlas, ya has recibido treinta estrellas en tu cuenta. <break time=\"0.5s\" /> Y si quieres seguir, cien estrellas cuestan cinco euros. <break time=\"0.5s\" /> ¡Así que pruébalas en tu próxima escena!"
+      "texte": "Todas estas ayudas han costado diez estrellas. <break time=\"1.6s\" /> Para probarlas, ya has recibido treinta estrellas en tu cuenta. <break time=\"0.5s\" /> Y si quieres seguir, cien estrellas cuestan cinco euros. <break time=\"0.5s\" /> ¡Así que pruébalas en tu próxima escena!"
     }
   ],
   "mots": {
@@ -122,7 +122,7 @@
     "p6": {
       "place": "llega",
       "illustration": "ilustración",
-      "ia": "IA",
+      "ia": "ilustración",
       "portraits": "retratos",
       "cree": "crea",
       "image": "imagen",
@@ -141,7 +141,7 @@
   },
   "ecran": {
     "Hors série · Les aides de l’IA": "Extra · Las ayudas de la IA",
-    "Gagner du temps avec l’IA": "Ahorra tiempo con la IA",
+    "Gagner du temps avec l’IA": "Ahorra tiempo<br />con la IA",
     "du temps": "tiempo",
     "des idées": "ideas",
     "des images": "imágenes",
@@ -155,6 +155,9 @@
     "${Math.round(secondes)} secondes</b> plus tard…": "${Math.round(secondes)} segundos</b> después…",
     "/>Timéo</figure>": "/>Teo</figure>",
     "/>Pic</figure>": "/>Pico</figure>",
-    "<h4>Votre plan</h4><ul><li>Le vieux coffre</li><li>Le sentier interdit</li><li>La rivière aux reflets</li><li>Les grottes chantantes</li></ul>": "<h4>Tu plan</h4><ul><li>El viejo cofre</li><li>El sendero prohibido</li><li>El río de los reflejos</li><li>Las grutas cantarinas</li></ul>"
-  }
+    "<h4>Votre plan</h4><ul><li>Le vieux coffre</li><li>Le sentier interdit</li><li>La rivière aux reflets</li><li>Les grottes chantantes</li></ul>": "<h4>Tu plan</h4><ul><li>El viejo cofre</li><li>El sendero prohibido</li><li>El río de los reflejos</li><li>Las grutas cantarinas</li></ul>",
+    "« ${D.mots": "«${D.mots",
+    ".join(\" \")} »</span>": ".join(\" \")}».</span>"
+  },
+  "style": "html #s-p7 .suite { left: 130px; width: 1400px; }"
 }

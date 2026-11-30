@@ -17,13 +17,13 @@
       "id": "p3",
       "avant": 0.6,
       "apres": 2.4,
-      "texte": "Für eine Entscheidung klicken Sie auf das Plus der Karte. <break time=\"1.2s\" /> Schreiben Sie, was der Leser tut, und geben Sie der nächsten Szene einen Titel."
+      "texte": "Für eine Entscheidung klicken Sie auf das Plus der Karte. <break time=\"0.8s\" /> Schreiben Sie, was der Leser tut, und geben Sie der nächsten Szene einen Titel."
     },
     {
       "id": "p4",
       "avant": 0.6,
       "apres": 3,
-      "texte": "Jede Entscheidung erscheint dann unter der Karte, mit einer Linie zur neuen Szene. <break time=\"1.6s\" /> So bauen Sie ganz einfach so viele Wege, wie Sie möchten!"
+      "texte": "Jede Entscheidung erscheint dann unter der Karte, mit einer Linie zur neuen Szene. <break time=\"1.2s\" /> So bauen Sie ganz einfach so viele Wege, wie Sie möchten!"
     },
     {
       "id": "p5",
@@ -58,7 +58,7 @@
       "cliquez": "klicken",
       "carte": "Karte",
       "indiquez": "Schreiben",
-      "titre": "Titel"
+      "titre": "Szene"
     },
     "p4": {
       "apparait": "erscheint",
@@ -86,5 +86,6 @@
     "des chemins": "Wege",
     "Pour faire écrire vos élèves, rendez-vous au tuto": "Die Klasse schreiben lassen: weiter bei Tutorial",
     "Tuto suivant : faire écrire la classe": "Nächstes Tutorial: die Klasse schreiben lassen"
-  }
+  },
+  "style": "#s-p1 .sur { top: 346px !important; } #s-p1 .entete { top: 400px !important; } #s-p1 .sous { top: 560px !important; }"
 }

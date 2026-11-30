@@ -22,14 +22,14 @@
     {
       "id": "p4",
       "avant": 0.6,
-      "apres": 1.6,
+      "apres": 1.4,
       "texte": "Ora non resta che dare un titolo alla tua storia e selezionare la classe che partecipa al progetto. <break time=\"1.0s\" /> Puoi farlo anche più tardi."
     },
     {
       "id": "p5",
       "avant": 0.8,
-      "apres": 1.4,
-      "texte": "Ecco fatto! Il tuo progetto è pronto. <break time=\"0.8s\" /> Arrivi sulla pagina della preparazione. <break time=\"1.4s\" /> A sinistra trovi tutte le fasi del tuo libro: la preparazione, le parti e i capitoli, il monitoraggio della classe e, alla fine, il libro."
+      "apres": 1.1,
+      "texte": "Ecco fatto! Il tuo progetto è pronto. <break time=\"0.8s\" /> Arrivi sulla pagina della preparazione. <break time=\"1.2s\" /> A sinistra trovi tutte le fasi del tuo libro: la preparazione, le parti e i capitoli, il monitoraggio della classe e, alla fine, il libro."
     },
     {
       "id": "p6",

@@ -13,9 +13,9 @@ window.SCENES.p6 = (tl, t0) => {
   U.reprendre(tl, id, "p5", t0);
 
   // tout le plan, de la première partie à la dernière ; la caméra recule sur toute la feuille
-  const tous = U.page(tl, id, "tous-attribues", 232, 140, t0);
+  const tous = U.page(tl, id, "tous-attribues", 232, U.boite("avant-fete", "_fenetre").y + 2, t0);
   U.plan(tl, id, T(0.3), 1.4);
-  tous.aller(931, Math.max(m("chapitres") - 0.3, T(0.6)), 3.6, "sine.inOut");
+  tous.aller(U.boite("tous-attribues", "_fenetre").h - U.HT, Math.max(m("chapitres") - 0.3, T(0.6)), 3.6, "sine.inOut");
 
   // « Pour construire les chemins, rendez-vous au tuto 5 », pendant que la voix le dit
   const tChoix = m("decouvrir") - 0.1;

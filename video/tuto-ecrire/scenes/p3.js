@@ -25,19 +25,30 @@ window.SCENES.p3 = (tl, t0) => {
   U.montrer(tl, id, "consigne-focus", tClic + 0.1, 0);
   U.cacherCurseur(tl, id, tClic + 0.3);
   // trois frappes, ligne après ligne (lignes mesurées sur les captures, en points)
+  // (dans les autres langues, les lignes de chaque frappe viennent des captures)
+  const lignesDe = (nom) => Object.entries(U.fichier(nom).boites).filter(([c, b]) => /^frappe\d/.test(c) && b.l > 6).map(([, b]) => b);
   const l1 = (x0, x1) => ({ x: x0, y: 489, l: x1 - x0, h: 19 });
   const l2 = (x0, x1) => ({ x: x0, y: 509, l: x1 - x0, h: 17 });
   const t1 = tClic + 0.35;
-  const a = U.taper(tl, id, "consigne-1", l1(824, 1063), t1, 0.9, 16, 0);
-  U.montrer(tl, id, "consigne-1", t1 + 0.95, 0);
-  const t2 = t1 + 1.05;
-  const b = U.taper(tl, id, "consigne-2", l1(1063, 1349), t2, 0.95, 16, 0);
-  const c = U.taper(tl, id, "consigne-2", l2(824, 938), t2 + 1.0, 0.45, 8, 0);
-  U.montrer(tl, id, "consigne-2", t2 + 1.5, 0);
-  const t3 = t2 + 1.6;
-  const d = U.taper(tl, id, "consigne-3", l2(938, 1063), t3, 0.5, 9, 0);
-  U.montrer(tl, id, "consigne-3", t3 + 0.55, 0);
-  U.ranger(tl, [a, b, c, d], t3 + 0.6);
+  const enFrancais = {
+    "consigne-1": [[l1(824, 1063), 0.9, 16]],
+    "consigne-2": [[l1(1063, 1349), 0.95, 16], [l2(824, 938), 0.45, 8]],
+    "consigne-3": [[l2(938, 1063), 0.5, 9]],
+  };
+  const ailleurs = ["consigne-1", "consigne-2", "consigne-3"].flatMap(lignesDe).reduce((s, b) => s + b.l, 0);
+  let tFrappe = t1;
+  const ecrits = [];
+  for (const nom of ["consigne-1", "consigne-2", "consigne-3"]) {
+    const la = lignesDe(nom).map((b) => [b, (2.8 * b.l) / ailleurs, Math.max(4, Math.round(b.l / 15))]);
+    for (const [b, d, pas] of la.length ? la : enFrancais[nom]) {
+      ecrits.push(U.taper(tl, id, nom, b, tFrappe, d, pas, 0));
+      tFrappe += d + 0.05;
+    }
+    U.montrer(tl, id, nom, tFrappe, 0);
+    tFrappe += 0.1;
+  }
+  const t3 = tFrappe - 0.65;
+  U.ranger(tl, ecrits, t3 + 0.6);
 
   // « Juste en dessous » : la liste de vérification, « Ajouter un élément »
   U.viser(tl, id, { x: 800, y: 470, l: 620, h: 300 }, 2.0, Math.max(m("juste") - 0.3, t3 + 0.6), 0.9);
@@ -58,7 +69,7 @@ window.SCENES.p3 = (tl, t0) => {
   const morceaux = [];
   const elements = [[615, 1012, "element-1", "element-2-focus"], [652, 1007, "element-2", "element-3-focus"], [688, 1018, "element-3", null]];
   for (const [y, x1, nom, suivant] of elements) {
-    morceaux.push(U.taper(tl, id, nom, champ(y, x1), t, 0.7, 13, 0, true));
+    morceaux.push(U.taper(tl, id, nom, U.fichier(nom).boites.frappe ?? champ(y, x1), t, 0.7, 13, 0, true));
     U.montrer(tl, id, nom, t + 0.75, 0);
     if (suivant) U.montrer(tl, id, suivant, t + 0.9, 0);
     t += 1.0;

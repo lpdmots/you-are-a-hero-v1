@@ -28,7 +28,7 @@
     {
       "id": "p5",
       "avant": 0.6,
-      "apres": 2,
+      "apres": 2.6,
       "texte": "Da parte sua, l'alunno ritrova la tua osservazione quando apre la scena. <break time=\"1.4s\" /> Così può migliorare il testo e inviartelo di nuovo."
     },
     {
@@ -99,5 +99,6 @@
     "un travail validé": "un lavoro approvato",
     "Pour composer le livre, rendez-vous au tuto": "Per rileggere il libro, vai al tutorial",
     "Tuto suivant : composer le livre": "Prossimo tutorial: rileggi il libro"
-  }
+  },
+  "style": "#s-p1 .sous { font-size: 31px !important; gap: 18px !important; }"
 }

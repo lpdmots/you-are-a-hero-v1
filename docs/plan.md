@@ -6964,18 +6964,36 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
       toutes les vidéos dans toutes les langues, sans rendu. Captures : le même script par tuto,
       `LANGUE=de npx playwright test --config playwright.local.config.ts tuto-…`, par
       `app/tests/captures/langue-des-tutos.ts`, qui lit les libellés dans les catalogues.
-    - *Tuto 1 mené dans les quatre langues jusqu'au lecteur,* voix conseillées (`langues/voix.json`), relues
-      par transcription (`outils/verifier-voix.mjs`) : à faire juger par lui.
-    - *Les 52 textes sont écrits* (rédigés par langue, non calqués), chacun relu par un second lecteur du pays, qui y a
-      fait environ 125 corrections (notes `lot10-relecture-<langue>.md` du dossier partagé) ; aucune voix des douze autres vidéos
-      n'est faite. La visite se compose déjà dans les quatre langues, sur temps estimés.
+    - *Décidé par lui le 30 novembre 2026 (« Oui pour les trois ») :* tout faire ce mois-ci, les voix conseillées
+      (Archer, Stephan, Emilio, MarcoTrox), sans sa voix pour l'anglais, un plafond de 2 € pour l'IA ; et la V4
+      d'ElevenLabs si elle n'est pas hors de prix : même prix que la V2 mesuré (0,44 crédit par signe dit), elle est
+      retenue pour les quatre langues, le français ne changeant pas.
+    - ***Les 52 vidéos sont montées en local le 30 novembre 2026,*** treize par langue, vraies voix, vrais écrans traduits
+      (la visite garde ses écrans redessinés), sous-titres, musique : à juger par lui sur `outils/voir.html`, sans rendu. La
+      vidéo des aides de l'IA, avec de vraies réponses : 0,42 € dépensés sur 2, dix étoiles dans chaque langue, comme en français.
+      Durées à 5 % du français, sauf la visite (97 à 102 s pour 88), qui a sa musique (`langues/musiques/visite.mp3`).
+    - *Preuve :* chaque passage comparé à sa transcription (`outils/verifier-voix.mjs`) ; chaque composition chargée sans erreur ;
+      le français inchangé (chronologies comparées à `HEAD` tuto par tuto, aucune capture française rejouée) ; textes
+      relus par langue (environ 125 corrections), puis planches des treize vidéos relues par un second lecteur du pays
+      (notes `lot10-relecture-finale-<langue>.md`), points corrigés sauf ceux qui tiennent à l'application.
     - *Précisions à lui faire confirmer :* l'écriture manuscrite des vidéos dans la cursive du pays, le logo gardant la sienne ;
       l'enseignante espagnole « Marta López » ; en allemand, la visite finit sur « Es war einmal ~~ein König~~ eine Klasse » ; la photo des
-      livres imprimés de la visite reste celle des vrais livres français.
+      livres imprimés de la visite reste celle des vrais livres français ; deux titres de tutos changés dans l'application, d'après le nom de l'étape
+      (« Das Layout gestalten », « Verifica i percorsi »).
+    - *Reste :* son jugement ; les rendus (`rendre.sh`), leurs fichiers dans `public/tutos/<langue>/` et `public/accueil/`, `POSEES` et `VISITES` ;
+      les voix (119 Mo) et les captures hors de Git jusqu'à sa validation.
+    - *Défauts de l'application que les vidéos montrent, à corriger puis à recapturer :* dans « Partager », le lien des familles et
+      l'adresse de la bibliothèque partent d'`adresseDuSite`, donc du domaine français en ligne, et la bibliothèque s'écrit `/bibliotheque/` en dur
+      (`projet/[id]/[onglet]/page.tsx`, lignes 163, 227 et 324) ; `/lire` n'a pas ses mots par langue (à trancher) ; « Annuler » traduit « Undo », « Rückgängig »,
+      « Deshacer » là où il ferme un formulaire, et l'inverse (`scene.ts`, `Messages.tsx`) ; « Página completa » tronqué (images) ; la pastille « Imaginée, à vérifier » débordante en
+      espagnol et en italien ; « Inviato… il lunedì » ; « 3 su 3 spuntati » ; « Melden Sie sie … an » (`projets.ts`) ; « Von anderen Klassen gelesen, gleich alt » ; « portada » et « cubierta » ; « Take back this statement », « Just next → », « Drop »,
+      « Working copy » à côté de « Draft PDF » ; consignes anglaises de l'IA en « Tell what… » (fiche des prompts) ; en allemand, l'article compte dans « scènes qui ressemblent à l'action » et un extrait se coupe dans un mot ;
+      l'italien « Maestra Rossi » sans article (un nom comme « Chiara Rossi » dans les vidéos). En local seulement, à constater en ligne : les routes `/ia/*`, `/dictee` et `/livre/*` comparent l'origine à
+      l'adresse de la requête et répondent 403 sur `onceuponaclassroom.localhost`. Côté français : au début du tuto 7, « Chemins » montre quatre scènes sans lien.
     - *Site :* F16-AC42 ; une vidéo se pose dans `POSEES` (`app/src/domaine/tutos.ts`), avec sa durée ;
       plus aucun tuto français sous une autre langue dans l'application.
-    - *Mesures :* voix, 0,39 crédit par signe, environ 22 300 crédits pour les 52 (91 000 restants le
-      30 novembre, 121 162 de nouveau le 19 décembre) ; poids, 196 Mo en français, soit 784 Mo pour quatre langues au
+    - *Mesures :* voix, environ 32 000 crédits dépensés pour les 52, essais et reprises compris (le forfait en rend
+      121 162 le 19 décembre) ; poids, 196 Mo en français, soit 784 Mo pour quatre langues au
       débit actuel, environ 400 Mo à `-crf 28` (texte aussi net, SSIM 0,995), le débit des autres langues dans
       `rendre.sh`. Vercel : 100 Go de transfert par mois en offre gratuite, sans taille de fichier
       dite ; la limite de 100 Mo de sources n'est écrite que pour l'envoi par sa commande. GitHub : 100 Mo par

@@ -28,14 +28,14 @@
     {
       "id": "p5",
       "avant": 0.6,
-      "apres": 2,
+      "apres": 2.7,
       "texte": "Por su parte, el alumno encuentra tu comentario al abrir su escena. <break time=\"1.4s\" /> Ya puede mejorar su texto y entregártelo de nuevo."
     },
     {
       "id": "p6",
       "avant": 0.6,
       "apres": 6,
-      "texte": "Esta vez, si el texto te convence, haz clic en «Validar el trabajo del alumno». <break time=\"0.6s\" /> La escena queda terminada para él, y la aplicación te propone directamente la siguiente por validar. <break time=\"0.6s\" /> Para descubrir cómo componer tu libro, ¡ve al octavo tutorial!"
+      "texte": "Esta vez, si el texto te convence, haz clic en «Validar el trabajo del alumno». <break time=\"0.6s\" /> La escena queda terminada para él, y la aplicación te propone directamente la siguiente por validar. <break time=\"0.6s\" /> Para descubrir cómo revisar tu libro, ¡ve al octavo tutorial!"
     }
   ],
   "mots": {
@@ -97,7 +97,8 @@
     "une relecture": "una revisión",
     "une remarque": "un comentario",
     "un travail validé": "un trabajo validado",
-    "Pour composer le livre, rendez-vous au tuto": "Para componer el libro, ve al tutorial",
-    "Tuto suivant : composer le livre": "Siguiente tutorial: componer el libro"
-  }
+    "Pour composer le livre, rendez-vous au tuto": "Para revisar el libro, ve al tutorial",
+    "Tuto suivant : composer le livre": "Siguiente tutorial: revisar el libro"
+  },
+  "style": "#s-p1 .sous { font-size: 31px !important; gap: 18px !important; }"
 }

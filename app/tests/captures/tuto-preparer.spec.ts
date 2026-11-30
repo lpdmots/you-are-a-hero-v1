@@ -1,7 +1,10 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { test, type Locator, type Page } from "@playwright/test";
-import { adultePret, aller, semerClasse, semerPartie, semerProjet, supprimerComptes } from "../parcours/outils";
+import { aller, semerClasse, semerPartie, semerProjet, supprimerComptes } from "../parcours/outils";
+import {
+  CHAPITRES, CLASSE, DEBUT_DE_L_ENJEU, DEBUT_DU_HEROS, DESCRIPTION_DU_HEROS, DESCRIPTIONS_DES_PARTIES, ELEVES, ENJEU, type EtatDePiste, HEROS, IDEES,
+  PARTIES, PISTES, PROF, RETENONS, RETENONS_MOT_DE_LA_LIGNE_4, TITRE_DE_L_HISTOIRE as TITRE,
+} from "./histoire-des-tutos";
+import { adulteDuTuto, type Boite, dossierDesCaptures, ECRAN, ecrireBoites, L, L_dans, LANGUE, remplacerAdresse, textes } from "./langue-des-tutos";
 
 /**
  * Les vrais écrans du tuto « Préparer son histoire avec la classe »
@@ -13,28 +16,10 @@ import { adultePret, aller, semerClasse, semerPartie, semerProjet, supprimerComp
  * Le projet du tuto 2 (« Le secret de la forêt bleue », classe « CM2 des Tilleuls »), inventé
  * pour la vidéo, sur un compte d'essai supprimé à la fin. Les aides de l'IA sont éteintes : aucun ✦.
  */
-const dossier = resolve(__dirname, "../../../video/tuto-preparer/captures");
+const dossier = dossierDesCaptures("tuto-preparer");
 const LARGEUR = 1440;
 const HAUTEUR = 810;
-const CLASSE = "CM2 des Tilleuls";
-const TITRE = "Le secret de la forêt bleue";
-const ELEVES = [
-  "Inès", "Mathis", "Léna", "Noah", "Jade", "Adam", "Louise", "Sacha", "Chloé", "Yanis", "Emma", "Rayan",
-  "Lina", "Hugo", "Manon", "Ilyes", "Rose", "Tom", "Zoé", "Nolan", "Anna", "Elio", "Maëlys", "Gabin",
-];
 
-// Les idées de la classe pour l'Univers, dans l'ordre où l'enseignant les note
-const IDEES = [
-  "Une forêt où les arbres deviennent bleus la nuit",
-  "Un village caché sous les racines d’un arbre géant",
-  "Il y a très longtemps, sans électricité",
-  "Les animaux de la forêt savent parler",
-  "Une ville avec des voitures volantes",
-];
-const RETENONS =
-  "Une immense forêt dont les arbres deviennent bleus la nuit. Au cœur de la forêt, un village caché sous les racines d’un arbre géant. La règle : ne jamais quitter le sentier après le coucher du soleil.";
-
-type Boite = { x: number; y: number; l: number; h: number };
 const boites: Record<string, Record<string, Boite>> = {};
 let n = 0;
 
@@ -55,19 +40,14 @@ async function capturer(page: Page, nom: string, cibles: Record<string, Locator>
   await page.waitForTimeout(600);
   // le badge du serveur de développement, les messages déjà lus, le bouton « Plein écran » (la vraie
   // projection est en plein écran : ce bouton n'y paraît pas)
-  await page.evaluate(() => {
+  await page.evaluate((pleinEcran) => {
     document.querySelectorAll("nextjs-portal").forEach((e) => e.remove());
     document.querySelectorAll<HTMLElement>(".message").forEach((m) => (m.style.visibility = "hidden"));
     document.querySelectorAll<HTMLButtonElement>("button").forEach((b) => {
-      if (b.textContent?.trim() === "Plein écran") b.style.display = "none";
+      if (pleinEcran.includes(b.textContent?.trim() ?? "")) b.style.display = "none";
     });
-  });
-  await page.evaluate(() => {
-    const parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let t = parcours.nextNode(); t; t = parcours.nextNode()) {
-      if (t.nodeValue && /localhost:(3100|4840)/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/localhost:(3100|4840)/g, "iletaituneclasse.com");
-    }
-  });
+  }, textes("Plein écran"));
+  await remplacerAdresse(page);
   const places: Record<string, Boite> = {};
   for (const [quoi, cible] of Object.entries(cibles)) {
     const b = await boite(cible);
@@ -77,36 +57,34 @@ async function capturer(page: Page, nom: string, cibles: Record<string, Locator>
   await page.screenshot({ path: `${dossier}/${cle}.png` });
 }
 
-test.use({ viewport: { width: LARGEUR, height: HAUTEUR }, deviceScaleFactor: 2 });
+test.use(ECRAN);
 test.afterAll(async () => {
   await supprimerComptes();
 });
 
 test("Préparer son histoire : les écrans du tuto", async ({ page }) => {
   test.setTimeout(300_000);
-  rmSync(dossier, { recursive: true, force: true });
-  mkdirSync(dossier, { recursive: true });
-  const { compte, base } = await adultePret(page);
+  const { compte, base } = await adulteDuTuto(page, PROF);
   // Aucun ✦ à l'écran : les aides de l'IA ont leur propre tuto
-  await base.from("enseignants").update({ nom_affiche: "Mme Laurent", reglages_ia: { proposer: false } }).eq("id", compte.id);
+  await base.from("enseignants").update({ reglages_ia: { proposer: false } }).eq("id", compte.id);
   const { id: classeId } = await semerClasse(base, CLASSE, ELEVES);
   const projet = await semerProjet(base, compte, "classe", "choix", TITRE, classeId);
-  await base.from("projets").update({ visuel_defaut: "foret" }).eq("id", projet);
+  await base.from("projets").update({ visuel_defaut: "foret", ...(LANGUE === "fr" ? {} : { langue: LANGUE === "en" ? "en-GB" : LANGUE }) }).eq("id", projet);
 
-  const ligne = (p: Page) => p.getByRole("navigation", { name: "Étapes de la préparation" });
-  const etape = (p: Page, nom: string) => ligne(p).getByRole("link", { name: new RegExp(nom) });
+  const ligne = (p: Page) => p.getByRole("navigation", { name: L("Étapes de la préparation") });
+  const etape = (p: Page, nom: string) => ligne(p).getByRole("link", { name: L_dans(nom) });
   const question = page.getByRole("heading", { level: 2 });
-  const questions = page.getByRole("region", { name: "Questions pour la classe" });
-  const idees = page.getByRole("region", { name: "Idées" });
-  const noter = page.getByRole("button", { name: "Noter une idée" });
-  const retenons = page.getByRole("region", { name: /Nous retenons/ });
-  const suivante = page.getByRole("link", { name: /Étape suivante/ });
+  const questions = page.getByRole("region", { name: L("Questions pour la classe") });
+  const idees = page.getByRole("region", { name: L("Idées") });
+  const noter = page.getByRole("button", { name: L("Noter une idée") });
+  const retenons = page.getByRole("region", { name: L_dans("Nous retenons…") });
+  const suivante = page.getByRole("link", { name: L_dans("Étape suivante : {nom}", { nom: "" }) });
   const idee = (texte: string) => idees.locator("li").filter({ hasText: texte });
 
   // 2 — La Préparation, là où le tuto 2 s'arrête : l'Univers, rien encore de noté
   await aller(page, `/projet/${projet}/preparation`);
   await ligne(page).waitFor();
-  const projeter = page.getByRole("link", { name: "Projeter" });
+  const projeter = page.getByRole("link", { name: L("Projeter") });
   await capturer(page, "preparation", {
     ligne: ligne(page),
     univers: etape(page, "Univers"),
@@ -142,7 +120,7 @@ test("Préparer son histoire : les écrans du tuto", async ({ page }) => {
 
   // 4 — Les idées de la classe, notées l'une après l'autre
   await noter.click();
-  const champ = page.getByLabel("Nouvelle idée");
+  const champ = page.getByLabel(L("Nouvelle idée"));
   await champ.waitFor();
   await capturer(page, "idee-champ", { ...projection(), champ });
   for (const [i, texte] of IDEES.entries()) {
@@ -155,16 +133,16 @@ test("Préparer son histoire : les écrans du tuto", async ({ page }) => {
   // retenir les deux premières ; les deux suivantes restent à discuter ; la dernière est écartée
   const cibles = () => ({ ...projection(), ...Object.fromEntries(IDEES.map((t, i) => [`idee${i + 1}`, idee(t)])) });
   for (const i of [0, 1]) {
-    await idee(IDEES[i]).getByRole("button", { name: /^Retenir/ }).click();
-    await idee(IDEES[i]).getByRole("button", { name: /^Ne plus retenir/ }).waitFor();
+    await idee(IDEES[i]).getByRole("button", { name: L("Retenir « {texte} »", { texte: IDEES[i] }) }).click();
+    await idee(IDEES[i]).getByRole("button", { name: L("Ne plus retenir « {texte} »", { texte: IDEES[i] }) }).waitFor();
     // la coche cliquée garderait le focus, et les gestes de sa ligne (« Écarter ») resteraient visibles
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-    await capturer(page, `retenue-${i + 1}`, { ...cibles(), coche: idee(IDEES[i]).getByRole("button", { name: /retenir/i }) });
+    await capturer(page, `retenue-${i + 1}`, { ...cibles(), coche: idee(IDEES[i]).getByRole("button", { name: L("Ne plus retenir « {texte} »", { texte: IDEES[i] }) }) });
   }
-  const ecarter = idee(IDEES[4]).getByRole("button", { name: /^Écarter/ });
+  const ecarter = idee(IDEES[4]).getByRole("button", { name: L("Écarter « {texte} »", { texte: IDEES[4] }) });
   await capturer(page, "survol-ecarter", { ...cibles(), ecarter }, idee(IDEES[4]));
   await ecarter.click();
-  const ecartees = page.getByText(/Idées écartées · 1/);
+  const ecartees = page.getByText(L_dans("Idées écartées · {n}", { n: 1 }));
   await ecartees.waitFor();
   await capturer(page, "ecartee", { ...projection(), ecartees, ...Object.fromEntries(IDEES.slice(0, 4).map((t, i) => [`idee${i + 1}`, idee(t)])) });
 
@@ -174,77 +152,86 @@ test("Préparer son histoire : les écrans du tuto", async ({ page }) => {
   await capturer(page, "retenons-focus", { ...projection(), texte });
   // le champ grandit quand le texte passe à la quatrième ligne : l'écran à cet instant (« après »,
   // le premier mot qui n'y tient plus), pour que la vidéo l'agrandisse au moment où la ligne commence
-  await texte.fill(RETENONS.slice(0, RETENONS.indexOf("après") + 5));
+  let agrandi = RETENONS.indexOf(RETENONS_MOT_DE_LA_LIGNE_4) + RETENONS_MOT_DE_LA_LIGNE_4.length;
+  if (LANGUE !== "fr") {
+    // dans les autres langues, ce mot se trouve en écrivant mot après mot jusqu'à ce que le champ grandisse
+    const hauteur = async () => (await texte.boundingBox())!.height;
+    const avant = await hauteur();
+    const fins = [...RETENONS.matchAll(/\S+/g)].map((m) => m.index + m[0].length);
+    for (agrandi of fins) {
+      await texte.fill(RETENONS.slice(0, agrandi));
+      if ((await hauteur()) > avant + 10) break;
+    }
+  }
+  await texte.fill(RETENONS.slice(0, agrandi));
   await capturer(page, "retenons-agrandi", { ...projection(), texte });
   await texte.fill(RETENONS);
   await capturer(page, "retenons-rempli", { ...projection(), texte });
   await texte.blur();
-  await page.getByText("Enregistré").waitFor();
+  await page.getByText(L("Enregistré")).waitFor();
   await page.waitForTimeout(1500);
   await capturer(page, "univers-coche", { ...projection(), texte, coche: etape(page, "Univers").locator(".temps__num") });
 
   // Les autres étapes, faites ensuite avec la classe : semées pour la vidéo. Les idées gardent
   // l'ordre où elles ont été notées (une seconde d'écart chacune)
   await base.from("preparations").update({
-    enjeu: "Retrouver la pierre de lune avant la fin de l’hiver. Sans elle, la forêt perdra sa couleur bleue et le village sera découvert.",
+    enjeu: ENJEU,
   }).eq("projet_id", projet);
   const [heros] = (await base.from("personnages").insert({
-    projet_id: projet, enseignant_id: compte.id, nom: "Timéo", heros: true, rang: 0,
-    description: "Timéo, 10 ans, vit au village des racines. Curieux et courageux, mais il a peur du noir. Son ami : Pic, un écureuil qui parle.",
+    projet_id: projet, enseignant_id: compte.id, nom: HEROS, heros: true, rang: 0,
+    description: DESCRIPTION_DU_HEROS,
   }).select("id")).data!;
   let seconde = 0;
-  const pistes = (rubrique: string, liste: [string, "retenue" | "discuter" | "ecartee"][], personnage: string | null = null) =>
+  const pistes = (rubrique: string, liste: [string, EtatDePiste][], personnage: string | null = null) =>
     liste.map(([t, etat]) => ({
       projet_id: projet, enseignant_id: compte.id, rubrique, texte: t, etat, personnage_id: personnage,
       cree_le: new Date(Date.now() - 3_600_000 + 1000 * seconde++).toISOString(),
     }));
   await base.from("pistes").insert([
-    ...pistes("personnages", [["Un garçon de 10 ans, Timéo", "retenue"], ["Il a peur du noir", "retenue"], ["Un écureuil qui parle l’accompagne", "retenue"], ["Il a une sœur jumelle", "discuter"]], heros.id),
-    ...pistes("enjeu", [["La pierre de lune a disparu", "retenue"], ["Si la forêt perd sa couleur, le village sera découvert", "retenue"], ["Un sorcier veut la pierre", "discuter"]]),
-    ...pistes("etapes", [["Timéo trouve une carte dans un vieux coffre", "retenue"], ["Deux chemins : la rivière ou les grottes", "retenue"], ["Plusieurs fins possibles", "discuter"]]),
+    ...pistes("personnages", PISTES.personnages, heros.id),
+    ...pistes("enjeu", PISTES.enjeu),
+    ...pistes("etapes", PISTES.etapes),
   ]);
 
   // Étape suivante : Personnages ; puis, par la ligne d'étapes, Enjeu et Grandes étapes
   await suivante.click();
   await page.waitForURL(/\/atelier\/[0-9a-f-]{36}\/personnages/);
-  await page.getByText("Timéo, 10 ans").waitFor();
+  await page.getByText(DEBUT_DU_HEROS).waitFor();
   await page.waitForTimeout(800);
   await capturer(page, "personnages", projection());
   await etape(page, "Enjeu").click();
   await page.waitForURL(/\/atelier\/[0-9a-f-]{36}\/enjeu/);
-  await page.getByText("Retrouver la pierre de lune").waitFor();
+  await page.getByText(DEBUT_DE_L_ENJEU).waitFor();
   await page.waitForTimeout(800);
   await capturer(page, "enjeu", projection());
   // les deux premières parties, retenues avec la classe
-  await semerPartie(base, projet, "Le village des racines", [{ titre: "Le vieux coffre" }], "jardin");
-  await semerPartie(base, projet, "La forêt de la nuit", [{ titre: "Le sentier interdit" }], "foret");
-  await base.from("parties").update({ description: "Des maisons creusées dans les racines, éclairées par des lucioles." }).eq("projet_id", projet).eq("titre", "Le village des racines");
-  await base.from("parties").update({ description: "Des arbres bleus, des sentiers qui bougent, des bruits étranges." }).eq("projet_id", projet).eq("titre", "La forêt de la nuit");
+  await semerPartie(base, projet, PARTIES.village, [{ titre: CHAPITRES.coffre }], "jardin");
+  await semerPartie(base, projet, PARTIES.foret, [{ titre: CHAPITRES.sentier }], "foret");
+  await base.from("parties").update({ description: DESCRIPTIONS_DES_PARTIES.village }).eq("projet_id", projet).eq("titre", PARTIES.village);
+  await base.from("parties").update({ description: DESCRIPTIONS_DES_PARTIES.foret }).eq("projet_id", projet).eq("titre", PARTIES.foret);
   await etape(page, "Grandes étapes").click();
   await page.waitForURL(/\/atelier\/[0-9a-f-]{36}\/etapes/);
-  await page.getByText("Le village des racines").waitFor();
+  await page.getByText(PARTIES.village).waitFor();
   await page.waitForTimeout(800);
-  const ajouter = page.getByRole("button", { name: "Ajouter une partie" });
+  const ajouter = page.getByRole("button", { name: L("Ajouter une partie") });
   const parties = () => ({ ...projection(), ajouter, liste: retenons.locator("ol") });
   await capturer(page, "grandes-etapes", parties());
 
   // 6 — Une partie de plus, ajoutée devant la classe
   await ajouter.click();
-  const champPartie = page.getByLabel("Titre de la nouvelle partie");
+  const champPartie = page.getByLabel(L("Titre de la nouvelle partie"));
   await champPartie.waitFor();
   await capturer(page, "partie-champ", { ...parties(), champ: champPartie });
-  await champPartie.pressSequentially("Le cœur de la forêt");
+  await champPartie.pressSequentially(PARTIES.coeur);
   await capturer(page, "partie-frappee", { ...parties(), champ: champPartie });
   await champPartie.press("Enter");
-  await page.getByText("Le cœur de la forêt").waitFor();
+  await page.getByText(PARTIES.coeur).waitFor();
   // le visuel d'une nouvelle partie est tiré au hasard : le temple caché va avec la pierre de lune
-  await base.from("parties").update({ visuel_defaut: "temple" }).eq("projet_id", projet).eq("titre", "Le cœur de la forêt");
+  await base.from("parties").update({ visuel_defaut: "temple" }).eq("projet_id", projet).eq("titre", PARTIES.coeur);
   await page.reload();
-  await page.getByText("Le cœur de la forêt").waitFor();
+  await page.getByText(PARTIES.coeur).waitFor();
   await page.waitForTimeout(800);
-  await capturer(page, "parties", { ...parties(), nouvelle: retenons.locator("li").filter({ hasText: "Le cœur de la forêt" }) });
+  await capturer(page, "parties", { ...parties(), nouvelle: retenons.locator("li").filter({ hasText: PARTIES.coeur }) });
 
-  const donnees = JSON.stringify({ largeur: LARGEUR, hauteur: HAUTEUR, densite: 2, ecrans: boites }, null, 2);
-  writeFileSync(`${dossier}/boites.json`, donnees);
-  writeFileSync(`${dossier}/boites.js`, `// Écrit par app/tests/captures/tuto-preparer.spec.ts — ne pas modifier\nwindow.BOITES = ${donnees};\n`);
+  ecrireBoites(dossier, "tuto-preparer.spec.ts", boites);
 });

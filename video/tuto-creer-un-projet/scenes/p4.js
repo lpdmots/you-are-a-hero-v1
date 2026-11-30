@@ -6,7 +6,9 @@ window.SCENES.p4 = (tl, t0) => {
   const U = window.TUTO;
   const T = (t) => t0 + t;
   const m = (mot, n) => T(window.mot(id, mot, n));
-  U.feuille(id, ["titre-vide", "titre-focus", "titre-rempli", "titre-classe", "aide-preparation"]);
+  // le titre de la carte, dans les autres langues : une ou deux lignes
+  const { ligneCarte1, ligneCarte2 } = U.fichier("titre-rempli").boites;
+  U.feuille(id, ["titre-vide", "titre-focus", ...(ligneCarte2 ? ["titre-agrandi"] : []), "titre-rempli", "titre-classe", "aide-preparation"]);
   U.reprendre(tl, id, "p3", t0);
 
   // la caméra recule sur le titre, les classes et la carte du projet
@@ -26,8 +28,21 @@ window.SCENES.p4 = (tl, t0) => {
   const morceaux = [
     U.taper(tl, id, "titre-rempli", titre, tFrappe, dFrappe, 20, -4, true),
     // le titre de la carte (mesuré sur la capture), sur son texte d'exemple
-    U.taper(tl, id, "titre-rempli", { x: 903, y: 388, l: 266, h: 34 }, tFrappe, dFrappe, 20, 0, true),
+    ...(ligneCarte2
+      ? []
+      : [U.taper(tl, id, "titre-rempli", ligneCarte1 ? { x: ligneCarte1.x - 7, y: ligneCarte1.y - 5, l: 266, h: 34 } : { x: 903, y: 388, l: 266, h: 34 }, tFrappe, dFrappe, 20, 0, true)]),
   ];
+  if (ligneCarte2) {
+    // deux lignes : la carte grandit quand la seconde commence, comme dans l'application
+    const part = ligneCarte1.l / (ligneCarte1.l + ligneCarte2.l);
+    const d1 = dFrappe * part;
+    morceaux.push(
+      U.taper(tl, id, "titre-rempli", { x: ligneCarte1.x - 7, y: ligneCarte1.y - 5, l: 266, h: ligneCarte2.y - ligneCarte1.y + 8 }, tFrappe, d1, 14, 0, true),
+      U.taper(tl, id, "titre-rempli", { x: ligneCarte2.x - 4, y: ligneCarte2.y - 3, l: ligneCarte2.l + 8, h: ligneCarte2.h + 6 }, tFrappe + d1, dFrappe - d1, 6, 0, true),
+    );
+    window.BRUITAGES.pop();
+    U.montrer(tl, id, "titre-agrandi", tFrappe + d1, 0);
+  }
   window.BRUITAGES.pop(); // une seule frappe au clavier, pas deux
   const tRempli = tFrappe + dFrappe + 0.1;
   U.montrer(tl, id, "titre-rempli", tRempli, 0);

@@ -4,7 +4,7 @@
     {
       "id": "p1",
       "avant": 0.9,
-      "apres": 0.6,
+      "apres": 0.9,
       "texte": "¿La maquetación ya está terminada? ¡Ahora solo queda imprimir y compartir tu libro!"
     },
     {
@@ -28,7 +28,7 @@
     {
       "id": "p5",
       "avant": 0.6,
-      "apres": 2,
+      "apres": 2.6,
       "texte": "¿Y por qué no ir un poco más lejos? <break time=\"0.8s\" /> También puedes proponer tu libro a la biblioteca del sitio, ¡para que otras clases lo descubran y lo disfruten!"
     },
     {
@@ -95,5 +95,6 @@
     "les familles": "las familias",
     "la bibliothèque": "la biblioteca",
     "Tous les tutos dans l’Aide": "Todos los tutoriales en la Ayuda"
-  }
+  },
+  "style": "#s-p6 #p6-suite { left: 260px; width: 1140px; }"
 }

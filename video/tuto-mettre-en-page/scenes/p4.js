@@ -40,7 +40,7 @@ window.SCENES.p4 = (tl, t0) => {
   U.cacherCurseur(tl, id, tAuteurs + 0.4);
   // « avec les prénoms de vos élèves » : dans le panneau, et sur la page des auteurs en petit (mesurée sur la capture)
   U.cadre(tl, id, U.boite("auteurs", "prenoms"), m("prenoms") - 0.2, 1.2, 4);
-  U.cadre(tl, id, { x: 1045, y: 84, l: 162, h: 108 }, m("prenoms") - 0.2, 1.2, 4);
+  U.cadre(tl, id, U.fichier("auteurs").boites.prenomsPetits ?? { x: 1045, y: 84, l: 162, h: 108 }, m("prenoms") - 0.2, 1.2, 4);
   // « et la page de fin »
   U.cadre(tl, id, U.boite("auteurs", "pageFin"), m("fin") - 0.3, Math.min(1.4, fin - m("fin")), 4);
 };

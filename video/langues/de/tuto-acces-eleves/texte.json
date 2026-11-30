@@ -17,8 +17,7 @@
       "id": "p3",
       "avant": 0.6,
       "apres": 2.2,
-      "texte": "Jetzt fehlen nur noch Ihre Schüler, ein Vorname pro Zeile. <break time=\"1.8s\" /> Sie können auch einfach Ihre Liste einfügen. <break time=\"2.6s\" /> Jeder bekommt dann einen vierstelligen Code.",
-      "prise": 1
+      "texte": "Jetzt fehlen nur noch Ihre Schüler, ein Vorname pro Zeile. <break time=\"1.8s\" /> Sie können auch einfach Ihre Liste einfügen. <break time=\"2.6s\" /> Jeder bekommt dann einen vierstelligen Code."
     },
     {
       "id": "p4",
@@ -30,8 +29,7 @@
       "id": "p5",
       "avant": 1.2,
       "apres": 2.9,
-      "texte": "Alles ist bereit! In der Schreibstunde öffnen Sie einfach an jedem Computer die Klasse mit den Angaben vom Plakat. <break time=\"0.6s\" /> Jedes Kind klickt dann auf seinen Vornamen, tippt seinen Code… und schon kann es schreiben!",
-      "prise": 1
+      "texte": "Alles ist bereit! In der Schreibstunde öffnen Sie einfach an jedem Computer die Klasse mit den Angaben vom Plakat. <break time=\"0.6s\" /> Jedes Kind klickt dann auf seinen Vornamen, tippt seinen Code… und schon kann es schreiben!"
     },
     {
       "id": "p6",

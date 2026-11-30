@@ -31,8 +31,10 @@ window.SCENES.p5 = (tl, t0) => {
   const page = U.colle(tl, id, "apercu-page", 232, f._feuillete.y, [{ de: "apercu", b: { x: 240, y: 0, l: 1200, h: 133 }, k: 0 }]);
   const tFeuillete = Math.max(m("feuilleter") - 0.1, tApercu + 1.0);
   page.montrer(tFeuillete);
-  [2, 3, 4, 5].forEach((r, i) => page.aller(f[`rangee${r}`].y - decalage, tFeuillete + i * 1.15, 0.8));
-  const tFin = tFeuillete + 3 * 1.15 + 0.8;
+  // dans les autres langues, les quatre glissements prennent le temps que la voix leur laisse
+  const pas = window.LANGUE ? Math.max(1.15, Math.min(1.9, (fin - 1.3 - tFeuillete) / 3)) : 1.15;
+  [2, 3, 4, 5].forEach((r, i) => page.aller(f[`rangee${r}`].y - decalage, tFeuillete + i * pas, 0.8));
+  const tFin = tFeuillete + 3 * pas + 0.8;
   U.montrer(tl, id, "apercu-fin", tFin + 0.05, 0.001);
   page.cacher(tFin + 0.1);
   // « en double page »

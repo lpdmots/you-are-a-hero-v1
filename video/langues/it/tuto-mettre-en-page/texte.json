@@ -16,13 +16,13 @@
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 1.2,
+      "apres": 1.4,
       "texte": "Nelle impostazioni, scegli il carattere, la dimensione del testo e l'allineamento. <break time=\"1.2s\" /> Proprio accanto, il libro in miniatura ti fa vedere il risultato."
     },
     {
       "id": "p4",
       "avant": 0.6,
-      "apres": 1.0,
+      "apres": 1.2,
       "texte": "Più in basso, puoi personalizzare le prime e le ultime pagine: il frontespizio, la pagina degli autori, con i nomi dei tuoi alunni, e la pagina finale."
     },
     {
@@ -34,8 +34,8 @@
     {
       "id": "p6",
       "avant": 0.6,
-      "apres": 6,
-      "texte": "Il risultato ti piace? <break time=\"0.8s\" /> Fai clic su «L'impaginazione mi va bene». <break time=\"1.2s\" /> E per scoprire come stampare e condividere il libro, vai all'undicesimo tutorial!"
+      "apres": 6.2,
+      "texte": "Il risultato ti piace? <break time=\"0.8s\" /> Fai clic su «L'impaginazione mi va bene». <break time=\"1.4s\" /> E per scoprire come stampare e condividere il libro, vai all'undicesimo tutorial!"
     }
   ],
   "mots": {
@@ -49,9 +49,9 @@
     "p2": {
       "rendez": "vai",
       "livre": "Libro",
-      "mettre": "fase",
+      "mettre": "Impaginare",
       "page": "Impaginare",
-      "vous": "Trovi",
+      "vous": "Qui",
       "volets": "riquadri",
       "reglages": "Impostazioni",
       "apercu": "Anteprima"
@@ -60,9 +60,9 @@
       "reglages": "impostazioni",
       "police": "carattere",
       "taille": "dimensione",
-      "texte": "testo",
+      "texte": "del",
       "alignement": "allineamento",
-      "juste": "accanto",
+      "juste": "Proprio",
       "miniature": "miniatura",
       "voir": "vedere",
       "resultat": "risultato"
@@ -83,12 +83,12 @@
     },
     "p6": {
       "cliquez": "clic",
-      "mise": "impaginazione",
+      "mise": "mi",
       "convient": "bene",
       "decouvrir": "scoprire",
       "imprimer": "stampare",
-      "livre": "libro",
-      "rendez": "vai",
+      "livre": "condividere",
+      "rendez": "undicesimo",
       "onzieme": "undicesimo"
     }
   },
@@ -100,5 +100,6 @@
     "la double page": "la doppia pagina",
     "Pour imprimer et partager, rendez-vous au tuto": "Per stampare e condividere, vai al tutorial",
     "Tuto suivant : imprimer et partager": "Prossimo tutorial: stampa e condividi"
-  }
+  },
+  "style": "#s-p1 #p1-entete .titre { font-size: 84px; }"
 }

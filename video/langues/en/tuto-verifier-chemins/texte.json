@@ -16,7 +16,7 @@
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 4.2,
+      "apres": 4.5,
       "texte": "Does a choice lead nowhere? <break time=\"0.8s\" /> Just open the scene it belongs to and link it to whatever comes next."
     },
     {
@@ -53,7 +53,7 @@
       "analyse": "checks",
       "automatiquement": "automatically",
       "depart": "opening",
-      "choix": "choice"
+      "choix": "single"
     },
     "p3": {
       "choix": "choice",
@@ -96,5 +96,6 @@
     "une lecture d’essai": "a test read",
     "Pour mettre en page, rendez-vous au tuto": "To lay out the book, turn to tutorial",
     "Tuto suivant : mettre en page": "Next tutorial: laying out the book"
-  }
+  },
+  "style": "#s-p1 #p1-entete .titre { font-size: 84px; }"
 }

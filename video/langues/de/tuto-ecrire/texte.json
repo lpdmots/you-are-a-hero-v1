@@ -16,7 +16,7 @@
     {
       "id": "p3",
       "avant": 0.6,
-      "apres": 2,
+      "apres": 3.1,
       "texte": "Fügen Sie einen Schreibauftrag hinzu: Was soll das Kind hier erzählen? <break time=\"2.0s\" /> Gleich darunter hilft eine kleine Checkliste beim Überarbeiten."
     },
     {
@@ -93,5 +93,6 @@
     "un texte remis": "ein abgegebener Text",
     "Pour relire et valider, rendez-vous au tuto": "Lesen und freigeben: weiter bei Tutorial",
     "Tuto suivant : relire et valider": "Nächstes Tutorial: lesen und freigeben"
-  }
+  },
+  "style": "#s-p1 .sous { top: 616px !important; }"
 }

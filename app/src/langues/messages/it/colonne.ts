@@ -39,7 +39,7 @@ export const colonne: Catalogue["colonne"] = {
       ecrire: "Fai scrivere la classe",
       relire: "Rileggi e approva",
       relireLivre: "Rileggi il libro",
-      verifierChemins: "Controlla i percorsi",
+      verifierChemins: "Verifica i percorsi",
       mettreEnPage: "Impagina il libro",
       imprimerPartager: "Stampa e condividi",
       aidesIa: "Risparmia tempo con l’IA",

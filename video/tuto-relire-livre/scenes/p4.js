@@ -9,7 +9,10 @@ window.SCENES.p4 = (tl, t0) => {
   const T = (t) => t0 + t;
   const m = (mot, n) => T(window.mot(id, mot, n));
   const fin = T(window.dureeDe(id));
-  const lettres = ["corrige-1", "corrige-2", "corrige-3", "corrige-4", "corrige-5", "corrige-6", "corrige-7", "corrige"];
+  // une capture par lettre du mot corrigé (« branches », huit lettres ; autant que le mot de la langue)
+  const lettres = Object.keys(window.BOITES.ecrans).map((c) => c.slice(3)).filter((c) => /^corrige(-\d+)?$/.test(c));
+  // dans les autres langues, la place d'un mot de l'aperçu vient de la capture
+  const mesuree = (nom, quoi, enFrancais) => U.fichier(nom).boites[quoi] ?? enFrancais;
   U.feuille(id, ["confirmer", "survol-continuer-lire", "lire", "survol-passage", "a-cote", "survol-coquille", "coquille-choisie", ...lettres, "corrige-enregistre", "apercu-corrige"]);
   U.reprendre(tl, id, "p3", t0);
 
@@ -32,7 +35,7 @@ window.SCENES.p4 = (tl, t0) => {
   U.cadre(tl, id, visible, m("apercu") - 0.1, 1.6, 6);
 
   // « une coquille » : la caméra s'approche du premier paragraphe
-  const coquille = { x: 964, y: 679, l: 68, h: 22 }; // « brances », mesuré sur la capture « apercu »
+  const coquille = mesuree("apercu", "coquilleLivre", { x: 964, y: 679, l: 68, h: 22 }); // « brances », mesuré sur la capture « apercu »
   U.viser(tl, id, { x: 800, y: 640, l: 500, h: 110 }, 2.9, m("reperez") - 0.3, 1.0);
   U.cadre(tl, id, coquille, m("coquille") - 0.1, 1.1, 4);
   // « Cliquez sur le passage concerné »
@@ -69,7 +72,7 @@ window.SCENES.p4 = (tl, t0) => {
   U.montrer(tl, id, "corrige-enregistre", tTaper + 1.1, 0.3); // « Enregistré »
 
   // l'aperçu suit : « branches » dans le livre
-  const corrigeLivre = { x: 1064, y: 358, l: 70, h: 22 }; // mesuré sur la capture « apercu-corrige »
+  const corrigeLivre = mesuree("apercu-corrige", "corrigeLivre", { x: 1064, y: 358, l: 70, h: 22 }); // mesuré sur la capture « apercu-corrige »
   const tLivre = tTaper + 1.5;
   U.viser(tl, id, { x: 890, y: 300, l: 500, h: 150 }, 2.7, tLivre, 1.0);
   U.montrer(tl, id, "apercu-corrige", tLivre + 0.6, 0.5);

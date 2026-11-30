@@ -10,8 +10,9 @@
     {
       "id": "p2",
       "avant": 0.6,
-      "apres": 2.6,
-      "texte": "To get started, open a chapter and click on “Add a scene”. This takes you straight to “Paths”, with the first card of your chapter! <break time=\"1.0s\" /> Then click on the card to give it a title."
+      "apres": 3.3,
+      "texte": "To get started, open a chapter and click on “Add a scene”. This takes you straight to “Paths”, with the first card of your chapter! <break time=\"1.0s\" /> Then click on the card to give it a title.",
+      "prise": 1
     },
     {
       "id": "p3",
@@ -86,5 +87,6 @@
     "des chemins": "paths",
     "Pour faire écrire vos élèves, rendez-vous au tuto": "To get your pupils writing, turn to tutorial",
     "Tuto suivant : faire écrire la classe": "Next tutorial: getting the class writing"
-  }
+  },
+  "style": "#s-p1 .sur { top: 346px !important; } #s-p1 .entete { top: 400px !important; } #s-p1 .sous { top: 560px !important; }"
 }

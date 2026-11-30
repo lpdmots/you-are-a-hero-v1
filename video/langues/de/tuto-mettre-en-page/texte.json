@@ -47,11 +47,11 @@
       "livre": "Buches"
     },
     "p2": {
-      "rendez": "Gehen",
+      "rendez": "zu|2",
       "livre": "Buch",
-      "mettre": "weiter",
+      "mettre": "zu|3",
       "page": "Layout",
-      "vous": "finden",
+      "vous": "Auf",
       "volets": "Bereiche",
       "reglages": "Einstellungen",
       "apercu": "Vorschau"
@@ -85,16 +85,16 @@
       "cliquez": "Klicken",
       "mise": "Layout",
       "convient": "passt",
-      "decouvrir": "wie",
-      "imprimer": "Buch",
-      "livre": "drucken",
+      "decouvrir": "Buch",
+      "imprimer": "drucken",
+      "livre": "mit",
       "rendez": "erfahren",
       "onzieme": "elften"
     }
   },
   "ecran": {
     "Tuto · Livre": "Tutorial · Buch",
-    "Mettre en page": "Das Buch setzen",
+    "Mettre en page": "Das Layout gestalten",
     "le texte": "der Text",
     "les premières pages": "die ersten Seiten",
     "la double page": "die Doppelseite",

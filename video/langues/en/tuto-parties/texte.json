@@ -17,19 +17,19 @@
       "id": "p3",
       "avant": 0.6,
       "apres": 4.8,
-      "texte": "To add a chapter, click on “Add a chapter” below the part of the story you want. <break time=\"1.0s\" /> Give it a title, add a short summary if you'd like one, then choose an image to go with it."
+      "texte": "To add a chapter, click on “Add a chapter” below the part of the story you want. <break time=\"1.0s\" /> Give it a title, add a short summary if you'd like one. <break time=\"0.9s\" /> Then choose an image to go with it."
     },
     {
       "id": "p4",
       "avant": 0.6,
       "apres": 1.4,
-      "texte": "Need to change the order? <break time=\"0.8s\" /> Just drag the cards where you want them. <break time=\"2.0s\" /> You can even move a chapter from one part to another!"
+      "texte": "Need to change the order? <break time=\"0.8s\" /> Just drag the cards where you want them. <break time=\"2.4s\" /> You can even move a chapter from one part to another!"
     },
     {
       "id": "p5",
       "avant": 0.6,
       "apres": 0.8,
-      "texte": "Now all that's left is to share out the work. <break time=\"0.8s\" /> Click on “Assign pupils” and select the ones who will write this chapter. <break time=\"2.0s\" /> Each pupil will then have access only to the chapters they've been given."
+      "texte": "Now all that's left is to share out the work. <break time=\"0.8s\" /> Click on “Assign pupils” and select the ones who will write this chapter. <break time=\"4.2s\" /> Each pupil will then have access only to the chapters they've been given."
     },
     {
       "id": "p6",
@@ -84,5 +84,6 @@
     "des élèves": "pupils",
     "Pour construire les chemins, rendez-vous au tuto": "To build the paths, turn to tutorial",
     "Tuto suivant : construire les chemins": "Next tutorial: building the paths"
-  }
+  },
+  "style": "#s-p1 .sur { top: 346px !important; } #s-p1 .entete { top: 400px !important; } #s-p1 .sous { top: 560px !important; }"
 }

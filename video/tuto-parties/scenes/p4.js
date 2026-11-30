@@ -12,8 +12,9 @@ window.SCENES.p4 = (tl, t0) => {
   U.reprendre(tl, id, "p3", t0);
 
   // la page remonte sur la première partie
-  const rempli = U.page(tl, id, "plan-rempli", 232, 618, t0);
-  rempli.aller(138, T(0.1), 0.9);
+  const rempli = U.page(tl, id, "plan-rempli", 232, U.boite("reglages", "_fenetre").y, t0);
+  const yVillage = U.boite("avant-fete", "_fenetre").y; // 138 points en français
+  rempli.aller(yVillage, T(0.1), 0.9);
   rempli.cacher(T(1.05));
   U.viser(tl, id, { x: 240, y: 20, l: 980, h: 520 }, 1.45, T(0.1), 1.1);
 
@@ -43,8 +44,9 @@ window.SCENES.p4 = (tl, t0) => {
 
   // la page descend : « Le gardien de la pierre » en haut de la fenêtre, la troisième partie dessous
   const tDescend = tPose + 0.5;
-  const apres = U.page(tl, id, "plan-fete", 232, 138, tDescend);
-  apres.aller(755, tDescend, 1.1);
+  const apres = U.page(tl, id, "plan-fete", 232, yVillage, tDescend);
+  const yGardien = U.boite("avant-gardien", "_fenetre").y; // 755 en français
+  apres.aller(yGardien, tDescend, 1.1);
   apres.cacher(tDescend + 1.15);
   U.montrer(tl, id, "avant-gardien", tDescend + 1.1, 0);
   U.viser(tl, id, { x: 240, y: 0, l: 1180, h: 810 }, 1.12, tDescend, 1.1, 960, 520);
@@ -61,14 +63,15 @@ window.SCENES.p4 = (tl, t0) => {
   const tPrend2 = Math.max(m("deplacer") - 0.1, tDescend + 1.8);
   const dTire2 = 1.5;
   // pendant qu'on tire, la page entière (sans la carte) défile sous elle
-  const sous = U.page(tl, id, "plan-fete", 232, 755, tPrend2);
+  const sous = U.page(tl, id, "plan-fete", 232, yGardien, tPrend2);
+  const yArrivee = U.boite("tire-gardien", "_fenetre").y + U.boite("plan-fete", "_fenetre").h - U.boite("plan-gardien", "_fenetre").h; // 1093 en français
   const creux2 = U.creuser(id, { x: gardien.x - 232, y: gardien.y, l: gardien.l, h: gardien.h });
   // le creux appartient à la page : il défile avec elle
   document.querySelector(`${sous.sel}`).appendChild(document.querySelector(creux2));
   tl.set(creux2, { opacity: 0.55 }, tPrend2);
   tl.set(`${creux2}`, { y: 0 }, tPrend2);
-  tl.to(creux2, { y: -338, duration: dTire2, ease: "power2.inOut" }, tPrend2 + 0.15);
-  sous.aller(1093, tPrend2 + 0.15, dTire2);
+  tl.to(creux2, { y: yGardien - yArrivee, duration: dTire2, ease: "power2.inOut" }, tPrend2 + 0.15);
+  sous.aller(yArrivee, tPrend2 + 0.15, dTire2);
   const carte2 = U.volante(id, "avant-gardien", gardien);
   tl.set(carte2, { opacity: 1 }, tPrend2);
   tl.fromTo(carte2, { x: 0, y: 0, rotation: 0, scale: 1 }, { scale: 1.03, rotation: -2, duration: 0.2, ease: "power2.out", immediateRender: false }, tPrend2);

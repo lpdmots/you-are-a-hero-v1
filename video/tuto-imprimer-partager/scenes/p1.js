@@ -23,11 +23,16 @@ window.SCENES.p1 = (tl, t0) => {
     img.style.cssText = `left:${-b.x * e}px;top:${-b.y * e}px;width:${1440 * e}px;height:${f.boites._fenetre.h * e}px`;
   };
   // le livre, ouvert dans le lecteur en ligne : son titre et le portrait des héros (mesurés sur la capture)
-  poser("#p1-fiche", "lecteur", { x: 380, y: 88, l: 666, h: 472 }, 470);
+  // (dans une autre langue : le titre et le portrait, d'après leurs places, avec les mêmes marges)
+  const { titre, portrait } = U.fichier("lecteur").boites;
+  // et la forme du morceau, pour qu'il ne passe pas sous la carte
+  const haut = titre && titre.y - 42;
+  const g = titre && Math.min(titre.x - 38, 380, 720 - ((portrait.y + portrait.h + 78 - haut) * 666) / 472 / 2);
+  poser("#p1-fiche", "lecteur", titre ? { x: g, y: haut, l: 1440 - 2 * g, h: portrait.y + portrait.h + 78 - haut } : { x: 380, y: 88, l: 666, h: 472 }, 470);
   // la carte « Privé » : ses deux interrupteurs activés et le lien pour les familles, jusqu'à
   // « Changer de lien… » (mesuré sur la capture), avant « À jour depuis… »
   const prive = U.boite("copie", "prive");
-  poser("#p1-page", "copie", { x: prive.x, y: prive.y, l: prive.l, h: 486 - prive.y }, 600);
+  poser("#p1-page", "copie", { x: prive.x, y: prive.y, l: prive.l, h: (U.fichier("copie").boites.finDuPrive?.y ?? 486) - prive.y }, 600);
 
   tl.fromTo(q("titre"), { clipPath: "inset(-20% 105% -20% -5%)" }, { clipPath: "inset(-20% -5% -20% -5%)", duration: 1.0, ease: "power2.inOut" }, T(0.15));
   tl.fromTo(q("sur"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, T(0.5));

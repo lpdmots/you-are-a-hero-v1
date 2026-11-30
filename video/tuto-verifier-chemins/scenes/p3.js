@@ -8,6 +8,8 @@ window.SCENES.p3 = (tl, t0) => {
   const T = (t) => t0 + t;
   const m = (mot, n) => T(window.mot(id, mot, n));
   const fin = T(window.dureeDe(id));
+  // dans les autres langues, ces places viennent de la capture
+  const mesuree = (nom, quoi, enFrancais) => U.fichier(nom).boites[quoi] ?? enFrancais;
   U.feuille(id, [
     "depart-fins", "survol-continuer-choix", "choix", "survol-ouvrir", "a-cote", "survol-choisir", "choisir", "cherche",
     "survol-grottes", "relie", "relie-apercu",
@@ -65,10 +67,10 @@ window.SCENES.p3 = (tl, t0) => {
   U.cacherCurseur(tl, id, tGrottes + 0.35);
   // le choix mène au 12 : dans le panneau, puis dans l'aperçu recomposé, sous le panneau
   const phrase = U.boite("relie", "phrase");
-  U.cadre(tl, id, { x: 1006, y: 202, l: 186, h: 22 }, tGrottes + 0.45, 0.9, 5); // « n° 12 L'entrée des grottes », mesuré sur « relie »
-  U.cadre(tl, id, { x: phrase.x, y: phrase.y + 34, l: phrase.l, h: 50 }, tGrottes + 0.75, 0.9, 3);
+  U.cadre(tl, id, mesuree("relie", "destination", { x: 1006, y: 202, l: 186, h: 22 }), tGrottes + 0.45, 0.9, 5); // « n° 12 L'entrée des grottes », mesuré sur « relie »
+  U.cadre(tl, id, mesuree("relie", "champ", { x: phrase.x, y: phrase.y + 34, l: phrase.l, h: 50 }), tGrottes + 0.75, 0.9, 3);
   const tApercu = tGrottes + 1.4;
   U.viser(tl, id, { x: 880, y: 20, l: 540, h: 560 }, 1.6, tApercu - 0.2, 0.7);
   U.montrer(tl, id, "relie-apercu", tApercu, 0.4);
-  U.cadre(tl, id, { x: 944, y: 502, l: 192, h: 24 }, tApercu + 0.5, Math.min(1.1, fin - tApercu - 0.5), 4); // « rends-toi au 12. » dans l'aperçu
+  U.cadre(tl, id, mesuree("relie-apercu", "renvoi", { x: 944, y: 502, l: 192, h: 24 }), tApercu + 0.5, Math.min(1.1, fin - tApercu - 0.5), 4); // « rends-toi au 12. » dans l'aperçu
 };

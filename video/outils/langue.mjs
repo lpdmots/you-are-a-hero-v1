@@ -86,7 +86,7 @@ export function installer() {
             ? m
             : m.replace(/>([^<]+)</g, (tout, brut) => {
                 const cle = net(brut);
-                if (!/\p{L}/u.test(cle)) return tout;
+                if (!/\p{L}/u.test(cle) && !(cle in ecran)) return tout;
                 if (!(cle in ecran)) return manques.push(`ecran : « ${cle} » (${f})`), tout;
                 return `>${brut.match(/^\s*/)[0]}${ecran[cle]}${brut.match(/\s*$/)[0]}<`;
               }),

@@ -10,44 +10,44 @@
     {
       "id": "p2",
       "avant": 0.8,
-      "apres": 8.4,
+      "apres": 9.3,
       "texte": "This scene has no writing prompt yet. <break time=\"0.6s\" /> Dictate your idea, just as it comes to you."
     },
     {
       "id": "p2b",
       "avant": 0.3,
       "apres": 2,
-      "texte": "Then click on “Reword”. <break time=\"0.6s\" /> The AI prepares a writing prompt for your pupils, with its own checklist. <break time=\"0.6s\" /> You can adjust it a little if need be, then click to use it."
+      "texte": "Then click on “Reword”. <break time=\"2.0s\" /> The AI prepares a writing prompt for your pupils, with its own checklist. <break time=\"0.9s\" /> You can adjust it a little if need be, then click to use it."
     },
     {
       "id": "p3",
       "avant": 0.6,
       "apres": 2.4,
-      "texte": "To work out what happens next, click on “Build with AI” and ask it for three choices. <break time=\"0.6s\" /> It already knows your preparation, your characters and your plan: no need to go over it all again! <break time=\"0.6s\" /> The new scenes then appear in dotted outline, each with its own writing prompt. <break time=\"0.6s\" /> And nothing is added unless you agree."
+      "texte": "To work out what happens next, click on “Build with AI” and ask it for three choices. <break time=\"2.3s\" /> It already knows your preparation, your characters and your plan. <break time=\"1.0s\" /> No need to go over it all again! <break time=\"1.6s\" /> The new scenes then appear in dotted outline, each with its own writing prompt. <break time=\"0.9s\" /> And nothing is added unless you agree."
     },
     {
       "id": "p4",
       "avant": 1.2,
       "apres": 2.8,
-      "texte": "Now it's Isla's turn to write. <break time=\"2.2s\" /> And on her screen, not a single star: she's the one writing the story!"
+      "texte": "Now it's Isla's turn to write. <break time=\"3.0s\" /> And on her screen, not a single star: she's the one writing the story!"
     },
     {
       "id": "p5",
       "avant": 1.2,
       "apres": 2.6,
-      "texte": "When she hands in her scene, click on the “Correct” button. <break time=\"0.8s\" /> You choose what the AI should correct: here, only the spelling. <break time=\"2.8s\" /> The changes appear right in her text. <break time=\"1.4s\" /> It's up to you to reject the ones you don't like and to keep all the others."
+      "texte": "When she hands in her scene, click on the “Correct” button. <break time=\"0.8s\" /> You choose what the AI should correct: here, only the spelling. <break time=\"3.3s\" /> The changes appear right in her text. <break time=\"1.4s\" /> It's up to you to reject the ones you don't like and to keep all the others."
     },
     {
       "id": "p6",
       "avant": 0.6,
       "apres": 2.6,
-      "texte": "Finally, time for the illustration! <break time=\"3.0s\" /> The AI suggests a description, adds the portraits of your characters and creates an image in the style of your book. <break time=\"3.4s\" /> And here are Theo and Pip, just as the class imagined them."
+      "texte": "Finally, time for the illustration! <break time=\"4.6s\" /> The AI suggests a description. <break time=\"1.0s\" /> It adds the portraits of your characters and creates an image in the style of your book. <break time=\"2.2s\" /> And here are Theo and Pip, just as the class imagined them."
     },
     {
       "id": "p7",
       "avant": 0.8,
       "apres": 5.5,
-      "texte": "All this help used ten stars. <break time=\"0.6s\" /> To try it out, you've already been given thirty stars in your account. <break time=\"0.6s\" /> And if you'd like to carry on, one hundred stars cost five euros. <break time=\"0.6s\" /> So, have a go with your next scene!"
+      "texte": "All this help used ten stars. <break time=\"1.9s\" /> To try it out, you've already been given thirty stars in your account. <break time=\"0.6s\" /> And if you'd like to carry on, one hundred stars cost five euros. <break time=\"0.6s\" /> So, have a go with your next scene!"
     }
   ],
   "mots": {
@@ -122,7 +122,7 @@
     "p6": {
       "place": "time",
       "illustration": "illustration",
-      "ia": "AI",
+      "ia": "illustration",
       "portraits": "portraits",
       "cree": "creates",
       "image": "image",
@@ -141,13 +141,14 @@
   },
   "ecran": {
     "Hors série · Les aides de l’IA": "Extra · AI tools",
-    "Gagner du temps avec l’IA": "Saving time with AI",
+    "Gagner du temps avec l’IA": "Saving time<br />with AI",
     "du temps": "time",
     "des idées": "ideas",
     "des images": "images",
     "étoiles offertes": "free stars",
     "à l’inscription": "when you sign up",
-    "offertes pour essayer": "free to get you started"
+    "offertes pour essayer": "free to get you started",
+    "5 €": "€5"
   },
   "scripts": {
     "Votre préparation": "Your preparation",
@@ -160,6 +161,9 @@
     "Le sentier interdit": "The forbidden path",
     "La rivière aux reflets": "The shimmering river",
     "Les grottes chantantes": "The singing caves",
-    "<b>${Math.round(secondes)} secondes</b> plus tard…": "<b>${Math.round(secondes)} seconds</b> later…"
-  }
+    "<b>${Math.round(secondes)} secondes</b> plus tard…": "<b>${Math.round(secondes)} seconds</b> later…",
+    "« ${D.mots": "“${D.mots",
+    ".join(\" \")} »</span>": ".join(\" \")}”</span>"
+  },
+  "style": "html #s-p7 .suite { left: 130px; width: 1400px; }"
 }

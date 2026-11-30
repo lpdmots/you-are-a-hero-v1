@@ -27,7 +27,8 @@ window.SCENES.p4 = (tl, t0) => {
   U.viser(tl, id, { x: copie.x, y: copie.y - 60, l: copie.l, h: 330 }, 1.5, tCopie, 0.8);
   const tTexte = Math.max(m("ecrire") - 0.2, tCopie + 0.5);
   // la première ligne de la copie, là où sa phrase s'écrit (mesurée sur la capture)
-  const ligne = U.taper(tl, id, "ines-texte-1", { x: copie.x + 56, y: copie.y + 22, l: 372, h: 40 }, tTexte, 1.2, 24, 0);
+  const premiere = U.fichier("ines-texte-1").boites.ligne;
+  const ligne = U.taper(tl, id, "ines-texte-1", premiere ? { x: premiere.x - 4, y: premiere.y - 6, l: premiere.l + 8, h: premiere.h + 12 } : { x: copie.x + 56, y: copie.y + 22, l: 372, h: 40 }, tTexte, 1.2, 24, 0);
   U.montrer(tl, id, "ines-texte-1", tTexte + 1.25, 0);
   U.ranger(tl, [ligne], tTexte + 1.3);
   ["ines-texte-2", "ines-texte-3", "ines-texte-4", "ines-texte-5"].forEach((nom, i) => U.montrer(tl, id, nom, tTexte + 1.6 + i * 0.42, 0.3));

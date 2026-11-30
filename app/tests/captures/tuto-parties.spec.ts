@@ -1,7 +1,7 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { test, type Locator, type Page } from "@playwright/test";
-import { adultePret, aller, elevesDe, semerAttribution, semerClasse, semerPartie, semerProjet, supprimerComptes } from "../parcours/outils";
+import { aller, elevesDe, semerAttribution, semerClasse, semerPartie, semerProjet, supprimerComptes } from "../parcours/outils";
+import { ATTRIBUTIONS, CHAPITRES, CLASSE, DESCRIPTION_DU_HEROS, eleve, ELEVES, ENJEU, HEROS, PARTIES, PROF, RESUME_DE_LA_RIVIERE, TITRE_DE_L_HISTOIRE, UNIVERS, VISUEL_CHERCHE, type PrenomFrancais } from "./histoire-des-tutos";
+import { adulteDuTuto, type Boite, dossierDesCaptures, ECRAN, ecrireBoites, L, L_dans, LANGUE, lignesDuTexte, remplacerAdresse, textes } from "./langue-des-tutos";
 
 /**
  * Les vrais écrans du tuto « Parties et chapitres » (V1/video/tuto-parties/SCRIPT.md), joués sur
@@ -12,24 +12,18 @@ import { adultePret, aller, elevesDe, semerAttribution, semerClasse, semerPartie
  * Le projet des tutos 2 et 3 (« Le secret de la forêt bleue », classe « CM2 des Tilleuls »), là où
  * le tuto 3 s'arrête : trois parties, un chapitre chacune. Inventé pour la vidéo, sur un compte
  * d'essai supprimé à la fin. Les aides de l'IA sont éteintes : aucun ✦.
+ * Dans une autre langue : LANGUE=de devant la commande (langue-des-tutos.ts).
  */
-const dossier = resolve(__dirname, "../../../video/tuto-parties/captures");
+const dossier = dossierDesCaptures("tuto-parties");
 const LARGEUR = 1440;
 const HAUTEUR = 810;
-const CLASSE = "CM2 des Tilleuls";
-const TITRE = "Le secret de la forêt bleue";
-const ELEVES = [
-  "Inès", "Mathis", "Léna", "Noah", "Jade", "Adam", "Louise", "Sacha", "Chloé", "Yanis", "Emma", "Rayan",
-  "Lina", "Hugo", "Manon", "Ilyes", "Rose", "Tom", "Zoé", "Nolan", "Anna", "Elio", "Maëlys", "Gabin",
-];
 // Le chapitre ajouté devant la caméra
-const NOUVEAU = "La rivière aux reflets";
-const RESUME = ["Une rivière qui brille sous la lune.", " Ses reflets montrent des chemins qui n’existent pas."];
-// Les élèves cochés pour ce chapitre, dans l'ordre des coches : tous dans la liste ouverte, sans la
-// faire défiler (une case cochée ajoute une ligne sous l'élève)
-const COCHES = ["Chloé", "Emma", "Hugo", "Inès"];
+const NOUVEAU = CHAPITRES.riviere;
+const RESUME = RESUME_DE_LA_RIVIERE;
+// Les élèves cochés pour ce chapitre, dans l'ordre des coches (celui de la liste) : en français, tous dans la
+// liste ouverte, sans la faire défiler (une case cochée ajoute une ligne sous l'élève) ; ailleurs, une seule descente
+const COCHES = (["Chloé", "Emma", "Hugo", "Inès"] satisfies PrenomFrancais[]).sort((a, b) => eleve(a).localeCompare(eleve(b), LANGUE));
 
-type Boite = { x: number; y: number; l: number; h: number };
 const boites: Record<string, Record<string, Boite>> = {};
 let n = 0;
 
@@ -42,14 +36,8 @@ async function boite(cible: Locator): Promise<Boite | null> {
 
 /** Nettoie l'écran : badge du serveur de développement, messages, adresse locale. */
 async function nettoyer(page: Page): Promise<void> {
-  await page.evaluate(() => {
-    document.querySelectorAll("nextjs-portal").forEach((e) => e.remove());
-    document.querySelectorAll<HTMLElement>(".message").forEach((m) => (m.style.visibility = "hidden"));
-    const parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let t = parcours.nextNode(); t; t = parcours.nextNode()) {
-      if (t.nodeValue && /localhost:(3100|4840)/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/localhost:(3100|4840)/g, "iletaituneclasse.com");
-    }
-  });
+  await page.evaluate(() => document.querySelectorAll<HTMLElement>(".message").forEach((m) => (m.style.visibility = "hidden")));
+  await remplacerAdresse(page);
 }
 
 /**
@@ -78,6 +66,8 @@ async function capturer(page: Page, nom: string, cibles: Record<string, Locator>
   await page.screenshot({ path: `${dossier}/${cle}.png`, fullPage: toute });
 }
 
+const cleDe = (nom: string) => Object.keys(boites).find((c) => c.slice(3) === nom)!;
+
 /** Une carte tirée par la souris, pas à pas ; la souris reste enfoncée. */
 async function tirer(page: Page, depuis: Locator, vers: { x: number; y: number }, prise: number, etapes = 24): Promise<void> {
   const b = (await depuis.boundingBox())!;
@@ -93,82 +83,79 @@ async function tirer(page: Page, depuis: Locator, vers: { x: number; y: number }
   await page.waitForTimeout(400);
 }
 
-test.use({ viewport: { width: LARGEUR, height: HAUTEUR }, deviceScaleFactor: 2 });
+test.use(ECRAN);
 test.afterAll(async () => {
   await supprimerComptes();
 });
 
 test("Parties et chapitres : les écrans du tuto", async ({ page }) => {
   test.setTimeout(300_000);
-  rmSync(dossier, { recursive: true, force: true });
-  mkdirSync(dossier, { recursive: true });
-  const { compte, base } = await adultePret(page);
+  const { compte, base } = await adulteDuTuto(page, PROF);
   // Aucun ✦ à l'écran ; l'écran d'aide de « Parties et chapitres » s'ouvre à la première visite
   await base.from("enseignants").update({
-    nom_affiche: "Mme Laurent",
     reglages_ia: { proposer: false },
-    aides_masquees: ["classes", "preparation", "suivi", "livre-chemins", "livre-relire"],
+    aides_masquees: ["classes", "preparation", "suivi", "livre-chemins", "livre-relire", "video-ia"],
   }).eq("id", compte.id);
   const { id: classeId } = await semerClasse(base, CLASSE, ELEVES);
-  const projet = await semerProjet(base, compte, "classe", "choix", TITRE, classeId);
-  await base.from("projets").update({ visuel_defaut: "foret" }).eq("id", projet);
+  const projet = await semerProjet(base, compte, "classe", "choix", TITRE_DE_L_HISTOIRE, classeId);
+  await base.from("projets").update({ visuel_defaut: "foret", ...(LANGUE === "fr" ? {} : { langue: LANGUE === "en" ? "en-GB" : LANGUE }) }).eq("id", projet);
 
   // La Préparation telle que le tuto 3 la laisse : quatre étapes cochées, trois parties
   await base.from("preparations").update({
-    univers: "Une immense forêt dont les arbres deviennent bleus la nuit. Au cœur de la forêt, un village caché sous les racines d’un arbre géant.",
-    enjeu: "Retrouver la pierre de lune avant la fin de l’hiver. Sans elle, la forêt perdra sa couleur bleue et le village sera découvert.",
+    univers: UNIVERS,
+    enjeu: ENJEU,
   }).eq("projet_id", projet);
   await base.from("personnages").insert({
-    projet_id: projet, enseignant_id: compte.id, nom: "Timéo", heros: true, rang: 0,
-    description: "Timéo, 10 ans, vit au village des racines. Curieux et courageux, mais il a peur du noir. Son ami : Pic, un écureuil qui parle.",
+    projet_id: projet, enseignant_id: compte.id, nom: HEROS, heros: true, rang: 0,
+    description: DESCRIPTION_DU_HEROS,
   });
-  const village = await semerPartie(base, projet, "Le village des racines", [{ titre: "Le vieux coffre" }], "jardin");
-  const foret = await semerPartie(base, projet, "La forêt de la nuit", [{ titre: "Le sentier interdit" }], "foret");
-  const coeur = await semerPartie(base, projet, "Le cœur de la forêt", [{ titre: "La pierre de lune" }], "temple");
+  const village = await semerPartie(base, projet, PARTIES.village, [{ titre: CHAPITRES.coffre }], "jardin");
+  const foret = await semerPartie(base, projet, PARTIES.foret, [{ titre: CHAPITRES.sentier }], "foret");
+  const coeur = await semerPartie(base, projet, PARTIES.coeur, [{ titre: CHAPITRES.pierre }], "temple");
   const visuel = (id: string, cle: string) => base.from("chapitres").update({ visuel_defaut: cle }).eq("id", id);
   await visuel(village.chapitres[0].id, "village");
   await visuel(foret.chapitres[0].id, "foret");
   await visuel(coeur.chapitres[0].id, "temple");
 
-  const colonne = page.getByRole("navigation").filter({ has: page.getByRole("link", { name: "Parties et chapitres" }) }).first();
-  const lienPlan = page.getByRole("link", { name: "Parties et chapitres" }).first();
+  const colonne = page.getByRole("navigation").filter({ has: page.getByRole("link", { name: L_dans("Parties et chapitres") }) }).first();
+  const lienPlan = page.getByRole("link", { name: L_dans("Parties et chapitres") }).first();
   const partie = (titre: string) => page.locator("section.partie").filter({ has: page.getByRole("heading", { name: titre, level: 2 }) });
   const carte = (titre: string) => page.locator("li[id^='chapitre-']").filter({ has: page.getByRole("heading", { name: titre, level: 3 }) });
-  const ajouter = (titre: string) => partie(titre).getByRole("button", { name: "Ajouter un chapitre" });
+  const ajouter = (titre: string) => partie(titre).getByRole("button", { name: L("Ajouter un chapitre") });
   const plan = () => ({
-    village: partie("Le village des racines"),
-    foret: partie("La forêt de la nuit"),
-    coeur: partie("Le cœur de la forêt"),
-    ajouterForet: ajouter("La forêt de la nuit"),
+    village: partie(PARTIES.village),
+    foret: partie(PARTIES.foret),
+    coeur: partie(PARTIES.coeur),
+    ajouterForet: ajouter(PARTIES.foret),
   });
 
   // 2 — La Préparation, aux grandes étapes, là où le tuto 3 s'arrête
   await aller(page, `/projet/${projet}/preparation`);
-  await page.getByRole("navigation", { name: "Étapes de la préparation" }).getByRole("link", { name: /Grandes étapes/ }).click();
-  await page.getByText("Le cœur de la forêt").first().waitFor();
+  await page.getByRole("navigation", { name: L("Étapes de la préparation") }).getByRole("link", { name: L_dans("Grandes étapes") }).click();
+  await page.getByText(PARTIES.coeur).first().waitFor();
   await page.waitForTimeout(800);
   await capturer(page, "preparation", { colonne, lienPlan });
 
   // « Parties et chapitres » : son écran d'aide, à la première visite
   await lienPlan.click();
-  const commencer = page.getByRole("button", { name: "Commencer" });
+  const commencer = page.getByRole("button", { name: L("Commencer") });
   await commencer.waitFor();
   await capturer(page, "aide", { colonne, lienPlan, commencer });
   await commencer.click();
-  await partie("Le village des racines").waitFor();
+  await partie(PARTIES.village).waitFor();
   await page.waitForTimeout(800);
   await capturer(page, "plan", { ...plan(), colonne }, undefined, true);
 
   // 3 — Un chapitre de plus dans « La forêt de la nuit » : la partie en haut de la fenêtre, sa carte
   // « Ajouter un chapitre » entière (Playwright, lui, ne descendrait que jusqu'à son bord)
-  await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), (await partie("La forêt de la nuit").boundingBox())!.y - 24);
+  await page.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), (await partie(PARTIES.foret).boundingBox())!.y - 24);
   await page.waitForTimeout(500);
-  await ajouter("La forêt de la nuit").click();
-  const titre = page.getByLabel("Titre", { exact: true });
+  await ajouter(PARTIES.foret).click();
+  const titre = page.getByLabel(L("Titre"));
   await titre.waitFor();
   const panneau = page.getByRole("dialog").or(page.locator(".panneau")).first();
-  const resume = page.getByLabel("Résumé");
-  const choisir = page.getByRole("button", { name: "Choisir une image" });
+  const resume = page.getByLabel(L("Résumé"));
+  const choisir = page.getByRole("button", { name: L("Choisir une image") });
   const reglages = () => ({ ...plan(), panneau, titre, resume, choisir });
   await capturer(page, "reglages", reglages());
   await titre.pressSequentially(NOUVEAU);
@@ -179,16 +166,18 @@ test("Parties et chapitres : les écrans du tuto", async ({ page }) => {
   await capturer(page, "resume-1", reglages());
   await resume.pressSequentially(RESUME[1]);
   await capturer(page, "resume-2", reglages());
+  // les lignes du résumé tapé, une frappe chacune dans la vidéo (le français, deux lignes, les a mesurées à la main)
+  if (LANGUE !== "fr") (await lignesDuTexte(resume)).forEach((l, i) => (boites[cleDe("resume-2")][`ligne${i + 1}`] = l));
   await choisir.click();
   // « Rivière » est en bas de la liste : on la cherche, comme le ferait l'enseignant
-  const chercher = page.getByLabel("Chercher un visuel");
+  const chercher = page.getByLabel(L("Chercher un visuel"));
   await chercher.waitFor();
   await page.waitForTimeout(800);
   await capturer(page, "images", { ...plan(), panneau, chercher });
   await chercher.click();
   await capturer(page, "chercher-focus", { ...plan(), panneau, chercher });
-  await chercher.pressSequentially("rivière");
-  const riviere = page.getByRole("button", { name: "Rivière", exact: true });
+  await chercher.pressSequentially(VISUEL_CHERCHE);
+  const riviere = page.getByRole("button", { name: L("Rivière") });
   await riviere.waitFor();
   await page.waitForTimeout(1500);
   await capturer(page, "images-riviere", { ...plan(), panneau, chercher, riviere });
@@ -196,7 +185,7 @@ test("Parties et chapitres : les écrans du tuto", async ({ page }) => {
   await riviere.click();
   await titre.waitFor();
   await page.waitForTimeout(1000);
-  const fermer = page.getByRole("button", { name: "Fermer", exact: true }).last();
+  const fermer = page.getByRole("button", { name: L("Fermer") }).last();
   await capturer(page, "image-choisie", { ...reglages(), fermer });
   await fermer.click();
   await carte(NOUVEAU).waitFor();
@@ -210,21 +199,21 @@ test("Parties et chapitres : les écrans du tuto", async ({ page }) => {
     if (error) throw new Error(error.message);
     return data as string;
   };
-  await semer(village.partieId, "La fête des lucioles", "etang");
-  await semer(foret.partieId, "Les grottes chantantes", "grotte");
-  await semer(foret.partieId, "Le gardien de la pierre", "montagne");
+  await semer(village.partieId, CHAPITRES.fete, "etang");
+  await semer(foret.partieId, CHAPITRES.grottes, "grotte");
+  await semer(foret.partieId, CHAPITRES.gardien, "montagne");
   await page.reload();
-  await carte("Le gardien de la pierre").waitFor();
+  await carte(CHAPITRES.gardien).waitFor();
   await page.waitForTimeout(800);
   const cartes = () => ({
     ...plan(),
-    coffre: carte("Le vieux coffre"),
-    fete: carte("La fête des lucioles"),
-    sentier: carte("Le sentier interdit"),
+    coffre: carte(CHAPITRES.coffre),
+    fete: carte(CHAPITRES.fete),
+    sentier: carte(CHAPITRES.sentier),
     riviere: carte(NOUVEAU),
-    grottes: carte("Les grottes chantantes"),
-    gardien: carte("Le gardien de la pierre"),
-    pierre: carte("La pierre de lune"),
+    grottes: carte(CHAPITRES.grottes),
+    gardien: carte(CHAPITRES.gardien),
+    pierre: carte(CHAPITRES.pierre),
   });
   await capturer(page, "plan-rempli", cartes(), undefined, true);
 
@@ -235,11 +224,11 @@ test("Parties et chapitres : les écrans du tuto", async ({ page }) => {
     await page.waitForTimeout(500);
   };
   const haut = async (l: Locator) => (await l.boundingBox())!.y + (await page.evaluate(() => window.scrollY));
-  await descendre((await haut(partie("Le village des racines"))) - 24);
+  await descendre((await haut(partie(PARTIES.village))) - 24);
   await capturer(page, "avant-fete", cartes());
-  const coffre = (await carte("Le vieux coffre").boundingBox())!;
-  const fete = (await carte("La fête des lucioles").boundingBox())!;
-  await tirer(page, carte("La fête des lucioles"), { x: coffre.x + coffre.width / 2 - 30, y: fete.y + 200 }, 200);
+  const coffre = (await carte(CHAPITRES.coffre).boundingBox())!;
+  const fete = (await carte(CHAPITRES.fete).boundingBox())!;
+  await tirer(page, carte(CHAPITRES.fete), { x: coffre.x + coffre.width / 2 - 30, y: fete.y + 200 }, 200);
   await capturer(page, "tire-fete", { ...cartes(), volante: page.locator(".tiree") }, "tenue");
   await page.mouse.up();
   await page.waitForTimeout(1200);
@@ -251,10 +240,10 @@ test("Parties et chapitres : les écrans du tuto", async ({ page }) => {
 
   // « Le gardien de la pierre » change de partie : après « La pierre de lune ». Sa carte en haut
   // de la fenêtre, la troisième partie dessous
-  await descendre(await haut(carte("Le gardien de la pierre")));
+  await descendre(await haut(carte(CHAPITRES.gardien)));
   await capturer(page, "avant-gardien", cartes());
-  const pierre = (await carte("La pierre de lune").boundingBox())!;
-  await tirer(page, carte("Le gardien de la pierre"), { x: pierre.x + pierre.width * 1.5 + 20, y: pierre.y + 80 }, 200, 36);
+  const pierre = (await carte(CHAPITRES.pierre).boundingBox())!;
+  await tirer(page, carte(CHAPITRES.gardien), { x: pierre.x + pierre.width * 1.5 + 20, y: pierre.y + 80 }, 200, 36);
   await capturer(page, "tire-gardien", { ...cartes(), volante: page.locator(".tiree") }, "tenue");
   await page.mouse.up();
   await page.waitForTimeout(1500);
@@ -266,14 +255,14 @@ test("Parties et chapitres : les écrans du tuto", async ({ page }) => {
   // Après un glisser-déposer, la page redescend parfois d'elle-même vers la carte posée : on la
   // remet sur la deuxième partie avant chaque écran
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
-  const ici = (await haut(partie("La forêt de la nuit"))) - 24;
+  const ici = (await haut(partie(PARTIES.foret))) - 24;
   await descendre(ici);
-  const menu = carte(NOUVEAU).locator(`summary[aria-label="Autres commandes du chapitre ${NOUVEAU}"]`);
+  const menu = carte(NOUVEAU).locator(`summary[aria-label="${textes("Autres commandes du chapitre {titre}", { titre: NOUVEAU })[0]}"]`);
   await capturer(page, "avant-menu", { ...cartes(), menu });
   // Un clic à sa place : sans le défilement que Playwright ajoute avant un clic
   const b = (await menu.boundingBox())!;
   await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
-  const attribuer = page.getByRole("button", { name: "Attribuer des élèves" });
+  const attribuer = page.getByRole("button", { name: L("Attribuer des élèves") });
   await attribuer.waitFor();
   await page.waitForTimeout(800);
   await descendre(ici);
@@ -284,14 +273,42 @@ test("Parties et chapitres : les écrans du tuto", async ({ page }) => {
   await page.waitForTimeout(600);
   await descendre(ici);
   const ligneDe = (prenom: string) => liste.locator("label.eleve-ligne").filter({ has: page.getByText(prenom, { exact: true }) });
-  const lignes = () => Object.fromEntries(COCHES.map((p) => [p, ligneDe(p)]));
+  const lignes = () => Object.fromEntries(COCHES.map((p) => [p, ligneDe(eleve(p))]));
   await capturer(page, "attribuer", { ...cartes(), panneau, liste, ...lignes() });
-  for (const [i, prenom] of COCHES.entries()) {
-    await ligneDe(prenom).locator("input").check();
-    await page.waitForTimeout(500);
-    await capturer(page, `coche-${i + 1}`, { ...cartes(), panneau, liste, ...lignes() });
+  // hors du français, les quatre prénoms sont plus bas dans la liste : elle descend une fois, avant les coches
+  if (LANGUE !== "fr") {
+    const corps = page.locator(".panneau__corps");
+    const zone = (await corps.boundingBox())!;
+    // assez pour que le dernier prénom tienne, sa ligne de plus et celles des trois autres comprises ; une ligne entière en haut
+    const dernier = (await ligneDe(eleve(COCHES[3])).boundingBox())!;
+    const D = Math.round(dernier.y - zone.y - 9 - 50 * Math.floor((zone.height - 148 - 9) / 50));
+    // la liste plus haute, pour la faire glisser : la fenêtre agrandie d'autant
+    await page.setViewportSize({ width: LARGEUR, height: HAUTEUR + D });
+    await page.waitForTimeout(600);
+    await nettoyer(page);
+    await page.screenshot({ path: `${dossier}/90-liste.png`, clip: { x: zone.x, y: zone.y, width: zone.width, height: zone.height + D } });
+    boites["90-liste"] = { zone: { x: Math.round(zone.x), y: Math.round(zone.y), l: Math.round(zone.width), h: Math.round(zone.height) }, descente: { x: 0, y: D, l: 0, h: 0 } };
+    await page.setViewportSize({ width: LARGEUR, height: HAUTEUR });
+    await page.waitForTimeout(600);
+    await corps.evaluate((e, y) => e.scrollTo({ top: y, behavior: "instant" }), D);
+    await descendre(ici);
+    await capturer(page, "attribuer-bas", { ...cartes(), panneau, liste, ...lignes() });
   }
-  await page.getByRole("button", { name: "Fermer", exact: true }).last().click();
+  for (const [i, prenom] of COCHES.entries()) {
+    await ligneDe(eleve(prenom)).locator("input").check();
+    await page.waitForTimeout(500);
+    await capturer(page, `coche-${i + 1}`, { ...cartes(), panneau, liste, ...lignes(), ...(LANGUE === "fr" ? {} : { fermer: page.getByRole("button", { name: L("Fermer") }).last() }) });
+  }
+  // les pastilles des quatre élèves et leur nombre, sur la carte (en français, mesurées à la main)
+  if (LANGUE !== "fr") {
+    boites[cleDe("coche-4")].pastilles = await carte(NOUVEAU).locator(".cahier__ligne").filter({ has: page.locator(".gommettes") }).evaluate((e) => {
+      const q = document.createRange();
+      q.selectNodeContents(e);
+      const b = q.getBoundingClientRect();
+      return { x: Math.round(b.x), y: Math.round(b.y), l: Math.round(b.width), h: Math.round(b.height) };
+    });
+  }
+  await page.getByRole("button", { name: L("Fermer") }).last().click();
   await page.waitForTimeout(1200);
   // le menu rendu au clavier garde le focus : « Ouvrir » resterait souligné
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
@@ -303,19 +320,16 @@ test("Parties et chapitres : les écrans du tuto", async ({ page }) => {
   const groupe = (prenoms: string[]) => prenoms.map((p) => ({ eleve: eleves[p].id }));
   const { data: chapitres } = await base.from("chapitres").select("id, titre").in("partie_id", [village.partieId, foret.partieId, coeur.partieId]);
   const idDe = (t: string) => chapitres!.find((c) => c.titre === t)!.id as string;
-  await semerAttribution(base, idDe("La fête des lucioles"), groupe(["Mathis", "Adam", "Louise"]));
-  await semerAttribution(base, idDe("Le vieux coffre"), groupe(["Sacha", "Léna", "Yanis"]));
-  await semerAttribution(base, idDe("Le sentier interdit"), groupe(["Jade", "Rayan", "Lina"]));
-  await semerAttribution(base, idDe("Les grottes chantantes"), groupe(["Noah", "Manon", "Ilyes"]));
-  await semerAttribution(base, idDe("La pierre de lune"), groupe(["Rose", "Tom", "Zoé", "Nolan"]));
-  await semerAttribution(base, idDe("Le gardien de la pierre"), groupe(["Anna", "Elio", "Maëlys", "Gabin"]));
+  await semerAttribution(base, idDe(CHAPITRES.fete), groupe(ATTRIBUTIONS.fete));
+  await semerAttribution(base, idDe(CHAPITRES.coffre), groupe(ATTRIBUTIONS.coffre));
+  await semerAttribution(base, idDe(CHAPITRES.sentier), groupe(ATTRIBUTIONS.sentier));
+  await semerAttribution(base, idDe(CHAPITRES.grottes), groupe(ATTRIBUTIONS.grottes));
+  await semerAttribution(base, idDe(CHAPITRES.pierre), groupe(ATTRIBUTIONS.pierre));
+  await semerAttribution(base, idDe(CHAPITRES.gardien), groupe(ATTRIBUTIONS.gardien));
   await page.reload();
-  await carte("Le gardien de la pierre").waitFor();
+  await carte(CHAPITRES.gardien).waitFor();
   await page.waitForTimeout(800);
   await capturer(page, "tous-attribues", cartes(), undefined, true);
 
-  // version : les captures gardent leur nom d'un jeu à l'autre ; le studio les recharge par elle
-  const donnees = JSON.stringify({ largeur: LARGEUR, hauteur: HAUTEUR, densite: 2, version: Date.now(), ecrans: boites }, null, 2);
-  writeFileSync(`${dossier}/boites.json`, donnees);
-  writeFileSync(`${dossier}/boites.js`, `// Écrit par app/tests/captures/tuto-parties.spec.ts — ne pas modifier\nwindow.BOITES = ${donnees};\n`);
+  ecrireBoites(dossier, "tuto-parties.spec.ts", boites);
 });

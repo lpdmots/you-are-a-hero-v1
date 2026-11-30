@@ -21,6 +21,7 @@ import { installer, LANGUE, VISITE, voixDeLaLangue } from "./langue.mjs";
 const ICI = path.dirname(fileURLToPath(import.meta.url));
 // La vidéo travaillée : un dossier de V1/video (VIDEO=autre-video pour une autre que la visite)
 installer();
+const FFMPEG = path.join(process.env.HOME, "Projets/hyperframes-shorts/.tools/bin/ffmpeg");
 const FFPROBE = path.join(process.env.HOME, "Projets/hyperframes-shorts/.tools/bin/ffprobe");
 const args = process.argv.slice(2);
 const opt = (nom, defaut) => (args.includes(nom) ? args[args.indexOf(nom) + 1] : defaut);
@@ -72,6 +73,60 @@ function motsEstimes(texte) {
   });
 }
 
+/**
+ * La V4 d'ElevenLabs n'accepte ni balise de pause ni vitesse (retenue pour les langues par le porteur, 30 novembre 2026) :
+ * le passage se dit d'un trait, et chaque pause du texte se fait en allongeant le silence entre ses deux phrases — dans le
+ * calme qui suit la fin du mot, avant l'inspiration, qui resterait tranchée au milieu.
+ */
+const SANS_BALISE = (m) => /^eleven_v[34]/.test(m);
+function poserLesPauses(brut, sortie, texte, al) {
+  const pauses = []; // rang du caractère (dans le texte sans balise) après lequel vient la pause, et sa durée
+  let sans = "";
+  for (const m of texte.split(/(<break[^>]*>)/)) {
+    const d = m.match(/^<break time="([\d.]+)s?"/);
+    if (d) pauses.push([sans.trimEnd().length - 1, Number(d[1])]);
+    else sans = (sans.trimEnd() + (sans ? " " : "") + m.trim()).replace(/\s+/g, " ");
+  }
+  const pcm = execFileSync(FFMPEG, ["-hide_banner", "-loglevel", "error", "-i", brut, "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], { maxBuffer: 1 << 28 });
+  const niveau = (t) => {
+    const a = Math.max(0, Math.round(t * 16000));
+    let max = 0;
+    for (let i = a; i < Math.min(a + 160, pcm.length >> 1); i++) max = Math.max(max, Math.abs(pcm.readInt16LE(i * 2)));
+    return max;
+  };
+  const coupes = [];
+  for (const [rang, voulue] of pauses) {
+    // la dernière lettre avant la pause, et la première après (la ponctuation, que l'alignement étire, ne compte pas)
+    let a = rang, b = rang + 1;
+    while (a > 0 && !/[\p{L}\p{N}]/u.test(al.characters[a])) a--;
+    while (b < al.characters.length && !/[\p{L}\p{N}]/u.test(al.characters[b])) b++;
+    if (b >= al.characters.length) continue;
+    const de = al.character_end_times_seconds[a], vers = al.character_start_times_seconds[b];
+    const manque = voulue - (vers - de);
+    if (manque <= 0.05) continue;
+    // le premier calme d'au moins 60 ms, sinon l'instant le plus bas
+    let t = null, bas = de;
+    for (let x = de; x < vers - 0.02; x += 0.01) {
+      if (niveau(x) < niveau(bas)) bas = x;
+      if (t === null && x + 0.06 < vers && [0, 1, 2, 3, 4, 5].every((k) => niveau(x + k / 100) < 180)) t = x + 0.03;
+    }
+    coupes.push({ t: t ?? bas, silence: manque, rang: b });
+  }
+  if (!coupes.length) return fs.copyFileSync(brut, sortie), al;
+  const bornes = [0, ...coupes.map((c) => c.t)];
+  const filtres = bornes.map((d, k) => {
+    const f = coupes[k]?.t;
+    return `[0:a]atrim=${d.toFixed(3)}${f ? `:${f.toFixed(3)}` : ""},asetpts=N/SR/TB${k ? ",afade=t=in:d=0.012" : ""}${f ? `,afade=t=out:st=${(f - d - 0.012).toFixed(3)}:d=0.012,apad=pad_dur=${coupes[k].silence.toFixed(3)}` : ""}[m${k}]`;
+  });
+  execFileSync(FFMPEG, ["-hide_banner", "-loglevel", "error", "-y", "-i", brut, "-filter_complex", `${filtres.join(";")};${bornes.map((_, k) => `[m${k}]`).join("")}concat=n=${bornes.length}:v=0:a=1[s]`, "-map", "[s]", "-b:a", "160k", sortie]);
+  const decale = (i) => coupes.reduce((d, c) => d + (i >= c.rang ? c.silence : 0), 0);
+  return {
+    characters: al.characters,
+    character_start_times_seconds: al.character_start_times_seconds.map((t, i) => t + decale(i)),
+    character_end_times_seconds: al.character_end_times_seconds.map((t, i) => t + decale(i)),
+  };
+}
+
 async function dire(p, i, graine) {
   // Une « prise » : une variante du même texte, tirée avec une graine, que le porteur choisit à
   // l'écoute (texte.json : "prise": n) ; sans prise, la génération ordinaire, gardée en cache
@@ -84,20 +139,23 @@ async function dire(p, i, graine) {
   const cache = sortie.replace(/\.mp3$/, ".json");
   graine ??= p.prise;
   // "reglages" (texte.json) : les réglages de voix d'un passage, quand ceux d'ici ne lui vont pas
-  const base = [p.texte, voix, modele, vitesse, ...(p.reglages ?? deLaLangue.reglages ? [p.reglages ?? deLaLangue.reglages] : [])];
+  const reglages = p.reglages ?? deLaLangue.reglages;
+  // V4 : la voix ne dépend que du texte sans balise ; une pause changée se repose sans rien générer
+  const brut = sortie.replace(/\.mp3$/, ".brut.mp3");
+  const base = SANS_BALISE(modele) ? [sansBalises(p.texte), voix, modele, ...(reglages ? [reglages] : [])] : [p.texte, voix, modele, vitesse, ...(p.reglages ?? deLaLangue.reglages ? [p.reglages ?? deLaLangue.reglages] : [])];
   const empreinte = crypto.createHash("sha1").update(JSON.stringify(graine ? [...base, graine] : base)).digest("hex");
   if (fs.existsSync(cache) && fs.existsSync(sortie)) {
     const c = JSON.parse(fs.readFileSync(cache, "utf8"));
-    if (c.empreinte === empreinte) return c.alignement;
+    if (c.empreinte === empreinte) return SANS_BALISE(modele) ? poserLesPauses(brut, sortie, p.texte, c.alignement) : c.alignement;
   }
   const { lireCle } = await import("./cle.mjs");
   const corps = {
-    text: p.texte,
+    text: SANS_BALISE(modele) ? sansBalises(p.texte) : p.texte,
     model_id: modele,
     language_code: LANGUE,
     previous_text: sansBalises(passages[i - 1]?.texte),
     next_text: sansBalises(passages[i + 1]?.texte),
-    voice_settings: { stability: 0.55, similarity_boost: 0.8, style: 0.1, use_speaker_boost: true, ...(p.reglages ?? deLaLangue.reglages), ...(vitesse ? { speed: Number(vitesse) } : {}) },
+    voice_settings: SANS_BALISE(modele) ? { stability: 0.5, similarity_boost: 0.75, ...reglages } : { stability: 0.55, similarity_boost: 0.8, style: 0.1, use_speaker_boost: true, ...(p.reglages ?? deLaLangue.reglages), ...(vitesse ? { speed: Number(vitesse) } : {}) },
     ...(graine ? { seed: Number(graine) * 7919 } : {}),
   };
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voix}/with-timestamps?output_format=mp3_44100_128`, {
@@ -107,10 +165,10 @@ async function dire(p, i, graine) {
   });
   if (!r.ok) throw new Error(`ElevenLabs ${r.status} : ${(await r.text()).slice(0, 300)}`);
   const json = await r.json();
-  fs.writeFileSync(sortie, Buffer.from(json.audio_base64, "base64"));
+  fs.writeFileSync(SANS_BALISE(modele) ? brut : sortie, Buffer.from(json.audio_base64, "base64"));
   fs.writeFileSync(cache, JSON.stringify({ empreinte, alignement: json.alignment }));
   console.log("voix générée :", p.id, graine ? `(prise ${graine})` : "");
-  return json.alignment;
+  return SANS_BALISE(modele) ? poserLesPauses(brut, sortie, p.texte, json.alignment) : json.alignment;
 }
 
 // --prises 3 --passages p18,p34 : des variantes à écouter, sans rien recomposer
@@ -179,6 +237,28 @@ for (const p of Object.values(plan)) {
     cues.push({ t: p.debut + groupe[0].t, f: p.debut + groupe.at(-1).f + 0.25, texte: groupe.map((m) => m.m).join(" ") });
     groupe = [];
   };
+  // les autres langues : phrase par phrase ; une phrase trop longue se coupe en parts voisines, à la ponctuation ou avant une
+  // conjonction, jamais juste après elle (« y, por último, » en fin de ligne)
+  if (LANGUE !== "fr") {
+    const texte = (g) => g.map((x) => x.m).join(" ");
+    const couper = (g) => {
+      if (texte(g).length <= 84) return [g];
+      let mieux = null;
+      for (let j = 2; j < g.length - 1; j++) {
+        const a = texte(g.slice(0, j)).length, b = texte(g.slice(j)).length;
+        const ponctue = /[,:;…]["”“»’)]*$/.test(g[j - 1].m), devant = /^(and|or|then|but|und|oder|dann|aber|y|o|luego|pero|e|poi|ma|to|if|when|that|dass|wenn|que|si|che|se)$/i.test(g[j].m);
+        const apres = /^(and|or|und|oder|y|o|e|ed|the|a|der|die|das|el|la|los|las|il|lo|i|gli|le|un|una|de|di|to|of|in|en|auf|zu)[,]?$/i.test(g[j - 1].m);
+        const note = Math.abs(a - b) - (ponctue ? 34 : 0) - (devant ? 22 : 0) + (apres ? 60 : 0) + (Math.max(a, b) > 84 ? 20 : 0);
+        if (!mieux || note < mieux.note) mieux = { j, note };
+      }
+      return [...couper(g.slice(0, mieux.j)), ...couper(g.slice(mieux.j))];
+    };
+    let phrase = [];
+    const finir = () => { for (const g of phrase.length ? couper(phrase) : []) (groupe = g), pousser(); phrase = []; };
+    for (const m of p.mots) phrase.push(m), /[.?!…]["”“»’)]*$/.test(m.m) && finir();
+    finir();
+    continue;
+  }
   for (const m of p.mots) {
     const longueur = groupe.map((x) => x.m).join(" ").length + m.m.length + 1;
     if (longueur > 84) {

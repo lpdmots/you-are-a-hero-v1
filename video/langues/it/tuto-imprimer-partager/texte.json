@@ -4,7 +4,7 @@
     {
       "id": "p1",
       "avant": 0.9,
-      "apres": 0.6,
+      "apres": 0.9,
       "texte": "L'impaginazione è finita? Non resta che stampare e condividere il tuo libro!"
     },
     {
@@ -28,7 +28,7 @@
     {
       "id": "p5",
       "avant": 0.6,
-      "apres": 2,
+      "apres": 2.6,
       "texte": "E perché non andare oltre? <break time=\"0.8s\" /> Puoi anche proporre il tuo libro alla biblioteca del sito, così altre classi potranno scoprirlo!"
     },
     {

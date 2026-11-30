@@ -1,7 +1,7 @@
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
 import { test, type Locator, type Page } from "@playwright/test";
-import { adultePret, aller, elevesDe, semerAttribution, semerClasse, semerPartie, semerProjet, supprimerComptes } from "../parcours/outils";
+import { aller, elevesDe, semerAttribution, semerClasse, semerPartie, semerProjet, supprimerComptes } from "../parcours/outils";
+import { ATTRIBUTIONS, CHAPITRES, CHOIX_DU_GRENIER, CHOIX_DU_SAUT, CLASSE, DESCRIPTION_DU_HEROS, ELEVES, ENJEU, HEROS, LIEN_DE_PIC, PARTIES, PROF, RESUME_DE_LA_RIVIERE, SCENES, TITRE_DE_L_HISTOIRE, UNIVERS } from "./histoire-des-tutos";
+import { adulteDuTuto, type Boite, dossierDesCaptures, ECRAN, ecrireBoites, L, L_dans, LANGUE, remplacerAdresse } from "./langue-des-tutos";
 
 /**
  * Les vrais écrans du tuto « Construire les chemins » (V1/video/tuto-chemins/SCRIPT.md), joués sur
@@ -13,28 +13,19 @@ import { adultePret, aller, elevesDe, semerAttribution, semerClasse, semerPartie
  * le tuto 4 s'arrête : sept chapitres rangés et attribués, sans scène. On construit les chemins du
  * chapitre « Le vieux coffre ». Inventé pour la vidéo, sur un compte d'essai supprimé à la fin.
  * Les aides de l'IA sont éteintes : ni ✦ ni « Construire avec l'IA ».
+ * Dans une autre langue : LANGUE=de devant la commande (langue-des-tutos.ts).
  */
-const dossier = resolve(__dirname, "../../../video/tuto-chemins/captures");
+const dossier = dossierDesCaptures("tuto-chemins");
 const LARGEUR = 1440;
 const HAUTEUR = 810;
-const CLASSE = "CM2 des Tilleuls";
-const TITRE = "Le secret de la forêt bleue";
-const ELEVES = [
-  "Inès", "Mathis", "Léna", "Noah", "Jade", "Adam", "Louise", "Sacha", "Chloé", "Yanis", "Emma", "Rayan",
-  "Lina", "Hugo", "Manon", "Ilyes", "Rose", "Tom", "Zoé", "Nolan", "Anna", "Elio", "Maëlys", "Gabin",
-];
-const CHAPITRE = "Le vieux coffre";
+const CHAPITRE = CHAPITRES.coffre;
 // La première scène, puis deux choix devant la caméra, un troisième fait pendant le saut du temps,
 // et le lien tiré qui fait se rejoindre deux chemins
-const PREMIERE = "Le grenier de Timéo";
-const CHOIX = [
-  { action: "Ouvrir le coffre", titre: "La carte qui brille" },
-  { action: "Appeler Pic à l’aide", titre: "Pic l’écureuil" },
-];
-const SAUT = { action: "Redescendre sans bruit", titre: "La cuisine endormie" };
-const LIEN = { de: "Pic l’écureuil", vers: "La carte qui brille", action: "Ouvrir le coffre avec Pic" };
+const PREMIERE = SCENES.grenier;
+const CHOIX = CHOIX_DU_GRENIER;
+const SAUT = CHOIX_DU_SAUT;
+const LIEN = LIEN_DE_PIC;
 
-type Boite = { x: number; y: number; l: number; h: number };
 const boites: Record<string, Record<string, Boite>> = {};
 let n = 0;
 
@@ -46,17 +37,13 @@ async function boite(cible: Locator): Promise<Boite | null> {
 }
 
 /** Nettoie l'écran : badge du serveur de développement, messages, adresse locale. */
-async function nettoyer(page: Page, messages = false): Promise<void> {
-  await page.evaluate((garder) => {
-    document.querySelectorAll("nextjs-portal").forEach((e) => e.remove());
+async function nettoyer(page: Page): Promise<void> {
+  await page.evaluate(() => {
     // la mention de la bibliothèque du schéma, en bas à gauche du cadre
     document.querySelectorAll(".react-flow__attribution").forEach((e) => e.remove());
-    if (!garder) document.querySelectorAll<HTMLElement>(".message").forEach((m) => (m.style.visibility = "hidden"));
-    const parcours = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-    for (let t = parcours.nextNode(); t; t = parcours.nextNode()) {
-      if (t.nodeValue && /localhost:(3100|4840)/.test(t.nodeValue)) t.nodeValue = t.nodeValue.replace(/localhost:(3100|4840)/g, "iletaituneclasse.com");
-    }
-  }, messages);
+    document.querySelectorAll<HTMLElement>(".message").forEach((m) => (m.style.visibility = "hidden"));
+  });
+  await remplacerAdresse(page);
 }
 
 /**
@@ -82,61 +69,58 @@ async function capturer(page: Page, nom: string, cibles: Record<string, Locator>
   await page.screenshot({ path: `${dossier}/${cle}.png` });
 }
 
-test.use({ viewport: { width: LARGEUR, height: HAUTEUR }, deviceScaleFactor: 2 });
+test.use(ECRAN);
 test.afterAll(async () => {
   await supprimerComptes();
 });
 
 test("Construire les chemins : les écrans du tuto", async ({ page }) => {
   test.setTimeout(300_000);
-  rmSync(dossier, { recursive: true, force: true });
-  mkdirSync(dossier, { recursive: true });
-  const { compte, base } = await adultePret(page);
+  const { compte, base } = await adulteDuTuto(page, PROF);
   // Aucun ✦ à l'écran ; aucun écran d'aide ne s'ouvre (« Parties et chapitres » a eu le sien au tuto 4)
   await base.from("enseignants").update({
-    nom_affiche: "Mme Laurent",
     reglages_ia: { proposer: false },
-    aides_masquees: ["classes", "preparation", "plan", "suivi", "livre-chemins", "livre-relire"],
+    aides_masquees: ["classes", "preparation", "plan", "suivi", "livre-chemins", "livre-relire", "video-ia"],
   }).eq("id", compte.id);
   const { id: classeId } = await semerClasse(base, CLASSE, ELEVES);
-  const projet = await semerProjet(base, compte, "classe", "choix", TITRE, classeId);
-  await base.from("projets").update({ visuel_defaut: "foret" }).eq("id", projet);
+  const projet = await semerProjet(base, compte, "classe", "choix", TITRE_DE_L_HISTOIRE, classeId);
+  await base.from("projets").update({ visuel_defaut: "foret", ...(LANGUE === "fr" ? {} : { langue: LANGUE === "en" ? "en-GB" : LANGUE }) }).eq("id", projet);
 
   // Le plan tel que le tuto 4 le laisse : sept chapitres rangés, chacun avec ses élèves
   await base.from("preparations").update({
-    univers: "Une immense forêt dont les arbres deviennent bleus la nuit. Au cœur de la forêt, un village caché sous les racines d’un arbre géant.",
-    enjeu: "Retrouver la pierre de lune avant la fin de l’hiver. Sans elle, la forêt perdra sa couleur bleue et le village sera découvert.",
+    univers: UNIVERS,
+    enjeu: ENJEU,
   }).eq("projet_id", projet);
   await base.from("personnages").insert({
-    projet_id: projet, enseignant_id: compte.id, nom: "Timéo", heros: true, rang: 0,
-    description: "Timéo, 10 ans, vit au village des racines. Curieux et courageux, mais il a peur du noir. Son ami : Pic, un écureuil qui parle.",
+    projet_id: projet, enseignant_id: compte.id, nom: HEROS, heros: true, rang: 0,
+    description: DESCRIPTION_DU_HEROS,
   });
-  const village = await semerPartie(base, projet, "Le village des racines", [{ titre: "La fête des lucioles" }, { titre: CHAPITRE }], "jardin");
-  const foret = await semerPartie(base, projet, "La forêt de la nuit", [{ titre: "Le sentier interdit" }, { titre: "La rivière aux reflets" }, { titre: "Les grottes chantantes" }], "foret");
-  const coeur = await semerPartie(base, projet, "Le cœur de la forêt", [{ titre: "La pierre de lune" }, { titre: "Le gardien de la pierre" }], "temple");
+  const village = await semerPartie(base, projet, PARTIES.village, [{ titre: CHAPITRES.fete }, { titre: CHAPITRE }], "jardin");
+  const foret = await semerPartie(base, projet, PARTIES.foret, [{ titre: CHAPITRES.sentier }, { titre: CHAPITRES.riviere }, { titre: CHAPITRES.grottes }], "foret");
+  const coeur = await semerPartie(base, projet, PARTIES.coeur, [{ titre: CHAPITRES.pierre }, { titre: CHAPITRES.gardien }], "temple");
   const ids = [...village.chapitres, ...foret.chapitres, ...coeur.chapitres].map((c) => c.id);
   const [fete, coffre, sentier, riviere, grottes, pierre, gardien] = ids;
   const visuels: [string, string][] = [[fete, "etang"], [coffre, "village"], [sentier, "foret"], [riviere, "riviere"], [grottes, "grotte"], [pierre, "temple"], [gardien, "montagne"]];
   for (const [id, cle] of visuels) await base.from("chapitres").update({ visuel_defaut: cle }).eq("id", id);
-  await base.from("chapitres").update({ resume: "Une rivière qui brille sous la lune. Ses reflets montrent des chemins qui n’existent pas." }).eq("id", riviere);
+  await base.from("chapitres").update({ resume: RESUME_DE_LA_RIVIERE.join("") }).eq("id", riviere);
   const eleves = await elevesDe(base, classeId);
   const groupe = (prenoms: string[]) => prenoms.map((p) => ({ eleve: eleves[p].id }));
-  await semerAttribution(base, fete, groupe(["Mathis", "Adam", "Louise"]));
-  await semerAttribution(base, coffre, groupe(["Sacha", "Léna", "Yanis"]));
-  await semerAttribution(base, sentier, groupe(["Jade", "Rayan", "Lina"]));
-  await semerAttribution(base, riviere, groupe(["Chloé", "Emma", "Hugo", "Inès"]));
-  await semerAttribution(base, grottes, groupe(["Noah", "Manon", "Ilyes"]));
-  await semerAttribution(base, pierre, groupe(["Rose", "Tom", "Zoé", "Nolan"]));
-  await semerAttribution(base, gardien, groupe(["Anna", "Elio", "Maëlys", "Gabin"]));
+  await semerAttribution(base, fete, groupe(ATTRIBUTIONS.fete));
+  await semerAttribution(base, coffre, groupe(ATTRIBUTIONS.coffre));
+  await semerAttribution(base, sentier, groupe(ATTRIBUTIONS.sentier));
+  await semerAttribution(base, riviere, groupe(ATTRIBUTIONS.riviere));
+  await semerAttribution(base, grottes, groupe(ATTRIBUTIONS.grottes));
+  await semerAttribution(base, pierre, groupe(ATTRIBUTIONS.pierre));
+  await semerAttribution(base, gardien, groupe(ATTRIBUTIONS.gardien));
 
-  const colonne = page.getByRole("navigation").filter({ has: page.getByRole("link", { name: "Parties et chapitres" }) }).first();
+  const colonne = page.getByRole("navigation").filter({ has: page.getByRole("link", { name: L_dans("Parties et chapitres") }) }).first();
   const carteChapitre = (titre: string) => page.locator("li[id^='chapitre-']").filter({ has: page.getByRole("heading", { name: titre, level: 3 }) });
   // Une carte du schéma, par son titre seul : la phrase d'un onglet peut contenir le titre d'une autre scène
   const carte = (titre: string) => page.locator(".carte-chemin", { has: page.locator(".carte-chemin__titre", { hasText: titre }) });
-  const plus = (titre: string) => page.getByRole("button", { name: `Ajouter une suite à « ${titre} »` });
+  const plus = (titre: string) => page.getByRole("button", { name: L("Ajouter une suite à « {titre} »", { titre }) });
   const bulle = page.locator("form.geste-chemin");
-  const action = page.getByLabel("Ce que fait le lecteur");
-  const suite = page.getByLabel("Nouvelle scène");
+  const action = page.getByLabel(L("Ce que fait le lecteur"));
+  const suite = page.getByLabel(L("Nouvelle scène"));
   const schema = page.locator(".react-flow").first();
 
   // 2 — « Parties et chapitres », là où le tuto 4 s'arrête ; on ouvre « Le vieux coffre »
@@ -145,32 +129,35 @@ test("Construire les chemins : les écrans du tuto", async ({ page }) => {
   await page.waitForTimeout(800);
   await capturer(page, "plan", { colonne, coffre: carteChapitre(CHAPITRE), ouvrirCoffre: carteChapitre(CHAPITRE).getByRole("link").first() });
   await carteChapitre(CHAPITRE).getByRole("link").first().click();
-  const ajouterScene = page.getByRole("button", { name: "Ajouter une scène" });
+  const ajouterScene = page.getByRole("button", { name: L("Ajouter une scène") });
   await ajouterScene.waitFor();
   await page.waitForTimeout(800);
-  const bascule = page.getByRole("group", { name: "Vue du chapitre" });
-  await capturer(page, "chapitre-vide", { colonne, ajouterScene, bascule, chemins: bascule.getByRole("button", { name: "Chemins" }) });
+  const bascule = page.getByRole("group", { name: L("Vue du chapitre") });
+  await capturer(page, "chapitre-vide", { colonne, ajouterScene, bascule, chemins: bascule.getByRole("button", { name: L("Chemins") }) });
   await capturer(page, "survol-ajouter", { colonne, ajouterScene, bascule }, ajouterScene);
   await ajouterScene.click();
   const sansTitre = page.locator(".carte-chemin").first();
   await sansTitre.waitFor();
   await page.waitForTimeout(1200);
-  await capturer(page, "premiere-carte", { colonne, carte: sansTitre, schema });
+  // en français, la bascule et la croix du panneau sont mesurées à la main
+  const ailleurs = (cibles: Record<string, Locator>) => (LANGUE === "fr" ? {} : cibles);
+  await capturer(page, "premiere-carte", { colonne, carte: sansTitre, schema, ...ailleurs({ chemins: bascule.getByRole("button", { name: L("Chemins") }) }) });
 
   // Son titre, dans le panneau de la scène cliquée (« Cliquez-la pour lui donner un titre »)
   await sansTitre.click();
   const panneau = page.locator(".panneau-chemin");
-  const titreScene = panneau.getByLabel("Titre", { exact: true });
+  const fermerPanneau = page.getByRole("button", { name: L("Fermer le panneau de la scène") });
+  const titreScene = panneau.getByLabel(L("Titre"));
   await titreScene.waitFor();
   await page.waitForTimeout(1200);
-  await capturer(page, "panneau", { carte: sansTitre, panneau, titre: titreScene, schema });
+  await capturer(page, "panneau", { carte: sansTitre, panneau, titre: titreScene, schema, ...ailleurs({ croix: fermerPanneau }) });
   await titreScene.click();
   await titreScene.fill("");
   await capturer(page, "panneau-titre-focus", { carte: sansTitre, panneau, titre: titreScene, schema });
   await titreScene.pressSequentially(PREMIERE, { delay: 30 });
   await page.waitForTimeout(1800);
   await capturer(page, "panneau-titre", { carte: carte(PREMIERE), panneau, titre: titreScene, schema });
-  await page.getByRole("button", { name: "Fermer le panneau de la scène" }).click();
+  await fermerPanneau.click();
   await page.waitForTimeout(1500);
   await capturer(page, "premiere-carte-titree", { colonne, carte: carte(PREMIERE), schema });
 
@@ -186,7 +173,7 @@ test("Construire les chemins : les écrans du tuto", async ({ page }) => {
     await suite.click();
     if (filmer) await capturer(page, `${nom}-titre-focus`, { carte: carte(de), bulle, action, suite }, "tenue");
     await suite.pressSequentially(c.titre, { delay: 30 });
-    const ajouter = bulle.getByRole("button", { name: "Ajouter" });
+    const ajouter = bulle.getByRole("button", { name: L("Ajouter") });
     if (filmer) await capturer(page, `${nom}-titre`, { carte: carte(de), bulle, action, suite, ajouter }, "tenue");
     await ajouter.click();
     await carte(c.titre).waitFor();
@@ -234,7 +221,7 @@ test("Construire les chemins : les écrans du tuto", async ({ page }) => {
   await capturer(page, "lien-sur-la-carte", { ...cartes(), plus: plus(LIEN.de) }, "tenue");
   await page.mouse.up();
   await action.waitFor();
-  const relier = bulle.getByRole("button", { name: "Relier" });
+  const relier = bulle.getByRole("button", { name: L("Relier") });
   await capturer(page, "lien-bulle", { ...cartes(), bulle, action, relier }, "tenue");
   await action.pressSequentially(LIEN.action, { delay: 30 });
   await capturer(page, "lien-action", { ...cartes(), bulle, action, relier }, "tenue");
@@ -246,8 +233,5 @@ test("Construire les chemins : les écrans du tuto", async ({ page }) => {
   await page.waitForTimeout(6000);
   await capturer(page, "arbre", cartes());
 
-  // version : les captures gardent leur nom d'un jeu à l'autre ; le studio les recharge par elle
-  const donnees = JSON.stringify({ largeur: LARGEUR, hauteur: HAUTEUR, densite: 2, version: Date.now(), ecrans: boites }, null, 2);
-  writeFileSync(`${dossier}/boites.json`, donnees);
-  writeFileSync(`${dossier}/boites.js`, `// Écrit par app/tests/captures/tuto-chemins.spec.ts — ne pas modifier\nwindow.BOITES = ${donnees};\n`);
+  ecrireBoites(dossier, "tuto-chemins.spec.ts", boites);
 });

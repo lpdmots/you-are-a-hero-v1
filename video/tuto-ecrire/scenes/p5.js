@@ -37,9 +37,19 @@ window.SCENES.p5 = (tl, t0) => {
   U.viser(tl, id, { x: 97, y: 330, l: 900, h: 300 }, 1.5, tCopie, 0.8);
   const tTexte = tCopie + 0.35;
   const dTexte = 1.75;
-  const p1 = U.taper(tl, id, "texte-1", { x: 158, y: 392, l: 670, h: 30 }, tTexte, dTexte, 24, 0, true);
+  // (dans les autres langues, ses lignes viennent de la capture)
+  const la = Object.entries(U.fichier("texte-1").boites).filter(([c]) => /^frappe\d/.test(c)).map(([, b]) => b);
+  const total = la.reduce((s, b) => s + b.l, 0);
+  let tLigne = tTexte;
+  const p1 = la.map((b) => {
+    const d = (dTexte * b.l) / total;
+    const sel = U.taper(tl, id, "texte-1", b, tLigne, d, Math.max(4, Math.round((24 * b.l) / total)), 0, true);
+    tLigne += d;
+    return sel;
+  });
+  if (!la.length) p1.push(U.taper(tl, id, "texte-1", { x: 158, y: 392, l: 670, h: 30 }, tTexte, dTexte, 24, 0, true));
   U.montrer(tl, id, "texte-1", tTexte + dTexte + 0.05, 0);
-  U.ranger(tl, [p1], tTexte + dTexte + 0.1);
+  U.ranger(tl, p1, tTexte + dTexte + 0.1);
   // le temps saute : le texte entier, enregistré
   U.montrer(tl, id, "texte-enregistre", tTexte + dTexte + 0.35, 0.6);
   U.viser(tl, id, { x: 97, y: 270, l: 1240, h: 430 }, 1.12, tTexte + dTexte + 0.4, 0.9);
@@ -72,7 +82,7 @@ window.SCENES.p5 = (tl, t0) => {
   U.cacherCurseur(tl, id, tRemettre + 0.4);
   // « C'est remis ! » et le tampon « À valider »
   U.viser(tl, id, { x: 97, y: 100, l: 1240, h: 580 }, 1.1, tRemettre + 0.3, 0.9);
-  const tampon = { x: 1222, y: 124, l: 93, h: 31 }; // mesuré sur la capture remise
+  const tampon = U.fichier("remise").boites.tampon ?? { x: 1222, y: 124, l: 93, h: 31 }; // mesuré sur la capture remise
   U.cadre(tl, id, tampon, tRemettre + 1.1, 1.2, 5);
   U.depart(tl, id, fin);
 };

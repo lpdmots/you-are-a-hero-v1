@@ -31,7 +31,8 @@ window.SCENES.p6 = (tl, t0) => {
   const blanc = document.createElement("div");
   blanc.className = "morceau";
   blanc.id = `${id}-bas-lecteur`;
-  blanc.style.cssText = `left:0;top:794px;width:${U.W}px;height:${U.HT - 794}px;background:#fff;opacity:0`;
+  const yBlanc = Math.min((U.fichier("lecteur").boites.mention?.y ?? 800) - 6, U.HT);
+  blanc.style.cssText = `left:0;top:${yBlanc}px;width:${U.W}px;height:${U.HT - yBlanc}px;background:#fff;opacity:0`;
   f.insertBefore(blanc, f.querySelector(".clic-app"));
   tl.fromTo(`#${blanc.id}`, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out", immediateRender: false }, tOuvrir + 0.2);
   U.plan(tl, id, tOuvrir + 0.3, 0.9);

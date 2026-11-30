@@ -17,7 +17,7 @@
       "id": "p3",
       "avant": 0.6,
       "apres": 4.8,
-      "texte": "Für ein neues Kapitel klicken Sie beim passenden Teil auf „Kapitel hinzufügen“. <break time=\"1.0s\" /> Geben Sie ihm einen Titel, auf Wunsch auch eine Zusammenfassung, und wählen Sie dann ein Bild aus."
+      "texte": "Für ein neues Kapitel klicken Sie beim passenden Teil auf „Kapitel hinzufügen“. <break time=\"1.0s\" /> Geben Sie ihm einen Titel, auf Wunsch auch eine Zusammenfassung. <break time=\"0.9s\" /> Wählen Sie dann ein Bild aus."
     },
     {
       "id": "p4",
@@ -29,7 +29,7 @@
       "id": "p5",
       "avant": 0.6,
       "apres": 0.8,
-      "texte": "Jetzt nur noch die Arbeit verteilen. <break time=\"0.8s\" /> Klicken Sie auf „Schüler zuweisen“ und wählen Sie aus, wer dieses Kapitel schreibt. <break time=\"2.0s\" /> Jedes Kind hat dann nur Zugang zu den Kapiteln, die ihm zugewiesen sind."
+      "texte": "Jetzt nur noch die Arbeit verteilen. <break time=\"0.8s\" /> Klicken Sie auf „Schüler zuweisen“ und wählen Sie aus, wer dieses Kapitel schreibt. <break time=\"4.2s\" /> Jedes Kind hat dann nur Zugang zu den Kapiteln, die ihm zugewiesen sind."
     },
     {
       "id": "p6",
@@ -84,5 +84,6 @@
     "des élèves": "Schüler",
     "Pour construire les chemins, rendez-vous au tuto": "Die Wege bauen: weiter bei Tutorial",
     "Tuto suivant : construire les chemins": "Nächstes Tutorial: die Wege bauen"
-  }
+  },
+  "style": "#s-p1 .sur { top: 346px !important; } #s-p1 .entete { top: 400px !important; } #s-p1 .sous { top: 560px !important; }"
 }

@@ -23,7 +23,7 @@
       "id": "p4",
       "avant": 0.6,
       "apres": 3.6,
-      "texte": "Now it's time to read! <break time=\"0.8s\" /> Your book appears in a preview, exactly as it will be printed. <break time=\"1.0s\" /> Spotted a typo? <break time=\"0.4s\" /> Click on the section it's in: the scene opens just alongside, and you can correct it right there."
+      "texte": "Now it's time to read! <break time=\"0.8s\" /> Your book appears in a preview, exactly as it will be printed. <break time=\"0.7s\" /> Spotted a typo? <break time=\"0.4s\" /> Click on the section it's in: the scene opens just alongside, and you can correct it right there."
     },
     {
       "id": "p5",
@@ -93,7 +93,7 @@
   },
   "ecran": {
     "Tuto · Livre": "Tutorial · Book",
-    "Relire le livre": "Proofreading the book",
+    "Relire le livre": "Proofreading the&nbsp;book",
     "un aperçu": "a preview",
     "une coquille": "a typo",
     "un livre relu": "a proofread book",

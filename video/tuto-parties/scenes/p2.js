@@ -37,5 +37,5 @@ window.SCENES.p2 = (tl, t0) => {
   plan.montrer(tCommencer + 0.15, 0.3);
   U.plan(tl, id, tCommencer + 0.3, 1.0);
   const tDefile = Math.max(m("retrouvez") + 0.2, tCommencer + 1.4);
-  plan.aller(931, tDefile, Math.min(3.2, fin - tDefile - 0.1), "sine.inOut");
+  plan.aller(U.boite("plan", "_fenetre").h - U.HT, tDefile, Math.min(3.2, fin - tDefile - 0.1), "sine.inOut");
 };

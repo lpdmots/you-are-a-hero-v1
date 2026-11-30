@@ -16,19 +16,19 @@
     {
       "id": "p3",
       "avant": 0.5,
-      "apres": 0.4,
-      "texte": "Primero, ¿quién va a escribir? ¿Toda la clase o solo tú? <break time=\"1.8s\" /> Después, ¿qué tipo de historia? ¿Una historia con opciones, en la que el lector decide cómo sigue, o una historia clásica? <break time=\"2.0s\" /> Cuidado: estas dos decisiones son definitivas, piénsatelo con calma."
+      "apres": 0.2,
+      "texte": "Primero, ¿quién va a escribir? ¿Toda la clase o solo tú? <break time=\"1.8s\" /> Después, ¿qué tipo de historia? ¿Una historia con opciones, en la que el lector decide cómo sigue, o una historia clásica? <break time=\"2.0s\" /> Cuidado: estas dos decisiones son definitivas: piénsatelo con calma."
     },
     {
       "id": "p4",
       "avant": 0.6,
-      "apres": 1.6,
+      "apres": 1.2,
       "texte": "Ya solo queda ponerle un título a tu historia y elegir la clase que participará en el proyecto. <break time=\"1.0s\" /> Si lo prefieres, también puedes hacerlo más tarde."
     },
     {
       "id": "p5",
       "avant": 0.8,
-      "apres": 1.4,
+      "apres": 1.2,
       "texte": "¡Listo! Tu proyecto está creado. <break time=\"0.8s\" /> Llegas a la página de preparación. <break time=\"1.4s\" /> A la izquierda tienes todas las etapas de creación del libro: la preparación, las partes y los capítulos, el seguimiento de la clase y, por último, el libro terminado."
     },
     {

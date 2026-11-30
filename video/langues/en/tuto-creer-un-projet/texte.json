@@ -11,25 +11,25 @@
       "id": "p2",
       "avant": 0.8,
       "apres": 0.2,
-      "texte": "To get started, go to “My projects” and click on the “Create my first project” button. <break time=\"1.2s\" /> Three little questions, and off you go!"
+      "texte": "To get started, go to “My projects” and click on the “Create my first project” button. <break time=\"1.0s\" /> Three little questions, and off you go!"
     },
     {
       "id": "p3",
       "avant": 0.5,
-      "apres": 0.4,
-      "texte": "First, who is going to write? The whole class, or just you? <break time=\"1.8s\" /> Next, what kind of story? A story with choices, where the reader decides what happens, or a classic story? <break time=\"2.0s\" /> One word of warning: these two choices are final, so take your time over them."
+      "apres": 0.1,
+      "texte": "First, who is going to write? The whole class, or just you? <break time=\"1.8s\" /> Next, what kind of story? A story with choices, where the reader decides what happens, or a classic story? <break time=\"1.4s\" /> One word of warning: these two choices are final, so take your time over them."
     },
     {
       "id": "p4",
       "avant": 0.6,
-      "apres": 1.6,
+      "apres": 1.4,
       "texte": "All that's left is to give your story a title and select the class that will take part in the project. <break time=\"1.0s\" /> You can always come back and do this later on."
     },
     {
       "id": "p5",
       "avant": 0.8,
-      "apres": 1.4,
-      "texte": "And there you have it! Your project has been created. <break time=\"0.8s\" /> This takes you to the preparation page. <break time=\"1.4s\" /> On the left, you'll find all the steps in making your book: the preparation, the parts and chapters, your pupils' progress, then the finished book."
+      "apres": 1.0,
+      "texte": "And there you have it! Your project has been created. <break time=\"0.8s\" /> This takes you to the preparation page. <break time=\"1.0s\" /> On the left, you'll find all the steps in making your book: the preparation, the parts and chapters, your pupils' progress, then the finished book."
     },
     {
       "id": "p6",

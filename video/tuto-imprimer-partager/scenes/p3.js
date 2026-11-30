@@ -45,7 +45,8 @@ window.SCENES.p3 = (tl, t0) => {
   U.cliquer(tl, id, pInter, tInter);
   U.montrer(tl, id, "rappel-classes", tInter + 0.12, 0.2);
   const relu = U.boite("rappel-classes", "relu");
-  const pRelu = { x: relu.x + 22, y: relu.y + relu.h / 2 };
+  const caseRelu = U.fichier("rappel-classes").boites.caseRelu;
+  const pRelu = caseRelu ? U.point(caseRelu) : { x: relu.x + 22, y: relu.y + relu.h / 2 };
   U.aller(tl, id, pRelu, tInter + 0.3, 0.45, true);
   U.montrer(tl, id, "survol-relu-classes", tInter + 0.7, 0.1);
   const tRelu = tInter + 0.85;
@@ -65,5 +66,5 @@ window.SCENES.p3 = (tl, t0) => {
   const canal = U.boite("classes", "canalClasses");
   U.cadre(tl, id, canal, Math.max(m("lire") + 0.1, tConfirmer + 0.5), 1.2, 6);
   // la ligne « Dans « Lire », en classe ou chez eux, avec leur code. », mesurée sur la capture
-  U.cadre(tl, id, { x: canal.x, y: canal.y + 25, l: 336, h: 22 }, m("classe") - 0.2, Math.min(1.6, fin - m("classe")), 4);
+  U.cadre(tl, id, U.fichier("classes").boites.detailClasses ?? { x: canal.x, y: canal.y + 25, l: 336, h: 22 }, m("classe") - 0.2, Math.min(1.6, fin - m("classe")), 4);
 };

@@ -10,26 +10,26 @@
     {
       "id": "p2",
       "avant": 0.8,
-      "apres": 0.1,
+      "apres": 0.3,
       "texte": "Per questo la preparazione si fa in più fasi: il mondo, i personaggi, la sfida e poi le grandi tappe della storia."
     },
     {
       "id": "p3",
       "avant": 0.5,
       "apres": 0.8,
-      "texte": "In ogni fase, una domanda per avviare la riflessione. <break time=\"1.4s\" /> Proiettala alla lavagna e guida la discussione con le domande proposte."
+      "texte": "In ogni fase, una domanda per avviare la riflessione. <break time=\"1.6s\" /> Proiettala alla lavagna e guida la discussione con le domande proposte."
     },
     {
       "id": "p4",
       "avant": 0.6,
       "apres": 1.2,
-      "texte": "Man mano che parlate, annota le idee degli alunni. <break time=\"2.6s\" /> Puoi tenerle, lasciarle in sospeso per riparlarne, o metterle da parte."
+      "texte": "Man mano che parlate, annota le idee degli alunni. <break time=\"3.0s\" /> Puoi tenerle, lasciarle in sospeso per riparlarne, o metterle da parte."
     },
     {
       "id": "p5",
       "avant": 0.6,
       "apres": 2.4,
-      "texte": "Quando la classe è d'accordo, riassumi le vostre decisioni in «Abbiamo deciso». <break time=\"1.6s\" /> La fase è completata, e puoi passare alla successiva."
+      "texte": "Quando la classe è d'accordo, riassumi le vostre decisioni in «Abbiamo deciso». <break time=\"1.9s\" /> La fase è completata, e puoi passare alla successiva."
     },
     {
       "id": "p6",

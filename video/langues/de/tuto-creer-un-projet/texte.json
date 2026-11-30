@@ -22,13 +22,13 @@
     {
       "id": "p4",
       "avant": 0.6,
-      "apres": 1.6,
+      "apres": 1.2,
       "texte": "Jetzt geben Sie Ihrer Geschichte nur noch einen Titel und wählen die Klasse aus, die daran mitschreibt. <break time=\"1.0s\" /> Das geht übrigens auch noch später."
     },
     {
       "id": "p5",
       "avant": 0.8,
-      "apres": 1.4,
+      "apres": 1.2,
       "texte": "Geschafft, Ihr Projekt ist angelegt! <break time=\"0.8s\" /> Sie kommen direkt zur Vorbereitung. <break time=\"1.4s\" /> Links finden Sie alle Schritte auf dem Weg zu Ihrem Buch: die Vorbereitung, die Teile und Kapitel, den Überblick über die Klasse und am Ende das fertige Buch."
     },
     {
@@ -94,5 +94,6 @@
     "un titre": "ein Titel",
     "Pour préparer votre histoire, rendez-vous au tuto": "Ihre Geschichte vorbereiten: weiter bei Tutorial",
     "Tuto suivant : préparer son histoire": "Nächstes Tutorial: die Geschichte vorbereiten"
-  }
+  },
+  "style": "#s-p1 .sous { font-size: 31px !important; gap: 17px !important; }"
 }

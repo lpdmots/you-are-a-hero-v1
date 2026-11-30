@@ -11,7 +11,7 @@ window.SCENES.p5 = (tl, t0) => {
   U.reprendre(tl, id, "p4", t0);
 
   // le message « « Le secret de la forêt bleue » est créé » (mesuré sur la capture)
-  U.cadre(tl, id, { x: 478, y: 741, l: 469, h: 45 }, m("cree") - 0.2, 1.6, 6);
+  U.cadre(tl, id, U.fichier("aide-preparation").boites.message ?? { x: 478, y: 741, l: 469, h: 45 }, m("cree") - 0.2, 1.6, 6);
 
   // « Commencer » : la Préparation
   const commencer = U.point(U.boite("aide-preparation", "commencer"));

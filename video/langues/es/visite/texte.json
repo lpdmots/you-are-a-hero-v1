@@ -5,37 +5,37 @@
       "id": "p01",
       "avant": 1.2,
       "apres": 1.7,
-      "texte": "¿Y si este curso tu clase escribiera su propio libro? <break time=\"0.5s\" /> Una historia clásica… <break time=\"0.3s\" /> o un librojuego, en el que el lector elige su camino."
+      "texte": "¿Y si este curso tu clase escribiera su propio libro? <break time=\"0.3s\" /> Una historia clásica… <break time=\"0.3s\" /> o un librojuego, en el que el lector elige su camino."
     },
     {
       "id": "p07",
       "avant": 0.9,
       "apres": 1.9,
-      "texte": "Todo empieza en la pizarra. <break time=\"0.5s\" /> Paso a paso, la clase imagina el mundo, los héroes, lo que está en juego y los lugares clave de la aventura. <break time=\"0.6s\" /> Los alumnos proponen. <break time=\"0.4s\" /> Tú eliges. <break time=\"0.7s\" /> Y si falta la inspiración, la IA te sopla ideas."
+      "texte": "Todo empieza en la pizarra. <break time=\"0.3s\" /> Paso a paso, la clase imagina el mundo, los héroes, lo que está en juego y los lugares clave de la aventura. <break time=\"0.4s\" /> Los alumnos proponen. <break time=\"0.3s\" /> Tú eliges. <break time=\"0.4s\" /> Y si falta la inspiración, la IA te sopla ideas."
     },
     {
       "id": "p18",
       "avant": 0.9,
       "apres": 1.5,
-      "texte": "Después, cada alumno recibe sus escenas. <break time=\"0.4s\" /> Las escribe primero en su cuaderno y luego en los ordenadores de la clase. <break time=\"0.7s\" /> En un librojuego, cada escena termina con opciones. <break time=\"0.5s\" /> ¿Seguir la luz en la niebla? <break time=\"0.4s\" /> ¿O quedarte quieto?"
+      "texte": "Después, cada alumno recibe sus escenas. <break time=\"0.3s\" /> Las escribe primero en su cuaderno y luego en los ordenadores de la clase. <break time=\"0.4s\" /> En un librojuego, cada escena termina con opciones. <break time=\"0.3s\" /> ¿Seguir la luz en la niebla? <break time=\"0.3s\" /> ¿O quedarte quieto?"
     },
     {
       "id": "p26",
       "avant": 0.6,
       "apres": 1.9,
-      "texte": "El alumno te entrega su escena. <break time=\"0.6s\" /> La revisas y dejas un comentario si hay que retocarla. <break time=\"1.0s\" /> Luego, la validas. <break time=\"0.6s\" /> Después la ilustras, con un dibujo de la clase o con una imagen creada por la IA. <break time=\"0.8s\" /> Y, de un vistazo, ves por dónde va el trabajo de toda la clase."
+      "texte": "El alumno te entrega su escena. <break time=\"0.4s\" /> La revisas y dejas un comentario si hay que retocarla. <break time=\"0.5s\" /> Luego, la validas. <break time=\"0.4s\" /> Después la ilustras, con un dibujo de la clase o con una imagen creada por la IA. <break time=\"0.4s\" /> Y, de un vistazo, ves por dónde va el trabajo de toda la clase."
     },
     {
       "id": "p34",
       "avant": 0.9,
       "apres": 1.1,
-      "texte": "Llega el momento más bonito. <break time=\"0.6s\" /> En un librojuego, la aplicación numera las secciones y comprueba que cada camino lleva a alguna parte. <break time=\"0.6s\" /> Después maqueta el libro, página a página. <break time=\"0.8s\" /> Ya solo queda imprimirlo… <break time=\"0.4s\" /> o leerlo en línea, desde casa."
+      "texte": "Llega el momento más bonito. <break time=\"0.4s\" /> En un librojuego, la aplicación numera las secciones y comprueba que cada camino lleva a alguna parte. <break time=\"0.4s\" /> Después maqueta el libro, página a página. <break time=\"0.4s\" /> Ya solo queda imprimirlo… <break time=\"0.3s\" /> o leerlo en línea, desde casa."
     },
     {
       "id": "fin",
       "avant": 0.7,
       "apres": 4.2,
-      "texte": "Érase una vez <break time=\"0.3s\" /> una clase… <break time=\"0.5s\" /> ¡que escribió su libro!"
+      "texte": "Érase una vez una clase… <break time=\"0.3s\" /> ¡que escribió su libro!"
     }
   ],
   "mots": {
@@ -95,7 +95,7 @@
       "une": "una",
       "fois": "vez",
       "classe": "clase",
-      "ecrit": "escribió",
+      "ecrit": "su",
       "livre": "libro"
     }
   },
@@ -287,5 +287,10 @@
     "\"En cours\"": "\"En curso\"",
     "Texte vide": "Texto vacío"
   },
-  "style": "#fin-w2 { display: none !important; }\n#p18-souligne { width: 250px !important; }"
+  "style": "#fin-w2 { display: none !important; }\n#p18-souligne { width: 250px !important; }\n#s-p34 .page p.coupe { text-align-last: left !important; }\n#s-fin .z { left: -95px !important; top: -25px !important; }",
+  "musique": {
+    "fichier": "visite.mp3",
+    "accord": 96,
+    "avantFin": 4.7
+  }
 }

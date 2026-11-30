@@ -10,20 +10,20 @@
     {
       "id": "p2",
       "avant": 0.6,
-      "apres": 2.6,
+      "apres": 3.3,
       "texte": "Para empezar, abre un capítulo y haz clic en «Añadir una escena»: ¡ya estás en «Caminos», con la primera tarjeta de tu capítulo! <break time=\"1.0s\" /> Después, haz clic en ella para ponerle un título."
     },
     {
       "id": "p3",
       "avant": 0.6,
       "apres": 2.4,
-      "texte": "Para crear una opción, haz clic en el signo «+» de la tarjeta. <break time=\"1.2s\" /> Indica lo que puede hacer el lector y ponle un título a la escena siguiente."
+      "texte": "Para crear una opción, haz clic en el signo «+» de la tarjeta. <break time=\"0.8s\" /> Indica lo que puede hacer el lector y ponle un título a la escena siguiente."
     },
     {
       "id": "p4",
       "avant": 0.6,
-      "apres": 3,
-      "texte": "Cada opción aparece debajo de la tarjeta, con un enlace que lleva a la nueva escena. <break time=\"1.6s\" /> ¡Así puedes crear todos los caminos que quieras!"
+      "apres": 3.6,
+      "texte": "Cada opción aparece debajo de la tarjeta, con un enlace que lleva a la nueva escena. <break time=\"1.0s\" /> ¡Así puedes crear todos los caminos que quieras!"
     },
     {
       "id": "p5",
@@ -63,7 +63,7 @@
     "p4": {
       "apparait": "aparece",
       "lien": "enlace",
-      "vous": "Así"
+      "vous": "puedes"
     },
     "p5": {
       "rejoindre": "unirse",
@@ -80,7 +80,7 @@
   },
   "ecran": {
     "Tuto · Chemins": "Tutorial · Caminos",
-    "Construire les chemins": "Construir los caminos",
+    "Construire les chemins": "Construir los caminos",
     "une scène": "una escena",
     "des choix": "opciones",
     "des chemins": "caminos",

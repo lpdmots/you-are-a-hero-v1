@@ -10,7 +10,7 @@
     {
       "id": "p2",
       "avant": 0.6,
-      "apres": 2.6,
+      "apres": 3.2,
       "texte": "Per iniziare, apri un capitolo e fai clic su «Aggiungi una scena»: eccoti in «Percorsi», con la prima scheda del tuo capitolo! <break time=\"1.0s\" /> Cliccaci sopra per darle un titolo."
     },
     {
@@ -80,7 +80,7 @@
   },
   "ecran": {
     "Tuto · Chemins": "Tutorial · Percorsi",
-    "Construire les chemins": "Costruisci i percorsi",
+    "Construire les chemins": "Costruisci i percorsi",
     "une scène": "una scena",
     "des choix": "scelte",
     "des chemins": "percorsi",

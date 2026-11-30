@@ -7,18 +7,20 @@ window.SCENES.p3 = (tl, t0) => {
   const T = (t) => t0 + t;
   const m = (mot, n) => T(window.mot(id, mot, n));
   const fin = T(window.dureeDe(id));
-  const lettres = ["corrige-1", "corrige-2", "corrige-3", "corrige-4", "corrige-5", "corrige-6", "corrige-7", "corrige"];
+  // une capture par lettre, autant que le mot en a dans la langue
+  const lettres = Object.keys(window.BOITES.ecrans).map((c) => c.slice(3)).filter((c) => /^corrige(-\d+)?$/.test(c));
   U.feuille(id, ["scene", "survol-faute", "faute-choisie", ...lettres, "corrige-enregistre"]);
   U.reprendre(tl, id, "p2", t0);
 
   // le texte de la scène
   const copie = U.boite("scene", "copie");
-  U.viser(tl, id, { x: 256, y: 230, l: 760, h: 320 }, 1.55, T(0.2), 1.0);
+  U.viser(tl, id, { x: 256, y: copie.y - 41, l: 760, h: 320 }, 1.55, T(0.2), 1.0);
   U.cadre(tl, id, { x: copie.x, y: copie.y - 30, l: copie.l, h: copie.h + 10 }, m("texte") - 0.1, 1.3, 4);
 
   // « une faute » : la caméra s'approche de « brillé »
   const faute = U.boite("scene", "faute");
-  U.viser(tl, id, { x: 470, y: 300, l: 480, h: 120 }, 2.3, m("reperez") - 0.2, 1.0);
+  const zone = U.fichier("scene").boites.ligneFaute ? { x: Math.min(470, faute.x + faute.l / 2 - 240), y: faute.y + faute.h / 2 - 61, l: 480, h: 120 } : { x: 470, y: 300, l: 480, h: 120 };
+  U.viser(tl, id, zone, 2.3, m("reperez") - 0.2, 1.0);
   const pFaute = U.point(faute, 0.5, 0.55);
   U.aller(tl, id, pFaute, m("faute") - 0.6, 0.7);
   U.montrer(tl, id, "survol-faute", m("faute") - 0.05, 0.1);

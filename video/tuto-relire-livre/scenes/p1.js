@@ -15,6 +15,9 @@ window.SCENES.p1 = (tl, t0) => {
     img.style.cssText = `left:${-x * e}px;top:${-y * e}px;width:${1440 * e}px;height:${810 * e}px`;
   };
   poser("#p1-fiche", "relu", 256, 12, 335 / 385);
+  // une fiche plus haute dans une autre langue (603 points en français, les 525 px de p1.html) se montre entière
+  const hauteFiche = window.TUTO.boite("relu", "ficheRelire").h;
+  if (hauteFiche !== 603) document.querySelector("#p1-fiche").style.height = `${(hauteFiche * 335) / 385}px`;
   poser("#p1-page", "apercu-corrige", 880, 0, 406 / 521);
 
   tl.fromTo(q("titre"), { clipPath: "inset(-20% 105% -20% -5%)" }, { clipPath: "inset(-20% -5% -20% -5%)", duration: 1.0, ease: "power2.inOut" }, T(0.15));
