@@ -6976,7 +6976,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
       le français inchangé (chronologies comparées à `HEAD` tuto par tuto, aucune capture française rejouée) ; textes
       relus par langue (environ 125 corrections), puis planches des treize vidéos relues par un second lecteur du pays
       (notes `lot10-relecture-finale-<langue>.md`), points corrigés sauf ceux qui tiennent à l'application.
-    - *Précisions à lui faire confirmer :* l'écriture manuscrite des vidéos dans la cursive du pays, le logo gardant la sienne ;
+    - *Précisions confirmées par lui le 1er décembre 2026 (« Oui, toutes ») — ne plus les lui soumettre :* l'écriture manuscrite des vidéos dans la cursive du pays, le logo gardant la sienne ;
       l'enseignante espagnole « Marta López » ; en allemand, la visite finit sur « Es war einmal ~~ein König~~ eine Klasse » ; la photo des
       livres imprimés de la visite reste celle des vrais livres français ; deux titres de tutos changés dans l'application, d'après le nom de l'étape
       (« Das Layout gestalten », « Verifica i percorsi ») ; `/lire` gardé dans toutes les langues ; « Chiara Rossi » à la place de « Maestra Rossi ».
