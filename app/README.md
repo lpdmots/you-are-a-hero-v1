@@ -495,8 +495,8 @@ npx playwright test --config playwright.local.config.ts langues-fiche-eleve
 Retouches de mise en page propres à une langue : `ressources/commun/langues-<langue>.css` ; communes : `langues.css`. Les
 pages rendues se relisent par `npx playwright test --config playwright.local.config.ts captures/ressources`. Au lot 11 :
 `src/domaine/livres-traduits.json`, puis recomposer `deroule-du-projet`, `recherche-livre-jeu`, `recherche-bouquin` et
-`recherche-passeurs` (voir le plan, lot 9) — fait le 1er décembre 2026. Rien à régler chez un fournisseur. Le numéro d'un passage cité (`.numero`)
-se règle par une ligne du catalogue (`fr: 4` / `de: 15`).
+`recherche-passeurs` (voir le plan, lot 9) — fait le 1er décembre 2026. Rien à régler chez un fournisseur. Le numéro d'un passage cité (`.numero`) d'un livre
+dont l'ordre différerait dans une langue se règle par une ligne du catalogue (`fr: 15` / `de: 12`) ; aucune n'en a besoin.
 
 ## Langues, lot 11 : les livres d'exemple et la bibliothèque
 

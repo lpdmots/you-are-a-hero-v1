@@ -7054,7 +7054,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
          réserve à retirer » ; consignes accordées au récit actuel.
       8. *Hérisson allemand* aux marges plus étroites (13 et 15 mm), deux pages y étant presque vides.
     - *Vu, non repris :* **la fiche française « Recherche sur Les passeurs de brume » porte d'anciens numéros** (21, 15, 24, 31, 20, extrait n° 4 pour 15…) : le
-      livre publié, vérifié sur le site, donne 9, 7, 22, 26, 32 — à recomposer en français à sa demande. Dans les livres français : « Si tu n'avais plus de réserve »
+      livre publié, vérifié sur le site, donne 9, 7, 22, 26, 32 — **recomposée en local à sa demande le même jour** (« Oui, recompose » : numéros seuls, chacun vérifié sur le livre publié, citations
+      comprises ; deux PDF et la vignette, non poussés). Dans les livres français : « Si tu n'avais plus de réserve »
       trompe l'enfant qui retire la dernière ; la condition du pont vaut aussi pour qui a refusé l'huile (le vieil homme parle du pont à tous) ; de 16 à 27
       la lanterne, éteinte, est de nouveau allumée ; « le premier saut était le plus long » après l'énigme de la pierre la plus proche ; le temps n'est pas remis à 0 quand Bouquin
       recommence ; l'alternative de l'image du 2 (Bouquin) dit « souris » avant le lecteur, quelques alternatives sont coupées ; des consignes décrivent un ancien
