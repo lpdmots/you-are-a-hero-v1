@@ -6238,8 +6238,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lots 1 à 4 autorisés le même jour, lots 5 à 9 le 29 novembre, lot 10 le 30, lot 11 le 1er décembre, chacun pour
-  lui seul, et construits en local (plus bas) ; le douzième attend son instruction.**
+  lots 1 à 4 autorisés le même jour, lots 5 à 9 le 29 novembre, lot 10 le 30, lots 11 et 12 le 1er décembre, chacun pour
+  lui seul, et construits en local (plus bas) ; la mise en ligne attend sa demande.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
   chez un fournisseur (Stripe Managed Payments, Paddle, SES, Search Console,
@@ -7067,11 +7067,51 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
     WIPO ; une dernière relecture indépendante par langue ; le mode d'emploi
     de la mise en ligne dans `app/README.md` (migrations, domaines, réglages
     dictés). *Dépend de tous.* La mise en ligne se fait à sa demande.
+    **Construit en local le 1er décembre 2026** (autorisé le même jour, « Oui, avec les parcours »), commits locaux, sans migration, rien poussé, rien lu ni
+    appliqué dans la vraie base, rien ouvert chez un fournisseur, aucun appel d'IA, Stripe jamais appelé :
+    - *Suite française,* langues fermées comme en production : 478 parcours, deux séries complètes vertes de suite (22 minutes chacune), la première avant la relecture finale, la seconde après. Première série, 472 sur 478 : six parcours à accorder, aucun défaut de l'application. Quatre ne
+      tenaient qu'en novembre (« décembre » et son accent, « 1er ») ; deux lisaient comme une fuite un exemple des textes que la page emporte depuis le lot 2 (« point de volonté », « Le pont »).
+    - *Vingt parcours des langues* (F16.10), une seule écriture jouée dans les quatre langues, libellés lus dans les catalogues, chaque écran traversé vérifié sans mot français repère, courriel et PDF compris
+      (`tests/parcours-langues/langues.spec.ts`) ; l'achat par la simulation. Douze de plus pour l'ouverture (`ouverture.spec.ts`) : chaque page publique à son adresse, `hreflang` réciproques, adresses du voisin introuvables,
+      fichiers des moteurs, un compte de chaque langue par l'un et l'autre domaine. Commande à part, `npm run test:parcours:langues` (deux minutes, langues ouvertes), pour ne pas alourdir la suite : 32 parcours, deux séries vertes de suite après la relecture ; `npm run verifier` (818 tests) et `npm run test:base` (551) verts.
+    - *Fermé,* l'application compilée comparée page à page à celle en ligne : mêmes textes, liens, balises et données structurées, hors de ce qui est inscrit au plan (page des professeurs de langue, sa question, le pays de
+      l'acheteur, la date) ; aucune adresse, aucun lien ni `hreflang` des langues. Dans l'application, trois réglages des lots 2 à 4 paraissent quand même en français (« Langue et papier », langue du livre, langue de la classe). Une fois
+      refermées, un compte allemand entre par le site français et garde ses écrans.
+    - *Les neuf migrations,* sur une base locale à part, au schéma de la production, remplie par les livres d'exemple, l'histoire d'essai et cinquante-sept parcours du code en ligne sans nettoyage : appliquées dans l'ordre en moins
+      d'une seconde ; 2 099 lignes comparées colonne à colonne, deux changements, voulus : la langue ajoutée aux métadonnées des comptes, « Fin » vidé des préparations (trois textes de fin choisis, gardés). Les
+      empreintes des quatre livres sont les mêmes avant, après avec le code en ligne, après avec le nouveau. **Le code en ligne tient sur la base migrée :** ses 478 parcours et 477 tests de base y passent, hors de quatre écarts
+      de l'essai lui-même (bibliothèque vide, nom du conteneur, dossier absent, « Fin » vidé, attendu). Base à part retirée, base locale intacte.
+    - *Défauts de l'application corrigés :*
+      1. **`/essai-ia` embarquait tout `public/` dans sa fonction serveur** (660 Mo avec les vidéos, pour 250 permis par Vercel ; 231 aujourd'hui, juste dessous) : le premier
+         déploiement risquait fort d'échouer. Plus aucune fonction ne l'embarque, la plus grosse pèse 98 Mo (`next.config.ts`, `donnees.ts`).
+      2. « Partager » menait un compte allemand, espagnol ou italien à la page **anglaise** des conditions et du modèle pour les familles.
+      3. « 1 décembre » au lieu de « 1er décembre » dans quatre dates françaises (année terminée, fiche de l'histoire, « Ressources », pass).
+      4. Adresse d'un livre : « Straße » donnait « stra-e », « Złota » « z-ota ». 5. Le logo de la page introuvable menait à l'anglais depuis `/de`. 6. La description du guide français disait « 14 questions ».
+    - *Marque « Once Upon a Classroom »,* consultée le 1er décembre 2026, sans compte : **aucune marque identique** à l'USPTO (recherche officielle, actives et mortes), dans TMview (« Contient » : once upon a classroom, once upon our class, onceuponaclass, 0), à
+      l'EUIPO, à l'INPI (`once upon ET class*`, 0) et dans la base de l'OMPI. La plus proche, « Once Upon a Classic » (série télévisée, classe 41, USPTO 73143151), est annulée depuis 1985 ; plus loin, « Once Upon a Time Academy » (classe 41, annulée) et « Once
+      Upon » (albums photo, Suède, classes 16, 35, 40, 42, UE 018465326). Usages sans marque trouvée : la boutique « Once Upon A Classroom » de Teachers Pay Teachers (Ontario, environ 160 ressources) et un cours d'écriture américain de ce nom.
+      Non consultés : UKIPO (contrôle anti-robot), Justia et uspto.report (refus) ; c'est une recherche à l'identique et en contenu, non de similitude.
+    - *Dernière relecture,* un enseignant du pays par langue, environ 76 captures de l'accueil aux conditions : anglais 8,5, allemand 9, espagnol 8,5, italien 9 sur 10, rien de bloquant,
+      environ 300 retouches (un même objet sous deux noms, calques, durées et points de suspension allemands, « capoverso » pour l'alinéa italien). Repris aussi : le tampon « Zu überarbeiten » qui recouvrait sa phrase, la colonne italienne qui
+      débordait, le prénom double coupé sur l'étiquette, « Klasse Klasse 4b », le titre du livre qui renvoyait à un menu disparu le 8 novembre (français compris), et « écrits par des classes » retiré de la bibliothèque et du passage 1 dans les quatre langues, où le rayon
+      n'aura d'abord que les livres d'exemple (F16-AC46). Écrans de paiement relus par leurs textes et par les parcours, non en captures.
+    - *Mise en ligne écrite, non faite :* `app/README.md`, « Langues : mettre en ligne », seule marche à suivre. Pesée : 536 Mo à envoyer (plus gros fichier 17 Mo ; GitHub admet 2 Gio par envoi, 100 Mio par fichier, dépôt sous 5 Go conseillé) ; 660 Mo par
+      déploiement, pour 231 aujourd'hui. Vercel n'écrit de limite de 100 Mo que pour son outil de commande, mais **garde 10 Go de déploiements** en offre gratuite et bloque au-delà : rétention d'un jour conseillée. Un seul envoi de `main`, l'offre
+      gratuite ne revenant qu'au déploiement précédent. Documentations lues le 1er décembre 2026.
+    - *« Vu, non repris » des lots 1 à 11, passés en revue :* corrigés ci-dessus (2, 4, 5, 6) ou devenus sans objet (« No request was sent », liens extérieurs du guide rouverts, tous vivants). Demandent une décision ou une autre autorisation, et restent : les
+      fautes d'histoire des livres français (à retoucher dans leurs cinq langues et à republier) ; la phrase italienne « vi legò la sua » et les extraits anciens de la visite (quatre rendus) ; « 11 » en chiffres elzéviriens, français compris ; l'adresse `die-nebelfahre`, lisible ; deux
+      lignes de filtres à 1366 points ; l'écran Google et la page de Stripe, au nom français.
+    - *À décider par lui, rien ne bloque l'ouverture :* (1) pour une histoire classique, l'aperçu compte « 3 passages » dans toutes les langues, français compris — recommandé : compter les scènes ; (2) le bouton « Project » (Projeter) anglais se lit « projet » —
+      recommandé : « Show on board », deux vidéos anglaises montrant l'ancien mot ; (3) les livres d'exemple français et leurs fautes d'histoire — recommandé : les reprendre dans les cinq langues avant de publier les quatre autres, par le skill `livres-d-exemple` ; (4) les
+      conditions disent que les élèves n'ont pas de compte, le partage « comptes des élèves » — recommandé : garder, le sens est clair à l'écran ; (5) l'hébergement des vidéos si la place de Vercel coince.
+    - *Vu, non repris :* « 2026-2027 » en allemand (l'usage est « 2026/2027 ») ; « Riddle » au guide et « puzzle » dans l'outil anglais ; la barre de la copie allemande, « Diktieren » seul sur une seconde ligne ; les jambages de la cursive au ras de la ligne suivante ; l'image de
+      l'accueil anglais dit encore « Working copy » ; une adresse que rien ne porte (404) s'affiche d'abord vide, le navigateur écrivant la page, là où le code en ligne l'envoyait écrite ; la sauvegarde de la nuit télécharge désormais un dépôt de 1,3 Go ; `/essai-ia`, locale, pourrait
+      être retirée.
 
 - **Coûts :** IA 10 € au plus pour les lots 5 et 11 ; couvertures, quelques
   dizaines de centimes ; voix dans son forfait ElevenLabs ; 3,5 % de plus par
   vente hors de l'Union si Managed Payments ; aucun domaine acheté.
-- **À régler avant de commencer :** son instruction pour la construction.
+- **À régler avant d'ouvrir :** les cases « Avant » de `app/README.md`, « Langues : mettre en ligne », et sa demande pour chacun des deux moments.
 
 ## Hors de la première livraison
 

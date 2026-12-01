@@ -115,7 +115,8 @@ effacée du coin de la couverture d'« Électro Nick » (`scripts/v0/marque.ts`)
 npm run verifier        # types, règles de code, tests du domaine et du chiffrement
 npm run test:base       # droits et règles d'accès, contre la base locale
 npm run test:livre      # le livre composé par Chromium, relu dans le PDF produit, sans base
-npm run test:parcours   # parcours joués dans Chromium, contre l'application compilée
+npm run test:parcours   # parcours joués dans Chromium, contre l'application compilée (français, langues fermées, 25 minutes)
+npm run test:parcours:langues   # les vingt parcours des langues et l'ouverture, langues ouvertes (deux minutes)
 npm run captures        # captures des écrans, dans test-results/captures/
 ```
 
@@ -280,6 +281,119 @@ base :
 4. `npm run verifier:production` dit alors « Les inscriptions sont ouvertes » et « Une
    adresse se confirme avant d'entrer ».
 
+## Langues : mettre en ligne
+
+La seule marche à suivre de l'ouverture (F16, lot 12, 1er décembre 2026) ; les lots 6 à 11, plus bas, gardent le détail de chaque
+réglage et sont cités par « lot 6, point 2 ». **Rien n'est fait.** Deux moments : pousser le code, langues fermées ; puis ouvrir. Chacun à la demande
+du porteur. Les commandes se lancent depuis `V1/app`, Docker ouvert ; celles qui touchent à la vraie base reviennent au porteur si le contrôle des permissions les refuse à Claude.
+
+### Avant, sans effet sur le site (le porteur, dans l'ordre qu'il veut)
+
+- [ ] **Vercel, la place.** Usage, « Deployment Storage » : l'offre gratuite donne 10 Go pour tous les déploiements gardés, et un dépassement bloque les suivants
+  ([documentation](https://vercel.com/docs/deployment-storage)). Chaque déploiement portera environ 660 Mo de fichiers publics (230 aujourd'hui). Settings, Build and Deployment,
+  Deployment Retention Policy : passer de 30 jours à 1 jour, pour les quatre sortes ; les trois dernières productions restent gardées de toute façon.
+- [ ] **Vercel, `onceuponaclassroom.com` et son `www` :** Settings, Domains, Edit, « Redirect to » en **307** au lieu de 308 : un 308 reste dans la mémoire des navigateurs qui l'ont vu.
+- [ ] **Amazon SES et OVH :** domaine d'envoi et `contact@onceuponaclassroom.com` (lot 6, points 1 à 3).
+- [ ] **Search Console et OVH :** la propriété `onceuponaclassroom.com` (lot 8, point 1).
+- [ ] **Stripe :** l'accès à Managed Payments (lot 7, points 1 et 2) ; l'essai (points 3 et 4) seulement s'il est accordé.
+- [ ] **Supabase :** les adresses de retour (lot 6, point 5).
+
+### Moment 1 — le code, langues fermées
+
+Ce que le site français gagne aussitôt, et rien d'autre : la fiche « Recherche sur Les passeurs de brume » aux bons numéros ; la page « Écrire en langue étrangère », au pied et sous une
+question de l'« Aide » ; « Langue et papier » dans « Mon compte », la ligne « Livre en français · Modifier » d'un nouveau projet, « Écrans des élèves en français » d'une classe ; les trois retouches des courriels
+(lot 6, point 4) ; la ligne « le pays de l'acheteur » de la Confidentialité. Aucune adresse, aucun lien ni `hreflang` des langues (vérifié, plan, lot 12).
+
+1. *Claude :* `npm run verifier` et `npm run test:base` ; `git status` propre ; `git fetch`, et `origin/main` n'a pas bougé.
+2. *Claude ou lui :* la sauvegarde de la nuit est passée (GitHub, Actions) — elle seule garde les images —, puis
+
+   ```bash
+   npm run sauvegarder
+   ```
+
+3. *Claude ou lui :* les migrations à blanc. Il doit en annoncer **neuf**, dans cet ordre : `langues`, `format_du_papier`, `langue_et_fuseau_des_classes`, `langue_du_livre`, `mots_cles_des_images`,
+   `langues_du_livre_principales`, `voie_des_paiements`, `ventes_a_verifier`, `langue_des_livres_publies`. Toute autre liste : s'arrêter.
+
+   ```bash
+   npm run production:schema
+   ```
+
+   Puis pour de bon. Hors des heures de classe de préférence ; elles prennent quelques secondes, et le site en ligne tient sur la base migrée (joué, plan, lot 12).
+
+   ```bash
+   npm run production:schema -- --oui
+   ```
+
+4. *Claude ou lui :* **un seul** envoi de `main` (environ 540 Mo ; plus gros fichier 17 Mo ; GitHub refuse un envoi de plus de 2 Gio et un fichier de plus de 100 Mio). À 10 Mbit/s montants, compter huit minutes.
+   Un seul, parce que l'offre gratuite de Vercel ne sait revenir qu'au déploiement **précédent** : des envois en tranches effaceraient ce retour.
+
+   ```bash
+   git -C /Users/nicou/Projets/you-are-a-hero/V1 push origin main
+   ```
+
+   *Si l'envoi casse* (coupure, erreur 408 ou 500) : le relancer ; s'il casse encore, envoyer d'abord les fichiers par tranches dans des étiquettes, que Vercel ne déploie pas (à constater), puis `main`, qui n'a
+   plus rien à envoyer, et retirer les étiquettes :
+
+   ```bash
+   cd /Users/nicou/Projets/you-are-a-hero/V1 && n=0; for c in $(git rev-list --reverse origin/main..main | awk 'NR%6==0'); do n=$((n+1)); git push origin $c:refs/tags/envoi-$n || break; done
+   ```
+
+5. *Lui :* Vercel, le déploiement est « Ready » (45 minutes au plus ; 3 à 5 d'ordinaire).
+6. *Claude ou lui :* `npm run verifier:production`.
+7. *Les deux, cinq minutes :* l'accueil, l'« Aide », `/bibliotheque`, un livre partagé (son lien), l'entrée de la classe, une scène d'élève, « Imprimer et partager » d'un vrai livre — il ne doit **pas** dire « Le livre a changé depuis le PDF définitif » —, « Mon compte ».
+   `https://iletaituneclasse.com/de` et `/library` sont introuvables.
+8. *Lui, quand il veut :* **Supabase, les gabarits** (lot 6, point 4) ; les mots-clés de la bibliothèque d'images, payants (0,2 centime par image), à blanc puis avec `--oui` :
+
+   ```bash
+   npm run bibliotheque:mots -- --production
+   ```
+
+**Retour en arrière du moment 1 :** Vercel, « Instant Rollback » vers le déploiement précédent ; la base reste migrée, l'ancien code y tient. Ensuite, un `git push` ne remplace plus la production : promouvoir un
+déploiement à la main (« Promote ») une fois corrigé. Ne jamais restaurer la vraie base pour cela : elle effacerait le travail fait entre-temps.
+
+### Moment 2 — ouvrir
+
+Le moment 1 est en ligne depuis un jour au moins, sans incident ; les cases « Avant » sont cochées (sans Stripe ni SES, voir plus bas).
+
+1. *Claude ou lui :* `npm run sauvegarder`. Charger les livres, encore privés dans son compte (lot 11) :
+
+   ```bash
+   npm run livres:traduits -- --charger --production adresse@du.porteur
+   ```
+
+2. *Lui, Vercel, Environment Variables (Production) :* `LANGUES_OUVERTES` = `1`, `COURRIEL_EXPEDITEUR_LANGUES`, `SECRET_COURRIELS_DU_COMPTE` (lot 6, point 6). Elles n'agissent qu'au prochain déploiement.
+3. *Lui, Vercel, Domains :* `onceuponaclassroom.com` de « Redirect to » à Production ; `www` renvoie vers `onceuponaclassroom.com`.
+4. *Lui, Vercel, Deployments :* « Redeploy » du déploiement de production. C'est l'ouverture. Aucun DNS ne change.
+5. *Claude, fenêtre privée :* `onceuponaclassroom.com`, `/de`, `/es`, `/it`, `/help`, `/de/hilfe`, `/de/klasse`, `/robots.txt`, `/sitemap.xml`, `/de/llms.txt` ; le pied de `iletaituneclasse.com` propose les cinq langues, et sa page est
+   inchangée ; `view-source` de l'accueil : cinq `hreflang` et `x-default` vers l'anglais.
+6. *Lui, Supabase :* le hook d'envoi, aussitôt essayé (lot 6, point 7).
+7. *Claude ou lui :* publier les douze livres, puis les poser sur l'accueil (lot 11) ; chaque commande à blanc, puis avec `--oui` :
+
+   ```bash
+   npm run livres:traduits -- --publier --production adresse@du.porteur
+   ```
+
+   ```bash
+   npm run livres:traduits -- --accueil --production adresse@du.porteur
+   ```
+
+8. *Lui, un vrai compte :* s'inscrire sur `onceuponaclassroom.com/de` avec une autre adresse ; le courriel est en allemand, de `no-reply@onceuponaclassroom.com`, son lien revient au site allemand ; « Continuer avec Google » de même. Supprimer ce compte.
+9. *Lui, administration :* « Ventes hors de l'Union », Allumer, seulement si Stripe a accordé Managed Payments (lot 7, point 7).
+10. *Lui, Search Console :* les plans de site et l'indexation (lot 8, points 2 et 3).
+
+**S'il manque une case « Avant » :** sans SES, ne pas poser `COURRIEL_EXPEDITEUR_LANGUES` ni allumer le hook — les courriels partent, traduits, de `ne-pas-repondre@iletaituneclasse.com` ; sans Stripe, laisser l'interrupteur éteint — hors de l'Union, « pas encore
+dans ce pays », sauf un compte français ; sans Search Console, rien ne manque au visiteur.
+
+**À constater les jours suivants :** le premier achat d'un compte d'une autre langue et son avis (Stripe, Webhooks, 200) ; la sauvegarde de la nuit (elle télécharge maintenant un dépôt de 1,3 Go) ; Vercel, Usage : place et transfert (100 Go par mois,
+soit environ 6 000 lectures complètes d'une vidéo de 17 Mo ; au-delà, le site est mis en pause) ; Search Console, les pages indexées sous quelques semaines.
+
+**Refermer les langues :** dans cet ordre, Supabase (hook éteint, si l'incident vient des courriels), Vercel (`LANGUES_OUVERTES` effacée, « Redeploy » ; ou « Instant Rollback » si l'ouverture est le dernier déploiement), Domains
+(`onceuponaclassroom.com` « Redirect to » `iletaituneclasse.com`, 307), administration (« Ventes hors de l'Union » éteint, retirer les livres traduits qu'on ne veut plus montrer). Rien ne se perd : les comptes des autres langues entrent par `iletaituneclasse.com/entree` et y
+gardent leurs écrans et leurs livres ; seules les affiches de classe déjà imprimées en `onceuponaclassroom.com/…` ne mènent plus à l'entrée.
+
+**Plus tard, si la place ou le transfert coince :** les vidéos (540 Mo) hors du déploiement, que Vercel recommande de ne pas y mettre
+([documentation](https://vercel.com/docs/deployment-storage/optimize)) ; son stockage Blob gratuit, 1 Go et 10 Go de transfert par mois, serait dix fois plus étroit que l'offre actuelle.
+
 ## Langues, lot 6 : les courriels et les comptes
 
 Les courriels du site et du compte partent dans la langue du compte (F16.9, F16-AC31).
@@ -299,7 +413,7 @@ En local le hook reste éteint : les gabarits arrivent dans Mailpit.
 
 Réglages à faire par le porteur, dans cet ordre. Aucune clé ne passe dans la conversation.
 **Les points 1 à 4 peuvent se faire avant l'ouverture, sans effet sur le site français ;
-les points 5 à 8 se font à l'ouverture (lot 12).**
+les points 5 à 8 se font à l'ouverture, à leur place dans [« Langues : mettre en ligne »](#langues--mettre-en-ligne).**
 
 1. **AWS, Amazon SES, région Paris (`eu-west-3`).** Identities, Create identity, Domain
    `onceuponaclassroom.com`, Easy DKIM (RSA 2048). Dans l'identité, « Custom MAIL FROM
@@ -339,7 +453,7 @@ les points 5 à 8 se font à l'ouverture (lot 12).**
 6. **Vercel.** Settings, Domains : `onceuponaclassroom.com` passe de « Redirect to » à
    Production ; `www.onceuponaclassroom.com` renvoie vers `onceuponaclassroom.com`.
    Environment Variables (Production) :
-   - `LANGUES_OUVERTES` = `1` (l'ouverture elle-même, lot 12) ;
+   - `LANGUES_OUVERTES` = `1` (l'ouverture elle-même) ;
    - `COURRIEL_EXPEDITEUR_LANGUES` = `Once Upon a Classroom <no-reply@onceuponaclassroom.com>`
      (seulement une fois le point 1 vérifié) ; tant qu'elle manque, tout part de l'expéditeur
      français, sans adresse de réponse ;
@@ -379,7 +493,7 @@ LANGUES_OUVERTES=1 npm run captures -- langues-paiement
 
 Réglages à faire par le porteur, dans cet ordre, aucune clé dans la conversation. **Les points
 1 à 4 peuvent se faire avant l'ouverture, sans effet sur le site français ; les points 5 à 7 se
-font à l'ouverture (lot 12).** L'acceptation des conditions de Stripe revient à la
+font à l'ouverture, à leur place dans [« Langues : mettre en ligne »](#langues--mettre-en-ligne).** L'acceptation des conditions de Stripe revient à la
 micro-entreprise.
 
 1. **Stripe, mode réel, l'accès.** Ouvrir https://dashboard.stripe.com/settings/managed-payments :
@@ -443,7 +557,7 @@ Les deux tournent contre le serveur local, sans aucun appel d'IA (`LANGUE=de` po
 langue ; `VUE=suivi` pour quelques captures).
 
 Réglages à faire par le porteur. **Le point 1 peut se faire avant l'ouverture, sans effet ; les
-points 2 à 4 après le déploiement d'ouverture (lot 12).**
+points 2 à 4 après l'ouverture, à leur place dans [« Langues : mettre en ligne »](#langues--mettre-en-ligne).**
 
 1. **Search Console** (https://search.google.com/search-console) : « Ajouter une propriété », type
    « Domaine », `onceuponaclassroom.com`. Google donne une ligne `google-site-verification=…`.
@@ -517,27 +631,8 @@ Un texte français retouché dans un instantané fait échouer `livres-traduits.
 La couverture, les contrôles, l'aperçu et le PDF d'un livre traduit, par les fonctions du serveur : `scripts/exemples/atelier-langues.ts` (la couverture est un vrai appel,
 environ 3 centimes). Les écrans : `npx playwright test --config playwright.local.config.ts langues-bibliotheque`.
 
-**Mise en ligne, à la demande du porteur, dans cet ordre** (depuis `V1/app` ; chaque commande sans `--oui` dit ce qu'elle ferait) :
-
-1. `npm run sauvegarder`, puis `npm run production:schema`, et `-- --oui` (toutes les migrations des langues, `langue_des_livres_publies` comprise) ;
-2. pousser le code et attendre Vercel : l'ancienne page montrerait les livres traduits au milieu des français ;
-3. charger les douze livres (environ 50 Mo d'images), cinq minutes :
-
-```bash
-npm run livres:traduits -- --charger --production adresse@du.porteur
-```
-
-4. les publier, **au moment de l'ouverture** : la bibliothèque française gagne aussitôt « Autres langues » :
-
-```bash
-npm run livres:traduits -- --publier --production adresse@du.porteur
-```
-
-5. les poser sur l'accueil de leur langue (« Les passeurs » et le hérisson) :
-
-```bash
-npm run livres:traduits -- --accueil --production adresse@du.porteur
-```
+**Mise en ligne :** à quel moment lancer ces commandes, « Langues : mettre en ligne », moment 2. Chacune sans `--oui` dit ce qu'elle ferait : `--charger` (environ 50 Mo d'images, cinq minutes), après le code du
+moment 1, l'ancienne page montrant les livres traduits au milieu des français ; `--publier`, à l'ouverture, la bibliothèque française gagnant aussitôt « Autres langues » ; `--accueil` pose « Les passeurs » et le hérisson.
 
 `--publier` fige chaque livre comme « Proposer », refuse celui qu'une étape bloque, et publie **sans la relecture de l'IA ni la file**, comme `bibliotheque:accueil`. Par l'écran, ce
 serait douze propositions, douze relectures payantes (0,04 dollar mesuré pour le hérisson, environ 0,6 dollar estimé pour les douze) et douze clics « Publier ». Une commande relancée ne refait pas ce qui est fait ;

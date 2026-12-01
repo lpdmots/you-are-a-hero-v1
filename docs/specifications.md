@@ -14967,6 +14967,8 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
   accès d'un élève ; écriture d'une scène ; PDF du livre ; achat d'étoiles en
   mode d'essai), écrits au plan et lancés seulement sur sa demande, avant
   l'ouverture. Sa règle tient : aucun parcours sans sa demande.
+  *(Écrits et joués le 1er décembre 2026, lot 12, sur sa demande : une seule écriture jouée dans les quatre langues, l'achat par
+  la simulation, Stripe n'étant jamais appelé ; douze de plus vérifient l'ouverture. Commande à part, `npm run test:parcours:langues`.)*
 
 **Critères d'acceptation.** Les exemples prennent Mrs Hughes, enseignante à
 Leeds, Frau Becker à Munich, M. Martin, professeur d'allemand à Lyon, et
@@ -15153,15 +15155,14 @@ la maestra Rossi à Bologne.
   deux livres imprimés de la classe du porteur, dits en français.
 
 **Questions ouvertes :** l'accès de ce compte Stripe à Managed Payments (à voir
-dans son tableau de bord, F16.7) ; les pays que le marchand ne couvre pas ; la marque « Once Upon a
-Classroom », sans enregistrement trouvé le 28 novembre 2026 par une recherche
-rapide (« Once Upon a Time Academy », crèche, et « Tales from the
-Classroom » en sont les plus proches), à vérifier dans les bases USPTO,
-EUIPO et WIPO avant l'ouverture ; la dictée d'ElevenLabs pour les huit
+dans son tableau de bord, F16.7) ; les pays que le marchand ne couvre pas ; la dictée d'ElevenLabs pour les huit
 langues du second rang ; les signes de Playwrite FR Trad pour les titres
 allemands, espagnols et italiens (ß, ñ, ü, accents), sinon la cursive du
 pays pour ces titres ; l'acceptation du site par la *Carta del docente*
 italienne, hypothèse de l'étude de marché.
+
+**Marque, vérifiée le 1er décembre 2026 :** aucune marque « Once Upon a Classroom » identique dans les bases de l'USPTO, de TMview, de l'EUIPO, de
+l'INPI et de l'OMPI ; UKIPO non consulté ; le détail est au [plan](plan.md#langues-f16-28-novembre-2026), lot 12. Le nom est décidé.
 
 **Hors de cette livraison :** les écrans en portugais, en néerlandais ou
 dans les autres langues du second rang ; le Brésil ; d'autres monnaies que

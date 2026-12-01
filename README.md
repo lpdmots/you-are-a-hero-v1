@@ -80,7 +80,9 @@ lot 9 » ; ses sept précisions confirmées par lui le 30 novembre 2026) ; **lot
 « Livres d'exemple et bibliothèque » autorisé et construit en local le 1er décembre 2026** (les trois livres réécrits dans quatre langues, leurs douze couvertures pour 0,36 dollar, menés au PDF définitif ; un rayon
 par langue et « Autres langues », deux livres d'accueil par langue, fiches de recherche accordées, commandes de mise en ligne à blanc, migration
 `langue_des_livres_publies` en base locale seulement, le français inchangé, rien poussé ; marche à suivre dans [app/README.md](app/README.md), « Langues,
-lot 11 ») ; ses huit précisions confirmées par le porteur le même jour ; le lot 12 attend son instruction.
+lot 11 ») ; ses huit précisions confirmées par le porteur le même jour ; **lot 12 « Essai de bout en bout » autorisé et fait en local le 1er décembre 2026** (suite française verte deux fois, langues fermées, vingt parcours
+des langues et douze pour l'ouverture, verts deux fois ; les neuf migrations éprouvées sur une base à part et le code en ligne tenant sur la base migrée ; un blocage du déploiement trouvé et corrigé ; aucune marque identique ; relecture finale 8,5 à 9 sur 10 ;
+[app/README.md](app/README.md), « Langues : mettre en ligne », seule marche à suivre) : **les douze lots sont construits en local, rien n'est en ligne, la mise en ligne attend sa demande.**
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et
