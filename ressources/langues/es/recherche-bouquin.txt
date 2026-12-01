@@ -8,34 +8,34 @@ fr: Explorer les chemins
 es: Explorar los caminos
 
 fr: Lis et joue une première fois. Puis garde le livre ouvert : retourne dans les passages pour explorer d’autres chemins.
-es: Lee y juega una primera vez. Después, deja el libro abierto: vuelve a las escenas para explorar otros caminos.
+es: Lee y juega una primera vez. Después, deja el libro abierto: vuelve a las secciones para explorar otros caminos.
 
 fr: <span class="n">1</span>Je reconstruis le début
 es: <span class="n">1</span>Reconstruyo el principio
 
 fr: Explore tous les chemins de « Qui a pris le livre ? » jusqu’au couloir noir. Écris les noms proposés dans les cases. Utilise chaque nom une fois. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
-es: Explora todos los caminos desde «¿Quién se llevó el libro?» hasta el pasillo oscuro. Escribe los nombres en las casillas. Usa cada nombre una vez. <span class="aller" title="Escena que hay que releer en el libro">n.º 24</span>
+es: Explora todos los caminos desde «¿Quién se ha llevado el libro?» hasta el pasillo oscuro. Escribe los nombres en las casillas. Usa cada nombre una vez. <span class="aller" title="Escena que hay que releer en el libro">n.º 24</span>
 
 fr: <strong>Scènes à placer :</strong> Pacha le chat ? · Le couloir noir · Cracher du feu · Jacasse la pie ? · Voler · La porte fermée · Raté : il retombe · Miette la souris ? · Passer dessous
-es: <strong>Escenas para colocar:</strong> ¿Pacha el gato? · El pasillo oscuro · Escupir fuego · ¿Jacasse la urraca? · Volar · La puerta cerrada · Falla: se cae · ¿Miette la ratona? · Pasar por debajo
+es: <strong>Escenas para colocar:</strong> ¿Pachá el gato? · El pasillo oscuro · Escupir fuego · ¿Cháchara la urraca? · Volar · La puerta cerrada · Falla: se cae · ¿Miette la ratona? · Pasar por debajo
 
 fr: Une case représente une scène. Une flèche indique où le récit peut continuer.
 es: Una casilla representa una escena. Una flecha indica por dónde puede seguir el relato.
 
 fr: L’arbre du début : depuis « Qui a pris le livre ? », trois chemins (Pacha le chat, Miette la souris, Jacasse la pie) se retrouvent à la porte fermée ; de la porte, « Passer dessous », « Cracher du feu », « Voler » (puis « Raté : il retombe ») et la chaise, tout droit, mènent tous au couloir noir
-es: El árbol del principio: desde «¿Quién se llevó el libro?», tres caminos (Pacha el gato, Miette la ratona, Jacasse la urraca) se juntan en la puerta cerrada; desde la puerta, «Pasar por debajo», «Escupir fuego», «Volar» (y después «Falla: se cae») y la silla, en línea recta, llevan todos al pasillo oscuro
+es: El árbol del principio: desde «¿Quién se ha llevado el libro?», tres caminos (Pachá el gato, Miette la ratona, Cháchara la urraca) se juntan en la puerta cerrada; desde la puerta, «Pasar por debajo», «Escupir fuego», «Volar» (y después «Falla: se cae») y la silla, en línea recta, llevan todos al pasillo oscuro
 
 fr: Qui a pris le livre ?
-es: ¿Quién se llevó el libro?
+es: ¿Quién se ha llevado el libro?
 
 fr: Pacha le chat ?
-es: ¿Pacha el gato?
+es: ¿Pachá el gato?
 
 fr: Miette la souris ?
 es: ¿Miette la ratona?
 
 fr: Jacasse la pie ?
-es: ¿Jacasse la urraca?
+es: ¿Cháchara la urraca?
 
 fr: La porte fermée
 es: La puerta cerrada
@@ -86,7 +86,7 @@ fr: « Bouquin descend de l’étagère. » <span class="aller" title="Scène à
 es: «Bouquin baja del estante». <span class="aller" title="Escena que hay que releer en el libro">n.º 1</span>
 
 fr: « À ton avis, qui a pris le livre ? » <span class="aller" title="Scène à relire dans le livre">n° 24</span>
-es: «En tu opinión, ¿quién se llevó el libro?» <span class="aller" title="Escena que hay que releer en el libro">n.º 24</span>
+es: «Y tú, ¿quién crees que se ha llevado el libro?» <span class="aller" title="Escena que hay que releer en el libro">n.º 24</span>
 
 fr: Dans cette histoire, qui est le héros ? <span class="cases"><span class="cocher">le lecteur (« tu »)</span><span class="cocher coche">un personnage (« il » ou « elle »)</span></span>
 es: En esta historia, ¿quién es el héroe? <span class="cases"><span class="cocher">el lector («tú»)</span><span class="cocher coche">un personaje («él» o «ella»)</span></span>
@@ -95,7 +95,7 @@ fr: Le récit est au : <span class="cases"><span class="cocher coche">présent</
 es: El relato está en: <span class="cases"><span class="cocher coche">presente</span><span class="cocher">pasado</span></span>
 
 fr: Dans la seconde phrase, « ton » désigne <span class="rep">le lecteur</span>.
-es: En la segunda frase, «tu» se refiere <span class="rep">al lector</span>.
+es: En la segunda frase, «tú» se refiere <span class="rep">al lector</span>.
 
 fr: Il était une classe
 es: Once Upon a Classroom
@@ -113,10 +113,10 @@ fr: <span class="n">3</span>Je repère comment continuer
 es: <span class="n">3</span>Descubro cómo seguir
 
 fr: Peu à peu, les yeux de Bouquin s’habituent au noir. Par terre, dans la poussière, il découvre une longue trace : Miette a traîné le livre jusqu’ici. <span class="indice surligne">Il doit être bien lourd pour elle !</span> Bouquin la suit sur la pointe des pattes, jusqu’au bout du couloir. Là, le concierge a passé le balai : la trace s’arrête net.
-es: Poco a poco, los ojos de Bouquin se acostumbran a la oscuridad. En el suelo, entre el polvo, descubre un largo rastro: Miette ha arrastrado el libro hasta aquí. <span class="indice surligne">¡Debe de pesarle mucho!</span> Bouquin lo sigue de puntillas hasta el final del pasillo. Allí, el conserje ha barrido: el rastro se corta de golpe.
+es: Poco a poco, los ojos de Bouquin se acostumbran a la oscuridad. En el suelo, entre el polvo, descubre un rastro largo: Miette ha arrastrado el libro hasta aquí. <span class="indice surligne">¡Debe de pesarle muchísimo!</span> Bouquin sigue el rastro de puntillas hasta el final del pasillo. Allí, el conserje ha pasado la escoba: ¡se acabó la pista!
 
 fr: Bouquin regarde autour de lui. Trois chemins s’offrent à lui. L’escalier monte à l’étage. Juste devant, c’est la loge du concierge, <span class="indice surligne">où habite Pacha</span>. Et sur sa droite, il y a la porte de la bibliothèque.
-es: Bouquin mira a su alrededor. Se abren tres caminos ante él. La escalera sube al piso de arriba. Justo enfrente está el cuarto del conserje, <span class="indice surligne">donde vive Pacha</span>. Y a su derecha, la puerta de la biblioteca.
+es: Bouquin mira a su alrededor. Tiene delante tres caminos. La escalera sube al piso de arriba. Justo enfrente está el cuarto del conserje, <span class="indice surligne">donde vive Pachá</span>. Y a su derecha, la puerta de la biblioteca.
 
 fr: Monter l’escalier : va au <span class="numero-repere">16</span>.
 es: Subir la escalera: ve al <span class="numero-repere">16</span>.
@@ -176,7 +176,7 @@ fr: J’irais : c’est la piste la plus probable si on écarte les deux autres.
 es: Iría: es el camino más probable si se descartan los otros dos.
 
 fr: On juge ici les pistes pour retrouver Miette. Accepter toute formulation qui relie le choix aux indices : le poids du livre, la présence de Pacha, puis l’élimination des deux autres pistes.
-es: Aquí se valoran los caminos para encontrar a Miette. Aceptar toda formulación que relacione la opción con las pistas: el peso del libro, la presencia de Pacha y el descarte de los otros dos caminos.
+es: Aquí se valoran los caminos para encontrar a Miette. Aceptar toda formulación que relacione la opción con las pistas: el peso del libro, la presencia de Pachá y el descarte de los otros dos caminos.
 
 fr: Recherche · page 2 sur 4 · iletaituneclasse.com/bibliotheque
 es: Investigación · página 2 de 4 · onceuponaclassroom.com/es/biblioteca
@@ -194,19 +194,19 @@ fr: Sur le bureau · Lis l’extrait. <span class="aller" title="Scène à relir
 es: Sobre el escritorio · Lee el fragmento. <span class="aller" title="Escena que hay que releer en el libro">n.º 24</span>
 
 fr: Dans cette poudre, Bouquin découvre de toutes petites traces de pattes, avec <span class="indice">un long trait fin qui court entre elles</span>.
-es: En ese polvo, Bouquin descubre unas huellas diminutas, con <span class="indice">una larga línea fina que corre entre ellas</span>.
+es: En ese polvo, Bouquin descubre unas huellas diminutas, con <span class="indice">una línea larga y fina que corre entre ellas</span>.
 
 fr: Souligne l’indice. Quel suspect te fait-il choisir ? Explique.
 es: Subraya la pista. ¿A qué sospechoso te hace elegir? Explícalo.
 
 fr: Miette : le long trait fait penser à la queue de la souris.
-es: A Miette: la larga línea fina recuerda a la cola de la ratona.
+es: A Miette: la línea larga y fina recuerda a la cola de la ratona.
 
 fr: Au pied de la lampe · Souviens-toi du début du livre. <span class="aller" title="Scène à relire dans le livre">n° 17</span>
 es: Al pie de la lámpara · Recuerda el principio del libro. <span class="aller" title="Escena que hay que releer en el libro">n.º 17</span>
 
 fr: Au pied de la lampe, Bouquin découvre trois pistes. La première est semée de miettes de papier bleu, la deuxième de feuilles de classeur, la troisième de miettes de papier rouge.
-es: Al pie de la lámpara, Bouquin descubre tres rastros. El primero es de miguitas de papel azul; el segundo, de hojas de carpeta; el tercero, de miguitas de papel rojo.
+es: Al pie de la lámpara, Bouquin descubre tres rastros. El primero es de miguitas de papel azul; el segundo, de hojas sueltas; el tercero, de miguitas de papel rojo.
 
 fr: Je suivrais <span class="rep">les miettes rouges</span>.
 es: Yo seguiría <span class="rep">las miguitas rojas</span>.
@@ -224,7 +224,7 @@ fr: Quel indice avertit Bouquin qu’allumer la lumière est risqué ?
 es: ¿Qué pista avisa a Bouquin de que encender la luz es arriesgado?
 
 fr: La télévision et sa lueur bleue indiquent que le concierge est encore là.
-es: La televisión y su luz azul indican que el conserje sigue allí.
+es: La televisión y su luz azul indican que el conserje sigue ahí.
 
 fr: Faire préciser le lien à l’oral : la lumière peut attirer le concierge, qui risque de découvrir Bouquin.
 es: Hacer que precisen la relación oralmente: la luz puede atraer al conserje, que podría descubrir a Bouquin.
@@ -233,13 +233,13 @@ fr: <span class="n">6</span>Je découvre ce que décide le dé
 es: <span class="n">6</span>Descubro lo que decide el dado
 
 fr: Avant de choisir de voler vers la poignée, sait-on déjà que Bouquin vole mal ? Quel passage nous l’apprend ?
-es: Antes de elegir volar hacia la manija, ¿se sabe ya que Bouquin vuela mal? ¿Qué escena nos lo dice?
+es: Antes de elegir volar hacia el picaporte, ¿se sabe ya que Bouquin vuela mal? ¿Qué sección nos lo dice?
 
 fr: Oui. Au début, Jacasse se moque de lui : ses ailes sont trop petites pour bien voler.
-es: Sí. Al principio, Jacasse se burla de él: sus alas son demasiado pequeñas para volar bien.
+es: Sí. Al principio, Cháchara se burla de él: sus alas son demasiado pequeñas para volar bien.
 
 fr: Relis ensuite le passage où Bouquin vole vers la poignée, puis complète le tableau. <span class="aller" title="Scène à relire dans le livre">n° 23</span>
-es: Relee después la escena en la que Bouquin vuela hacia la manija y completa la tabla. <span class="aller" title="Escena que hay que releer en el libro">n.º 23</span>
+es: Relee después la sección en la que Bouquin vuela hacia el picaporte y completa la tabla. <span class="aller" title="Escena que hay que releer en el libro">n.º 23</span>
 
 fr: Résultat du dé
 es: Resultado del dado
@@ -257,7 +257,7 @@ fr: 3, 4, 5 ou 6
 es: 3, 4, 5 o 6
 
 fr: Il atteint la poignée et ouvre la porte.
-es: Llega a la manija y abre la puerta.
+es: Llega al picaporte y abre la puerta.
 
 fr: <strong>À l’oral.</strong> Pourquoi peut-on dire que voler est un choix risqué ?
 es: <strong>Para comentar en clase.</strong> ¿Por qué se puede decir que volar es una opción arriesgada?
@@ -323,7 +323,7 @@ fr: Bouquin arrive trop tard
 es: Bouquin llega demasiado tarde
 
 fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
-es: Miette se comió las últimas páginas. Bouquin escribe un nuevo final.
+es: Miette se ha comido las últimas páginas. Bouquin escribe un nuevo final.
 
 fr: Après la fin où Bouquin arrive trop tard, que peux-tu faire pour essayer un autre chemin ?
 es: Después del final en el que Bouquin llega demasiado tarde, ¿qué puedes hacer para probar otro camino?

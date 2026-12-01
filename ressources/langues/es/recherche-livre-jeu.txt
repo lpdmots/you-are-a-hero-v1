@@ -138,7 +138,7 @@ fr: Scène : <span class="rep scene">La porte fermée</span>
 es: Escena: <span class="rep scene">La puerta cerrada</span>
 
 fr: Voler jusqu’à la poignée.
-es: Volar hasta la manija.
+es: Volar hasta el picaporte.
 
 fr: Comment réagir ?
 es: ¿Cómo reaccionar?
@@ -156,7 +156,7 @@ fr: Souvent, un indice aide à choisir : une phrase lue dans la scène ou plus t
 es: Muchas veces, una pista ayuda a elegir: una frase de la escena o de antes, un detalle de una imagen. Da un ejemplo de tu libro: copia la pista y explica cómo ayuda. Si no hay ninguna, escríbelo.
 
 fr: Sur le lac, le père de Lou a dit plus tôt : « L’eau qui frissonne cache des dents. » Cela avertit Lou des rochers et l’aide à choisir l’eau sombre.
-es: En el lago, el padre de Lou había dicho antes: «El agua que tiembla esconde dientes». Eso avisa a Lou de las rocas y lo ayuda a elegir el agua oscura.
+es: En el lago, el padre de Lou había dicho antes: «Agua que tiembla, dientes esconde». Eso avisa a Lou de las rocas y lo ayuda a elegir el agua oscura.
 
 fr: Exemples tirés des « Passeurs de brume » et de « Bouquin mène l’enquête ». Les trois questions reprennent trois des pistes de la leçon 2 (explorer, changer de méthode, adopter une attitude). « Fait avancer » et « coûte quelque chose » peuvent être cochées ensemble. « Rien » : un choix au hasard, sans rien pour décider, que la leçon 1 juge injuste s’il mène à une mauvaise fin.
 es: Son ejemplos. Las tres preguntas retoman tres de las ideas de la lección 2 (explorar, cambiar de método, adoptar una actitud). «Hace avanzar» y «cuesta algo» se pueden marcar a la vez. «Nada»: una opción al azar, sin nada para decidir, que la lección 1 considera injusta si lleva a un mal final.
@@ -208,7 +208,7 @@ fr: Trouve un choix qui tourne mal pour le héros. Que lui arrive-t-il ?
 es: Busca una opción que le salga mal al héroe. ¿Qué le pasa?
 
 fr: Voler vers la poignée : si le dé donne 1 ou 2, Bouquin retombe et perd du temps.
-es: Volar hacia la manija: si sale 1 o 2 en el dado, Bouquin se cae y pierde tiempo.
+es: Volar hacia el picaporte: si sale 1 o 2 en el dado, Bouquin se cae y pierde tiempo.
 
 fr: <strong>À l’oral.</strong> Un choix qui tourne mal fait-il toujours finir l’aventure ? Donne un exemple de ton livre.
 es: <strong>Para comentar en clase.</strong> Si una opción sale mal, ¿se acaba siempre la aventura? Da un ejemplo de tu libro.
@@ -238,7 +238,7 @@ fr: Le héros a-t-il une force ou une faiblesse qui compte dans un choix ? <span
 es: ¿Tiene el héroe un punto fuerte o un punto débil que influya en una opción? <span class="cases"><span class="cocher">sí</span><span class="cocher">no</span></span><br>Si es así, da un ejemplo.
 
 fr: Bouquin vole mal : voler vers la poignée est risqué, c’est le dé qui décide.
-es: Bouquin vuela mal: volar hacia la manija es arriesgado, lo decide el dado.
+es: Bouquin vuela mal: volar hacia el picaporte es arriesgado, lo decide el dado.
 
 fr: Le héros est le personnage dont le lecteur décide les actions. Avec « tu », le récit s’adresse au lecteur dans le rôle du héros.
 es: El héroe es el personaje cuyas acciones decide el lector. Con «tú», el relato se dirige al lector en el papel del héroe.
@@ -290,7 +290,7 @@ fr: Bouquin arrive trop tard
 es: Bouquin llega demasiado tarde
 
 fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
-es: Miette se comió las últimas páginas. Bouquin escribe un nuevo final.
+es: Miette se ha comido las últimas páginas. Bouquin escribe un nuevo final.
 
 fr: Après une fin, que peux-tu faire pour essayer un autre chemin ?
 es: Después de un final, ¿qué puedes hacer para probar otro camino?

@@ -156,7 +156,7 @@ fr: Souvent, un indice aide à choisir : une phrase lue dans la scène ou plus t
 de: Oft hilft ein Hinweis: ein Satz in der Szene oder davor, eine Einzelheit im Bild. Gib ein Beispiel aus deinem Buch: Schreib den Hinweis ab und erkläre, wie er hilft. Gibt es keinen, schreib das auf.
 
 fr: Sur le lac, le père de Lou a dit plus tôt : « L’eau qui frissonne cache des dents. » Cela avertit Lou des rochers et l’aide à choisir l’eau sombre.
-de: Vorher hat Lous Vater gesagt: „Wasser, das zittert, hat Zähne.“ Das warnt Lou auf dem See vor den Felsen. Er wählt das dunkle Wasser.
+de: Vorher hat Lous Vater gesagt: „Zitterndes Wasser versteckt seine Zähne.“ Das warnt Lou auf dem See vor den Felsen. Er wählt das dunkle Wasser.
 
 fr: Exemples tirés des « Passeurs de brume » et de « Bouquin mène l’enquête ». Les trois questions reprennent trois des pistes de la leçon 2 (explorer, changer de méthode, adopter une attitude). « Fait avancer » et « coûte quelque chose » peuvent être cochées ensemble. « Rien » : un choix au hasard, sans rien pour décider, que la leçon 1 juge injuste s’il mène à une mauvaise fin.
 de: Die Antworten sind Beispiele. Die drei Fragen greifen drei der fünf Ideen aus Merkblatt 2 auf (erkunden, anders vorgehen, eine Haltung wählen). „Bringt voran“ und „kostet etwas“ können zusammen angekreuzt werden. „Nichts“: eine Entscheidung auf gut Glück, die Merkblatt 1 unfair nennt, wenn sie zu einem schlechten Ende führt.
@@ -202,7 +202,7 @@ fr: Trouve un passage où la suite dépend d’un objet, d’un dé, d’un nomb
 de: Finde eine Stelle, an der es von einem Gegenstand, vom Würfel, von Punkten oder von einer Fähigkeit abhängt, wie es weitergeht. Wovon genau? Was passiert jeweils? Gibt es keine, schreib das auf.
 
 fr: « Si ton temps est à 3, va au 20. Sinon, va au 2. » La suite dépend du temps perdu : à 3, Bouquin arrive trop tard ; sinon, l’enquête continue.
-de: „Wenn deine Zeit bei 3 ist, lies weiter bei 20. Sonst lies weiter bei 2.“ Es hängt von der verlorenen Zeit ab: Bei 3 kommt Bouquin zu spät, sonst geht die Suche weiter.
+de: „Wenn deine Zeit auf 3 steht, lies weiter bei 20. Sonst lies weiter bei 2.“ Es hängt von der verlorenen Zeit ab: Steht sie auf 3, kommt Bouquin zu spät, sonst geht die Suche weiter.
 
 fr: Trouve un choix qui tourne mal pour le héros. Que lui arrive-t-il ?
 de: Finde eine Entscheidung, die für den Helden schlecht ausgeht. Was passiert ihm?
@@ -290,7 +290,7 @@ fr: Bouquin arrive trop tard
 de: Bouquin kommt zu spät
 
 fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
-de: Miette hat die letzten Seiten gefressen. Bouquin schreibt ein neues Ende.
+de: Miette hat die letzten Seiten aufgefressen. Bouquin schreibt ein neues Ende.
 
 fr: Après une fin, que peux-tu faire pour essayer un autre chemin ?
 de: Was kannst du nach einem Ende tun, um einen anderen Weg auszuprobieren?

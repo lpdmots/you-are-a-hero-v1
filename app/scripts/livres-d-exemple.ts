@@ -20,6 +20,14 @@
  * Le livre se recharge depuis cet instantané, tel qu'il était fini : textes, images, ordre et
  * numéros fixes, mise en page et étapes du Livre déclarées ; aucune aide n'est rappelée. Seul le
  * PDF définitif se refait, dans l'application. Rien d'autre n'est touché sur le compte.
+ *
+ * Dans une autre langue (F16.8, lot 11) : `--langue en`, `de`, `es` ou `it`, avec les mêmes commandes.
+ * La structure et les images restent celles de l'instantané français ; les textes et la couverture
+ * viennent de scripts/exemples/<livre>/langues/ (`exemples/langues.ts`).
+ *   npm run livres:exemple -- passeurs --langue de              charge le livre allemand
+ *   npm run livres:exemple -- passeurs --langue de --exporter   garde ce qui a changé depuis (textes, réglages, couverture)
+ *   npm run livres:exemple -- passeurs --langue de --controler  dit ce qui manque aux textes, sans base
+ *   npm run livres:exemple -- passeurs [--langue de] --comparer dit en quoi la base diffère de l'instantané, sans rien écrire
  */
 import { randomUUID } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -32,6 +40,7 @@ import { hasard, melangeInitial, type PlanNumerote } from "@/domaine/numeros";
 import { lireImage } from "@/serveur/images";
 import { adresseDeProduction, lireEnv, masquer, racine } from "./base-de-production";
 import type { Conception } from "./exemples/conception";
+import { auxIdentitesDuFrancais, defautsDe, differences, empreinteDe, fichierDe, langueTraduite, lireTraduction, parcourir, textesDe, traduire, type ImageGardee, type Instantane, type Traduction } from "./exemples/langues";
 import { livre as dragon } from "./exemples/dragon";
 import { livre as herisson } from "./exemples/herisson";
 import { livre as cormoran } from "./exemples/cormoran";
@@ -64,18 +73,51 @@ const retirerSeulement = options.includes("--retirer");
 const refaire = options.includes("--refaire") || retirerSeulement;
 const production = options.includes("--production");
 const oui = options.includes("--oui");
+const controler = options.includes("--controler");
+const comparer = options.includes("--comparer");
+const langueDite = options.includes("--langue") ? (options[options.indexOf("--langue") + 1] ?? "") : null;
+const langue = langueDite === null ? null : langueTraduite(langueDite);
 
+if (langueDite !== null && !langue) {
+  console.error("Langues des livres d'exemple : en, de, es, it.");
+  process.exit(1);
+}
+if (langue && brouillon) {
+  console.error("Le brouillon se fait en français : les autres langues reprennent son instantané.");
+  process.exit(1);
+}
 if (!cle) {
   console.error(`Nommez le livre : ${Object.keys(LIVRES).join(", ")}.`);
   process.exit(1);
 }
-if (production && (brouillon || exporter)) {
+if (production && (brouillon || exporter || comparer)) {
   console.error("Le brouillon et l'export se font en local seulement.");
   process.exit(1);
 }
 const livre = LIVRES[cle];
 const c = livre.conception;
 const dossier = resolve(racine, "scripts/exemples", livre.dossier);
+const lireInstantane = (): { fr: Instantane; traduction: Traduction | null; livre: Instantane } => {
+  const chemin = resolve(dossier, "livre.json");
+  if (!existsSync(chemin)) throw new Error(`L'instantané de « ${c.TITRE} » manque : écrivez d'abord le livre (« --brouillon »), puis « --exporter ».`);
+  const fr = JSON.parse(readFileSync(chemin, "utf8")) as Instantane;
+  const traduction = langue ? lireTraduction(dossier, langue) : null;
+  return { fr, traduction, livre: traduction ? traduire(fr, traduction) : fr };
+};
+/** Les titres sous lesquels le livre se retrouve sur le compte */
+const titres = (): string[] => (langue ? [lireTraduction(dossier, langue).textes.titre, ...(lireTraduction(dossier, langue).anciensTitres ?? [])] : [c.TITRE, ...(c.ANCIENS_TITRES ?? [])]);
+/** Le fichier d'une image : celles de l'instantané, ou la couverture de la langue */
+const fichierDeLImage = (i: ImageGardee) => resolve(dossier, i.fichier.startsWith("langues/") ? i.fichier : `images/${i.fichier}`);
+
+if (controler) {
+  if (!langue) throw new Error("« --controler » se demande avec « --langue ».");
+  const fr = JSON.parse(readFileSync(resolve(dossier, "livre.json"), "utf8")) as Instantane;
+  const t = lireTraduction(dossier, langue);
+  const defauts = defautsDe(fr, t);
+  if (t.source && t.source !== empreinteDe(textesDe(fr))) defauts.push("le français a changé depuis la traduction");
+  console.log(defauts.length ? defauts.join("\n") : `« ${t.textes.titre} » (${langue}) : ${Object.keys(t.textes).length} textes, aucun défaut.`);
+  process.exit(defauts.length ? 1 : 0);
+}
 
 // La base visée, et les clés qui vont avec : jamais celles de l'une pour l'autre
 let url: string;
@@ -103,7 +145,7 @@ if (production) {
 const ou = production ? "la vraie base" : "la base locale";
 const compteLocal = resolve(racine, ".compte-local");
 // La première ligne de .compte-local est l'adresse du compte ; la seconde, son mot de passe, n'est pas lue.
-const courriel = options.find((o) => !o.startsWith("--") && !(o in LIVRES))
+const courriel = options.find((o) => o.includes("@"))
   ?? (!production && existsSync(compteLocal) ? readFileSync(compteLocal, "utf8").split("\n")[0].trim() : "");
 
 const stockage = (seau = "images") => createClient(url, cleSecrete, { auth: { persistSession: false, autoRefreshToken: false } }).storage.from(seau);
@@ -111,9 +153,12 @@ type Q = <T = Record<string, unknown>>(texte: string, valeurs?: unknown[]) => Pr
 
 /** Le livre d'exemple sur ce compte : un projet de classe à ce titre, sans classe. */
 async function existants(q: Q, compte: string): Promise<string[]> {
+  // Deux langues peuvent donner le même titre : la langue du projet les distingue (une base d'avant le lot 4 des langues n'a que du français)
+  const [aLaLangue] = await q("select 1 from information_schema.columns where table_schema = 'public' and table_name = 'projets' and column_name = 'langue'");
+  if (!aLaLangue && langue) throw new Error("Cette base ne connaît pas encore la langue des livres : appliquez d'abord les migrations.");
   const lignes = await q<{ id: string }>(
-    "select id from public.projets where enseignant_id = $1 and titre = any($2) and organisation in ('classe', 'personnel') and classe_id is null",
-    [compte, [c.TITRE, ...(c.ANCIENS_TITRES ?? [])]],
+    `select id from public.projets where enseignant_id = $1 and titre = any($2) and organisation in ('classe', 'personnel') and classe_id is null${aLaLangue ? " and langue = $3" : ""}`,
+    [compte, titres(), ...(aLaLangue ? [langue ?? "fr"] : [])],
   );
   return lignes.map((l) => l.id);
 }
@@ -303,54 +348,122 @@ const TABLES = [
 ] as const;
 /** Ce qui ne se garde pas : le compte, les dates de création, ce que la base recalcule. */
 const SANS = new Set(["enseignant_id", "accepte_le", "cree_le", "supprime_le", "prise_par_eleve", "cree_par_eleve", "geste_eleve", "geste_avant", "geste_le", "ecrit_par", "images_vues", "texte_vide", "classe_id", "dernier_onglet", "lecture_ouverte"]);
-type Instantane = {
-  projet: Record<string, unknown>;
-  preparation: Record<string, unknown>;
-  tables: Record<string, Record<string, unknown>[]>;
-  images: { id: string; fichier: string; largeur: number; hauteur: number; format: string }[];
-};
 
 const garder = (ligne: Record<string, unknown>): Record<string, unknown> => Object.fromEntries(Object.entries(ligne).filter(([k]) => !SANS.has(k)));
 
-async function exporterLeLivre(q: Q, compte: string): Promise<void> {
+/** Le livre de la base : ses lignes, et les images qu'il emploie encore, ou que le projet montre (portraits, repérage). */
+async function lireLaBase(q: Q, compte: string): Promise<{ instantane: Omit<Instantane, "images">; employees: { id: string; chemin: string; largeur: number; hauteur: number; format: string }[] }> {
   const [projetId, ...autres] = await existants(q, compte);
-  if (!projetId) throw new Error(`Aucun « ${c.TITRE} » d'exemple dans ${ou}.`);
-  if (autres.length) throw new Error(`Plusieurs « ${c.TITRE} » d'exemple dans ${ou} : n'en gardez qu'un.`);
+  if (!projetId) throw new Error(`Aucun « ${titres()[0]} » d'exemple dans ${ou}.`);
+  if (autres.length) throw new Error(`Plusieurs « ${titres()[0]} » d'exemple dans ${ou} : n'en gardez qu'un.`);
   const [projet] = await q("select * from public.projets where id = $1", [projetId]);
   const [preparation] = await q("select * from public.preparations where projet_id = $1", [projetId]);
   const tables: Instantane["tables"] = {};
   for (const [table] of TABLES) {
     const filtre = table === "parties" || table === "chapitres" || table === "scenes" ? " and supprime_le is null" : "";
-    tables[table] = (await q(`select * from public.${table} where projet_id = $1${filtre} order by ${table === "scenes" ? "reference" : table === "objets" || table === "formules" ? "cree_le" : table === "avertissements_acceptes" ? "cle" : "rang, cree_le"}`, [projetId])).map(garder);
+    tables[table] = (await q(`select * from public.${table} where projet_id = $1${filtre} order by ${table === "scenes" ? "reference" : table === "objets" || table === "formules" ? "cree_le, id" : table === "avertissements_acceptes" ? "cle" : "rang, cree_le"}`, [projetId])).map(garder);
   }
-  // Les images que le livre emploie encore, ou que le projet montre (portraits, repérage)
   const lignes = await q<{ id: string; chemin: string; largeur: number; hauteur: number; format: string }>(
     "select id, chemin, largeur, hauteur, format from public.images where projet_id = $1 order by cree_le", [projetId],
   );
   const texteDuLivre = JSON.stringify({ projet, tables, preparation });
-  const employees = lignes.filter((i) => texteDuLivre.includes(i.id));
+  const instantane = { projet: garder(projet), preparation: garder(preparation), tables };
+  delete instantane.preparation.projet_id;
+  return { instantane: JSON.parse(JSON.stringify(instantane)) as typeof instantane, employees: lignes.filter((i) => texteDuLivre.includes(i.id)) };
+}
+
+const octetsDe = async (chemin: string): Promise<Buffer> => {
+  const { data, error } = await stockage().download(chemin);
+  if (error || !data) throw new Error(`Image illisible : ${chemin}`);
+  return Buffer.from(await data.arrayBuffer());
+};
+
+async function exporterLeLivre(q: Q, compte: string): Promise<void> {
+  const { instantane, employees } = await lireLaBase(q, compte);
+  if (langue) return exporterLaLangue(instantane, employees);
   rmSync(resolve(dossier, "images"), { recursive: true, force: true });
   mkdirSync(resolve(dossier, "images"), { recursive: true });
   const images: Instantane["images"] = [];
   for (const [n, i] of employees.entries()) {
-    const { data, error } = await stockage().download(i.chemin);
-    if (error || !data) throw new Error(`Image illisible : ${i.chemin}`);
     const fichier = `${String(n + 1).padStart(2, "0")}.${i.format === "jpeg" ? "jpg" : i.format}`;
-    writeFileSync(resolve(dossier, "images", fichier), Buffer.from(await data.arrayBuffer()));
+    writeFileSync(resolve(dossier, "images", fichier), await octetsDe(i.chemin));
     images.push({ id: i.id, fichier, largeur: i.largeur, hauteur: i.hauteur, format: i.format });
   }
-  const instantane: Instantane = { projet: garder(projet), preparation: garder(preparation), tables, images };
-  delete instantane.preparation.projet_id;
-  writeFileSync(resolve(dossier, "livre.json"), `${JSON.stringify(instantane, null, 1)}\n`);
-  console.log(`« ${c.TITRE} » exporté dans scripts/exemples/${livre.dossier}/ : ${tables.scenes.length} scènes, ${images.length} images.`);
+  writeFileSync(resolve(dossier, "livre.json"), `${JSON.stringify({ ...instantane, images }, null, 1)}\n`);
+  console.log(`« ${c.TITRE} » exporté dans scripts/exemples/${livre.dossier}/ : ${instantane.tables.scenes.length} scènes, ${images.length} images.`);
+}
+
+/** Ce qui change à chaque chargement, ou que la base recalcule : jamais un écart d'une langue */
+const SANS_ECART = /^(projet\/(id|reference_suivante|sans_limite|ouvert_le|langue)|tables\/scenes\/\d+\/(version|ecrit_le|etat_le|tour))$/;
+/** Une colonne venue d'une migration plus récente que l'instantané français : sans objet tant qu'elle est à son défaut */
+const DEFAUT = (v: unknown) => v === null || v === "" || v === false || (Array.isArray(v) && v.length === 0) || (typeof v === "object" && v !== null && Object.keys(v).length === 0);
+
+/** Ce qu'un livre traduit a de plus que sa langue : ses textes (repris tels qu'ils sont), ses réglages, sa couverture. */
+function ecartsDe(fr: Instantane, base: Omit<Instantane, "images">): { textes: Record<string, string>; ecarts: Record<string, unknown>; images: Map<string, string> } {
+  const rapporte = auxIdentitesDuFrancais(fr, { ...base, images: [] });
+  const textes = textesDe(rapporte.autre);
+  // La structure seule : la même marche efface les textes des deux côtés
+  const sansTextes = (s: Instantane) => {
+    const t = structuredClone(s);
+    parcourirPourEffacer(t);
+    return { projet: t.projet, preparation: t.preparation, tables: t.tables };
+  };
+  const tous = differences(sansTextes(rapporte.fr), sansTextes(rapporte.autre));
+  const ecarts = Object.fromEntries(Object.entries(tous).filter(([k, v]) => {
+    if (SANS_ECART.test(k)) return false;
+    const existe = k.split("/").reduce<unknown>((o, m) => (o as Record<string, unknown> | undefined)?.[m], rapporte.fr) !== undefined;
+    return existe || !DEFAUT(v);
+  }));
+  // Les identités du français, par celle de l'image dans la base
+  const images = new Map<string, string>();
+  const relever = (a: unknown, b: unknown): void => {
+    if (typeof a === "string" && typeof b === "string") images.set(b, a);
+    else if (a && b && typeof a === "object" && typeof b === "object") for (const k of Object.keys(a)) relever((a as Record<string, unknown>)[k], (b as Record<string, unknown>)[k]);
+  };
+  relever({ i: fr.projet.image_id, c: fr.projet.couverture_id ?? fr.projet.image_id }, { i: base.projet.image_id, c: base.projet.couverture_id });
+  // Une couverture posée là où le français n'en a pas (son image de repérage en tient lieu) : l'identité du français
+  const auFrancais = (v: unknown) => (typeof v === "string" && images.has(v) ? images.get(v) : v);
+  return { textes, ecarts: Object.fromEntries(Object.entries(ecarts).map(([k, v]) => [k, auFrancais(v)])), images };
+}
+const parcourirPourEffacer = (s: Instantane) => parcourir(s, (cle, texte) => (cle.endsWith(".phrase") ? (texte.match(/\{\d+\}/g) ?? []).join("") : ""));
+
+async function exporterLaLangue(base: Omit<Instantane, "images">, employees: { id: string; chemin: string; largeur: number; hauteur: number; format: string }[]): Promise<void> {
+  const { fr, traduction } = lireInstantane();
+  if (!traduction) return;
+  const { textes, ecarts, images } = ecartsDe(fr, base);
+  const couverture = employees.find((i) => i.id === base.projet.couverture_id);
+  let face = traduction.couverture;
+  const aRemplacer = couverture ? images.get(couverture.id) : undefined;
+  if (couverture && aRemplacer) {
+    const octets = await octetsDe(couverture.chemin);
+    const francaise = fr.images.find((i) => i.id === aRemplacer);
+    if (!francaise || !readFileSync(resolve(dossier, "images", francaise.fichier)).equals(octets)) {
+      const fichier = `langues/couverture-${traduction.langue}.${couverture.format === "jpeg" ? "jpg" : couverture.format}`;
+      writeFileSync(resolve(dossier, fichier), octets);
+      face = { image: aRemplacer, fichier, largeur: couverture.largeur, hauteur: couverture.hauteur, format: couverture.format };
+    }
+  }
+  const suite: Traduction = { ...traduction, textes, ecarts, ...(face ? { couverture: face } : {}), source: empreinteDe(textesDe(fr)) };
+  writeFileSync(fichierDe(dossier, traduction.langue), `${JSON.stringify(suite, null, 1)}\n`);
+  console.log(`« ${textes.titre} » (${traduction.langue}) exporté : ${Object.keys(textes).length} textes, ${Object.keys(ecarts).length} écarts${face ? ", sa couverture" : ", sans couverture à elle"}.`);
+  for (const k of Object.keys(ecarts)) console.log(`  écart : ${k}`);
+}
+
+/** En quoi le livre de la base diffère de l'instantané, textes compris ; rien n'est écrit. */
+async function comparerAvecLaBase(q: Q, compte: string): Promise<void> {
+  const { livre: attendu } = lireInstantane();
+  const { instantane } = await lireLaBase(q, compte);
+  const r = auxIdentitesDuFrancais(attendu, { ...instantane, images: [] });
+  const d = differences({ projet: r.fr.projet, preparation: r.fr.preparation, tables: r.fr.tables }, { projet: r.autre.projet, preparation: r.autre.preparation, tables: r.autre.tables });
+  const dites = Object.entries(d).filter(([k, v]) => !SANS_ECART.test(k) && (k.split("/").reduce<unknown>((o, m) => (o as Record<string, unknown> | undefined)?.[m], r.fr) !== undefined || !DEFAUT(v)));
+  console.log(dites.length ? `« ${titres()[0]} » : ${dites.length} différences avec l'instantané.` : `« ${titres()[0]} » dans ${ou} est celui de l'instantané.`);
+  for (const [k, v] of dites) console.log(`  ${k} : ${JSON.stringify(v)?.slice(0, 160)}`);
 }
 
 /** Recharge l'instantané sur le compte : de nouvelles identités partout, les mêmes liens entre elles. */
 async function chargerLeLivre(q: Q, compte: string): Promise<void> {
-  const chemin = resolve(dossier, "livre.json");
-  if (!existsSync(chemin)) throw new Error(`L'instantané de « ${c.TITRE} » manque : écrivez d'abord le livre (« --brouillon »), puis « --exporter ».`);
-  const brut = readFileSync(chemin, "utf8");
-  const lu = JSON.parse(brut) as Instantane;
+  const lu = lireInstantane().livre;
+  const brut = JSON.stringify(lu);
   // Toute identité du livre est remplacée, partout où elle paraît (textes, mise en page, portraits)
   const anciennes = new Set<string>([String(lu.projet.id), ...lu.images.map((i) => i.id), ...Object.values(lu.tables).flatMap((t) => t.flatMap((l) => (l.id ? [String(l.id)] : [])))]);
   const nouvelles = new Map([...anciennes].map((a) => [a, randomUUID()]));
@@ -386,7 +499,7 @@ async function chargerLeLivre(q: Q, compte: string): Promise<void> {
 
   // Les images, déposées comme à l'import
   for (const i of s.images) {
-    const octets = readFileSync(resolve(dossier, "images", lu.images.find((a) => nouvelles.get(a.id) === i.id)!.fichier));
+    const octets = readFileSync(fichierDeLImage(lu.images.find((a) => nouvelles.get(a.id) === i.id)!));
     const chemins = [`${compte}/${projetId}/${i.id}.jpg`, `${compte}/${projetId}/${i.id}-v.jpg`];
     for (const ch of chemins) {
       const { error } = await stockage().upload(ch, octets, { contentType: TYPE_DE[i.format] ?? "image/jpeg", upsert: true });
@@ -398,8 +511,12 @@ async function chargerLeLivre(q: Q, compte: string): Promise<void> {
   }
 
   // Le plan, puis les textes des scènes une fois toutes en place : les liens s'en déduisent
+  // Les objets et les formules n'ont pas de rang : leur ordre est celui de leur création, un instant après l'autre
+  const parCreation = new Set(["objets", "formules"]);
   for (const [table] of TABLES) {
-    for (const ligne of s.tables[table]) await inserer(table, ligne, table === "scenes" ? ["texte"] : []);
+    for (const [i, ligne] of s.tables[table].entries()) {
+      await inserer(table, parCreation.has(table) ? { ...ligne, cree_le: new Date(Date.now() + i).toISOString() } : ligne, table === "scenes" ? ["texte"] : []);
+    }
   }
   for (const ligne of s.tables.scenes) {
     await q("update public.scenes set texte = $2 where id = $1", [ligne.id, JSON.stringify(ligne.texte)]);
@@ -411,7 +528,7 @@ async function chargerLeLivre(q: Q, compte: string): Promise<void> {
     const v = s.projet[k];
     await q(`update public.projets set ${k} = $2 where id = $1`, [projetId, valeur("projets", k, v)]);
   }
-  console.log(`« ${c.TITRE} » chargé dans ${ou} pour ${courriel} : ${s.tables.scenes.length} scènes, ${s.images.length} images. Le PDF définitif se refait dans « Imprimer et partager ».`);
+  console.log(`« ${titres()[0]} » chargé dans ${ou} pour ${courriel} : ${s.tables.scenes.length} scènes, ${s.images.length} images. Le PDF définitif se refait dans « Imprimer et partager ».`);
 }
 
 async function principal(): Promise<void> {
@@ -423,18 +540,19 @@ async function principal(): Promise<void> {
     const [compte] = await q<{ id: string }>("select e.id from public.enseignants e join auth.users u on u.id = e.id where u.email = $1", [courriel]);
     if (!compte) throw new Error(`Aucun compte « ${courriel} » dans ${ou}.`);
     if (exporter) return await exporterLeLivre(q, compte.id);
+    if (comparer) return await comparerAvecLaBase(q, compte.id);
 
     const deja = await existants(q, compte.id);
-    if (deja.length && !refaire) throw new Error(`« ${c.TITRE} » d'exemple est déjà dans ${ou}. Pour le remettre à neuf, ajoutez « --refaire ».`);
+    if (deja.length && !refaire) throw new Error(`« ${titres()[0]} » d'exemple est déjà dans ${ou}. Pour le remettre à neuf, ajoutez « --refaire ».`);
     if (production && !oui) {
       const faire = retirerSeulement ? "retirer" : deja.length ? "retirer puis recharger" : "charger";
-      console.log(`Dans la vraie base, pour « ${courriel} » : ${faire} le livre d'exemple « ${c.TITRE} », avec ses images.`);
+      console.log(`Dans la vraie base, pour « ${courriel} » : ${faire} le livre d'exemple « ${titres()[0]} », avec ses images.`);
       console.log("Rien n'est fait. Pour le faire, ajoutez « --oui ».");
       return;
     }
     await retirer(q, compte.id, deja);
     if (retirerSeulement) {
-      console.log(deja.length ? `« ${c.TITRE} » d'exemple retiré de ${ou}.` : `Aucun « ${c.TITRE} » d'exemple dans ${ou}.`);
+      console.log(deja.length ? `« ${titres()[0]} » d'exemple retiré de ${ou}.` : `Aucun « ${titres()[0]} » d'exemple dans ${ou}.`);
       return;
     }
     await q("begin");

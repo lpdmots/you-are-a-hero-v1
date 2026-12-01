@@ -14,16 +14,16 @@ fr: <span class="n">1</span>Je reconstruis un passage
 de: <span class="n">1</span>Ich baue eine Stelle nach
 
 fr: Explore tous les chemins, du vieil homme jusqu’au courant du lac. Écris les noms proposés dans les cases, chacun une fois. <span class="aller" title="Scène à relire dans le livre">n° 21</span>
-de: Erkunde alle Wege vom alten Mann bis zur Strömung des Sees. Schreib die Namen in die Kästchen, jeden einmal. <span class="aller" title="Szene im Buch nachlesen">Nr. 21</span>
+de: Erkunde alle Wege vom alten Mann bis zur Strömung des Sees. Schreib die Namen in die Kästchen, jeden einmal. <span class="aller" title="Szene im Buch nachlesen">Nr. 9</span>
 
 fr: <strong>Scènes à placer :</strong> La pierre à 1,5 m · Le courant du lac · Refuser poliment · La barque de papa · Le pont effondré · La pierre à 135 cm · Donner une fiole · Le chemin inondé · La pierre à 1 m 22 cm
-de: <strong>Szenen zum Einsetzen:</strong> Stein bei 1,5 m · Die Strömung des Sees · Höflich ablehnen · Papas Boot · Die eingestürzte Brücke · Stein bei 135 cm · Öl abgeben · Der überflutete Weg · Stein bei 1 m 22 cm
+de: <strong>Szenen zum Einsetzen:</strong> Stein: 1,5 m · Die Strömung des Sees · Höflich ablehnen · Papas Boot · Die zerstörte Brücke · Stein: 135 cm · Öl abgeben · Der überflutete Weg · Stein: 1 m 22 cm
 
 fr: Une case représente une scène. Une flèche en pointillé : un chemin pas toujours possible.
 de: Ein Kästchen steht für eine Szene. Ein gestrichelter Pfeil: ein Weg, der nicht immer offen ist.
 
 fr: Un passage du livre : le vieil homme demande de l’huile ; que Lou donne une fiole ou refuse poliment, il arrive au pont effondré ; de là, les trois pierres mènent au chemin inondé puis au courant du lac, et un chemin en pointillé mène à la barque de papa, puis directement au courant du lac
-de: Eine Stelle im Buch: Der alte Mann bittet um Öl; ob Lou Öl abgibt oder höflich ablehnt, er kommt zur eingestürzten Brücke; von dort führen die drei Steine zum überfluteten Weg und dann zur Strömung des Sees, ein gestrichelter Weg führt zu Papas Boot und dann direkt zur Strömung des Sees
+de: Eine Stelle im Buch: Der alte Mann bittet um Öl; ob Lou Öl abgibt oder höflich ablehnt, er kommt zur zerstörten Brücke; von dort führen die drei Steine zum überfluteten Weg und dann zur Strömung des Sees, ein gestrichelter Weg führt zu Papas Boot und dann direkt zur Strömung des Sees
 
 fr: Le vieil homme demande de l’huile
 de: Der alte Mann bittet um Öl
@@ -35,16 +35,16 @@ fr: Refuser poliment
 de: Höflich ablehnen
 
 fr: Le pont effondré
-de: Die eingestürzte Brücke
+de: Die zerstörte Brücke
 
 fr: La pierre à 1 m 22 cm
-de: Stein bei 1 m 22 cm
+de: Stein: 1 m 22 cm
 
 fr: La pierre à 1,5 m
-de: Stein bei 1,5 m
+de: Stein: 1,5 m
 
 fr: La pierre à 135 cm
-de: Stein bei 135 cm
+de: Stein: 135 cm
 
 fr: La barque de papa
 de: Papas Boot
@@ -56,7 +56,7 @@ fr: Le courant du lac
 de: Die Strömung des Sees
 
 fr: Le chemin en pointillé n’est pas toujours possible. Quand Lou peut-il le prendre ? <span class="aller" title="Scène à relire dans le livre">n° 21</span>
-de: Der gestrichelte Weg ist nicht immer offen. Wann kann Lou ihn nehmen? <span class="aller" title="Szene im Buch nachlesen">Nr. 21</span>
+de: Der gestrichelte Weg ist nicht immer offen. Wann kann Lou ihn nehmen? <span class="aller" title="Szene im Buch nachlesen">Nr. 9</span>
 
 fr: Seulement s’il a donné une fiole : le vieil homme lui a parlé de la barque.
 de: Nur wenn er Öl abgegeben hat: Der alte Mann hat ihm vom Boot erzählt.
@@ -65,7 +65,7 @@ fr: Colorie les cases où plusieurs chemins se rejoignent.
 de: Male die Kästchen an, in denen sich mehrere Wege treffen.
 
 fr: Colorier « Le pont effondré », « Le chemin inondé » et « Le courant du lac ». « Donner une fiole » et « Refuser poliment » peuvent être intervertis, ainsi que les trois pierres.
-de: Anzumalen sind „Die eingestürzte Brücke“, „Der überflutete Weg“ und „Die Strömung des Sees“. „Öl abgeben“ und „Höflich ablehnen“ sind vertauschbar, ebenso die drei Steine.
+de: Anzumalen sind „Die zerstörte Brücke“, „Der überflutete Weg“ und „Die Strömung des Sees“. „Öl abgeben“ und „Höflich ablehnen“ sind vertauschbar, ebenso die drei Steine.
 
 fr: <strong>À l’oral.</strong> Pourquoi faire se rejoindre les chemins ? Est-ce que cela efface les choix faits auparavant ?
 de: <strong>Mündlich.</strong> Warum lässt man Wege wieder zusammenlaufen? Sind die früheren Entscheidungen dann vergessen?
@@ -77,10 +77,10 @@ fr: <span class="n">2</span>Je distingue le héros et le lecteur
 de: <span class="n">2</span>Ich unterscheide Held und Leser
 
 fr: « Lou prit une grande inspiration et chanta. » <span class="aller" title="Scène à relire dans le livre">n° 8</span>
-de: „Lou holte tief Luft und sang.“ <span class="aller" title="Szene im Buch nachlesen">Nr. 8</span>
+de: „Lou holte tief Luft und sang.“ <span class="aller" title="Szene im Buch nachlesen">Nr. 28</span>
 
 fr: « Par où passerais-tu, toi ? » <span class="aller" title="Scène à relire dans le livre">n° 15</span>
-de: „Und du, wo würdest du langgehen?“ <span class="aller" title="Szene im Buch nachlesen">Nr. 15</span>
+de: „Welchen Weg würdest du nehmen?“ <span class="aller" title="Szene im Buch nachlesen">Nr. 7</span>
 
 fr: Dans cette histoire, qui est le héros ? <span class="cases"><span class="cocher">le lecteur (« tu »)</span><span class="cocher coche">un personnage (« il » ou « elle »)</span></span>
 de: Wer ist in dieser Geschichte der Held? <span class="cases"><span class="cocher">der Leser („du“)</span><span class="cocher coche">eine Figur („er“ oder „sie“)</span></span>
@@ -107,19 +107,19 @@ fr: <span class="n">3</span>Je repère comment continuer
 de: <span class="n">3</span>Ich finde heraus, wie es weitergeht
 
 fr: À gauche, le passage était étroit, bordé de roseaux. <span class="indice surligne">Plume vint se poser sur l’un d’eux et observa Lou de son regard perçant.</span> À droite, le passage était beaucoup plus large. L’eau y était calme et il semblait facile d’y ramer.
-de: Links war die Durchfahrt schmal und von Schilf gesäumt. <span class="indice surligne">Plume setzte sich auf einen der Halme und sah Lou mit scharfem Blick an.</span> Rechts war die Durchfahrt viel breiter. Das Wasser war ruhig, und das Rudern schien dort leicht.
+de: Der linke Wasserweg war schmal und von Schilf gesäumt. <span class="indice surligne">Daune setzte sich dort ins Schilf und sah Lou mit ihrem scharfen Blick an.</span> Der rechte Wasserweg war viel breiter. Das Wasser lag ruhig da, und das Rudern schien dort leicht zu sein.
 
 fr: Entre les deux passages, […] de vieux poteaux peints sortaient de terre. C’étaient les balises des passeurs ! Elles indiquaient le bon chemin. Mais la brume était trop épaisse pour lire les marques peintes sur les poteaux. <span class="indice surligne">Lou pourrait faire grandir la flamme de sa lanterne</span> pour mieux les voir.
-de: Zwischen den beiden Durchfahrten […] ragten alte, bemalte Pfähle aus dem Boden. Das waren die Zeichen der Fährleute! Sie zeigten den richtigen Weg. Aber der Nebel war zu dicht, um sie zu lesen. <span class="indice surligne">Lou könnte die Flamme seiner Laterne größer stellen</span>, um mehr zu sehen.
+de: Zwischen den beiden Wasserwegen ragten […] alte, bemalte Pfähle aus der Erde. Das waren die Zeichen der Fährleute! Sie wiesen den richtigen Weg. Doch der Nebel war zu dicht, um zu erkennen, was auf die Pfähle gemalt war. […] <span class="indice surligne">Lou konnte die Flamme seiner Laterne höher drehen</span>, um mehr zu sehen.
 
 fr: Monter la flamme pour lire les balises : rends-toi au <span class="numero-repere">24</span>.
-de: Die Flamme größer stellen und die Zeichen lesen: Lies weiter bei <span class="numero-repere">24</span>.
+de: Die Flamme höher drehen und die Zeichen lesen: Lies weiter bei <span class="numero-repere">22</span>.
 
 fr: Suivre le bras entouré de roseaux : rends-toi au <span class="numero-repere">22</span>.
-de: Dem Arm mit dem Schilf folgen: Lies weiter bei <span class="numero-repere">22</span>.
+de: Dem Wasserweg im Schilf folgen: Lies weiter bei <span class="numero-repere">21</span>.
 
 fr: Prendre le bras le plus large : rends-toi au <span class="numero-repere">10</span>.
-de: Den breiteren Arm nehmen: Lies weiter bei <span class="numero-repere">10</span>.
+de: Den breiteren Wasserweg nehmen: Lies weiter bei <span class="numero-repere">17</span>.
 
 fr: Souligne les choix. Dans chaque choix, entoure le numéro qui indique où continuer.
 de: Unterstreiche die Entscheidungen. Kreise in jeder die Nummer ein, die zeigt, wo es weitergeht.
@@ -140,13 +140,13 @@ fr: Surligne les indices dans l’extrait. Quel choix ferais-tu ? Explique pourq
 de: Markiere die Hinweise im Ausschnitt. Wie würdest du dich entscheiden? Erkläre, warum.
 
 fr: Je suivrais les roseaux : Plume s’y pose. Elle connaît les chemins du lac.
-de: Ich würde dem Schilf folgen: Plume setzt sich darauf. Sie kennt die Wege auf dem See.
+de: Ich würde dem Schilf folgen: Daune setzt sich dorthin. Sie kennt die Wege auf dem See.
 
 fr: Après · Explore la suite de chacun des trois choix.
 de: Danach · Erkunde, wie es nach jeder der drei Entscheidungen weitergeht.
 
 fr: Complète le tableau : que découvre ou fait Lou ? Combien de réserves doit-il retirer ?
-de: Fülle die Tabelle aus: Was entdeckt oder tut Lou? Wie viele Fläschchen muss er abziehen?
+de: Fülle die Tabelle aus: Was entdeckt oder tut Lou? Wie viele Ölfläschchen muss er abziehen?
 
 fr: Le choix
 de: Die Entscheidung
@@ -155,10 +155,10 @@ fr: Ce que révèle la suite
 de: Was man dann erfährt
 
 fr: Réserves à retirer
-de: Fläschchen abziehen
+de: Ölfläschchen abziehen
 
 fr: Monter la flamme
-de: Die Flamme größer stellen
+de: Die Flamme höher drehen
 
 fr: Les balises montrent les roseaux.
 de: Die Zeichen weisen ins Schilf.
@@ -170,13 +170,13 @@ fr: Lou avance vers la tour.
 de: Lou kommt dem Turm näher.
 
 fr: Prendre le bras large
-de: Den breiten Arm nehmen
+de: Den breiten Wasserweg nehmen
 
 fr: Lou fait un détour.
 de: Lou macht einen Umweg.
 
 fr: Accepter les hypothèses justifiées. Sans la réserve demandée, Lou ne peut pas continuer.
-de: Lassen Sie begründete Vermutungen gelten. Ohne das verlangte Fläschchen kann Lou nicht weiter.
+de: Lassen Sie begründete Vermutungen gelten. Ohne das verlangte Ölfläschchen kann Lou nicht weiter.
 
 fr: Recherche · page 2 sur 4 · iletaituneclasse.com/bibliotheque
 de: Erkundung · Seite 2 von 4 · onceuponaclassroom.com/de/bibliothek
@@ -191,13 +191,13 @@ fr: <span class="n">5</span>Je relie un indice à un choix
 de: <span class="n">5</span>Ich verbinde einen Hinweis mit einer Entscheidung
 
 fr: Au pont effondré · Une énigme. <span class="aller" title="Scène à relire dans le livre">n° 15</span>
-de: An der eingestürzten Brücke · Ein Rätsel. <span class="aller" title="Szene im Buch nachlesen">Nr. 15</span>
+de: An der zerstörten Brücke · Ein Rätsel. <span class="aller" title="Szene im Buch nachlesen">Nr. 7</span>
 
 fr: Devant lui, trois pierres semblaient presque à la même distance. Laquelle était la plus proche ?
-de: Vor ihm schienen drei Steine fast gleich weit entfernt zu sein. Welcher war am nächsten?
+de: Vor ihm schienen drei Steine fast gleich weit entfernt zu sein. Welcher lag am nächsten?
 
 fr: Sauter sur la pierre située à 1 m 22 cm. · Sauter sur la pierre située à 1,5 m. · Sauter sur la pierre située à 135 cm.
-de: Auf den Stein bei 1 m 22 cm springen. · Auf den Stein bei 1,5 m springen. · Auf den Stein bei 135 cm springen.
+de: Auf den Stein springen, der 1 m 22 cm entfernt ist. · Auf den Stein springen, der 1,5 m entfernt ist. · Auf den Stein springen, der 135 cm entfernt ist.
 
 fr: Écris les trois distances en centimètres, puis entoure la plus courte.
 de: Schreib die drei Entfernungen in Zentimetern auf und kreise die kürzeste ein.
@@ -212,13 +212,13 @@ fr: 135 cm = <span class="rep">135</span> cm
 de: 135 cm = <span class="rep">135</span> cm
 
 fr: La pierre à 122 cm est la plus proche. Lou la rejoint sans tomber ni dépenser de réserve.
-de: Der Stein bei 122 cm ist am nächsten. Lou erreicht ihn, ohne zu fallen und ohne ein Fläschchen zu verbrauchen.
+de: Der Stein in 122 cm Entfernung liegt am nächsten. Lou erreicht ihn, ohne zu fallen und ohne ein Ölfläschchen zu verbrauchen.
 
 fr: Sur le lac · Souviens-toi d’une phrase lue plus tôt. <span class="aller" title="Scène à relire dans le livre">n° 22</span>
-de: Auf dem See · Erinnere dich an einen Satz von vorher. <span class="aller" title="Szene im Buch nachlesen">Nr. 22</span>
+de: Auf dem See · Erinnere dich an einen Satz von vorher. <span class="aller" title="Szene im Buch nachlesen">Nr. 21</span>
 
 fr: Tout droit, l’eau frissonnait, couverte de petites rides qui scintillaient sous la lune. […] Sur le côté, il pouvait faire un détour par une eau sombre, lisse et profonde.
-de: Geradeaus zitterte das Wasser, voller kleiner Wellen, die im Mondlicht glitzerten. […] Zur Seite konnte er einen Umweg machen, über dunkles, glattes und tiefes Wasser.
+de: Geradeaus zitterte das Wasser, bedeckt von kleinen krausen Wellen, die im Mondlicht funkelten […]. Zur Seite hin konnte er einen Umweg machen, über dunkles, glattes, tiefes Wasser.
 
 fr: Je passerais par <span class="rep">l’eau sombre</span>.
 de: Ich würde <span class="rep">über das dunkle Wasser</span> fahren.
@@ -227,10 +227,10 @@ fr: Quelle phrase du père de Lou aide à choisir ?
 de: Welcher Satz von Lous Vater hilft bei der Entscheidung?
 
 fr: « L’eau qui frissonne cache des dents. » Des rochers sont cachés sous les rides.
-de: „Wasser, das zittert, hat Zähne.“ Unter den Wellen sind Felsen versteckt.
+de: „Zitterndes Wasser versteckt seine Zähne.“ Unter den Wellen sind Felsen versteckt.
 
 fr: Dans la clairière · Retourne dans le livre. <span class="aller" title="Scène à relire dans le livre">n° 12</span>
-de: Auf der Lichtung · Schau im Buch nach. <span class="aller" title="Szene im Buch nachlesen">Nr. 12</span>
+de: Auf der Lichtung · Schau im Buch nach. <span class="aller" title="Szene im Buch nachlesen">Nr. 18</span>
 
 fr: Quel choix permet à Lou de vérifier la nature de la lumière ? Que remarque-t-il alors ?
 de: Mit welcher Entscheidung kann Lou prüfen, was das für ein Licht ist? Was bemerkt er dann?
@@ -239,13 +239,13 @@ fr: Il prend le temps d’observer. La lumière est bleutée et sautille : c’e
 de: Er nimmt sich Zeit zum Beobachten. Das Licht ist bläulich und hüpft: Es ist ein Irrlicht.
 
 fr: Ces détails apparaissent après le choix d’observer. Une vraie lanterne a une flamme dorée, calme et droite : cette information a été donnée au départ.
-de: Diese Einzelheiten erfährt man erst, wenn man sich fürs Beobachten entscheidet. Eine echte Laterne hat eine goldene, ruhige und gerade Flamme: Das wurde am Anfang gesagt.
+de: Diese Einzelheiten erfährt man erst, wenn man sich fürs Beobachten entscheidet. Eine echte Laterne hat eine goldene, ruhige und kerzengerade Flamme: Das wurde am Anfang gesagt.
 
 fr: <span class="n">6</span>Je découvre le héros
 de: <span class="n">6</span>Ich lerne den Helden kennen
 
 fr: Quelle difficulté ou quelle peur gêne Lou sur le lac ? <span class="aller" title="Scène à relire dans le livre">n° 22</span>
-de: Was fällt Lou auf dem See schwer, oder wovor hat er Angst? <span class="aller" title="Szene im Buch nachlesen">Nr. 22</span>
+de: Was fällt Lou auf dem See schwer, oder wovor hat er Angst? <span class="aller" title="Szene im Buch nachlesen">Nr. 21</span>
 
 fr: Il nage mal et il a peur de l’eau profonde.
 de: Er schwimmt schlecht und hat Angst vor tiefem Wasser.
@@ -257,7 +257,7 @@ fr: Le bon passage est l’eau sombre et profonde, celle qui lui fait peur.
 de: Der richtige Weg führt über das dunkle, tiefe Wasser, vor dem er Angst hat.
 
 fr: Pourquoi Lou peut-il réussir la mission alors que son père ne peut plus la terminer ? <span class="aller" title="Scène à relire dans le livre">n° 17</span>
-de: Warum kann Lou den Auftrag schaffen, den sein Vater nicht mehr beenden kann? <span class="aller" title="Szene im Buch nachlesen">Nr. 17</span>
+de: Warum kann Lou den Auftrag schaffen, den sein Vater nicht mehr beenden kann? <span class="aller" title="Szene im Buch nachlesen">Nr. 31</span>
 
 fr: Lou connaît le chant et, s’il garde sa voix, il peut chanter à la place de son père.
 de: Lou kennt das Lied, und wenn er seine Stimme behält, kann er für seinen Vater singen.
@@ -278,13 +278,13 @@ fr: Applique cette règle dans les deux situations. Coche si le retrait est poss
 de: Wende diese Regel in den zwei Situationen an. Kreuze an, ob man abziehen kann, schreib auf, was übrig bleibt (oder „geht nicht“), und kreuze an, wie es weitergeht.
 
 fr: Retire une réserve d’huile.
-de: Zieh ein Fläschchen Öl ab.
+de: Zieh ein Ölfläschchen ab.
 
 fr: Si tu n’avais plus de réserve à retirer, rends-toi au 31. Sinon, rends-toi au 22.
-de: Wenn du kein Fläschchen mehr hattest, lies weiter bei 31. Sonst lies weiter bei 22.
+de: Wenn du kein Ölfläschchen abziehen konntest, lies weiter bei 26. Sonst lies weiter bei 21.
 
 fr: Le compteur indique les fioles de réserve, pas l’huile déjà dans la lanterne.<br>Au 31, la lanterne s’éteint. Au 22, le voyage continue.
-de: Der Zähler zeigt die Fläschchen im Vorrat, nicht das Öl in der Laterne.<br>Bei 31 geht die Laterne aus. Bei 22 geht die Reise weiter.
+de: Der Zähler zeigt die Ölfläschchen im Vorrat, nicht das Öl in der Laterne.<br>Bei 26 geht die Laterne aus. Bei 21 geht die Reise weiter.
 
 fr: Fioles avant
 de: Fläschchen vorher
@@ -314,19 +314,19 @@ fr: impossible
 de: geht nicht
 
 fr: Utiliser sa dernière fiole permet de continuer avec zéro réserve. Ce n’est pas la même situation que ne plus pouvoir en utiliser une.
-de: Wer sein letztes Fläschchen verbraucht, macht mit null weiter. Das ist etwas anderes, als keins mehr zu haben.
+de: Wer sein letztes Ölfläschchen verbraucht, macht mit null weiter. Das ist etwas anderes, als keins abziehen zu können.
 
 fr: Quel est le coût du don au vieil homme ? Que permet-il de découvrir ? <span class="aller" title="Scène à relire dans le livre">n° 6</span>
-de: Was kostet es, dem alten Mann Öl abzugeben? Was erfährt man dadurch? <span class="aller" title="Szene im Buch nachlesen">Nr. 6</span>
+de: Was kostet es, dem alten Mann Öl abzugeben? Was erfährt man dadurch? <span class="aller" title="Szene im Buch nachlesen">Nr. 4</span>
 
 fr: Il perd une réserve et apprend où est la barque. S’il y va, il trouve une fiole.
-de: Er verliert ein Fläschchen und erfährt, wo das Boot ist. Geht er hin, findet er ein neues.
+de: Er verliert ein Ölfläschchen und erfährt, wo das Boot ist. Geht er hin, findet er ein neues.
 
 fr: <span class="n">8</span>Je compare les fins
 de: <span class="n">8</span>Ich vergleiche die Enden
 
 fr: Relis les trois fins. Pour chacune, coche si Lou retrouve son père et s’il peut encore chanter. <span class="aller" title="Scène à relire dans le livre">n° 33 · n° 31 · n° 20</span>
-de: Kreuze zu jedem Ende an: Findet Lou seinen Vater? Kann er singen? <span class="aller" title="Szene im Buch nachlesen">Nr. 33 · Nr. 31 · Nr. 20</span>
+de: Kreuze zu jedem Ende an: Findet Lou seinen Vater? Kann er singen? <span class="aller" title="Szene im Buch nachlesen">Nr. 33 · Nr. 26 · Nr. 32</span>
 
 fr: La fin
 de: Das Ende
@@ -366,3 +366,6 @@ de: Persönliche Antwort, positiv oder negativ, mit einem Beispiel aus dem Buch 
 
 fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
 de: Erkundung · Seite 4 von 4 · onceuponaclassroom.com/de/bibliothek
+
+fr: 4
+de: 15

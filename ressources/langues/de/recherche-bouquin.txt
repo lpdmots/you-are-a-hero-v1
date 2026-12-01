@@ -17,13 +17,13 @@ fr: Explore tous les chemins de « Qui a pris le livre ? » jusqu’au couloir n
 de: Erkunde alle Wege von „Wer hat das Buch genommen?“ bis zum dunklen Flur. Schreib die Namen in die Kästchen, jeden einmal. <span class="aller" title="Szene im Buch nachlesen">Nr. 24</span>
 
 fr: <strong>Scènes à placer :</strong> Pacha le chat ? · Le couloir noir · Cracher du feu · Jacasse la pie ? · Voler · La porte fermée · Raté : il retombe · Miette la souris ? · Passer dessous
-de: <strong>Szenen zum Einsetzen:</strong> Pascha, der Kater? · Der dunkle Flur · Feuer spucken · Schwatz, die Elster? · Fliegen · Die geschlossene Tür · Er fällt herunter · Miette, die Maus? · Unten durch
+de: <strong>Szenen zum Einsetzen:</strong> Pascha, der Kater? · Der dunkle Flur · Feuer spucken · Quassel, die Elster? · Fliegen · Die geschlossene Tür · Er fällt herunter · Miette, die Maus? · Unten durch
 
 fr: Une case représente une scène. Une flèche indique où le récit peut continuer.
 de: Ein Kästchen steht für eine Szene. Ein Pfeil zeigt, wo die Erzählung weitergehen kann.
 
 fr: L’arbre du début : depuis « Qui a pris le livre ? », trois chemins (Pacha le chat, Miette la souris, Jacasse la pie) se retrouvent à la porte fermée ; de la porte, « Passer dessous », « Cracher du feu », « Voler » (puis « Raté : il retombe ») et la chaise, tout droit, mènent tous au couloir noir
-de: Der Baum des Anfangs: Von „Wer hat das Buch genommen?“ führen drei Wege (Pascha, der Kater, Miette, die Maus, Schwatz, die Elster) zur geschlossenen Tür; von der Tür führen „Unten durch“, „Feuer spucken“, „Fliegen“ (dann „Er fällt herunter“) und geradeaus der Stuhl alle in den dunklen Flur
+de: Der Baum des Anfangs: Von „Wer hat das Buch genommen?“ führen drei Wege (Pascha, der Kater, Miette, die Maus, Quassel, die Elster) zur geschlossenen Tür; von der Tür führen „Unten durch“, „Feuer spucken“, „Fliegen“ (dann „Er fällt herunter“) und geradeaus der Stuhl alle in den dunklen Flur
 
 fr: Qui a pris le livre ?
 de: Wer hat das Buch genommen?
@@ -35,7 +35,7 @@ fr: Miette la souris ?
 de: Miette, die Maus?
 
 fr: Jacasse la pie ?
-de: Schwatz, die Elster?
+de: Quassel, die Elster?
 
 fr: La porte fermée
 de: Die geschlossene Tür
@@ -83,7 +83,7 @@ fr: <span class="n">2</span>Je distingue le héros et le lecteur
 de: <span class="n">2</span>Ich unterscheide Held und Leser
 
 fr: « Bouquin descend de l’étagère. » <span class="aller" title="Scène à relire dans le livre">n° 1</span>
-de: „Bouquin klettert vom Regal.“ <span class="aller" title="Szene im Buch nachlesen">Nr. 1</span>
+de: „Bouquin klettert vom Regal […].“ <span class="aller" title="Szene im Buch nachlesen">Nr. 1</span>
 
 fr: « À ton avis, qui a pris le livre ? » <span class="aller" title="Scène à relire dans le livre">n° 24</span>
 de: „Was meinst du: Wer hat das Buch genommen?“ <span class="aller" title="Szene im Buch nachlesen">Nr. 24</span>
@@ -113,16 +113,16 @@ fr: <span class="n">3</span>Je repère comment continuer
 de: <span class="n">3</span>Ich finde heraus, wie es weitergeht
 
 fr: Peu à peu, les yeux de Bouquin s’habituent au noir. Par terre, dans la poussière, il découvre une longue trace : Miette a traîné le livre jusqu’ici. <span class="indice surligne">Il doit être bien lourd pour elle !</span> Bouquin la suit sur la pointe des pattes, jusqu’au bout du couloir. Là, le concierge a passé le balai : la trace s’arrête net.
-de: Nach und nach gewöhnen sich Bouquins Augen an das Dunkel. Im Staub am Boden ist eine lange Spur: Miette hat das Buch bis hierher geschleppt. <span class="indice surligne">Es muss sehr schwer für sie sein!</span> Bouquin folgt der Spur auf Zehenspitzen bis zum Ende des Flurs. Dort hat der Hausmeister gefegt: keine Spur mehr.
+de: Nach und nach gewöhnen sich Bouquins Augen an die Dunkelheit. Im Staub auf dem Boden entdeckt er eine lange Schleifspur: Miette hat das Buch bis hierher gezerrt. <span class="indice surligne">Es muss ganz schön schwer für sie sein!</span> Auf Zehenspitzen folgt Bouquin der Spur bis ans Ende des Flurs. Da hat der Hausmeister mit dem Besen gefegt: Die Spur hört einfach auf.
 
 fr: Bouquin regarde autour de lui. Trois chemins s’offrent à lui. L’escalier monte à l’étage. Juste devant, c’est la loge du concierge, <span class="indice surligne">où habite Pacha</span>. Et sur sa droite, il y a la porte de la bibliothèque.
-de: Bouquin sieht sich um. Drei Wege liegen vor ihm. Die Treppe führt nach oben. Direkt vor ihm ist die Hausmeisterloge, <span class="indice surligne">in der Pascha wohnt</span>. Und rechts ist die Tür zur Bibliothek.
+de: Bouquin sieht sich um. Drei Wege liegen vor ihm. Die Treppe führt nach oben. Geradeaus ist die Hausmeisterstube, <span class="indice surligne">wo Pascha wohnt</span>. Und rechts ist die Tür zur Bibliothek.
 
 fr: Monter l’escalier : va au <span class="numero-repere">16</span>.
-de: Die Treppe hinaufsteigen: Lies weiter bei <span class="numero-repere">16</span>.
+de: Die Treppe hinaufklettern: Lies weiter bei <span class="numero-repere">16</span>.
 
 fr: Aller à la loge du concierge : va au <span class="numero-repere">9</span>.
-de: Zur Hausmeisterloge gehen: Lies weiter bei <span class="numero-repere">9</span>.
+de: Zur Hausmeisterstube gehen: Lies weiter bei <span class="numero-repere">9</span>.
 
 fr: Entrer dans la bibliothèque : va au <span class="numero-repere">2</span>.
 de: In die Bibliothek gehen: Lies weiter bei <span class="numero-repere">2</span>.
@@ -149,10 +149,10 @@ fr: <span class="n">4</span>Je donne mon avis et je le justifie
 de: <span class="n">4</span>Ich sage meine Meinung und begründe sie
 
 fr: Pour chaque choix :<br>a. Coche « bon » ou « mauvais ».<br>b. Cherche les indices dans l’extrait et surligne-les.<br>c. Explique pourquoi tu ferais ce choix ou non.
-de: Für jede Entscheidung:<br>a. Kreuze „gut“ oder „schlecht“ an.<br>b. Suche die Hinweise im Ausschnitt und markiere sie.<br>c. Erkläre, warum du so entscheiden würdest oder nicht.
+de: Für jede Entscheidung: a. Kreuze „gut“ oder „schlecht“ an.<br>b. Suche die Hinweise im Ausschnitt und markiere sie.<br>c. Erkläre, warum du so entscheiden würdest oder nicht.
 
 fr: Monter l’escalier
-de: Die Treppe hinaufsteigen
+de: Die Treppe hinaufklettern
 
 fr: bon
 de: gut
@@ -161,10 +161,10 @@ fr: mauvais
 de: schlecht
 
 fr: Je ne monterais pas : le livre semble trop lourd pour Miette.
-de: Ich würde nicht hinaufgehen: Das Buch ist wohl zu schwer für Miette.
+de: Ich würde nicht hinaufklettern: Das Buch ist wohl zu schwer für Miette.
 
 fr: Aller à la loge du concierge
-de: Zur Hausmeisterloge gehen
+de: Zur Hausmeisterstube gehen
 
 fr: Je n’irais pas : Miette éviterait le chat qui habite dans la loge.
 de: Da würde ich nicht hingehen: Miette meidet den Kater, der dort wohnt.
@@ -191,7 +191,7 @@ fr: <span class="n">5</span>Je relie un indice à un choix
 de: <span class="n">5</span>Ich verbinde einen Hinweis mit einer Entscheidung
 
 fr: Sur le bureau · Lis l’extrait. <span class="aller" title="Scène à relire dans le livre">n° 24</span>
-de: Auf dem Tisch · Lies den Ausschnitt. <span class="aller" title="Szene im Buch nachlesen">Nr. 24</span>
+de: Auf dem Pult · Lies den Ausschnitt. <span class="aller" title="Szene im Buch nachlesen">Nr. 24</span>
 
 fr: Dans cette poudre, Bouquin découvre de toutes petites traces de pattes, avec <span class="indice">un long trait fin qui court entre elles</span>.
 de: In diesem Staub entdeckt Bouquin winzige Pfotenspuren, mit <span class="indice">einem langen, dünnen Strich dazwischen</span>.
@@ -236,7 +236,7 @@ fr: Avant de choisir de voler vers la poignée, sait-on déjà que Bouquin vole 
 de: Weiß man vor dem Flug zur Klinke schon, dass Bouquin schlecht fliegt? An welcher Stelle erfährt man es?
 
 fr: Oui. Au début, Jacasse se moque de lui : ses ailes sont trop petites pour bien voler.
-de: Ja. Am Anfang lacht Schwatz ihn aus: Seine Flügel sind zu klein, um gut zu fliegen.
+de: Ja. Am Anfang macht sich Quassel über ihn lustig: Seine Flügel sind zum Fliegen noch zu klein.
 
 fr: Relis ensuite le passage où Bouquin vole vers la poignée, puis complète le tableau. <span class="aller" title="Scène à relire dans le livre">n° 23</span>
 de: Lies die Stelle noch einmal, an der Bouquin zur Klinke fliegt, und fülle die Tabelle aus. <span class="aller" title="Szene im Buch nachlesen">Nr. 23</span>
@@ -281,10 +281,10 @@ fr: Voici une règle du livre. Applique-la dans les deux situations du tableau :
 de: Das ist eine Regel des Buches. Wende sie in den zwei Situationen der Tabelle an: Rechne die neue Zeit aus und kreuze an, wie es weitergeht.
 
 fr: Ajoute 1 à ton temps.
-de: Zähl 1 zu deiner Zeit dazu.
+de: Zähl bei deiner Zeit 1 dazu.
 
 fr: Si ton temps est à 3, va au 20. Sinon, va au 2.
-de: Wenn deine Zeit bei 3 ist, lies weiter bei 20. Sonst lies weiter bei 2.
+de: Wenn deine Zeit auf 3 steht, lies weiter bei 20. Sonst lies weiter bei 2.
 
 fr: Ici, au 20, Bouquin arrive trop tard. Au 2, l’enquête continue.
 de: Bei 20 kommt Bouquin zu spät. Bei 2 geht die Suche weiter.
@@ -317,13 +317,13 @@ fr: Bouquin arrive à temps
 de: Bouquin kommt rechtzeitig
 
 fr: Le livre revient sur le bureau, avec un coin grignoté.
-de: Das Buch liegt wieder auf dem Tisch, mit einer angeknabberten Ecke.
+de: Das Buch liegt wieder auf dem Pult, mit einer zerknabberten Ecke.
 
 fr: Bouquin arrive trop tard
 de: Bouquin kommt zu spät
 
 fr: Miette a mangé les dernières pages. Bouquin écrit une nouvelle fin.
-de: Miette hat die letzten Seiten gefressen. Bouquin schreibt ein neues Ende.
+de: Miette hat die letzten Seiten aufgefressen. Bouquin schreibt ein neues Ende.
 
 fr: Après la fin où Bouquin arrive trop tard, que peux-tu faire pour essayer un autre chemin ?
 de: Bouquin ist zu spät gekommen: Wie kannst du einen anderen Weg ausprobieren?
@@ -335,7 +335,7 @@ fr: <strong>À l’oral.</strong> Tous les mauvais choix font-ils finir l’aven
 de: <strong>Mündlich.</strong> Beenden alle schlechten Entscheidungen das Abenteuer sofort? Begründe mit einem Beispiel.
 
 fr: Non. Un détour peut seulement coûter du temps : on continue tant que le compteur n’a pas atteint 3.
-de: Nein. Ein Umweg kann nur Zeit kosten: Man macht weiter, solange der Zähler nicht bei 3 ist.
+de: Nein. Ein Umweg kann nur Zeit kosten: Man macht weiter, solange der Zähler nicht auf 3 steht.
 
 fr: <span class="n">9</span>Je donne mon avis de joueur
 de: <span class="n">9</span>Ich sage meine Meinung zum Spiel

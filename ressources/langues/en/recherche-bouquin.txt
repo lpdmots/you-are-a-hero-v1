@@ -113,16 +113,16 @@ fr: <span class="n">3</span>Je repère comment continuer
 en: <span class="n">3</span>I find out how to carry on
 
 fr: Peu à peu, les yeux de Bouquin s’habituent au noir. Par terre, dans la poussière, il découvre une longue trace : Miette a traîné le livre jusqu’ici. <span class="indice surligne">Il doit être bien lourd pour elle !</span> Bouquin la suit sur la pointe des pattes, jusqu’au bout du couloir. Là, le concierge a passé le balai : la trace s’arrête net.
-en: Little by little, Bouquin’s eyes get used to the dark. On the floor, in the dust, he discovers a long trail: Miette dragged the book this way. <span class="indice surligne">It must be very heavy for her!</span> Bouquin follows it on tiptoe, to the end of the corridor. There, the caretaker has swept the floor: the trail stops dead.
+en: Little by little, Bouquin’s eyes get used to the dark. On the floor, in the dust, he spots a long trail: Miette has dragged the book this way. <span class="indice surligne">It must be very heavy for her!</span> Bouquin follows it on tiptoe, to the end of the corridor. There, the caretaker has swept up with his broom: the trail stops dead.
 
 fr: Bouquin regarde autour de lui. Trois chemins s’offrent à lui. L’escalier monte à l’étage. Juste devant, c’est la loge du concierge, <span class="indice surligne">où habite Pacha</span>. Et sur sa droite, il y a la porte de la bibliothèque.
-en: Bouquin looks around. There are three ways to go. The stairs lead up to the next floor. Right in front of him is the caretaker’s lodge, <span class="indice surligne">where Pasha lives</span>. And on his right is the library door.
+en: Bouquin looks around. There are three ways to go. The stairs lead up to the next floor. Straight ahead is the caretaker’s room, <span class="indice surligne">where Pasha lives</span>. And on his right is the library door.
 
 fr: Monter l’escalier : va au <span class="numero-repere">16</span>.
 en: Climb the stairs: turn to <span class="numero-repere">16</span>.
 
 fr: Aller à la loge du concierge : va au <span class="numero-repere">9</span>.
-en: Go to the caretaker’s lodge: turn to <span class="numero-repere">9</span>.
+en: Go to the caretaker’s room: turn to <span class="numero-repere">9</span>.
 
 fr: Entrer dans la bibliothèque : va au <span class="numero-repere">2</span>.
 en: Go into the library: turn to <span class="numero-repere">2</span>.
@@ -164,10 +164,10 @@ fr: Je ne monterais pas : le livre semble trop lourd pour Miette.
 en: I wouldn’t go up: the book seems too heavy for Miette.
 
 fr: Aller à la loge du concierge
-en: Go to the caretaker’s lodge
+en: Go to the caretaker’s room
 
 fr: Je n’irais pas : Miette éviterait le chat qui habite dans la loge.
-en: I wouldn’t go: Miette would avoid the cat that lives in the lodge.
+en: I wouldn’t go: Miette would avoid the cat that lives there.
 
 fr: Entrer dans la bibliothèque
 en: Go into the library
@@ -194,7 +194,7 @@ fr: Sur le bureau · Lis l’extrait. <span class="aller" title="Scène à relir
 en: On the desk · Read the extract. <span class="aller" title="Scene to reread in the book">no. 24</span>
 
 fr: Dans cette poudre, Bouquin découvre de toutes petites traces de pattes, avec <span class="indice">un long trait fin qui court entre elles</span>.
-en: In this powder, Bouquin discovers tiny little paw prints, with <span class="indice">a long thin line running between them</span>.
+en: In the powder, Bouquin finds tiny little paw prints, with <span class="indice">a long thin line running between them</span>.
 
 fr: Souligne l’indice. Quel suspect te fait-il choisir ? Explique.
 en: Underline the clue. Which suspect does it point to? Explain.
@@ -203,10 +203,10 @@ fr: Miette : le long trait fait penser à la queue de la souris.
 en: Miette: the long line looks like the mouse’s tail.
 
 fr: Au pied de la lampe · Souviens-toi du début du livre. <span class="aller" title="Scène à relire dans le livre">n° 17</span>
-en: At the foot of the lamp · Remember the start of the book. <span class="aller" title="Scene to reread in the book">no. 17</span>
+en: By the lamp · Remember the start of the book. <span class="aller" title="Scene to reread in the book">no. 17</span>
 
 fr: Au pied de la lampe, Bouquin découvre trois pistes. La première est semée de miettes de papier bleu, la deuxième de feuilles de classeur, la troisième de miettes de papier rouge.
-en: At the foot of the lamp, Bouquin discovers three trails. The first is scattered with crumbs of blue paper, the second with sheets from a folder, the third with crumbs of red paper.
+en: On the floor, Bouquin finds three trails. The first is made of crumbs of blue paper, the second of sheets of lined paper, the third of crumbs of red paper.
 
 fr: Je suivrais <span class="rep">les miettes rouges</span>.
 en: I would follow <span class="rep">the red crumbs</span>.
@@ -284,7 +284,7 @@ fr: Ajoute 1 à ton temps.
 en: Add 1 to your time.
 
 fr: Si ton temps est à 3, va au 20. Sinon, va au 2.
-en: If your time is at 3, turn to 20. If not, turn to 2.
+en: If your time is 3, turn to 20. If not, turn to 2.
 
 fr: Ici, au 20, Bouquin arrive trop tard. Au 2, l’enquête continue.
 en: Here, at 20, Bouquin arrives too late. At 2, the investigation goes on.

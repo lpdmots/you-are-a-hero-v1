@@ -17,13 +17,13 @@ fr: Explore tous les chemins de « Qui a pris le livre ? » jusqu’au couloir n
 it: Esplora tutti i percorsi da «Chi ha preso il libro?» fino al corridoio buio. Scrivi nelle caselle i nomi proposti. Usa ogni nome una volta. <span class="aller" title="Scena da rileggere nel libro">n. 24</span>
 
 fr: <strong>Scènes à placer :</strong> Pacha le chat ? · Le couloir noir · Cracher du feu · Jacasse la pie ? · Voler · La porte fermée · Raté : il retombe · Miette la souris ? · Passer dessous
-it: <strong>Scene da inserire:</strong> Pascià il gatto? · Il corridoio buio · Sputare fuoco · Ciarla la gazza? · Volare · La porta chiusa · Niente: cade giù · Miette la topina? · Passare sotto
+it: <strong>Scene da inserire:</strong> Pascià il gatto? · Il corridoio buio · Sputare fuoco · Ciarla la gazza? · Volare · La porta chiusa · Niente: cade giù · Miette la topolina? · Passare sotto
 
 fr: Une case représente une scène. Une flèche indique où le récit peut continuer.
 it: Una casella rappresenta una scena. Una freccia indica dove può continuare il racconto.
 
 fr: L’arbre du début : depuis « Qui a pris le livre ? », trois chemins (Pacha le chat, Miette la souris, Jacasse la pie) se retrouvent à la porte fermée ; de la porte, « Passer dessous », « Cracher du feu », « Voler » (puis « Raté : il retombe ») et la chaise, tout droit, mènent tous au couloir noir
-it: L’albero dell’inizio: da «Chi ha preso il libro?», tre percorsi (Pascià il gatto, Miette la topina, Ciarla la gazza) si ritrovano alla porta chiusa; dalla porta, «Passare sotto», «Sputare fuoco», «Volare» (poi «Niente: cade giù») e la sedia, dritto, portano tutti al corridoio buio
+it: L’albero dell’inizio: da «Chi ha preso il libro?», tre percorsi (Pascià il gatto, Miette la topolina, Ciarla la gazza) si ritrovano alla porta chiusa; dalla porta, «Passare sotto», «Sputare fuoco», «Volare» (poi «Niente: cade giù») e la sedia, dritto, portano tutti al corridoio buio
 
 fr: Qui a pris le livre ?
 it: Chi ha preso il libro?
@@ -32,7 +32,7 @@ fr: Pacha le chat ?
 it: Pascià il gatto?
 
 fr: Miette la souris ?
-it: Miette la topina?
+it: Miette la topolina?
 
 fr: Jacasse la pie ?
 it: Ciarla la gazza?
@@ -116,10 +116,10 @@ fr: Peu à peu, les yeux de Bouquin s’habituent au noir. Par terre, dans la po
 it: Un po’ alla volta, gli occhi di Bouquin si abituano al buio. Per terra, nella polvere, scopre una lunga traccia: Miette ha trascinato il libro fin qui. <span class="indice surligne">Dev’essere proprio pesante per lei!</span> Bouquin la segue in punta di zampe, fino in fondo al corridoio. Lì il custode ha passato la scopa: la traccia finisce di colpo.
 
 fr: Bouquin regarde autour de lui. Trois chemins s’offrent à lui. L’escalier monte à l’étage. Juste devant, c’est la loge du concierge, <span class="indice surligne">où habite Pacha</span>. Et sur sa droite, il y a la porte de la bibliothèque.
-it: Bouquin si guarda intorno. Ha davanti tre strade. La scala sale al piano di sopra. Proprio di fronte c’è la guardiola del custode, <span class="indice surligne">dove abita Pascià</span>. E alla sua destra c’è la porta della biblioteca.
+it: Bouquin si guarda intorno. Può prendere tre strade. Le scale salgono al piano di sopra. Proprio di fronte c’è la guardiola del custode, <span class="indice surligne">dove abita Pascià</span>. E alla sua destra c’è la porta della biblioteca.
 
 fr: Monter l’escalier : va au <span class="numero-repere">16</span>.
-it: Salire la scala: vai al <span class="numero-repere">16</span>.
+it: Salire le scale: vai al <span class="numero-repere">16</span>.
 
 fr: Aller à la loge du concierge : va au <span class="numero-repere">9</span>.
 it: Andare alla guardiola del custode: vai al <span class="numero-repere">9</span>.
@@ -152,7 +152,7 @@ fr: Pour chaque choix :<br>a. Coche « bon » ou « mauvais ».<br>b. Cherche le
 it: Per ogni scelta:<br>a. Segna «giusta» o «sbagliata».<br>b. Cerca gli indizi nel brano ed evidenziali.<br>c. Spiega perché faresti o no questa scelta.
 
 fr: Monter l’escalier
-it: Salire la scala
+it: Salire le scale
 
 fr: bon
 it: giusta
@@ -200,13 +200,13 @@ fr: Souligne l’indice. Quel suspect te fait-il choisir ? Explique.
 it: Sottolinea l’indizio. Quale sospetto ti fa scegliere? Spiega.
 
 fr: Miette : le long trait fait penser à la queue de la souris.
-it: Miette: il segno lungo fa pensare alla coda della topina.
+it: Miette: il segno lungo fa pensare alla coda della topolina.
 
 fr: Au pied de la lampe · Souviens-toi du début du livre. <span class="aller" title="Scène à relire dans le livre">n° 17</span>
 it: Ai piedi della lampada · Ricordati l’inizio del libro. <span class="aller" title="Scena da rileggere nel libro">n. 17</span>
 
 fr: Au pied de la lampe, Bouquin découvre trois pistes. La première est semée de miettes de papier bleu, la deuxième de feuilles de classeur, la troisième de miettes de papier rouge.
-it: Ai piedi della lampada, Bouquin scopre tre piste. La prima è cosparsa di briciole di carta blu, la seconda di fogli di quaderno, la terza di briciole di carta rossa.
+it: Ai piedi della lampada, Bouquin scopre tre piste. La prima è fatta di briciole di carta blu, la seconda di fogli a righe, la terza di briciole di carta rossa.
 
 fr: Je suivrais <span class="rep">les miettes rouges</span>.
 it: Seguirei <span class="rep">le briciole rosse</span>.
@@ -224,7 +224,7 @@ fr: Quel indice avertit Bouquin qu’allumer la lumière est risqué ?
 it: Quale indizio avverte Bouquin che accendere la luce è rischioso?
 
 fr: La télévision et sa lueur bleue indiquent que le concierge est encore là.
-it: La televisione e la sua luce azzurra dicono che il custode è ancora lì.
+it: La televisione e la lucina azzurra dicono che il custode è ancora lì.
 
 fr: Faire préciser le lien à l’oral : la lumière peut attirer le concierge, qui risque de découvrir Bouquin.
 it: Far precisare il legame a voce: la luce può attirare il custode, che rischia di scoprire Bouquin.
@@ -284,7 +284,7 @@ fr: Ajoute 1 à ton temps.
 it: Aggiungi 1 al tuo tempo.
 
 fr: Si ton temps est à 3, va au 20. Sinon, va au 2.
-it: Se il tuo tempo è a 3, vai al 20. Altrimenti, vai al 2.
+it: Se il tuo tempo è arrivato a 3, vai al 20. Altrimenti, vai al 2.
 
 fr: Ici, au 20, Bouquin arrive trop tard. Au 2, l’enquête continue.
 it: Qui, al 20, Bouquin arriva troppo tardi. Al 2, l’indagine continua.

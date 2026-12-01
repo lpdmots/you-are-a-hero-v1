@@ -14,16 +14,16 @@ fr: <span class="n">1</span>Je reconstruis un passage
 en: <span class="n">1</span>I rebuild part of the book
 
 fr: Explore tous les chemins, du vieil homme jusqu’au courant du lac. Écris les noms proposés dans les cases, chacun une fois. <span class="aller" title="Scène à relire dans le livre">n° 21</span>
-en: Explore all the paths, from the old man to the lake current. Write the names below in the boxes. Use each name once. <span class="aller" title="Scene to reread in the book">no. 21</span>
+en: Explore all the paths, from the old man to the lake current. Write the names below in the boxes. Use each name once. <span class="aller" title="Scene to reread in the book">no. 9</span>
 
 fr: <strong>Scènes à placer :</strong> La pierre à 1,5 m · Le courant du lac · Refuser poliment · La barque de papa · Le pont effondré · La pierre à 135 cm · Donner une fiole · Le chemin inondé · La pierre à 1 m 22 cm
-en: <strong>Scenes to place:</strong> Stone at 1.5 m · The lake current · Refuse politely · Dad’s boat · The collapsed bridge · Stone at 135 cm · Give a flask · The flooded path · Stone at 1 m 22 cm
+en: <strong>Scenes to place:</strong> Stone at 1.5 m · The lake current · Refuse politely · Dad’s boat · The broken bridge · Stone at 135 cm · Give a flask · The flooded path · Stone at 1 m 22 cm
 
 fr: Une case représente une scène. Une flèche en pointillé : un chemin pas toujours possible.
 en: A box is a scene. A dashed arrow is a path that isn’t always possible.
 
 fr: Un passage du livre : le vieil homme demande de l’huile ; que Lou donne une fiole ou refuse poliment, il arrive au pont effondré ; de là, les trois pierres mènent au chemin inondé puis au courant du lac, et un chemin en pointillé mène à la barque de papa, puis directement au courant du lac
-en: Part of the book: the old man asks for oil; whether Lou gives a flask or refuses politely, he reaches the collapsed bridge; from there, the three stones lead to the flooded path then to the lake current, and a dashed path leads to Dad’s boat, then straight to the lake current
+en: Part of the book: the old man asks for oil; whether Lou gives a flask or refuses politely, he reaches the broken bridge; from there, the three stones lead to the flooded path then to the lake current, and a dashed path leads to Dad’s boat, then straight to the lake current
 
 fr: Le vieil homme demande de l’huile
 en: The old man asks for oil
@@ -35,7 +35,7 @@ fr: Refuser poliment
 en: Refuse politely
 
 fr: Le pont effondré
-en: The collapsed bridge
+en: The broken bridge
 
 fr: La pierre à 1 m 22 cm
 en: Stone at 1 m 22 cm
@@ -56,7 +56,7 @@ fr: Le courant du lac
 en: The lake current
 
 fr: Le chemin en pointillé n’est pas toujours possible. Quand Lou peut-il le prendre ? <span class="aller" title="Scène à relire dans le livre">n° 21</span>
-en: The dashed path isn’t always possible. When can Lou take it? <span class="aller" title="Scene to reread in the book">no. 21</span>
+en: The dashed path isn’t always possible. When can Lou take it? <span class="aller" title="Scene to reread in the book">no. 9</span>
 
 fr: Seulement s’il a donné une fiole : le vieil homme lui a parlé de la barque.
 en: Only if he gave a flask: the old man told him about the boat.
@@ -65,7 +65,7 @@ fr: Colorie les cases où plusieurs chemins se rejoignent.
 en: Colour in the boxes where several paths meet.
 
 fr: Colorier « Le pont effondré », « Le chemin inondé » et « Le courant du lac ». « Donner une fiole » et « Refuser poliment » peuvent être intervertis, ainsi que les trois pierres.
-en: Colour in ‘The collapsed bridge’, ‘The flooded path’ and ‘The lake current’. ‘Give a flask’ and ‘Refuse politely’ can be swapped round, and so can the three stones.
+en: Colour in ‘The broken bridge’, ‘The flooded path’ and ‘The lake current’. ‘Give a flask’ and ‘Refuse politely’ can be swapped round, and so can the three stones.
 
 fr: <strong>À l’oral.</strong> Pourquoi faire se rejoindre les chemins ? Est-ce que cela efface les choix faits auparavant ?
 en: <strong>Talk about it.</strong> Why make the paths meet? Does it cancel the choices made before?
@@ -77,10 +77,10 @@ fr: <span class="n">2</span>Je distingue le héros et le lecteur
 en: <span class="n">2</span>The hero or the reader?
 
 fr: « Lou prit une grande inspiration et chanta. » <span class="aller" title="Scène à relire dans le livre">n° 8</span>
-en: ‘Lou took a deep breath and sang.’ <span class="aller" title="Scene to reread in the book">no. 8</span>
+en: ‘Lou took a deep breath and sang.’ <span class="aller" title="Scene to reread in the book">no. 28</span>
 
 fr: « Par où passerais-tu, toi ? » <span class="aller" title="Scène à relire dans le livre">n° 15</span>
-en: ‘Which way would you go?’ <span class="aller" title="Scene to reread in the book">no. 15</span>
+en: ‘Which way would you go?’ <span class="aller" title="Scene to reread in the book">no. 7</span>
 
 fr: Dans cette histoire, qui est le héros ? <span class="cases"><span class="cocher">le lecteur (« tu »)</span><span class="cocher coche">un personnage (« il » ou « elle »)</span></span>
 en: In this story, who is the hero? <span class="cases"><span class="cocher">the reader (‘you’)</span><span class="cocher coche">a character (‘he’ or ‘she’)</span></span>
@@ -110,16 +110,16 @@ fr: À gauche, le passage était étroit, bordé de roseaux. <span class="indice
 en: On the left, the channel was narrow and lined with reeds. <span class="indice surligne">Plume came and settled on one of them and watched Lou with her piercing eyes.</span> On the right, the channel was much wider. The water was calm there, and it looked easy to row along.
 
 fr: Entre les deux passages, […] de vieux poteaux peints sortaient de terre. C’étaient les balises des passeurs ! Elles indiquaient le bon chemin. Mais la brume était trop épaisse pour lire les marques peintes sur les poteaux. <span class="indice surligne">Lou pourrait faire grandir la flamme de sa lanterne</span> pour mieux les voir.
-en: Between the two channels, […] old painted posts rose out of the ground. They were the ferrymen’s markers! They showed the right way. But the mist was too thick to read the marks painted on the posts. <span class="indice surligne">Lou could turn up the flame of his lantern</span> to see them better.
+en: Between the two channels, […] old painted posts stuck up out of the ground. They were the ferrymen’s markers! They showed the right way. But the mist was too thick to read the signs painted on the posts. <span class="indice surligne">Lou could turn up the flame of his lantern</span> to see them better.
 
 fr: Monter la flamme pour lire les balises : rends-toi au <span class="numero-repere">24</span>.
-en: Turn up the flame to read the markers: turn to <span class="numero-repere">24</span>.
+en: Turn up the flame to read the markers: turn to <span class="numero-repere">22</span>.
 
 fr: Suivre le bras entouré de roseaux : rends-toi au <span class="numero-repere">22</span>.
-en: Follow the channel with the reeds: turn to <span class="numero-repere">22</span>.
+en: Follow the channel lined with reeds: turn to <span class="numero-repere">21</span>.
 
 fr: Prendre le bras le plus large : rends-toi au <span class="numero-repere">10</span>.
-en: Take the wider channel: turn to <span class="numero-repere">10</span>.
+en: Take the wider channel: turn to <span class="numero-repere">17</span>.
 
 fr: Souligne les choix. Dans chaque choix, entoure le numéro qui indique où continuer.
 en: Underline the choices. In each choice, circle the number that tells you where to carry on.
@@ -140,13 +140,13 @@ fr: Surligne les indices dans l’extrait. Quel choix ferais-tu ? Explique pourq
 en: Highlight the clues in the extract. Which choice would you make? Explain why.
 
 fr: Je suivrais les roseaux : Plume s’y pose. Elle connaît les chemins du lac.
-en: I would follow the reeds: Plume settles there. She knows the paths of the lake.
+en: I would follow the reeds: Plume settles there. She knows every path on the lake.
 
 fr: Après · Explore la suite de chacun des trois choix.
 en: After · Explore what comes after each of the three choices.
 
 fr: Complète le tableau : que découvre ou fait Lou ? Combien de réserves doit-il retirer ?
-en: Complete the table: what does Lou discover or do? How many flasks must he take off?
+en: Complete the table: what does Lou discover or do? How many flasks must he take away?
 
 fr: Le choix
 en: The choice
@@ -155,7 +155,7 @@ fr: Ce que révèle la suite
 en: What you find out
 
 fr: Réserves à retirer
-en: Flasks to take off
+en: Flasks to take away
 
 fr: Monter la flamme
 en: Turn up the flame
@@ -191,13 +191,13 @@ fr: <span class="n">5</span>Je relie un indice à un choix
 en: <span class="n">5</span>I link a clue to a choice
 
 fr: Au pont effondré · Une énigme. <span class="aller" title="Scène à relire dans le livre">n° 15</span>
-en: At the collapsed bridge · A riddle. <span class="aller" title="Scene to reread in the book">no. 15</span>
+en: At the broken bridge · A riddle. <span class="aller" title="Scene to reread in the book">no. 7</span>
 
 fr: Devant lui, trois pierres semblaient presque à la même distance. Laquelle était la plus proche ?
-en: In front of him, three stones seemed almost the same distance away. Which was the nearest?
+en: In front of him, three stones looked almost the same distance away. Which one was the nearest?
 
 fr: Sauter sur la pierre située à 1 m 22 cm. · Sauter sur la pierre située à 1,5 m. · Sauter sur la pierre située à 135 cm.
-en: Jump onto the stone 1 m 22 cm away. · Jump onto the stone 1.5 m away. · Jump onto the stone 135 cm away.
+en: Jump to the stone that is 1 m 22 cm away. · Jump to the stone that is 1.5 m away. · Jump to the stone that is 135 cm away.
 
 fr: Écris les trois distances en centimètres, puis entoure la plus courte.
 en: Write the three distances in centimetres, then circle the shortest.
@@ -215,7 +215,7 @@ fr: La pierre à 122 cm est la plus proche. Lou la rejoint sans tomber ni dépen
 en: The stone 122 cm away is the nearest. Lou reaches it without falling or using up a flask.
 
 fr: Sur le lac · Souviens-toi d’une phrase lue plus tôt. <span class="aller" title="Scène à relire dans le livre">n° 22</span>
-en: On the lake · Remember a sentence you read earlier. <span class="aller" title="Scene to reread in the book">no. 22</span>
+en: On the lake · Remember a sentence you read earlier. <span class="aller" title="Scene to reread in the book">no. 21</span>
 
 fr: Tout droit, l’eau frissonnait, couverte de petites rides qui scintillaient sous la lune. […] Sur le côté, il pouvait faire un détour par une eau sombre, lisse et profonde.
 en: Straight ahead, the water shivered, covered in little ripples that sparkled under the moon. […] To the side, he could go round through water that was dark, smooth and deep.
@@ -227,10 +227,10 @@ fr: Quelle phrase du père de Lou aide à choisir ?
 en: Which of Lou’s father’s sentences helps you choose?
 
 fr: « L’eau qui frissonne cache des dents. » Des rochers sont cachés sous les rides.
-en: ‘Water that shivers is hiding its teeth.’ There are rocks hidden under the ripples.
+en: ‘Shivering water hides its teeth.’ There are rocks hidden under the ripples.
 
 fr: Dans la clairière · Retourne dans le livre. <span class="aller" title="Scène à relire dans le livre">n° 12</span>
-en: In the clearing · Go back to the book. <span class="aller" title="Scene to reread in the book">no. 12</span>
+en: In the clearing · Go back to the book. <span class="aller" title="Scene to reread in the book">no. 18</span>
 
 fr: Quel choix permet à Lou de vérifier la nature de la lumière ? Que remarque-t-il alors ?
 en: Which choice lets Lou check what the light is? What does he notice then?
@@ -245,7 +245,7 @@ fr: <span class="n">6</span>Je découvre le héros
 en: <span class="n">6</span>I discover the hero
 
 fr: Quelle difficulté ou quelle peur gêne Lou sur le lac ? <span class="aller" title="Scène à relire dans le livre">n° 22</span>
-en: What difficulty or fear makes the lake difficult for Lou? <span class="aller" title="Scene to reread in the book">no. 22</span>
+en: What difficulty or fear makes the lake difficult for Lou? <span class="aller" title="Scene to reread in the book">no. 21</span>
 
 fr: Il nage mal et il a peur de l’eau profonde.
 en: He is a poor swimmer and is afraid of deep water.
@@ -257,7 +257,7 @@ fr: Le bon passage est l’eau sombre et profonde, celle qui lui fait peur.
 en: The right way is the dark, deep water, the one that frightens him.
 
 fr: Pourquoi Lou peut-il réussir la mission alors que son père ne peut plus la terminer ? <span class="aller" title="Scène à relire dans le livre">n° 17</span>
-en: Why can Lou succeed in the mission when his father can no longer finish it? <span class="aller" title="Scene to reread in the book">no. 17</span>
+en: Why can Lou succeed in the mission when his father can no longer finish it? <span class="aller" title="Scene to reread in the book">no. 31</span>
 
 fr: Lou connaît le chant et, s’il garde sa voix, il peut chanter à la place de son père.
 en: Lou knows the song and, if he keeps his voice, he can sing in place of his father.
@@ -269,28 +269,28 @@ fr: Jouer avec les règles
 en: Playing by the rules
 
 fr: Observe la réserve d’huile, compare les fins, puis donne ton avis.
-en: Look at the oil supply, compare the endings, then give your opinion.
+en: Look at the flasks of oil, compare the endings, then give your opinion.
 
 fr: <span class="n">7</span>Je comprends la réserve d’huile
-en: <span class="n">7</span>I understand the oil supply
+en: <span class="n">7</span>I understand the flasks of oil
 
 fr: Applique cette règle dans les deux situations. Coche si le retrait est possible, écris ce qui reste (ou « impossible »), puis coche la suite.
-en: Use this rule in both situations. Tick whether you can take one off, write what is left (or ‘impossible’), then tick what comes next.
+en: Use this rule in both situations. Tick whether you can take one away, write what is left (or ‘impossible’), then tick what comes next.
 
 fr: Retire une réserve d’huile.
-en: Take off one flask of oil.
+en: Take away one flask of oil.
 
 fr: Si tu n’avais plus de réserve à retirer, rends-toi au 31. Sinon, rends-toi au 22.
-en: If you had no flask left to take off, turn to 31. If not, turn to 22.
+en: If you had no flask to take away, turn to 26. Otherwise, turn to 21.
 
 fr: Le compteur indique les fioles de réserve, pas l’huile déjà dans la lanterne.<br>Au 31, la lanterne s’éteint. Au 22, le voyage continue.
-en: The counter shows the spare flasks, not the oil already in the lantern.<br>At 31, the lantern goes out. At 22, the journey goes on.
+en: The counter shows the spare flasks, not the oil already in the lantern.<br>At 26, the lantern goes out. At 21, the journey goes on.
 
 fr: Fioles avant
 en: Flasks before
 
 fr: Retrait possible ?
-en: Can you take one off?
+en: Can you take one away?
 
 fr: Fioles après<br>ou « impossible »
 en: Flasks after<br>or ‘impossible’
@@ -317,7 +317,7 @@ fr: Utiliser sa dernière fiole permet de continuer avec zéro réserve. Ce n’
 en: Using the last flask still lets you carry on, with none to spare. It is not the same as having none left to use.
 
 fr: Quel est le coût du don au vieil homme ? Que permet-il de découvrir ? <span class="aller" title="Scène à relire dans le livre">n° 6</span>
-en: What does it cost Lou to help the old man? What does he learn? <span class="aller" title="Scene to reread in the book">no. 6</span>
+en: What does it cost Lou to help the old man? What does he learn? <span class="aller" title="Scene to reread in the book">no. 4</span>
 
 fr: Il perd une réserve et apprend où est la barque. S’il y va, il trouve une fiole.
 en: He loses a flask and learns where the boat is. If he goes there, he finds a flask.
@@ -326,7 +326,7 @@ fr: <span class="n">8</span>Je compare les fins
 en: <span class="n">8</span>I compare the endings
 
 fr: Relis les trois fins. Pour chacune, coche si Lou retrouve son père et s’il peut encore chanter. <span class="aller" title="Scène à relire dans le livre">n° 33 · n° 31 · n° 20</span>
-en: Reread the three endings. For each one, tick whether Lou finds his father and whether he can still sing. <span class="aller" title="Scene to reread in the book">no. 33 · no. 31 · no. 20</span>
+en: Reread the three endings. For each one, tick whether Lou finds his father and whether he can still sing. <span class="aller" title="Scene to reread in the book">no. 33 · no. 26 · no. 32</span>
 
 fr: La fin
 en: The ending
@@ -366,3 +366,6 @@ en: A personal answer, positive or negative, backed up with an example from the 
 
 fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
 en: Research · page 4 of 4 · onceuponaclassroom.com/library
+
+fr: 4
+en: 15

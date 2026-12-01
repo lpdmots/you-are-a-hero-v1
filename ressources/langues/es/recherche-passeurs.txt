@@ -8,13 +8,13 @@ fr: Explorer les chemins
 es: Explorar los caminos
 
 fr: Lis et joue une première fois. Puis garde le livre ouvert : retourne dans les passages pour explorer d’autres chemins.
-es: Lee y juega una primera vez. Después, deja el libro abierto: vuelve a las escenas para explorar otros caminos.
+es: Lee y juega una primera vez. Después, deja el libro abierto: vuelve a las secciones para explorar otros caminos.
 
 fr: <span class="n">1</span>Je reconstruis un passage
 es: <span class="n">1</span>Reconstruyo una parte
 
 fr: Explore tous les chemins, du vieil homme jusqu’au courant du lac. Écris les noms proposés dans les cases, chacun une fois. <span class="aller" title="Scène à relire dans le livre">n° 21</span>
-es: Explora todos los caminos, del anciano a la corriente del lago. Escribe los nombres en las casillas, cada uno una vez. <span class="aller" title="Escena que hay que releer en el libro">n.º 21</span>
+es: Explora todos los caminos, del anciano a la corriente del lago. Escribe los nombres en las casillas, cada uno una vez. <span class="aller" title="Escena que hay que releer en el libro">n.º 9</span>
 
 fr: <strong>Scènes à placer :</strong> La pierre à 1,5 m · Le courant du lac · Refuser poliment · La barque de papa · Le pont effondré · La pierre à 135 cm · Donner une fiole · Le chemin inondé · La pierre à 1 m 22 cm
 es: <strong>Escenas para colocar:</strong> La piedra a 1,5 m · La corriente del lago · Negarse · La barca de papá · El puente hundido · La piedra a 135 cm · Dar un frasco · El camino inundado · La piedra a 1 m 22 cm
@@ -56,7 +56,7 @@ fr: Le courant du lac
 es: La corriente del lago
 
 fr: Le chemin en pointillé n’est pas toujours possible. Quand Lou peut-il le prendre ? <span class="aller" title="Scène à relire dans le livre">n° 21</span>
-es: El camino discontinuo no siempre es posible. ¿Cuándo puede tomarlo Lou? <span class="aller" title="Escena que hay que releer en el libro">n.º 21</span>
+es: El camino discontinuo no siempre es posible. ¿Cuándo puede tomarlo Lou? <span class="aller" title="Escena que hay que releer en el libro">n.º 9</span>
 
 fr: Seulement s’il a donné une fiole : le vieil homme lui a parlé de la barque.
 es: Solo si dio un frasco: el anciano le habló de la barca.
@@ -77,10 +77,10 @@ fr: <span class="n">2</span>Je distingue le héros et le lecteur
 es: <span class="n">2</span>Distingo al héroe del lector
 
 fr: « Lou prit une grande inspiration et chanta. » <span class="aller" title="Scène à relire dans le livre">n° 8</span>
-es: «Lou respiró hondo y cantó». <span class="aller" title="Escena que hay que releer en el libro">n.º 8</span>
+es: «Lou respiró hondo y cantó». <span class="aller" title="Escena que hay que releer en el libro">n.º 28</span>
 
 fr: « Par où passerais-tu, toi ? » <span class="aller" title="Scène à relire dans le livre">n° 15</span>
-es: «Y tú, ¿por dónde pasarías?» <span class="aller" title="Escena que hay que releer en el libro">n.º 15</span>
+es: «Y tú, ¿por dónde pasarías?» <span class="aller" title="Escena que hay que releer en el libro">n.º 7</span>
 
 fr: Dans cette histoire, qui est le héros ? <span class="cases"><span class="cocher">le lecteur (« tu »)</span><span class="cocher coche">un personnage (« il » ou « elle »)</span></span>
 es: En esta historia, ¿quién es el héroe? <span class="cases"><span class="cocher">el lector («tú»)</span><span class="cocher coche">un personaje («él» o «ella»)</span></span>
@@ -107,19 +107,19 @@ fr: <span class="n">3</span>Je repère comment continuer
 es: <span class="n">3</span>Descubro cómo seguir
 
 fr: À gauche, le passage était étroit, bordé de roseaux. <span class="indice surligne">Plume vint se poser sur l’un d’eux et observa Lou de son regard perçant.</span> À droite, le passage était beaucoup plus large. L’eau y était calme et il semblait facile d’y ramer.
-es: A la izquierda, el paso era estrecho y estaba bordeado de juncos. <span class="indice surligne">Pluma fue a posarse en uno de ellos y observó a Lou con su mirada penetrante.</span> A la derecha, el paso era mucho más ancho. El agua estaba en calma y parecía fácil remar por allí.
+es: A la izquierda, el canal era estrecho y estaba bordeado de juncos. <span class="indice surligne">Pluma fue a posarse en uno de ellos y observó a Lou con su mirada penetrante.</span> A la derecha, el canal era mucho más ancho. El agua estaba en calma y parecía fácil remar por allí.
 
 fr: Entre les deux passages, […] de vieux poteaux peints sortaient de terre. C’étaient les balises des passeurs ! Elles indiquaient le bon chemin. Mais la brume était trop épaisse pour lire les marques peintes sur les poteaux. <span class="indice surligne">Lou pourrait faire grandir la flamme de sa lanterne</span> pour mieux les voir.
-es: Entre los dos pasos, […] unos viejos postes pintados salían de la tierra. ¡Eran las balizas de los barqueros! Indicaban el buen camino. Pero la niebla era demasiado espesa para leer las marcas pintadas en los postes. <span class="indice surligne">Lou podría avivar la llama de su farol</span> para verlas mejor.
+es: Entre los dos canales, […] unos viejos postes pintados salían de la tierra. ¡Eran las balizas de los barqueros! Indicaban el buen camino. Pero la niebla era demasiado espesa para leer las marcas pintadas en los postes. […] <span class="indice surligne">Lou podía hacer crecer la llama de su farol</span> para verlas mejor.
 
 fr: Monter la flamme pour lire les balises : rends-toi au <span class="numero-repere">24</span>.
-es: Avivar la llama para leer las balizas: ve al <span class="numero-repere">24</span>.
+es: Avivar la llama para leer las balizas: ve al <span class="numero-repere">22</span>.
 
 fr: Suivre le bras entouré de roseaux : rends-toi au <span class="numero-repere">22</span>.
-es: Seguir el brazo rodeado de juncos: ve al <span class="numero-repere">22</span>.
+es: Seguir el canal bordeado de juncos: ve al <span class="numero-repere">21</span>.
 
 fr: Prendre le bras le plus large : rends-toi au <span class="numero-repere">10</span>.
-es: Tomar el brazo más ancho: ve al <span class="numero-repere">10</span>.
+es: Tomar el canal más ancho: ve al <span class="numero-repere">17</span>.
 
 fr: Souligne les choix. Dans chaque choix, entoure le numéro qui indique où continuer.
 es: Subraya las opciones. En cada una, rodea el número que indica por dónde seguir.
@@ -170,7 +170,7 @@ fr: Lou avance vers la tour.
 es: Lou avanza hacia la torre.
 
 fr: Prendre le bras large
-es: Tomar el brazo ancho
+es: Tomar el canal ancho
 
 fr: Lou fait un détour.
 es: Lou da un rodeo.
@@ -191,13 +191,13 @@ fr: <span class="n">5</span>Je relie un indice à un choix
 es: <span class="n">5</span>Relaciono una pista con una opción
 
 fr: Au pont effondré · Une énigme. <span class="aller" title="Scène à relire dans le livre">n° 15</span>
-es: En el puente hundido · Un enigma. <span class="aller" title="Escena que hay que releer en el libro">n.º 15</span>
+es: En el puente hundido · Un enigma. <span class="aller" title="Escena que hay que releer en el libro">n.º 7</span>
 
 fr: Devant lui, trois pierres semblaient presque à la même distance. Laquelle était la plus proche ?
-es: Delante de él, tres piedras parecían casi a la misma distancia. ¿Cuál era la más cercana?
+es: Delante de él, tres piedras parecían estar casi a la misma distancia. ¿Cuál era la más cercana?
 
 fr: Sauter sur la pierre située à 1 m 22 cm. · Sauter sur la pierre située à 1,5 m. · Sauter sur la pierre située à 135 cm.
-es: Saltar a la piedra situada a 1 m 22 cm. · Saltar a la piedra situada a 1,5 m. · Saltar a la piedra situada a 135 cm.
+es: Saltar a la piedra que está a 1 m 22 cm. · Saltar a la piedra que está a 1,5 m. · Saltar a la piedra que está a 135 cm.
 
 fr: Écris les trois distances en centimètres, puis entoure la plus courte.
 es: Escribe las tres distancias en centímetros y rodea la más corta.
@@ -215,10 +215,10 @@ fr: La pierre à 122 cm est la plus proche. Lou la rejoint sans tomber ni dépen
 es: La piedra a 122 cm es la más cercana. Lou llega a ella sin caerse ni gastar reserva.
 
 fr: Sur le lac · Souviens-toi d’une phrase lue plus tôt. <span class="aller" title="Scène à relire dans le livre">n° 22</span>
-es: En el lago · Recuerda una frase leída antes. <span class="aller" title="Escena que hay que releer en el libro">n.º 22</span>
+es: En el lago · Recuerda una frase leída antes. <span class="aller" title="Escena que hay que releer en el libro">n.º 21</span>
 
 fr: Tout droit, l’eau frissonnait, couverte de petites rides qui scintillaient sous la lune. […] Sur le côté, il pouvait faire un détour par une eau sombre, lisse et profonde.
-es: Todo recto, el agua temblaba, cubierta de pequeñas ondas que brillaban bajo la luna. […] A un lado, podía dar un rodeo por un agua oscura, lisa y profunda.
+es: Todo recto, el agua temblaba, cubierta de ondas pequeñas que brillaban bajo la luna […]. A un lado, podía dar un rodeo por un agua oscura, lisa y profunda.
 
 fr: Je passerais par <span class="rep">l’eau sombre</span>.
 es: Yo pasaría por <span class="rep">el agua oscura</span>.
@@ -227,10 +227,10 @@ fr: Quelle phrase du père de Lou aide à choisir ?
 es: ¿Qué frase del padre de Lou ayuda a elegir?
 
 fr: « L’eau qui frissonne cache des dents. » Des rochers sont cachés sous les rides.
-es: «El agua que tiembla esconde dientes». Hay rocas escondidas bajo las ondas.
+es: «Agua que tiembla, dientes esconde». Hay rocas escondidas bajo las ondas.
 
 fr: Dans la clairière · Retourne dans le livre. <span class="aller" title="Scène à relire dans le livre">n° 12</span>
-es: En el claro · Vuelve al libro. <span class="aller" title="Escena que hay que releer en el libro">n.º 12</span>
+es: En el claro · Vuelve al libro. <span class="aller" title="Escena que hay que releer en el libro">n.º 18</span>
 
 fr: Quel choix permet à Lou de vérifier la nature de la lumière ? Que remarque-t-il alors ?
 es: ¿Qué opción permite a Lou comprobar de qué luz se trata? ¿Qué descubre entonces?
@@ -239,13 +239,13 @@ fr: Il prend le temps d’observer. La lumière est bleutée et sautille : c’e
 es: Se toma tiempo para observar. La luz es azulada y da saltitos: es un fuego fatuo.
 
 fr: Ces détails apparaissent après le choix d’observer. Une vraie lanterne a une flamme dorée, calme et droite : cette information a été donnée au départ.
-es: Estos detalles aparecen después de elegir observar. Un farol de verdad tiene una llama dorada, tranquila y recta: se dice al principio.
+es: Estos detalles aparecen después de elegir observar. Un farol de verdad tiene una llama dorada, tranquila y bien recta: se dice al principio.
 
 fr: <span class="n">6</span>Je découvre le héros
 es: <span class="n">6</span>Descubro al héroe
 
 fr: Quelle difficulté ou quelle peur gêne Lou sur le lac ? <span class="aller" title="Scène à relire dans le livre">n° 22</span>
-es: ¿Qué dificultad o qué miedo frena a Lou en el lago? <span class="aller" title="Escena que hay que releer en el libro">n.º 22</span>
+es: ¿Qué dificultad o qué miedo frena a Lou en el lago? <span class="aller" title="Escena que hay que releer en el libro">n.º 21</span>
 
 fr: Il nage mal et il a peur de l’eau profonde.
 es: No nada bien y le da miedo el agua profunda.
@@ -254,10 +254,10 @@ fr: Sur le lac, pourquoi cette faiblesse rend-elle le bon choix difficile ?
 es: En el lago, ¿por qué esa debilidad hace difícil la buena opción?
 
 fr: Le bon passage est l’eau sombre et profonde, celle qui lui fait peur.
-es: El buen paso es el agua oscura y profunda, la que le da miedo.
+es: El buen camino es el agua oscura y profunda, la que le da miedo.
 
 fr: Pourquoi Lou peut-il réussir la mission alors que son père ne peut plus la terminer ? <span class="aller" title="Scène à relire dans le livre">n° 17</span>
-es: ¿Por qué puede Lou lograr la misión si su padre ya no puede terminarla? <span class="aller" title="Escena que hay que releer en el libro">n.º 17</span>
+es: ¿Por qué puede Lou lograr la misión si su padre ya no puede terminarla? <span class="aller" title="Escena que hay que releer en el libro">n.º 31</span>
 
 fr: Lou connaît le chant et, s’il garde sa voix, il peut chanter à la place de son père.
 es: Lou conoce el canto y, si conserva la voz, puede cantar en lugar de su padre.
@@ -281,10 +281,10 @@ fr: Retire une réserve d’huile.
 es: Resta una reserva de aceite.
 
 fr: Si tu n’avais plus de réserve à retirer, rends-toi au 31. Sinon, rends-toi au 22.
-es: Si ya no te quedaba ninguna reserva, ve al 31. Si no, ve al 22.
+es: Si no tenías ninguna reserva que restar, ve al 26. Si la tenías, ve al 21.
 
 fr: Le compteur indique les fioles de réserve, pas l’huile déjà dans la lanterne.<br>Au 31, la lanterne s’éteint. Au 22, le voyage continue.
-es: El contador indica los frascos de reserva, no el aceite que ya está en el farol.<br>En el 31, el farol se apaga. En el 22, el viaje sigue.
+es: El contador indica los frascos de reserva, no el aceite que ya está en el farol.<br>En el 26, el farol se apaga. En el 21, el viaje sigue.
 
 fr: Fioles avant
 es: Frascos antes
@@ -317,7 +317,7 @@ fr: Utiliser sa dernière fiole permet de continuer avec zéro réserve. Ce n’
 es: Con el último frasco se puede seguir, con cero reservas. No es lo mismo que no poder gastar ninguno.
 
 fr: Quel est le coût du don au vieil homme ? Que permet-il de découvrir ? <span class="aller" title="Scène à relire dans le livre">n° 6</span>
-es: ¿Qué cuesta ayudar al anciano? ¿Qué permite descubrir? <span class="aller" title="Escena que hay que releer en el libro">n.º 6</span>
+es: ¿Qué cuesta ayudar al anciano? ¿Qué permite descubrir? <span class="aller" title="Escena que hay que releer en el libro">n.º 4</span>
 
 fr: Il perd une réserve et apprend où est la barque. S’il y va, il trouve une fiole.
 es: Pierde una reserva y se entera de dónde está la barca. Si va, encuentra un frasco.
@@ -326,7 +326,7 @@ fr: <span class="n">8</span>Je compare les fins
 es: <span class="n">8</span>Comparo los finales
 
 fr: Relis les trois fins. Pour chacune, coche si Lou retrouve son père et s’il peut encore chanter. <span class="aller" title="Scène à relire dans le livre">n° 33 · n° 31 · n° 20</span>
-es: Relee los tres finales y marca si Lou encuentra a su padre y si aún puede cantar. <span class="aller" title="Escena que hay que releer en el libro">n.º 33 · n.º 31 · n.º 20</span>
+es: Relee los tres finales y marca si Lou encuentra a su padre y si aún puede cantar. <span class="aller" title="Escena que hay que releer en el libro">n.º 33 · n.º 26 · n.º 32</span>
 
 fr: La fin
 es: El final
@@ -338,7 +338,7 @@ fr: Lou peut chanter ?
 es: ¿Puede cantar?
 
 fr: Lou chante au sommet
-es: Lou canta en lo alto
+es: Lou canta en la cima
 
 fr: Lou manque d’huile avant la tour
 es: A Lou le falta aceite antes de la torre
@@ -366,3 +366,6 @@ es: Respuesta personal, positiva o negativa, justificada con un ejemplo del libr
 
 fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
 es: Investigación · página 4 de 4 · onceuponaclassroom.com/es/biblioteca
+
+fr: 4
+es: 15

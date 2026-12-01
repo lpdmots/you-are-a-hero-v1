@@ -156,7 +156,7 @@ fr: Souvent, un indice aide à choisir : une phrase lue dans la scène ou plus t
 it: Spesso un indizio aiuta a scegliere: una frase letta nella scena o prima, un dettaglio di un’immagine. Fai un esempio del tuo libro: copia l’indizio e spiega come aiuta. Se non ci sono indizi, scrivilo.
 
 fr: Sur le lac, le père de Lou a dit plus tôt : « L’eau qui frissonne cache des dents. » Cela avertit Lou des rochers et l’aide à choisir l’eau sombre.
-it: Sul lago, il padre di Lou ha detto prima: «L’acqua che trema nasconde i denti». Così Lou sa che ci sono scogli e sceglie l’acqua scura.
+it: Sul lago, il padre di Lou ha detto prima: «Acqua che trema nasconde i denti». Così Lou sa che ci sono scogli e sceglie l’acqua scura.
 
 fr: Exemples tirés des « Passeurs de brume » et de « Bouquin mène l’enquête ». Les trois questions reprennent trois des pistes de la leçon 2 (explorer, changer de méthode, adopter une attitude). « Fait avancer » et « coûte quelque chose » peuvent être cochées ensemble. « Rien » : un choix au hasard, sans rien pour décider, que la leçon 1 juge injuste s’il mène à une mauvaise fin.
 it: Le tre domande riprendono tre spunti della lezione 2 (esplorare, cambiare metodo, scegliere un atteggiamento). «Fa andare avanti» e «costa qualcosa» si possono segnare insieme. «Niente»: una scelta a caso, senza nulla per decidere, che la lezione 1 giudica ingiusta se porta a un brutto finale.
@@ -202,7 +202,7 @@ fr: Trouve un passage où la suite dépend d’un objet, d’un dé, d’un nomb
 it: Trova un punto in cui il seguito dipende da un oggetto, da un dado, da un numero di punti o da un’abilità. Da che cosa dipende? Che cosa succede in ogni caso? Se non c’è, scrivilo.
 
 fr: « Si ton temps est à 3, va au 20. Sinon, va au 2. » La suite dépend du temps perdu : à 3, Bouquin arrive trop tard ; sinon, l’enquête continue.
-it: «Se il tuo tempo è a 3, vai al 20. Altrimenti, vai al 2.» Il seguito dipende dal tempo perso: a 3, Bouquin arriva troppo tardi; altrimenti l’indagine continua.
+it: «Se il tuo tempo è arrivato a 3, vai al 20. Altrimenti, vai al 2.» Il seguito dipende dal tempo perso: a 3, Bouquin arriva troppo tardi; altrimenti l’indagine continua.
 
 fr: Trouve un choix qui tourne mal pour le héros. Que lui arrive-t-il ?
 it: Trova una scelta che finisce male per l’eroe. Che cosa gli succede?

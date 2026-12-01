@@ -14,16 +14,16 @@ fr: <span class="n">1</span>Je reconstruis un passage
 it: <span class="n">1</span>Ricostruisco una parte
 
 fr: Explore tous les chemins, du vieil homme jusqu’au courant du lac. Écris les noms proposés dans les cases, chacun une fois. <span class="aller" title="Scène à relire dans le livre">n° 21</span>
-it: Esplora tutti i percorsi, dal vecchio fino alla corrente del lago. Scrivi nelle caselle i nomi proposti, ciascuno una volta. <span class="aller" title="Scena da rileggere nel libro">n. 21</span>
+it: Esplora tutti i percorsi, dal vecchio fino alla corrente del lago. Scrivi nelle caselle i nomi proposti, ciascuno una volta. <span class="aller" title="Scena da rileggere nel libro">n. 9</span>
 
 fr: <strong>Scènes à placer :</strong> La pierre à 1,5 m · Le courant du lac · Refuser poliment · La barque de papa · Le pont effondré · La pierre à 135 cm · Donner une fiole · Le chemin inondé · La pierre à 1 m 22 cm
-it: <strong>Scene da inserire:</strong> La pietra a 1,5 m · La corrente del lago · Rifiutare con garbo · La barca di papà · Il ponte crollato · La pietra a 135 cm · Dare una boccetta · Il sentiero allagato · La pietra a 1 m 22 cm
+it: <strong>Scene da inserire:</strong> La pietra a 1,5 m · La corrente del lago · Rifiutare con gentilezza · La barca di papà · Il ponte crollato · La pietra a 135 cm · Dare una boccetta · Il sentiero allagato · La pietra a 1 m e 22 cm
 
 fr: Une case représente une scène. Une flèche en pointillé : un chemin pas toujours possible.
 it: Una casella rappresenta una scena. Una freccia tratteggiata: un percorso non sempre possibile.
 
 fr: Un passage du livre : le vieil homme demande de l’huile ; que Lou donne une fiole ou refuse poliment, il arrive au pont effondré ; de là, les trois pierres mènent au chemin inondé puis au courant du lac, et un chemin en pointillé mène à la barque de papa, puis directement au courant du lac
-it: Un passaggio del libro: il vecchio chiede dell’olio; che Lou gli dia una boccetta o rifiuti con garbo, arriva al ponte crollato; da lì, le tre pietre portano al sentiero allagato e poi alla corrente del lago, e un percorso tratteggiato porta alla barca di papà, poi direttamente alla corrente del lago
+it: Un passaggio del libro: il vecchio chiede dell’olio; che Lou gli dia una boccetta o rifiuti con gentilezza, arriva al ponte crollato; da lì, le tre pietre portano al sentiero allagato e poi alla corrente del lago, e un percorso tratteggiato porta alla barca di papà, poi direttamente alla corrente del lago
 
 fr: Le vieil homme demande de l’huile
 it: Il vecchio chiede dell’olio
@@ -32,13 +32,13 @@ fr: Donner une fiole
 it: Dare una boccetta
 
 fr: Refuser poliment
-it: Rifiutare con garbo
+it: Rifiutare con gentilezza
 
 fr: Le pont effondré
 it: Il ponte crollato
 
 fr: La pierre à 1 m 22 cm
-it: La pietra a 1 m 22 cm
+it: La pietra a 1 m e 22 cm
 
 fr: La pierre à 1,5 m
 it: La pietra a 1,5 m
@@ -56,7 +56,7 @@ fr: Le courant du lac
 it: La corrente del lago
 
 fr: Le chemin en pointillé n’est pas toujours possible. Quand Lou peut-il le prendre ? <span class="aller" title="Scène à relire dans le livre">n° 21</span>
-it: Il percorso tratteggiato non è sempre possibile. Quando Lou può prenderlo? <span class="aller" title="Scena da rileggere nel libro">n. 21</span>
+it: Il percorso tratteggiato non è sempre possibile. Quando Lou può prenderlo? <span class="aller" title="Scena da rileggere nel libro">n. 9</span>
 
 fr: Seulement s’il a donné une fiole : le vieil homme lui a parlé de la barque.
 it: Solo se ha dato una boccetta: il vecchio gli ha parlato della barca.
@@ -65,7 +65,7 @@ fr: Colorie les cases où plusieurs chemins se rejoignent.
 it: Colora le caselle in cui più percorsi si ricongiungono.
 
 fr: Colorier « Le pont effondré », « Le chemin inondé » et « Le courant du lac ». « Donner une fiole » et « Refuser poliment » peuvent être intervertis, ainsi que les trois pierres.
-it: Colorare «Il ponte crollato», «Il sentiero allagato» e «La corrente del lago». «Dare una boccetta» e «Rifiutare con garbo» si possono scambiare, e così le tre pietre.
+it: Colorare «Il ponte crollato», «Il sentiero allagato» e «La corrente del lago». «Dare una boccetta» e «Rifiutare con gentilezza» si possono scambiare, e così le tre pietre.
 
 fr: <strong>À l’oral.</strong> Pourquoi faire se rejoindre les chemins ? Est-ce que cela efface les choix faits auparavant ?
 it: <strong>A voce.</strong> Perché far ricongiungere i percorsi? Questo cancella le scelte fatte prima?
@@ -77,10 +77,10 @@ fr: <span class="n">2</span>Je distingue le héros et le lecteur
 it: <span class="n">2</span>Distinguo l’eroe e il lettore
 
 fr: « Lou prit une grande inspiration et chanta. » <span class="aller" title="Scène à relire dans le livre">n° 8</span>
-it: «Lou fece un gran respiro e cantò.» <span class="aller" title="Scena da rileggere nel libro">n. 8</span>
+it: «Lou fece un gran respiro e cantò.» <span class="aller" title="Scena da rileggere nel libro">n. 28</span>
 
 fr: « Par où passerais-tu, toi ? » <span class="aller" title="Scène à relire dans le livre">n° 15</span>
-it: «Tu da che parte passeresti?» <span class="aller" title="Scena da rileggere nel libro">n. 15</span>
+it: «E tu, da che parte passeresti?» <span class="aller" title="Scena da rileggere nel libro">n. 7</span>
 
 fr: Dans cette histoire, qui est le héros ? <span class="cases"><span class="cocher">le lecteur (« tu »)</span><span class="cocher coche">un personnage (« il » ou « elle »)</span></span>
 it: In questa storia, chi è l’eroe? <span class="cases"><span class="cocher">il lettore («tu»)</span><span class="cocher coche">un personaggio («lui» o «lei»)</span></span>
@@ -107,19 +107,19 @@ fr: <span class="n">3</span>Je repère comment continuer
 it: <span class="n">3</span>Capisco come continuare
 
 fr: À gauche, le passage était étroit, bordé de roseaux. <span class="indice surligne">Plume vint se poser sur l’un d’eux et observa Lou de son regard perçant.</span> À droite, le passage était beaucoup plus large. L’eau y était calme et il semblait facile d’y ramer.
-it: A sinistra il passaggio era stretto, tra due file di canne. <span class="indice surligne">Piuma venne a posarsi su una canna e osservò Lou con il suo sguardo acuto.</span> A destra il passaggio era molto più largo. Lì l’acqua era calma e sembrava facile remare.
+it: A sinistra il canale era stretto, tra due file di canne. <span class="indice surligne">Piuma venne a posarsi su una canna e osservò Lou con il suo sguardo acuto.</span> A destra il canale era molto più largo. Lì l’acqua era calma, e remare sembrava facile.
 
 fr: Entre les deux passages, […] de vieux poteaux peints sortaient de terre. C’étaient les balises des passeurs ! Elles indiquaient le bon chemin. Mais la brume était trop épaisse pour lire les marques peintes sur les poteaux. <span class="indice surligne">Lou pourrait faire grandir la flamme de sa lanterne</span> pour mieux les voir.
-it: Tra i due passaggi, […] dei vecchi pali dipinti spuntavano da terra. Erano i segnali dei traghettatori! Indicavano la strada giusta. Ma la nebbia era troppo fitta per leggere i segni dipinti sui pali. <span class="indice surligne">Lou poteva far crescere la fiamma della lanterna</span> per vederli meglio.
+it: Tra i due canali, […] spuntavano da terra dei vecchi pali dipinti. Erano i segnali dei traghettatori! Indicavano la strada giusta. Ma la nebbia era troppo fitta per leggere i segni dipinti sui pali. <span class="indice surligne">Lou poteva far crescere la fiamma della lanterna</span>, per vederli meglio.
 
 fr: Monter la flamme pour lire les balises : rends-toi au <span class="numero-repere">24</span>.
-it: Alzare la fiamma per leggere i segnali: vai al <span class="numero-repere">24</span>.
+it: Alzare la fiamma per leggere i segnali: vai al <span class="numero-repere">22</span>.
 
 fr: Suivre le bras entouré de roseaux : rends-toi au <span class="numero-repere">22</span>.
-it: Seguire il canale tra le canne: vai al <span class="numero-repere">22</span>.
+it: Seguire il canale tra le canne: vai al <span class="numero-repere">21</span>.
 
 fr: Prendre le bras le plus large : rends-toi au <span class="numero-repere">10</span>.
-it: Prendere il canale più largo: vai al <span class="numero-repere">10</span>.
+it: Prendere il canale più largo: vai al <span class="numero-repere">17</span>.
 
 fr: Souligne les choix. Dans chaque choix, entoure le numéro qui indique où continuer.
 it: Sottolinea le scelte. In ogni scelta, cerchia il numero che indica dove continuare.
@@ -173,7 +173,7 @@ fr: Prendre le bras large
 it: Prendere il canale largo
 
 fr: Lou fait un détour.
-it: Lou fa una deviazione.
+it: Lou fa un giro più lungo.
 
 fr: Accepter les hypothèses justifiées. Sans la réserve demandée, Lou ne peut pas continuer.
 it: Accettare le ipotesi spiegate. Senza la scorta richiesta, Lou non può continuare.
@@ -191,19 +191,19 @@ fr: <span class="n">5</span>Je relie un indice à un choix
 it: <span class="n">5</span>Collego un indizio a una scelta
 
 fr: Au pont effondré · Une énigme. <span class="aller" title="Scène à relire dans le livre">n° 15</span>
-it: Al ponte crollato · Un enigma. <span class="aller" title="Scena da rileggere nel libro">n. 15</span>
+it: Al ponte crollato · Un enigma. <span class="aller" title="Scena da rileggere nel libro">n. 7</span>
 
 fr: Devant lui, trois pierres semblaient presque à la même distance. Laquelle était la plus proche ?
 it: Davanti a lui, tre pietre sembravano quasi alla stessa distanza. Qual era la più vicina?
 
 fr: Sauter sur la pierre située à 1 m 22 cm. · Sauter sur la pierre située à 1,5 m. · Sauter sur la pierre située à 135 cm.
-it: Saltare sulla pietra a 1 m 22 cm. · Saltare sulla pietra a 1,5 m. · Saltare sulla pietra a 135 cm.
+it: Saltare sulla pietra a 1 m e 22 cm. · Saltare sulla pietra a 1,5 m. · Saltare sulla pietra a 135 cm.
 
 fr: Écris les trois distances en centimètres, puis entoure la plus courte.
 it: Scrivi le tre distanze in centimetri, poi cerchia la più corta.
 
 fr: 1 m 22 cm = <span class="rep distance-courte">122</span> cm
-it: 1 m 22 cm = <span class="rep distance-courte">122</span> cm
+it: 1 m e 22 cm = <span class="rep distance-courte">122</span> cm
 
 fr: 1,5 m = <span class="rep">150</span> cm
 it: 1,5 m = <span class="rep">150</span> cm
@@ -215,10 +215,10 @@ fr: La pierre à 122 cm est la plus proche. Lou la rejoint sans tomber ni dépen
 it: La pietra a 122 cm è la più vicina. Lou ci arriva senza cadere e senza usare scorte.
 
 fr: Sur le lac · Souviens-toi d’une phrase lue plus tôt. <span class="aller" title="Scène à relire dans le livre">n° 22</span>
-it: Sul lago · Ricordati una frase letta prima. <span class="aller" title="Scena da rileggere nel libro">n. 22</span>
+it: Sul lago · Ricordati una frase letta prima. <span class="aller" title="Scena da rileggere nel libro">n. 21</span>
 
 fr: Tout droit, l’eau frissonnait, couverte de petites rides qui scintillaient sous la lune. […] Sur le côté, il pouvait faire un détour par une eau sombre, lisse et profonde.
-it: Dritto davanti, l’acqua tremava, coperta di piccole increspature che brillavano sotto la luna. […] Di lato, poteva fare una deviazione su un’acqua scura, liscia e profonda.
+it: Dritto davanti, l’acqua tremava, coperta di piccole increspature che scintillavano sotto la luna […]. Di lato, poteva fare un giro più lungo, su un’acqua scura, liscia e profonda.
 
 fr: Je passerais par <span class="rep">l’eau sombre</span>.
 it: Passerei dall’<span class="rep">acqua scura</span>.
@@ -227,10 +227,10 @@ fr: Quelle phrase du père de Lou aide à choisir ?
 it: Quale frase del padre di Lou aiuta a scegliere?
 
 fr: « L’eau qui frissonne cache des dents. » Des rochers sont cachés sous les rides.
-it: «L’acqua che trema nasconde i denti.» Sotto le increspature ci sono degli scogli.
+it: «Acqua che trema nasconde i denti». Sotto le increspature ci sono degli scogli.
 
 fr: Dans la clairière · Retourne dans le livre. <span class="aller" title="Scène à relire dans le livre">n° 12</span>
-it: Nella radura · Torna nel libro. <span class="aller" title="Scena da rileggere nel libro">n. 12</span>
+it: Nella radura · Torna nel libro. <span class="aller" title="Scena da rileggere nel libro">n. 18</span>
 
 fr: Quel choix permet à Lou de vérifier la nature de la lumière ? Que remarque-t-il alors ?
 it: Quale scelta permette a Lou di capire che luce è? Che cosa nota allora?
@@ -245,7 +245,7 @@ fr: <span class="n">6</span>Je découvre le héros
 it: <span class="n">6</span>Scopro l’eroe
 
 fr: Quelle difficulté ou quelle peur gêne Lou sur le lac ? <span class="aller" title="Scène à relire dans le livre">n° 22</span>
-it: Quale difficoltà o quale paura ostacola Lou sul lago? <span class="aller" title="Scena da rileggere nel libro">n. 22</span>
+it: Quale difficoltà o quale paura ostacola Lou sul lago? <span class="aller" title="Scena da rileggere nel libro">n. 21</span>
 
 fr: Il nage mal et il a peur de l’eau profonde.
 it: Nuota male e ha paura dell’acqua profonda.
@@ -257,7 +257,7 @@ fr: Le bon passage est l’eau sombre et profonde, celle qui lui fait peur.
 it: Il passaggio giusto è l’acqua scura e profonda, quella che gli fa paura.
 
 fr: Pourquoi Lou peut-il réussir la mission alors que son père ne peut plus la terminer ? <span class="aller" title="Scène à relire dans le livre">n° 17</span>
-it: Perché Lou può riuscire nella missione, mentre suo padre non può più finirla? <span class="aller" title="Scena da rileggere nel libro">n. 17</span>
+it: Perché Lou può riuscire nella missione, mentre suo padre non può più finirla? <span class="aller" title="Scena da rileggere nel libro">n. 31</span>
 
 fr: Lou connaît le chant et, s’il garde sa voix, il peut chanter à la place de son père.
 it: Lou conosce il canto e, se conserva la voce, può cantare al posto di suo padre.
@@ -281,10 +281,10 @@ fr: Retire une réserve d’huile.
 it: Togli una scorta d’olio.
 
 fr: Si tu n’avais plus de réserve à retirer, rends-toi au 31. Sinon, rends-toi au 22.
-it: Se non avevi più scorte da togliere, vai al 31. Altrimenti, vai al 22.
+it: Se non avevi scorte da togliere, vai al 26. Altrimenti, vai al 21.
 
 fr: Le compteur indique les fioles de réserve, pas l’huile déjà dans la lanterne.<br>Au 31, la lanterne s’éteint. Au 22, le voyage continue.
-it: Il contatore indica le boccette di scorta, non l’olio già nella lanterna.<br>Al 31, la lanterna si spegne. Al 22, il viaggio continua.
+it: Il contatore indica le boccette di scorta, non l’olio già nella lanterna.<br>Al 26, la lanterna si spegne. Al 21, il viaggio continua.
 
 fr: Fioles avant
 it: Boccette prima
@@ -317,7 +317,7 @@ fr: Utiliser sa dernière fiole permet de continuer avec zéro réserve. Ce n’
 it: Usare l’ultima boccetta permette di continuare con zero scorte. Non è la stessa situazione di chi non ne ha più da usare.
 
 fr: Quel est le coût du don au vieil homme ? Que permet-il de découvrir ? <span class="aller" title="Scène à relire dans le livre">n° 6</span>
-it: Quanto costa il dono al vecchio? Che cosa permette di scoprire? <span class="aller" title="Scena da rileggere nel libro">n. 6</span>
+it: Quanto costa il dono al vecchio? Che cosa permette di scoprire? <span class="aller" title="Scena da rileggere nel libro">n. 4</span>
 
 fr: Il perd une réserve et apprend où est la barque. S’il y va, il trouve une fiole.
 it: Perde una scorta e scopre dov’è la barca. Se ci va, trova una boccetta.
@@ -326,7 +326,7 @@ fr: <span class="n">8</span>Je compare les fins
 it: <span class="n">8</span>Confronto i finali
 
 fr: Relis les trois fins. Pour chacune, coche si Lou retrouve son père et s’il peut encore chanter. <span class="aller" title="Scène à relire dans le livre">n° 33 · n° 31 · n° 20</span>
-it: Rileggi i tre finali. Segna se Lou ritrova suo padre e se può ancora cantare. <span class="aller" title="Scena da rileggere nel libro">n. 33 · n. 31 · n. 20</span>
+it: Rileggi i tre finali. Segna se Lou ritrova suo padre e se può ancora cantare. <span class="aller" title="Scena da rileggere nel libro">n. 33 · n. 26 · n. 32</span>
 
 fr: La fin
 it: Il finale
@@ -366,3 +366,6 @@ it: Risposta personale, positiva o negativa, spiegata con un esempio del libro.
 
 fr: Recherche · page 4 sur 4 · iletaituneclasse.com/bibliotheque
 it: Ricerca · pagina 4 di 4 · onceuponaclassroom.com/it/biblioteca
+
+fr: 4
+it: 15

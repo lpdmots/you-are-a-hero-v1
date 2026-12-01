@@ -156,7 +156,7 @@ fr: Souvent, un indice aide à choisir : une phrase lue dans la scène ou plus t
 en: Often, a clue helps you choose: a sentence in this scene or an earlier one, a detail in a picture. Give an example from your book: copy the clue and explain how it helps. If there isn’t one, say so.
 
 fr: Sur le lac, le père de Lou a dit plus tôt : « L’eau qui frissonne cache des dents. » Cela avertit Lou des rochers et l’aide à choisir l’eau sombre.
-en: On the lake, Lou’s father said earlier: ‘Water that shivers is hiding its teeth.’ It warns Lou about the rocks and helps him choose the dark water.
+en: On the lake, Lou’s father said earlier: ‘Shivering water hides its teeth.’ It warns Lou about the rocks and helps him choose the dark water.
 
 fr: Exemples tirés des « Passeurs de brume » et de « Bouquin mène l’enquête ». Les trois questions reprennent trois des pistes de la leçon 2 (explorer, changer de méthode, adopter une attitude). « Fait avancer » et « coûte quelque chose » peuvent être cochées ensemble. « Rien » : un choix au hasard, sans rien pour décider, que la leçon 1 juge injuste s’il mène à une mauvaise fin.
 en: The three questions come from three of the five ways in lesson 2 (explore, try another way, choose an attitude). ‘Moves the hero forward’ and ‘costs something’ can both be ticked. ‘Nothing’: a random choice, with nothing to go on, which lesson 1 calls unfair if it leads to a bad ending.
@@ -202,7 +202,7 @@ fr: Trouve un passage où la suite dépend d’un objet, d’un dé, d’un nomb
 en: Find a scene where what happens next depends on an object, the dice, a number of points or a skill. What does it depend on? What happens in each case? If there isn’t one, say so.
 
 fr: « Si ton temps est à 3, va au 20. Sinon, va au 2. » La suite dépend du temps perdu : à 3, Bouquin arrive trop tard ; sinon, l’enquête continue.
-en: ‘If your time is at 3, turn to 20. If not, turn to 2.’ It depends on the time lost: at 3, Bouquin arrives too late; if not, the investigation goes on.
+en: ‘If your time is 3, turn to 20. If not, turn to 2.’ It depends on the time lost: at 3, Bouquin arrives too late; if not, the investigation goes on.
 
 fr: Trouve un choix qui tourne mal pour le héros. Que lui arrive-t-il ?
 en: Find a choice that goes wrong for the hero. What happens?

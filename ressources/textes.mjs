@@ -71,6 +71,12 @@ export function passerLesTextes({ html, textes, langue }) {
     attributs(el);
     const aLui = [...el.childNodes].some((n) => n.nodeType === 3 && aDesMots(n.textContent));
     if (!aLui) {
+      // Le numéro d'un passage cité (`.numero`) suit le livre de la langue, si son catalogue le dit (lot 11)
+      const numero = el.classList.contains("numero") && el.children.length === 0 ? textes?.[net(el.textContent)] : undefined;
+      if (numero !== undefined) {
+        pris.add(net(el.textContent));
+        el.textContent = numero;
+      }
       for (const e of [...el.children]) visiter(e);
       return;
     }
