@@ -102,7 +102,7 @@ export const images: Catalogue["images"] = {
     aLaPlace: "Use this one instead",
     garderCelle: "Keep this one",
     garder: "Keep",
-    laisser: "Leave",
+    laisser: "Leave it",
     enCreerDAutres: "Create more",
     creerLImage: "Create the image",
     raison: "Describe what the image shows, or have it suggested (✦).",
@@ -139,7 +139,7 @@ export const images: Catalogue["images"] = {
     lAutre: "The other suggestion",
     fichierProposition: "Suggestion.jpg",
     garderCelle: "Keep this one",
-    laisser: "Leave",
+    laisser: "Leave it",
   },
   alAjout: {
     enAttente: "The AI is creating its image…",
@@ -148,7 +148,7 @@ export const images: Catalogue["images"] = {
   reperage: {
     resumeDuChapitre: "First write the chapter summary.",
     resumeDUnChapitre: "First write the summary of one of its chapters.",
-    univers: "First write the story’s world, in the Preparation.",
+    univers: "First write the story’s setting, in the Preparation.",
   },
   styles: {
     lumineuse: "Bright 2D illustration",

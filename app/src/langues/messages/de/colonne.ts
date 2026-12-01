@@ -54,7 +54,7 @@ export const colonne: Catalogue["colonne"] = {
     voirEnVideo: "Video ansehen",
     voirLeTuto: "Tutorial ansehen",
     leTuto: "Das Tutorial: {titre}, {duree}",
-    dureeMinutes: "{m} Min. {s}",
+    dureeMinutes: "{m}:{s} Min.",
     dureeMinutesRondes: "{m} Min.",
     dureeSecondes: "{s} Sek.",
   },

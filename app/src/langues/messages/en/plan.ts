@@ -299,7 +299,7 @@ export const plan: Catalogue["plan"] = {
     ordreReponse: "The order of the cards only keeps the chapter tidy. In the book, it’s the choices written in the scenes that lead from one scene to another.",
     vide: "This chapter has no scenes yet. Add a first scene.",
     ajouterScene: "Add a scene",
-    construireIa: "Build with the AI",
+    construireIa: "Build with AI",
     voirSuivi: "See in Progress",
     ordreLecture: "The scenes are read in this order.",
     chercherTitre: "Search for a scene by its title",

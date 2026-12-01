@@ -29,14 +29,14 @@ export const chemins: Catalogue["chemins"] = {
   aide: {
     question: "Come si leggono questi percorsi?",
     eleveCarte: "Ogni scheda è una scena. Sotto la scheda ci sono le sue scelte: una linea porta alla scena successiva.",
-    eleveCliquer: "Clicca una scena per vedere i suoi percorsi.",
+    eleveCliquer: "Clicca su una scena per vedere i suoi percorsi.",
     eleveTirer: "Trascina lo sfondo per spostarti.",
     adulte:
       "Sotto ogni scena ci sono le sue scelte: da ognuna parte una linea verso la scena a cui porta. Una linea punteggiata è un collegamento nascosto. Una scelta che riporta indietro il lettore, che porta in un altro capitolo o che non ha ancora una destinazione lo indica sotto la sua frase.",
     deplacer: "Trascinare lo sfondo sposta lo schema; la rotellina del mouse ne cambia la dimensione.",
     construire:
       "Per costruire: il «+» sotto una scena aggiunge la scena successiva; trascinato fino a un’altra scena, le collega. Anche una scelta «Senza destinazione» si trascina fino a una scena. Una scena cliccata apre il suo titolo, la sua consegna e le sue scelte.",
-    cliquer: "Clicca una scena per vedere i suoi percorsi.",
+    cliquer: "Clicca su una scena per vedere i suoi percorsi.",
   },
   regarder: {
     titre: "Da controllare:",
@@ -175,7 +175,7 @@ export const chemins: Catalogue["chemins"] = {
     consigneProposee: "Consegna proposta",
     consigneFacultative: "Consegna facoltativa",
     listeProposee: "Lista proposta",
-    elementPropose: "Elemento proposto",
+    elementPropose: "Voce proposta",
     donnerConsigne: "Dai anche una consegna a <b>{origine}</b>",
     consignePour: "Consegna proposta per {origine}",
     precisions: "Le tue precisazioni: {liste}",

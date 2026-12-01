@@ -1,3 +1,4 @@
+import { nomApresLeMot } from "@/domaine/acces";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
@@ -21,7 +22,7 @@ export default async function MesProjets({ searchParams }: { searchParams: Promi
   const enseignant = await exigerEnseignant();
   const [t, tp, tm] = await Promise.all([getTranslations("projets.mesProjets"), getTranslations("projets"), getTranslations("metier")]);
   const meta = (p: Projet): string =>
-    `${p.organisation === "personnel" ? tm("organisation.personnel") : p.classe ? t("classe", { nom: p.classe.nom }) : tp("sansClasse")} · ${tm(`recit.${p.recit}`)}`;
+    `${p.organisation === "personnel" ? tm("organisation.personnel") : p.classe ? t("classe", { nom: nomApresLeMot(p.classe.nom, enseignant.langue) }) : tp("sansClasse")} · ${tm(`recit.${p.recit}`)}`;
   // Au retour d'une suppression (F14-AC42), une phrase, puis l'adresse se nettoie
   const supprime = (await searchParams).projet === "supprime" ? <MessageAuChargement texte={t("supprime")} /> : null;
   const [projets, avancements, avecPass] = await Promise.all([

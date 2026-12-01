@@ -36,8 +36,8 @@ export const composants: Catalogue["composants"] = {
   },
   entree: {
     enseignant: "Il drago della classe apre un libro gigante come una porta, su un paesaggio da fiaba",
-    inscription: "Il drago, felice, davanti a un libro nuovo dalle pagine bianche; il topo ne rosicchia un angolo",
-    eleves: "Il drago aspetta sulla panca, sotto gli attaccapanni della classe; il topo esce da una cartella",
+    inscription: "Il drago, felice, davanti a un libro nuovo dalle pagine bianche; la topolina ne rosicchia un angolo",
+    eleves: "Il drago aspetta sulla panca, sotto gli attaccapanni della classe; la topolina esce da una cartella",
   },
   signes: {
     libelle: "Segno davanti all’azione",
@@ -71,7 +71,7 @@ export const composants: Catalogue["composants"] = {
       tropLong: "La registrazione è troppo lunga per essere trascritta.",
       micro: "Il microfono non è consentito per questo sito. Consentilo nel browser, poi riprova.",
       sansMicro: "Questo browser non registra l’audio. Prova Chrome, Edge, Firefox o Safari.",
-      placer: "Metti il cursore in un paragrafo del racconto, poi detta.",
+      placer: "Metti il cursore in un capoverso del racconto, poi detta.",
     },
   },
   verification: {
@@ -82,9 +82,9 @@ export const composants: Catalogue["composants"] = {
     cochePar: "Spuntato da {qui}",
     pasEncore: "Non ancora spuntata",
     nouvel: "Nuova voce",
-    retirer: "Rimuovi «{texte}»",
+    retirer: "Togli «{texte}»",
     elementVide: "voce vuota",
-    retirerTitre: "Rimuovi",
+    retirerTitre: "Togli",
     aucun: "Ancora nessuna voce.",
     ajouter: "Aggiungi una voce",
     rappel: "Non hai segnato {n, plural, =1 {una casella} other {# caselle}} di «Ho pensato a».",

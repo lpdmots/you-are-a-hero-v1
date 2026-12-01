@@ -66,7 +66,7 @@ export const eleves: Catalogue["eleves"] = {
     sansTitre: "untitled",
     boutonAria: "{bouton}: {ref}",
     boutonAriaTitre: "{bouton}: {ref} — {titre}",
-    voir: "See",
+    voir: "Take a look",
     voirAria: "See the scenes to take in {chapitre}",
     choisir: "Choose a scene",
     scene: {

@@ -80,7 +80,7 @@ export const lecture: Catalogue["lecture"] = {
     pasCeNumero: "Ese no es el número.",
     passer: "Saltar el enigma",
     numero: "n.º {numero}",
-    rangerLaFeuille: "Guardar mi hoja de aventura",
+    rangerLaFeuille: "Cerrar mi hoja de aventura",
     ouvrirLaFeuille: "Abrir mi hoja de aventura",
     choix: "Opciones",
     noteLeRayer: "{nom} está anotado en tu inventario. Tacharlo",

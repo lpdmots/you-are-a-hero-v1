@@ -65,7 +65,7 @@ const CONDICIONES: Document = {
       titre: "Las ayudas de inteligencia artificial",
       paragraphes: [
         "Las ayudas proponen; tú decides. Lo que escriben puede tener errores: léelo antes de conservarlo. Se apagan todas desde «Mi cuenta».",
-        "Lo que reciben va a sus proveedores, Anthropic y OpenAI, en Estados Unidos; nunca el nombre ni el apellido de un alumno. La lista está en la página «Privacidad». Cada ayuda gasta estrellas según lo que cuesta; si una ayuda falla, no gasta ninguna.",
+        "Lo que reciben va a sus proveedores, Anthropic y OpenAI, en Estados Unidos; nunca el nombre ni los apellidos de un alumno. La lista está en la página «Privacidad». Cada ayuda gasta estrellas según lo que cuesta; si una ayuda falla, no gasta ninguna.",
         "Una imagen creada por la IA que no muestra ningún personaje, sino un lugar o un decorado, puede entrar en la biblioteca de imágenes, donde cualquier docente inscrito puede elegirla para sus proyectos. El editor revisa cada imagen antes de publicarla. Puedes negarte desde «Mi cuenta». Una imagen publicada permanece en la biblioteca, aunque elimines tu cuenta; escribe al creador para retirarla.",
       ],
     },
@@ -106,7 +106,7 @@ const CONDICIONES: Document = {
 
 const ENVIADO = [
   "– la corrección: los párrafos de la escena, su consigna, los nombres de los personajes y de los objetos de la historia;",
-  "– la consigna, las ideas de opciones, la preparación, las partes y los capítulos, los títulos: lo que el adulto ha escrito para preparar la historia, y los títulos y consignas de las escenas;",
+  "– la consigna, las ideas para las opciones, la preparación, las partes y los capítulos, los títulos: lo que el adulto ha escrito para preparar la historia, y los títulos y consignas de las escenas;",
   "– la escritura de una escena vacía: su consigna, su título y el final de las escenas que llevan a ella;",
   "– las imágenes: la idea de ilustración, el texto de la escena, el estilo elegido, la descripción y el retrato de los personajes;",
   "– la portada: lo que muestra, el estilo, los retratos de los personajes nombrados y los textos que el adulto marca para escribirlos en ella, incluida la línea de la clase si la marca;",
@@ -116,7 +116,7 @@ const ENVIADO = [
 
 const PRIVACIDAD: Document = {
   titre: "Privacidad",
-  chapeau: "Qué se guarda, dónde, cuánto tiempo, qué se envía a la IA y cómo eliminarlo todo.",
+  chapeau: "Qué se guarda, dónde, durante cuánto tiempo, qué se envía a la IA y cómo eliminarlo todo.",
   misAJour: "29 de noviembre de 2026",
   sections: [
     {
@@ -130,7 +130,7 @@ const PRIVACIDAD: Document = {
       titre: "Qué se guarda",
       paragraphes: [
         "– del adulto: su correo electrónico, el nombre que muestra a los alumnos, sus ajustes;",
-        "– de una clase: su nombre y su curso, el nombre de cada alumno y, si se da, su apellido; los códigos de los alumnos y la contraseña de la clase, cifrados;",
+        "– de una clase: su nombre y su curso, el nombre de cada alumno y, si se dan, sus apellidos; los códigos de los alumnos y la contraseña de la clase, cifrados;",
         "– las historias: textos, consignas, comentarios del docente, imágenes importadas o creadas, libros compuestos y compartidos;",
         "– un registro de las llamadas a las ayudas de IA, sin su contenido: la fecha, la ayuda, su coste;",
         "– un registro de los dictados: la fecha y la duración de cada uno, ni el sonido ni el texto oído;",
@@ -154,7 +154,7 @@ const PRIVACIDAD: Document = {
       paragraphes: [
         "Solo cuando el adulto pide una ayuda, y solo lo que esta necesita:",
         ...ENVIADO,
-        "Nunca se envían el nombre o el apellido de un alumno, la clase, el colegio, el nombre del adulto (salvo lo que marca para su portada), los comentarios, los sellos, los códigos. Los alumnos no tienen acceso a ninguna ayuda de IA.",
+        "Nunca se envían el nombre ni los apellidos de un alumno, la clase, el colegio, el nombre del adulto (salvo lo que marca para su portada), los comentarios, los sellos, los códigos. Los alumnos no tienen acceso a ninguna ayuda de IA.",
         "El texto de una escena enviado a corregir puede contener el nombre de un compañero, si el alumno lo ha escrito en su historia: el docente lo ve antes de pedir la ayuda.",
         "Estos proveedores no usan lo que reciben así para entrenar sus modelos, según sus condiciones de uso de la API, y solo lo guardan el tiempo necesario para detectar abusos.",
       ],
@@ -241,14 +241,14 @@ const MODELOS: Modele[] = [
         {
           titre: "Qué se guarda",
           paragraphes: [
-            "El nombre de su hijo o hija (y su apellido, si el maestro o la maestra lo indica para distinguir dos nombres iguales), su código cifrado y los textos que escribe. Nada más: ni fecha de nacimiento, ni dirección, ni foto.",
+            "El nombre de su hijo o hija (y sus apellidos, si el maestro o la maestra los indica para distinguir dos nombres iguales), su código cifrado y los textos que escribe. Nada más: ni fecha de nacimiento, ni dirección, ni foto.",
             "Los datos se alojan en Europa, en París. Se guardan mientras el maestro o la maestra conserve la clase, y puede eliminarlos en cualquier momento.",
           ],
         },
         {
           titre: "La inteligencia artificial",
           paragraphes: [
-            "El maestro o la maestra puede ayudarse de una inteligencia artificial, por ejemplo para corregir un texto o proponer una ilustración. Los alumnos no la usan. Lo que se le envía no contiene nunca el nombre ni el apellido de un alumno.",
+            "El maestro o la maestra puede ayudarse de una inteligencia artificial, por ejemplo para corregir un texto o proponer una ilustración. Los alumnos no la usan. Lo que se le envía no contiene nunca el nombre ni los apellidos de un alumno.",
           ],
         },
         {
@@ -285,7 +285,7 @@ const MODELOS: Modele[] = [
         {
           titre: "Los datos y las personas",
           paragraphes: [
-            "Alumnos: nombre, apellido opcional, código de acceso cifrado, textos escritos. Docente: correo electrónico, nombre mostrado. No se pide ningún dato sensible.",
+            "Alumnos: nombre, apellidos opcionales, código de acceso cifrado, textos escritos. Docente: correo electrónico, nombre mostrado. No se pide ningún dato sensible.",
           ],
         },
         {

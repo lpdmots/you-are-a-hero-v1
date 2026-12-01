@@ -66,7 +66,7 @@ export const compte: Catalogue["compte"] = {
     papierQuestion: "What is printed in this size?",
     papierReponse: "Writing sheets, the class poster and the pupils’ labels. The book keeps its own size.",
     a4: "A4",
-    letter: "Letter",
+    letter: "US Letter",
   },
   pied: {
     question: "Questions or ideas?",

@@ -4,7 +4,7 @@ export const bibliotheque: Catalogue["bibliotheque"] = {
   onglet: "Spielbücher und Geschichten online lesen",
   description: "Spielbücher und klassische Geschichten, geschrieben von Grundschulklassen: interaktive Bücher für Kinder, kostenlos und ohne Konto online zu lesen.",
   titre: "Die Bibliothek",
-  chapeau: "Spielbücher und klassische Geschichten, von Klassen mit {site} geschrieben. Online lesen, kostenlos und ohne Konto.",
+  chapeau: "Spielbücher und klassische Geschichten, mit {site} entstanden, für die Klasse und für zu Hause. Online lesen, kostenlos und ohne Konto.",
   indisponible: "Die Bibliothek ist gerade nicht erreichbar. Bitte versuchen Sie es in ein paar Minuten noch einmal.",
   bientot: "Die ersten Bücher kommen bald.",
   voirLesAutresLangues: "Bücher in anderen Sprachen ansehen",
@@ -18,7 +18,7 @@ export const bibliotheque: Catalogue["bibliotheque"] = {
   typesAuPluriel: { choix: "Spielbücher", classique: "Klassische Geschichten" },
   recherche: {
     chercher: "Ein Buch suchen",
-    exemple: "Titel oder Wort suchen …",
+    exemple: "Titel oder Wort suchen …",
     age: "Alter der Leser",
     tousLesAges: "Jedes Alter",
     type: "Art der Geschichte",
@@ -57,7 +57,7 @@ export const bibliotheque: Catalogue["bibliotheque"] = {
     passage: "Nummer des Abschnitts (optional)",
     probleme: "Was ist das Problem?",
     adresse: "Ihre E-Mail-Adresse, für die Antwort",
-    instant: "Einen Moment …",
+    instant: "Einen Moment …",
     envoyer: "Meldung senden",
     annuler: "Abbrechen",
     refus: {

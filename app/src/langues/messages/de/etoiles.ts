@@ -54,7 +54,7 @@ export const etoiles: Catalogue["etoiles"] = {
     scene: "Die Szene wurde nicht hinzugefügt. Alles andere geht weiter: schreiben, das PDF erstellen, teilen.",
     image: "Das Bild wurde nicht eingefügt. Alles andere geht weiter: schreiben, das PDF erstellen, teilen.",
     rappel: "Alles andere geht weiter: schreiben, das PDF erstellen, teilen.",
-    avant: "Der Pass hebt sie für immer auf, wann Sie möchten. PDF und Teilen bleiben kostenlos.",
+    avant: "Der Pass hebt diese Grenzen für immer auf, wann Sie möchten. PDF und Teilen bleiben kostenlos.",
     question: "Was zählt?",
     jaugeScenes: "Szenen",
     jaugeImages: "Bilder",

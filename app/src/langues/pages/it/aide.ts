@@ -74,7 +74,7 @@ const questions: Question[] = [
   },
   {
     question: "Che differenza c’è con Twine o Book Creator?",
-    reponse: "Twine serve a scrivere storie interattive da leggere sullo schermo, Book Creator a fare libri digitali illustrati. Once Upon a Classroom è fatto per scrivere in tanti una storia a scelte: ogni alunno scrive le sue scene, tu rileggi e approvi, lo strumento verifica i percorsi e compone un libro da stampare.",
+    reponse: "Twine serve a scrivere storie interattive da leggere sullo schermo, Book Creator a fare libri digitali illustrati. Once Upon a Classroom è fatto per scrivere a più mani una storia a scelte: ogni alunno scrive le sue scene, tu rileggi e approvi, lo strumento verifica i percorsi e compone un libro da stampare.",
   },
 ];
 

@@ -35,7 +35,7 @@ export const entree: Catalogue["entree"] = {
     motDePasseNeuf: "Contraseña, ocho caracteres como mínimo",
     creer: "Crear mi cuenta",
     conditions: "Al crear una cuenta, aceptas las <conditions>condiciones de uso</conditions> y la <confidentialite>política de privacidad</confidentialite>.",
-    envoye: "Acaba de salir un correo hacia <strong>{adresse}</strong>. Abre su enlace para entrar.",
+    envoye: "Acabamos de enviar un correo a <strong>{adresse}</strong>. Abre su enlace para entrar.",
     rienRecu: "¿No te ha llegado nada? Mira en la carpeta de spam y luego:",
     oubliEnvoye: "Si esta dirección tiene una cuenta, acaba de salir un correo. Abre su enlace en este ordenador.",
     recevoir: "Recibir el enlace",

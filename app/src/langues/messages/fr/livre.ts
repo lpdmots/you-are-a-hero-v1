@@ -286,7 +286,7 @@ export const livre = {
     feuilleReponse: "Oui : dessinez les mêmes sections ({sections}). L’application ne le vérifie pas.",
     titre: "Titre",
     titreQuestion: "Où changer le titre ?",
-    titreReponse: "C’est le titre du projet : il se change par le menu ⋯ à droite de son nom, en haut de la page.",
+    titreReponse: "C’est le titre du projet : il se change dans « Réglages du projet ».",
     sousTitre: "Sous-titre",
     facultatif: "Facultatif",
     ligneClasse: "Ligne de la classe",

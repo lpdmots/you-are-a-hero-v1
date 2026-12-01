@@ -7,7 +7,7 @@ export const ressources: PagesPubliques["ressources"] = {
   chapeau:
     "Lessons, worksheets and posters for a creative writing project: the class discovers gamebooks, stories where the reader chooses, then writes its own. They are free to print, and work just as well for classes that don’t use Once Upon a Classroom.",
   usage: {
-    avant: "Free to photocopy and share for your class, not to be sold, naming Once Upon a Classroom (licence ",
+    avant: "Free to photocopy and share for your class, not to be sold, crediting Once Upon a Classroom (licence ",
     licence: "https://creativecommons.org/licenses/by-nc/4.0/deed.en",
     apres: "). Updated ",
     fin: ".",

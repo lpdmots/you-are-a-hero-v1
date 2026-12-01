@@ -22,7 +22,7 @@ export const ressources: PagesPubliques["ressources"] = {
   telecharger: (titre: string) => `Descargar «${titre}»`,
   nouvelOnglet: " (PDF, pestaña nueva)",
   nouvelOngletLien: " (pestaña nueva)",
-  papiers: { a4: "A4", letter: "Carta" },
+  papiers: { a4: "A4", letter: "Tamaño carta" },
   avecLOutil: "Con Once Upon a Classroom",
   lireLeLivre: "Leer el libro en línea",
   versions: {

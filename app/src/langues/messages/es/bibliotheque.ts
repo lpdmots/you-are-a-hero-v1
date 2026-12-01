@@ -2,9 +2,9 @@ import type { Catalogue } from "../fr";
 
 export const bibliotheque: Catalogue["bibliotheque"] = {
   onglet: "Librojuegos e historias para leer en línea",
-  description: "Librojuegos e historias clásicas escritos por clases de primaria: libros interactivos para niños, para leer en línea gratis y sin cuenta.",
+  description: "Librojuegos e historias clásicas para leer en clase: libros interactivos para niños, para leer en línea gratis y sin cuenta.",
   titre: "La biblioteca",
-  chapeau: "Librojuegos e historias clásicas, escritos por clases con {site}. Para leer en línea, gratis y sin cuenta.",
+  chapeau: "Librojuegos e historias clásicas creados con {site}, para leer en clase o en casa. En línea, gratis y sin cuenta.",
   indisponible: "La biblioteca no está disponible en este momento. Vuelve dentro de unos minutos.",
   bientot: "Los primeros libros llegarán pronto.",
   voirLesAutresLangues: "Ver los libros en otros idiomas",

@@ -4,7 +4,7 @@ export const composants: Catalogue["composants"] = {
   annuler: "Abbrechen",
   defaire: "Rückgängig",
   fermer: "Schließen",
-  enregistrement: "Wird gespeichert…",
+  enregistrement: "Wird gespeichert …",
   enregistre: "Gespeichert",
   agrandir: {
     voir: "{nom} groß anzeigen",
@@ -62,7 +62,7 @@ export const composants: Catalogue["composants"] = {
     dicter: "Diktieren",
     arreter: "Diktat beenden (Esc zum Abbrechen)",
     transcription: "Wird transkribiert",
-    transcriptionCourte: "Transkription…",
+    transcriptionCourte: "Transkription …",
     refus: {
       absente: "Das Diktat ist auf dieser Website nicht eingerichtet.",
       plafond: "Sie haben diesen Monat drei Stunden diktiert: Das Diktat ist am 1. des Monats wieder da.",

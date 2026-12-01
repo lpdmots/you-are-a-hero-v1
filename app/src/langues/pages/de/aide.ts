@@ -67,7 +67,7 @@ export const aide: PagesPubliques["aide"] = {
     },
     {
       question: "Brauchen die Schüler eine E-Mail-Adresse?",
-      reponse: "Nein. Als Lehrkraft öffnen Sie die Klasse an einem Computer mit Kennung und Passwort der Klasse; jedes Kind wählt seinen Vornamen und tippt seinen Code ein.",
+      reponse: "Nein. Als Lehrkraft öffnen Sie die Klasse an einem Computer mit Benutzername und Passwort der Klasse; jedes Kind wählt seinen Vornamen und tippt seinen Code ein.",
     },
     {
       question: "Kann ich allein schreiben, ohne Klasse?",
@@ -95,7 +95,7 @@ export const aide: PagesPubliques["aide"] = {
     },
     {
       question: "Kann ich das Buch mit den Familien teilen?",
-      reponse: "Ja. Die Kinder lesen es zu Hause mit ihrem Klassencode, auch nach dem Ende des Schuljahrs, und ein Link bringt es zu den Familien. Sie können es auch für die Bibliothek der Website vorschlagen, in der alle lesen können, sobald die Sorgeberechtigten der Kinder die Einwilligung unterschrieben haben.",
+      reponse: "Ja. Die Kinder lesen es zu Hause mit ihrem Klassenzugang, auch nach dem Ende des Schuljahrs, und ein Link bringt es zu den Familien. Sie können es auch für die Bibliothek der Website vorschlagen, in der alle lesen können, sobald die Sorgeberechtigten der Kinder die Einwilligung unterschrieben haben.",
     },
     {
       question: "Wie lösche ich alles?",

@@ -46,7 +46,7 @@ export const presentation: PagesPubliques["presentation"] = {
       `Entwickelt von Nicolas Coussot, französischem Grundschullehrer: zuerst eine klassische Geschichte mit seiner Klasse, dann sechs Jahre Spielbücher, mit Werkzeugen, die er bis zu dieser App weiterentwickelt hat. Herausgegeben von ${editeur}. Kontakt: ${contact}.`,
     pages: "Seiten",
     accueil: ["Startseite", "die App, die beiden Arten von Geschichten, ein Projekt in drei Phasen, Bücher aus einer Klasse, die Preise."],
-    bibliotheque: ["Die Bibliothek", "Spielbücher und Geschichten, von Klassen mit der App geschrieben, kostenlos online zu lesen, ohne Konto."],
+    bibliotheque: ["Die Bibliothek", "Spielbücher und Geschichten, mit der App entstanden, kostenlos online zu lesen, ohne Konto."],
     aide: ["Hilfe", "ein Video-Tutorial von etwa einer Minute zu jedem Schritt des Projekts, ein Video von zweieinhalb Minuten über die KI-Hilfen, häufige Fragen (Alter der Kinder, Dauer eines Projekts, Geräte, Preise) und Vorlagen zum Herunterladen."],
     ressources: "Merkblätter, Erkundungsblätter, Plakate und Elternbrief zum Drucken, kostenlos, nach den Phasen des Projekts geordnet, mit den Bezügen zum Lehrplan.",
     guide: "die Methode eines Grundschullehrers in fünfzehn Fragen, vom Lesen von Spielbüchern bis zum Druck; mit seinen echten Zahlen (sechs Jahre Bücher, zwei Bücher mit 213 und 323 Szenen).",

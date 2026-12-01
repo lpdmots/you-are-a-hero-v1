@@ -81,7 +81,7 @@ export const chemins: Catalogue["chemins"] = {
   geste: {
     relierAria: "Link “{de}” to “{vers}”",
     ceQueFait: "What the reader does",
-    aucuneAction: "No action: just next",
+    aucuneAction: "No action: just continue",
     parExemple: "For example: {exemple}",
     exemple: "Cross the bridge",
     justeLaSuite: "Just continue →",

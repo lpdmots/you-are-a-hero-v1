@@ -64,7 +64,7 @@ const questions: PagesPubliques["aide"]["questions"] = [
   },
   {
     question: "Can I share the book with families?",
-    reponse: "Yes. Your pupils read it at home with their class code, even after the end of the year, and you can send families a link. You can also offer it to the site’s library, where anyone can read it, once the pupils’ parents or guardians have given their written permission.",
+    reponse: "Yes. Your pupils read it at home with their class code, even after the end of the year, and you can send families a link. You can also offer it to the site’s library, where anyone can read it, once the pupils’ parents or carers have given their written permission.",
   },
   {
     question: "How do I delete everything?",

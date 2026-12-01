@@ -2,9 +2,9 @@ import type { Catalogue } from "../fr";
 
 export const bibliotheque: Catalogue["bibliotheque"] = {
   onglet: "Librogame e storie da leggere online",
-  description: "Librogame e storie classiche scritti da classi della scuola primaria: libri interattivi per bambini, da leggere online gratis e senza account.",
+  description: "Librogame e storie classiche da leggere in classe: libri interattivi per bambini, da leggere online gratis e senza account.",
   titre: "La biblioteca",
-  chapeau: "Librogame e storie classiche, scritti da classi con {site}. Da leggere online, gratis e senza account.",
+  chapeau: "Librogame e storie classiche creati con {site}, da leggere in classe o a casa. Online, gratis e senza account.",
   indisponible: "La biblioteca non è disponibile in questo momento. Torna tra qualche minuto.",
   bientot: "I primi libri arrivano presto.",
   voirLesAutresLangues: "Vedi i libri in altre lingue",

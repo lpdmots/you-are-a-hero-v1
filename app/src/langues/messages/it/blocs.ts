@@ -109,7 +109,7 @@ export const blocs: Catalogue["blocs"] = {
     listeTenuePar: "{enseignant} cura questa lista",
     personnages: "Personaggi della storia",
     personnagesListe: "Personaggi",
-    aucunPersonnage: "Ancora nessun personaggio: si annotano nella Preparazione, passo Personaggi.",
+    aucunPersonnage: "Ancora nessun personaggio: si annotano nella Preparazione, tappa Personaggi.",
     aucunPersonnageEleve: "{enseignant} non ha ancora annotato personaggi.",
     chercherPersonnage: "Cerca un personaggio",
     aucunPersonnageDeCeNom: "Nessun personaggio ha questo nome.",

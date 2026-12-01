@@ -24,7 +24,7 @@ export const guide: PagesPubliques["guide"] = {
       "**Un progetto vissuto in classe.** [Scrivere un libro-gioco in classe](https://italianoascuola.unibo.it/article/view/14873): Linda De Siena racconta, sulla rivista «Italiano a scuola», un’esperienza di scrittura collaborativa alla secondaria di primo grado.",
       "**Un laboratorio pronto.** [La storia si fa con i se](https://it.pearson.com/content/dam/region-core/italy/pearson-italy/pdf/italiano/ITALY%20-%20AREE%20DISCIPLINARI%20-%20ITALIANO%20-%20Folio.net%20-%20Anno1n1%20-%20PDF%20-%20la%20storia%20si%20fa%20con%20i%20se.pdf) (Jacopo Ciravegna, Pearson): un racconto a bivi scritto in gruppo, dallo schema ad albero alla revisione; pensato per la secondaria, si adatta a una quinta.",
       "**Storie a bivi sullo schermo.** [Progetto GaLe](https://progettogale.it/): percorsi per la primaria e la secondaria, e un manuale per creare storie-gioco con Twine.",
-      "**Scrivere in tanti.** [Redigere un testo a 40 mani](https://www.focusjunior.it/focus-scuola/scrivere-un-testo-40-mani/) (Focus Junior): i vantaggi della scrittura collettiva, e attività da provare, utili anche per una storia classica.",
+      "**Scrivere a più mani.** [Redigere un testo a 40 mani](https://www.focusjunior.it/focus-scuola/scrivere-un-testo-40-mani/) (Focus Junior): i vantaggi della scrittura collettiva, e attività da provare, utili anche per una storia classica.",
     ],
     fin: {
       titre: "Il seguito lo scrivi tu",
@@ -98,7 +98,7 @@ export const guide: PagesPubliques["guide"] = {
             sorte: "paragraphe",
             tete: null,
             texte:
-              "Dai 6 anni, in prima, con l’adulto che scrive sotto dettatura o con scene scritte in piccoli gruppi; dagli 8 anni, in terza, ogni alunno scrive le proprie scene. Non è tanto questione di età quanto di autonomia nella scrittura. A tutti i livelli la classe immagina il mondo, inventa la storia e decide le scelte; cambia solo il modo di scrivere: dettato all’adulto, piccoli gruppi o scrittura autonoma.",
+              "Dai 6 anni, in prima, con l’adulto che scrive sotto dettatura o con scene scritte in piccoli gruppi; dagli 8 anni, in terza, ogni alunno scrive le proprie scene. Non è tanto questione di età quanto di autonomia nella scrittura. A tutti i livelli la classe immagina il mondo, inventa la storia e decide le scelte; cambia solo il modo di scrivere: dettatura all’adulto, piccoli gruppi o scrittura autonoma.",
           },
           {
             sorte: "liste",
@@ -435,7 +435,7 @@ export const guide: PagesPubliques["guide"] = {
             sorte: "paragraphe",
             tete: "Controllate i raccordi.",
             texte:
-              "Ogni alunno rilegge il suo capitolo seguendo tutti i percorsi possibili. Controlla i passaggi da una scena all’altra, le scelte e le conseguenze. Tu, invece, verifica i passaggi tra i capitoli: i personaggi, gli oggetti e gli eventi devono restare coerenti, qualunque sia la strada del lettore.",
+              "Ogni alunno rilegge il suo capitolo seguendo tutti i percorsi possibili e controlla i passaggi da una scena all’altra, le scelte e le conseguenze. Tu, invece, verifica i passaggi tra i capitoli: i personaggi, gli oggetti e gli eventi devono restare coerenti, qualunque sia la strada del lettore.",
           },
           {
             sorte: "encart",
@@ -888,7 +888,7 @@ export const guide: PagesPubliques["guide"] = {
     dicter: "Detta",
     bouton: "Riformula",
     listeTitre: "Lista di controllo",
-    retirer: "Rimuovi",
+    retirer: "Togli",
     vide: "Ancora nessuna voce.",
     ajouter: "Aggiungi una voce",
   },

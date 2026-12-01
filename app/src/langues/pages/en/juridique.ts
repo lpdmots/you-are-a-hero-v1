@@ -37,7 +37,7 @@ const conditions: Juridique["conditions"] = {
       titre: "Your content",
       paragraphes: [
         "The texts, images and books remain the property of their authors. You only give the publisher the right to keep them, display them and lay them out for you, for as long as your account exists.",
-        "You are responsible for what you and your pupils put into it. Before offering a book to the site’s library, have the pupils’ parents or guardians sign the permission form: a template is provided in Help.",
+        "You are responsible for what you and your pupils put into it. Before offering a book to the site’s library, have the pupils’ parents or carers sign the consent slip: a template is provided in Help.",
       ],
     },
     {
@@ -60,7 +60,7 @@ const conditions: Juridique["conditions"] = {
       titre: "The site’s library",
       paragraphes: [
         "A finished book can be offered to the site’s library, where everyone can read it, without an account. The publisher reviews it before publishing it, with the help of artificial intelligence, and can refuse it, saying why.",
-        "By offering a book, you allow the publisher to display it publicly and free of charge for as long as it is in the library. You certify that you have the written permission of the parents or guardians of each pupil whose text or drawing appears in it or, for your own book, that you are its author and hold the rights to its images.",
+        "By offering a book, you allow the publisher to display it publicly and free of charge for as long as it is in the library. You certify that you have the written permission of the parents or carers of each pupil whose text or drawing appears in it or, for your own book, that you are its author and hold the rights to its images.",
         "You can remove it from the library at any time; so can the publisher, telling you why.",
       ],
     },
@@ -136,7 +136,7 @@ const confidentialite: Juridique["confidentialite"] = {
       paragraphes: [
         "– Vercel (the site and its visitor statistics) and Supabase (the database and the images), in Europe, in Paris;",
         "– Amazon Web Services, in Paris: the nightly backup and the sending of emails;",
-        "– Anthropic and OpenAI, in the United States: the AI tools, only when the adult asks for one;",
+        "– Anthropic and OpenAI, in the United States: the AI tools, only when the adult uses one;",
         "– ElevenLabs, in the United States: dictation, only when the adult dictates; the audio is sent to be transcribed, and the tool doesn’t keep it;",
         "– Stripe: payment, only when the adult buys.",
       ],
@@ -145,7 +145,7 @@ const confidentialite: Juridique["confidentialite"] = {
     {
       titre: "What goes to the AI",
       paragraphes: [
-        "Only when the adult asks for a tool, and only what it needs:",
+        "Only when the adult uses a tool, and only what it needs:",
         "– correction: the paragraphs of the scene, its prompt, the names of the story’s characters and objects;",
         "– prompts, ideas for choices, preparation, parts and chapters, titles: what the adult wrote to prepare the story, and the titles and prompts of the scenes;",
         "– writing an empty scene: its prompt, its title and the end of the scenes that lead to it;",
@@ -154,7 +154,7 @@ const confidentialite: Juridique["confidentialite"] = {
         "– the image library: the thumbnail of an image accepted by the publisher, to work out its keywords;",
         "– the book library: the presentation of a book that has been offered, from the preparation and its beginning; then, for the publisher, the whole book that has been offered, its texts and images, including the cover with the texts asked for it, without the authors’ page or the line on the title page.",
         "Never sent: a pupil’s first name or surname, the class, the school, the adult’s name (except what they tick for their cover), comments, praise, codes. Pupils have no access to any AI tool.",
-        "The text of a scene sent for correction may contain a classmate’s first name, if the pupil wrote it in their story: the teacher sees it before asking for the tool.",
+        "The text of a scene sent for correction may contain a classmate’s first name, if the pupil wrote it in their story: the teacher sees it before using the tool.",
         "These providers do not use what they receive in this way to train their models, according to the terms of use of their API, and keep it only for as long as it takes to check for abuse.",
       ],
     },

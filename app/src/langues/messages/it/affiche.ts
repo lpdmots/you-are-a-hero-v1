@@ -3,7 +3,7 @@ import type { Catalogue } from "../fr";
 export const affiche: Catalogue["affiche"] = {
   page: {
     titre: "Stampa",
-    retour: "Torna a {nom}",
+    retour: "Torna a: {nom}",
     ceQuOnImprime: "Cosa stampare",
     etiquettes: "Etichette degli alunni",
     affiche: "Poster della classe",
@@ -18,7 +18,7 @@ export const affiche: Catalogue["affiche"] = {
     aDecouper: "Da ritagliare: ogni alunno tiene la sua.",
     uneFeuille: "<b>1 foglio</b>, da appendere vicino ai computer.",
     imprimerAffiche: "Stampa il poster",
-    afficheAide: "Riporta la password della classe, non i codici degli alunni.",
+    afficheAide: "Contiene la password della classe, non i codici degli alunni.",
     feuilleEtiquettes: "Foglio di etichette {i} di {nf}",
     feuilleNumero: "Foglio {i} di {nf}",
     apercuAffiche: "Anteprima del poster della classe",

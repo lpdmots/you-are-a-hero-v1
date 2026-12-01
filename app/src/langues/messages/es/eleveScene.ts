@@ -28,7 +28,7 @@ export const eleveScene: Catalogue["eleveScene"] = {
     aLaPlace: "En lugar de: {liste}. Los textos no cambian.",
     changees: "{refs} {n, plural, one {acaba de cambiar: no es tuya} other {acaban de cambiar: no son tuyas}}.",
     choisir: "Elegir {ref} para encargarme",
-    autresCommandes: "Más órdenes de la escena {ref}",
+    autresCommandes: "Más acciones de la escena {ref}",
     changerTitre: "Cambiar el título",
     donnerTitre: "Poner un título",
     supprimer: "Eliminar",

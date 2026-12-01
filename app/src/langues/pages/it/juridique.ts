@@ -113,13 +113,13 @@ const conditions: Document = {
 
 /** Ce qui part à l'IA, aide par aide (F13, « Ce qui est transmis »). */
 const TRANSMIS = [
-  "– la correzione: i paragrafi della scena, la sua consegna, i nomi dei personaggi e degli oggetti della storia;",
+  "– la correzione: i capoversi della scena, la sua consegna, i nomi dei personaggi e degli oggetti della storia;",
   "– la consegna, le idee per le scelte, la preparazione, le parti e i capitoli, i titoli: quello che l’adulto ha scritto per preparare la storia, e i titoli e le consegne delle scene;",
   "– la scrittura di una scena vuota: la sua consegna, il suo titolo e la fine delle scene che vi portano;",
   "– le immagini: l’idea di illustrazione, il testo della scena, lo stile scelto, la descrizione e il ritratto dei personaggi;",
   "– la copertina: che cosa mostra, lo stile, i ritratti dei personaggi nominati, e i testi che l’adulto spunta per scriverceli sopra, riga della classe compresa se la spunta;",
   "– la biblioteca di immagini: la miniatura di un’immagine accettata dall’editore, per ricavarne le parole chiave;",
-  "– la biblioteca dei libri: la presentazione di un libro proposto, a partire dalla preparazione e dal suo inizio; poi, per l’editore, il libro proposto per intero, testi e immagini, copertina compresa con i testi richiesti per essa, senza la pagina degli autori né la riga della pagina del titolo.",
+  "– la biblioteca dei libri: la presentazione di un libro proposto, a partire dalla preparazione e dal suo inizio; poi, per l’editore, il libro proposto per intero, testi e immagini, copertina compresa con i testi richiesti per essa, senza la pagina degli autori né la riga del frontespizio.",
 ];
 
 const confidentialite: Document = {

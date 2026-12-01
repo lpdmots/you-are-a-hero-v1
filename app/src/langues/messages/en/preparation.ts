@@ -315,7 +315,7 @@ export const preparation: Catalogue["preparation"] = {
     modifierFormule: "Edit the instruction “{texte}”",
     aucuneFormule: "No instructions yet.",
     nouvelleFormule: "New instruction",
-    formuleExemple: "Write the lantern on your inventory.",
+    formuleExemple: "Write the lantern in your inventory.",
     signeNouvelle: "Sign for the instruction to add",
     ajouterFormule: "Add an instruction",
     inclure: "Include the sheet in the book and online",

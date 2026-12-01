@@ -34,7 +34,7 @@ export const images: Catalogue["images"] = {
     largeur: "Larghezza",
     petite: "Piccola",
     moyenne: "Media",
-    pleineLargeur: "Tutta larghezza",
+    pleineLargeur: "Tutta la larghezza",
     pleinePage: "Pagina intera",
     pourcentage: "Larghezza, in percentuale della pagina",
     seulePage: "Nel libro, l’immagine occuperà da sola una pagina.",

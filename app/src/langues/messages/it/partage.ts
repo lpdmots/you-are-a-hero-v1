@@ -62,7 +62,7 @@ export const partage: Catalogue["partage"] = {
     fermer: "Chiudi",
     familles: {
       titre: "Per le famiglie",
-      texte: "L’autorizzazione, da far firmare meglio all’inizio dell’anno scolastico.",
+      texte: "L’autorizzazione, da far firmare, meglio se all’inizio dell’anno scolastico.",
       coupon: "Autorizzazione (tagliando)",
       information: "Informazioni per le famiglie",
     },

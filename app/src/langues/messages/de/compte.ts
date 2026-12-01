@@ -8,7 +8,7 @@ export const compte: Catalogue["compte"] = {
     adresseRefusee: "Dieser Link ist nicht mehr gültig. Fordern Sie einen neuen an.",
   },
   recharger: "Aufladen · {prix} für {etoiles} ✦",
-  enregistrement: "Wird gespeichert…",
+  enregistrement: "Wird gespeichert …",
   enregistre: "Gespeichert",
   pasEnregistre: "Nicht gespeichert ·",
   reessayer: "Erneut versuchen",
@@ -52,9 +52,9 @@ export const compte: Catalogue["compte"] = {
     ajoutQuestion: "Was bewirkt diese Einstellung?",
     ajoutReponse: "Wenn Sie einen Teil oder ein Kapitel hinzufügen, das die KI vorgeschlagen hat, wird nach seiner Zusammenfassung ein Bild erstellt. Es verbraucht Sterne. Ist diese Einstellung aus, wird kein Bild erstellt: Sie wählen selbst eines über „Bild wählen“.",
     ajoutLibelle: "Bild für Teile und Kapitel erstellen, die die KI hinzufügt",
-    bibliotheque: "Bildbibliothek",
+    bibliotheque: "Bilderbibliothek",
     bibliothequeQuestion: "Was geschieht mit einem angebotenen Bild?",
-    bibliothequeReponse: "Ein von der KI erstelltes Bild, das keine Figur zeigt, sondern einen Ort oder eine Kulisse, kann in die Bildbibliothek aufgenommen werden. Der Gründer der Website prüft jedes Bild, bevor er es veröffentlicht; danach kann jede Lehrkraft es für ihre Projekte wählen. Ein veröffentlichtes Bild bleibt dort, auch wenn Sie Ihr Konto löschen.",
+    bibliothequeReponse: "Ein von der KI erstelltes Bild, das keine Figur zeigt, sondern einen Ort oder eine Kulisse, kann in die Bilderbibliothek aufgenommen werden. Der Entwickler der Website prüft jedes Bild, bevor er es veröffentlicht; danach kann jede Lehrkraft es für ihre Projekte wählen. Ein veröffentlichtes Bild bleibt dort, auch wenn Sie Ihr Konto löschen.",
     bibliothequeLibelle: "Meine Bilder ohne Figuren der Bibliothek anbieten",
   },
   affichage: {
@@ -70,7 +70,7 @@ export const compte: Catalogue["compte"] = {
   },
   pied: {
     question: "Eine Frage, eine Idee?",
-    ecrire: "Dem Gründer schreiben",
+    ecrire: "Dem Entwickler schreiben",
     supprimer: "Mein Konto löschen",
   },
   suppression: {
@@ -103,7 +103,7 @@ export const compte: Catalogue["compte"] = {
   erreurs: {
     porteur: "Das Konto des Betreibers lässt sich hier nicht löschen.",
     pasLAdresse: "Das ist nicht die Adresse des Kontos: Nichts wurde gelöscht.",
-    suppressionRatee: "Das Konto konnte nicht gelöscht werden. Versuchen Sie es erneut oder schreiben Sie dem Gründer.",
+    suppressionRatee: "Das Konto konnte nicht gelöscht werden. Versuchen Sie es erneut oder schreiben Sie dem Entwickler.",
     adresseAEcrire: "Geben Sie eine E-Mail-Adresse ein.",
     dejaVotreAdresse: "Das ist bereits Ihre Adresse.",
     tropDeDemandes: "Zu viele Anfragen. Warten Sie einige Minuten.",

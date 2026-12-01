@@ -580,7 +580,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Permissions.",
-          texte: "Pupils’ texts and drawings are protected by copyright. Before you print or share the book, get the written permission you need from the pupils and their families, saying how the book will be used: printing, private sharing or publishing online. The [letter to families](/ressources#lettre-aux-familles) has a permission slip: have it signed at the start of the year, and you will have everything you need when the book is ready.",
+          texte: "Pupils’ texts and drawings are protected by copyright. Before you print or share the book, get the written permission you need from the pupils and their families, saying how the book will be used: printing, private sharing or publishing online. The [letter to families](/ressources#lettre-aux-familles) has a consent slip: have it signed at the start of the year, and you will have everything you need when the book is ready.",
         },
         {
           sorte: "encart",
@@ -716,7 +716,7 @@ export const guide: PagesPubliques["guide"] = {
   images: {
     photo: {
       alt: "“Le labyrinthe oublié” open at its adventure sheet and its first scene, “Électro Nick” beside it, a pencil and a die.",
-      legende: "“Le labyrinthe oublié”, open at its adventure sheet, and “Électro Nick”, both printed.",
+      legende: "“Le labyrinthe oublié”, open at its adventure sheet, and “Électro Nick”, both printed, in French.",
     },
     feuille: {
       alt: "The adventure sheet of “Électro Nick”, in French: willpower, bolts, rations, units of time, dice bonuses, inventory.",

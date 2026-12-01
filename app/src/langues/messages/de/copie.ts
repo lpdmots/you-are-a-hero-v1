@@ -122,7 +122,7 @@ export const copie: Catalogue["copie"] = {
     deplacerChoix: "Diesen Entscheidungssatz verschieben",
     actionDeJeu: "Spielaktion",
     protegee: "geschützt",
-    formules: "Anweisungen…",
+    formules: "Anweisungen …",
     supprimer: "Löschen",
     reglerImage: "Dieses Bild einstellen",
     pleinePage: "ganze Seite im Buch",

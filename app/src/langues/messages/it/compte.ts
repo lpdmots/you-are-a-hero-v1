@@ -15,14 +15,14 @@ export const compte: Catalogue["compte"] = {
   eleves: {
     titre: "Per i tuoi alunni",
     nom: "Nome che vedono gli alunni",
-    exemple: "Maestra Rossi",
+    exemple: "la maestra Rossi",
     apercu: "Gli alunni leggono: «Chiedi aiuto a: {nom}.»",
     sansNom: "Senza nome, gli alunni leggono: «Chiedi aiuto al tuo insegnante.»",
   },
   etoiles: {
     titre: "Stelle",
     question: "A cosa servono le stelle?",
-    reponse: "Ogni richiesta a un aiuto IA consuma stelle, secondo quanto costa: un’immagine ne consuma più di un testo. Se un aiuto non riesce, non viene tolta nessuna stella.",
+    reponse: "Ogni richiesta a un aiuto IA consuma stelle in base al suo costo: un’immagine ne consuma più di un testo. Se un aiuto non riesce, non viene tolta nessuna stella.",
     reste: "Ti restano <strong>{solde}</strong> per gli aiuti.",
   },
   ia: {
@@ -61,7 +61,7 @@ export const compte: Catalogue["compte"] = {
     titre: "Lingua e carta",
     langue: "Lingua del sito",
     langueQuestion: "Che cosa cambia la lingua?",
-    langueReponse: "I tuoi schermi e le tue email. I tuoi progetti non cambiano: ogni libro conserva la sua lingua.",
+    langueReponse: "Le tue schermate e le tue email. I tuoi progetti non cambiano: ogni libro conserva la sua lingua.",
     papier: "Formato della carta",
     papierQuestion: "Che cosa si stampa in questo formato?",
     papierReponse: "Le schede di scrittura, il poster della classe e le etichette degli alunni. Il libro conserva il suo formato.",

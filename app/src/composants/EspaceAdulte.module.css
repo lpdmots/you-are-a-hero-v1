@@ -68,6 +68,7 @@
 /* Le projet en cours : sa vignette, son titre en entier, sa classe, puis ses onglets */
 .projet {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
 }
 .entete {
@@ -105,6 +106,7 @@
 
 .liste {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 2px;
   margin: 0;
   padding: 0;
@@ -156,6 +158,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* Hors du français, un nom plus long que la colonne passe à la ligne (« Impostazioni del progetto ») */
+:global(html:not([lang="fr"])) .colonne:not([data-repliee]) .mot {
+  white-space: normal;
 }
 /* Les scènes à valider sur « Suivi » : l'ambre de ce qui attend, un seul chiffre (F06-AC100) */
 .compte {

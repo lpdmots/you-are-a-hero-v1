@@ -12,7 +12,7 @@ export const affiche: Catalogue["affiche"] = {
     maison: "With the class username and password",
     maisonAide: "For working at home. If the password changes, these labels need reprinting.",
     compteEtiquettes: "<b>{n, plural, one {# label} other {# labels}}</b> on {nf, plural, one {# sheet} other {# sheets}}",
-    aucunEleve: "No pupils registered: nothing to print.",
+    aucunEleve: "No pupils enrolled: nothing to print.",
     imprimer: "Print",
     imprimerFeuilles: "Print {nf, plural, one {# sheet} other {# sheets}}",
     aDecouper: "Cut them out: each pupil keeps their own.",

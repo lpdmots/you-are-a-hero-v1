@@ -12,7 +12,7 @@ export const accueil: PagesPubliques["accueil"] = {
   choix: {
     commencer: "Per cominciare un progetto con la tua classe,",
     projet: "Per vedere come si svolge un progetto, vai al",
-    lireUnLivre: "Per vedere un libro scritto da una classe, vai al",
+    lireUnLivre: "Per sfogliare un libro, vai al",
     resultat: "Se vuoi vedere il risultato, vai al",
     dansVotreClasse: "Per vedere come funziona in classe, vai al",
     cout: "Se ti chiedi quanto costa, vai al",
@@ -88,7 +88,7 @@ export const accueil: PagesPubliques["accueil"] = {
   classe: {
     titre: "Nella tua classe.",
     lignes: [
-      "Dai 6 anni, con scrittura guidata o dettato all’adulto.",
+      "Dai 6 anni, con scrittura guidata o dettatura all’adulto.",
       "Niente da installare, e bastano pochi computer.",
       "Tu apri la classe; ogni alunno entra con il suo nome e il suo codice, senza email.",
       "Schede di scrittura con il nome di ciascuno, per scrivere a scuola o a casa.",
@@ -114,7 +114,7 @@ export const accueil: PagesPubliques["accueil"] = {
       fin: ".",
     },
     animal: "Cambia libro: un libro fino a 40 scene o un libro lungo",
-    souris: "Il topo, fiero del suo libricino",
+    souris: "La topolina, fiera del suo libricino",
     tailles: {
       groupe: "La grandezza del tuo libro",
       petit: (scenes) => `Un libro fino a ${scenes} scene`,
@@ -151,7 +151,7 @@ export const accueil: PagesPubliques["accueil"] = {
     question: "Una domanda, un’idea? Scrivimi:",
     signature: "Nicolas, maestro francese",
     fin: "FINE",
-    souris: "Un topo rosicchia l’angolo della pagina",
+    souris: "Una topolina rosicchia l’angolo della pagina",
     dragonEndormi: "Il drago si è addormentato sul suo libro",
   },
 };

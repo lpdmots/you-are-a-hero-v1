@@ -43,7 +43,7 @@ export const projets: Catalogue["projets"] = {
     classeTexte: "Pupils write the scenes. You prepare, review and approve.",
     personnel: "Me",
     personnelTexte: "You write your own story, without pupils.",
-    fixeQui: "This choice can’t be changed later. With a class, you prepare the story with your pupils (world, heroes…); they only write their scenes once you give them access.",
+    fixeQui: "This choice can’t be changed later. With a class, you prepare the story with your pupils (setting, heroes…); they only write their scenes once you give them access.",
     choix: "With choices",
     choixTexte: "The reader chooses their path, as in a gamebook.",
     classique: "Classic",

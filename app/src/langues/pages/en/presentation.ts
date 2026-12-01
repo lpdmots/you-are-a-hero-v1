@@ -46,7 +46,7 @@ export const presentation: PagesPubliques["presentation"] = {
       `Designed by Nicolas Coussot, a primary teacher from France: first a classic story with his class, then six years of gamebooks, with tools he kept improving until they became this one. Published by ${editeur}. Contact: ${contact}.`,
     pages: "Pages",
     accueil: ["Home", "the tool, the two kinds of story, a project in three stages, two printed books, prices."],
-    bibliotheque: ["The library", "gamebooks and classic stories written by classes with the tool, free to read online, no account needed."],
+    bibliotheque: ["The library", "gamebooks and classic stories made with the tool, free to read online, no account needed."],
     aide: ["Help", "a video tutorial of about a minute for every step of the project, a video of two and a half minutes about the AI tools, frequently asked questions (the pupils’ age, how long a project takes, equipment, prices) and templates to download."],
     ressources: "lessons, research sheets, posters and a letter to families to print, free, arranged by stage of the project, with links to the curriculum.",
     guide: "a primary teacher’s method, in fifteen questions, from reading gamebooks to printing one; with his real figures (six years of books, two books of 213 and 323 scenes).",

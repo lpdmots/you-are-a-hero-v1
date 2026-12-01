@@ -16,7 +16,7 @@ export const suivi: Catalogue["suivi"] = {
     iciClasse: "Hier sehen Sie, wo jede Szene steht, und öffnen die, die auf Ihre Korrektur warten.",
     relire: "Die Szenen „{etat}“ lesen",
     voir: "In der Ansicht „{vue}“ sehen, was jeder Schüler macht",
-    imprimer: "Die Arbeitsblätter drucken",
+    imprimer: "Arbeitsblätter drucken",
     iciSeul: "Hier sehen Sie, wo jede Szene des Buchs steht und welche noch zu schreiben oder fertigzustellen sind.",
     etats: "Was bedeuten die Status?",
     qui: "Wer schreibt eine Szene?",
@@ -129,7 +129,7 @@ export const suivi: Catalogue["suivi"] = {
   nombres: "Was zählen diese Zahlen?",
   nombresReponse: "„Schreibt“ zählt die Szenen auf seinen Namen, zu schreiben oder zu korrigieren. Diese Zahlen messen nicht, was der Schüler geschrieben hat. Sein Kapitel öffnet alle Szenen, die er lesen kann, auch die seiner Mitschüler. Ein Schüler ohne Kapitel kann immer auf Papier arbeiten.",
   fiches: {
-    imprimer: "Die Arbeitsblätter drucken",
+    imprimer: "Arbeitsblätter drucken",
     court: "Blätter",
     question: "Was sind Arbeitsblätter?",
     reponse: "Das sind Blätter zum Drucken, eins pro Schüler oder pro Kapitel. Darauf stehen die Szenen, die zu schreiben oder zu überarbeiten sind, mit Schreibauftrag. Die Schüler schreiben ins Heft und tippen den Text danach in der App ab. Szenen ohne Schreibauftrag werden nicht gedruckt. Die Szenen wählen Sie vor dem Drucken aus.",

@@ -11,7 +11,7 @@ export const accueil: PagesPubliques["accueil"] = {
   choix: {
     commencer: "Wenn Sie mit Ihrer Klasse ein Projekt starten möchten:",
     projet: "Wenn Sie sehen möchten, wie ein Projekt abläuft, lesen Sie weiter bei",
-    lireUnLivre: "Wenn Sie Bücher aus einer Klasse ansehen möchten, lesen Sie weiter bei",
+    lireUnLivre: "Wenn Sie in einem Buch blättern möchten, lesen Sie weiter bei",
     resultat: "Wenn Sie das Ergebnis sehen möchten, lesen Sie weiter bei",
     dansVotreClasse: "Wenn Sie wissen möchten, wie das in Ihrer Klasse geht, lesen Sie weiter bei",
     cout: "Wenn Sie sich fragen, was das kostet, lesen Sie weiter bei",
@@ -89,7 +89,7 @@ export const accueil: PagesPubliques["accueil"] = {
     lignes: [
       "Ab 6 Jahren: mit Begleitung, oder die Kinder erzählen und Sie schreiben auf.",
       "Nichts zu installieren, und wenige Geräte genügen.",
-      "Sie öffnen die Klasse; jedes Kind meldet sich mit Vornamen und Code an, ohne Mailadresse.",
+      "Sie öffnen die Klasse; jedes Kind meldet sich mit Vornamen und Code an, ohne E-Mail-Adresse.",
       "Arbeitsblätter mit Namen, zum Schreiben in der Schule oder zu Hause.",
       "Stempel als Lob nach dem Lesen.",
       "Eine interaktive Geschichte mit Entscheidungen oder eine klassische Geschichte.",

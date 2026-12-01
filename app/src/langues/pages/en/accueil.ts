@@ -10,7 +10,7 @@ export const accueil: PagesPubliques["accueil"] = {
   choix: {
     commencer: "To start a project with your class,",
     projet: "To see how a project works, turn to",
-    lireUnLivre: "To read a book written by a class, turn to",
+    lireUnLivre: "To leaf through a book, turn to",
     resultat: "If you want to see the result, turn to",
     dansVotreClasse: "To see how to use it in your classroom, turn to",
     cout: "If you are wondering what it costs, turn to",

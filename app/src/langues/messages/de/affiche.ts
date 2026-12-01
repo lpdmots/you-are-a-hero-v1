@@ -3,7 +3,7 @@ import type { Catalogue } from "../fr";
 export const affiche: Catalogue["affiche"] = {
   page: {
     titre: "Drucken",
-    retour: "Zurück zu {nom}",
+    retour: "Zurück zu „{nom}“",
     ceQuOnImprime: "Was gedruckt wird",
     etiquettes: "Kärtchen der Schüler",
     affiche: "Klassenplakat",

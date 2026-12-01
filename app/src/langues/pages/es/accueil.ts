@@ -10,9 +10,9 @@ export const accueil: PagesPubliques["accueil"] = {
   choix: {
     commencer: "Para empezar un proyecto con tu clase,",
     projet: "Para ver cómo es un proyecto, ve al",
-    lireUnLivre: "Para leer un libro escrito por una clase, ve al",
+    lireUnLivre: "Para hojear un libro, ve al",
     resultat: "Si quieres ver el resultado, ve al",
-    dansVotreClasse: "Para ver cómo sería en tu clase, ve al",
+    dansVotreClasse: "Para verlo en tu clase, ve al",
     cout: "Si te preguntas cuánto cuesta, ve al",
     guide: "Para el método paso a paso, lee la guía",
     ressources: "Si buscas lecciones y fichas para imprimir, abre los recursos",
@@ -24,7 +24,7 @@ export const accueil: PagesPubliques["accueil"] = {
   insecable: "",
   dragonAssis: "El dragón de la clase, sentado al lado del libro",
   visite: {
-    lancer: "Descubrir la herramienta en vídeo",
+    lancer: "Ver la herramienta en vídeo",
     fenetre: "Un paseo por la herramienta, en vídeo",
     fermer: "Cerrar",
   },

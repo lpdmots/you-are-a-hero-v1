@@ -1,7 +1,7 @@
 import type { Catalogue } from "../fr";
 
 export const chemins: Catalogue["chemins"] = {
-  attente: "Die Wege werden gezeichnet…",
+  attente: "Die Wege werden gezeichnet …",
   sansTitre: "ohne Titel",
   sceneSansTitre: "Szene ohne Titel",
   sceneSansTitreMaj: "Szene ohne Titel",
@@ -19,7 +19,7 @@ export const chemins: Catalogue["chemins"] = {
   ouvrirLaScene: "Szene öffnen",
   depuis: "aus {nomChapitre}",
   vous: "Sie",
-  enregistrement: "Wird gespeichert…",
+  enregistrement: "Wird gespeichert …",
   enregistre: "Gespeichert",
   construireIa: "Mit KI bauen",
   marques: {
@@ -106,7 +106,7 @@ export const chemins: Catalogue["chemins"] = {
     relierLeChoix: "Die Entscheidung „{libelle}“ mit einer Szene verbinden",
     relierLaSuite: "„Weiter“ mit einer Szene verbinden",
     tirerOnglet: "Oder ziehen Sie ihren Reiter im Plan bis zu einer Szene",
-    relierA: "Verbinden mit…",
+    relierA: "Verbinden mit …",
     supprimerLeChoix: "Die Entscheidung „{libelle}“ löschen",
     supprimerLaSuite: "„Weiter“ löschen",
     supprimerCeChoix: "Diese Entscheidung löschen",
@@ -119,7 +119,7 @@ export const chemins: Catalogue["chemins"] = {
   choix: {
     revenir: "Zurück zur Szene (Esc)",
     revenirA: "Zurück zur Szene",
-    ouverture: "Die Entscheidung wird geöffnet…",
+    ouverture: "Die Entscheidung wird geöffnet …",
   },
   bloc: {
     fermer: "Seitenfeld des Blocks schließen",
@@ -135,7 +135,7 @@ export const chemins: Catalogue["chemins"] = {
     reglages: "Einstellungen",
     promesse: "Die Szenen werden gestrichelt in den Plan gezeichnet. Nichts wird ohne Ihre Zustimmung hinzugefügt.",
     remplace: "Ein neuer Vorschlag ersetzt diesen und Ihre Änderungen",
-    dessine: "Die KI zeichnet…",
+    dessine: "Die KI zeichnet …",
     deNouveau: "Neu vorschlagen",
     proposer: "Vorschlagen",
     attenteScene: "Die KI zeichnet den Block unter der Szene. Das dauert etwa eine halbe Minute.",

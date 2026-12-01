@@ -23,7 +23,7 @@ export const presentation: PagesPubliques["presentation"] = {
     classique: "Storia classica",
     pourQui: "Per chi",
     publics: [
-      "Gli insegnanti di scuola primaria e la loro classe, in Italia e altrove: giovani autori dai 6 anni, con scrittura guidata o dettato all’adulto; l’età dei lettori si imposta per ogni libro.",
+      "Gli insegnanti di scuola primaria e la loro classe, in Italia e altrove: giovani autori dai 6 anni, con scrittura guidata o dettatura all’adulto; l’età dei lettori si imposta per ogni libro.",
       "Anche un adulto da solo può scrivere il proprio libro, a scelte o classico, senza classe.",
     ],
     projet: "Come si svolge un progetto",
@@ -46,7 +46,7 @@ export const presentation: PagesPubliques["presentation"] = {
       `Ideato da Nicolas Coussot, maestro francese di scuola primaria: prima una storia classica con la sua classe, poi sei anni di librogame, con strumenti che ha migliorato fino a questo. Pubblicato da ${editeur}. Contatto: ${contact}.`,
     pages: "Pagine",
     accueil: ["Pagina iniziale", "lo strumento, i due tipi di storia, un progetto in tre fasi, due libri scritti da una classe, i prezzi."],
-    bibliotheque: ["La biblioteca", "librogame e storie classiche scritti da classi con lo strumento, da leggere online gratis e senza account."],
+    bibliotheque: ["La biblioteca", "librogame e storie classiche creati con lo strumento, da leggere online gratis e senza account."],
     aide: ["Aiuto", "un video tutorial di circa un minuto per ogni fase del progetto, un video di due minuti e mezzo sugli aiuti dell’IA, le domande frequenti (età degli alunni, durata di un progetto, attrezzatura, prezzi) e i modelli da scaricare."],
     ressources: "lezioni, schede di ricerca, cartelloni e lettera alle famiglie da stampare, gratuiti, ordinati per fase del progetto, con i legami con le Indicazioni nazionali.",
     guide: "il metodo di un maestro di scuola primaria, in quindici domande, dalla lettura di librogame alla stampa; con i suoi numeri reali (sei anni di libri, due libri di 213 e 323 scene).",

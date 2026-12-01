@@ -15,7 +15,7 @@ export const lecture: Catalogue["lecture"] = {
     parcours: "Verlauf",
     suiteADecouvrir: "Noch zu entdecken",
     numeroDuPassage: "Abschnitt {numero}",
-    ouverture: "Die Lektüre wird geöffnet…",
+    ouverture: "Die Lektüre wird geöffnet …",
   },
   essai: {
     titre: "Probelesen",
@@ -64,7 +64,7 @@ export const lecture: Catalogue["lecture"] = {
     raye: "{nom} gestrichen.",
     remettre: "Zurückholen",
     ecrireDans: "{titre}, schreiben",
-    ecrire: "Schreiben…",
+    ecrire: "Schreiben …",
     ajouterA: "Zu {titre} hinzufügen",
   },
   passage: {

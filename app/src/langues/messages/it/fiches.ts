@@ -24,7 +24,7 @@ export const fiches: Catalogue["fiches"] = {
     reprendre: "da rivedere",
   },
   sansTitre: "senza titolo",
-  sEnOccupe: "{eleve} se ne occupa",
+  sEnOccupe: "Se ne occupa {eleve}",
   proposee: "Proposta a {eleve}",
   proposeeVh: "proposta a {eleve}",
   toutesLesScenesDe: "Tutte le scene di {nom}",

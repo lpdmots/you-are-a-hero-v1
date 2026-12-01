@@ -43,7 +43,7 @@ export const projets: Catalogue["projets"] = {
     classeTexte: "Die Schüler schreiben die Szenen. Sie bereiten vor, lesen und geben frei.",
     personnel: "Ich",
     personnelTexte: "Sie schreiben Ihre eigene Geschichte, ohne Schüler.",
-    fixeQui: "Diese Entscheidung lässt sich später nicht ändern. Mit einer Klasse bereiten Sie die Geschichte mit Ihren Schülern vor (Welt, Helden …); die Szenen schreiben sie erst, wenn Sie ihnen den Zugang öffnen.",
+    fixeQui: "Diese Entscheidung lässt sich später nicht ändern. Mit einer Klasse bereiten Sie die Geschichte mit Ihren Schülern vor (Welt, Helden …); die Szenen schreiben sie erst, wenn Sie ihnen den Zugang öffnen.",
     choix: "Mit Entscheidungen",
     choixTexte: "Der Leser wählt seinen Weg, wie in einem Spielbuch.",
     classique: "Klassisch",
@@ -69,7 +69,7 @@ export const projets: Catalogue["projets"] = {
   reglages: {
     titre: "Projekteinstellungen",
     titreDe: "Projekteinstellungen — {titre}",
-    enregistrement: "Wird gespeichert…",
+    enregistrement: "Wird gespeichert …",
     enregistre: "Gespeichert",
     projet: "Das Projekt",
     titreDuProjet: "Titel",

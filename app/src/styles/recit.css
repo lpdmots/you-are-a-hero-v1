@@ -93,6 +93,10 @@
   font-weight: 400;
   color: var(--graphite-2);
 }
+/* Les états des autres langues sont plus longs (« Zu überarbeiten ») */
+html:not([lang="fr"]) .menu__liste button.etat__choix {
+  grid-template-columns: 130px minmax(0, 1fr) 18px;
+}
 .etat__choix .tampon {
   justify-self: start;
 }

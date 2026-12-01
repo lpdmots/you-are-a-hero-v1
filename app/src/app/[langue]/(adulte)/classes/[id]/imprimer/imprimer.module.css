@@ -106,9 +106,12 @@
   overflow-y: visible;
   text-overflow: ellipsis;
 }
-/* Un prénom long (« Lucas M. », « Jean-Baptiste ») se resserre au lieu de se couper */
+/* Un prénom long (« Lucas M. », « Jean-Baptiste ») se resserre au lieu de se couper ; un prénom double qui ne tient
+   toujours pas (« Maria Giulia ») passe sur deux lignes */
 .prenomLong {
   font-size: 1.9cqw;
+  line-height: 1.35;
+  white-space: normal;
 }
 /* Les chiffres que l'élève lit : un zéro sans barre (F06.4, 7 octobre 2026) */
 .code {

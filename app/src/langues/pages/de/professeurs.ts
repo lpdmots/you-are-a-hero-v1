@@ -23,7 +23,7 @@ export const professeurs: PagesPubliques["professeurs"] = {
     points: [
       { nom: "Die Sprache des Buches", phrase: "Sie wählen sie beim Anlegen des Projekts. Verweise, Abenteuerblatt und Schluss stehen in dieser Sprache, und das PDF folgt ihrer Typografie." },
       { nom: "Die Sprache der App", phrase: "Sie bleibt die Sprache Ihrer Schüler: Auch Anfänger wissen immer, wo sie klicken müssen." },
-      { nom: "Lesen und Rückmelden", phrase: "Sie lesen jede Szene, schreiben eine Anmerkung, lassen überarbeiten oder geben frei. Sie sehen, wie weit jeder Text ist." },
+      { nom: "Lesen und Rückmeldung geben", phrase: "Sie lesen jede Szene, schreiben eine Anmerkung, lassen überarbeiten oder geben frei. Sie sehen, wie weit jeder Text ist." },
       { nom: "Die KI, wenn Sie möchten", phrase: "Nur für Sie: Sie formuliert einen Schreibauftrag oder korrigiert eine Szene in der Sprache des Buches. Ihre Schüler haben keinen Zugang dazu." },
     ],
     langues: "Acht Sprachen für das Buch: Französisch, Englisch, Deutsch, Spanisch, Italienisch, Portugiesisch, Niederländisch und Polnisch.",

@@ -42,7 +42,7 @@ export const composants: Catalogue["composants"] = {
   signes: {
     libelle: "Signo delante de la acción",
     crayon: "Lápiz: anotar en la hoja",
-    de: "Dado: lanzarlo",
+    de: "Dado: tirarlo",
     sac: "Bolsa: un objeto que coger o tachar",
     coeur: "Corazón: puntos ganados o perdidos",
   },

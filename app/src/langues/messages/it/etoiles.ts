@@ -54,7 +54,7 @@ export const etoiles: Catalogue["etoiles"] = {
     scene: "La scena non è stata aggiunta. Tutto il resto continua: scrivere, fare il PDF, condividere.",
     image: "L’immagine non è stata inserita. Tutto il resto continua: scrivere, fare il PDF, condividere.",
     rappel: "Tutto il resto continua: scrivere, fare il PDF, condividere.",
-    avant: "Il pass li toglie per sempre, quando vuoi. Il PDF e la condivisione restano gratuiti.",
+    avant: "Il pass toglie questi limiti per sempre, quando vuoi. Il PDF e la condivisione restano gratuiti.",
     question: "Che cosa conta?",
     jaugeScenes: "Scene",
     jaugeImages: "Immagini",
@@ -68,7 +68,7 @@ export const etoiles: Catalogue["etoiles"] = {
   recharge: {
     titre: "Non hai più stelle",
     recharger: "Ricarica · {prix}",
-    rien: "Nessuna richiesta è partita da parte tua. Tutto il resto continua: scrivere, fare il PDF, condividere.",
+    rien: "La richiesta non è partita. Tutto il resto continua: scrivere, fare il PDF, condividere.",
     nom: "Ricarica",
     pourQuoi: "per gli aiuti IA di tutti i tuoi progetti",
     prix: "<strong>{prix}</strong> una volta sola",
