@@ -5,7 +5,7 @@ import { DATE_DU_GUIDE } from "./guide";
 import { ADRESSE_DU_GUIDE, APPLICATION, languesDeLaPage, pagesDesRobots, PAGES_PUBLIQUES, RESSOURCES_PUBLIQUES, ROBOTS_DES_IA } from "./pages-publiques";
 import { ADRESSE_DES_PROFESSEURS, DATE_DES_PROFESSEURS } from "./professeurs";
 import { ADRESSE_DES_RESSOURCES, DATE_DES_RESSOURCES, dateDesRessources } from "./ressources";
-import { AIDE_MISE_A_JOUR_LE } from "./tutos";
+import { AIDE_MISE_A_JOUR_LE, aideMiseAJourLe } from "./tutos";
 
 /**
  * Ce que le plan du site et `robots.txt` disent de chaque page (F14-AC45 ; F16.8) : la même règle pour les deux sites,
@@ -53,7 +53,7 @@ export function planDesLangues(sites: Sites): string {
         "<url>",
         `<loc>${xml(adresseDansLaLangue(langue, l.page, sites))}</loc>`,
         ...Object.entries(soeursMontrees(l.page, sites)).map(([balise, adresse]) => `<xhtml:link rel="alternate" hreflang="${balise}" href="${xml(adresse)}" />`),
-        ...(l.lastModified ? [`<lastmod>${l.page === ADRESSE_DES_RESSOURCES ? dateDesRessources(langue) : l.lastModified}</lastmod>`] : []),
+        ...(l.lastModified ? [`<lastmod>${l.page === ADRESSE_DES_RESSOURCES ? dateDesRessources(langue) : l.page === "/aide" ? aideMiseAJourLe(langue) : l.lastModified}</lastmod>`] : []),
         `<changefreq>${l.changeFrequency}</changefreq>`,
         `<priority>${l.priority}</priority>`,
         "</url>",

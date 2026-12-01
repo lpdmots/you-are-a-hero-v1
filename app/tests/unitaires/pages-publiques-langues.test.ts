@@ -9,7 +9,7 @@ import { estPageMesuree, LANGUES_DES_RESSOURCES, PAGES_PUBLIQUES, pagesPubliques
 import { donneesDeLAccueil, donneesDeLAide, llmsTxt } from "@/domaine/presentation";
 import { ADRESSE_DES_PROFESSEURS, SPECIMENS, specimensPour } from "@/domaine/professeurs";
 import { documentDuJour, type Document } from "@/domaine/textes-publics";
-import { tutosPosesEn, videosPosees } from "@/domaine/tutos";
+import { videoDe, videosPosees } from "@/domaine/tutos";
 import { adresseDansLaLangue, cheminDansLaLangue, lireLAdresse } from "@/langues/adresses";
 import { GLOSSAIRE, contientLeMot } from "@/langues/glossaire";
 import { BALISES, LANGUES, type Langue } from "@/langues/langues";
@@ -248,8 +248,8 @@ describe("llms.txt et données structurées", () => {
 describe("Ce qui n'existe pas encore dans une langue ne s'y montre pas (lots 9 à 11)", () => {
   it("aucune vidéo ni document français sous une autre langue ; les captures annoncées existent", () => {
     for (const langue of AUTRES) {
-      expect(videosPosees(langue)).toEqual([]);
-      expect(tutosPosesEn(langue)).toEqual([]);
+      // Les vidéos posées ont leurs fichiers dans la langue (lot 10, tutos.test.ts)
+      for (const v of videosPosees(langue)) expect(videoDe(v, langue).startsWith(`/tutos/${langue}/`), v.cle).toBe(true);
       for (const src of Object.keys((captures as Record<string, object>)[langue])) expect(existsSync(resolve(__dirname, `../../public${adresseDeLaCapture(langue, src)}`)), `${langue} ${src}`).toBe(true);
       // Elle porte le grand titre de l'accueil : une par langue
       expect(existsSync(resolve(__dirname, `../../public/accueil/${langue}/partage.jpg`)), `${langue} partage`).toBe(true);

@@ -52,10 +52,14 @@ export async function metadataDeLAccueil(params: Promise<{ langue: string }>): P
 const PHOTO_DES_LIVRES: string | null = "/accueil/photo-des-livres.webp";
 /** La visite en vidéo, MP4 hébergé avec l'application, et ses sous-titres (WebVTT) ; ses sources
  * et sa fabrication : video/visite (le skill « video-du-site »). Une langue sans sa visite n'en montre
- * pas (F16, lot 8) : au lot 10, l'ajouter ici suffit. Ce que les moteurs en lisent (F14-AC48) : son
+ * pas (F16, lot 8) ; les quatre autres sont posées depuis le lot 10. Ce que les moteurs en lisent (F14-AC48) : son
  * affiche, sa durée, le jour de sa mise en ligne. */
 const VISITES: Partial<Record<Langue, Video>> = {
   fr: { fichier: "/accueil/visite-fr.mp4", sousTitres: "/accueil/visite-fr.vtt", image: "/accueil/visite-fr.webp", duree: "PT1M29S", publieeLe: "2026-11-24" },
+  en: { fichier: "/accueil/visite-en.mp4", sousTitres: "/accueil/visite-en.vtt", image: "/accueil/visite-en.webp", duree: "PT1M39S", publieeLe: "2026-12-01" },
+  de: { fichier: "/accueil/visite-de.mp4", sousTitres: "/accueil/visite-de.vtt", image: "/accueil/visite-de.webp", duree: "PT1M42S", publieeLe: "2026-12-01" },
+  es: { fichier: "/accueil/visite-es.mp4", sousTitres: "/accueil/visite-es.vtt", image: "/accueil/visite-es.webp", duree: "PT1M37S", publieeLe: "2026-12-01" },
+  it: { fichier: "/accueil/visite-it.mp4", sousTitres: "/accueil/visite-it.vtt", image: "/accueil/visite-it.webp", duree: "PT1M38S", publieeLe: "2026-12-01" },
 };
 const EN_DEVELOPPEMENT = process.env.NODE_ENV !== "production";
 

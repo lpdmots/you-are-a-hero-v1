@@ -6983,8 +6983,11 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
     - *Rendus faits le 1er décembre 2026 à sa demande (« Oui, fais les rendus »)* dans `video/rendus/` (hors de Git) : 52 `<video>-<langue>-web.mp4`
       (399 Mo, 4,5 à 16,6 Mo), leurs affiches `.webp` et leurs `.vtt` ; `verifier-rendu.py` : aucune image isolée, durées égales aux compositions,
       son de −16,3 à −17,6 LUFS ; images des onze tutos revues dans les quatre langues avant les rendus.
-    - *Reste :* les fichiers dans `public/tutos/<langue>/` et `public/accueil/`, `POSEES` et `VISITES`, sur son accord (400 Mo de plus dans Git) ;
-      les voix (119 Mo) et les captures restent hors de Git.
+    - ***Posées sur le site en local le 1er décembre 2026 à sa demande (« Oui, pose-les »)* :** `app/public/tutos/<langue>/` et
+      `app/public/accueil/visite-<langue>.*` (400 Mo), `POSEES` (`domaine/tutos.ts`), `VISITES` (`Accueil.tsx`), la date de l'« Aide » par langue
+      dans le plan du site, les tutos cités dans `llms.txt` ; vu dans le navigateur : « Aide » en allemand, visite en espagnol, « Mes classes » et « Mon compte »
+      d'une enseignante allemande. Dépôt : environ 1,2 Go (GitHub conseille moins de 1 Go, fortement moins de 5).
+    - *Reste :* la mise en ligne, à sa demande ; les voix (116 Mo), les captures et `langues/musiques/` hors de Git.
     - *Défauts de l'application vus dans les vidéos, corrigés le 1er décembre 2026 à sa demande (« Oui, corrige »), puis écrans recapturés et
       vidéos remontées :* le lien des familles et l'adresse de la bibliothèque dans la langue du compte (F16-AC43 ; `/lire` garde son mot, comme au lot 8) ;
       les demandes parties du site des langues, refusées en local (403), comparées à l'hôte (F16-AC44, `serveur/origine.ts`, dix-neuf routes) ;

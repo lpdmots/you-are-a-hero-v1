@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { donneesDesTutos, llmsTxt } from "@/domaine/presentation";
 import {
-  afficheDe, AIDE_MISE_A_JOUR_LE, CLE_INVITATION_IA, dureeIso, dureeLisible, enLangue, HORS_SERIE_POSEES, horsSeriePosees, invitationALaVideoIa, numeroDe, sousTitresDe, TEMPS_DES_TUTOS, TUTOS,
+  afficheDe, aideMiseAJourLe, AIDE_MISE_A_JOUR_LE, CLE_INVITATION_IA, dureeIso, dureeLisible, enLangue, HORS_SERIE_POSEES, horsSeriePosees, invitationALaVideoIa, numeroDe, sousTitresDe, TEMPS_DES_TUTOS, TUTOS,
   TUTOS_POSES, tutoSuivant, tutosDeLEcran, tutosPosesEn, VIDEO_IA, videoDe, videosPosees,
 } from "@/domaine/tutos";
 import type { Offre } from "@/domaine/offre";
@@ -163,7 +163,12 @@ describe("Tutos vidéo de l'« Aide » (F14)", () => {
   it("F16-AC34, AC42 — une vidéo posée dans une langue a ses trois fichiers et sa durée ; ailleurs, elle ne paraît pas", () => {
     for (const langue of ["en", "de", "es", "it"] as const) {
       const posees = videosPosees(langue);
+      // Les onze tutos et la vidéo des aides sont posés dans les quatre langues (lot 10), comme la visite de l'accueil
+      expect(cles(posees)).toEqual([...cles(TUTOS), VIDEO_IA.cle]);
+      for (const f of ["mp4", "vtt", "webp"]) expect(existe(`/accueil/visite-${langue}.${f}`), f).toBe(true);
       for (const v of posees) {
+        const sousTitres = fs.readFileSync(path.join(publics, sousTitresDe(v, langue)), "utf8");
+        expect(sousTitres.startsWith("WEBVTT"), `${langue} ${v.cle}`).toBe(true);
         for (const f of [videoDe(v, langue), sousTitresDe(v, langue), afficheDe(v, langue)]) expect(existe(f), f).toBe(true);
         expect(v.secondes).toBeGreaterThan(30);
       }
@@ -180,6 +185,8 @@ describe("Tutos vidéo de l'« Aide » (F14)", () => {
       expect(tutosPosesEn(langue).length + horsSeriePosees(langue).length).toBe(posees.length);
     }
     expect(enLangue(TUTOS[0], "fr")).toBe(TUTOS[0]);
+    expect(aideMiseAJourLe("de")).toBe("2026-12-01");
+    expect(aideMiseAJourLe("fr")).toBe(AIDE_MISE_A_JOUR_LE);
     // Les écrans passent par les composants, qui ne montrent que les vidéos de leur langue
     const composants = fs.readFileSync(path.join(process.cwd(), "src/composants/Tutos.tsx"), "utf8");
     expect(composants.match(/(?:videoDe|sousTitresDe|afficheDe)\((?:v|courant|horsSerie\.video)\)/)).toBeNull();

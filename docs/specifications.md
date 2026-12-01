@@ -15093,7 +15093,7 @@ la maestra Rossi à Bologne.
   espagnol, chaque document est proposé en A4 et en Letter.
 - **F16-AC34 — Vidéos sous-titrées :** étant donné un tuto de l'« Aide » en
   allemand ou en français, alors il a sa voix et ses sous-titres dans cette
-  langue.
+  langue. Les onze tutos, la vidéo des aides de l'IA et la visite de l'accueil sont posés dans les cinq langues (1er décembre 2026, en local).
 - **F16-AC35 — Bibliothèque :** étant donné un livre publié en français et
   le rayon anglais, alors le livre n'y paraît pas ; avec « Autres langues »,
   il y paraît, sa langue indiquée.

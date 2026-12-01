@@ -84,7 +84,7 @@ const questions: Question[] = [
 export const aide = {
   titreDOnglet: "Aide, tutos vidéo et questions fréquentes",
   description: "Un tuto vidéo pour chaque étape du projet, de l’accès des élèves au livre imprimé, et les réponses aux questions fréquentes : âge, durée, matériel, gratuité.",
-  /** Tant que les vidéos n'existent pas dans la langue (lot 10) : le même cadre, sans elles */
+  /** Une langue sans ses vidéos : le même cadre, sans elles */
   sansTutos: {
     titreDOnglet: "Aide et questions fréquentes",
     description: "Les réponses aux questions fréquentes sur l’outil : âge des élèves, durée d’un projet, matériel, gratuité.",

@@ -99,12 +99,20 @@ export type VideoDeLAide = Tuto | HorsSerie;
 
 /** Une vidéo posée dans une autre langue : sa durée, propre à sa voix, et le jour de sa pose (données structurées) */
 type Pose = { secondes: number; poseeLe: string };
+/** Les vidéos d'une langue posées le même jour, avec leurs durées */
+const poseesLe = (poseeLe: string, durees: Record<string, number>): Record<string, Pose> =>
+  Object.fromEntries(Object.entries(durees).map(([cle, secondes]) => [cle, { secondes, poseeLe }]));
 /**
  * Les langues qui ont leurs vidéos (F16, lots 8 et 10) : ni une page publique ni un écran de l'application ne montre une
  * vidéo d'une autre langue. Une vidéo se pose en écrivant ici sa clé, sa durée et son jour, et ses fichiers dans
  * `public/tutos/<langue>/` ; tout la montre alors dans cette langue.
  */
-const POSEES: Record<Exclude<Langue, "fr">, Readonly<Record<string, Pose>>> = { en: {}, de: {}, es: {}, it: {} };
+const POSEES: Record<Exclude<Langue, "fr">, Readonly<Record<string, Pose>>> = {
+  en: poseesLe("2026-12-01", { "acces-eleves": 78, "creer-un-projet": 81, preparer: 75, parties: 82, chemins: 78, ecrire: 75, relire: 72, "relire-livre": 70, "verifier-chemins": 73, "mettre-en-page": 70, "imprimer-partager": 67, "aides-ia": 159 }),
+  de: poseesLe("2026-12-01", { "acces-eleves": 81, "creer-un-projet": 81, preparer: 73, parties: 83, chemins: 78, ecrire: 75, relire: 73, "relire-livre": 75, "verifier-chemins": 74, "mettre-en-page": 71, "imprimer-partager": 68, "aides-ia": 160 }),
+  es: poseesLe("2026-12-01", { "acces-eleves": 81, "creer-un-projet": 83, preparer: 75, parties: 84, chemins: 79, ecrire: 78, relire: 73, "relire-livre": 76, "verifier-chemins": 74, "mettre-en-page": 72, "imprimer-partager": 69, "aides-ia": 160 }),
+  it: poseesLe("2026-12-01", { "acces-eleves": 81, "creer-un-projet": 79, preparer: 73, parties: 83, chemins: 78, ecrire: 76, relire: 71, "relire-livre": 72, "verifier-chemins": 75, "mettre-en-page": 70, "imprimer-partager": 69, "aides-ia": 159 }),
+};
 
 /** La vidéo telle qu'elle est posée dans cette langue, avec sa durée ; null si elle ne l'est pas (F16-AC42) */
 export function enLangue<V extends VideoDeLAide>(v: V, langue: Langue): V | null {
@@ -126,8 +134,9 @@ export const videosPosees = (langue: Langue): VideoDeLAide[] => [...tutosPosesEn
 const prefixe = (t: VideoDeLAide) => ("horsSerie" in t ? "" : "tuto-");
 const dossier = (langue: Langue) => (langue === "fr" ? "/tutos/" : `/tutos/${langue}/`);
 
-/** La dernière mise à jour des vidéos de l'« Aide » (plan du site) */
-export const AIDE_MISE_A_JOUR_LE = [TUTOS_POSES_LE, ...HORS_SERIE_POSEES.map((v) => v.poseeLe)].sort().at(-1)!;
+/** La dernière mise à jour des vidéos de l'« Aide » d'une langue (plan du site) */
+export const aideMiseAJourLe = (langue: Langue): string => videosPosees(langue).map((v) => poseeLeDe(v, langue)).sort().at(-1) ?? TUTOS_POSES_LE;
+export const AIDE_MISE_A_JOUR_LE = aideMiseAJourLe("fr");
 
 /** Le numéro d'un tuto dans la série (1 à 11), le même partout ; 0 pour une vidéo hors série */
 export const numeroDe = (t: VideoDeLAide): number => TUTOS.findIndex((x) => x.cle === t.cle) + 1;

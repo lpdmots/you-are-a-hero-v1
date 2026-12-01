@@ -1,6 +1,6 @@
 /**
  * La colonne de navigation de l'adulte (F06.5), l'invitation à la vidéo des aides (F14-AC70) et les tutos
- * vidéo (F14, « Tutos vidéo »). Les vidéos elles-mêmes restent en français jusqu'au lot 10.
+ * vidéo (F14, « Tutos vidéo »). Les vidéos ont leur langue depuis le lot 10 (F16-AC42).
  */
 export const colonne = {
   /** {etoiles} est déjà écrit « 30 ✦ » */
