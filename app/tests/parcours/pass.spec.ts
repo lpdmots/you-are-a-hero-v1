@@ -146,7 +146,7 @@ test("F14-AC16 — le pass reçu : plus de dialogue, « Pass du livre » dans le
   await expect(DIALOGUE(page)).toHaveCount(0);
   await ouvrirReglages(page, m.projet);
   await expect(page.getByRole("heading", { name: "Pass du livre" })).toBeVisible();
-  await expect(page.getByText(/^Reçu le \d+ \w+ 2026 : scènes et images sans limite pour ce livre\.$/)).toBeVisible();
+  await expect(page.getByText(/^Reçu le \d+(er)? \S+ 2026 : scènes et images sans limite pour ce livre\.$/)).toBeVisible();
   await expect(page.getByRole("button", { name: /Acheter le pass/ })).toHaveCount(0);
   // Les réglages sont une page : on revient aux parties et chapitres (8 novembre 2026)
   await page.goBack();

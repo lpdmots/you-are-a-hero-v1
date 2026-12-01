@@ -7,7 +7,7 @@ import { TEXTE_DU_GUIDE } from "@/domaine/texte-du-guide";
  */
 export const guide = {
   /** 150 signes : Google coupe une description vers 155 (audit du 7 novembre 2026) */
-  description: "La méthode d’un professeur des écoles, en 14 questions, pour écrire un livre dont vous êtes le héros en classe : histoire, choix, chemins, impression.",
+  description: "La méthode d’un professeur des écoles, en 15 questions, pour écrire un livre dont vous êtes le héros en classe : histoire, choix, chemins, impression.",
   /** Le métier de l'auteur et les sujets du guide, pour les données structurées */
   metier: "Professeur des écoles",
   sujets: ["Livre dont vous êtes le héros", "Livre-jeu", "Écriture collaborative en classe"],

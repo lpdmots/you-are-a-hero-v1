@@ -46,6 +46,11 @@ const nextConfig: NextConfig = {
     "/livre/**": FICHIERS_DU_LIVRE,
     "/diagnostic/**": FICHIERS_DU_LIVRE,
   },
+  // Aucune fonction ne lit ces dossiers sur le disque : `public/`, 660 Mo avec les vidéos, est servi par le CDN, et une
+  // fonction qui l'embarquerait passerait la limite de 250 Mo de Vercel, ce qui fait échouer le déploiement (F16, lot 12)
+  outputFileTracingExcludes: {
+    "/**": ["./public/**", "./sauvegardes/**", "./essais-ia/**", "./test-results/**"],
+  },
   // Une seule adresse pour le site (F14-AC46) : les deux noms en vercel.app renvoient au .com, à la même
   // page. La tâche de la nuit, que Vercel appelle, répond sans redirection. Les préversions, à d'autres
   // noms, ne sont pas touchées.

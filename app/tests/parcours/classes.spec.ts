@@ -273,7 +273,7 @@ test("F01-AC18, F01-AC19, F01-AC26 — terminer l'année, consulter la classe en
   await expect(dialogue).toContainText("Rien n’est supprimé");
   await expect(dialogue).toContainText("Vous pourrez rouvrir la classe.");
   await dialogue.getByRole("button", { name: "Terminer l’année" }).click();
-  await expect(page.getByText(/Année terminée le \d+ \S+ \d{4}\./)).toBeVisible();
+  await expect(page.getByText(/Année terminée le \d+(er)? \S+ \d{4}\./)).toBeVisible();
 
   // F01-AC26 : en lecture, sans commande pour inscrire, retirer, changer un code ou régler les horaires ;
   // les informations de connexion et les codes se relisent et s'impriment, « Lire » restant ouvert (27 novembre 2026)

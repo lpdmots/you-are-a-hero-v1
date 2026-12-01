@@ -8,7 +8,7 @@ import { TYPE, parse } from "@formatjs/icu-messageformat-parser";
 import { aiguiller, cheminDansLaLangue, lireLAdresse, siteDesLangues, soeursDeLaPage, ADRESSES_PUBLIQUES } from "@/langues/adresses";
 import { CODES_LUS_A_PART, codeDuMessage, messageDeLaBase } from "@/langues/base";
 import { CATALOGUES } from "@/langues/catalogues";
-import { formaterListe, formaterNombre, heureEnMots, jourCourt, jourEnMots, pluriel } from "@/langues/formats";
+import { formaterDate, formaterListe, formaterNombre, heureEnMots, jourCourt, jourEnMots, pluriel } from "@/langues/formats";
 import { GLOSSAIRE, TUTOIEMENT, contientLeMot } from "@/langues/glossaire";
 import { LANGUES, NOM_DU_SITE, type Langue } from "@/langues/langues";
 import { fr } from "@/langues/messages/fr";
@@ -330,6 +330,8 @@ describe("F16.3 — Dates, nombres et pluriels par Intl", () => {
     expect(dates.jourEnMots("2026-10-01")).toBe("jeudi 1er octobre");
     expect(dates.jourCourt("2026-10-01")).toBe("1er octobre");
     expect(dates.jourCourt("2026-10-11")).toBe("11 octobre");
+    expect(formaterDate("fr", "2026-12-01T12:00:00Z", { day: "numeric", month: "long", year: "numeric" })).toBe("1er décembre 2026");
+    expect(formaterDate("fr", "2026-12-11T12:00:00Z", { day: "numeric", month: "long", year: "numeric" })).toBe("11 décembre 2026");
     expect(dates.heureEnMots("2026-10-06T08:42:00Z")).toBe("10 h 42");
     expect(dates.heureEnMots("2026-10-06T07:05:00Z")).toBe("9 h 05");
   });

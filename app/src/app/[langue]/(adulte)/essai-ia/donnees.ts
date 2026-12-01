@@ -18,7 +18,8 @@ export function exigerEnLocal(): void {
   if (process.env.VERCEL || process.env.VERCEL_ENV) notFound();
 }
 
-const chemin = (f: string) => resolve(process.cwd(), f);
+// Sans la consigne, le traçage de Next croit que la page lit tout le dossier et embarque `public/` dans sa fonction
+const chemin = (f: string) => resolve(/* turbopackIgnore: true */ process.cwd(), f);
 
 export function lireResultats(): Resultats | null {
   return existsSync(chemin(FICHIER_RESULTATS)) ? (JSON.parse(readFileSync(chemin(FICHIER_RESULTATS), "utf8")) as Resultats) : null;

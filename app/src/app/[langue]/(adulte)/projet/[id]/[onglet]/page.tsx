@@ -162,6 +162,8 @@ export default async function PageProjet({ params, searchParams }: Props) {
     const publiable = publication?.empreinte ? (actuelle ?? versionsDe(instantane, NOMS_COMME_LE_LIVRE)).empreinte : null;
     // Le lien des familles et l'adresse en bibliothèque, sur le site de la langue de son compte (F16-AC43)
     const hote = (await headers()).get("host");
+    // Une page publique ouverte d'ici : dans la langue du compte, sur son site ; un compte français garde l'adresse relative
+    const pageDuCompte = (interne: string) => (enseignant.langue === "fr" ? interne : pagePubliquePour(enseignant.langue, interne, hote));
     const enBibliotheque = (adresse: string) => pagePubliquePour(enseignant.langue, `/bibliotheque/${adresse}`, hote);
     const etatPartage = etatDuPartage(partage?.version ?? null, { empreinte: actuelle?.empreinte ?? "" }, definitifs[0] ?? null);
     const marques: Record<EtapeLivre, MarqueEtape> = {
@@ -227,6 +229,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
                   classes: classesEnCours,
                   // L'adresse que le livre aurait, montrée avant de proposer ; fixée à la première publication (F15)
                   adresseEnBibliotheque: enBibliotheque(adresseDepuisTitre(projet.titre)),
+                  pages: { conditions: pageDuCompte("/conditions"), information: `${pageDuCompte("/modeles/information-des-familles")}/fichier` },
                   noms: partage?.noms ?? { ligne: true, texte: null, auteurs: true },
                   livre: {
                     titreEnImage: contenuLivre?.pages.titre.forme === "image",

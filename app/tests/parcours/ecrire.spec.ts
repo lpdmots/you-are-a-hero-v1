@@ -260,7 +260,7 @@ test.describe("Conflit de sauvegarde, à deux postes (F08.1) — V7", () => {
     await expect(page.locator(".note--attend")).toContainText("Un texte de Bilal est gardé à part : tant qu’il attend, Bilal ne peut pas écrire dans cette scène.");
     await expect(onglet(page, "Texte de la scène")).toHaveAttribute("aria-selected", "true");
     await page.getByRole("button", { name: "Voir ce texte" }).click();
-    const sonOnglet = onglet(page, /^Texte de Bilal, gardé à part \w+ \d+(er)? \w+$/);
+    const sonOnglet = onglet(page, /^Texte de Bilal, gardé à part \S+ \d+(er)? \S+$/);
     await expect(sonOnglet).toHaveAttribute("aria-selected", "true");
     await expect(page.locator(".copie__texte--lu")).toHaveText("Bilal écrit en même temps.");
     await expect(page.locator(".copie__lecture")).toContainText(/En lecture · tel que Bilal l’a écrit à \d+ h \d\d/);
@@ -612,7 +612,7 @@ test.describe("Versions précédentes et suppression d'un texte (F08.2, F03.1)",
     await page.locator('summary[aria-label="Autres commandes de la scène S001"]').click();
     await page.getByRole("button", { name: "Versions précédentes" }).click();
     const panneau = page.locator(".panneau");
-    await expect(panneau.getByRole("button", { name: /^Avant les modifications d’Alice, \w+ \d+(er)? \w+$/ })).toHaveAttribute("aria-pressed", "true");
+    await expect(panneau.getByRole("button", { name: /^Avant les modifications d’Alice, \S+ \d+(er)? \S+$/ })).toHaveAttribute("aria-pressed", "true");
     await expect(panneau.locator(".copie__texte--lu p")).toHaveText(["Ligne un.", "Ligne deux.", "Ligne trois."]);
     await panneau.getByRole("button", { name: "Mettre ce texte dans la scène" }).click();
     await expect(MESSAGE(page)).toContainText("Ce texte est maintenant le texte de la scène.");
@@ -621,7 +621,7 @@ test.describe("Versions précédentes et suppression d'un texte (F08.2, F03.1)",
     // Le texte remplacé figure à son tour parmi les versions ; Alice reste indiquée
     await page.locator('summary[aria-label="Autres commandes de la scène S001"]').click();
     await page.getByRole("button", { name: "Versions précédentes" }).click();
-    await expect(page.locator(".panneau .versions button")).toHaveText([/^Texte remplacé \w+ \d+(er)? \w+ à \d+ h \d\d$/]);
+    await expect(page.locator(".panneau .versions button")).toHaveText([/^Texte remplacé \S+ \d+(er)? \S+ à \d+ h \d\d$/]);
     await expect(page.locator(".panneau .copie__texte--lu")).toHaveText("x");
     await page.locator(".panneau").getByRole("button", { name: "Fermer", exact: true }).last().click();
     await expect(page.getByText("Alice s’en occupe")).toBeVisible();

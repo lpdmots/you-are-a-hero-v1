@@ -10,6 +10,7 @@ import { enJsonLd } from "@/domaine/presentation";
 import { ADRESSE_DES_RESSOURCES, dateDesRessources, donneesDesRessources, NOM_DE_LA_LICENCE, NUMEROS_DES_TEMPS, tempsDuProjet, type DocumentAImprimer, type VersionDuDocument } from "@/domaine/ressources";
 import { adresseDansLaLangue, cheminDansLaLangue } from "@/langues/adresses";
 import { BALISES, langueOuSource, type Langue } from "@/langues/langues";
+import { formaterDate } from "@/langues/formats";
 import { PAGES, type PagesPubliques } from "@/langues/pages";
 import { adresseDuSite } from "@/serveur/env";
 import { avecSesSoeurs, lesDeuxSites } from "@/serveur/langues";
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const enMilieu = (version: string, langue: Langue) => (langue === "de" ? version : version.toLowerCase());
 
 const dateLisible = (langue: Langue) =>
-  new Date(`${dateDesRessources(langue)}T12:00:00Z`).toLocaleDateString(BALISES[langue], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  formaterDate(langue, `${dateDesRessources(langue)}T12:00:00Z`, { day: "numeric", month: "long", year: "numeric" }, "UTC");
 
 /**
  * Le bouton d'une feuille. Là où le pays emploie aussi le Letter (F16.4), les deux papiers se touchent : le nom de la feuille en

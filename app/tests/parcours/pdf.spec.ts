@@ -35,5 +35,5 @@ test("F11-AC03 — à « Relire », un livre dont des scènes restent à finir d
 
   await aller(page, `/projet/${projet}/livre?etape=relire`);
   await page.locator(".controles").getByRole("button", { name: /Lire et corriger/ }).click();
-  await expect(page.getByRole("link", { name: /^Télécharger celui du \d+ \S+, \d+ h \d\d$/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^Télécharger celui du \d+(er)? \S+, \d+ h \d\d$/ })).toBeVisible();
 });

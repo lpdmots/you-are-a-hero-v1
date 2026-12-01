@@ -25,22 +25,21 @@ function formatDeDate(langue: Langue, options: Intl.DateTimeFormatOptions): Intl
 
 /** Une date dans la langue, avec les options d'`Intl.DateTimeFormat` ; le fuseau de Paris si aucun n'est dit. */
 export function formaterDate(langue: Langue, date: string | Date, options: Intl.DateTimeFormatOptions, fuseau = FUSEAU_PAR_DEFAUT): string {
-  return formatDeDate(langue, { timeZone: sansHeure(date) ? "UTC" : fuseau, ...options }).format(instant(date));
+  const texte = formatDeDate(langue, { timeZone: sansHeure(date) ? "UTC" : fuseau, ...options }).format(instant(date));
+  // Le premier du mois s'écrit « 1er » en français
+  return langue === "fr" && options.day === "numeric" && options.month === "long" ? texte.replace(/(^| )1 (?=\p{L})/u, "$11er ") : texte;
 }
 
 /** « mardi 6 octobre », « jeudi 1er octobre » ; « Tuesday 6 October », « Dienstag, 6. Oktober »… */
 export function jourEnMots(langue: Langue, date: string | Date, fuseau = FUSEAU_PAR_DEFAUT): string {
   const texte = formaterDate(langue, date, { weekday: "long", day: "numeric", month: "long" }, fuseau);
-  // Le premier du mois s'écrit « 1er » en français
-  if (langue === "fr") return texte.replace(/ 1 /, " 1er ");
   // « el viernes 27 de noviembre » : sans la virgule d'Intl, fautive après l'article
   return langue === "es" ? texte.replace(", ", " ") : texte;
 }
 
 /** « 29 septembre », « 1er octobre » : le jour sans son nom. */
 export function jourCourt(langue: Langue, date: string | Date, fuseau = FUSEAU_PAR_DEFAUT): string {
-  const texte = formaterDate(langue, date, { day: "numeric", month: "long" }, fuseau);
-  return langue === "fr" ? texte.replace(/^1 /, "1er ") : texte;
+  return formaterDate(langue, date, { day: "numeric", month: "long" }, fuseau);
 }
 
 /** « 10 h 42 » en français, l'heure du pays ailleurs (« 10:42 »). */

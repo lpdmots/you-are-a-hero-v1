@@ -58,6 +58,8 @@ export type PartageAffiche = {
   /** Le compte a une classe en cours : « Comptes des élèves » est possible (F12-AC24) */
   classes: boolean;
   noms: NomsDuPartage;
+  /** Les pages publiques que l'écran ouvre, dans la langue du compte (F16, lot 12) */
+  pages: { conditions: string; information: string };
   /** Ce que le livre imprime des auteurs, pour les réglages des noms */
   livre: { titreEnImage: boolean; ligne: string; annee: string; auteurs: { enImage: boolean; nombre: number } | null };
   /** L'adresse que le livre aurait dans la bibliothèque, tirée de son titre ; fixée à la première publication */
@@ -318,7 +320,7 @@ export function VoletPartager({ projetId, p, rappels }: { projetId: string; p: P
                 </a>
               </li>
               <li>
-                <a className="lien" href="/modeles/information-des-familles/fichier" download>
+                <a className="lien" href={p.pages.information} download>
                   <Icone nom="telecharger" />
                   {t("familles.information")}
                 </a>
@@ -484,7 +486,7 @@ function Publication({ projetId, p, rappels, ouvert, enCours, onOuvrir, onFermer
   const pub = p.publication;
   const formulaire = (action: string) =>
     ouvert ? (
-      <Proposer projetId={projetId} deClasse={p.deClasse} papier={p.papier} couverture={p.couverture} rappels={rappels} initiale={pub.presentation} action={action} enCours={enCours} onProposer={onProposer} onAnnuler={onFermer} />
+      <Proposer projetId={projetId} deClasse={p.deClasse} papier={p.papier} conditions={p.pages.conditions} couverture={p.couverture} rappels={rappels} initiale={pub.presentation} action={action} enCours={enCours} onProposer={onProposer} onAnnuler={onFermer} />
     ) : null;
   const ouvrirLe = (libelle: string, discret = false) =>
     ouvert ? null : p.possible ? (
@@ -630,8 +632,8 @@ function AdresseDuLivre({ adresse }: { adresse: string }) {
  * phrases, avec « ✦ Proposer » ; les points à relire ; l'attestation selon le mode, seule case à
  * cocher ; la clause des conditions d'utilisation. Sans la coche, rien ne part.
  */
-function Proposer({ projetId, deClasse, papier, couverture, rappels, initiale, action, enCours, onProposer, onAnnuler }: {
-  projetId: string; deClasse: boolean; papier: Papier | null; couverture: { id: string } | null; rappels: string[]; initiale: string; action: string; enCours: boolean;
+function Proposer({ projetId, deClasse, papier, conditions, couverture, rappels, initiale, action, enCours, onProposer, onAnnuler }: {
+  projetId: string; deClasse: boolean; papier: Papier | null; conditions: string; couverture: { id: string } | null; rappels: string[]; initiale: string; action: string; enCours: boolean;
   onProposer: (presentation: string, atteste: boolean) => void; onAnnuler: () => void;
 }) {
   const t = useTranslations("partage.partager");
@@ -742,7 +744,7 @@ function Proposer({ projetId, deClasse, papier, couverture, rappels, initiale, a
       </div>
       <small className="proposer__clause">
         {t("proposer.clause")}{" "}
-        <a className="lien" href="/conditions" target="_blank" rel="noreferrer">
+        <a className="lien" href={conditions} target="_blank" rel="noreferrer">
           {t("proposer.conditions")}
         </a>
       </small>

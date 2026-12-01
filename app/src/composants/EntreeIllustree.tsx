@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import { cheminDansLaLangue } from "@/langues/adresses";
 import { Icone } from "./Icone";
+import { LogoDAccueil } from "./LienDAccueil";
 import { Logo } from "./Logo";
 import styles from "./EntreeIllustree.module.css";
 
@@ -64,7 +65,7 @@ export function EntreeIllustree({
     <div className={styles.table}>
       <header className={styles.tete}>
         <span className={styles.marque}>
-          <Logo href={vers("/")} />
+          {entree ? <Logo href={vers("/")} /> : <LogoDAccueil />}
         </span>
         {retourAccueil ? (
           <Link href={vers("/")} className={styles.retour}>

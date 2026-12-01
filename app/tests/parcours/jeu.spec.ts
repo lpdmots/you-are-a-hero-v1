@@ -69,7 +69,8 @@ test.describe("Objets de l'histoire (F04.2)", () => {
     test.setTimeout(120_000);
     const s = await classeQuiEcrit(page);
     const [s15] = s.lisiere.scenes;
-    await semerJeu(s.base, s.compte, s.projet, OBJETS, FORMULES);
+    // Une formule que les textes de l'application, emportés par la page, ne donnent pas en exemple (F16, lot 2)
+    await semerJeu(s.base, s.compte, s.projet, OBJETS, ["Retire un point de courage à ton héros."]);
     const alice = await posteDe(browser, s, "Alice");
     await aller(alice.page, sceneEleve(s15));
     await inserer(alice.page, "Objet");
@@ -84,7 +85,7 @@ test.describe("Objets de l'histoire (F04.2)", () => {
     await alice.page.keyboard.press("Enter");
     await attendreEnBase(s15, "le couteau");
     // Les formules d'action ne lui sont pas envoyées : elle n'écrit pas d'action de jeu
-    expect(await alice.page.content()).not.toContain("point de volonté");
+    expect(await alice.page.content()).not.toContain("point de courage");
     await alice.contexte.close();
   });
 

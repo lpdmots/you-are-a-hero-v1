@@ -16,6 +16,8 @@ describe("L'adresse d'un livre (F15, « Liste, tri, filtres »)", () => {
     expect(adresseDepuisTitre("La lanterne du passeur")).toBe("la-lanterne-du-passeur");
     expect(adresseDepuisTitre("L’île aux dragons !")).toBe("l-ile-aux-dragons");
     expect(adresseDepuisTitre("Œuf de Pâques — épisode 2")).toBe("oeuf-de-paques-episode-2");
+    expect(adresseDepuisTitre("Die alte Straße")).toBe("die-alte-strasse");
+    expect(adresseDepuisTitre("Złota łódź")).toBe("zlota-lodz");
     expect(adresseDepuisTitre("???")).toBe("livre");
     expect(adresseDepuisTitre("Un titre vraiment très long qui ne tient pas dans une adresse raisonnable du tout").length).toBeLessThanOrEqual(60);
     expect(adresseLibre("La lanterne du passeur", new Set(["la-lanterne-du-passeur", "la-lanterne-du-passeur-2"]))).toBe("la-lanterne-du-passeur-3");

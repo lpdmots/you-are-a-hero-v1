@@ -15,6 +15,7 @@
     "test:base": "vitest run --project base",
     "test:livre": "vitest run --project livre",
     "test:parcours": "playwright test",
+    "test:parcours:langues": "playwright test --config playwright.langues.config.ts",
     "base:demarrer": "tsx scripts/supabase.ts start",
     "base:arreter": "tsx scripts/supabase.ts stop",
     "base:remettre-a-zero": "tsx scripts/supabase.ts db reset --local",

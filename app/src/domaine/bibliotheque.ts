@@ -41,6 +41,9 @@ export function adresseDepuisTitre(titre: string): string {
     .replace(/\p{M}/gu, "")
     .replace(/[œŒ]/g, "oe")
     .replace(/[æÆ]/g, "ae")
+    // Les lettres allemande et polonaise qui ne se décomposent pas : « Straße » donnait « stra-e »
+    .replace(/[ßẞ]/g, "ss")
+    .replace(/[łŁ]/g, "l")
     .toLowerCase()
     .replace(/['’]/g, " ")
     .replace(/[^a-z0-9]+/g, "-")

@@ -17,6 +17,9 @@ local.STRIPE_SECRET_AVIS = "whsec_essai_local";
 // L'accueil se compose à chaque visite : les parcours changent la base et le relisent aussitôt, sans
 // attendre que sa copie gardée en cache se régénère (F14-AC47)
 local.ACCUEIL_SANS_CACHE = "1";
+// La suite joue le site d'aujourd'hui, en français : les langues y restent fermées, comme en production (F16) ;
+// leurs parcours se jouent à part (playwright.langues.config.ts)
+local.LANGUES_OUVERTES = process.env.LANGUES_OUVERTES ?? "";
 // Les courriels de l'application partent dans la boîte locale (Mailpit), comme ceux du compte
 local.SMTP_HOTE = "127.0.0.1";
 local.SMTP_PORT = "54325";

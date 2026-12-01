@@ -368,8 +368,9 @@ test.describe("Liaison cachée par énigme (F05.1, F05.2) — point 11 du protot
     await aller(chloe.page, sceneEleve(autel));
     await expect(HORS_RECIT(chloe.page).locator(".lien-cache")).toHaveText("Ton énigme doit conduire au numéro 38");
     await expect(HORS_RECIT(chloe.page).getByRole("button")).toHaveCount(0);
-    // Ni le titre ni la référence de la scène d'un chapitre qui n'est pas le sien
-    expect(await chloe.page.content()).not.toMatch(/Le pont|S002/);
+    // Ni le titre ni la référence de la scène d'un chapitre qui n'est pas le sien ; « Le pont, dessiné par Chloé » est un
+    // exemple des textes de l'application, que la page emporte depuis les langues (F16, lot 2)
+    expect(await chloe.page.content()).not.toMatch(/Le pont(?!, dessiné par Chloé)|S002/);
 
     await ecrire(chloe.page, " Elle réfléchit.");
     await attendreEnBase(autel, "Elle réfléchit.");
