@@ -299,7 +299,7 @@ export const plan: Catalogue["plan"] = {
     ordreReponse: "Die Reihenfolge der Karten dient nur zum Ordnen des Kapitels. Im Buch führen die in den Szenen geschriebenen Entscheidungen von einer Szene zur anderen.",
     vide: "Dieses Kapitel hat noch keine Szene. Fügen Sie eine erste Szene hinzu.",
     ajouterScene: "Szene hinzufügen",
-    construireIa: "Mit der KI aufbauen",
+    construireIa: "Mit KI bauen",
     voirSuivi: "Im Überblick ansehen",
     ordreLecture: "Die Szenen werden in dieser Reihenfolge gelesen.",
     chercherTitre: "Eine Szene nach ihrem Titel suchen",

@@ -249,9 +249,7 @@ async function surveillerLesAides(page: Page): Promise<void> {
     async (route) => {
       if (route.request().method() !== "POST") return route.continue();
       const t0 = Date.now();
-      // sur le domaine des langues, le serveur local se croit à « localhost » et refuserait l'origine de la page
-      const enTetes = LANGUE === "fr" ? undefined : { ...(await route.request().allHeaders()), origin: ADRESSE };
-      const reponse = await route.fetch({ timeout: 240_000, ...(enTetes ? { headers: enTetes } : {}) });
+      const reponse = await route.fetch({ timeout: 240_000 });
       derniereDuree = Date.now() - t0;
       if (retenue) await retenue;
       await route.fulfill({ response: reponse });

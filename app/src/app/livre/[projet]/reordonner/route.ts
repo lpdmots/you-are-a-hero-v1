@@ -4,6 +4,7 @@ import { traducteur } from "@/langues/serveur";
 import { enseignantCourant } from "@/serveur/adulte";
 import { estUuid } from "@/serveur/recit";
 import { reordonnerLeLivre } from "@/serveur/livre/ordre";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * « Réordonner les passages » (F11.5, F11-AC64) : l'ordre proposé est composé une fois avant
@@ -15,8 +16,7 @@ export const maxDuration = 60;
 
 export async function POST(requete: Request, { params }: { params: Promise<{ projet: string }> }) {
   // Une demande venue d'une autre page que l'application est refusée
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
   // La langue du compte ; sans session, celle du domaine (F16)
   const langue = e?.langue ?? lireLAdresse(requete.headers.get("host"), "/").langue;

@@ -11,7 +11,7 @@ export const partage: Catalogue["partage"] = {
     public: "Öffentlich",
     publicDetail: "die Bibliothek der Website",
     avantages: {
-      lu: "<b>Von anderen Klassen gelesen</b>, gleich alt, in ihrem Bereich „Lesen“.",
+      lu: "<b>Von gleichaltrigen Klassen gelesen</b>, in ihrem Bereich „Lesen“.",
       retrouver: "<b>Leicht zu finden</b>: auf der Website, in der Bibliothek.",
       coeurs: "<b>Herzen</b> von Ihren Lesern.",
     },
@@ -129,7 +129,7 @@ export const partage: Catalogue["partage"] = {
       presentationProposee: "Klappentext vorgeschlagen: Passen Sie ihn bei Bedarf an.",
       aSavoir: "Gut zu wissen",
       verifierQuestion: "Was vor dem Vorschlagen prüfen?",
-      verifierReponse: "Kein echter Vor- oder Nachname in der Geschichte, außer Sie wollen es; kein Foto, auf dem jemand zu erkennen ist; kein Bild, an dem Sie keine Rechte haben. Die Anwendung erkennt weder Namen noch Gesichter.",
+      verifierReponse: "Kein echter Vor- oder Nachname in der Geschichte, außer Sie wollen es; kein Foto, auf dem jemand zu erkennen ist; kein Bild, an dem Sie keine Rechte haben. Die App erkennt weder Namen noch Gesichter.",
       attestationClasse: "Ich habe die schriftliche Einwilligung der Erziehungsberechtigten aller Schülerinnen und Schüler, deren Text oder Zeichnung in diesem Buch steht.",
       attestationAuteur: "Ich bin der Autor dieses Buches und habe die Rechte an seinen Bildern.",
       autorisation: "Einverständnis zum Unterschreiben",
@@ -139,7 +139,7 @@ export const partage: Catalogue["partage"] = {
     etapes: {
       relire: "Korrekturlesen",
       chemins: "Wege prüfen",
-      page: "Gestalten",
+      page: "Layout",
       sortie: "Drucken und teilen",
     },
     rappel: {
@@ -148,7 +148,7 @@ export const partage: Catalogue["partage"] = {
       photos: "Kein Foto, auf dem jemand zu erkennen ist.",
       droits: "Kein Bild, an dem Sie keine Rechte haben.",
       relu: "Ich habe das Buch darauf geprüft.",
-      detecte: "Die Anwendung erkennt weder Namen noch Gesichter.",
+      detecte: "Die App erkennt weder Namen noch Gesichter.",
     },
     noms: {
       titre: "Angezeigte Namen",

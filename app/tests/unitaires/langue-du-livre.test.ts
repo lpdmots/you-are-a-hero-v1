@@ -364,13 +364,13 @@ describe("Notes de marge du PDF de travail, dans la langue de l'écran (décidé
     expect(direUnPoint("fr")({ sorte: "impasse", gravite: "bloque", sceneId: id(1) } as never)).toBe("Cette scène est une impasse.");
     expect(direUnPoint("fr")({ sorte: "a-finir", gravite: "info", sceneId: id(1) } as never)).toBe("À finir");
     expect(direUnPoint("de")({ sorte: "a-finir", gravite: "info", sceneId: id(1) } as never)).toBe("Noch nicht fertig");
-    expect(motsDuPdf("en").mention).toBe("Working copy");
+    expect(motsDuPdf("en").mention).toBe("Draft");
   });
 
   it("le livre d'un écran anglais garde sa langue : ses notes seules sont en anglais", () => {
     const livre = livreDe([{ ref: 1, vide: true, etat: "cours", texte: [] }], { langue: "de", aChoix: false });
     const html = corpsDuLivre(livre, { travail: true, etatDu: "as of 28 November, 10:02", mots: motsDuPdf("en"), image: (i) => i });
-    expect(html).toContain("Working copy · as of 28 November, 10:02");
+    expect(html).toContain("Draft · as of 28 November, 10:02");
     expect(html).toContain("Not started");
     expect(html).toContain(">Kapitel 1</span>");
   });

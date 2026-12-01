@@ -41,7 +41,7 @@ const D = selon({
     consignes: ["Lou sale del pueblo al caer la noche. Cuenta qué se lleva y qué siente.", "Al borde del camino, un farol se enciende solo. ¿Qué hace Lou?"],
   },
   it: {
-    prof: "Maestra Rossi", classe: "5ª B", trois: ["Ines", "Matteo", "Giulia"],
+    prof: "Chiara Rossi", classe: "5ª B", trois: ["Ines", "Matteo", "Giulia"],
     liste: ["Noah", "Sofia", "Adam", "Aurora", "Leonardo", "Chiara", "Tommaso", "Emma", "Rayan", "Alice", "Lorenzo", "Ginevra", "Pietro", "Viola", "Tommy", "Zoe", "Nicolò", "Anna", "Elio", "Marta", "Gabriele"],
     titre: "Il traghetto della nebbia", partie: "Il villaggio", chapitre: "La notte di luna piena", scenes: ["La partenza", "La lanterna", "Il vecchio ponte"],
     consignes: ["Lou lascia il villaggio al calare della notte. Racconta che cosa porta con sé e che cosa prova.", "Sul bordo del sentiero una lanterna si accende da sola. Che cosa fa Lou?"],

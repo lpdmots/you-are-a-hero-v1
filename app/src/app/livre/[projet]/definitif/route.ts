@@ -3,6 +3,7 @@ import { traducteur } from "@/langues/serveur";
 import { enseignantCourant } from "@/serveur/adulte";
 import { produirePdfDefinitif } from "@/serveur/livre/livre";
 import { etatEnMots } from "@/serveur/livre/pdf";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * Le PDF définitif (F11.2), demandé depuis « Imprimer et partager » : la règle unique est
@@ -14,8 +15,7 @@ export const maxDuration = 60;
 
 export async function POST(requete: Request, { params }: { params: Promise<{ projet: string }> }) {
   // Une demande venue d'une autre page que l'application est refusée
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
   // La langue du compte ; sans session, celle du domaine (F16)
   const langue = e?.langue ?? lireLAdresse(requete.headers.get("host"), "/").langue;

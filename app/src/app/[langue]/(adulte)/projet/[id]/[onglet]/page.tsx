@@ -36,7 +36,7 @@ import { publicationDuProjet, type PublicationLue } from "@/serveur/publication"
 import type { PublicationAffichee } from "../_livre/Partager";
 import { NOMS_COMME_LE_LIVRE } from "@/domaine/partage";
 import { adresseDepuisTitre } from "@/domaine/bibliotheque";
-import { adresseDuSite } from "@/serveur/env";
+import { pagePubliquePour, siteDeLAdulte } from "@/serveur/langues";
 import { codeAffiche, etatDuPartage, sortieAJour } from "@/domaine/partage";
 import styles from "./projet.module.css";
 
@@ -160,7 +160,9 @@ export default async function PageProjet({ params, searchParams }: Props) {
     const actuelle = partage ? versionsDe(instantane, partage.noms) : null;
     // La version publiée (F15) : comparée à ce que le public verrait aujourd'hui, avec les mêmes noms
     const publiable = publication?.empreinte ? (actuelle ?? versionsDe(instantane, NOMS_COMME_LE_LIVRE)).empreinte : null;
-    const adresseSite = adresseDuSite((await headers()).get("host"));
+    // Le lien des familles et l'adresse en bibliothèque, sur le site de la langue de son compte (F16-AC43)
+    const hote = (await headers()).get("host");
+    const enBibliotheque = (adresse: string) => pagePubliquePour(enseignant.langue, `/bibliotheque/${adresse}`, hote);
     const etatPartage = etatDuPartage(partage?.version ?? null, { empreinte: actuelle?.empreinte ?? "" }, definitifs[0] ?? null);
     const marques: Record<EtapeLivre, MarqueEtape> = {
       relire: relire.marque,
@@ -224,7 +226,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
                   raisons: conditions.partage.raisons.map(enMotsDuLivre),
                   classes: classesEnCours,
                   // L'adresse que le livre aurait, montrée avant de proposer ; fixée à la première publication (F15)
-                  adresseEnBibliotheque: `${adresseSite}/bibliotheque/${adresseDepuisTitre(projet.titre)}`,
+                  adresseEnBibliotheque: enBibliotheque(adresseDepuisTitre(projet.titre)),
                   noms: partage?.noms ?? { ligne: true, texte: null, auteurs: true },
                   livre: {
                     titreEnImage: contenuLivre?.pages.titre.forme === "image",
@@ -236,7 +238,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
                     ? {
                         parLien: partage.parLien,
                         auxClasses: partage.auxClasses,
-                        adresse: `${adresseSite}/lire/${codeAffiche(partage.code)}`,
+                        adresse: `${siteDeLAdulte(enseignant.langue, hote)}/lire/${codeAffiche(partage.code)}`,
                         etatDu: moment(partage.version.etatDu),
                         aJour: etatPartage.aJour,
                         pdf: definitifs[0] && etatPartage.memeTexteQueLePdf !== null
@@ -244,7 +246,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
                           : null,
                       }
                     : null,
-                  publication: publicationAffichee(publication, publiable, adresseSite, langue, enseignant.fuseau),
+                  publication: publicationAffichee(publication, publiable, enBibliotheque, langue, enseignant.fuseau),
                   couverture: couverture?.image ? { id: couverture.image.id } : null,
                 },
               }
@@ -308,7 +310,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
 }
 
 /** Où en est le livre dans la bibliothèque, tel que « Imprimer et partager » le dit (F15, « Côté enseignant »). */
-function publicationAffichee(pub: PublicationLue | null, empreinteActuelle: string | null, site: string, langue: Langue, fuseau: string): PublicationAffichee {
+function publicationAffichee(pub: PublicationLue | null, empreinteActuelle: string | null, enBibliotheque: (adresse: string) => string, langue: Langue, fuseau: string): PublicationAffichee {
   // « 1 octobre », sans « 1er » : la date telle qu'Intl l'écrit, dans la langue de la page
   const jourEnMots = (iso: string) => formaterDate(langue, new Date(iso), { day: "numeric", month: "long" }, fuseau);
   const e = pub?.etat ?? { sorte: "aucune" as const };
@@ -321,7 +323,7 @@ function publicationAffichee(pub: PublicationLue | null, empreinteActuelle: stri
     ...base,
     etat: "publiee",
     le: jourEnMots(e.le),
-    adresse: `${site}/bibliotheque/${e.adresse}`,
+    adresse: enBibliotheque(e.adresse),
     aJour: !empreinteActuelle || empreinteActuelle === pub?.empreinte,
     miseAJour: e.miseAJour
       ? e.miseAJour.sorte === "attente"

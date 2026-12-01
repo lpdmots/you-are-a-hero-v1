@@ -23,7 +23,7 @@
       "id": "p4",
       "avant": 0.6,
       "apres": 2.4,
-      "texte": "And what if no path leads to a scene? <break time=\"0.8s\" /> It may be an oversight, or you may have meant it that way: in that case, click on “It's intended”."
+      "texte": "And what if no path leads to a scene? <break time=\"0.8s\" /> It may be an oversight, or you may have meant it that way: in that case, click on “That's deliberate”."
     },
     {
       "id": "p5",
@@ -68,7 +68,7 @@
       "aucun": "no",
       "bien": "or",
       "cliquez": "click",
-      "voulu|2": "intended"
+      "voulu|2": "deliberate"
     },
     "p5": {
       "tester": "test",
@@ -92,7 +92,7 @@
     "Tuto · Livre": "Tutorial · Book",
     "Vérifier les chemins": "Checking the paths",
     "un choix à relier": "a choice to link",
-    "« C’est voulu »": "“It’s intended”",
+    "« C’est voulu »": "“That’s deliberate”",
     "une lecture d’essai": "a test read",
     "Pour mettre en page, rendez-vous au tuto": "To lay out the book, turn to tutorial",
     "Tuto suivant : mettre en page": "Next tutorial: laying out the book"

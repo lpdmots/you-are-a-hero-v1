@@ -53,7 +53,7 @@ export function Messages({ children }: { children: ReactNode }) {
                   setMessage(null);
                 }}
               >
-                {t("annuler")}
+                {t("defaire")}
               </button>
             ) : null}
           </div>

@@ -6,6 +6,7 @@ import {
 } from "@/serveur/images-creees";
 import { messageDeReconnexion } from "@/serveur/ia/demander";
 import { traducteur } from "@/langues/serveur";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * Les images créées (F10.1, F10.2, F11.4) : l'image de repérage d'après le résumé, celle créée
@@ -34,8 +35,7 @@ function lancer(l: Lancee): Response {
 }
 
 export async function POST(requete: Request): Promise<Response> {
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
   if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: Record<string, unknown>;

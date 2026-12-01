@@ -30,6 +30,7 @@ import styles from "../classes.module.css";
 import { LangueEtFuseau, nomDeLaLangue } from "../LangueEtFuseau";
 import { PanneauEleve } from "./PanneauEleve";
 import { PanneauHoraires } from "./PanneauHoraires";
+import { AdresseACouper } from "@/composants/AdresseACouper";
 
 type Ancienne = { id: string; nom: string; annee: string; projets: number };
 type Ouvert =
@@ -382,7 +383,7 @@ export function PageClasse({
               <dl className={styles.acces}>
                 <div>
                   <dt>{tc("adresse")}</dt>
-                  <dd>{adresse}</dd>
+                  <dd><AdresseACouper adresse={adresse} /></dd>
                 </div>
                 <div>
                   <dt>{tc("identifiant")}</dt>

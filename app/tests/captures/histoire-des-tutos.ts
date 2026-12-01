@@ -28,7 +28,7 @@ export const TITRE_DE_L_HISTOIRE = selon({ fr: "Le secret de la forêt bleue", e
 export const HEROS = selon({ fr: "Timéo", en: "Theo", de: "Timo", es: "Teo", it: "Teo" });
 export const PIC = selon({ fr: "Pic", en: "Pip", de: "Pip", es: "Pico", it: "Pico" });
 export const GRAND_MERE = selon({ fr: "Grand-mère Ama", en: "Grandma Ama", de: "Großmutter Ama", es: "La abuela Ama", it: "Nonna Ama" });
-export const PROF = selon({ fr: "Mme Laurent", en: "Mrs Hughes", de: "Frau Becker", es: "Marta López", it: "Maestra Rossi" });
+export const PROF = selon({ fr: "Mme Laurent", en: "Mrs Hughes", de: "Frau Becker", es: "Marta López", it: "Chiara Rossi" });
 /** L'adresse qui remplace celle du compte d'essai dans le menu du nom (aides-ia) ; hors du français, un domaine réservé aux exemples */
 export const ADRESSE_DE_LA_PROF = selon({ fr: "c.laurent@ecole-tilleuls.fr", en: "c.hughes@willow.example", de: "c.becker@schule.example", es: "m.lopez@colegio.example", it: "c.rossi@scuola.example" });
 export const CLASSE = selon({ fr: "CM2 des Tilleuls", en: "Year 6 Willow", de: "Klasse 4b", es: "5.º B", it: "5ª B" });

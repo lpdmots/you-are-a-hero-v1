@@ -2,6 +2,7 @@ import { enseignantCourant } from "@/serveur/adulte";
 import { demanderUnBloc } from "@/serveur/bloc-de-scenes";
 import { messageDeReconnexion } from "@/serveur/ia/demander";
 import { traducteur } from "@/langues/serveur";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * « ✦ Proposer » un bloc de scènes, depuis « Chemins » (F13.7). Une adresse plutôt qu'une action
@@ -12,8 +13,7 @@ import { traducteur } from "@/langues/serveur";
 export const maxDuration = 90;
 
 export async function POST(requete: Request): Promise<Response> {
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
   if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: { chapitre?: unknown; origine?: unknown; demande?: unknown; reponses?: unknown; precision?: unknown; actuelle?: unknown };

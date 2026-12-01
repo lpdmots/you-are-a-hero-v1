@@ -138,7 +138,7 @@ export const partage: Catalogue["partage"] = {
     },
     etapes: {
       relire: "Rileggere",
-      chemins: "Controllare i percorsi",
+      chemins: "Verificare i percorsi",
       page: "Impaginare",
       sortie: "Stampare e condividere",
     },

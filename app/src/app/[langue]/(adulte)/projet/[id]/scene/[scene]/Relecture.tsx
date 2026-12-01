@@ -193,6 +193,7 @@ function Reprise({
 }: { qui: string | null; occupe: boolean; pistes: string | null; onDemander: (remarque: string) => void; onAnnuler: () => void }) {
   const t = useTranslations("scene.relecture");
   const ts = useTranslations("scene");
+  const tc = useTranslations("composants");
   const tm = useTranslations("metier");
   const [remarque, setRemarque] = useState("");
   const [demande, setDemande] = useState(false);
@@ -230,7 +231,7 @@ function Reprise({
         {t("demanderLaReprise")}
       </button>
       <button type="button" className="btn btn--discret btn--large" onClick={onAnnuler}>
-        {ts("annuler")}
+        {tc("annuler")}
       </button>
     </>
   );

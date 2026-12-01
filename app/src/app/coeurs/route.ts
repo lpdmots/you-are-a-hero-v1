@@ -1,4 +1,5 @@
 import { coeurDonne, donnerUnCoeur } from "@/serveur/coeurs";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * Les cœurs de la bibliothèque (F15-AC13), sans compte. POST { adresse, lecteur, oui } donne ou
@@ -6,8 +7,7 @@ import { coeurDonne, donnerUnCoeur } from "@/serveur/coeurs";
  * le navigateur garde pour cette fonction ; rien d'autre ne part.
  */
 export async function POST(requete: Request): Promise<Response> {
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   let corps: { adresse?: unknown; lecteur?: unknown; oui?: unknown };
   try {
     corps = await requete.json();

@@ -15134,6 +15134,12 @@ la maestra Rossi à Bologne.
   Frau Becker dans « Mes classes », « Mon compte » ou sa colonne, alors elle n'y voit un tuto,
   la vidéo des aides de l'IA ou son invitation que s'ils sont posés en allemand, avec leur
   durée et leurs sous-titres allemands ; tant qu'ils ne le sont pas, rien ne paraît à leur place.
+- **F16-AC43 — Le lien du livre, sur le site de l'adulte (30 novembre 2026) :** étant donné Frau Becker,
+  dont le compte est en allemand, alors « Lien pour les familles » commence par `onceuponaclassroom.com/lire/`
+  et l'adresse en bibliothèque est `onceuponaclassroom.com/de/bibliothek/…`, même si elle s'est connectée sur le site français ;
+  un compte français garde `iletaituneclasse.com`. `/lire` garde son mot dans toutes les langues (lot 8).
+- **F16-AC44 — Origine d'une demande (30 novembre 2026) :** étant donné une demande d'aide, d'aperçu ou de dictée partie d'une
+  page du site des langues, alors elle est acceptée ; partie d'un autre site, elle est refusée (403).
 
 **Questions ouvertes :** l'accès de ce compte Stripe à Managed Payments (à voir
 dans son tableau de bord, F16.7) ; les pays que le marchand ne couvre pas ; la marque « Once Upon a

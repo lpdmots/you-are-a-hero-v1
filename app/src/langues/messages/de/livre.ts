@@ -251,7 +251,7 @@ export const livre: Catalogue["livre"] = {
     tailleReponse: "Bei 300 Punkten pro Zoll: {l} × {h} Pixel. Eine randlos gezeichnete Seite wird verkleinert, damit sie in die Ränder passt.",
     feuilleEnLigne: "Online behält der Leser das Blatt aus der Vorbereitung.",
     feuilleQuestion: "Müssen das Bild und das Online-Blatt übereinstimmen?",
-    feuilleReponse: "Ja: Zeichnen Sie dieselben Rubriken ({sections}). Die Anwendung prüft das nicht.",
+    feuilleReponse: "Ja: Zeichnen Sie dieselben Rubriken ({sections}). Die App prüft das nicht.",
     titre: "Titel",
     titreQuestion: "Wo ändere ich den Titel?",
     titreReponse: "Es ist der Titel des Projekts: Er wird über das Menü ⋯ rechts neben seinem Namen oben auf der Seite geändert.",

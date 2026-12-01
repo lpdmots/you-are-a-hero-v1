@@ -162,7 +162,7 @@ export const images: Catalogue["images"] = {
     autre: "Otro",
   },
   cadrages: {
-    pleinePage: "Página completa",
+    pleinePage: "A página",
     troisDeux: "3:2",
     seizeNeuf: "16:9",
     carre: "Cuadrado",

@@ -517,7 +517,7 @@ function ReglageDesMarges({ marges, onChange }: { marges: Marges; onChange: (m: 
         </Bulle>
       </h3>
       <p className="marges__ligne">
-        <span className="marges__valeurs">{COTES.map((c) => `${tr(`cotes.${c.cle}`)} ${enMm(langue, marges[c.cle])}`).join(" · ")} mm</span>
+        <span className="marges__valeurs">{COTES.map((c) => `${tr(`cotes.${c.cle}`)} ${enMm(langue, marges[c.cle])}`).join(" · ")}&nbsp;mm</span>
         <button type="button" className="lien" aria-expanded={ouvertes} onClick={() => setOuvertes(!ouvertes)}>
           {ouvertes ? tr("replier") : t("modifier")}
         </button>

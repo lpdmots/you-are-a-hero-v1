@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { createTranslator, useTranslations } from "next-intl";
 import { Gommette } from "@/composants/Gommette";
 import { Icone } from "@/composants/Icone";
@@ -13,21 +13,13 @@ import { souder } from "@/langues/souder";
 import type { Catalogue } from "@/langues/messages/fr";
 import { styleDeLaCursive } from "@/polices/cursives";
 import styles from "./imprimer.module.css";
+import { AdresseACouper } from "@/composants/AdresseACouper";
 
 type EleveImprime = { id: string; prenom: string; nom: string | null; couleur: number; affiche: string; code: string };
 type Quoi = "etiquettes" | "affiche";
 
 const decouper = <T,>(liste: T[], taille: number): T[][] =>
   Array.from({ length: Math.max(1, Math.ceil(liste.length / taille)) }, (_, i) => liste.slice(i * taille, (i + 1) * taille));
-
-/** Une adresse trop longue pour sa ligne se coupe avant une barre, jamais au milieu d'un mot que l'élève tape. */
-const AdresseACouper = ({ adresse }: { adresse: string }) =>
-  adresse.split("/").map((morceau, i) => (
-    <Fragment key={i}>
-      {i ? <wbr /> : null}
-      {i ? `/${morceau}` : morceau}
-    </Fragment>
-  ));
 
 /** Ce qu'on voit est ce qui s'imprime : des étiquettes à découper, ou l'affiche. */
 export function Imprimer({
@@ -169,7 +161,8 @@ export function Imprimer({
               <ol>
                 <li>
                   <b>{tf("adresse")}</b>
-                  <span className={styles.valeur}><AdresseACouper adresse={adresse} /></span>
+                  {/* Sur une seule ligne : un élève taperait la moitié d’une adresse coupée */}
+                  <span className={`${styles.valeur}${adresse.length > 29 ? ` ${styles.valeurLongue}` : ""}`}><AdresseACouper adresse={adresse} /></span>
                 </li>
                 <li>
                   <b>{tf("ecrisIdentifiant")}</b>

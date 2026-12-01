@@ -4,6 +4,7 @@ import { demanderLaReference } from "@/serveur/images-creees";
 import { estSorteDeCarte, preciserLaFiche, repererLesPersonnages } from "@/serveur/personnages";
 import { messageDeReconnexion } from "@/serveur/ia/demander";
 import { traducteur } from "@/langues/serveur";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * Personnages et objets de l'histoire (F10.2) : « Repérer les personnages », « Préciser pour les
@@ -16,8 +17,7 @@ import { traducteur } from "@/langues/serveur";
 export const maxDuration = 300;
 
 export async function POST(requete: Request): Promise<Response> {
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
   if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: { demande?: unknown; projet?: unknown; sorte?: unknown; id?: unknown };

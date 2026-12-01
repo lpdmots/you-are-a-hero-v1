@@ -2,6 +2,7 @@ import { enseignantCourant } from "@/serveur/adulte";
 import { demanderDesIdees } from "@/serveur/idees-de-choix";
 import { messageDeReconnexion } from "@/serveur/ia/demander";
 import { traducteur } from "@/langues/serveur";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * « ✦ Idées de choix », depuis l'en-tête de la copie (F13.3). Une adresse plutôt qu'une action
@@ -11,8 +12,7 @@ import { traducteur } from "@/langues/serveur";
 export const maxDuration = 90;
 
 export async function POST(requete: Request): Promise<Response> {
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
   if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: { scene?: unknown; orientation?: unknown; dejaMontrees?: unknown };

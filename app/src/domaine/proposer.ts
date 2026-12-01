@@ -10,7 +10,10 @@ import { cle } from "./texte";
 /** Les petits mots, qui ne disent rien d'une scène. */
 const VIDES = new Set(
   ("le la les un une des du de au aux et ou en dans sur sous vers pour par avec sans chez entre son sa ses ton ta tes mon ma mes leur leurs ce cet cette ces " +
-    "qui que quoi dont ne pas plus tout tous toute toutes tres bien se si il elle on tu te toi lui y a est etre avoir faire aller comme puis alors").split(" "),
+    "qui que quoi dont ne pas plus tout tous toute toutes tres bien se si il elle on tu te toi lui y a est etre avoir faire aller comme puis alors " +
+    // les autres langues du livre (« Der Eule folgen » ne propose pas « Der Waldrand »), sans mot qui compte en français
+    "the and with from into for his her its your you they them this that der die das den dem ein eine einen einem einer und mit von vom zum zur auf aus bei nach uber unter " +
+    "los las una unos unas por para con del hacia hasta sobre gli uno dei degli delle dal dalla nel nella sul sulla per con che het een van naar door met").split(" "),
 );
 
 /** Les mots qui comptent, sans accents ni majuscules : « L’entrée du bois » donne « entree », « bois ». */

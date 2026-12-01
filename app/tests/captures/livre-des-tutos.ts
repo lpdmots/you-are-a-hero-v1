@@ -8,7 +8,7 @@ import {
 } from "../parcours/outils";
 import { hasard, melangeInitial, type PlanNumerote } from "../../src/domaine/numeros";
 import { CLASSE, DESCRIPTION_DU_HEROS, ELEVES, ENJEU, HEROS, PROF, TITRE_DE_L_HISTOIRE, UNIVERS, type Partie, type PartieReliee, type Scene, type SceneReliee } from "./histoire-des-tutos";
-import { adulteDuTuto, type Boite, L, selon, SITE, textes } from "./langue-des-tutos";
+import { adulteDuTuto, type Boite, L, selon, textes } from "./langue-des-tutos";
 
 /**
  * Le livre des tutos 8 à 11 (« Le secret de la forêt bleue »), dans la langue de LANGUE (F16, lot 10) : l'adulte, le
@@ -34,22 +34,7 @@ export const LANGUE_DU_LIVRE = selon({ fr: "fr", en: "en-GB", de: "de", es: "es"
 export async function adulteDuLivre(page: Page): Promise<{ compte: Compte; base: SupabaseClient }> {
   const { compte, base } = await adulteDuTuto(page, PROF);
   await base.from("enseignants").update({ reglages_ia: { proposer: false }, voisines: false }).eq("id", compte.id);
-  await memeOrigine(page);
   return { compte, base };
-}
-
-/**
- * Hors du français, la page vient de onceuponaclassroom.localhost, mais le serveur local se connaît sous « localhost » : les
- * demandes du Livre (aperçu, PDF, ordre) y sont refusées (403), l'origine n'étant pas celle de leur adresse. On les envoie
- * sans leur origine, hors du navigateur, qui la remettrait. Un script qui retient une de ces demandes (page.route) la laisse partir par route.fallback(), pas continue().
- */
-export async function memeOrigine(page: Page): Promise<void> {
-  if (!SITE) return;
-  await page.route(/\/livre\/[0-9a-f-]{36}\/(apercu|pdf|definitif|reordonner)$/, async (route) => {
-    const entetes = await route.request().allHeaders();
-    delete entetes.origin;
-    await route.fulfill({ response: await route.fetch({ headers: entetes, timeout: 120_000 }) }).catch(() => undefined);
-  });
 }
 
 /** Une image de la classe déposée dans le stockage, comme une image importée : son identité. */

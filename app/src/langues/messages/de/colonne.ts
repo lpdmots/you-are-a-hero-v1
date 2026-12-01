@@ -42,7 +42,7 @@ export const colonne: Catalogue["colonne"] = {
       verifierChemins: "Die Wege prüfen",
       mettreEnPage: "Das Layout gestalten",
       imprimerPartager: "Drucken und teilen",
-      aidesIa: "KI spart Zeit",
+      aidesIa: "Mit KI Zeit sparen",
     },
     tuto: "Tutorial",
     video: "Video",

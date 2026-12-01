@@ -132,7 +132,7 @@ export const classes: Catalogue["classes"] = {
   eleve: {
     codeChange: "Der Code von {prenom} ist geändert. Drucken Sie das Kärtchen neu.",
     nouveauCode: "Neuer Code",
-    sonCode: "Sein Code",
+    sonCode: "Code",
     propose: "Vorgeschlagener Code: Sie können einen anderen tippen.",
     proposeAncien: "Vorgeschlagener Code: Sie können einen anderen tippen. Der alte, {code}, gilt dann nicht mehr.",
     quatreChiffres: "Ein Code hat vier Ziffern.",

@@ -83,3 +83,18 @@ export function adresseDeLaClasse(langue: Langue, hote: string | null): string {
   const complete = langue === "fr" || !languesOuvertes() ? `${fr}/classe` : `${siteDesLanguesDe(hote)}${cheminDansLaLangue(langue, "/classe")}`;
   return complete.replace(/^https?:\/\//, "");
 }
+
+/**
+ * Le site de l'adulte (F16-AC43) : le lien de son livre et l'adresse qu'il aurait en bibliothèque partent du site de la
+ * langue de son compte, quel que soit le domaine où il s'est connecté ; tant que les langues sont fermées, le site français.
+ */
+export function siteDeLAdulte(langue: Langue, hote: string | null): string {
+  const port = /:(\d+)$/.exec(hote ?? "")?.[1];
+  const fr = adresseDuSite(estHoteDesLangues(hote) ? `localhost${port ? `:${port}` : ""}` : hote);
+  return langue === "fr" || !languesOuvertes() ? fr : siteDesLanguesDe(hote);
+}
+
+/** L'adresse complète d'une page publique dans la langue de l'adulte (`onceuponaclassroom.com/de/bibliothek/…`). */
+export function pagePubliquePour(langue: Langue, interne: string, hote: string | null): string {
+  return `${siteDeLAdulte(langue, hote)}${langue === "fr" || !languesOuvertes() ? interne : cheminDansLaLangue(langue, interne)}`;
+}

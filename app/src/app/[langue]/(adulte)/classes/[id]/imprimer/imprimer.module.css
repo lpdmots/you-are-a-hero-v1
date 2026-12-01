@@ -221,6 +221,9 @@
   color: var(--graphite);
   overflow-wrap: anywhere;
 }
+.affiche li .valeurLongue {
+  font-size: 4.5cqw;
+}
 .affichePied {
   margin-top: auto;
   padding-top: 3cqw;

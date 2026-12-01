@@ -105,7 +105,7 @@ export const lecture: Catalogue["lecture"] = {
     chapitreEtTitre: "Capítulo {numero} · {titre}",
     chapitreSeul: "Capítulo",
     retourA: "Volver a la {nom}",
-    pageDeTitre: "Volver a la portadilla",
+    pageDeTitre: "Volver a la portada interior",
     outils: "Herramientas de lectura",
     commentLire: "Cómo leer",
     sommaire: "Índice",

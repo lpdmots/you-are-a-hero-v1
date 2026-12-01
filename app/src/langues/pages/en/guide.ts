@@ -715,7 +715,7 @@ export const guide: PagesPubliques["guide"] = {
   couverturesEnFrancais: "These books are in French.",
   images: {
     photo: {
-      alt: "“Le labyrinthe oublié” open at its adventure sheet and its first scene, “Électro Nick” beside it, a pencil and a dice.",
+      alt: "“Le labyrinthe oublié” open at its adventure sheet and its first scene, “Électro Nick” beside it, a pencil and a die.",
       legende: "“Le labyrinthe oublié”, open at its adventure sheet, and “Électro Nick”, both printed.",
     },
     feuille: {
@@ -793,7 +793,7 @@ export const guide: PagesPubliques["guide"] = {
     marge: "About two weeks to spare before the summer holidays.",
   },
   de: {
-    titre: "Example of a dice roll: agility 2, difficulty 5",
+    titre: "Example of a die roll: agility 2, difficulty 5",
     epreuve: "A test of difficulty <b>5</b>, with agility <b>2</b>",
     auDe: (n: number) => `${n} on the dice`,
     competence: "agility <b>2</b>",

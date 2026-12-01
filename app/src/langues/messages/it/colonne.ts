@@ -48,7 +48,7 @@ export const colonne: Catalogue["colonne"] = {
     video: "Video",
     fenetreTuto: "Tutorial: {titre}",
     fenetreVideo: "Video: {titre}",
-    suivant: "Tutorial successivo: {titre}",
+    suivant: "Prossimo tutorial: {titre}",
     fermer: "Chiudi",
     avecIa: "Con l’IA",
     voirEnVideo: "Guarda il video",

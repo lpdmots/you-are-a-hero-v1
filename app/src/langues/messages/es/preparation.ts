@@ -38,7 +38,7 @@ export const preparation: Catalogue["preparation"] = {
       question: "¿Qué grandes momentos marcan nuestra aventura?",
       questionPerso: "¿Qué grandes momentos marcan tu aventura?",
       r1: "¿Qué pone en marcha la aventura?",
-      r2: "¿Qué obstáculos o caminos posibles?",
+      r2: "¿Qué obstáculos o caminos puede haber?",
       r3: "¿Qué finales podemos imaginar?",
       exemple: "La salida del puerto; la travesía, por el bosque o por el lago; el rescate del padre.",
     },

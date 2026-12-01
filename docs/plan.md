@@ -6970,7 +6970,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
       retenue pour les quatre langues, le français ne changeant pas.
     - ***Les 52 vidéos sont montées en local le 30 novembre 2026,*** treize par langue, vraies voix, vrais écrans traduits
       (la visite garde ses écrans redessinés), sous-titres, musique : à juger par lui sur `outils/voir.html`, sans rendu. La
-      vidéo des aides de l'IA, avec de vraies réponses : 0,42 € dépensés sur 2, dix étoiles dans chaque langue, comme en français.
+      vidéo des aides de l'IA, avec de vraies réponses : dix étoiles dans chaque langue, comme en français.
       Durées à 5 % du français, sauf la visite (97 à 102 s pour 88), qui a sa musique (`langues/musiques/visite.mp3`).
     - *Preuve :* chaque passage comparé à sa transcription (`outils/verifier-voix.mjs`) ; chaque composition chargée sans erreur ;
       le français inchangé (chronologies comparées à `HEAD` tuto par tuto, aucune capture française rejouée) ; textes
@@ -6979,17 +6979,18 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
     - *Précisions à lui faire confirmer :* l'écriture manuscrite des vidéos dans la cursive du pays, le logo gardant la sienne ;
       l'enseignante espagnole « Marta López » ; en allemand, la visite finit sur « Es war einmal ~~ein König~~ eine Klasse » ; la photo des
       livres imprimés de la visite reste celle des vrais livres français ; deux titres de tutos changés dans l'application, d'après le nom de l'étape
-      (« Das Layout gestalten », « Verifica i percorsi »).
+      (« Das Layout gestalten », « Verifica i percorsi ») ; `/lire` gardé dans toutes les langues ; « Chiara Rossi » à la place de « Maestra Rossi ».
     - *Reste :* son jugement ; les rendus (`rendre.sh`), leurs fichiers dans `public/tutos/<langue>/` et `public/accueil/`, `POSEES` et `VISITES` ;
       les voix (119 Mo) et les captures hors de Git jusqu'à sa validation.
-    - *Défauts de l'application que les vidéos montrent, à corriger puis à recapturer :* dans « Partager », le lien des familles et
-      l'adresse de la bibliothèque partent d'`adresseDuSite`, donc du domaine français en ligne, et la bibliothèque s'écrit `/bibliotheque/` en dur
-      (`projet/[id]/[onglet]/page.tsx`, lignes 163, 227 et 324) ; `/lire` n'a pas ses mots par langue (à trancher) ; « Annuler » traduit « Undo », « Rückgängig »,
-      « Deshacer » là où il ferme un formulaire, et l'inverse (`scene.ts`, `Messages.tsx`) ; « Página completa » tronqué (images) ; la pastille « Imaginée, à vérifier » débordante en
-      espagnol et en italien ; « Inviato… il lunedì » ; « 3 su 3 spuntati » ; « Melden Sie sie … an » (`projets.ts`) ; « Von anderen Klassen gelesen, gleich alt » ; « portada » et « cubierta » ; « Take back this statement », « Just next → », « Drop »,
-      « Working copy » à côté de « Draft PDF » ; consignes anglaises de l'IA en « Tell what… » (fiche des prompts) ; en allemand, l'article compte dans « scènes qui ressemblent à l'action » et un extrait se coupe dans un mot ;
-      l'italien « Maestra Rossi » sans article (un nom comme « Chiara Rossi » dans les vidéos). En local seulement, à constater en ligne : les routes `/ia/*`, `/dictee` et `/livre/*` comparent l'origine à
-      l'adresse de la requête et répondent 403 sur `onceuponaclassroom.localhost`. Côté français : au début du tuto 7, « Chemins » montre quatre scènes sans lien.
+    - *Défauts de l'application vus dans les vidéos, corrigés le 1er décembre 2026 à sa demande (« Oui, corrige »), puis écrans recapturés et
+      vidéos remontées :* le lien des familles et l'adresse de la bibliothèque dans la langue du compte (F16-AC43 ; `/lire` garde son mot, comme au lot 8) ;
+      les demandes parties du site des langues, refusées en local (403), comparées à l'hôte (F16-AC44, `serveur/origine.ts`, dix-neuf routes) ;
+      « Annuler » d'un message (« Undo ») distinct de celui d'un formulaire (« Cancel », `composants.defaire`) ; adresse coupée avant son dernier mot
+      (`AdresseACouper`) ; pastilles et onglets trop longs ; un seul nom par étape du Livre ; accords et tournures des quatre langues ;
+      consignes anglaises de l'IA sans « Tell what… » (fiche des prompts) ; scènes qui ressemblent à l'action et extraits coupés entre deux mots. Enseignante italienne
+      « Chiara Rossi ». Un seul passage de voix refait (tuto 9 anglais). Aides de l'IA : un second jeu de vraies réponses dans les quatre langues, 0,74 € en tout sur 2.
+    - *Laissés :* le « T » de Playwrite FR Trad, « Écarter » (« Set aside », « Zurückstellen »), « Read » pour « Relire » au Suivi ; côté français, le tuto 7
+      montre au début quatre scènes sans lien et annonce « composer le livre », le tuto 8 s'appelant « Relire le livre ».
     - *Site :* F16-AC42 ; une vidéo se pose dans `POSEES` (`app/src/domaine/tutos.ts`), avec sa durée ;
       plus aucun tuto français sous une autre langue dans l'application.
     - *Mesures :* voix, environ 32 000 crédits dépensés pour les 52, essais et reprises compris (le forfait en rend
@@ -6998,11 +6999,6 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
       `rendre.sh`. Vercel : 100 Go de transfert par mois en offre gratuite, sans taille de fichier
       dite ; la limite de 100 Mo de sources n'est écrite que pour l'envoi par sa commande. GitHub : 100 Mo par
       fichier, dépôt sous 1 Go conseillé et sous 5 Go fortement (741 Mo aujourd'hui). Documentations lues le 30 novembre 2026.
-    - *Vu, non repris :* en espagnol, les deux onglets d'« Imprimer » passent sur deux lignes ; l'adresse de l'affiche se
-      coupe avant « /klasse », « /clase », « /classe » ; le « T » de Playwrite FR Trad se lit « Z » dans « Te damos la bienvenida » et
-      « Ti diamo il benvenuto » (entrée des élèves) ; « Entregar a Maestra López », « Invia a Maestra Rossi » sans article ; « Écarter » se dit « Set aside » et
-      « Zurückstellen » (garder pour plus tard) ; une même étape a deux ou trois noms selon l'écran (« Layout », « Gestalten » ; « Verificare », « Controllare » ;
-      « Releer », « Revisar ») ; « Read » pour « Relire » au Suivi ; « It's intended » ; le tuto 7 français annonce « composer le livre », le tuto 8 s'appelle « Relire le livre ».
 11. **Livres d'exemple et bibliothèque.** Les trois livres traduits, par le
     skill `livres-d-exemple`, leurs couvertures refaites (douze images,
     quelques dizaines de centimes) ; un rayon par langue et le filtre

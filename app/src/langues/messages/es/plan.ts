@@ -181,7 +181,7 @@ export const plan: Catalogue["plan"] = {
       sansClasse: "Este proyecto todavía no tiene clase. Elígela bajo el título del proyecto y vuelve a asignar este capítulo.",
       aucunInscrit: "No hay ningún alumno inscrito en la clase {nomClasse}.",
       inscrire: "Inscribir alumnos",
-      aide: "Un alumno marcado lee y escribe en este capítulo desde ya.",
+      aide: "Un alumno marcado lee y escribe en este capítulo desde este momento.",
       ceChapitre: "En este capítulo",
       sansChapitre: "Sin capítulo",
       autreChapitre: "En otro capítulo",

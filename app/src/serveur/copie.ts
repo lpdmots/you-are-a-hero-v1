@@ -356,8 +356,12 @@ export async function chercherDansLesTextes(e: Enseignant, projetId: string, dem
     const clair = enMots(s.texte ?? []).replace(/\s+/g, " ");
     const cle = sansAccent(clair);
     if (!mots.every((m) => cle.includes(m))) return [];
-    const ou = Math.max(0, cle.indexOf(mots[0]) - 40);
-    return [{ id: s.id, extrait: `${ou > 0 ? "… " : ""}${clair.slice(ou, ou + 140).trim()}${ou + 140 < clair.length ? " …" : ""}` }];
+    // L'extrait se coupe entre deux mots, jamais dedans
+    let ou = Math.max(0, cle.indexOf(mots[0]) - 40);
+    while (ou > 0 && clair[ou - 1] !== " ") ou -= 1;
+    let fin = Math.min(clair.length, ou + 140);
+    while (fin < clair.length && fin > ou + 100 && clair[fin] !== " ") fin -= 1;
+    return [{ id: s.id, extrait: `${ou > 0 ? "… " : ""}${clair.slice(ou, fin).trim()}${fin < clair.length ? " …" : ""}` }];
   });
 }
 

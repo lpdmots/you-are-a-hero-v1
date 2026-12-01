@@ -72,7 +72,7 @@ export const accueil: PagesPubliques["accueil"] = {
     histoireClassique: "Classic story",
     feuilleter: "Leaf through",
     feuilleterLeLivre: (titre: string, contenu: string) => `Leaf through “${titre}”, ${contenu}`,
-    photo: "The printed books: “Électro Nick”, bound, and “Le labyrinthe oublié”, open at its adventure sheet and first section, with a pencil and a dice",
+    photo: "The printed books: “Électro Nick”, bound, and “Le labyrinthe oublié”, open at its adventure sheet and first section, with a pencil and a die",
     notePhoto: "The real books, printed for every pupil.",
   },
   classe: {

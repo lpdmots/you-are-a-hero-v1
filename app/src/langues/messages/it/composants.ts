@@ -2,6 +2,7 @@ import type { Catalogue } from "../fr";
 
 export const composants: Catalogue["composants"] = {
   annuler: "Annulla",
+  defaire: "Annulla",
   fermer: "Chiudi",
   enregistrement: "Salvataggio…",
   enregistre: "Salvato",
@@ -79,7 +80,7 @@ export const composants: Catalogue["composants"] = {
     element: "Voce della lista",
     coche: "Spuntato",
     cochePar: "Spuntato da {qui}",
-    pasEncore: "Non ancora spuntato",
+    pasEncore: "Non ancora spuntata",
     nouvel: "Nuova voce",
     retirer: "Rimuovi «{texte}»",
     elementVide: "voce vuota",
@@ -87,6 +88,6 @@ export const composants: Catalogue["composants"] = {
     aucun: "Ancora nessuna voce.",
     ajouter: "Aggiungi una voce",
     rappel: "Non hai segnato {n, plural, =1 {una casella} other {# caselle}} di «Ho pensato a».",
-    decompte: "{coches, plural, one {# su {total} spuntato} other {# su {total} spuntati}}",
+    decompte: "{coches, plural, one {# su {total} spuntata} other {# su {total} spuntate}}",
   },
 };

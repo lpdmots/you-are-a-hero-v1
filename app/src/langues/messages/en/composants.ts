@@ -2,6 +2,7 @@ import type { Catalogue } from "../fr";
 
 export const composants: Catalogue["composants"] = {
   annuler: "Cancel",
+  defaire: "Undo",
   fermer: "Close",
   enregistrement: "Saving…",
   enregistre: "Saved",

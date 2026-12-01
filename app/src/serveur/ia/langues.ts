@@ -69,7 +69,7 @@ export type FicheDeLangue = {
 
 const EXEMPLES_ANGLAIS: ExemplesDeLangue = {
   liste: ["Describe the guard.", "Write the dialogue between Lou and the ferryman.", "Show how Lou feels."],
-  formeDeLaListe: "starting with a verb in the base form",
+  formeDeLaListe: "starting with a verb in the base form (“Describe”, “Say”, “Show”, “Tell us”; never “Tell what” or “Tell how”)",
   note: "Meeting the ferryman; what to bring out: his lantern, his voice, Lou's fear.",
   piste: "Say how Lou feels when the boat rocks",
   jugement: "Your text is too short",

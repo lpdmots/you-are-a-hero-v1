@@ -3,6 +3,7 @@ import { enseignantCourant } from "@/serveur/adulte";
 import { demanderPourLEtape, estSorteAidePreparation } from "@/serveur/preparation-ia";
 import { messageDeReconnexion } from "@/serveur/ia/demander";
 import { traducteur } from "@/langues/serveur";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * Les aides d'une étape de la Préparation (F13.4) : questions, idées, « Rédiger d'après les
@@ -12,8 +13,7 @@ import { traducteur } from "@/langues/serveur";
 export const maxDuration = 90;
 
 export async function POST(requete: Request): Promise<Response> {
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
   if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: { projet?: unknown; etape?: unknown; sorte?: unknown; heros?: unknown };

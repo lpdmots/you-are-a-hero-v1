@@ -215,7 +215,7 @@ export const partage: Catalogue["partage"] = {
     copierLePrompt: "Copy the prompt",
     decrireDAbord: "First describe what the cover shows",
     revenir: "Go back to the first idea",
-    ouPlacer: "Say where to put the text: at the top, on the sky…",
+    ouPlacer: "Say where to put the text: at the top, in the sky…",
     portraits: "With the portraits of {noms}.",
     ecrireSur: "Write on the cover",
     textes: {
@@ -236,7 +236,7 @@ export const partage: Catalogue["partage"] = {
     creerUneAutre: "Create another cover",
     creer: "Create the cover",
     decrireOuProposer: "First describe what the cover shows, or have it suggested (✦).",
-    imprimeur: "For the printer, also prepare the <b>text for the back of the book</b>, the back cover.",
+    imprimeur: "For the printer, also prepare the <b>back cover text</b>.",
   },
   previsualisation: {
     titre: "Preview",

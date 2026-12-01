@@ -2,6 +2,7 @@ import { enseignantCourant } from "@/serveur/adulte";
 import { demanderUneEcriture } from "@/serveur/aides-de-la-scene";
 import { messageDeReconnexion } from "@/serveur/ia/demander";
 import { traducteur } from "@/langues/serveur";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * « ✦ Écrire » une scène vide (F13.6). Une adresse plutôt qu'une action serveur, comme la
@@ -11,8 +12,7 @@ import { traducteur } from "@/langues/serveur";
 export const maxDuration = 90;
 
 export async function POST(requete: Request): Promise<Response> {
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
   if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let corps: { scene?: unknown; version?: unknown; mots?: unknown };

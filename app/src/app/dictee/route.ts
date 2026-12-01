@@ -2,6 +2,7 @@ import { messageDeLaDictee } from "@/domaine/dictee";
 import { enseignantCourant } from "@/serveur/adulte";
 import { dicteePossible, transcrire } from "@/serveur/dictee";
 import { messageDeReconnexion } from "@/serveur/ia/demander";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * La dictée de l'adulte (F07.4). GET : la dictée est-elle possible, avant d'enregistrer ?
@@ -26,8 +27,7 @@ export async function GET(requete: Request): Promise<Response> {
 }
 
 export async function POST(requete: Request): Promise<Response> {
-  const origine = requete.headers.get("origin");
-  if (origine && origine !== new URL(requete.url).origin) return new Response(null, { status: 403 });
+  if (origineEtrangere(requete)) return new Response(null, { status: 403 });
   const e = await enseignantCourant();
   if (!e) return Response.json({ ok: false, message: messageDeReconnexion(requete) }, { status: 401 });
   let audio: FormDataEntryValue | null;

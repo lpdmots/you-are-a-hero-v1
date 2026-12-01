@@ -39,7 +39,7 @@ export const SIMULATIONS: Record<Exclude<Langue, "fr">, Simulation> = {
     fautes: { becuase: "because", runned: "ran", lanturn: "lantern", dont: "don't" },
     phrase: "The mist slid softly over the water.",
     recit: { heros: "Lou walked on.", suite: "The mist slid softly over the water. Lou held his breath.", vent: "The wind made the reeds shiver." },
-    consigne: { scene: "the scene", raconte: "Tell what happens.", liste: ["Describe the place.", "Show how your hero feels."], note: "what to bring out: the place, the emotion." },
+    consigne: { scene: "the scene", raconte: "Say what happens.", liste: ["Describe the place.", "Show how your hero feels."], note: "what to bring out: the place, the emotion." },
     idee: "Idea", intention: "The reader discovers a new place.", nouvelleScene: "New scene",
     titres: ["The Misty Bridge", "The Trembling Lantern", "Meeting on the Bridge"],
     pistes: ["Say what you see when you arrive.", "Show how your hero feels."],

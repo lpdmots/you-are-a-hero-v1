@@ -55,7 +55,7 @@ export const chemins: Catalogue["chemins"] = {
   schema: {
     relierCeChoix: "Trascina fino a una scena per collegarci questa scelta",
     proposee: "Scena proposta: {titre}. Ritoccala nel pannello",
-    imaginee: "Inventata, da verificare",
+    imaginee: "Da verificare",
     proposeeMot: "Proposta",
     ajouterSuite: "Aggiungi un seguito a «{titre}»",
     ajouterOuRelier: "Aggiungi una scena, o trascina fino a una scena per collegare",

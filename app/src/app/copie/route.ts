@@ -1,6 +1,7 @@
 import { enseignantCourant } from "@/serveur/adulte";
 import { enregistrerPourAdulte, enregistrerPourEleve } from "@/serveur/copie";
 import type { Enregistrement } from "@/domaine/copie";
+import { origineEtrangere } from "@/serveur/origine";
 
 /**
  * Enregistrer le texte d'une scène (F08.2). Une adresse plutôt qu'une action : la page
@@ -11,9 +12,7 @@ import type { Enregistrement } from "@/domaine/copie";
  */
 export async function POST(request: Request): Promise<Response> {
   // Seules les pages de l'application écrivent ici
-  const origine = request.headers.get("origin");
-  const hote = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
-  if (origine && hote && new URL(origine).host !== hote) return new Response(null, { status: 403 });
+  if (origineEtrangere(request)) return new Response(null, { status: 403 });
 
   let corps: { scene?: unknown; ecriture?: unknown; version?: unknown; texte?: unknown };
   try {

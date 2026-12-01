@@ -4,6 +4,8 @@
  */
 export const composants = {
   annuler: "Annuler",
+  /** Défaire un geste déjà fait, depuis un message (« Undo ») ; `annuler` renonce à un formulaire (« Cancel ») */
+  defaire: "Annuler",
   fermer: "Fermer",
   enregistrement: "Enregistrement…",
   enregistre: "Enregistré",

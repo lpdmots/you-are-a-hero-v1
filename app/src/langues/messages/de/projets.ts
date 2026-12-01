@@ -10,7 +10,7 @@ export const projets: Catalogue["projets"] = {
     videTitre: "Ihr erstes Buch beginnt hier",
     videTexte: "Ein Projekt ist eine Geschichte: Sie bereiten sie vor, sie wird geschrieben, dann wird sie zum Buch.",
     creer: "Mein erstes Projekt anlegen",
-    videPlus: "Sie schreiben mit einer Klasse? Melden Sie sie jetzt oder später an: Ihre Geschichte kann ohne sie beginnen.",
+    videPlus: "Sie schreiben mit einer Klasse? Legen Sie sie jetzt oder später an: Ihre Geschichte kann ohne sie beginnen.",
     classe: "Klasse {nom}",
     aValider: "{n, plural, one {# Szene zu prüfen} other {# Szenen zu prüfen}}",
     voirAValider: "Die zu prüfenden Szenen von {titre} ansehen",
