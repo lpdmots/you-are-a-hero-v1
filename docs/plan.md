@@ -6987,7 +6987,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
       `app/public/accueil/visite-<langue>.*` (400 Mo), `POSEES` (`domaine/tutos.ts`), `VISITES` (`Accueil.tsx`), la date de l'« Aide » par langue
       dans le plan du site, les tutos cités dans `llms.txt` ; vu dans le navigateur : « Aide » en allemand, visite en espagnol, « Mes classes » et « Mon compte »
       d'une enseignante allemande. Dépôt : environ 1,2 Go (GitHub conseille moins de 1 Go, fortement moins de 5).
-    - *Reste :* la mise en ligne, à sa demande ; les voix (116 Mo), les captures et `langues/musiques/` hors de Git.
+    - *Reste :* la mise en ligne, à sa demande. Voix dans Git à sa demande (« Oui, les voix aussi », prises brutes comprises, qui servent à régler les pauses), avec
+      `propre/` et `langues/musiques/` ; les captures et les essais de voix restent hors de Git.
     - *Défauts de l'application vus dans les vidéos, corrigés le 1er décembre 2026 à sa demande (« Oui, corrige »), puis écrans recapturés et
       vidéos remontées :* le lien des familles et l'adresse de la bibliothèque dans la langue du compte (F16-AC43 ; `/lire` garde son mot, comme au lot 8) ;
       les demandes parties du site des langues, refusées en local (403), comparées à l'hôte (F16-AC44, `serveur/origine.ts`, dix-neuf routes) ;

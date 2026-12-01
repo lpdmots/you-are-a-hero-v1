@@ -1,0 +1,2 @@
+// Le temps de chaque mot dicté, tiré de la transcription de son/bruits/dictee.mp3 (voix « Violetta », ElevenLabs V4)
+window.DICTEE = {"duree":5.66,"mots":[{"m":"Teo","t":0.1,"f":0.32},{"m":"e","t":0.36,"f":0.4},{"m":"Pico","t":0.52,"f":0.82},{"m":"arrivano","t":0.96,"f":1.4},{"m":"al","t":1.44,"f":1.54},{"m":"fiume.","t":1.62,"f":1.94},{"m":"Vogliono","t":2.44,"f":2.72},{"m":"attraversarlo.","t":2.74,"f":3.6},{"m":"Succede","t":4.12,"f":4.52},{"m":"tutto","t":4.74,"f":5.06},{"m":"di","t":5.1,"f":5.16},{"m":"notte.","t":5.22,"f":5.66}]};
