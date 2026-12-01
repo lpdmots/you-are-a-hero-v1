@@ -6238,8 +6238,8 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   AC38. Plan ambitieux, sans langue pilote, sans ouverture réduite ni étape
   « par sécurité » ; il estime le travail à environ une semaine avec l'IA.
   **Entretien validé dans son ensemble par le porteur le 28 novembre 2026 (« Je valide l'ensemble ») ;
-  lots 1 à 4 autorisés le même jour et lots 5 à 9 le 29 novembre, chacun pour lui seul, et construits en
-  local (plus bas) ; les autres attendent son instruction.**
+  lots 1 à 4 autorisés le même jour, lots 5 à 9 le 29 novembre, lot 10 le 30, lot 11 le 1er décembre, chacun pour
+  lui seul, et construits en local (plus bas) ; le douzième attend son instruction.**
 - **Construction, quand il l'autorisera :** en local, un commit par lot, rien
   poussé sur `main`, ni migration appliquée à la vraie base, ni service ouvert
   chez un fournisseur (Stripe Managed Payments, Paddle, SES, Search Console,
@@ -7011,6 +7011,56 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
     quelques dizaines de centimes) ; un rayon par langue et le filtre
     « Autres langues » (F16-AC35). Migration `langue_des_livres_publies`.
     *Dépend de 4 et 8. Preuve :* chaque rayon lu en local, avec ses livres.
+    **Construit en local le 1er décembre 2026** (autorisé le même jour pour ce lot seul, « on passe au lot 11 ? »), trois commits, rien
+    poussé, rien appliqué à la vraie base, migration `langue_des_livres_publies` en base locale seulement :
+    - *Livres :* « The Mist Ferry », « Die Nebelfähre », « El barco de la niebla », « Il traghetto della nebbia » ; « Bouquin
+      Investigates / ermittelt / investiga / indaga » ; « The Hedgehog Who Wanted to See the Sea », « Der Igel, der das Meer sehen
+      wollte », « El erizo que quería ver el mar », « Il riccio che voleva vedere il mare ». Réécrits pour l'âge visé, non calqués, un
+      rédacteur par langue. Une seule structure et un seul jeu d'images par livre, ceux de l'instantané français ; par langue, les textes
+      dans `app/scripts/exemples/<livre>/langues/<langue>.json` et la couverture (2,6 Mo pour les douze). Mêmes liens et mêmes numéros.
+      Consignes, Préparation, pages, feuille et formules traduites ; restent dans la langue du compte ce qui sert à dessiner (idées,
+      descriptions, fiches visuelles, style). « Électro Nick » reste en français.
+    - *Relecture :* deux lecteurs indépendants par langue (liaisons et langue ; un enfant de l'âge visé qui joue tous les chemins : 474 pour
+      les Passeurs, 246 pour Bouquin), notes de 8 à 9,5 sur 10, environ 320 corrections appliquées. Aucune image intérieure ne porte de texte.
+    - *Couvertures :* douze, par l'aide de l'application, « Pour le site », toutes justes du premier coup ; regardées une à une (titre,
+      accents, rien qui dévoile la fin).
+    - *Bibliothèque :* rayon de la langue de la page et « Autres langues » (F16-AC35) ; langue dite sur la carte, dans la fiche et côté élève
+      (AC45) ; recherche sans accents dans toute langue. Migration : `publications.langue`, calculée par la base depuis la version publiée
+      (le français quand elle n'en dit pas, donc les livres déjà publiés) ; `bibliotheque_du_poste` la rend ; dix livres d'accueil au plus au lieu de
+      deux. Accueil : deux livres par langue (AC46), choisis dans l'administration, qui dit leur langue.
+    - *Reparu :* `livres-traduits.json` (quatre langues) ; passage 27, « Lire un exemple », couverture de Bouquin au guide, phrases « en
+      français pour l'instant » retirées (guide, `llms.txt`, bibliothèque) ; les deux fiches de recherche accordées et recomposées (24 PDF et 8
+      vignettes ajoutés), « Erkundungsblätter » au guide allemand. Les titres provisoires étaient les bons : captures de « J'écris sur le site » et vidéos inchangées.
+    - *Mise en ligne préparée :* `npm run livres:traduits` charge, publie et pose à l'accueil les douze livres, à blanc par défaut dans la vraie base ;
+      marche à suivre dans `app/README.md`, « Langues, lot 11 ».
+    - *Preuve :* `livres-traduits.test.ts` (textes complets, sans mot français ni typographie française, mêmes plans, liens et numéros, mots du jeu et
+      refrain constants, adresses et présentations), `langue-des-livres-publies.test.ts` (AC35, AC45, AC46) ; les douze livres menés au PDF définitif,
+      exportés, rechargés et comparés à leur instantané sans différence ; rayons, « Autres langues », fiches, lecteurs et passage 27 vus en 1366 et 390
+      points dans les cinq langues (`langues-bibliotheque`), « Lire » d'un élève allemand. Vérification (818 tests) et tests contre la base (551)
+      verts. Aucun parcours Playwright lancé. Le français est inchangé : livres, publications et PDF non touchés ; la bibliothèque française
+      gagne le filtre « Autres langues » dès qu'un livre d'une autre langue est publié.
+    - *Dépense :* 0,36 dollar, les douze couvertures ; aucun autre appel payant.
+    - *Écart à dire :* la commande groupée a été essayée une fois avec `--production` à blanc et une adresse fictive ; elle a lu la liste des comptes de
+      la vraie base, sans rien écrire. La consigne était de ne pas y toucher.
+    - **Précisions prises en construisant, à confirmer par le porteur :**
+      1. *Noms :* titres des fiches et des vidéos, Bouquin, Miette, Lou et Marius gardés ; les autres noms refaits (la chouette Plume / Daune / Pluma / Piuma ;
+         Pépin devient Pip / Strubbel / Pepín / Puntino ; Jacasse, Chatter / Quassel / Cháchara / Ciarla).
+      2. *« Autres langues »* remplace le rayon au lieu de s'y ajouter, et paraît aussi dans la bibliothèque française.
+      3. *Côté élève :* la langue de ses écrans décide ; les livres d'autres langues restent lisibles, repliés.
+      4. *Accueil des autres langues :* « Les passeurs » et le hérisson, l'un à choix, l'autre classique ; la photo des livres français reste, dite en français.
+      5. *Bouquin* annonce ses numéros par « turn to », « lies weiter bei », « ve al », « vai al » (le français dit « va au »), comme ses fiches.
+      6. *Publication groupée* sans relecture de l'IA ni file, comme `bibliotheque:accueil` (livres du site, déjà relus).
+      7. *Plus clair que le français,* sans changer l'histoire : la condition du pont (« ce qu'il a vu un peu plus loin que le pont ») et « Si tu n'avais pas de
+         réserve à retirer » ; consignes accordées au récit actuel.
+      8. *Hérisson allemand* aux marges plus étroites (13 et 15 mm), deux pages y étant presque vides.
+    - *Vu, non repris :* **la fiche française « Recherche sur Les passeurs de brume » porte d'anciens numéros** (21, 15, 24, 31, 20, extrait n° 4 pour 15…) : le
+      livre publié, vérifié sur le site, donne 9, 7, 22, 26, 32 — à recomposer en français à sa demande. Dans les livres français : « Si tu n'avais plus de réserve »
+      trompe l'enfant qui retire la dernière ; la condition du pont vaut aussi pour qui a refusé l'huile (le vieil homme parle du pont à tous) ; de 16 à 27
+      la lanterne, éteinte, est de nouveau allumée ; « le premier saut était le plus long » après l'énigme de la pierre la plus proche ; le temps n'est pas remis à 0 quand Bouquin
+      recommence ; l'alternative de l'image du 2 (Bouquin) dit « souris » avant le lecteur, quelques alternatives sont coupées ; des consignes décrivent un ancien
+      état du récit. La visite en vidéo des quatre langues cite des extraits d'une rédaction antérieure (« Plume » pour Daune en allemand, « Cross off » en anglais,
+      « brazo » en espagnol) : rien de faux, quatre rendus à refaire s'il le veut, sauf une phrase italienne (« vi legò la sua »). « Die Nebelfähre » a pour
+      adresse `die-nebelfahre` (la règle d'adresse ôte le tréma). À 1366 points, les filtres de la bibliothèque passent sur deux lignes.
 12. **Essai de bout en bout.** Les vingt parcours de F16.10, écrits et lancés
     sur sa demande ; la recherche de la marque dans les bases USPTO, EUIPO et
     WIPO ; une dernière relecture indépendante par langue ; le mode d'emploi

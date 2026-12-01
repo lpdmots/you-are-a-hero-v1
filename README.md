@@ -76,7 +76,11 @@ confirmées par lui le même jour, dont « professeur des écoles français » h
 langues, 107 PDF, A4 et Letter ; « Le livre-jeu et les programmes » refait pour cinq pays, citations vérifiées à la
 source ; la page « Ressources » dans les cinq langues ; les deux fiches sur un livre d'exemple masquées jusqu'au
 lot 11 ; sans migration, rien poussé, le français inchangé ; commandes dans [app/README.md](app/README.md), « Langues,
-lot 9 » ; ses sept précisions confirmées par lui le 30 novembre 2026) ; **lot 10 « Vidéos » autorisé le 30 novembre 2026, les 52 vidéos montées en local le même jour, défauts de l'application vus à l'écran corrigés et vidéos remontées, rendues et posées sur le site en local le 1er décembre à sa demande, précisions confirmées** ; les autres lots attendent son instruction.
+lot 9 » ; ses sept précisions confirmées par lui le 30 novembre 2026) ; **lot 10 « Vidéos » autorisé le 30 novembre 2026, les 52 vidéos montées en local le même jour, défauts de l'application vus à l'écran corrigés et vidéos remontées, rendues et posées sur le site en local le 1er décembre à sa demande, précisions confirmées** ; **lot 11
+« Livres d'exemple et bibliothèque » autorisé et construit en local le 1er décembre 2026** (les trois livres réécrits dans quatre langues, leurs douze couvertures pour 0,36 dollar, menés au PDF définitif ; un rayon
+par langue et « Autres langues », deux livres d'accueil par langue, fiches de recherche accordées, commandes de mise en ligne à blanc, migration
+`langue_des_livres_publies` en base locale seulement, le français inchangé, rien poussé ; marche à suivre dans [app/README.md](app/README.md), « Langues,
+lot 11 ») ; ses précisions attendent le porteur ; le lot 12 attend son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et

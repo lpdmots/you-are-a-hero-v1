@@ -495,7 +495,56 @@ npx playwright test --config playwright.local.config.ts langues-fiche-eleve
 Retouches de mise en page propres à une langue : `ressources/commun/langues-<langue>.css` ; communes : `langues.css`. Les
 pages rendues se relisent par `npx playwright test --config playwright.local.config.ts captures/ressources`. Au lot 11 :
 `src/domaine/livres-traduits.json`, puis recomposer `deroule-du-projet`, `recherche-livre-jeu`, `recherche-bouquin` et
-`recherche-passeurs` (voir le plan, lot 9). Rien à régler chez un fournisseur.
+`recherche-passeurs` (voir le plan, lot 9) — fait le 1er décembre 2026. Rien à régler chez un fournisseur. Le numéro d'un passage cité (`.numero`)
+se règle par une ligne du catalogue (`fr: 4` / `de: 15`).
+
+## Langues, lot 11 : les livres d'exemple et la bibliothèque
+
+Une seule structure et un seul jeu d'images par livre, l'instantané français (`scripts/exemples/<livre>/livre.json`) ; par langue, ses textes et sa
+couverture dans `scripts/exemples/<livre>/langues/`. Les clés se lisent : `S012.p3`, `S012.choix1.libelle`, `S012.choix2.phrase` ({1} tient la place du numéro).
+
+```bash
+npm run livres:exemple -- passeurs --langue de              # charge le livre allemand en local (--refaire le remplace)
+npm run livres:exemple -- passeurs --langue de --controler  # ce qui manque aux textes, sans base
+npm run livres:exemple -- passeurs --langue de --exporter   # garde ce qui a changé dans l'application (textes, réglages, couverture)
+npm run livres:exemple -- passeurs --langue de --comparer   # en quoi la base diffère de l'instantané, sans rien écrire
+npx tsx scripts/exemples/lisible.ts passeurs-de-brume de    # le livre tel qu'on le lit, vrais numéros (--arrivees : sous la fin des passages d'avant)
+npx tsx scripts/exemples/a-traduire.ts passeurs-de-brume de # après une retouche du français : ajoute les clés manquantes, sans rien effacer
+npm run livres:traduits -- --charger --publier --accueil    # les douze d'un coup, en local ; « --langue de » pour une langue
+```
+
+Un texte français retouché dans un instantané fait échouer `livres-traduits.test.ts` tant que les quatre langues n'ont pas été revues (`a-traduire.ts` remet l'empreinte).
+La couverture, les contrôles, l'aperçu et le PDF d'un livre traduit, par les fonctions du serveur : `scripts/exemples/atelier-langues.ts` (la couverture est un vrai appel,
+environ 3 centimes). Les écrans : `npx playwright test --config playwright.local.config.ts langues-bibliotheque`.
+
+**Mise en ligne, à la demande du porteur, dans cet ordre** (depuis `V1/app` ; chaque commande sans `--oui` dit ce qu'elle ferait) :
+
+1. `npm run sauvegarder`, puis `npm run production:schema`, et `-- --oui` (toutes les migrations des langues, `langue_des_livres_publies` comprise) ;
+2. pousser le code et attendre Vercel : l'ancienne page montrerait les livres traduits au milieu des français ;
+3. charger les douze livres (environ 50 Mo d'images), cinq minutes :
+
+```bash
+npm run livres:traduits -- --charger --production adresse@du.porteur
+```
+
+4. les publier, **au moment de l'ouverture** : la bibliothèque française gagne aussitôt « Autres langues » :
+
+```bash
+npm run livres:traduits -- --publier --production adresse@du.porteur
+```
+
+5. les poser sur l'accueil de leur langue (« Les passeurs » et le hérisson) :
+
+```bash
+npm run livres:traduits -- --accueil --production adresse@du.porteur
+```
+
+`--publier` fige chaque livre comme « Proposer », refuse celui qu'une étape bloque, et publie **sans la relecture de l'IA ni la file**, comme `bibliotheque:accueil`. Par l'écran, ce
+serait douze propositions, douze relectures payantes (0,04 dollar mesuré pour le hérisson, environ 0,6 dollar estimé pour les douze) et douze clics « Publier ». Une commande relancée ne refait pas ce qui est fait ;
+`--charger --refaire` supprime le projet, donc sa publication et ses cœurs.
+
+Au porteur seul : lancer ces commandes si le contrôle des permissions les refuse à Claude ; faire le PDF définitif d'un livre s'il veut l'imprimer ; changer les livres de l'accueil (administration, « Livres de
+l'accueil », deux par langue). Les couvertures sont en qualité « Pour le site » (1 024 × 1 440) : pour un imprimeur, la recréer « Pour imprimer ». Après coup : `/bibliotheque` et `/de/bibliothek`, et l'accueil (copie en cache, cinq minutes).
 
 ## Étape 9, lot 3 : les étoiles
 
@@ -1147,7 +1196,8 @@ portraits au brouillon). Un troisième depuis le 25 novembre 2026 : `herisson`
 aides, avec les images du porteur (`IMAGES_DU_PORTEUR`, et `LIVRE` pour la mise en
 page, la page de titre et la couverture) ; son brouillon arrive déjà mis en page, il
 reste à déclarer ses scènes « Prête ». `cormoran` sert aux captures de la
-page de l'auteur seul, hors de la bibliothèque.
+page de l'auteur seul, hors de la bibliothèque. Les trois premiers existent en anglais, en allemand, en
+espagnol et en italien : « Langues, lot 11 », plus haut.
 
 ```bash
 npm run livres:exemple -- passeurs                      # dans la base locale, pour le compte local

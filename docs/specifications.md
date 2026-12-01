@@ -13807,7 +13807,7 @@ découvre l'outil, et le porteur, administrateur.
   2026 : plus de dépôt de face avant, la couverture étant celle du livre, F11.4, « Couverture
   faite sur le site », F11-AC117) : étant donné le porteur dans l'administration, alors
   « Livres de l'accueil » liste les livres publiés ; il en met deux au
-  plus sur l'accueil, en échange l'ordre, les en retire. Lorsqu'un visiteur ouvre l'accueil, alors le passage 27 montre ces livres
+  plus sur l'accueil *(deux par langue du site depuis le 1er décembre 2026, F16-AC46)*, en échange l'ordre, les en retire. Lorsqu'un visiteur ouvre l'accueil, alors le passage 27 montre ces livres
   fermés, leur couverture ou, sans elle, leur page de titre, et mène à leur lecture ; un
   livre retiré de la bibliothèque quitte l'accueil ; sans livre choisi, le passage 27 et ses renvois
   n'existent pas.
@@ -14335,7 +14335,8 @@ des cœurs aux histoires qu'ils préfèrent.
   passe par la relecture. Un lien « Bibliothèque » sur l'accueil et au pied
   des pages publiques. L'adresse d'un livre se tire de son titre à la
   première publication (suffixe en cas de doublon) et ne change plus, même
-  si le titre change.
+  si le titre change. *(Révisé le 1er décembre 2026, [F16.8](#f16--langues) : la page montre le rayon de sa langue ; un troisième filtre,
+  « Autres langues », paraît dès qu'il y a des livres d'autres langues.)*
 - **Retirer.** L'enseignant choisit « Retirer de la bibliothèque » dans
   « Imprimer et partager », à tout moment : le retrait est immédiat, sans
   relecture, et l'adresse du livre affiche « Ce livre n'est plus dans la
@@ -14914,10 +14915,13 @@ tout le contenu public existe dans les quatre langues à l'ouverture.
   de son script, en français aussi (extension X2). La vidéo de visite
   française ne change pas.
 - **Livres d'exemple :** les trois livres traduits, leurs couvertures
-  refaites (douze images, quelques dizaines de centimes).
+  refaites (douze images, quelques dizaines de centimes). *(Construits en local le 1er décembre 2026, lot 11 : mêmes plans,
+  liens et numéros que le français, une seule structure et un seul jeu d'images par livre.)*
 - **Bibliothèque :** un rayon par langue du livre ; un filtre « Autres
   langues » montre les livres des autres rayons (extension X3), pour le
-  professeur de français à l'étranger.
+  professeur de français à l'étranger. *(Construits le 1er décembre 2026, lot 11. Le rayon est celui de la langue de la page ; les deux
+  anglais le partagent ; une langue que le site ne parle pas n'a pas de rayon et reste dans « Autres langues », qui montre ces livres
+  à la place du rayon, la langue de chacun dite. La langue est celle que la version publiée a figée ; F16-AC35, AC45, AC46.)*
 - **Référencement :** `llms.txt`, plan du site et données structurées par
   langue (`inLanguage`) ; les mots « gamebook », « Spielbuch »,
   « librojuego », « librogame », jamais « Choose Your Own Adventure » ni
@@ -15140,6 +15144,13 @@ la maestra Rossi à Bologne.
   un compte français garde `iletaituneclasse.com`. `/lire` garde son mot dans toutes les langues (lot 8).
 - **F16-AC44 — Origine d'une demande (30 novembre 2026) :** étant donné une demande d'aide, d'aperçu ou de dictée partie d'une
   page du site des langues, alors elle est acceptée ; partie d'un autre site, elle est refusée (403).
+- **F16-AC45 — La bibliothèque côté élève (lot 11) :** étant donné la Klasse 4b de Frau Becker, dont les écrans sont en allemand, lorsqu'un
+  élève ouvre « Lire », alors la bibliothèque montre les livres en allemand de l'âge de la classe ; ceux des autres langues sont dessous, repliés
+  sous « In anderen Sprachen », la langue de chacun dite ; sans aucun livre en allemand, ils sont dépliés. Ce qu'il peut lire ne change pas.
+- **F16-AC46 — L'accueil de chaque langue (lot 11) :** étant donné deux livres posés sur l'accueil allemand, lorsque le porteur en pose un
+  troisième en allemand, alors il est refusé, et un livre français se pose sur l'accueil français ; l'accueil allemand ne montre que les siens. Un livre
+  d'exemple y est nommé par ce qu'il est, jamais comme le travail d'une classe ni comme « un exemple du site ». Sans livre à elle, une langue garde les
+  deux livres imprimés de la classe du porteur, dits en français.
 
 **Questions ouvertes :** l'accès de ce compte Stripe à Managed Payments (à voir
 dans son tableau de bord, F16.7) ; les pays que le marchand ne couvre pas ; la marque « Once Upon a
