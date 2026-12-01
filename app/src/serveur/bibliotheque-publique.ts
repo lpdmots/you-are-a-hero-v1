@@ -8,6 +8,7 @@ import { estAge } from "@/domaine/aides-ia";
 import { ADRESSE_VALIDE } from "@/domaine/bibliotheque";
 import type { LivrePublie } from "@/domaine/bibliotheque-publique";
 import { versionAvecObjets } from "@/domaine/inventaire";
+import { langueDuLivre } from "@/langues/livre/langues";
 import type { PresentationPartagee, VersionPartagee } from "@/domaine/partage";
 
 /**
@@ -29,6 +30,7 @@ type Ligne = {
   passages: number | null;
   coeurs: number | null;
   couverture: { id?: unknown } | null;
+  langue: string;
 };
 
 const enLivre = (l: Ligne): LivrePublie => {
@@ -47,6 +49,7 @@ const enLivre = (l: Ligne): LivrePublie => {
     image: image ? { id: image, pleinePage: Boolean(page?.image), ratio: taille?.largeur && taille?.hauteur ? taille.largeur / taille.hauteur : 16 / 9 } : null,
     publieLe: l.publiee_le,
     coeurs: l.coeurs ?? 0,
+    langue: langueDuLivre(l.langue),
     ...couvertureDe(l.adresse, l.couverture),
   };
 };
@@ -57,7 +60,7 @@ const couvertureDe = (adresse: string, c: { id?: unknown } | null): { couverture
 
 // Le numéro du dernier passage et la page de titre, plutôt que la version entière : quelques octets par livre
 const COLONNES =
-  "projet_id, adresse, presentation, age, publiee_le, coeurs, titre:version->>titre, a_choix:version->aChoix, page:version->presentation->titre, images:version->images, dernier:version->passages->-1->numero, couverture:version->couverture";
+  "projet_id, adresse, presentation, age, publiee_le, coeurs, langue, titre:version->>titre, a_choix:version->aChoix, page:version->presentation->titre, images:version->images, dernier:version->passages->-1->numero, couverture:version->couverture";
 
 /** Tous les livres publiés, pour la page ; une base qui ne répond pas laisse la page vide. */
 export const livresPublies = cache(async (): Promise<LivrePublie[] | null> => {

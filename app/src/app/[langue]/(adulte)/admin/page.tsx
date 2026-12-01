@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NePasCompterCeNavigateur } from "@/composants/Mesure";
 import { enEuros } from "@/domaine/offre";
+import { LANGUES, NOMS_DES_LANGUES, type Langue } from "@/langues/langues";
 import { livresAChoisir } from "@/serveur/accueil";
 import { SEUIL_DE_L_UNION, codeDuLien, exigerLePorteur, partageDuLien, tableau } from "@/serveur/administration";
 import { imagesARelire } from "@/serveur/bibliotheque";
@@ -31,7 +32,7 @@ const FAITS: Record<string, string> = {
 
 /** Ce qui n'a pas pu se faire, en brique : la raison, et que faire */
 const REFUS: Record<string, string> = {
-  "accueil-plein": "Deux livres sont déjà sur l’accueil : retirez-en un d’abord.",
+  "accueil-plein": "Deux livres de cette langue sont déjà sur l’accueil : retirez-en un d’abord.",
 };
 
 /**
@@ -41,7 +42,9 @@ const REFUS: Record<string, string> = {
 export default async function Administration({ searchParams }: { searchParams: Promise<{ partage?: string; fait?: string }> }) {
   const porteur = await exigerLePorteur();
   const [t, demande, aRelire, livres, livresARelire, signales] = await Promise.all([tableau(), searchParams, imagesARelire(), livresAChoisir(), nombreDeLivresARelire(), nombreDeSignalements()]);
-  const surLAccueil = livres.filter((l) => l.surLAccueil).length;
+  // Deux livres par langue du site (F16-AC46) : la langue se dit dès qu'il y en a une autre que le français
+  const surLAccueil = (langue: Langue | null) => livres.filter((l) => l.surLAccueil && l.langue === langue).length;
+  const plusieursLangues = livres.some((l) => l.langue !== "fr");
   const signale = demande.partage && demande.partage !== "introuvable" && codeDuLien(demande.partage) ? await partageDuLien(demande.partage) : null;
   const fait = demande.fait ? FAITS[demande.fait] : null;
   const refus = demande.fait ? REFUS[demande.fait] : null;
@@ -179,7 +182,7 @@ export default async function Administration({ searchParams }: { searchParams: P
         ) : (
           <>
             <p className={styles.note}>
-              Deux au plus, parmi les livres de la bibliothèque. Chacun montre la couverture que son auteur a faite, ou sa page de titre.
+              Deux au plus par langue, parmi les livres de la bibliothèque. Chacun montre la couverture que son auteur a faite, ou sa page de titre.
             </p>
             <ul className={styles.liste}>
               {livres.map((l) => (
@@ -195,6 +198,7 @@ export default async function Administration({ searchParams }: { searchParams: P
                     </span>
                   ) : null}
                   <span className={styles.titre}>{l.titre}</span>
+                  {plusieursLangues ? <span className={styles.note}>{l.langue ? NOMS_DES_LANGUES[l.langue] : "autre langue"}</span> : null}
                   <span className={styles.note}>{l.courriel ?? "compte sans adresse"}</span>
                   <a href={`/bibliotheque/${l.adresse}`} target="_blank" rel="noreferrer">
                     Ouvrir
@@ -210,7 +214,7 @@ export default async function Administration({ searchParams }: { searchParams: P
                       </>
                     ) : (
                       <form action={choisirPourLAccueilAdmin.bind(null, l.projet, true)}>
-                        <button type="submit" className="btn btn--petit" disabled={surLAccueil >= 2} title={surLAccueil >= 2 ? "Deux livres sont déjà sur l’accueil" : undefined}>
+                        <button type="submit" className="btn btn--petit" disabled={!l.langue || surLAccueil(l.langue) >= 2} title={!l.langue ? "L’accueil n’existe pas dans cette langue" : surLAccueil(l.langue) >= 2 ? "Deux livres de cette langue sont déjà sur l’accueil" : undefined}>
                           Mettre sur l’accueil
                         </button>
                       </form>
@@ -219,13 +223,13 @@ export default async function Administration({ searchParams }: { searchParams: P
                 </li>
               ))}
             </ul>
-            {surLAccueil === 2 ? (
-              <form action={echangerLesLivresAdmin} className={styles.ligne}>
+            {LANGUES.filter((x) => surLAccueil(x) === 2).map((x) => (
+              <form key={x} action={echangerLesLivresAdmin.bind(null, x)} className={styles.ligne}>
                 <button type="submit" className="btn btn--petit">
-                  Échanger leur place
+                  Échanger leur place{plusieursLangues ? ` (${NOMS_DES_LANGUES[x]})` : ""}
                 </button>
               </form>
-            ) : null}
+            ))}
           </>
         )}
       </section>

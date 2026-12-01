@@ -556,7 +556,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
           sorte: "tableau",
           entete: ["Book", "Pages", "Images", "Black and white", "Colour"],
           rangs: [
-            ["[“Les passeurs de brume”](/bibliotheque/les-passeurs-de-brume), an example book from the site, in French", "32", "10", "€4", "€5"],
+            ["[“The Mist Ferry”](/bibliotheque/the-mist-ferry), an example book from the site", "32", "10", "€4", "€5"],
             ["A medium-length book", "80", "30", "€6", "€10"],
             ["[“Le labyrinthe oublié”](/bibliotheque/le-labyrinthe-oublie)", "140", "85", "€8", "€17"],
             ["[“Électro Nick”](/bibliotheque/electro-nick), a very long book", "248", "152", "€12", "€29"],
@@ -710,9 +710,9 @@ export const guide: PagesPubliques["guide"] = {
   couvertures: [
     { titre: "Électro Nick", note: "323 scenes", alt: "Cover of “Électro Nick”" },
     { titre: "Le labyrinthe oublié", note: "213 scenes", alt: "Cover of “Le labyrinthe oublié”" },
-    { titre: "Bouquin mène l’enquête", note: "example book", alt: "Cover of “Bouquin mène l’enquête”" },
+    { titre: "Bouquin Investigates", note: "example book", alt: "Cover of “Bouquin Investigates”" },
   ],
-  couverturesEnFrancais: "These books are in French.",
+  couverturesEnFrancais: "The first two books are in French.",
   images: {
     photo: {
       alt: "“Le labyrinthe oublié” open at its adventure sheet and its first scene, “Électro Nick” beside it, a pencil and a die.",

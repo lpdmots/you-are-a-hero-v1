@@ -141,7 +141,7 @@ export const guide: PagesPubliques["guide"] = {
             sorte: "paragraphe",
             tete: "Mostra che è possibile.",
             texte:
-              "Un libro scritto da un’altra classe ne è la prova: sfogliatelo insieme. Se non ne hai ancora uno, la biblioteca di Once Upon a Classroom ne propone da vedere online, per ora in francese.",
+              "Un libro scritto da un’altra classe ne è la prova: sfogliatelo insieme. Se non ne hai ancora uno, la biblioteca di Once Upon a Classroom ne propone da vedere online.",
           },
           {
             sorte: "paragraphe",
@@ -624,7 +624,7 @@ export const guide: PagesPubliques["guide"] = {
             sorte: "tableau",
             entete: ["Libro", "Pagine", "Immagini", "Bianco e nero", "Colore"],
             rangs: [
-              ["[«Les passeurs de brume»](/bibliotheque/les-passeurs-de-brume), libro d’esempio del sito, in francese", "32", "10", "4 €", "5 €"],
+              ["[«Il traghetto della nebbia»](/bibliotheque/il-traghetto-della-nebbia), libro d’esempio del sito", "32", "10", "4 €", "5 €"],
               ["Un libro di media lunghezza", "80", "30", "6 €", "10 €"],
               ["[«Le labyrinthe oublié»](/bibliotheque/le-labyrinthe-oublie)", "140", "85", "8 €", "17 €"],
               ["[«Électro Nick»](/bibliotheque/electro-nick), un libro molto lungo", "248", "152", "12 €", "29 €"],
@@ -785,9 +785,9 @@ export const guide: PagesPubliques["guide"] = {
   couvertures: [
     { titre: "Électro Nick", note: "323 scene", alt: "Copertina di «Électro Nick»" },
     { titre: "Le labyrinthe oublié", note: "213 scene", alt: "Copertina di «Le labyrinthe oublié»" },
-    { titre: "Bouquin mène l’enquête", note: "libro d’esempio", alt: "Copertina di «Bouquin mène l’enquête»" },
+    { titre: "Bouquin indaga", note: "libro d’esempio", alt: "Copertina di «Bouquin indaga»" },
   ],
-  couverturesEnFrancais: "Questi libri sono in francese.",
+  couverturesEnFrancais: "I primi due libri sono in francese.",
   images: {
     photo: {
       alt: "«Le labyrinthe oublié» aperto sulla scheda d’avventura e sulla prima scena, accanto a «Électro Nick», con una matita e un dado.",

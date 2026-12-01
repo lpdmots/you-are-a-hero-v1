@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Icone } from "@/composants/Icone";
-import { chercheEnAdresse, coeursMontres, livresDeLaListe, type Demande, type LivrePublie } from "@/domaine/bibliotheque-publique";
+import { chercheEnAdresse, coeursMontres, duRayon, livresDeLaListe, livresDuRayon, nomDeLaLangueDuLivre, type Demande, type LivrePublie } from "@/domaine/bibliotheque-publique";
 import { cheminDansLaLangue } from "@/langues/adresses";
-import { NOM_DU_SITE, type Langue } from "@/langues/langues";
+import { BALISES, NOM_DU_SITE, type Langue } from "@/langues/langues";
 import { Recherche } from "./Recherche";
 import { Tiroir } from "./Tiroir";
 import accueil from "../accueil.module.css";
@@ -13,13 +13,18 @@ import styles from "./bibliotheque.module.css";
 /**
  * La bibliothèque (F15) : les livres publiés, fermés, posés comme sur une table — leur page de titre
  * en couverture, comme les livres de l'accueil —, la recherche et les filtres au-dessus. Un livre
- * ouvre son tiroir à sa propre adresse ; la page reste la même dessous.
+ * ouvre son tiroir à sa propre adresse ; la page reste la même dessous. Chaque langue du site a son
+ * rayon, celui des livres écrits dans cette langue ; « Autres langues » montre les autres, la langue
+ * de chacun dite sur sa carte et dans son tiroir (F16-AC35).
  */
 export function Bibliotheque({ livres, demande, ouvert }: { livres: LivrePublie[] | null; demande: Demande; ouvert: LivrePublie | null }) {
   const t = useTranslations("bibliotheque");
   const langue: Langue = useLocale();
   const ici = cheminDansLaLangue(langue, "/bibliotheque");
-  const liste = livres ? livresDeLaListe(livres, demande) : [];
+  const autres = demande.autres === true;
+  const duLieu = livres ? livresDuRayon(livres, langue, autres) : [];
+  const ailleurs = (livres?.length ?? 0) - duLieu.length;
+  const liste = livresDeLaListe(duLieu, demande);
   const cherche = chercheEnAdresse(demande);
   const filtre = Boolean(demande.q || demande.age || demande.type);
   return (
@@ -27,22 +32,28 @@ export function Bibliotheque({ livres, demande, ouvert }: { livres: LivrePublie[
       <header className={styles.tete}>
         <h1 className={styles.titre}>{t("titre")}</h1>
         <p className={styles.chapeau}>{t("chapeau", { site: NOM_DU_SITE[langue] })}</p>
-        {/* Les livres d'une autre langue se disent (F16, lot 8), jusqu'au rayon de chaque langue (lot 11) */}
-        {langue !== "fr" && livres?.length ? <p className={styles.enFrancais}>{t("livresEnFrancais")}</p> : null}
       </header>
 
       {livres === null ? (
         <p className={styles.vide}>{t("indisponible")}</p>
-      ) : livres.length === 0 ? (
-        <p className={styles.vide}>{t("bientot")}</p>
+      ) : duLieu.length === 0 && !autres ? (
+        // Un rayon encore vide : le dire, et mener aux livres des autres langues s'il y en a
+        <p className={styles.vide}>
+          {t("bientot")}{" "}
+          {ailleurs ? (
+            <Link className="lien" href={`${ici}${chercheEnAdresse({ ...demande, autres: true })}`} scroll={false}>
+              {t("voirLesAutresLangues")}
+            </Link>
+          ) : null}
+        </p>
       ) : (
         <>
-          <Recherche demande={demande} trouves={liste.length} total={livres.length} />
+          <Recherche demande={demande} trouves={liste.length} total={duLieu.length} avecLangues={autres || ailleurs > 0} />
           {liste.length ? (
             <ul className={styles.rayon}>
               {liste.map((l) => (
                 <li key={l.adresse}>
-                  <Carte livre={l} href={`${ici}/${l.adresse}${cherche}`} />
+                  <Carte livre={l} langueDite={autres ? nomDeLaLangueDuLivre(l.langue, BALISES[langue]) : null} href={`${ici}/${l.adresse}${cherche}`} />
                 </li>
               ))}
             </ul>
@@ -50,7 +61,7 @@ export function Bibliotheque({ livres, demande, ouvert }: { livres: LivrePublie[
             <p className={styles.vide}>
               {t(filtre ? "aucun" : "aucunDuTout")}{" "}
               {filtre ? (
-                <Link className="lien" href={ici} scroll={false}>
+                <Link className="lien" href={`${ici}${chercheEnAdresse({ tri: "recents", age: null, type: null, q: "", autres })}`} scroll={false}>
                   {t("voirTous")}
                 </Link>
               ) : null}
@@ -59,24 +70,26 @@ export function Bibliotheque({ livres, demande, ouvert }: { livres: LivrePublie[
         </>
       )}
 
-      {ouvert ? <Tiroir livre={ouvert} retour={`${ici}${cherche}`} /> : null}
+      {ouvert ? <Tiroir livre={ouvert} langueDite={duRayon(ouvert, langue) ? null : nomDeLaLangueDuLivre(ouvert.langue, BALISES[langue])} retour={`${ici}${cherche}`} /> : null}
     </main>
   );
 }
 
 /** Ce qu'un livre est, en une ligne : « 8 à 10 ans · Livre-jeu » ; le nombre de passages est dans le tiroir. */
-function useContenu(l: LivrePublie): string {
+function useContenu(l: LivrePublie, langueDite: string | null): string {
   const t = useTranslations("bibliotheque");
-  return [t(`ages.${l.age}`), t(`types.${l.aChoix ? "choix" : "classique"}`)].join(" · ");
+  return [...(langueDite ? [langueDite] : []), t(`ages.${l.age}`), t(`types.${l.aChoix ? "choix" : "classique"}`)].join(" · ");
 }
 
-function Carte({ livre, href }: { livre: LivrePublie; href: string }) {
+function Carte({ livre, langueDite, href }: { livre: LivrePublie; langueDite: string | null; href: string }) {
   const t = useTranslations("bibliotheque");
-  const contenu = useContenu(livre);
+  const contenu = useContenu(livre, langueDite);
   return (
     <Link href={href} scroll={false} className={styles.carte} aria-label={t("carte", { titre: livre.titre, contenu })}>
       <Couverture livre={livre} />
-      <span className={styles.carteTitre}>{livre.titre}</span>
+      <span className={styles.carteTitre} lang={langueDite ? livre.langue : undefined}>
+        {livre.titre}
+      </span>
       <span className={styles.carteContenu}>
         {contenu}
         {/* Le nombre de cœurs, à partir du seuil (F15-AC13) */}

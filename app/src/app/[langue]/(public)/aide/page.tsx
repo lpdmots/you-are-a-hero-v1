@@ -5,8 +5,8 @@ import { TutosParTemps } from "@/composants/Tutos";
 import { ADRESSE_DE_L_AUTEUR_SEUL } from "@/domaine/auteur-seul";
 import { ADRESSE_DU_GUIDE, contactPublic, LANGUES_DES_RESSOURCES } from "@/domaine/pages-publiques";
 import { ADRESSE_DES_PROFESSEURS } from "@/domaine/professeurs";
-import { ADRESSE_DES_RESSOURCES } from "@/domaine/ressources";
-import { ADRESSE_DE_L_HISTOIRE_D_EXEMPLE, donneesDeLAide, donneesDesTutos, enJsonLd } from "@/domaine/presentation";
+import { ADRESSE_DES_RESSOURCES, livresTraduitsEn } from "@/domaine/ressources";
+import { adresseDeLHistoireDExemple, donneesDeLAide, donneesDesTutos, enJsonLd } from "@/domaine/presentation";
 import { ANCRES } from "@/domaine/guide-ancres";
 import { cleDuTitre, horsSeriePosees, TEMPS_DES_TUTOS, tutosPosesEn } from "@/domaine/tutos";
 import { cheminDansLaLangue } from "@/langues/adresses";
@@ -83,10 +83,10 @@ export default async function Aide({ params }: Props) {
                       <Link href={guideA(q.guide)}>{t.liens.guide}</Link>
                     </p>
                   ) : null}
-                  {q.exemple && langue === "fr" ? (
+                  {q.exemple && (langue === "fr" || livresTraduitsEn(langue)) ? (
                     <p>
                       {/* L'histoire classique d'exemple du site, publiée dans la bibliothèque (F14-AC78) */}
-                      <Link href={ADRESSE_DE_L_HISTOIRE_D_EXEMPLE}>{t.liens.exemple}</Link>
+                      <Link href={cheminDansLaLangue(langue, adresseDeLHistoireDExemple(langue))}>{t.liens.exemple}</Link>
                     </p>
                   ) : null}
                   {q.seul ? (

@@ -28,13 +28,6 @@
   text-wrap: pretty;
 }
 
-/* Dans une autre langue : les livres sont en français (F16, lot 8) */
-.enFrancais {
-  margin-top: 8px;
-  font-size: var(--t-m);
-  color: var(--graphite-3);
-}
-
 /* ——— Chercher, filtrer, trier : une rangée qui se replie ——— */
 .recherche {
   display: flex;

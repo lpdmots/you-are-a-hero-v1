@@ -105,9 +105,9 @@ export async function choisirPourLAccueilAdmin(projet: string, oui: boolean): Pr
   redirect(`/admin?fait=${r === "fait" ? (oui ? "accueil-pose" : "accueil-retire") : r === "plein" ? "accueil-plein" : "refus"}#adm-accueil`);
 }
 
-export async function echangerLesLivresAdmin(): Promise<void> {
+export async function echangerLesLivresAdmin(langue: Langue): Promise<void> {
   await exigerLePorteur();
-  const ok = await echangerLesLivres();
+  const ok = await echangerLesLivres(langue);
   revalidatePath("/", "layout");
   redirect(`/admin?fait=${ok ? "accueil-ordre" : "refus"}#adm-accueil`);
 }

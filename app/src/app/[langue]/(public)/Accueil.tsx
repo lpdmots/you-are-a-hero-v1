@@ -13,6 +13,7 @@ import { horsSeriePosees } from "@/domaine/tutos";
 import { cheminDansLaLangue } from "@/langues/adresses";
 import { BALISES, NOMS_DES_LANGUES, NOM_DU_SITE, langueOuSource, type Langue } from "@/langues/langues";
 import { PAGES, type PagesPubliques } from "@/langues/pages";
+import { exempleDeLAdresse } from "@/domaine/livres-d-exemple";
 import { livresDeLAccueil, type LivreDeLAccueil } from "@/serveur/accueil";
 import { avecSesSoeurs } from "@/serveur/langues";
 import { offreActuelle } from "@/serveur/offre";
@@ -76,10 +77,16 @@ const EN_DEVELOPPEMENT = process.env.NODE_ENV !== "production";
 export async function Accueil({ langue }: { langue: Langue }) {
   const t = PAGES[langue].accueil;
   const vers = (interne: string) => cheminDansLaLangue(langue, interne);
-  // Les livres à feuilleter sont ceux de la bibliothèque, en français : une autre langue montre à leur place les deux
-  // livres imprimés de la classe, dits en français, jusqu'à ce qu'elle ait les siens (lot 11)
-  const [offre, livres] = await Promise.all([offreActuelle(), langue === "fr" ? livresDeLAccueil() : []]);
-  const enFrancais = langue !== "fr";
+  // Les livres à feuilleter sont ceux de la bibliothèque, dans la langue de la page (F16-AC46) : une langue qui n'a pas
+  // encore les siens montre à leur place les deux livres imprimés de la classe, dits en français
+  const [offre, livres] = await Promise.all([offreActuelle(), livresDeLAccueil(langue)]);
+  const enFrancais = langue !== "fr" && livres.length === 0;
+  // Ailleurs qu'en français, les exemples du site sont nommés un par un, jamais comme le travail d'une classe
+  const exemples = langue === "fr" ? [] : livres.flatMap((l) => {
+    const cle = exempleDeLAdresse(langue, l.adresse);
+    return cle ? [t.livres.exemples[cle](l.titre)] : [];
+  });
+  const desExemples = exemples.length > 0 && exemples.length === livres.length;
   const visite = VISITES[langue] ?? null;
   const videoIa = horsSeriePosees(langue)[0];
   const captures = capturesDesTemps(langue, t);
@@ -212,7 +219,7 @@ export async function Accueil({ langue }: { langue: Langue }) {
       {/* 27 — Deux livres à feuilleter ; à côté, la photo des livres imprimés */}
       {avecLivres ? (
       <section className={`${styles.rangee} ${styles.aDroite}`}>
-        <Feuillet n={27} titre={enFrancais ? t.livres.enFrancais.titre : exemple || grandEtPetit ? t.livres.titreDeux : livres.length === 1 ? t.livres.titreUnDeClasse : t.livres.titreDeuxDeClasse}>
+        <Feuillet n={27} titre={enFrancais ? t.livres.enFrancais.titre : desExemples ? (livres.length === 1 ? t.livres.titreUn : t.livres.titreDeux) : exemple || grandEtPetit ? t.livres.titreDeux : livres.length === 1 ? t.livres.titreUnDeClasse : t.livres.titreDeuxDeClasse}>
           <p className={`${styles.recit} ${styles.petit}`}>
             {/* Les livres de l'accueil viennent de la bibliothèque (F15-AC19) : « mes élèves » pour ceux du porteur seulement.
                 Un grand livre de sa classe et un petit (le 26 octobre 2026, « Bouquin mène l'enquête ») : le petit
@@ -223,6 +230,14 @@ export async function Accueil({ langue }: { langue: Langue }) {
                     {t.livres.enFrancais.avant}
                     <Link href={vers("/bibliotheque")}>{t.livres.enFrancais.lien}</Link>
                     {t.livres.enFrancais.apres}
+                  </>
+                )
+              : desExemples
+              ? (
+                  <>
+                    {exemples.join(" ")} {livres.length === 1 ? t.livres.unSeul.avant : t.livres.lesDeux.avant}
+                    <Link href={vers("/bibliotheque")}>{livres.length === 1 ? t.livres.unSeul.lien : t.livres.lesDeux.lien}</Link>
+                    {livres.length === 1 ? t.livres.unSeul.apres : t.livres.lesDeux.apres}
                   </>
                 )
               : exemple
@@ -262,7 +277,7 @@ export async function Accueil({ langue }: { langue: Langue }) {
             <ul className={styles.livres}>
               {livres.map((l) => (
                 <li key={l.adresse}>
-                  <LivreFerme livre={l} t={t} />
+                  <LivreFerme livre={l} t={t} href={vers(`/lire/bibliotheque/${l.adresse}`)} />
                 </li>
               ))}
               {EN_DEVELOPPEMENT && livres.length < 2 ? (
@@ -291,7 +306,7 @@ export async function Accueil({ langue }: { langue: Langue }) {
               <p className={styles.aVenir}>La photo des deux livres imprimés</p>
             </div>
           ) : null}
-          {PHOTO_DES_LIVRES || EN_DEVELOPPEMENT ? <Note>{t.livres.notePhoto}</Note> : null}
+          {PHOTO_DES_LIVRES || EN_DEVELOPPEMENT ? <Note>{langue !== "fr" && !enFrancais ? t.livres.notePhotoEnFrancais : t.livres.notePhoto}</Note> : null}
         </div>
       </section>
       ) : null}
@@ -463,7 +478,7 @@ const PILE = [
   { src: "/accueil/classe-encouragements.webp", largeur: 772, hauteur: 270, classe: "pile4" },
 ];
 
-/** Les deux livres de la classe du porteur, en français, montrés dans les langues qui n'ont pas encore les leurs (lot 11) */
+/** Les deux livres de la classe du porteur, en français, montrés dans une langue tant qu'elle n'a pas les siens sur l'accueil */
 const LIVRES_EN_FRANCAIS: readonly LivreDeLAccueil[] = [
   { adresse: "electro-nick", titre: "Électro Nick", passages: 323, couverture: "/guide/couverture-electro-nick.webp" },
   { adresse: "le-labyrinthe-oublie", titre: "Le labyrinthe oublié", passages: 213, couverture: "/guide/couverture-labyrinthe.webp" },

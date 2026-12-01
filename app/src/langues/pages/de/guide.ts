@@ -26,7 +26,7 @@ export const guide: PagesPubliques["guide"] = {
       "**Ein Erfahrungsbericht.** [Twine-Workshops in der 5.–9. Schulstufe](https://journals.univie.ac.at/index.php/mp/article/view/10476/10648) (Claudia Bayerl, Medienimpulse, 2026): interaktive Geschichten in drei Stunden, mit dem, was gut lief und was schwierig war.",
       "**Die ersten Schritte mit Twine.** [Interaktives Storytelling mit Twine](https://www.bpb.de/lernen/digitale-bildung/werkstatt/227691/interaktives-storytelling-mit-twine/) (Frank Sindermann, Bundeszentrale für politische Bildung): wie man verzweigte Geschichten am Computer erstellt.",
     ],
-    fin: { titre: "Wie es weitergeht, schreiben Sie", texte: "Blättern Sie zuerst in Büchern anderer Klassen, vorerst auf Französisch: Oft macht das der Klasse Lust auf ihr eigenes." },
+    fin: { titre: "Wie es weitergeht, schreiben Sie", texte: "Blättern Sie zuerst in den Büchern der Bibliothek: Oft macht das der Klasse Lust auf ihr eigenes." },
     plusLoin: [
       { libelle: "Das Material zum Drucken", adresse: "/ressources" },
       { libelle: "Die Bibliothek", adresse: "/bibliotheque" },
@@ -86,7 +86,7 @@ export const guide: PagesPubliques["guide"] = {
         blocs: [
           { sorte: "paragraphe", tete: "Spielen Sie gemeinsam.", texte: "Lesen Sie Spielbücher vor und lassen Sie die Klasse bei jeder Entscheidung abstimmen; spielen Sie manche noch einmal, um andere Wege zu erkunden. Vorerst wird gespielt, nicht untersucht. Beginnen Sie mit sehr einfachen Büchern, etwa der Reihe [*Mein erstes Abenteuer*](https://www.spiel-des-jahres.de/spiele/mein-erstes-abenteuer-band-1-bis-7/), und gehen Sie dann zu reicheren über, mit mehr Text wie der Reihe *1000 Gefahren* (Ravensburger), mit Gegenständen, Rätseln oder Fallen." },
           { sorte: "paragraphe", tete: "Dann schauen Sie, wie es gemacht ist.", texte: "Nehmen Sie in einer eigenen Stunde ein einfaches Buch: wo sich die Wege trennen und wieder treffen, wie die Gegenstände funktionieren, wohin die Entscheidungen führen. Vergleichen Sie die Arten von Entscheidungen, die vorkommen. Fragen Sie die Klasse, was ihr gefallen hat und was sie in ihrem Buch nicht will: Aus dieser Liste entstehen ihre Regeln. Ein [Erkundungsblatt und zwei Merkblätter](/ressources#decouvrir-le-genre) begleiten diese Stunde." },
-          { sorte: "paragraphe", tete: "Zeigen Sie, dass es geht.", texte: "Ein Buch, das eine andere Klasse geschrieben hat, ist der beste Beweis: Blättern Sie gemeinsam darin. Wenn Sie noch keines haben, finden Sie in der Bibliothek von Once Upon a Classroom Bücher zum Online-Lesen, vorerst auf Französisch." },
+          { sorte: "paragraphe", tete: "Zeigen Sie, dass es geht.", texte: "Ein Buch, das eine andere Klasse geschrieben hat, ist der beste Beweis: Blättern Sie gemeinsam darin. Wenn Sie noch keines haben, finden Sie in der Bibliothek von Once Upon a Classroom Bücher zum Online-Lesen." },
           { sorte: "paragraphe", tete: "Planen Sie den Rhythmus.", texte: "Zwei Stunden pro Woche halten den Faden der Geschichte. Überlegen Sie auch, wie Rückstände aufgeholt werden: Blätter, die zu Hause fertig werden, Förderstunden (→ temps)." },
           { sorte: "classe", texte: "Ich beginne mit [*Ma première aventure*](https://ma-premiere-aventure.fr/) (Game Flow), der französischen Ausgabe von *Mein erstes Abenteuer*, dann kommt [*Tu es le héros*](https://www.editions-larousse.fr/livres-tu-es-le-heros/) (Larousse Jeunesse) mit schwierigeren Regeln. Danach untersuchen wir, wie sie gebaut sind und welche Arten von Entscheidungen es gibt. Auch die Bücher meiner früheren Klassen dienen als Vorbild." },
         ],
@@ -256,7 +256,7 @@ export const guide: PagesPubliques["guide"] = {
             sorte: "tableau",
             entete: ["Buch", "Seiten", "Bilder", "Schwarz-weiß", "Farbe"],
             rangs: [
-              ["[„Les passeurs de brume“](/bibliotheque/les-passeurs-de-brume), Beispielbuch der Website", "32", "10", "4 €", "5 €"],
+              ["[„Die Nebelfähre“](/bibliotheque/die-nebelfahre), Beispielbuch der Website", "32", "10", "4 €", "5 €"],
               ["Ein mittleres Buch", "80", "30", "6 €", "10 €"],
               ["[„Le labyrinthe oublié“](/bibliotheque/le-labyrinthe-oublie)", "140", "85", "8 €", "17 €"],
               ["[„Électro Nick“](/bibliotheque/electro-nick), ein sehr langes Buch", "248", "152", "12 €", "29 €"],
@@ -339,9 +339,9 @@ export const guide: PagesPubliques["guide"] = {
   couvertures: [
     { titre: "Électro Nick", note: "323 Szenen", alt: "Umschlag von „Électro Nick“" },
     { titre: "Le labyrinthe oublié", note: "213 Szenen", alt: "Umschlag von „Le labyrinthe oublié“" },
-    { titre: "Bouquin mène l’enquête", note: "Beispielbuch", alt: "Umschlag von „Bouquin mène l’enquête“" },
+    { titre: "Bouquin ermittelt", note: "Beispielbuch", alt: "Umschlag von „Bouquin ermittelt“" },
   ],
-  couverturesEnFrancais: "Diese Bücher sind auf Französisch.",
+  couverturesEnFrancais: "Die ersten beiden Bücher sind auf Französisch.",
   images: {
     photo: {
       alt: "„Le labyrinthe oublié“, aufgeschlagen beim Abenteuerblatt und bei der ersten Szene, daneben „Électro Nick“, ein Bleistift und ein Würfel.",

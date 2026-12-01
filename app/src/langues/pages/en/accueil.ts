@@ -49,10 +49,17 @@ export const accueil: PagesPubliques["accueil"] = {
     lireEnLigne: (titre: string) => `Read “${titre}” online`,
   },
   livres: {
+    titreUn: "A book to leaf through.",
     titreDeux: "Two books to leaf through.",
     titreUnDeClasse: "A book written by a class.",
     titreDeuxDeClasse: "Two books written by a class.",
     lesDeux: { avant: "Both can be read free of charge in ", lien: "the library", apres: "." },
+    unSeul: { avant: "You can read it free of charge in ", lien: "the library", apres: "." },
+    exemples: {
+      passeurs: (titre: string) => `“${titre}” is a gamebook adventure for readers of 8 and up.`,
+      dragon: (titre: string) => `“${titre}” is a gamebook mystery for readers of 6 and up.`,
+      herisson: (titre: string) => `“${titre}” is a classic story for younger readers.`,
+    },
     grandEtPetit: {
       avant: "The big one was written by my pupils, scene by scene, then printed and read by their families. The small one is for younger readers. Both can be read online, free, in ",
       lien: "the library",
@@ -74,6 +81,7 @@ export const accueil: PagesPubliques["accueil"] = {
     feuilleterLeLivre: (titre: string, contenu: string) => `Leaf through “${titre}”, ${contenu}`,
     photo: "The printed books: “Électro Nick”, bound, and “Le labyrinthe oublié”, open at its adventure sheet and first section, with a pencil and a die",
     notePhoto: "The real books, printed for every pupil.",
+    notePhotoEnFrancais: "My pupils’ own books, in French, printed for every pupil.",
   },
   classe: {
     titre: "In your classroom.",

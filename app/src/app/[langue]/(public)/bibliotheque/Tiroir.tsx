@@ -18,7 +18,7 @@ import styles from "./bibliotheque.module.css";
  * et « Lire le livre », seul bouton plein, son cœur à côté. Il a l'adresse du livre, le lien donné aux familles ;
  * le fermer ramène à la liste, sa recherche gardée. `pied` reçoit les cœurs et le signalement.
  */
-export function Tiroir({ livre, retour, pied }: { livre: LivrePublie; retour: string; pied?: ReactNode }) {
+export function Tiroir({ livre, langueDite = null, retour, pied }: { livre: LivrePublie; langueDite?: string | null; retour: string; pied?: ReactNode }) {
   const routeur = useRouter();
   const t = useTranslations("bibliotheque");
   const langue = useLocale();
@@ -51,15 +51,24 @@ export function Tiroir({ livre, retour, pied }: { livre: LivrePublie; retour: st
         </Link>
         <div className={styles.tiroirCorps}>
           <Couverture livre={livre} grand />
+          {/* Le titre et la présentation d'un livre d'une autre langue se lisent dans la sienne (F16-AC35) */}
           <div className={styles.fiche}>
             {/* Le focus va au titre, non à la croix : on arrive par le lien pour lire, pas pour fermer */}
-            <h2 id="tiroir-t" className={styles.ficheTitre} tabIndex={-1} data-focus>
+            <h2 id="tiroir-t" className={styles.ficheTitre} tabIndex={-1} data-focus lang={langueDite ? livre.langue : undefined}>
               {livre.titre}
             </h2>
             {livre.sousTitre ? <p className={styles.ficheSousTitre}>{livre.sousTitre}</p> : null}
             {livre.ligne ? <p className={styles.ficheLigne}>{livre.ligne}</p> : null}
-            <p className={styles.presentation}>{livre.presentation}</p>
+            <p className={styles.presentation} lang={langueDite ? livre.langue : undefined}>
+              {livre.presentation}
+            </p>
             <dl className={styles.reperes}>
+              {langueDite ? (
+                <div>
+                  <dt>{t("fiche.langue")}</dt>
+                  <dd>{langueDite}</dd>
+                </div>
+              ) : null}
               <div>
                 <dt>{t("fiche.lecteurs")}</dt>
                 <dd>{t(`ages.${livre.age}`)}</dd>

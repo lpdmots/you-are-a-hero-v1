@@ -6,6 +6,7 @@ import type { ContexteEleve } from "./recit-eleve";
 import { versionAvecObjets } from "@/domaine/inventaire";
 import type { VersionPartagee } from "@/domaine/partage";
 import { ADRESSE_VALIDE } from "@/domaine/bibliotheque";
+import { langueDuLivre, type LangueDuLivre } from "@/langues/livre/langues";
 
 /**
  * Les livres que l'élève lit pour le plaisir (F12.3) : les versions que l'enseignant de sa
@@ -62,6 +63,8 @@ export type LivreDeLaBibliotheque = {
   couverture: string | null;
   passages: number;
   coeurs: number;
+  /** La langue du livre : celle des écrans de la classe d'abord, les autres à part (F16-AC45) */
+  langue: LangueDuLivre;
   /** Le cœur de cet élève, pour son profil */
   donne: boolean;
 };
@@ -71,10 +74,11 @@ export async function bibliothequeDuPoste(c: ContexteEleve): Promise<LivreDeLaBi
   const base = await clientDuPoste(c.poste);
   const { data, error } = await base.rpc("bibliotheque_du_poste");
   if (error) throw new Error(`Bibliothèque illisible : ${error.message}`);
-  type Ligne = { adresse: string; titre: string; a_choix: boolean; page: { image?: string | null; illustration?: string | null; ligne?: string | null } | null; dernier: number | null; presentation: string; coeurs: number; donne: boolean; couverture: string | null };
+  type Ligne = { adresse: string; titre: string; a_choix: boolean; page: { image?: string | null; illustration?: string | null; ligne?: string | null } | null; dernier: number | null; presentation: string; coeurs: number; donne: boolean; couverture: string | null; langue: string };
   return ((data ?? []) as Ligne[]).map((l) => ({
     adresse: l.adresse, titre: l.titre, aChoix: l.a_choix, presentation: l.presentation, ligne: l.page?.ligne?.trim() || null,
     image: l.page?.image ?? l.page?.illustration ?? null, couverture: l.couverture ?? null, passages: l.a_choix ? (l.dernier ?? 0) : 0, coeurs: l.coeurs ?? 0, donne: l.donne === true,
+    langue: langueDuLivre(l.langue),
   }));
 }
 

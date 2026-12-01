@@ -1,3 +1,5 @@
+import { langueDeLOutil, type LangueDuLivre } from "@/langues/livre/langues";
+import type { Langue } from "@/langues/langues";
 import { AGES, NOMS_DES_AGES, type AgeDesLecteurs } from "./aides-ia";
 
 /**
@@ -9,15 +11,17 @@ import { AGES, NOMS_DES_AGES, type AgeDesLecteurs } from "./aides-ia";
 export type Tri = "recents" | "aimes";
 export type TypeDeRecit = "choix" | "classique";
 
-export type Demande = { tri: Tri; age: AgeDesLecteurs | null; type: TypeDeRecit | null; q: string };
+/** `autres` : les livres des autres langues, à la place du rayon de la langue de la page (F16-AC35) */
+export type Demande = { tri: Tri; age: AgeDesLecteurs | null; type: TypeDeRecit | null; q: string; autres?: boolean };
 
 /** Ce que l'adresse demande, relu sans confiance : une valeur inconnue vaut « tous ». */
-export function demandeDepuis(p: { tri?: string; age?: string; type?: string; q?: string }): Demande {
+export function demandeDepuis(p: { tri?: string; age?: string; type?: string; q?: string; langue?: string }): Demande {
   return {
     tri: p.tri === "aimes" ? "aimes" : "recents",
     age: (AGES as readonly string[]).includes(p.age ?? "") ? (p.age as AgeDesLecteurs) : null,
     type: p.type === "choix" || p.type === "classique" ? p.type : null,
     q: (p.q ?? "").replace(/\s+/g, " ").trim().slice(0, 80),
+    ...(p.langue === "autres" ? { autres: true } : {}),
   };
 }
 
@@ -28,6 +32,7 @@ export function chercheEnAdresse(d: Demande): string {
   if (d.age) p.set("age", d.age);
   if (d.type) p.set("type", d.type);
   if (d.tri !== "recents") p.set("tri", d.tri);
+  if (d.autres) p.set("langue", "autres");
   const s = p.toString();
   return s ? `?${s}` : "";
 }
@@ -46,6 +51,8 @@ export type LivrePublie = {
   image: { id: string; pleinePage: boolean; ratio: number } | null;
   publieLe: string;
   coeurs: number;
+  /** La langue du livre, celle de son rayon (F16.8) */
+  langue: LangueDuLivre;
   /** L'adresse de la couverture de la version publiée (F11-AC114), qui tient lieu de page de titre */
   couverture?: string | null;
   /** L'identité de la couverture : l'aperçu de partage de l'adresse du livre la sert en entier */
@@ -69,8 +76,21 @@ export const NOM_DU_TYPE: Record<TypeDeRecit, string> = { choix: "Livre-jeu", cl
 export const NOM_DES_TYPES: Record<TypeDeRecit, string> = { choix: "Livres-jeux", classique: "Histoires classiques" };
 export const nomDeLAge = (a: AgeDesLecteurs): string => NOMS_DES_AGES[a];
 
-/** Sans accents ni majuscules : « lanterne » trouve « Lanterne », « reve » trouve « rêve ». */
-const simple = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("fr");
+/** Sans accents ni majuscules, dans toute langue : « reve » trouve « rêve », « strasse » trouve « Straße ». */
+const simple = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/ß/g, "ss");
+
+/**
+ * Le rayon de la langue de la page (F16.8) : les livres écrits dans cette langue, l'anglais des deux variantes compris.
+ * Un livre d'une langue que le site ne parle pas est toujours des « Autres langues ».
+ */
+export const duRayon = (l: Pick<LivrePublie, "langue">, page: Langue): boolean => langueDeLOutil(l.langue) === page;
+/** Les livres que la page montre : le rayon de sa langue, ou ceux des autres quand on le demande (F16-AC35). */
+export const livresDuRayon = <T extends Pick<LivrePublie, "langue">>(livres: readonly T[], page: Langue, autres = false): T[] => livres.filter((l) => duRayon(l, page) !== autres);
+/** Le nom de la langue d'un livre, dit dans la langue de la page : « Allemand », « German » ; l'anglais sans sa variante. */
+export function nomDeLaLangueDuLivre(livre: LangueDuLivre, balise: string): string {
+  const nom = new Intl.DisplayNames([balise], { type: "language" }).of(livre.split("-")[0]) ?? livre;
+  return nom.charAt(0).toLocaleUpperCase(balise) + nom.slice(1);
+}
 
 /**
  * Les livres de la liste (F15-AC11) : filtrés par âge et par type, puis par les mots cherchés, tous

@@ -5,6 +5,7 @@ import { adresseDansLaLangue, type Sites } from "@/langues/adresses";
 import { BALISES, LANGUES, NOMS_DES_LANGUES, NOM_DU_SITE, type Langue } from "@/langues/langues";
 import { ADRESSE_DE_L_AUTEUR_SEUL } from "./auteur-seul";
 import { enEuros, type Offre } from "./offre";
+import { ADRESSES_DES_EXEMPLES } from "./livres-d-exemple";
 import { ADRESSE_DU_GUIDE, contactPublic } from "./pages-publiques";
 import { ADRESSE_DES_PROFESSEURS } from "./professeurs";
 import { ADRESSE_DES_RESSOURCES, documentsAImprimer } from "./ressources";
@@ -224,7 +225,7 @@ export const enJsonLd = (donnee: Donnee): string => JSON.stringify(donnee).repla
  * l'accueil ne dit pas non plus qui l'a écrit. Les adresses sont celles des livres dans la bibliothèque.
  */
 export const LIVRE_DE_LA_CLASSE = "electro-nick";
-export const HISTOIRE_D_EXEMPLE = "le-herisson-qui-voulait-voir-la-mer";
+export const HISTOIRE_D_EXEMPLE = ADRESSES_DES_EXEMPLES.fr.herisson;
 export const EXEMPLES_A_L_ACCUEIL: Record<string, { classe: string; exemple: string }> = {
   "bouquin-mene-l-enquete": {
     classe: "Électro Nick a été écrit par mes élèves, puis imprimé et lu par leurs familles.",
@@ -240,4 +241,4 @@ export const EXEMPLES_A_L_ACCUEIL: Record<string, { classe: string; exemple: str
 export const exempleALAccueil = (adresses: readonly string[]): string | null =>
   adresses.length === 2 && adresses.includes(LIVRE_DE_LA_CLASSE) ? (adresses.find((a) => a in EXEMPLES_A_L_ACCUEIL) ?? null) : null;
 /** « Lire un exemple », sous la question de l'« Aide » sur l'histoire classique : le livre s'ouvre dans le lecteur. */
-export const ADRESSE_DE_L_HISTOIRE_D_EXEMPLE = `/lire/bibliotheque/${HISTOIRE_D_EXEMPLE}`;
+export const adresseDeLHistoireDExemple = (langue: Langue): string => `/lire/bibliotheque/${ADRESSES_DES_EXEMPLES[langue].herisson}`;

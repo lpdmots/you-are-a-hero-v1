@@ -123,8 +123,9 @@ const COUVERTURES = [
   { src: "/guide/couverture-labyrinthe.webp", largeur: 960, hauteur: 1414 },
   { src: "/guide/couverture-bouquin.webp", largeur: 666, hauteur: 999 },
 ];
-/** Les trois couvertures de livres (français), avec leurs notes dans la langue de la page */
-export const couverturesDuGuide = (g: Textes): (ImageDuGuide & { titre: string; note: string })[] => COUVERTURES.map((c, i) => ({ ...c, ...g.couvertures[i] }));
+/** Les trois couvertures de livres : les deux de la classe du porteur, en français, et l'exemple du site dans la langue de la page */
+export const couverturesDuGuide = (g: Textes, langue: Langue = "fr"): (ImageDuGuide & { titre: string; note: string })[] =>
+  COUVERTURES.map((c, i) => ({ ...c, ...(i === 2 && langue !== "fr" ? { src: `/guide/couverture-bouquin-${langue}.webp` } : {}), ...g.couvertures[i] }));
 
 /** Où se pose l'image d'une question : après le paragraphe qui commence par `apres` (ou la liste ou le tableau qui le suit), avant ou après « Dans ma classe » */
 export type PlaceDeLImage =

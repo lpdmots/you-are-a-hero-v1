@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { lireOffre } from "@/domaine/offre";
 import {
-  ADRESSE_DE_L_HISTOIRE_D_EXEMPLE, DESCRIPTION_DE_L_ACCUEIL, DEUX_RECITS, donneesDeLAccueil, donneesDeLAide, enJsonLd, exempleALAccueil, EXEMPLES_A_L_ACCUEIL,
+  adresseDeLHistoireDExemple, DESCRIPTION_DE_L_ACCUEIL, DEUX_RECITS, donneesDeLAccueil, donneesDeLAide, enJsonLd, exempleALAccueil, EXEMPLES_A_L_ACCUEIL,
   HISTOIRE_D_EXEMPLE, LE_LIVRE_PREND_FORME, llmsTxt, PROMESSE, TITRE_DE_L_ACCUEIL,
 } from "@/domaine/presentation";
 import { cadre } from "@/langues/pages/fr/cadre";
@@ -110,7 +110,7 @@ describe("les deux sortes de récit sur les pages publiques", () => {
     expect(herisson.exemple).toBe("Le hérisson qui voulait voir la mer est une histoire classique pour les plus jeunes.");
     // Dans l'« Aide », la seule question sur l'histoire classique mène à l'exemple, ouvert dans le lecteur
     expect(aide.questions.filter((q) => q.exemple).map((q) => q.question)).toEqual(["Peut-on écrire une histoire classique avec sa classe ?"]);
-    expect(ADRESSE_DE_L_HISTOIRE_D_EXEMPLE).toBe("/lire/bibliotheque/le-herisson-qui-voulait-voir-la-mer");
+    expect(adresseDeLHistoireDExemple("fr")).toBe("/lire/bibliotheque/le-herisson-qui-voulait-voir-la-mer");
   });
 
   it("F14-AC75 — llms.txt dit les deux sortes de récit, le livre dont vous êtes le héros d'abord, et l'auteur seul", () => {

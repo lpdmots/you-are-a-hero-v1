@@ -5,8 +5,9 @@ import { getTranslations } from "next-intl/server";
 import { Bulle } from "@/composants/Bulle";
 import { Icone } from "@/composants/Icone";
 import { ImageRepere } from "@/composants/ImageRepere";
-import { coeursMontres } from "@/domaine/bibliotheque-publique";
+import { coeursMontres, livresDuRayon, nomDeLaLangueDuLivre } from "@/domaine/bibliotheque-publique";
 import { de, majuscule } from "@/domaine/texte";
+import { BALISES } from "@/langues/langues";
 import { ouvertureProchaine, valeursDOuverture } from "@/domaine/travail";
 import { nomPourLesEleves } from "@/serveur/adulte";
 import { bibliothequeDuPoste, livresDuPoste, type LivreDeLaBibliotheque, type LivrePropose } from "@/serveur/livres-eleve";
@@ -34,6 +35,9 @@ export default async function Page() {
     livresDuPoste(contexte),
     bibliothequeDuPoste(contexte),
   ]);
+  // Les livres de la langue de la classe ; ceux des autres langues dessous, repliés, leur langue dite (F16-AC45)
+  const duRayon = livresDuRayon(bibliotheque, langue);
+  const desAutres = livresDuRayon(bibliotheque, langue, true);
   const rouvre = contexte.ouvert ? null : ouvertureProchaine(contexte.plages, new Date(), fuseau);
   const [premier, ...autres] = livres;
   const enGrand = premier?.deMaClasse ? premier : null;
@@ -113,17 +117,31 @@ export default async function Page() {
         </section>
 
         {/* Après les livres de l'enseignant, ceux de la bibliothèque, de l'âge de la classe (F15-AC20) */}
-        {bibliotheque.length ? (
+        {duRayon.length || desAutres.length ? (
           <section className={styles.bloc} aria-labelledby="bibliotheque-t">
             <h2 id="bibliotheque-t">{t("bibliotheque")}</h2>
             <p className={styles.sousTitre}>{t("bibliothequeAide")}</p>
-            <ul className={styles.livres}>
-              {bibliotheque.map((l) => (
-                <li key={l.adresse}>
-                  <LivrePublie livre={l} />
-                </li>
-              ))}
-            </ul>
+            {duRayon.length ? (
+              <ul className={styles.livres}>
+                {duRayon.map((l) => (
+                  <li key={l.adresse}>
+                    <LivrePublie livre={l} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            {desAutres.length ? (
+              <details className={styles.autresLangues} open={duRayon.length === 0}>
+                <summary>{t("autresLangues")}</summary>
+                <ul className={styles.livres}>
+                  {desAutres.map((l) => (
+                    <li key={l.adresse}>
+                      <LivrePublie livre={l} langueDite={nomDeLaLangueDuLivre(l.langue, BALISES[langue])} />
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
           </section>
         ) : null}
       </main>
@@ -177,7 +195,7 @@ function Livre({ livre, grand = false }: { livre: LivrePropose; grand?: boolean 
 }
 
 /** Un livre de la bibliothèque, comme un livre proposé : sa page de titre, ce qu'il contient, ses cœurs, « Lire ». */
-function LivrePublie({ livre }: { livre: LivreDeLaBibliotheque }) {
+function LivrePublie({ livre, langueDite = null }: { livre: LivreDeLaBibliotheque; langueDite?: string | null }) {
   const t = useTranslations("eleves.lire");
   const contenu = !livre.aChoix ? t("recitSeul") : livre.passages ? t("aChoix", { n: livre.passages, passages: String(livre.passages) }) : t("aChoixSeul");
   return (
@@ -201,10 +219,13 @@ function LivrePublie({ livre }: { livre: LivreDeLaBibliotheque }) {
         </span>
       )}
       <span className={styles.propose__texte}>
-        <span className={styles.propose__titre}>{livre.titre}</span>
+        <span className={styles.propose__titre} lang={langueDite ? livre.langue : undefined}>
+          {livre.titre}
+        </span>
         {/* Qui l'a écrit, comme sa page de titre le dit : une autre classe, ou un auteur */}
         {livre.ligne ? <span className={`${styles.propose__ligne} recit`}>{majuscule(livre.ligne)}</span> : null}
         <span className={styles.propose__meta}>
+          {langueDite ? `${langueDite} · ` : ""}
           {contenu}
           {coeursMontres(livre.coeurs) ? (
             <span className={styles.coeurs} aria-label={t("coeurs", { n: livre.coeurs, nombre: String(livre.coeurs) })}>

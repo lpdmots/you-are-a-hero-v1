@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { adresseDepuisTitre, adresseLibre, etatDeLaPublication, passagesChanges, peutProposer, presentationPropre, PRESENTATION_MAX, reperesDuLivre, type LignePublication } from "@/domaine/bibliotheque";
 import type { PassagePartage, VersionPartagee } from "@/domaine/partage";
-import { chercheEnAdresse, coeursMontres, demandeDepuis, livresDeLaListe, NOM_DES_TYPES, NOM_DU_TYPE, type LivrePublie } from "@/domaine/bibliotheque-publique";
+import { chercheEnAdresse, coeursMontres, demandeDepuis, livresDeLaListe, livresDuRayon, nomDeLaLangueDuLivre, NOM_DES_TYPES, NOM_DU_TYPE, type LivrePublie } from "@/domaine/bibliotheque-publique";
 import { relecture } from "@/serveur/ia/aides/relecture";
 import { CONDITIONS, MODELES } from "@/domaine/textes-publics";
 
@@ -97,7 +97,7 @@ describe("La relecture (F15, lot 2)", () => {
 
 describe("La liste de /bibliotheque (F15, lot 3)", () => {
   const livre = (adresse: string, publieLe: string, x: Partial<LivrePublie> = {}): LivrePublie => ({
-    adresse, titre: adresse, sousTitre: "", ligne: "", presentation: "", age: "8-10", aChoix: true, passages: 40, image: null, publieLe, coeurs: 0, ...x,
+    adresse, titre: adresse, sousTitre: "", ligne: "", presentation: "", age: "8-10", aChoix: true, passages: 40, image: null, publieLe, coeurs: 0, langue: "fr", ...x,
   });
   const livres = [
     livre("la-lanterne-du-passeur", "2026-11-02T10:00:00Z", { titre: "La lanterne du passeur", presentation: "Le passeur de brume attend sur le quai.", coeurs: 3 }),
@@ -117,6 +117,28 @@ describe("La liste de /bibliotheque (F15, lot 3)", () => {
     // Une valeur inconnue ne filtre rien ; l'adresse ne garde que ce qui diffère du défaut
     expect(liste({ age: "3-5", type: "roman", tri: "x" })).toHaveLength(3);
     expect(chercheEnAdresse(demandeDepuis({ q: " lanterne ", tri: "recents" }))).toBe("?q=lanterne");
+  });
+
+  it("F16-AC35 — un livre en français n'est pas dans le rayon anglais ; « Autres langues » le montre, sa langue dite ; les deux anglais partagent un rayon, une langue que le site ne parle pas n'en a pas", () => {
+    const rayons = [...livres, livre("the-mist-ferry", "2026-12-01T10:00:00Z", { langue: "en-GB" }), livre("the-lost-map", "2026-12-02T10:00:00Z", { langue: "en-US" }), livre("o-farol", "2026-12-03T10:00:00Z", { langue: "pt" })];
+    const adresses = (page: "fr" | "en" | "de", autres = false) => livresDuRayon(rayons, page, autres).map((l) => l.adresse);
+    expect(adresses("en")).toEqual(["the-mist-ferry", "the-lost-map"]);
+    expect(adresses("en", true)).toEqual(["la-lanterne-du-passeur", "le-grand-voyage", "electro-nick", "o-farol"]);
+    expect(adresses("fr")).toEqual(["la-lanterne-du-passeur", "le-grand-voyage", "electro-nick"]);
+    expect(adresses("de")).toEqual([]);
+    expect(adresses("de", true)).toHaveLength(6);
+    expect(nomDeLaLangueDuLivre("fr", "en-GB")).toBe("French");
+    expect(nomDeLaLangueDuLivre("en-GB", "fr-FR")).toBe("Anglais");
+    expect(nomDeLaLangueDuLivre("pt", "de-DE")).toBe("Portugiesisch");
+    // Le filtre se garde dans l'adresse, comme les autres
+    expect(demandeDepuis({ langue: "autres" }).autres).toBe(true);
+    expect(demandeDepuis({ langue: "de" }).autres).toBeUndefined();
+    expect(chercheEnAdresse(demandeDepuis({ q: "nebel", langue: "autres" }))).toBe("?q=nebel&langue=autres");
+  });
+
+  it("la recherche ignore les accents de toute langue : « strasse » trouve « Straße », « nebelfahre » « Nebelfähre »", () => {
+    const allemands = [livre("a", "2026-12-01T10:00:00Z", { titre: "Die Nebelfähre", presentation: "Die alte Straße am See.", langue: "de" })];
+    for (const q of ["strasse", "nebelfahre", "NEBELFÄHRE"]) expect(livresDeLaListe(allemands, demandeDepuis({ q }))).toHaveLength(1);
   });
 });
 

@@ -144,6 +144,7 @@ export const eleves = {
     aucunLivre: "Pas encore de livre. Quand {prof} en proposera un, il sera ici.",
     bibliotheque: "La bibliothèque",
     bibliothequeAide: "Des livres écrits par d’autres classes, choisis pour ton âge.",
+    autresLangues: "Dans d’autres langues",
     /** {passages} est le nombre déjà écrit, {n} le même pour le pluriel */
     aChoix: "Livre à choix · {n, plural, other {{passages} passages}}",
     aChoixSeul: "Livre à choix",

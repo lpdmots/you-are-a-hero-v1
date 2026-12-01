@@ -8,10 +8,9 @@ export const bibliotheque = {
   titre: "La bibliothèque",
   /** {site} : le nom du site */
   chapeau: "Des histoires dont vous êtes le héros et des récits, écrits par des classes avec {site}. À lire en ligne, gratuitement, sans compte.",
-  /** Dans une langue qui n'a pas encore ses livres (lot 11) ; sans objet en français, où elle ne paraît pas */
-  livresEnFrancais: "Les premiers livres sont en français.",
   indisponible: "La bibliothèque est momentanément indisponible. Revenez dans quelques minutes.",
   bientot: "Les premiers livres arrivent bientôt.",
+  voirLesAutresLangues: "Voir les livres dans d’autres langues",
   aucun: "Aucun livre ne correspond.",
   aucunDuTout: "Aucun livre ne correspond",
   voirTous: "Voir tous les livres",
@@ -28,6 +27,10 @@ export const bibliotheque = {
     tousLesAges: "Tous les âges",
     type: "Type de récit",
     tousLesTypes: "Tous les types",
+    /** Le rayon de la langue de la page, ou les livres des autres (F16-AC35) */
+    langue: "Langue des livres",
+    dansLaLangue: "Livres en français",
+    autresLangues: "Autres langues",
     trier: "Trier",
     recents: "Les plus récents",
     aimes: "Les plus aimés",
@@ -36,6 +39,7 @@ export const bibliotheque = {
   },
   fiche: {
     fermer: "Fermer",
+    langue: "Langue",
     lecteurs: "Lecteurs",
     type: "Type",
     /** {passages} : 0 pour un livre sans passages connus */

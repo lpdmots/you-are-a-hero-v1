@@ -160,11 +160,11 @@ function Photo({ image }: { image: ImageDuGuide }) {
   );
 }
 
-function Couvertures({ c: { g, vers } }: { c: Contexte }) {
+function Couvertures({ c: { g, vers, langue } }: { c: Contexte }) {
   return (
     <figure className={styles.couvertures}>
       <div className={styles.couvRang}>
-        {couverturesDuGuide(g).map((c) => (
+        {couverturesDuGuide(g, langue).map((c) => (
           <Link key={c.titre} className={styles.couv} href={vers("/bibliotheque")}>
             <Image src={c.src} alt={c.alt} width={c.largeur} height={c.hauteur} sizes="(max-width: 560px) 30vw, 180px" />
             <span className={styles.couvTitre}>{c.titre}</span>

@@ -51,10 +51,17 @@ export const accueil: PagesPubliques["accueil"] = {
     lireEnLigne: (titre) => `Leggi «${titre}» online`,
   },
   livres: {
+    titreUn: "Un libro da sfogliare.",
     titreDeux: "Due libri da sfogliare.",
     titreUnDeClasse: "Un libro scritto da una classe.",
     titreDeuxDeClasse: "Due libri scritti da una classe.",
     lesDeux: { avant: "Tutti e due si leggono gratis nella ", lien: "biblioteca", apres: "." },
+    unSeul: { avant: "Si legge gratis nella ", lien: "biblioteca", apres: "." },
+    exemples: {
+      passeurs: (titre) => `«${titre}» è un librogame d’avventura dagli 8 anni in su.`,
+      dragon: (titre) => `«${titre}» è un librogame giallo dai 6 anni in su.`,
+      herisson: (titre) => `«${titre}» è una storia classica per i più piccoli.`,
+    },
     grandEtPetit: {
       avant: "Quello lungo è stato scritto dai miei alunni, scena dopo scena, poi stampato e letto dalle loro famiglie. Quello breve è per i più giovani. Tutti e due si leggono online, gratis, nella ",
       lien: "biblioteca",
@@ -76,6 +83,7 @@ export const accueil: PagesPubliques["accueil"] = {
     feuilleterLeLivre: (titre, contenu) => `Sfoglia «${titre}», ${contenu}`,
     photo: "I libri stampati: «Électro Nick», rilegato, e «Le labyrinthe oublié», aperto sulla scheda d’avventura e sul primo paragrafo, con una matita e un dado",
     notePhoto: "I libri veri, stampati per ogni alunno.",
+    notePhotoEnFrancais: "I libri dei miei alunni, in francese, stampati per ognuno di loro.",
   },
   classe: {
     titre: "Nella tua classe.",

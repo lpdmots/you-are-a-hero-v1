@@ -46,7 +46,7 @@ export const presentation: PagesPubliques["presentation"] = {
       `Creado por Nicolas Coussot, maestro francés de Primaria: primero una historia clásica con su clase, después seis años de librojuegos, con herramientas que ha ido mejorando hasta esta. Editado por ${editeur}. Contacto: ${contact}.`,
     pages: "Páginas",
     accueil: ["Inicio", "la herramienta, los dos tipos de historia, un proyecto en tres pasos, libros de clase, los precios."],
-    bibliotheque: ["La biblioteca", "librojuegos e historias clásicas escritos por clases con la herramienta, para leer en línea gratis, sin cuenta; de momento, en francés."],
+    bibliotheque: ["La biblioteca", "librojuegos e historias clásicas escritos por clases con la herramienta, para leer en línea gratis, sin cuenta."],
     aide: ["Ayuda", "un tutorial en vídeo de alrededor de un minuto para cada etapa del proyecto, un vídeo de dos minutos y medio sobre las ayudas de la IA, las preguntas frecuentes (edad de los alumnos, duración de un proyecto, material, precio) y los modelos para descargar."],
     ressources: "lecciones, fichas de investigación, carteles y carta a las familias para imprimir, gratis, ordenados por momento del proyecto, con la relación con el currículo.",
     guide: "el método de un maestro de Primaria, en quince preguntas, de la lectura de librojuegos a la impresión; con sus cifras reales (seis años de libros, dos libros de 213 y 323 escenas).",

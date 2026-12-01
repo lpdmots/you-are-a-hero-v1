@@ -124,7 +124,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
         {
           sorte: "paragraphe",
           tete: "Demuestra que se puede.",
-          texte: "Un libro escrito por otra clase lo prueba: hojéalo con tus alumnos. Si todavía no tienes ninguno, en la biblioteca de Once Upon a Classroom hay varios para ver en línea, de momento en francés.",
+          texte: "Un libro escrito por otra clase lo prueba: hojéalo con tus alumnos. Si todavía no tienes ninguno, en la biblioteca de Once Upon a Classroom hay varios para ver en línea.",
         },
         {
           sorte: "paragraphe",
@@ -556,7 +556,7 @@ const texte: PagesPubliques["guide"]["texte"] = {
           sorte: "tableau",
           entete: ["Libro", "Páginas", "Imágenes", "Blanco y negro", "Color"],
           rangs: [
-            ["[«Les passeurs de brume»](/bibliotheque/les-passeurs-de-brume), libro de ejemplo del sitio, en francés", "32", "10", "4 €", "5 €"],
+            ["[«El barco de la niebla»](/bibliotheque/el-barco-de-la-niebla), libro de ejemplo del sitio", "32", "10", "4 €", "5 €"],
             ["Un libro mediano", "80", "30", "6 €", "10 €"],
             ["[«Le labyrinthe oublié»](/bibliotheque/le-labyrinthe-oublie)", "140", "85", "8 €", "17 €"],
             ["[«Électro Nick»](/bibliotheque/electro-nick), un libro muy largo", "248", "152", "12 €", "29 €"],
@@ -710,9 +710,9 @@ export const guide: PagesPubliques["guide"] = {
   couvertures: [
     { titre: "Électro Nick", note: "323 escenas", alt: "Portada de «Électro Nick»" },
     { titre: "Le labyrinthe oublié", note: "213 escenas", alt: "Portada de «Le labyrinthe oublié»" },
-    { titre: "Bouquin mène l’enquête", note: "libro de ejemplo", alt: "Portada de «Bouquin mène l’enquête»" },
+    { titre: "Bouquin investiga", note: "libro de ejemplo", alt: "Portada de «Bouquin investiga»" },
   ],
-  couverturesEnFrancais: "Estos tres libros están en francés.",
+  couverturesEnFrancais: "Los dos primeros libros están en francés.",
   images: {
     photo: {
       alt: "«Le labyrinthe oublié» abierto por su hoja de aventura y su primera escena, «Électro Nick» al lado, un lápiz y un dado.",

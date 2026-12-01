@@ -61,11 +61,19 @@ export const accueil = {
   },
   /** Le passage 27 : les livres à feuilleter de la bibliothèque */
   livres: {
+    titreUn: "Un livre à feuilleter.",
     titreDeux: "Deux livres à feuilleter.",
     titreUnDeClasse: "Un livre écrit par une classe.",
     titreDeuxDeClasse: "Deux livres écrits par une classe.",
     /** Après les phrases de l'exemple ; `lien` mène à la bibliothèque */
     lesDeux: { avant: "Les deux se lisent gratuitement dans ", lien: "la bibliothèque", apres: "." },
+    unSeul: { avant: "Il se lit gratuitement dans ", lien: "la bibliothèque", apres: "." },
+    /** Une langue qui a ses livres d’exemple les nomme un par un (F16-AC46) : le français garde ses phrases de `EXEMPLES_A_L_ACCUEIL` */
+    exemples: {
+      passeurs: (titre: string) => `« ${titre} » est une aventure dont on est le héros, dès 8 ans.`,
+      dragon: (titre: string) => `« ${titre} » est une enquête dont on est le héros, dès 6 ans.`,
+      herisson: (titre: string) => `« ${titre} » est une histoire classique pour les plus jeunes.`,
+    },
     grandEtPetit: {
       avant: "Le grand a été écrit par mes élèves, scène par scène, puis imprimé et lu par leurs familles. Le petit s’adresse aux plus jeunes. Les deux sont à lire en ligne, gratuitement, dans ",
       lien: "la bibliothèque",
@@ -75,7 +83,7 @@ export const accueil = {
     deuxDeMesEleves: "Écrits par mes élèves, scène par scène, puis imprimés et lus par leurs familles.",
     unDEleves: "Écrit par des élèves, scène par scène, et publié dans la bibliothèque du site.",
     deuxDEleves: "Écrits par des élèves, scène par scène, et publiés dans la bibliothèque du site.",
-    /** Dans une langue qui n'a pas encore ses livres : les deux livres imprimés de la photo, dits en français ; `lien` mène à la bibliothèque */
+    /** Dans une langue qui n'a pas de livre sur l'accueil : les deux livres imprimés de la photo, dits en français ; `lien` mène à la bibliothèque */
     enFrancais: { titre: "Deux livres écrits par une classe.", avant: "Écrits par mes élèves, scène par scène, puis imprimés et lus par leurs familles. À lire en ligne dans ", lien: "la bibliothèque", apres: "." },
     /** Sous la couverture d'un livre-jeu */
     passages: (n: number) => `${n} passages`,
@@ -84,6 +92,8 @@ export const accueil = {
     feuilleterLeLivre: (titre: string, contenu: string) => `Feuilleter « ${titre} », ${contenu}`,
     photo: "Les livres imprimés : « Électro Nick », relié, et « Le labyrinthe oublié », ouvert sur sa fiche aventure et son premier passage, avec un crayon et un dé",
     notePhoto: "Les vrais livres, imprimés pour chaque élève.",
+    /** Sous la photo des livres imprimés, à côté de livres d’une autre langue */
+    notePhotoEnFrancais: "Les livres de mes élèves, en français, imprimés pour chacun d’eux.",
   },
   classe: {
     titre: "Dans votre classe.",

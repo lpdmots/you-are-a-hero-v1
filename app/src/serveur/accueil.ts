@@ -1,4 +1,6 @@
 import "server-only";
+import { langueDeLOutil, langueDuLivre } from "@/langues/livre/langues";
+import { LANGUES, type Langue } from "@/langues/langues";
 import type { PresentationPartagee } from "@/domaine/partage";
 import { SEAU } from "./images";
 import { clientService } from "./supabase";
@@ -28,11 +30,14 @@ export type LivreDeLAccueil = {
 };
 
 /**
- * Ce que les réglages gardent de chaque livre de l'accueil (F14-AC40), deux au plus, dans l'ordre :
- * son projet ; et, jusqu'à la conversion par `npm run couvertures:accueil` (F11-AC117), le chemin
+ * Ce que les réglages gardent de chaque livre de l'accueil (F14-AC40), deux au plus par langue du
+ * site (F16-AC46), dans l'ordre : son projet ; et, jusqu'à la conversion par `npm run couvertures:accueil` (F11-AC117), le chemin
  * de la face avant déposée autrefois, que plus rien n'affiche.
  */
 export type EntreeDeLAccueil = { projet: string; couverture: string | null };
+/** Deux livres par langue du site ; la base en garde dix au plus */
+const PAR_LANGUE = 2;
+const EN_TOUT = 10;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function entreesDe(brut: unknown): EntreeDeLAccueil[] {
@@ -41,7 +46,7 @@ function entreesDe(brut: unknown): EntreeDeLAccueil[] {
     .map((e) => (e ?? {}) as { projet?: unknown; couverture?: unknown })
     .filter((e): e is { projet: string; couverture?: unknown } => typeof e.projet === "string" && UUID.test(e.projet))
     .map((e) => ({ projet: e.projet, couverture: typeof e.couverture === "string" && e.couverture.startsWith("accueil/") ? e.couverture : null }))
-    .slice(0, 2);
+    .slice(0, EN_TOUT);
 }
 
 export async function entreesActuelles(): Promise<EntreeDeLAccueil[]> {
@@ -57,7 +62,7 @@ export async function entreesActuelles(): Promise<EntreeDeLAccueil[]> {
 }
 
 async function garderLesEntrees(entrees: EntreeDeLAccueil[]): Promise<boolean> {
-  const { error } = await clientService().from("reglages_application").update({ livres_de_l_accueil: entrees.slice(0, 2) }).eq("id", true);
+  const { error } = await clientService().from("reglages_application").update({ livres_de_l_accueil: entrees.slice(0, EN_TOUT) }).eq("id", true);
   return !error;
 }
 
@@ -74,22 +79,23 @@ type Publiee = {
   images: Record<string, { largeur?: number; hauteur?: number }> | null;
   dernier: number | null;
   couverture: { id?: unknown } | null;
+  langue: string;
 };
 
 /**
  * Les livres à feuilleter de l'accueil (F14, « Pages publiques » ; F14-AC40, F15-AC19) : deux livres
- * de la bibliothèque, choisis dans l'administration. Le titre et la page de titre viennent de la
+ * de la bibliothèque écrits dans la langue de la page (F16-AC46), choisis dans l'administration. Le titre et la page de titre viennent de la
  * version publiée : un livre retiré de la bibliothèque disparaît de l'accueil. Une base qui ne
  * répond pas laisse la page sans livres.
  */
-export async function livresDeLAccueil(): Promise<LivreDeLAccueil[]> {
+export async function livresDeLAccueil(langue: Langue = "fr"): Promise<LivreDeLAccueil[]> {
   try {
     const entrees = await entreesActuelles();
     if (entrees.length === 0) return [];
     const { data, error } = await clientService()
       .from("publications")
       // Le numéro du dernier passage, plutôt que les passages entiers : quelques octets au lieu de centaines de kilo-octets
-      .select("projet_id, enseignant_id, adresse, titre:version->>titre, presentation:version->presentation, images:version->images, dernier:version->passages->-1->numero, couverture:version->couverture")
+      .select("projet_id, enseignant_id, adresse, langue, titre:version->>titre, presentation:version->presentation, images:version->images, dernier:version->passages->-1->numero, couverture:version->couverture")
       .in("projet_id", entrees.map((e) => e.projet))
       .not("version", "is", null);
     if (error || !data) return [];
@@ -99,7 +105,7 @@ export async function livresDeLAccueil(): Promise<LivreDeLAccueil[]> {
     const duPorteur = new Set((porteurs ?? []).map((p) => p.id as string));
     return entrees.flatMap((entree) => {
       const lu = lus.find((l) => l.projet_id === entree.projet);
-      if (!lu) return [];
+      if (!lu || langueDeLOutil(langueDuLivre(lu.langue)) !== langue) return [];
       const page = lu.presentation?.titre;
       const image = page?.image ?? page?.illustration ?? null;
       const taille = image ? lu.images?.[image] : undefined;
@@ -116,7 +122,7 @@ export async function livresDeLAccueil(): Promise<LivreDeLAccueil[]> {
           duPorteur: duPorteur.has(lu.enseignant_id),
         },
       ];
-    });
+    }).slice(0, PAR_LANGUE);
   } catch {
     return [];
   }
@@ -124,16 +130,16 @@ export async function livresDeLAccueil(): Promise<LivreDeLAccueil[]> {
 
 // ——— Dans l'administration du porteur (F14-AC40, révisé par F15-AC19) ———
 
-export type LivreAChoisir = { projet: string; adresse: string; titre: string; courriel: string | null; surLAccueil: boolean; couverture: string | null };
+export type LivreAChoisir = { projet: string; adresse: string; titre: string; courriel: string | null; surLAccueil: boolean; couverture: string | null; /** La langue du site sur l'accueil de laquelle il peut paraître ; rien pour une langue que le site ne parle pas */ langue: Langue | null };
 
 /** Tous les livres de la bibliothèque, de tous les comptes, ceux de l'accueil d'abord, dans leur ordre. */
 export async function livresAChoisir(): Promise<LivreAChoisir[]> {
   const base = clientService();
   const [entrees, { data }] = await Promise.all([
     entreesActuelles(),
-    base.from("publications").select("projet_id, enseignant_id, adresse, titre:version->>titre, couverture:version->couverture").not("version", "is", null).order("publiee_le", { ascending: false }).limit(500),
+    base.from("publications").select("projet_id, enseignant_id, adresse, langue, titre:version->>titre, couverture:version->couverture").not("version", "is", null).order("publiee_le", { ascending: false }).limit(500),
   ]);
-  const publies = (data ?? []) as unknown as { projet_id: string; enseignant_id: string; adresse: string; titre: string | null; couverture: { id?: unknown } | null }[];
+  const publies = (data ?? []) as unknown as { projet_id: string; enseignant_id: string; adresse: string; titre: string | null; couverture: { id?: unknown } | null; langue: string }[];
   const rang = (projet: string) => {
     const i = entrees.findIndex((e) => e.projet === projet);
     return i < 0 ? 99 : i;
@@ -143,13 +149,22 @@ export async function livresAChoisir(): Promise<LivreAChoisir[]> {
     return {
       projet: p.projet_id, adresse: p.adresse, titre: p.titre?.trim() || "Sans titre",
       courriel: (await base.auth.admin.getUserById(p.enseignant_id)).data.user?.email ?? null,
-      surLAccueil: Boolean(entree), couverture: adresseDeLaCouverture(p.adresse, p.couverture),
+      surLAccueil: Boolean(entree), couverture: adresseDeLaCouverture(p.adresse, p.couverture), langue: langueDeLOutil(langueDuLivre(p.langue)),
     };
   }));
-  return livres.sort((a, b) => rang(a.projet) - rang(b.projet));
+  // Par langue du site, le français d'abord, puis ceux de l'accueil dans leur ordre
+  const rangDeLaLangue = (l: Langue | null) => (l ? LANGUES.indexOf(l) : LANGUES.length);
+  return livres.sort((a, b) => rangDeLaLangue(a.langue) - rangDeLaLangue(b.langue) || rang(a.projet) - rang(b.projet));
 }
 
-/** Poser un livre de la bibliothèque sur l'accueil, après les autres, ou l'en retirer avec sa couverture. */
+/** La langue du site de chaque entrée : celle de sa version publiée ; un livre retiré de la bibliothèque n'en a plus. */
+async function languesDesEntrees(entrees: readonly EntreeDeLAccueil[]): Promise<Map<string, Langue | null>> {
+  if (entrees.length === 0) return new Map();
+  const { data } = await clientService().from("publications").select("projet_id, langue").in("projet_id", entrees.map((e) => e.projet)).not("version", "is", null);
+  return new Map((data ?? []).map((l) => [l.projet_id as string, langueDeLOutil(langueDuLivre(l.langue))]));
+}
+
+/** Poser un livre de la bibliothèque sur l'accueil de sa langue, après les autres, ou l'en retirer avec sa couverture. */
 export async function choisirPourLAccueil(projet: string, oui: boolean): Promise<"fait" | "plein" | "refus"> {
   if (!UUID.test(projet)) return "refus";
   const entrees = await entreesActuelles();
@@ -161,14 +176,22 @@ export async function choisirPourLAccueil(projet: string, oui: boolean): Promise
     return "fait";
   }
   if (deja) return "fait";
-  if (entrees.length >= 2) return "plein";
-  const { data } = await clientService().from("publications").select("projet_id").eq("projet_id", projet).not("version", "is", null).maybeSingle();
-  if (!data) return "refus";
+  const { data } = await clientService().from("publications").select("projet_id, langue").eq("projet_id", projet).not("version", "is", null).maybeSingle();
+  const langue = data ? langueDeLOutil(langueDuLivre(data.langue)) : null;
+  if (!langue) return "refus";
+  // Deux par langue (F16-AC46) ; un livre retiré de la bibliothèque, dont on ne sait plus la langue, garde sa place mais n'en prend pas une autre
+  const langues = await languesDesEntrees(entrees);
+  if (entrees.length >= EN_TOUT || entrees.filter((e) => langues.get(e.projet) === langue).length >= PAR_LANGUE) return "plein";
   return (await garderLesEntrees([...entrees, { projet, couverture: null }])) ? "fait" : "refus";
 }
 
-/** Échanger l'ordre des deux livres de l'accueil. */
-export async function echangerLesLivres(): Promise<boolean> {
+/** Échanger l'ordre des deux livres de l'accueil d'une langue, les autres gardant leur place. */
+export async function echangerLesLivres(langue: Langue): Promise<boolean> {
   const entrees = await entreesActuelles();
-  return entrees.length === 2 ? garderLesEntrees([entrees[1], entrees[0]]) : true;
+  const langues = await languesDesEntrees(entrees);
+  const rangs = entrees.flatMap((e, i) => (langues.get(e.projet) === langue ? [i] : []));
+  if (rangs.length !== 2) return true;
+  const ordre = [...entrees];
+  [ordre[rangs[0]], ordre[rangs[1]]] = [ordre[rangs[1]], ordre[rangs[0]]];
+  return garderLesEntrees(ordre);
 }

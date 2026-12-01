@@ -267,6 +267,25 @@
   list-style: none;
 }
 
+/* Les livres d'autres langues, repliés sous ceux de la langue de la classe (F16-AC45) */
+.autresLangues {
+  margin-top: 18px;
+}
+.autresLangues summary {
+  width: fit-content;
+  padding: 6px 0;
+  font-weight: 600;
+  color: var(--canard-fonce);
+  cursor: pointer;
+}
+.autresLangues summary:focus-visible {
+  outline: 2px solid var(--canard);
+  outline-offset: 3px;
+}
+.autresLangues[open] summary {
+  margin-bottom: 10px;
+}
+
 /* Un livre proposé : un objet-livre typographique à gauche, de quoi le choisir à droite */
 .propose {
   display: grid;

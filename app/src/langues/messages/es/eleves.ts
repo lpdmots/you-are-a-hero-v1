@@ -129,6 +129,7 @@ export const eleves: Catalogue["eleves"] = {
     aucunLivre: "Todavía no hay libros. Cuando {prof} proponga uno, estará aquí.",
     bibliotheque: "La biblioteca",
     bibliothequeAide: "Libros escritos por otras clases, elegidos para tu edad.",
+    autresLangues: "En otros idiomas",
     aChoix: "Libro con opciones · {n, plural, one {{passages} sección} other {{passages} secciones}}",
     aChoixSeul: "Libro con opciones",
     recit: "Historia · {n, plural, one {# capítulo} other {# capítulos}}",

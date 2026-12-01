@@ -12,10 +12,11 @@ import styles from "./bibliotheque.module.css";
 /**
  * Chercher, filtrer, trier (F15, « Liste, tri, filtres ») : la recherche dans le titre et la
  * présentation, l'âge des lecteurs, le type de récit, puis « Les plus récents » ou « Les plus
- * aimés ». Chaque changement remplace l'adresse, que la page relit : une recherche se partage.
+ * aimés » ; et, s'il y a des livres d'autres langues, le rayon de la page ou les leurs (F16-AC35).
+ * Chaque changement remplace l'adresse, que la page relit : une recherche se partage.
  * Sans JavaScript, le formulaire s'envoie tel quel.
  */
-export function Recherche({ demande, trouves, total }: { demande: Demande; trouves: number; total: number }) {
+export function Recherche({ demande, trouves, total, avecLangues }: { demande: Demande; trouves: number; total: number; avecLangues: boolean }) {
   const routeur = useRouter();
   const t = useTranslations("bibliotheque");
   const ici = cheminDansLaLangue(useLocale(), "/bibliotheque");
@@ -66,6 +67,15 @@ export function Recherche({ demande, trouves, total }: { demande: Demande; trouv
           <option value="classique">{t("typesAuPluriel.classique")}</option>
         </select>
       </label>
+      {avecLangues ? (
+        <label className={styles.filtre}>
+          <span className="vh">{t("recherche.langue")}</span>
+          <select name="langue" value={demande.autres ? "autres" : ""} onChange={(e) => aller({ ...courante.current, autres: e.target.value === "autres" })}>
+            <option value="">{t("recherche.dansLaLangue")}</option>
+            <option value="autres">{t("recherche.autresLangues")}</option>
+          </select>
+        </label>
+      ) : null}
       <div className={`bascule ${styles.tri}`} role="group" aria-label={t("recherche.trier")}>
         {(["recents", "aimes"] as const).map((tri) => (
           <button key={tri} type="button" aria-pressed={demande.tri === tri} data-choisi={demande.tri === tri || undefined} onClick={() => aller({ ...courante.current, tri })}>
