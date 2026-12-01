@@ -7011,7 +7011,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
     quelques dizaines de centimes) ; un rayon par langue et le filtre
     « Autres langues » (F16-AC35). Migration `langue_des_livres_publies`.
     *Dépend de 4 et 8. Preuve :* chaque rayon lu en local, avec ses livres.
-    **Construit en local le 1er décembre 2026** (autorisé le même jour pour ce lot seul, « on passe au lot 11 ? »), trois commits, rien
+    **Construit en local le 1er décembre 2026** (autorisé le même jour pour ce lot seul, « on passe au lot 11 ? »), quatre commits, rien
     poussé, rien appliqué à la vraie base, migration `langue_des_livres_publies` en base locale seulement :
     - *Livres :* « The Mist Ferry », « Die Nebelfähre », « El barco de la niebla », « Il traghetto della nebbia » ; « Bouquin
       Investigates / ermittelt / investiga / indaga » ; « The Hedgehog Who Wanted to See the Sea », « Der Igel, der das Meer sehen
