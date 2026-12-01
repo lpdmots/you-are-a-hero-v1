@@ -7042,7 +7042,7 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
     - *Dépense :* 0,36 dollar, les douze couvertures ; aucun autre appel payant.
     - *Écart à dire :* la commande groupée a été essayée une fois avec `--production` à blanc et une adresse fictive ; elle a lu la liste des comptes de
       la vraie base, sans rien écrire. La consigne était de ne pas y toucher.
-    - **Précisions prises en construisant, à confirmer par le porteur :**
+    - **Précisions prises en construisant, confirmées par le porteur le 1er décembre 2026** (« Oui, les huit ») — ne plus les lui soumettre :
       1. *Noms :* titres des fiches et des vidéos, Bouquin, Miette, Lou et Marius gardés ; les autres noms refaits (la chouette Plume / Daune / Pluma / Piuma ;
          Pépin devient Pip / Strubbel / Pepín / Puntino ; Jacasse, Chatter / Quassel / Cháchara / Ciarla).
       2. *« Autres langues »* remplace le rayon au lieu de s'y ajouter, et paraît aussi dans la bibliothèque française.

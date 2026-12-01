@@ -80,7 +80,7 @@ lot 9 » ; ses sept précisions confirmées par lui le 30 novembre 2026) ; **lot
 « Livres d'exemple et bibliothèque » autorisé et construit en local le 1er décembre 2026** (les trois livres réécrits dans quatre langues, leurs douze couvertures pour 0,36 dollar, menés au PDF définitif ; un rayon
 par langue et « Autres langues », deux livres d'accueil par langue, fiches de recherche accordées, commandes de mise en ligne à blanc, migration
 `langue_des_livres_publies` en base locale seulement, le français inchangé, rien poussé ; marche à suivre dans [app/README.md](app/README.md), « Langues,
-lot 11 ») ; ses précisions attendent le porteur ; le lot 12 attend son instruction.
+lot 11 ») ; ses huit précisions confirmées par le porteur le même jour ; le lot 12 attend son instruction.
 
 Parcours Playwright, 26 et 27 novembre 2026 : à la demande du porteur, la
 suite complète est rejouée, pour la première fois depuis le 10 novembre, et
