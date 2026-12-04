@@ -289,14 +289,14 @@ du porteur. Les commandes se lancent depuis `V1/app`, Docker ouvert ; celles qui
 
 ### Avant, sans effet sur le site (le porteur, dans l'ordre qu'il veut)
 
-- [ ] **Vercel, la place.** Usage, « Deployment Storage » : l'offre gratuite donne 10 Go pour tous les déploiements gardés, et un dépassement bloque les suivants
+- [x] **Vercel, la place.** *Fait le 4 décembre 2026 : « 1 day » pour les quatre sortes. Vercel a demandé d'abord l'appli d'authentification (obligatoire pour tous ses comptes au 20 janvier 2027) : posée, codes de secours gardés par le porteur ; adresse du compte passée de celle de son frère à la sienne.* Usage, « Deployment Storage » : l'offre gratuite donne 10 Go pour tous les déploiements gardés, et un dépassement bloque les suivants
   ([documentation](https://vercel.com/docs/deployment-storage)). Chaque déploiement portera environ 660 Mo de fichiers publics (230 aujourd'hui). Settings, Build and Deployment,
   Deployment Retention Policy : passer de 30 jours à 1 jour, pour les quatre sortes ; les trois dernières productions restent gardées de toute façon.
-- [ ] **Vercel, `onceuponaclassroom.com` et son `www` :** Settings, Domains, Edit, « Redirect to » en **307** au lieu de 308 : un 308 reste dans la mémoire des navigateurs qui l'ont vu.
-- [ ] **Amazon SES et OVH :** domaine d'envoi et `contact@onceuponaclassroom.com` (lot 6, points 1 à 3).
-- [ ] **Search Console et OVH :** la propriété `onceuponaclassroom.com` (lot 8, point 1).
-- [ ] **Stripe :** l'accès à Managed Payments (lot 7, points 1 et 2) ; l'essai (points 3 et 4) seulement s'il est accordé.
-- [ ] **Supabase :** les adresses de retour (lot 6, point 5).
+- [x] **Vercel, `onceuponaclassroom.com` et son `www` :** *fait le 4 décembre 2026, les deux répondent 307 (vérifié par `curl`).* Settings, Domains, Edit, « Redirect to » en **307** au lieu de 308 : un 308 reste dans la mémoire des navigateurs qui l'ont vu.
+- [x] **Amazon SES et OVH :** domaine d'envoi et `contact@onceuponaclassroom.com` (lot 6, points 1 à 3). *Fait les 3 et 4 décembre 2026 : identité SES `onceuponaclassroom.com` vérifiée (Easy DKIM 2048 et MAIL FROM `envoi`, « Réussi ») ; chez OVH, trois CNAME DKIM, MX et SPF de `envoi`, DMARC `quarantine` ; identifiants SMTP valables pour les deux domaines (`AmazonSesSendingAccess`, `Resource: *`) ; `contact@` par l'offre MX Plan « redirect » d'OVH (Emails, Gérer les redirections) vers `contact@iletaituneclasse.com`, essayée.*
+- [x] **Search Console et OVH :** la propriété `onceuponaclassroom.com` (lot 8, point 1). *Fait le 3 décembre 2026 : propriété « Domaine » validée, TXT `google-site-verification` à la racine, à ne pas retirer.*
+- [x] **Stripe :** l'accès à Managed Payments (lot 7, points 1 et 2) ; l'essai (points 3 et 4) seulement s'il est accordé. *3 décembre 2026 : Managed Payments activé en mode réel sans examen (catégorie par défaut du compte : SaaS ; premier produit « 100 étoiles », 5 € ponctuel, que le site n'utilise pas ; « Intégration existante ») ; adresse d'assistance déjà `contact@iletaituneclasse.com`. 4 décembre 2026 : activé aussi en mode test ; la clé restreinte réelle a déjà les droits voulus (Checkout Sessions en écriture compris), rien à y ajouter ; essai fait en local avec la clé de test : compte anglais au Royaume-Uni, page de Stripe (Link) en anglais, 5,00 € dont 0,83 € de TVA, retour au site, 30 → 130 ✦, vente notée `marchand`, `GB`, taxe 83 ; réglage local et compte d'essai remis comme avant.*
+- [x] **Supabase :** les adresses de retour (lot 6, point 5). *Fait le 4 décembre 2026 : les trois adresses de `onceuponaclassroom.com` ajoutées, Site URL et anciennes adresses gardées.*
 
 ### Moment 1 — le code, langues fermées
 
