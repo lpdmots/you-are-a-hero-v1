@@ -355,6 +355,8 @@ déploiement à la main (« Promote ») une fois corrigé. Ne jamais restaurer l
 
 ### Moment 2 — ouvrir
 
+*Fait le 4 décembre 2026 au soir, le jour même du moment 1, sur sa décision : vraie base sauvegardée, douze livres chargés, publiés et posés sur les accueils ; variables, domaines et « Redeploy » chez Vercel ; hook d'envoi allumé et essayé ; inscription allemande essayée (courriel en allemand de `no-reply@onceuponaclassroom.com`, retour au site allemand, Google) ; « Ventes hors de l'Union » allumé. Deux défauts vus à l'ouverture, corrigés et en ligne (`285a4f1e`) : le plan du site des langues en erreur 500 chez Vercel (un dossier `sitemap.xml` sous `[langue]` n'y est pas servi, d'où `[langue]/moteurs/plan-du-site`), et la déconnexion qui ramenait à l'accueil anglais. Search Console (point 10) confié au porteur le même soir.*
+
 Le moment 1 est en ligne depuis un jour au moins, sans incident ; les cases « Avant » sont cochées (sans Stripe ni SES, voir plus bas).
 
 1. *Claude ou lui :* `npm run sauvegarder`. Charger les livres, encore privés dans son compte (lot 11) :
