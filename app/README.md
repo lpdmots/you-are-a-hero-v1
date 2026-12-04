@@ -300,6 +300,8 @@ du porteur. Les commandes se lancent depuis `V1/app`, Docker ouvert ; celles qui
 
 ### Moment 1 — le code, langues fermées
 
+*Fait le 4 décembre 2026 : vérifications vertes, sauvegarde de la nuit passée et vraie base sauvegardée, les neuf migrations appliquées, `main` poussé en un seul envoi jusqu'à `e2af4f8e`, déploiement « Ready », `verifier:production` en ordre, tour du site fait avec le porteur ; aucune image à compléter pour `bibliotheque:mots` ; les quatre gabarits posés chez Supabase, avec les sujets courts du lot 6, point 4.*
+
 Ce que le site français gagne aussitôt, et rien d'autre : la fiche « Recherche sur Les passeurs de brume » aux bons numéros ; la page « Écrire en langue étrangère », au pied et sous une
 question de l'« Aide » ; « Langue et papier » dans « Mon compte », la ligne « Livre en français · Modifier » d'un nouveau projet, « Écrans des élèves en français » d'une classe ; les trois retouches des courriels
 (lot 6, point 4) ; la ligne « le pays de l'acheteur » de la Confidentialité. Aucune adresse, aucun lien ni `hreflang` des langues (vérifié, plan, lot 12).
@@ -442,7 +444,10 @@ les points 5 à 8 se font à l'ouverture, à leur place dans [« Langues : mettr
    contenu de « Confirm signup » (`confirmation.html`), « Reset password »
    (`recovery.html`), « Change email address » (`email_change.html`) et « Magic Link »
    (`compte_existant.html`) ; les sujets sont dans `supabase/config.toml`, sans leurs
-   apostrophes. Un compte français lit les mêmes courriels qu'avant, à trois
+   apostrophes. **Supabase refuse un sujet de plus de 255 caractères** (ceux de `config.toml` en
+   font 440 à 520) : y coller une forme courte, français pour un compte français, anglais pour les autres, par exemple
+   `{{ if eq (printf "%v" .Data.langue) "en" "de" "es" "it" }}Choose a new password — Once Upon a Classroom{{ else }}Choisir un nouveau mot de passe — Il était une classe{{ end }}`.
+   Le corps reste en cinq langues ; une fois le hook allumé (point 7), les gabarits ne servent plus que de secours. Posés ainsi le 4 décembre 2026. Un compte français lit les mêmes courriels qu'avant, à trois
    retouches près, qu'il a demandées : le pied sur une ligne de plus, la phrase du lien à
    copier qui ne se coupe plus au milieu d'un mot, et les deux liens du changement d'adresse.
 5. **Supabase, les adresses de retour** (Authentication, URL Configuration) : garder Site URL
