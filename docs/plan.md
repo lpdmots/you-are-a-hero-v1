@@ -7113,6 +7113,42 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
   vente hors de l'Union si Managed Payments ; aucun domaine acheté.
 - **À régler avant d'ouvrir :** les cases « Avant » de `app/README.md`, « Langues : mettre en ligne », et sa demande pour chacun des deux moments.
 
+### Livre payant hors du français (F14, 4 décembre 2026)
+
+Demandé par le porteur le soir de l'ouverture des langues (« en français ça
+reste gratuit, mais à l'étranger, c'est payant avec le pass ») ; entretien
+court, ses trois réponses sur recommandation (« ok reco ») ; règle en
+[F14](specifications.md#f14-livre-payant-hors-du-francais), F14-AC79.
+**Construit en local le 4 décembre 2026,** un commit, rien poussé :
+
+- migration `livre_payant_hors_du_francais` (base locale seulement) : le
+  second interrupteur, allumé par la migration ; la marque « sans limite »
+  posée d'après la langue du compte à la création du projet ; les limites
+  valent avec l'un des deux livres payants ; les marques déjà posées gardées ;
+- l'offre se lit pour une langue (`offreActuelle(langue)`, `lireOffre`) :
+  celle de la page publique, ou celle du compte de l'adulte ;
+- l'interrupteur dans l'administration ;
+- là où le pass ne se vend pas, « Continuer sans payer » : le projet reçoit
+  la marque, sans paiement (`acheterLePass`, `Achat.tsx`) ;
+- le pass part chez Stripe avec `txcd_10103000` (SaaS, usage personnel,
+  vérifié dans la documentation de Stripe le 4 décembre 2026), les
+  recharges avec `txcd_10105001` ;
+- textes : les conditions d'utilisation disent le livre gratuit ou gratuit
+  jusqu'à 40 scènes avec son pass, selon ce qui vaut là où elles se lisent
+  (daté du 4 décembre 2026 dans ce cas) ; hors du français, la description
+  de l'accueil, sa ligne de garanties, la description de la page des
+  professeurs de langue et `llms.txt` disent « gratuit pour commencer » au
+  lieu de « gratuit » ; l'accueil, l'« Aide » et la page de l'auteur seul
+  basculent d'eux-mêmes sur leurs textes du pass, déjà traduits.
+
+Tests : `npm run verifier`, `npm run test:base` (F14-AC79 contre la base).
+Aucun parcours Playwright, faute de demande.
+
+**Mise en ligne, à sa demande :** sauvegarder la vraie base, appliquer la
+migration (elle allume l'interrupteur), puis pousser le code. Entre les deux,
+quelques minutes où un projet d'un compte d'une autre langue naît avec ses
+limites sans que l'écran les annonce encore : sans conséquence.
+
 ## Hors de la première livraison
 
 - **F01 :** conversion des modes d'un projet ; plusieurs enseignants sur un

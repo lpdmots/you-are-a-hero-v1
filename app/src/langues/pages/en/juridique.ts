@@ -15,6 +15,7 @@ const conditions: Juridique["conditions"] = {
   titre: "Terms of use",
   chapeau: "What you can expect from Once Upon a Classroom, and what the tool expects from you.",
   misAJour: "8 November 2026",
+  misAJourSiLivrePayant: "4 December 2026",
   misAJourSiMarchand: "29 November 2026",
   sections: [
     {
@@ -22,8 +23,13 @@ const conditions: Juridique["conditions"] = {
       paragraphes: [
         "Once Upon a Classroom is an online tool for writing a book, alone or with a class: preparing the story, getting pupils to write, reviewing, laying out the book, printing it and sharing it.",
         `It is published and sold by ${EDITEUR_NOM}, ${EDITEUR.adresse}, SIRET ${EDITEUR.siret}; contact details are in the legal notice.`,
+      ],
+      siLivreGratuit: [
         "The tool is free, with no limit on scenes or images. Optional artificial intelligence tools are used with stars: a new account comes with some to try them, and top-ups of stars can be bought.",
         "The publisher may later add an optional paid plan for new books.",
+      ],
+      siLivrePayant: [
+        "The tool is free up to 40 scenes and 10 images per book. A book pass, paid once for a book, lifts these limits for that book and comes with stars. Optional artificial intelligence tools are used with stars: a new account comes with some to try them, and top-ups of stars can be bought.",
       ],
     },
     {

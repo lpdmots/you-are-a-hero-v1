@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 import { choisirPourLAccueil, echangerLesLivres } from "@/serveur/accueil";
 import { LANGUES_DES_MOTS, accepterLImage, changerLesMots, refuserLImage, retirerDeLaBibliotheque } from "@/serveur/bibliotheque";
 import { estUuid } from "@/serveur/recit";
-import { exigerLePorteur, offrirDesEtoiles, offrirUnPass, partageDuLien, reglerLeLivrePayant, reglerLeMarchand, reglerLePaiement, retirerLePartage } from "@/serveur/administration";
+import { exigerLePorteur, offrirDesEtoiles, offrirUnPass, partageDuLien, reglerLeLivrePayant, reglerLeLivrePayantHorsDuFrancais, reglerLeMarchand, reglerLePaiement, retirerLePartage } from "@/serveur/administration";
 
 /**
  * Les gestes de l'administration (F14-AC22 à AC25). Chacun revérifie que c'est le porteur : un
@@ -23,6 +23,12 @@ export async function basculerLePaiement(ouvert: boolean): Promise<void> {
 export async function basculerLeLivrePayant(payant: boolean): Promise<void> {
   await exigerLePorteur();
   await reglerLeLivrePayant(payant);
+  revalidatePath("/", "layout");
+}
+
+export async function basculerLeLivrePayantHorsDuFrancais(payant: boolean): Promise<void> {
+  await exigerLePorteur();
+  await reglerLeLivrePayantHorsDuFrancais(payant);
   revalidatePath("/", "layout");
 }
 

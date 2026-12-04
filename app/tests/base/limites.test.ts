@@ -4,21 +4,25 @@ import { creerChapitre, creerEnseignant, creerPartie, creerProjet, creerScene, n
 
 /**
  * Étape 9, lot 4 : les limites gratuites et le pass (F14-AC12 à AC17), contre la vraie base
- * locale ; le livre gratuit du 8 novembre 2026 (F14-AC54). Les interrupteurs « Paiement ouvert » et
- * « Livre payant » sont globaux : chaque essai les règle, et ils sont remis comme ils étaient à la fin.
+ * locale ; le livre gratuit du 8 novembre 2026 (F14-AC54) ; le livre payant hors du français (F14-AC79). Les
+ * interrupteurs « Paiement ouvert », « Livre payant » et « Livre payant hors du français » sont globaux : chaque essai
+ * les règle, et ils sont remis comme ils étaient à la fin.
  */
 
 let bernard: Adulte;
-let avant: { p: boolean; l: boolean };
+let avant: { p: boolean; l: boolean; h: boolean };
 beforeAll(async () => {
   bernard = await creerEnseignant("M. Bernard");
-  [avant] = await sql<{ p: boolean; l: boolean }>("select paiement_ouvert as p, livre_payant as l from public.reglages_application");
+  [avant] = await sql<{ p: boolean; l: boolean; h: boolean }>(
+    "select paiement_ouvert as p, livre_payant as l, livre_payant_hors_du_francais as h from public.reglages_application",
+  );
+  await sql("update public.reglages_application set livre_payant_hors_du_francais = false");
 });
 // Éteint avant chaque essai aussi : l'état laissé par une autre séance ne compte pas
 beforeEach(() => interrupteur(false));
 afterEach(() => interrupteur(false));
 afterAll(async () => {
-  await sql("update public.reglages_application set paiement_ouvert = $1, livre_payant = $2", [avant.p, avant.l]);
+  await sql("update public.reglages_application set paiement_ouvert = $1, livre_payant = $2, livre_payant_hors_du_francais = $3", [avant.p, avant.l, avant.h]);
   await nettoyer();
 });
 
@@ -184,5 +188,64 @@ describe("Le livre gratuit, l'IA payante (F14-AC54)", () => {
     await bernard.base.from("projets").update({ sans_limite: true }).eq("id", m);
     expect((await sql<{ s: boolean }>("select sans_limite as s from public.projets where id = $1", [m]))[0].s).toBe(false);
     expect(await limites(m)).toMatchObject({ limite: true });
+  });
+});
+
+describe("Le livre payant hors du français (F14-AC79)", () => {
+  let taylor: Adulte;
+  const limitesDe = async (a: Adulte, projet: string) => {
+    const { data } = await a.base.rpc("limites_du_projet", { p_projet: projet });
+    return (Array.isArray(data) ? data[0] : data) as { limite: boolean; pass: boolean; scenes: number };
+  };
+  const marque = async (projet: string) => (await sql<{ s: boolean }>("select sans_limite as s from public.projets where id = $1", [projet]))[0].s;
+  beforeAll(async () => {
+    taylor = await creerEnseignant("Ms Taylor");
+    await sql("update public.enseignants set langue = 'en' where id = $1", [taylor.id]);
+  });
+  afterEach(() => sql("update public.reglages_application set livre_payant_hors_du_francais = false"));
+
+  it("F14-AC79 — un compte anglais a ses limites, un compte français n'en a pas, même pour un livre en anglais ; un projet né avant reste sans limite", async () => {
+    await sql("update public.reglages_application set paiement_ouvert = true, livre_payant = false, livre_payant_hors_du_francais = false");
+    const avantDAllumer = (await creerProjet(taylor, "personnel", "choix", "The marsh")).id;
+    expect(await marque(avantDAllumer)).toBe(true);
+    await sql("update public.reglages_application set livre_payant_hors_du_francais = true");
+    expect(await limitesDe(taylor, avantDAllumer)).toMatchObject({ limite: false });
+    const sien = (await creerProjet(taylor, "personnel", "choix", "The forest")).id;
+    expect(await marque(sien)).toBe(false);
+    expect(await limitesDe(taylor, sien)).toMatchObject({ limite: true, pass: false });
+    const { chapitreId } = await creerPartie(taylor, sien, "The crossing", "The last ferry");
+    const [{ n }] = await sql<{ n: number }>("select scenes_gratuites as n from public.reglages_application");
+    await sql("update public.reglages_application set scenes_gratuites = prive.scenes_du_projet($1) + 1", [sien]);
+    try {
+      expect((await taylor.base.rpc("creer_scene", { p_chapitre: chapitreId })).error).toBeNull();
+      expect((await taylor.base.rpc("creer_scene", { p_chapitre: chapitreId })).error?.code).toBe("LIM01");
+    } finally {
+      await sql("update public.reglages_application set scenes_gratuites = $1", [n]);
+    }
+    const deBernard = (await creerProjet(bernard, "personnel", "choix", "The lighthouse")).id;
+    await sql("update public.projets set langue = 'en-GB' where id = $1", [deBernard]);
+    expect(await marque(deBernard)).toBe(true);
+    expect(await limites(deBernard)).toMatchObject({ limite: false });
+  });
+
+  it("F14-AC79 — changer la langue du compte ne change pas un projet déjà créé ; vente fermée, aucune limite", async () => {
+    await sql("update public.reglages_application set paiement_ouvert = true, livre_payant = false, livre_payant_hors_du_francais = true");
+    const projet = (await creerProjet(taylor, "personnel", "choix", "The island")).id;
+    await sql("update public.enseignants set langue = 'fr' where id = $1", [taylor.id]);
+    try {
+      expect(await limitesDe(taylor, projet)).toMatchObject({ limite: true });
+      expect(await marque((await creerProjet(taylor, "personnel", "choix", "L'île")).id)).toBe(true);
+    } finally {
+      await sql("update public.enseignants set langue = 'en' where id = $1", [taylor.id]);
+    }
+    await sql("update public.reglages_application set paiement_ouvert = false");
+    expect(await limitesDe(taylor, projet)).toMatchObject({ limite: false });
+  });
+
+  it("F14-AC79 — interrupteur éteint, les projets d'un compte anglais naissent sans limite", async () => {
+    await sql("update public.reglages_application set paiement_ouvert = true, livre_payant = false, livre_payant_hors_du_francais = false");
+    const projet = (await creerProjet(taylor, "personnel", "choix", "The cave")).id;
+    expect(await marque(projet)).toBe(true);
+    expect(await limitesDe(taylor, projet)).toMatchObject({ limite: false });
   });
 });

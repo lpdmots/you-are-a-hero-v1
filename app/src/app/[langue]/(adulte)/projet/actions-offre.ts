@@ -24,7 +24,7 @@ export async function offreDuProjet(projetId: string): Promise<OffreDuProjet | n
   if (!estUuid(projetId)) return null;
   const { data: projet } = await e.supabase.from("projets").select("id, titre, image_id, visuel_choisi, visuel_defaut").eq("id", projetId).maybeSingle();
   if (!projet) return null;
-  const [offre, limites] = await Promise.all([offreActuelle(), limitesDuProjet(e.supabase, projetId)]);
+  const [offre, limites] = await Promise.all([offreActuelle(e.langue), limitesDuProjet(e.supabase, projetId)]);
   if (!offre.livrePayant || !limites) return null;
   return {
     projetId, titre: projet.titre as string, limites, offre,

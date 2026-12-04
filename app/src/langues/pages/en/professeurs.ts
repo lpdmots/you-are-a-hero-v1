@@ -3,7 +3,7 @@ import type { PagesPubliques } from "../fr";
 export const professeurs: PagesPubliques["professeurs"] = {
   titre: "Write a gamebook in French, Spanish or German with your class",
   grandTitre: "Write a gamebook in French with your class",
-  description: "Your pupils write a gamebook in French, Spanish, German or Italian. Screens in English, the book in the language you teach. Free.",
+  description: "Your pupils write a gamebook in French, Spanish, German or Italian. Screens in English, the book in the language you teach. Free to start.",
   chapeau: "Or in Spanish, German or Italian: the book is written in the language you teach, the screens stay in English.",
   lien: "Write in a foreign language",
   creerUnCompte: "Create an account",

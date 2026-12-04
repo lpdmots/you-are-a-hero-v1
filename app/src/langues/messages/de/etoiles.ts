@@ -25,6 +25,8 @@ export const etoiles: Catalogue["etoiles"] = {
     pourquoi: "Die Steuern hängen von Ihrem Land ab.",
     marchand: "Verkauf über Link, einen Dienst von Stripe, der sich um die Steuern Ihres Landes kümmert. Der Preis kann in Ihrer Währung erscheinen.",
     refus: "Sterne sind in diesem Land noch nicht erhältlich.",
+    refusPass: "Der Buchpass ist in diesem Land noch nicht erhältlich. Dieses Buch bleibt unbegrenzt, ohne dass Sie etwas bezahlen.",
+    sansPayer: "Ohne Bezahlung weiter",
   },
   pass: {
     nom: "Buchpass",

@@ -28,7 +28,7 @@ export default async function MesProjets({ searchParams }: { searchParams: Promi
   const [projets, avancements, avecPass] = await Promise.all([
     mesProjets(enseignant),
     avancementDesProjets(enseignant),
-    projetsAvecPass(enseignant.supabase, enseignant.createur),
+    projetsAvecPass(enseignant.supabase, enseignant.createur, enseignant.langue),
   ]);
 
   if (!projets.length) {

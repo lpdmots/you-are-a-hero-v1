@@ -11,5 +11,5 @@ export const revalidate = 300;
 export async function GET(_requete: Request, { params }: { params: Promise<{ langue: string }> }): Promise<Response> {
   const { langue } = await params;
   if (!estLangue(langue) || langue === "fr" || !languesOuvertes()) return new Response(null, { status: 404 });
-  return new Response(llmsTxt(await offreActuelle(), lesDeuxSites(), langue, true), { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
+  return new Response(llmsTxt(await offreActuelle(langue), lesDeuxSites(), langue, true), { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
 }

@@ -1,20 +1,24 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { lireOffre, type Limites, type Offre } from "@/domaine/offre";
+import type { Langue } from "@/langues/langues";
 import { clientService } from "./supabase";
 
-/** Les réglages de l'offre, lisibles de tous (F14-AC21). */
-export async function offreActuelle(base: SupabaseClient = clientService()): Promise<Offre> {
+/**
+ * Les réglages de l'offre, lisibles de tous (F14-AC21), pour une langue : celle de la page publique, ou celle du
+ * compte de l'adulte, qui dit si le livre est payant (F14-AC79).
+ */
+export async function offreActuelle(langue: Langue, base: SupabaseClient = clientService()): Promise<Offre> {
   const { data } = await base.from("reglages_application").select("*").maybeSingle();
-  return lireOffre(data);
+  return lireOffre(data, langue);
 }
 
 /**
  * Les projets de l'adulte qui ont leur pass, pour la marque de « Mes projets » : vide tant que
  * le livre est gratuit et pour le porteur, dont les projets n'ont pas de limite.
  */
-export async function projetsAvecPass(base: SupabaseClient, createur: boolean): Promise<Set<string>> {
-  if (createur || !(await offreActuelle()).livrePayant) return new Set();
+export async function projetsAvecPass(base: SupabaseClient, createur: boolean, langue: Langue): Promise<Set<string>> {
+  if (createur || !(await offreActuelle(langue)).livrePayant) return new Set();
   const { data } = await base.from("passes").select("projet_id");
   return new Set((data ?? []).map((p) => p.projet_id as string));
 }

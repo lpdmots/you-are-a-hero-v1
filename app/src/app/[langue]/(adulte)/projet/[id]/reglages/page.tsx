@@ -27,7 +27,7 @@ export default async function Page({ params }: Props) {
   const deClasse = projet.organisation === "classe";
   const tm = await getTranslations("metier");
   const [classes, plan, offre, limites] = await Promise.all([
-    deClasse ? mesClasses(enseignant) : Promise.resolve([]), planDe(enseignant, projet.id), offreActuelle(), limitesDuProjet(enseignant.supabase, projet.id),
+    deClasse ? mesClasses(enseignant) : Promise.resolve([]), planDe(enseignant, projet.id), offreActuelle(enseignant.langue), limitesDuProjet(enseignant.supabase, projet.id),
   ]);
   return (
     <div className="page">

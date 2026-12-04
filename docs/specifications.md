@@ -12654,6 +12654,49 @@ les révisions qui suivent :
   [design](design.md#accueil-en-livre-jeu-22-octobre-2026), « Textes de
   l'accueil revus le 8 novembre 2026 »).
 
+<a id="f14-livre-payant-hors-du-francais"></a>
+
+- **Le livre payant hors du français.** Décidé par le porteur le 4 décembre
+  2026, le soir de l'ouverture des langues ([F16](#f16--langues)) : « en
+  français ça reste gratuit, mais à l'étranger, c'est payant avec le pass »,
+  ses trois réponses sur recommandation (« ok reco »).
+  - **« À l'étranger » se lit à la langue du compte,** autre que le français,
+    au moment où le projet se crée. Un professeur de langue français qui écrit
+    un livre en anglais, un francophone hors de France sur
+    `iletaituneclasse.com` restent gratuits ; changer ensuite la langue du
+    compte ne change pas un projet déjà créé. Un compte qui passerait au
+    français pour créer un projet sans limite le peut : faille jugée
+    négligeable. Écartés : la langue du livre, qui ferait payer le professeur
+    de langue français que vise la page des professeurs de langue
+    (F16-AC40) ; le pays, qu'on ne connaît qu'à l'achat.
+  - **Un second interrupteur, « Livre payant hors du français »,** dans
+    l'administration, allumé dès la mise en ligne. « Livre payant » garde son
+    sens, partout, le français compris ; les deux ne valent qu'avec
+    « Paiement ouvert ». Un projet né d'un compte d'une autre langue pendant
+    qu'il est allumé n'a pas la marque « sans limite » : il a ses limites
+    (40 scènes, 10 images) et son pass (20 €, 400 étoiles), aux mêmes prix,
+    en euros partout. Un projet né d'un compte français garde la marque, comme
+    depuis le 8 novembre 2026. Écarté : un réglage par langue, inutile pour
+    quatre langues traitées pareil.
+  - **Les projets déjà marqués la gardent.** Ceux qu'un compte d'une autre
+    langue a créés entre l'ouverture et la mise en ligne de cette règle sont
+    nés pendant que leur site disait le livre gratuit : ils restent sans
+    limite.
+  - **Ce que chaque site dit.** Les pages publiques et les textes juridiques
+    anglais, allemands, espagnols et italiens présentent le livre gratuit
+    jusqu'à 40 scènes et 10 images, puis le pass ; les pages françaises
+    gardent « Offert aux collègues… ». Les écrans de l'adulte suivent la
+    langue de son compte.
+  - **Là où le pass ne se vend pas,** un livre n'est jamais bloqué sans issue.
+    Quand l'acheteur d'un pass déclare un pays où la vente lui est refusée
+    (le marchand ne le couvre pas, F16.7), le livre passe sans limite, sans
+    rien payer : « Le pass ne se vend pas encore dans ce pays. Ce livre reste
+    sans limite, sans rien payer. » Mentir sur son pays le permet : l'enjeu
+    est faible. Écartée : la limite bloquante dans ces pays.
+  - **Le pass part chez Stripe avec la catégorie de taxe des logiciels en
+    ligne à usage personnel** (`txcd_10103000`, SaaS), les étoiles gardant
+    celle des aides IA (`txcd_10105001`).
+
 - **Ouverture possible sans encaissement.** L'application peut s'ouvrir à
   d'autres enseignants avant que rien ne s'encaisse. Tout est construit en
   une fois, paiement compris (« plus simple à coder que patcher par
@@ -13850,6 +13893,22 @@ découvre l'outil, et le porteur, administrateur.
   « Livre payant », alors « Le marais », créé avant, reste sans limite et sans pass, et un projet
   créé ensuite a ses limites ; « Livre payant » allumé et « Paiement ouvert » éteint, aucune
   limite ne vaut ; M. Bernard ne change pas la marque « sans limite » de ses projets.
+- **F14-AC79 — Le livre payant hors du français** (décidé par le porteur le
+  4 décembre 2026) : étant donné « Paiement ouvert » et « Livre payant hors du
+  français » allumés, « Livre payant » éteint, lorsque Ms Taylor, compte en
+  anglais, crée un projet, alors il n'a pas la marque « sans limite » : à
+  40 scènes, rien n'est créé et elle lit ce que le pass lève, à 20 € ; lorsque
+  M. Bernard, compte en français, crée un projet, alors il a la marque et
+  aucune limite, même s'il écrit le livre en anglais ; le projet que Ms Taylor
+  avait créé avant que l'interrupteur s'allume reste sans limite ; lorsqu'elle
+  passe son compte en français, son projet garde ses limites. L'accueil de
+  `onceuponaclassroom.com` dit le livre gratuit jusqu'à 40 scènes et le pass,
+  celui d'`iletaituneclasse.com` « Offert aux collègues… ». Lorsque Ms Taylor
+  achète le pass et déclare le Chili, que le marchand ne couvre pas, alors
+  rien ne se paie, son livre passe sans limite et elle lit « The pass isn’t on
+  sale in this country yet. This book stays unlimited, at no cost. » ; lorsqu'elle déclare le Royaume-Uni, la page de Stripe
+  s'ouvre, avec la catégorie de taxe SaaS. Interrupteur éteint, ses projets
+  naissent sans limite, comme depuis le 8 novembre 2026.
 
 *Référencement et mesure (décidés le 24 octobre 2026)*
 
@@ -14885,6 +14944,12 @@ Pris par défaut, sans objection :
   direct partout ; une telle vente n'est ni à vérifier dans l'administration, ni
   comptée dans les 10 000 € de l'Union hors de France ; ce qui est à vérifier se
   juge à l'achat, d'après ce qui est ouvert alors.
+
+- **Le livre payant hors du français, décidé par le porteur le 4 décembre 2026**
+  ([F14](#f14-livre-payant-hors-du-francais), F14-AC79) : un compte d'une autre
+  langue que le français crée ses projets avec les limites et le pass ; là où le
+  pass ne se vend pas, le livre passe sans limite, sans rien payer ; le pass part
+  chez le marchand avec la catégorie de taxe SaaS (`txcd_10103000`).
 
 ### F16.8 — Contenus publics, référencement et bibliothèque
 

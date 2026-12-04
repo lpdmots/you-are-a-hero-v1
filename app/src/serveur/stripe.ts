@@ -34,8 +34,11 @@ export const LANGUES_DE_STRIPE: Record<Langue, string> = { fr: "fr", en: "en-GB"
 
 /** Managed Payments demande cette version de l'API, ou une plus récente que « 2025-03-31.basil ». */
 const VERSION_DU_MARCHAND = "2026-04-22.dahlia";
-/** Le code de taxe des étoiles et du pass : des aides IA en ligne, à usage personnel, admis par Managed Payments. */
-export const CODE_DE_TAXE = "txcd_10105001";
+/**
+ * Les codes de taxe, admis par Managed Payments : les étoiles sont des aides IA en ligne, à usage personnel ; le
+ * pass, un logiciel en ligne (SaaS) à usage personnel, qui lève les limites d'un livre (F14-AC79).
+ */
+export const CODES_DE_TAXE = { recharge: "txcd_10105001", pass: "txcd_10103000" } as const;
 
 export type Achat = { achat: "pass"; projetId: string } | { achat: "recharge" };
 export type Commande = Achat & {
@@ -105,7 +108,7 @@ export function parametresDeLaSession(c: Commande): Record<string, string> {
           // paramètres lui sont refusés. La taxe du pays est comprise dans le prix, qui ne change pas.
           "managed_payments[enabled]": "true",
           "line_items[0][price_data][tax_behavior]": "inclusive",
-          "line_items[0][price_data][product_data][tax_code]": CODE_DE_TAXE,
+          "line_items[0][price_data][product_data][tax_code]": CODES_DE_TAXE[c.achat],
           "metadata[voie]": "marchand",
         }
       : {
@@ -232,7 +235,7 @@ export async function inscrireLePaiement(s: SessionPayee): Promise<boolean> {
   const voie = s.voie ?? "direct";
   // Jugée maintenant, d'après ce qui est ouvert : sans pays lu, il n'y a rien à juger (F16-AC30)
   const aVerifier = s.pays
-    ? voieAVerifier(voie, s.pays, s.langue ?? null, { marchand: (await offreActuelle()).marchandHorsUnion, langues: languesOuvertes() })
+    ? voieAVerifier(voie, s.pays, s.langue ?? null, { marchand: (await offreActuelle("fr")).marchandHorsUnion, langues: languesOuvertes() })
     : false;
   const { data, error } = await clientService().rpc("enregistrer_paiement", {
     p_session: s.id, p_enseignant: s.enseignant, p_achat: s.achat, p_projet: s.projet, p_montant: s.montant,

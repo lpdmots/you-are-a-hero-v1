@@ -9,7 +9,7 @@ import { imagesARelire } from "@/serveur/bibliotheque";
 import { nombreDeLivresARelire } from "@/serveur/relecture-des-livres";
 import { nombreDeSignalements } from "@/serveur/signalements";
 import {
-  basculerLeLivrePayant, basculerLeMarchand, basculerLePaiement, chercherLePartage, choisirPourLAccueilAdmin, echangerLesLivresAdmin, retirerPartage,
+  basculerLeLivrePayant, basculerLeLivrePayantHorsDuFrancais, basculerLeMarchand, basculerLePaiement, chercherLePartage, choisirPourLAccueilAdmin, echangerLesLivresAdmin, retirerPartage,
 } from "./actions";
 import styles from "./admin.module.css";
 import { FUSEAU_PAR_DEFAUT } from "@/langues/formats";
@@ -128,6 +128,24 @@ export default async function Administration({ searchParams }: { searchParams: P
           </span>
           <button type="submit" className="btn btn--petit">
             {t.livrePayant ? "Éteindre" : "Allumer"}
+          </button>
+        </form>
+        {/* Hors du français : les comptes d'une autre langue ; les projets déjà créés gardent leur marque (F14-AC79) */}
+        <form action={basculerLeLivrePayantHorsDuFrancais.bind(null, !t.livrePayantHorsDuFrancais)} className={styles.interrupteur}>
+          <span>
+            Livre payant hors du français : <strong>{t.livrePayantHorsDuFrancais ? "allumé" : "éteint"}</strong>
+            <small>
+              {t.livrePayant
+                ? " — sans effet de plus : le livre est payant partout."
+                : !t.livrePayantHorsDuFrancais
+                  ? " — livre gratuit pour les comptes de toutes les langues."
+                  : t.paiementOuvert
+                    ? " — limites et pass pour les nouveaux projets des comptes anglais, allemands, espagnols et italiens."
+                    : " — sans effet tant que le paiement est éteint."}
+            </small>
+          </span>
+          <button type="submit" className="btn btn--petit">
+            {t.livrePayantHorsDuFrancais ? "Éteindre" : "Allumer"}
           </button>
         </form>
         {t.ventesDansLUnion ? (

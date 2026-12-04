@@ -58,7 +58,7 @@ export default async function AuteurSeul({ params }: Props) {
   setRequestLocale(langue);
   const { auteurSeul: t } = PAGES[langue];
   const vers = (interne: string) => cheminDansLaLangue(langue, interne);
-  const offre = await offreActuelle();
+  const offre = await offreActuelle(langue);
   return (
     <main className={s.page}>
       <header className={s.titre}>

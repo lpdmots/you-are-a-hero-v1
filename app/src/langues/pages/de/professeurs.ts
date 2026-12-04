@@ -4,7 +4,7 @@ import type { PagesPubliques } from "../fr";
 export const professeurs: PagesPubliques["professeurs"] = {
   titre: "Mit der Klasse ein Spielbuch auf Englisch schreiben",
   grandTitre: "Mit der Klasse ein Spielbuch auf Englisch schreiben",
-  description: "Ihre Klasse schreibt ein Spielbuch auf Englisch, Französisch, Spanisch oder Italienisch. App auf Deutsch, Buch in der Fremdsprache. Kostenlos.",
+  description: "Ihre Klasse schreibt ein Spielbuch auf Englisch, Französisch, Spanisch oder Italienisch. App auf Deutsch, Buch in der Fremdsprache. Kostenlos starten.",
   chapeau: "Oder auf Französisch, Spanisch oder Italienisch: Das Buch entsteht in der Sprache, die Sie unterrichten, die App selbst bleibt auf Deutsch.",
   lien: "In einer Fremdsprache schreiben",
   creerUnCompte: "Konto anlegen",

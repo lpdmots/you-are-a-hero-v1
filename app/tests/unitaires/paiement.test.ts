@@ -5,7 +5,7 @@ import { CATALOGUES } from "@/langues/catalogues";
 import { LANGUES, type Langue } from "@/langues/langues";
 import { siteDeLaRequete } from "@/serveur/langues";
 import { voieDeLAchat } from "@/serveur/vente";
-import { CODE_DE_TAXE, RENONCIATION, avisVerifie, lireLaSession, parametresDeLaSession, signerUnAvis } from "@/serveur/stripe";
+import { CODES_DE_TAXE, RENONCIATION, avisVerifie, lireLaSession, parametresDeLaSession, signerUnAvis } from "@/serveur/stripe";
 
 const requete = vi.hoisted(() => ({ pays: null as string | null }));
 vi.mock("next/headers", () => ({ headers: async () => new Headers(requete.pays ? { "x-vercel-ip-country": requete.pays } : {}) }));
@@ -177,11 +177,17 @@ describe("Hors de l'Union, le marchand officiel (F16-AC30)", () => {
     const p = recharge("en", "marchand", "GB");
     expect(p["managed_payments[enabled]"]).toBe("true");
     expect(p["line_items[0][price_data][tax_behavior]"]).toBe("inclusive");
-    expect(p["line_items[0][price_data][product_data][tax_code]"]).toBe(CODE_DE_TAXE);
+    expect(p["line_items[0][price_data][product_data][tax_code]"]).toBe(CODES_DE_TAXE.recharge);
     expect([p["line_items[0][price_data][unit_amount]"], p["line_items[0][price_data][currency]"]]).toEqual(["500", "eur"]);
     expect([p["metadata[voie]"], p["metadata[pays]"]]).toEqual(["marchand", "GB"]);
     expect(Object.keys(p).filter((k) => /^(invoice_creation|adaptive_pricing|automatic_tax|payment_method|consent_collection|custom_text|tax_id)/.test(k))).toEqual([]);
     expect(recharge("de", "direct", "DE")["managed_payments[enabled]"]).toBeUndefined();
+  });
+
+  it("F14-AC79 — le pass part chez le marchand avec la catégorie de taxe SaaS, les étoiles avec celle des aides IA", () => {
+    const pass = parametresDeLaSession({ ...commande, langue: "en", voie: "marchand", paysDeclare: "GB" });
+    expect(pass["line_items[0][price_data][product_data][tax_code]"]).toBe("txcd_10103000");
+    expect(recharge("en", "marchand", "GB")["line_items[0][price_data][product_data][tax_code]"]).toBe("txcd_10105001");
   });
 
   it("F16-AC30 — l'avis d'une vente du marchand : montant en euros, taxe retenue, pays lu ; un pays contraire à la voie se voit", () => {

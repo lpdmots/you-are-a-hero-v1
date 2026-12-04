@@ -28,6 +28,9 @@ export const etoiles = {
     pourquoi: "Les taxes dépendent de votre pays.",
     marchand: "Vente par Link, un service de Stripe, qui se charge des taxes de votre pays. Le prix peut s’afficher dans votre monnaie.",
     refus: "Les étoiles ne se vendent pas encore dans ce pays.",
+    /** Le pass, là où il ne se vend pas : le livre passe sans limite, sans rien payer (F14-AC79) */
+    refusPass: "Le pass ne se vend pas encore dans ce pays. Ce livre reste sans limite, sans rien payer.",
+    sansPayer: "Continuer sans payer",
   },
   /** Le pass d'un livre, son étiquette et son dialogue (`OffreDuPass`) */
   pass: {

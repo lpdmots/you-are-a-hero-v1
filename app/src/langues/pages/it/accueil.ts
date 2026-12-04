@@ -4,11 +4,11 @@ import type { PagesPubliques } from "../fr";
 export const accueil: PagesPubliques["accueil"] = {
   titre: "Scrivere un libro con la classe: librogame o storia classica",
   description:
-    "Crea gratis un libro con la tua classe: librogame o storia classica. Scrittura degli alunni, PDF da stampare, lettura online. IA facoltativa.",
+    "Crea un libro con la tua classe, gratis per iniziare: librogame o storia classica. Scrittura degli alunni, PDF da stampare, lettura online. IA facoltativa.",
   promesse: "La tua classe scrive il suo libro.",
   deuxRecits: "Un librogame o una storia classica.",
   vousGuide: "L’applicazione ti guida e ti aiuta, dalla prima idea al libro.",
-  garanties: "Scrittura, PDF e lettura online gratis. Aiuti IA facoltativi.",
+  garanties: "Gratis per iniziare. PDF e lettura online senza costi. Aiuti IA facoltativi.",
   choix: {
     commencer: "Per cominciare un progetto con la tua classe,",
     projet: "Per vedere come si svolge un progetto, vai al",

@@ -19,6 +19,7 @@ const conditions: Document = {
   titre: "Condizioni d’uso",
   chapeau: "Che cosa puoi aspettarti da Once Upon a Classroom, e che cosa lo strumento si aspetta da te.",
   misAJour: "8 novembre 2026",
+  misAJourSiLivrePayant: "4 dicembre 2026",
   misAJourSiMarchand: "29 novembre 2026",
   sections: [
     {
@@ -26,8 +27,13 @@ const conditions: Document = {
       paragraphes: [
         "Once Upon a Classroom è uno strumento online per scrivere un libro, da soli o con la propria classe: preparare la storia, far scrivere gli alunni, rileggere, comporre il libro, stamparlo e condividerlo.",
         `È pubblicato e venduto da ${QUI}, ${EDITEUR.adresse}, SIRET (numero d’impresa francese) ${EDITEUR.siret}; i suoi recapiti sono nelle note legali.`,
+      ],
+      siLivreGratuit: [
         "Lo strumento è gratuito, senza limiti di scene né di immagini. Gli aiuti dell’intelligenza artificiale, facoltativi, si usano con delle stelle: un nuovo account ne riceve alcune per provare, e si possono acquistare ricariche di stelle.",
         "In seguito l’editore potrà aggiungere una formula a pagamento, facoltativa, per i nuovi libri.",
+      ],
+      siLivrePayant: [
+        "Lo strumento è gratuito fino a 40 scene e 10 immagini per libro. Un pass, pagato una sola volta per un libro, toglie questi limiti per quel libro e comprende delle stelle. Gli aiuti dell’intelligenza artificiale, facoltativi, si usano con delle stelle: un nuovo account ne riceve alcune per provare, e si possono acquistare ricariche di stelle.",
       ],
     },
     {

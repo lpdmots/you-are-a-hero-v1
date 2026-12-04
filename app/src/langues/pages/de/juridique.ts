@@ -16,6 +16,7 @@ const conditions: Document = {
   titre: "Nutzungsbedingungen",
   chapeau: "Was Sie von Once Upon a Classroom erwarten können und was von Ihnen erwartet wird.",
   misAJour: "8. November 2026",
+  misAJourSiLivrePayant: "4. Dezember 2026",
   misAJourSiMarchand: "29. November 2026",
   sections: [
     {
@@ -23,8 +24,13 @@ const conditions: Document = {
       paragraphes: [
         "Once Upon a Classroom ist eine Web-App, um allein oder mit einer Klasse ein Buch zu schreiben: die Geschichte vorbereiten, die Schülerinnen und Schüler schreiben lassen, die Texte prüfen, das Buch gestalten, drucken und teilen.",
         `Sie wird herausgegeben und verkauft von ${HERAUSGEBER}, ${EDITEUR.adresse}, SIRET ${EDITEUR.siret}; die Kontaktdaten stehen im Impressum.`,
+      ],
+      siLivreGratuit: [
         "Die App ist kostenlos, mit beliebig vielen Szenen und Bildern. Optionale Hilfen durch künstliche Intelligenz werden mit Sternen genutzt: Ein neues Konto bekommt welche zum Ausprobieren, weitere können Sie kaufen.",
         "Der Herausgeber kann später für neue Bücher ein optionales Bezahlangebot hinzufügen.",
+      ],
+      siLivrePayant: [
+        "Die App ist bis zu 40 Szenen und 10 Bildern pro Buch kostenlos. Ein Buchpass, einmal für ein Buch bezahlt, hebt diese Grenzen für dieses Buch auf und enthält Sterne. Optionale Hilfen durch künstliche Intelligenz werden mit Sternen genutzt: Ein neues Konto bekommt welche zum Ausprobieren, weitere können Sie kaufen.",
       ],
     },
     {

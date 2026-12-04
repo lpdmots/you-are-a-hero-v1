@@ -21,7 +21,9 @@ import { voieDeLAchat, type PaysDemande } from "@/serveur/vente";
  * l'application (F14-AC21). `retour` : la page d'où l'on part, où ramène un abandon (F14-AC20) ; on
  * revient sur le site d'où l'on est parti, dont le témoin de connexion vaut seul (F16.2).
  *
- * `pays` : celui que l'acheteur vient de dire, quand la réponse le lui a demandé (F16-AC30).
+ * `pays` : celui que l'acheteur vient de dire, quand la réponse le lui a demandé (F16-AC30). Là où le pass ne se
+ * vend pas, le livre n'est jamais bloqué sans issue : il passe sans limite, sans rien payer, et la réponse ramène à
+ * la page (F14-AC79).
  */
 export type ReponseDAchat = { ok: true; adresse: string } | { ok: false; erreur: string } | { ok: false; demande: PaysDemande };
 
@@ -53,7 +55,7 @@ export async function acheterLePass(projetId: string, retour?: string, pays?: st
   const t = await getTranslations("etoiles.paiement");
   if (!estUuid(projetId)) return { ok: false, erreur: t("projetInconnu") };
   const [offre, { data: projet }, { data: pass }] = await Promise.all([
-    offreActuelle(),
+    offreActuelle(e.langue),
     e.supabase.from("projets").select("id, titre, image_id, visuel_choisi, visuel_defaut").eq("id", projetId).maybeSingle(),
     e.supabase.from("passes").select("projet_id").eq("projet_id", projetId).maybeSingle(),
   ]);
@@ -62,7 +64,10 @@ export async function acheterLePass(projetId: string, retour?: string, pays?: st
   if (pass) return { ok: false, erreur: t("dejaPass") };
   const vente = await voieDeLAchat(e.langue, offre, pays);
   if ("demande" in vente) return { ok: false, demande: vente.demande };
-  if ("refus" in vente) return { ok: false, erreur: t("pasDansCePays") };
+  if ("refus" in vente) {
+    const { error } = await clientService().from("projets").update({ sans_limite: true }).eq("id", projet.id);
+    return error ? { ok: false, erreur: t("pasDansCePays") } : { ok: true, adresse: pageDuSite(retour, `/projet/${projetId}/plan`) };
+  }
   const site = siteDeLaRequete((await headers()).get("host"));
   const ta = await getTranslations({ locale: e.langue, namespace: "etoiles.paiement" });
   const adresse = await ouvrirLePaiement({
@@ -80,14 +85,14 @@ export async function acheterLePass(projetId: string, retour?: string, pays?: st
 /** La recharge à proposer quand une aide est refusée faute d'étoiles (F14-AC38) ; null si rien ne se vend. */
 export async function offreDeRecharge(): Promise<{ prix: number; etoiles: number } | null> {
   const e = await exigerEnseignant();
-  const offre = await offreActuelle();
+  const offre = await offreActuelle(e.langue);
   if (!offre.paiementOuvert || e.createur || !paiementInstalle()) return null;
   return { prix: offre.prixDeLaRecharge, etoiles: offre.etoilesDeLaRecharge };
 }
 
 export async function acheterUneRecharge(retour?: string, pays?: string): Promise<ReponseDAchat> {
   const e = await exigerEnseignant();
-  const [offre, t] = await Promise.all([offreActuelle(), getTranslations("etoiles.paiement")]);
+  const [offre, t] = await Promise.all([offreActuelle(e.langue), getTranslations("etoiles.paiement")]);
   if (!offre.paiementOuvert || e.createur || !paiementInstalle()) return { ok: false, erreur: t("ferme") };
   const vente = await voieDeLAchat(e.langue, offre, pays);
   if ("demande" in vente) return { ok: false, demande: vente.demande };

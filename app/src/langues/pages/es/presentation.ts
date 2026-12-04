@@ -3,7 +3,7 @@ import type { PagesPubliques } from "../fr";
 
 export const presentation: PagesPubliques["presentation"] = {
   description:
-    "Aplicación web gratuita para escribir un libro con tu clase de Primaria: un librojuego (una historia interactiva con opciones) o una historia clásica, que se lee de principio a fin. Cada alumno escribe sus escenas, la aplicación guía al docente en cada etapa, y el libro se imprime en PDF y se lee en línea.",
+    "Aplicación web, gratis para empezar, para escribir un libro con tu clase de Primaria: un librojuego (una historia interactiva con opciones) o una historia clásica, que se lee de principio a fin. Cada alumno escribe sus escenas, la aplicación guía al docente en cada etapa, y el libro se imprime en PDF y se lee en línea.",
   definition:
     "Un librojuego es un relato dividido en secciones numeradas: al final de cada una, el lector elige cómo sigue y pasa a la sección indicada, de modo que cada lectura es una aventura distinta. También se habla de historia interactiva o de ficción interactiva.",
   histoireClassique:

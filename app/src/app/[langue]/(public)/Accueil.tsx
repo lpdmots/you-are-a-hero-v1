@@ -79,7 +79,7 @@ export async function Accueil({ langue }: { langue: Langue }) {
   const vers = (interne: string) => cheminDansLaLangue(langue, interne);
   // Les livres à feuilleter sont ceux de la bibliothèque, dans la langue de la page (F16-AC46) : une langue qui n'a pas
   // encore les siens montre à leur place les deux livres imprimés de la classe, dits en français
-  const [offre, livres] = await Promise.all([offreActuelle(), livresDeLAccueil(langue)]);
+  const [offre, livres] = await Promise.all([offreActuelle(langue), livresDeLAccueil(langue)]);
   const enFrancais = langue !== "fr" && livres.length === 0;
   // Ailleurs qu'en français, les exemples du site sont nommés un par un, jamais comme le travail d'une classe
   const exemples = langue === "fr" ? [] : livres.flatMap((l) => {

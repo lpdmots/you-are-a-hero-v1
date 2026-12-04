@@ -17,7 +17,7 @@ const estMessage = (m: string): m is keyof typeof MESSAGES => Object.hasOwn(MESS
 /** « Mon compte » : une page depuis le 21 octobre 2026, le volet ne tenant plus tant de réglages (F01-AC30, F13, F14). */
 export default async function PageMonCompte({ searchParams }: { searchParams: Promise<{ message?: string }> }) {
   const enseignant = await exigerEnseignant();
-  const [offre, { message }, { data }, t] = await Promise.all([offreActuelle(), searchParams, enseignant.supabase.auth.getUser(), getTranslations("compte")]);
+  const [offre, { message }, { data }, t] = await Promise.all([offreActuelle(enseignant.langue), searchParams, enseignant.supabase.auth.getUser(), getTranslations("compte")]);
   // « Recharger » : « Paiement ouvert » allumé, le paiement installé, hors porteur (F14-AC19)
   const recharge =
     offre.paiementOuvert && !enseignant.createur && paiementInstalle()

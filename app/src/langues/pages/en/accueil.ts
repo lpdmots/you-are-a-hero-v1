@@ -2,11 +2,11 @@ import type { PagesPubliques } from "../fr";
 
 export const accueil: PagesPubliques["accueil"] = {
   titre: "Write a book with your class: a gamebook or a classic story",
-  description: "Make a free book with your class: a gamebook or a classic story. Pupils write, you review, then print the PDF or read it online. AI is optional.",
+  description: "Make a book with your class, free to start: a gamebook or a classic story. Pupils write, you review, then print the PDF or read it online. AI is optional.",
   promesse: "Your class writes its own book.",
   deuxRecits: "A gamebook, where the reader chooses, or a classic story.",
   vousGuide: "The app guides you, from the first idea to the finished book.",
-  garanties: "Writing, PDF and online reading are free. AI tools are optional.",
+  garanties: "Free to start. PDF and online reading at no cost. AI tools are optional.",
   choix: {
     commencer: "To start a project with your class,",
     projet: "To see how a project works, turn to",

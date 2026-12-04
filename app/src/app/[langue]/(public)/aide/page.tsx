@@ -45,7 +45,7 @@ export default async function Aide({ params }: Props) {
   const contact = contactPublic(langue);
   /** L'adresse d'une question du guide, par sa clé, commune aux langues */
   const guideA = (cle: string) => `${vers(ADRESSE_DU_GUIDE)}${cle ? `#${guide.ancres[(ANCRES as readonly string[]).indexOf(cle)]}` : ""}`;
-  const offre = await offreActuelle();
+  const offre = await offreActuelle(langue);
   const questions = t.questions.filter((q) => (!q.pass || offre.livrePayant) && (!q.gratuit || !offre.livrePayant));
   const temps = TEMPS_DES_TUTOS.map((x) => ({ cle: x.cle, titre: t.temps[x.cle], tutos: tutos.filter((y) => y.temps === x.cle) })).filter((x) => x.tutos.length);
   // La vidéo des aides de l'IA, hors série, après les onze (F14-AC68)

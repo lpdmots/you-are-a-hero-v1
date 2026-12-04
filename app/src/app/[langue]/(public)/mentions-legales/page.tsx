@@ -21,5 +21,5 @@ export const revalidate = 300;
 export default async function Page({ params }: Props) {
   const langue = langueOuSource((await params).langue);
   setRequestLocale(langue);
-  return <PageDeTexte document={documentDuJour(PAGES[langue].juridique.mentions, await offreActuelle())} langue={langue} interne="/mentions-legales" />;
+  return <PageDeTexte document={documentDuJour(PAGES[langue].juridique.mentions, await offreActuelle(langue))} langue={langue} interne="/mentions-legales" />;
 }

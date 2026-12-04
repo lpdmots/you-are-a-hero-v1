@@ -3,7 +3,7 @@ import type { PagesPubliques } from "../fr";
 /** Ce que les moteurs et les IA lisent du site, en allemand (F14-AC48 ; F16.8). */
 export const presentation: PagesPubliques["presentation"] = {
   description:
-    "Kostenlose Web-App, um mit einer Grundschulklasse ein Buch zu schreiben: ein Spielbuch (eine interaktive Geschichte mit Entscheidungen) oder eine klassische Geschichte, die man von Anfang bis Ende liest. Jedes Kind schreibt seine Szenen, die App begleitet die Lehrkraft bei jedem Schritt, und das Buch wird als PDF gedruckt und online gelesen.",
+    "Web-App, zum Start kostenlos, um mit einer Grundschulklasse ein Buch zu schreiben: ein Spielbuch (eine interaktive Geschichte mit Entscheidungen) oder eine klassische Geschichte, die man von Anfang bis Ende liest. Jedes Kind schreibt seine Szenen, die App begleitet die Lehrkraft bei jedem Schritt, und das Buch wird als PDF gedruckt und online gelesen.",
   definition:
     "Ein Spielbuch ist eine Geschichte in nummerierten Abschnitten: Am Ende jedes Abschnitts entscheidet der Leser, wie es weitergeht, und liest beim angegebenen Abschnitt weiter, sodass jedes Lesen ein neues Abenteuer wird. Man spricht auch von einer interaktiven Geschichte oder einem Entscheidungsbuch.",
   histoireClassique:

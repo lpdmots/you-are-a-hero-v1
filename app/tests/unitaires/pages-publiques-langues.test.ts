@@ -293,6 +293,19 @@ describe("Textes juridiques (F16.9, lot 8)", () => {
     expect(tout(PAGES.fr.juridique.confidentialite)).toContain("sa date et le pays de l’acheteur");
   });
 
+  it("F14-AC79 — les conditions disent le livre gratuit, ou gratuit jusqu'à 40 scènes avec son pass, selon ce qui vaut là où elles se lisent", () => {
+    for (const langue of LANGUES) {
+      const { conditions } = PAGES[langue].juridique;
+      const gratuit = documentDuJour(conditions, { marchandHorsUnion: false, livrePayant: false });
+      const payant = documentDuJour(conditions, { marchandHorsUnion: false, livrePayant: true });
+      expect(tout(gratuit), langue).not.toMatch(/\b40\b/);
+      expect(tout(payant), langue).toMatch(/\b40\b.*\b10\b/);
+      expect(tout(payant).length, langue).toBeLessThan(tout(gratuit).length + 200);
+      expect(payant.misAJour, langue).toMatch(/^4\.? (de )?(décembre|December|Dezember|diciembre|dicembre)( de)? 2026$/);
+      expect(gratuit.misAJour, langue).toBe(conditions.misAJour);
+    }
+  });
+
   it("chaque traduction nomme le même éditeur et l'adresse de contact de son site", () => {
     for (const langue of AUTRES) {
       const j = PAGES[langue].juridique;

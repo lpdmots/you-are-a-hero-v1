@@ -71,7 +71,7 @@ function Points({ points }: { points: readonly { nom: string; phrase: string }[]
 export default async function Professeurs({ params }: Props) {
   const langue = langueOuSource((await params).langue);
   setRequestLocale(langue);
-  const offre = await offreActuelle();
+  const offre = await offreActuelle(langue);
   const { professeurs: t, auteurSeul } = PAGES[langue];
   const vers = (interne: string) => cheminDansLaLangue(langue, interne);
   return (

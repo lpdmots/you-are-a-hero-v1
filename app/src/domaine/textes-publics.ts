@@ -33,6 +33,9 @@ export type Section = {
   paragraphes: string[];
   /** En plus, quand les ventes hors de l'Union sont ouvertes (F16.7) : la page ne dit que ce qui est vrai ce jour-là */
   siMarchand?: string[];
+  /** À la suite des paragraphes, quand le livre est gratuit ici, ou quand il est payant (F14-AC54, AC79) */
+  siLivreGratuit?: string[];
+  siLivrePayant?: string[];
 };
 export type Document = {
   titre: string;
@@ -40,16 +43,25 @@ export type Document = {
   misAJour: string;
   /** La date, une fois les ventes hors de l'Union ouvertes */
   misAJourSiMarchand?: string;
+  /** La date, quand le livre est payant là où le texte se lit (F14-AC79) */
+  misAJourSiLivrePayant?: string;
   sections: Section[];
 };
 
-/** Le texte tel qu'il vaut aujourd'hui : avec ce qui ne vaut que les ventes hors de l'Union ouvertes, ou sans. */
-export function documentDuJour(d: Document, offre: Pick<Offre, "marchandHorsUnion">): Document {
-  const { misAJourSiMarchand, ...reste } = d;
+/**
+ * Le texte tel qu'il vaut aujourd'hui, là où il se lit : le livre gratuit ou payant dans cette langue (F14-AC79), et
+ * ce qui ne vaut que les ventes hors de l'Union ouvertes, ou sans.
+ */
+export function documentDuJour(d: Document, offre: Pick<Offre, "marchandHorsUnion"> & Partial<Pick<Offre, "livrePayant">>): Document {
+  const { misAJourSiMarchand, misAJourSiLivrePayant, ...reste } = d;
+  const payant = offre.livrePayant === true;
   return {
     ...reste,
-    misAJour: (offre.marchandHorsUnion && misAJourSiMarchand) || d.misAJour,
-    sections: d.sections.map(({ siMarchand, ...s }) => ({ ...s, paragraphes: offre.marchandHorsUnion ? [...s.paragraphes, ...(siMarchand ?? [])] : s.paragraphes })),
+    misAJour: (payant && misAJourSiLivrePayant) || (offre.marchandHorsUnion && misAJourSiMarchand) || d.misAJour,
+    sections: d.sections.map(({ siMarchand, siLivreGratuit, siLivrePayant, ...s }) => ({
+      ...s,
+      paragraphes: [...s.paragraphes, ...((payant ? siLivrePayant : siLivreGratuit) ?? []), ...(offre.marchandHorsUnion ? (siMarchand ?? []) : [])],
+    })),
   };
 }
 
@@ -59,6 +71,7 @@ export const CONDITIONS: Document = {
   titre: "Conditions d’utilisation",
   chapeau: "Ce que vous pouvez attendre d’Il était une classe, et ce que l’outil attend de vous.",
   misAJour: "8 novembre 2026",
+  misAJourSiLivrePayant: "4 décembre 2026",
   misAJourSiMarchand: "29 novembre 2026",
   sections: [
     {
@@ -66,8 +79,13 @@ export const CONDITIONS: Document = {
       paragraphes: [
         "Il était une classe est un outil en ligne pour écrire un livre, seul ou avec sa classe : préparer l’histoire, faire écrire les élèves, relire, composer le livre, l’imprimer et le partager.",
         `Il est édité et vendu par ${EDITEUR.nom}, ${EDITEUR.adresse}, SIRET ${EDITEUR.siret} ; ses coordonnées sont dans les mentions légales.`,
+      ],
+      siLivreGratuit: [
         "L’outil est gratuit, sans limite de scènes ni d’images. Des aides par l’intelligence artificielle, facultatives, s’utilisent avec des étoiles : un nouveau compte en reçoit pour essayer, et des recharges d’étoiles s’achètent.",
         "L’éditeur pourra plus tard ajouter une formule payante facultative pour les nouveaux livres.",
+      ],
+      siLivrePayant: [
+        "L’outil est gratuit jusqu’à 40 scènes et 10 images par livre. Un pass, payé une fois pour un livre, lève ces limites pour ce livre et donne des étoiles. Des aides par l’intelligence artificielle, facultatives, s’utilisent avec des étoiles : un nouveau compte en reçoit pour essayer, et des recharges d’étoiles s’achètent.",
       ],
     },
     {

@@ -291,7 +291,7 @@ export default async function PageProjet({ params, searchParams }: Props) {
   }
 
   // Au retour du pass payé (F14-AC18) : son merci, avec l'offre et la date du pass
-  const merci = message === "pass" ? await Promise.all([offreActuelle(), limitesDuProjet(enseignant.supabase, projet.id)]) : null;
+  const merci = message === "pass" ? await Promise.all([offreActuelle(enseignant.langue), limitesDuProjet(enseignant.supabase, projet.id)]) : null;
 
   return (
     <div className="page">

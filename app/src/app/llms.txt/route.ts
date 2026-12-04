@@ -8,7 +8,7 @@ export const revalidate = 300;
 
 /** `llms.txt` (F14-AC48) : ce qu'est l'outil, pour qui, ses prix actuels, ses pages publiques ; le domaine des langues a les siens (F16.8). */
 export async function GET(): Promise<Response> {
-  return new Response(llmsTxt(await offreActuelle(), lesDeuxSites(), "fr", languesOuvertes()), {
+  return new Response(llmsTxt(await offreActuelle("fr"), lesDeuxSites(), "fr", languesOuvertes()), {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });
 }

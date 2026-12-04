@@ -56,7 +56,7 @@ export function CarteDuPass({ titre, offre, enTete = "scenes", recuLe = null }: 
 export function AcheterLePass({ projetId, offre, plein = true, avecPrix = true }: { projetId: string; offre: Offre; plein?: boolean; avecPrix?: boolean }) {
   const t = useTranslations("etoiles.pass");
   const langue = useLocale();
-  const { lancer: acheter, enCours, erreur, question } = useAchat((retour, pays) => acheterLePass(projetId, retour, pays));
+  const { lancer: acheter, enCours, erreur, question } = useAchat((retour, pays) => acheterLePass(projetId, retour, pays), { pass: true });
   return (
     <>
       <button type="button" className={`btn ${plein ? "btn--primaire" : ""}`} onClick={acheter} disabled={enCours} aria-busy={enCours || undefined}>

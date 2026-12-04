@@ -10,8 +10,14 @@ import { BALISES, type Langue } from "@/langues/langues";
 export type Offre = {
   /** La vente : les recharges d'étoiles */
   paiementOuvert: boolean;
-  /** Le livre payant : limites gratuites et pass, seulement avec la vente ouverte */
+  /**
+   * Le livre payant ici, dans la langue où l'offre est lue (page publique ou compte) : limites gratuites et pass,
+   * seulement avec la vente ouverte ; « Livre payant » partout, ou « Livre payant hors du français » hors du
+   * français (F14-AC79).
+   */
   livrePayant: boolean;
+  /** Le second interrupteur, tel quel, pour l'administration */
+  livrePayantHorsDuFrancais: boolean;
   /** Les ventes hors de l'Union, par le marchand officiel (F16-AC30) */
   marchandHorsUnion: boolean;
   scenesGratuites: number;
@@ -42,11 +48,17 @@ export type Limite = "scenes" | "images";
 /** Ce que la base répond à une création refusée par une limite (codes de la migration `limites_et_pass`). */
 export const CODES_DES_LIMITES: Record<string, Limite> = { LIM01: "scenes", LIM02: "images" };
 
-export function lireOffre(o: Record<string, unknown> | null | undefined): Offre {
+/**
+ * L'offre lue dans les réglages, pour une langue : celle de la page publique, ou celle du compte de l'adulte. Le
+ * livre n'est payant qu'avec la vente ouverte ; hors du français, « Livre payant hors du français » suffit.
+ */
+export function lireOffre(o: Record<string, unknown> | null | undefined, langue: Langue = "fr"): Offre {
   const n = (v: unknown, defaut: number) => (typeof v === "number" && Number.isFinite(v) ? v : defaut);
+  const horsDuFrancais = o?.livre_payant_hors_du_francais === true;
   return {
     paiementOuvert: o?.paiement_ouvert === true,
-    livrePayant: o?.paiement_ouvert === true && o?.livre_payant === true,
+    livrePayant: o?.paiement_ouvert === true && (o?.livre_payant === true || (horsDuFrancais && langue !== "fr")),
+    livrePayantHorsDuFrancais: horsDuFrancais,
     marchandHorsUnion: o?.marchand_hors_union === true,
     scenesGratuites: n(o?.scenes_gratuites, 40),
     imagesGratuites: n(o?.images_gratuites, 10),

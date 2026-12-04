@@ -51,6 +51,8 @@ export type Tableau = {
   paiementOuvert: boolean;
   /** Tel que réglé, même vente fermée, où il ne vaut rien */
   livrePayant: boolean;
+  /** « Livre payant hors du français » (F14-AC79), tel quel */
+  livrePayantHorsDuFrancais: boolean;
 };
 
 /** Au-delà, les ventes dans l'Union hors de France suivent les règles de chaque pays (F16.7) : en centimes d'euro. */
@@ -70,7 +72,7 @@ export async function tableau(): Promise<Tableau> {
     base.rpc("comptes_pour_l_administration"),
     base.from("appels_ia").select("cout_usd").gte("commence_le", debut),
     base.from("paiements").select("achat, montant, voie, taxe").gte("recu_le", debut),
-    offreActuelle(base),
+    offreActuelle("fr", base),
     base.from("reglages_application").select("euros_par_dollar, livre_payant").single(),
     base.from("paiements").select("montant, pays, pays_declare").eq("voie", "direct").gte("recu_le", debutDeLAnnee()),
     base.from("paiements").select("session, recu_le, montant, voie, pays, pays_declare").eq("a_verifier", true).order("recu_le", { ascending: false }).limit(20),
@@ -101,6 +103,7 @@ export async function tableau(): Promise<Tableau> {
     marchandHorsUnion: offre.marchandHorsUnion,
     paiementOuvert: offre.paiementOuvert,
     livrePayant: reglages?.livre_payant === true,
+    livrePayantHorsDuFrancais: offre.livrePayantHorsDuFrancais,
   };
 }
 
@@ -207,6 +210,15 @@ export async function reglerLePaiement(ouvert: boolean): Promise<boolean> {
  */
 export async function reglerLeLivrePayant(payant: boolean): Promise<boolean> {
   const { error } = await clientService().from("reglages_application").update({ livre_payant: payant }).eq("id", true);
+  return !error;
+}
+
+/**
+ * « Livre payant hors du français » (4 décembre 2026) : allumé, les projets que créent ensuite les comptes d'une
+ * autre langue ont les limites gratuites et le pass ; ceux des comptes français restent sans limite (F14-AC79).
+ */
+export async function reglerLeLivrePayantHorsDuFrancais(payant: boolean): Promise<boolean> {
+  const { error } = await clientService().from("reglages_application").update({ livre_payant_hors_du_francais: payant }).eq("id", true);
   return !error;
 }
 

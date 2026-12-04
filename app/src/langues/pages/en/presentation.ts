@@ -3,7 +3,7 @@ import type { PagesPubliques } from "../fr";
 
 export const presentation: PagesPubliques["presentation"] = {
   description:
-    "A free web app for writing a book with a primary class: a gamebook (an interactive story with choices) or a classic story, read from beginning to end. Each pupil writes their scenes, the app guides the teacher at every step, and the book can be printed as a PDF and read online.",
+    "A web app, free to start, for writing a book with a primary class: a gamebook (an interactive story with choices) or a classic story, read from beginning to end. Each pupil writes their scenes, the app guides the teacher at every step, and the book can be printed as a PDF and read online.",
   definition:
     "A gamebook is a story split into numbered sections: at the end of each one, the reader chooses what happens next and turns to the section indicated, so that every reading is a different adventure. It is also called an interactive story or interactive fiction.",
   histoireClassique:

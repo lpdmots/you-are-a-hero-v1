@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PageNouveauProjet() {
   const enseignant = await exigerEnseignant();
   // Seules les classes en cours sont proposées (F01, F01.1)
-  const [toutes, offre, t] = await Promise.all([mesClasses(enseignant), offreActuelle(), getTranslations("projets.nouveau")]);
+  const [toutes, offre, t] = await Promise.all([mesClasses(enseignant), offreActuelle(enseignant.langue), getTranslations("projets.nouveau")]);
   const classes = toutes
     .filter((c) => c.enCours)
     .map((c) => ({ id: c.id, nom: c.nom, annee: libelleAnnee(c.anneeDebut, c.anneeCivile), eleves: c.eleves.length }));

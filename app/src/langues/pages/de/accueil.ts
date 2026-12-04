@@ -3,11 +3,11 @@ import type { PagesPubliques } from "../fr";
 /** L'accueil en allemand (F16, lot 8) : « mit der Klasse ein Buch schreiben », le livre-jeu (Spielbuch) d'abord. */
 export const accueil: PagesPubliques["accueil"] = {
   titre: "Mit der Klasse ein Buch schreiben: Spielbuch oder Geschichte",
-  description: "Schreiben Sie kostenlos ein Buch mit Ihrer Klasse: Spielbuch oder klassische Geschichte. Kinder schreiben, PDF zum Drucken, online lesen. KI optional.",
+  description: "Schreiben Sie ein Buch mit Ihrer Klasse, zum Start kostenlos: Spielbuch oder klassische Geschichte. Kinder schreiben, PDF zum Drucken, online lesen. KI optional.",
   promesse: "Ihre Klasse schreibt ein Buch.",
   deuxRecits: "Ein Spielbuch oder eine klassische Geschichte.",
   vousGuide: "Die App begleitet Sie von der ersten Idee bis zum fertigen Buch.",
-  garanties: "Schreiben, PDF und Online-Lesen kostenlos. KI-Hilfen optional.",
+  garanties: "Kostenlos starten. PDF und Online-Lesen ohne Kosten. KI-Hilfen optional.",
   choix: {
     commencer: "Wenn Sie mit Ihrer Klasse ein Projekt starten möchten:",
     projet: "Wenn Sie sehen möchten, wie ein Projekt abläuft, lesen Sie weiter bei",

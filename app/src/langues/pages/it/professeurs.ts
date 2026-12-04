@@ -4,7 +4,7 @@ import type { PagesPubliques } from "../fr";
 export const professeurs: PagesPubliques["professeurs"] = {
   titre: "Scrivere un librogame in inglese con la classe",
   grandTitre: "Scrivere un librogame in inglese con la classe",
-  description: "I tuoi alunni scrivono un librogame in inglese, francese, spagnolo o tedesco. Schermate in italiano, libro nella lingua che insegni. Gratis.",
+  description: "I tuoi alunni scrivono un librogame in inglese, francese, spagnolo o tedesco. Schermate in italiano, libro nella lingua che insegni. Gratis per iniziare.",
   chapeau: "Oppure in francese, in spagnolo, in tedesco: il libro si scrive nella lingua che insegni, le schermate restano in italiano.",
   lien: "Scrivere in una lingua straniera",
   creerUnCompte: "Crea un account",

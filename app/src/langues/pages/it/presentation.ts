@@ -3,7 +3,7 @@ import type { PagesPubliques } from "../fr";
 /** Ce que les moteurs et les IA lisent du site, en italien (F14-AC48 ; F16.8). */
 export const presentation: PagesPubliques["presentation"] = {
   description:
-    "Applicazione web gratuita per scrivere un libro con la propria classe di scuola primaria: un librogame (una storia interattiva) o una storia classica, che si legge dall’inizio alla fine. Ogni alunno scrive le sue scene, l’applicazione guida l’insegnante a ogni tappa, e il libro si stampa in PDF e si legge online.",
+    "Applicazione web, gratuita per iniziare, per scrivere un libro con la propria classe di scuola primaria: un librogame (una storia interattiva) o una storia classica, che si legge dall’inizio alla fine. Ogni alunno scrive le sue scene, l’applicazione guida l’insegnante a ogni tappa, e il libro si stampa in PDF e si legge online.",
   definition:
     "Un librogame, o libro-gioco, è un racconto diviso in paragrafi numerati: alla fine di ciascuno il lettore sceglie come proseguire e va al paragrafo indicato, così ogni lettura è un’avventura diversa. Si parla anche di storia interattiva, di racconto a bivi o di narrativa interattiva.",
   histoireClassique:
