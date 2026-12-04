@@ -43,7 +43,9 @@ export async function proxy(request: NextRequest) {
   const pourLesMoteurs = POUR_LES_MOTEURS.exec(pathname);
   if (pourLesMoteurs && languesOuvertes() && estHoteDesLangues(request.headers.get("host"))) {
     const url = request.nextUrl.clone();
-    url.pathname = `/${pourLesMoteurs[1] ?? "en"}/moteurs/${pourLesMoteurs[2]}`;
+    // Le plan vit sous un autre nom : un dossier `sitemap.xml` est pris par Next pour un plan du site spécial, que Vercel ne
+    // sert pas sous un segment dynamique (erreur 500 en ligne le 4 décembre 2026, alors que `next start` le servait)
+    url.pathname = `/${pourLesMoteurs[1] ?? "en"}/moteurs/${pourLesMoteurs[2] === "sitemap.xml" ? "plan-du-site" : pourLesMoteurs[2]}`;
     return NextResponse.rewrite(url);
   }
   if (SANS_LANGUE.test(pathname)) return rafraichir(request, () => NextResponse.next({ request }));

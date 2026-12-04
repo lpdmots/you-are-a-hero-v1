@@ -7,7 +7,7 @@ import { lesDeuxSites } from "@/serveur/langues";
 
 /**
  * Le plan du site français (F14-AC45) : les pages publiques, à l'adresse du site, et elles seules ; une fois les langues
- * ouvertes, chacune avec ses sœurs (F16-AC05). Le domaine des langues a le sien (`[langue]/moteurs/sitemap.xml`).
+ * ouvertes, chacune avec ses sœurs (F16-AC05). Le domaine des langues a le sien (`[langue]/moteurs/plan-du-site`).
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = adresseDuSite();

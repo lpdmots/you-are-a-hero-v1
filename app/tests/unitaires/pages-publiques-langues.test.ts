@@ -210,7 +210,7 @@ describe("F16-AC05 — hreflang et plan du site", () => {
     };
     expect(await vers(`${SITES.langues}/llms.txt`)).toBe("/en/moteurs/llms.txt");
     expect(await vers(`${SITES.langues}/de/llms.txt`)).toBe("/de/moteurs/llms.txt");
-    expect(await vers(`${SITES.langues}/sitemap.xml`)).toBe("/en/moteurs/sitemap.xml");
+    expect(await vers(`${SITES.langues}/sitemap.xml`)).toBe("/en/moteurs/plan-du-site");
     expect(await vers(`${SITES.langues}/robots.txt`)).toBe("/en/moteurs/robots.txt");
     expect(await vers(`${SITES.fr}/llms.txt`)).toBeNull();
     expect(await vers(`${SITES.fr}/robots.txt`)).toBeNull();

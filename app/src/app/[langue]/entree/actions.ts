@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { sessionDeRecuperation } from "@/serveur/adulte";
+import { cheminDansLaLangue, languesOuvertes } from "@/langues/adresses";
 import { langueOuSource } from "@/langues/langues";
 import { entreeDuCompte, retourDuCompte } from "@/serveur/langues";
 import { clientAdulte } from "@/serveur/supabase";
@@ -123,6 +124,7 @@ export async function entrerAvecGoogle(): Promise<void> {
 export async function seDeconnecter(): Promise<void> {
   const supabase = await clientAdulte();
   await supabase.auth.signOut({ scope: "local" });
-  // On quitte l'outil pour sa page d'accueil, d'où « Se connecter » ramène à l'entrée (22 octobre 2026)
-  redirect("/");
+  // On quitte l'outil pour sa page d'accueil, d'où « Se connecter » ramène à l'entrée (22 octobre 2026), dans la langue
+  // du compte : `/de` pour un compte allemand, et non l'accueil anglais du domaine des langues (4 décembre 2026)
+  redirect(languesOuvertes() ? cheminDansLaLangue(langueOuSource(await getLocale()), "/") : "/");
 }
