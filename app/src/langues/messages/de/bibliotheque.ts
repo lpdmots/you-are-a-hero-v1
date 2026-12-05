@@ -2,7 +2,7 @@ import type { Catalogue } from "../fr";
 
 export const bibliotheque: Catalogue["bibliotheque"] = {
   onglet: "Spielbücher und Geschichten online lesen",
-  description: "Spielbücher und klassische Geschichten, geschrieben von Grundschulklassen: interaktive Bücher für Kinder, kostenlos und ohne Konto online zu lesen.",
+  description: "Spielbücher und klassische Geschichten für die Klasse: interaktive Bücher für Kinder, kostenlos und ohne Konto online zu lesen.",
   titre: "Die Bibliothek",
   chapeau: "Spielbücher und klassische Geschichten, mit {site} entstanden, für die Klasse und für zu Hause. Online lesen, kostenlos und ohne Konto.",
   indisponible: "Die Bibliothek ist gerade nicht erreichbar. Bitte versuchen Sie es in ein paar Minuten noch einmal.",
