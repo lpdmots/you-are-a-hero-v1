@@ -39,7 +39,7 @@ for (const langue of LANGUES) {
         await page.screenshot({ path: `${dossier}/${nom}-${sorte}.png`, fullPage: entiere });
       };
       await voir("/bibliotheque", "rayon");
-      await voir("/bibliotheque?langue=autres", "autres");
+      await voir("/bibliotheque?rayon=autres", "autres");
       await voir(`/bibliotheque/${ADRESSES_DES_EXEMPLES[langue].dragon}`, "tiroir");
       await voir(`/bibliotheque/${ADRESSES_DES_EXEMPLES[langue === "fr" ? "de" : "fr"].herisson}`, "tiroir-autre");
       for (const l of ["passeurs", "dragon", "herisson"] as const) {

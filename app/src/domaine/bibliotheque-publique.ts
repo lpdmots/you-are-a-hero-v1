@@ -14,14 +14,18 @@ export type TypeDeRecit = "choix" | "classique";
 /** `autres` : les livres des autres langues, à la place du rayon de la langue de la page (F16-AC35) */
 export type Demande = { tri: Tri; age: AgeDesLecteurs | null; type: TypeDeRecit | null; q: string; autres?: boolean };
 
-/** Ce que l'adresse demande, relu sans confiance : une valeur inconnue vaut « tous ». */
-export function demandeDepuis(p: { tri?: string; age?: string; type?: string; q?: string; langue?: string }): Demande {
+/**
+ * Ce que l'adresse demande, relu sans confiance : une valeur inconnue vaut « tous ».
+ * `rayon`, et non `langue` : chez Vercel, la réécriture vers `/[langue]/bibliotheque` pose `langue=fr` dans la demande,
+ * qui écrasait `?langue=autres` (rayon « Autres langues » sans effet en ligne, vu le 5 décembre 2026 ; `next start` le gardait).
+ */
+export function demandeDepuis(p: { tri?: string; age?: string; type?: string; q?: string; rayon?: string }): Demande {
   return {
     tri: p.tri === "aimes" ? "aimes" : "recents",
     age: (AGES as readonly string[]).includes(p.age ?? "") ? (p.age as AgeDesLecteurs) : null,
     type: p.type === "choix" || p.type === "classique" ? p.type : null,
     q: (p.q ?? "").replace(/\s+/g, " ").trim().slice(0, 80),
-    ...(p.langue === "autres" ? { autres: true } : {}),
+    ...(p.rayon === "autres" ? { autres: true } : {}),
   };
 }
 
@@ -32,7 +36,7 @@ export function chercheEnAdresse(d: Demande): string {
   if (d.age) p.set("age", d.age);
   if (d.type) p.set("type", d.type);
   if (d.tri !== "recents") p.set("tri", d.tri);
-  if (d.autres) p.set("langue", "autres");
+  if (d.autres) p.set("rayon", "autres");
   const s = p.toString();
   return s ? `?${s}` : "";
 }

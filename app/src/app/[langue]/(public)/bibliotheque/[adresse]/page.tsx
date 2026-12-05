@@ -10,7 +10,7 @@ import { lesDeuxSites } from "@/serveur/langues";
 import { Bibliotheque } from "../Bibliotheque";
 import styles from "../bibliotheque.module.css";
 
-type Props = { params: Promise<{ langue: string; adresse: string }>; searchParams: Promise<{ tri?: string; age?: string; type?: string; q?: string; langue?: string }> };
+type Props = { params: Promise<{ langue: string; adresse: string }>; searchParams: Promise<{ tri?: string; age?: string; type?: string; q?: string; rayon?: string }> };
 
 const lire = cache(livrePublie);
 

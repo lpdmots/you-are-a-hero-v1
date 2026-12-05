@@ -70,7 +70,7 @@ export function Recherche({ demande, trouves, total, avecLangues }: { demande: D
       {avecLangues ? (
         <label className={styles.filtre}>
           <span className="vh">{t("recherche.langue")}</span>
-          <select name="langue" value={demande.autres ? "autres" : ""} onChange={(e) => aller({ ...courante.current, autres: e.target.value === "autres" })}>
+          <select name="rayon" value={demande.autres ? "autres" : ""} onChange={(e) => aller({ ...courante.current, autres: e.target.value === "autres" })}>
             <option value="">{t("recherche.dansLaLangue")}</option>
             <option value="autres">{t("recherche.autresLangues")}</option>
           </select>

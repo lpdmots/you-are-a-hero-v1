@@ -133,9 +133,9 @@ describe("La liste de /bibliotheque (F15, lot 3)", () => {
     expect(nomDeLaLangueDuLivre("en-GB", "fr-FR")).toBe("Anglais");
     expect(nomDeLaLangueDuLivre("pt", "de-DE")).toBe("Portugiesisch");
     // Le filtre se garde dans l'adresse, comme les autres
-    expect(demandeDepuis({ langue: "autres" }).autres).toBe(true);
-    expect(demandeDepuis({ langue: "de" }).autres).toBeUndefined();
-    expect(chercheEnAdresse(demandeDepuis({ q: "nebel", langue: "autres" }))).toBe("?q=nebel&langue=autres");
+    expect(demandeDepuis({ rayon: "autres" }).autres).toBe(true);
+    expect(demandeDepuis({ rayon: "de" }).autres).toBeUndefined();
+    expect(chercheEnAdresse(demandeDepuis({ q: "nebel", rayon: "autres" }))).toBe("?q=nebel&rayon=autres");
   });
 
   it("la recherche ignore les accents de toute langue : « strasse » trouve « Straße », « nebelfahre » « Nebelfähre »", () => {

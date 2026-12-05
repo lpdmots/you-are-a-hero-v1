@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ langue: s
   return avecSesSoeurs({ title: t("onglet"), description: t("description"), alternates: { canonical: "/bibliotheque" } }, params);
 }
 
-type Props = { searchParams: Promise<{ tri?: string; age?: string; type?: string; q?: string; langue?: string }> };
+type Props = { searchParams: Promise<{ tri?: string; age?: string; type?: string; q?: string; rayon?: string }> };
 
 /** `/bibliotheque` (F15-AC11, AC12) : ouverte aux moteurs, au plan du site et à `llms.txt`. */
 export default async function Page({ searchParams }: Props) {
