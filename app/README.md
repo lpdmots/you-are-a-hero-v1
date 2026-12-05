@@ -648,6 +648,58 @@ serait douze propositions, douze relectures payantes (0,04 dollar mesuré pour l
 Au porteur seul : lancer ces commandes si le contrôle des permissions les refuse à Claude ; faire le PDF définitif d'un livre s'il veut l'imprimer ; changer les livres de l'accueil (administration, « Livres de
 l'accueil », deux par langue). Les couvertures sont en qualité « Pour le site » (1 024 × 1 440) : pour un imprimeur, la recréer « Pour imprimer ». Après coup : `/bibliotheque` et `/de/bibliothek`, et l'accueil (copie en cache, cinq minutes).
 
+## Les deux livres de sa classe, traduits (4 décembre 2026)
+
+« Le labyrinthe oublié » et « Électro Nick », écrits par ses CE2-CM1-CM2 de Müllheim et publiés en français, traduits en anglais, allemand, espagnol et
+italien pour la bibliothèque des langues. Même mécanique que les livres d'exemple (« Langues, lot 11 »), dans `scripts/livres-de-la-classe/<livre>/` : l'instantané
+français, exporté de la vraie base en lecture seule, et `langues/<langue>.json`. Les consignes ne se traduisent pas (`sansConsignes`), le texte mis en forme par les
+élèves se traduit balisé (`<b>`, `<i>`, `<u>`). « Écrit par des élèves de…, traduit du français » est la ligne de la classe, sur la page de titre ; leurs adresses et
+présentations sont dans `scripts/livres-de-la-classe/presentations.ts`. Ce ne sont pas des livres d'exemple du site : ni accueil, ni « Aide ».
+
+```bash
+npm run livres:exemple -- labyrinthe --langue de --controler   # ce qui manque aux textes, sans base (« electro » pour l'autre)
+npx tsx scripts/exemples/lisible.ts ../livres-de-la-classe/le-labyrinthe-oublie de   # le livre tel qu'on le lit
+npm run livres:traduits -- --classe --charger --publier        # les huit, en local
+npm run livres:exemple -- labyrinthe --exporter --production adresse   # l'instantané français repris de la vraie base, en lecture seule
+```
+
+**Mise en ligne, à sa demande seulement.** Aucun déploiement : les commandes écrivent dans la vraie base, le site lit la bibliothèque. Aucune relecture de l'IA (le
+« Proposer » de l'écran en lancerait huit, payantes).
+
+1. *Claude ou lui :* `npm run sauvegarder`.
+2. *Claude ou lui :* charger les huit livres sur son compte, encore privés (environ 50 Mo d'images par langue, quelques minutes) — à blanc, puis avec `--oui` :
+
+   ```bash
+   npm run livres:traduits -- --classe --charger --production adresse@du.porteur
+   npm run livres:traduits -- --classe --charger --production adresse@du.porteur --oui
+   ```
+
+3. *Claude ou lui :* les publier — à blanc (il dit les huit adresses), puis avec `--oui` :
+
+   ```bash
+   npm run livres:traduits -- --classe --publier --production adresse@du.porteur
+   npm run livres:traduits -- --classe --publier --production adresse@du.porteur --oui
+   ```
+
+4. *Claude, fenêtre privée :* `onceuponaclassroom.com/library` (« The Forgotten Labyrinth », « Electro Nick »), `/de/bibliothek`, `/es/biblioteca`, `/it/biblioteca` ; un livre
+   ouvert jusqu'au premier choix ; sur `iletaituneclasse.com/bibliotheque`, « Autres langues » les montre aussi.
+
+**Faite le 5 décembre 2026, à sa demande :** vraie base sauvegardée (`sauvegardes/2026-12-05-10-44`), les huit livres chargés et publiés, vus en ligne dans les quatre
+bibliothèques (couvertures traduites, ligne de la classe, lecture). Le rayon « Autres langues » ne filtre pas en ligne, pour tous les livres : `?langue=autres`
+est ignoré (les autres filtres marchent), sans doute écrasé par le segment interne `[langue]` ; à corriger à part. Corrigé depuis dans les fichiers, pas encore en
+ligne : un point en double dans une citation du labyrinthe espagnol et italien (« …ficha.». » devenu « …ficha». »), qui partira au prochain chargement.
+
+Une commande relancée ne refait pas ce qui est fait ; `--charger --refaire` supprime le projet, donc sa publication et ses cœurs.
+
+Les images qui portent un texte à lire pour jouer (panneaux, énigmes, tableaux, fiches) et les couvertures sont refaites dans chaque langue, la même image avec seuls
+les mots changés (décidé par lui le 5 décembre 2026, après un essai) : textes dans `<livre>/langues/images-<langue>.json`, images dans `<livre>/langues/<langue>/`.
+Une image à refaire se supprime, puis (vrai appel, 2 à 5 centimes) :
+
+```bash
+npx tsx --conditions=react-server scripts/livres-de-la-classe/refaire-les-images.ts electro de 190.jpg   # refaite d'après son texte
+npx tsx --conditions=react-server scripts/livres-de-la-classe/refaire-les-images.ts electro de --poser   # inscrite dans de.json
+```
+
 ## Étape 9, lot 3 : les étoiles
 
 Les valeurs de l'offre sont dans la table `reglages_application` (une ligne) : étoiles

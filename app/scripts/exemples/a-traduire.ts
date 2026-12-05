@@ -15,19 +15,22 @@ const langue = langueTraduite(l ?? "");
 const dossier = resolve(__dirname, livre ?? "");
 if (!langue || !existsSync(resolve(dossier, "livre.json"))) throw new Error("Nommez un dossier de livre et une langue : en, de, es, it.");
 const fr = JSON.parse(readFileSync(resolve(dossier, "livre.json"), "utf8")) as Instantane;
-const source = textesDe(fr);
+const toute = textesDe(fr);
+// Un livre de sa classe : ses consignes de scène ne se traduisent pas (`sansConsignes`)
+const deLaClasse = dossier.includes("/livres-de-la-classe/");
+const source = Object.fromEntries(Object.entries(toute).filter(([k]) => !(deLaClasse && /^S\d+\.consigne$/.test(k))));
 const chemin = fichierDe(dossier, langue);
 const deja: Traduction = existsSync(chemin)
   ? JSON.parse(readFileSync(chemin, "utf8"))
   : // Le texte de fin de l'application, dans la langue du livre (« The End ») ; la façon d'annoncer un numéro, si elle change
-    { langue, textes: {}, ecarts: { "preparation/marque_fin": "", ...(formule ? { "preparation/formule_renvoi": formule } : {}) } };
+    { langue, textes: {}, ecarts: { "preparation/marque_fin": "", ...(formule ? { "preparation/formule_renvoi": formule } : {}) }, ...(deLaClasse ? { sansConsignes: true as const } : {}) };
 deja.textes = Object.fromEntries(Object.keys(source).map((k) => [k, deja.textes[k] ?? ""]));
 for (const [k, v] of Object.entries(aPoser)) {
   if (!(k in source)) throw new Error(`${k} : clé inconnue du français.`);
   if (typeof v !== "string") throw new Error(`${k} : un texte est attendu.`);
   deja.textes[k] = v;
 }
-deja.source = empreinteDe(source);
+deja.source = empreinteDe(toute);
 mkdirSync(resolve(dossier, "langues"), { recursive: true });
 writeFileSync(chemin, `${JSON.stringify(deja, null, 1)}\n`);
 const defauts = defautsDe(fr, deja).filter((d) => !d.endsWith("sans texte"));

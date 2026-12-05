@@ -29,13 +29,58 @@ export type Traduction = {
   ecarts: Record<string, unknown>;
   /** La couverture de la langue, à la place de l'image française de cette identité */
   couverture?: { image: string; fichier: string; largeur: number; hauteur: number; format: string };
+  /**
+   * Les autres images refaites dans la langue, par l'identité de l'image française qu'elles remplacent : celles qui
+   * portent un texte à lire pour jouer (panneaux, tableaux, fiches), dans les livres de sa classe
+   */
+  images?: Record<string, { fichier: string; largeur: number; hauteur: number; format: string }>;
   /** Les titres qu'il a portés dans cette langue, pour le retrouver sur un compte et le remplacer */
   anciensTitres?: string[];
   /** L'empreinte des textes français traduits : un français retouché depuis se voit */
   source?: string;
+  /**
+   * Les consignes des scènes ne se traduisent pas (les livres de sa classe : ce que les élèves avaient à écrire, ni
+   * imprimé ni lu en ligne) ; elles restent vides dans cette langue.
+   */
+  sansConsignes?: true;
 };
+const sansSaConsigne = (t: Pick<Traduction, "sansConsignes">, cle: string) => t.sansConsignes === true && /^S\d+\.consigne$/.test(cle);
 
-type Noeud = { text?: string; type?: string; children?: Noeud[]; libelle?: string; alt?: string; auto?: boolean; legende?: string };
+type Noeud = { text?: string; type?: string; children?: Noeud[]; libelle?: string; alt?: string; auto?: boolean; legende?: string; bold?: boolean; italic?: boolean; underline?: boolean };
+
+/**
+ * Un texte mis en forme (les livres de sa classe, venus de la V0 : du gras, de l'italique, du souligné) se traduit
+ * d'un seul tenant, ses morceaux balisés : « Tu lis : <b>Prends six cartes.</b> » ; le texte traduit garde les balises.
+ * Un texte d'un seul morceau reste sans balise, ce qui garde aux livres d'exemple leurs textes et leurs empreintes.
+ */
+const MARQUES = [["bold", "b"], ["italic", "i"], ["underline", "u"]] as const;
+function enBalises(morceaux: Noeud[], ou: string): string {
+  return morceaux.map((m) => {
+    const inconnu = Object.keys(m).find((k) => k !== "text" && !MARQUES.some(([marque]) => marque === k));
+    if (typeof m.text !== "string" || inconnu) throw new Error(`${ou} : un morceau de texte qui ne se traduit pas (${inconnu ?? m.type}).`);
+    return MARQUES.reduceRight((t, [marque, b]) => (m[marque] ? `<${b}>${t}</${b}>` : t), m.text);
+  }).join("");
+}
+/** Les morceaux d'un texte balisé, ses marques posées ; une balise mal fermée est une erreur. */
+export function depuisBalises(texte: string, ou = ""): Noeud[] {
+  const ouvertes = new Set<string>();
+  const morceaux: Noeud[] = [];
+  for (const m of texte.split(/(<\/?[biu]>)/)) {
+    const balise = /^<(\/?)([biu])>$/.exec(m);
+    if (balise) {
+      if (balise[1] ? !ouvertes.delete(balise[2]) : ouvertes.has(balise[2]) || !ouvertes.add(balise[2])) throw new Error(`${ou} : balise <${balise[1]}${balise[2]}> mal placée.`);
+      continue;
+    }
+    if (!m) continue;
+    const marques = Object.fromEntries(MARQUES.filter(([, b]) => ouvertes.has(b)).map(([marque]) => [marque, true]));
+    const avant = morceaux.at(-1);
+    if (avant && MARQUES.every(([marque]) => Boolean(avant[marque]) === Boolean(marques[marque]))) avant.text += m;
+    else morceaux.push({ text: m, ...marques });
+  }
+  if (ouvertes.size) throw new Error(`${ou} : balise <${[...ouvertes][0]}> jamais fermée.`);
+  return morceaux.length ? morceaux : [{ text: "" }];
+}
+const sansBalises = (t: string) => t.replace(/<\/?[biu]>/g, "");
 
 const REF = (n: unknown) => `S${String(n).padStart(3, "0")}`;
 
@@ -58,7 +103,16 @@ export function parcourir(s: Instantane, f: (cle: string, texte: string) => stri
     champ(pages.auteurs, "conclusion", "page-auteurs.conclusion");
   }
   for (const nom of ["commentLire", "fin"] as const) {
-    for (const [i, ligne] of (pages[nom]?.texte ?? []).entries()) for (const n of ligne) if (n.text?.trim()) n.text = f(`page-${nom === "fin" ? "fin" : "comment-lire"}.p${i + 1}`, n.text);
+    for (const [i, ligne] of (pages[nom]?.texte ?? []).entries()) {
+      const cle = `page-${nom === "fin" ? "fin" : "comment-lire"}.p${i + 1}`;
+      if (ligne.filter((n) => n.text?.trim()).length < 2) {
+        for (const n of ligne) if (n.text?.trim()) n.text = f(cle, n.text);
+        continue;
+      }
+      const balise = enBalises(ligne, cle);
+      const traduit = f(cle, balise);
+      if (traduit !== balise) ligne.splice(0, ligne.length, ...depuisBalises(traduit, cle));
+    }
   }
   const cases = (s.projet.couverture_cases ?? {}) as Record<string, Ligne>;
   for (const [k, c] of Object.entries(cases)) champ(c, "texte", `couverture.${k}`);
@@ -100,8 +154,17 @@ export function parcourir(s: Instantane, f: (cle: string, texte: string) => stri
       const n = (compte[type] = (compte[type] ?? 0) + 1);
       if (type === "p" || type === "action" || type === "note") {
         const seul = b.children?.length === 1 ? b.children[0] : null;
-        if (!seul || typeof seul.text !== "string") throw new Error(`${ref}.${type}${n} : un texte coupé en morceaux (mise en forme) ne se traduit pas encore.`);
-        if (seul.text.trim()) seul.text = f(`${ref}.${type}${n}`, seul.text);
+        if (seul && typeof seul.text !== "string") throw new Error(`${ref}.${type}${n} : un texte qui ne se traduit pas.`);
+        if (seul) {
+          if (seul.text!.trim()) seul.text = f(`${ref}.${type}${n}`, seul.text!);
+        } else {
+          // Mis en forme : balisé d'un seul tenant
+          const balise = enBalises(b.children ?? [], `${ref}.${type}${n}`);
+          if (sansBalises(balise).trim()) {
+            const traduit = f(`${ref}.${type}${n}`, balise);
+            if (traduit !== balise) b.children = depuisBalises(traduit, `${ref}.${type}${n}`);
+          }
+        }
       } else if (type === "image") {
         if (b.alt?.trim()) b.alt = f(`${ref}.image${n}.alt`, b.alt);
         if (b.legende?.trim()) b.legende = f(`${ref}.image${n}.legende`, b.legende);
@@ -145,13 +208,25 @@ const LIMITES: [RegExp, number][] = [
 ];
 /** Ce qui ne va pas dans une traduction : une clé oubliée, une clé que le français n'a pas, une phrase sans ses numéros. */
 export function defautsDe(s: Instantane, t: Traduction): string[] {
-  const fr = textesDe(s);
+  const fr = Object.fromEntries(Object.entries(textesDe(s)).filter(([k]) => !sansSaConsigne(t, k)));
   const defauts: string[] = [];
   for (const k of Object.keys(fr)) if (!t.textes[k]?.trim()) defauts.push(`${k} : sans texte`);
   for (const k of Object.keys(t.textes)) if (!(k in fr)) defauts.push(`${k} : inconnue du français`);
   for (const [k, v] of Object.entries(fr)) {
     const numeros = (x: string) => [...x.matchAll(/\{\d+\}/g)].map((m) => m[0]).join();
     if (k.endsWith(".phrase") && t.textes[k] && numeros(v) !== numeros(t.textes[k])) defauts.push(`${k} : ses numéros ne sont pas ceux du français, dans leur ordre`);
+    // Les balises d'un texte mis en forme : autant que le français, bien fermées
+    const balises = (x: string) => [...x.matchAll(/<\/?[biu]>/g)].map((m) => m[0]).sort().join();
+    if (/<[biu]>/.test(v) && t.textes[k]) {
+      if (balises(v) !== balises(t.textes[k])) defauts.push(`${k} : ses balises ne sont pas celles du français`);
+      else {
+        try {
+          depuisBalises(t.textes[k], k);
+        } catch (e) {
+          defauts.push((e as Error).message);
+        }
+      }
+    }
     const limite = LIMITES.find(([motif]) => motif.test(k))?.[1];
     if (limite && (t.textes[k]?.length ?? 0) > limite) defauts.push(`${k} : plus de ${limite} caractères`);
     if (k.endsWith(".autres-noms") && (t.textes[k]?.split("|").length ?? 0) > 5) defauts.push(`${k} : plus de cinq noms`);
@@ -175,13 +250,18 @@ export function traduire(s: Instantane, t: Traduction): Instantane {
   const defauts = defautsDe(s, t);
   if (defauts.length) throw new Error(`Traduction incomplète (${t.langue}) :\n${defauts.slice(0, 20).join("\n")}`);
   const traduit = copie(s);
-  parcourir(traduit, (cle) => t.textes[cle]);
+  parcourir(traduit, (cle) => (sansSaConsigne(t, cle) ? "" : t.textes[cle]));
   traduit.projet.langue = t.langue;
   for (const [chemin, v] of Object.entries(t.ecarts)) poser(traduit, chemin, v);
   if (t.couverture) {
     const image = traduit.images.find((i) => i.id === t.couverture!.image);
     if (!image) throw new Error("La couverture remplace une image que le livre n'a pas.");
     Object.assign(image, { fichier: t.couverture.fichier, largeur: t.couverture.largeur, hauteur: t.couverture.hauteur, format: t.couverture.format });
+  }
+  for (const [id, r] of Object.entries(t.images ?? {})) {
+    const image = traduit.images.find((i) => i.id === id);
+    if (!image) throw new Error(`Une image refaite (${r.fichier}) remplace une image que le livre n'a pas.`);
+    Object.assign(image, r);
   }
   return traduit;
 }

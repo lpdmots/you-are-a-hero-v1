@@ -46,13 +46,18 @@ import { livre as herisson } from "./exemples/herisson";
 import { livre as cormoran } from "./exemples/cormoran";
 import { livre as passeurs } from "./exemples/passeurs-de-brume";
 
-const LIVRES: Record<string, { conception: Conception; dossier: string }> = {
+type Livre = { dossier: string } & ({ conception: Conception } | { titre: string; deLaClasse: true });
+const LIVRES: Record<string, Livre> = {
   passeurs: { conception: passeurs, dossier: "passeurs-de-brume" },
   dragon: { conception: dragon, dossier: "bouquin-mene-l-enquete" },
   // L'histoire classique d'exemple (F14, « Pages publiques pour les deux sortes de récit », 25 novembre 2026)
   herisson: { conception: herisson, dossier: "le-herisson-qui-voulait-voir-la-mer" },
   // Pour les captures de la page de l'auteur seul (F14-AC76), pas pour la bibliothèque
   cormoran: { conception: cormoran, dossier: "la-derniere-traversee-du-cormoran" },
+  // Les deux livres de sa classe, importés de la V0 (`histoire:v0`) et publiés en français, traduits pour la bibliothèque
+  // des langues (4 décembre 2026) : sans conception, leur instantané s'exporte de la vraie base, en lecture seule
+  labyrinthe: { titre: "Le labyrinthe oublié", deLaClasse: true, dossier: "le-labyrinthe-oublie" },
+  electro: { titre: "Électro Nick", deLaClasse: true, dossier: "electro-nick" },
 };
 type CleLivre = keyof typeof LIVRES;
 const TYPE_DE: Record<string, string> = { png: "image/png", webp: "image/webp", jpeg: "image/jpeg" };
@@ -90,22 +95,30 @@ if (!cle) {
   console.error(`Nommez le livre : ${Object.keys(LIVRES).join(", ")}.`);
   process.exit(1);
 }
-if (production && (brouillon || exporter || comparer)) {
-  console.error("Le brouillon et l'export se font en local seulement.");
+const livre = LIVRES[cle];
+const deLaClasse = "deLaClasse" in livre;
+// Un livre de sa classe n'existe en français que dans la vraie base : son instantané français s'y lit, sans rien y écrire
+if (production && (brouillon || comparer || (exporter && (langue || !deLaClasse)))) {
+  console.error("Le brouillon et l'export se font en local seulement (sauf l'instantané français d'un livre de sa classe).");
   process.exit(1);
 }
-const livre = LIVRES[cle];
-const c = livre.conception;
-const dossier = resolve(racine, "scripts/exemples", livre.dossier);
+if (brouillon && deLaClasse) {
+  console.error("Un livre de sa classe n'a pas de brouillon : son instantané vient de la vraie base (« --exporter --production »).");
+  process.exit(1);
+}
+const c = "conception" in livre ? livre.conception : null;
+const TITRE = c ? c.TITRE : (livre as { titre: string }).titre;
+const sousDossier = deLaClasse ? "scripts/livres-de-la-classe" : "scripts/exemples";
+const dossier = resolve(racine, sousDossier, livre.dossier);
 const lireInstantane = (): { fr: Instantane; traduction: Traduction | null; livre: Instantane } => {
   const chemin = resolve(dossier, "livre.json");
-  if (!existsSync(chemin)) throw new Error(`L'instantané de « ${c.TITRE} » manque : écrivez d'abord le livre (« --brouillon »), puis « --exporter ».`);
+  if (!existsSync(chemin)) throw new Error(`L'instantané de « ${TITRE} » manque : écrivez d'abord le livre (« --brouillon »), puis « --exporter ».`);
   const fr = JSON.parse(readFileSync(chemin, "utf8")) as Instantane;
   const traduction = langue ? lireTraduction(dossier, langue) : null;
   return { fr, traduction, livre: traduction ? traduire(fr, traduction) : fr };
 };
 /** Les titres sous lesquels le livre se retrouve sur le compte */
-const titres = (): string[] => (langue ? [lireTraduction(dossier, langue).textes.titre, ...(lireTraduction(dossier, langue).anciensTitres ?? [])] : [c.TITRE, ...(c.ANCIENS_TITRES ?? [])]);
+const titres = (): string[] => (langue ? [lireTraduction(dossier, langue).textes.titre, ...(lireTraduction(dossier, langue).anciensTitres ?? [])] : [TITRE, ...(c?.ANCIENS_TITRES ?? [])]);
 /** Le fichier d'une image : celles de l'instantané, ou la couverture de la langue */
 const fichierDeLImage = (i: ImageGardee) => resolve(dossier, i.fichier.startsWith("langues/") ? i.fichier : `images/${i.fichier}`);
 
@@ -180,6 +193,7 @@ const SIGNE_DE_L_ACTION = (texte: string): string | undefined =>
   /volonté/i.test(texte) ? "coeur" : /inventaire/i.test(texte) ? "sac" : /(^|\s)(le |du )?dé(?!\p{L})/iu.test(texte) ? "de" : undefined;
 
 async function creerLeBrouillon(q: Q, compte: string): Promise<void> {
+  if (!c) throw new Error("Ce livre n'a pas de conception.");
   const projetId = randomUUID();
   const scenes = c.PARTIES.flatMap((p) => p.chapitres.flatMap((ch) => ch.scenes));
   const ids = new Map(scenes.map((s) => [s.ref, randomUUID()]));
@@ -390,7 +404,7 @@ async function exporterLeLivre(q: Q, compte: string): Promise<void> {
     images.push({ id: i.id, fichier, largeur: i.largeur, hauteur: i.hauteur, format: i.format });
   }
   writeFileSync(resolve(dossier, "livre.json"), `${JSON.stringify({ ...instantane, images }, null, 1)}\n`);
-  console.log(`« ${c.TITRE} » exporté dans scripts/exemples/${livre.dossier}/ : ${instantane.tables.scenes.length} scènes, ${images.length} images.`);
+  console.log(`« ${TITRE} » exporté dans ${sousDossier}/${livre.dossier}/ : ${instantane.tables.scenes.length} scènes, ${images.length} images.`);
 }
 
 /** Ce qui change à chaque chargement, ou que la base recalcule : jamais un écart d'une langue */
@@ -515,11 +529,16 @@ async function chargerLeLivre(q: Q, compte: string): Promise<void> {
   const parCreation = new Set(["objets", "formules"]);
   for (const [table] of TABLES) {
     for (const [i, ligne] of s.tables[table].entries()) {
-      await inserer(table, parCreation.has(table) ? { ...ligne, cree_le: new Date(Date.now() + i).toISOString() } : ligne, table === "scenes" ? ["texte"] : []);
+      // L'ouverture d'une partie (F11.5) renvoie à une scène : posée une fois les scènes en place
+      const sauf = table === "scenes" ? ["texte"] : table === "parties" ? ["ouverture_scene_id"] : [];
+      await inserer(table, parCreation.has(table) ? { ...ligne, cree_le: new Date(Date.now() + i).toISOString() } : ligne, sauf);
     }
   }
   for (const ligne of s.tables.scenes) {
     await q("update public.scenes set texte = $2 where id = $1", [ligne.id, JSON.stringify(ligne.texte)]);
+  }
+  for (const ligne of s.tables.parties.filter((p) => p.ouverture_scene_id)) {
+    await q("update public.parties set ouverture_scene_id = $2 where id = $1", [ligne.id, ligne.ouverture_scene_id]);
   }
   // Poser les textes a noté chaque chemin comme neuf : le livre arrive tel qu'il était vérifié,
   // ses « C'est voulu » et sa déclaration « J'ai vérifié les chemins » tenant toujours (F11-AC75)

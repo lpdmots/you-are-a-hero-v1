@@ -8,6 +8,8 @@
  *   npm run livres:traduits -- --publier                  fige chaque livre et le publie, ou met à jour sa version publiée
  *   npm run livres:traduits -- --accueil                  pose « passeurs » et « herisson » sur l'accueil de leur langue
  *   … -- --langue de                                      une langue seulement
+ *   … -- --classe                                         les deux livres de sa classe (« Le labyrinthe oublié », « Électro Nick »)
+ *                                                         au lieu des livres d'exemple : --charger et --publier seulement
  *   … -- --production adresse                             dit ce qui serait fait dans la vraie base, sans rien écrire
  *   … -- --production adresse --oui                       le fait
  *
@@ -30,13 +32,15 @@ import type { Enseignant } from "@/serveur/adulte";
 import { lireEnv, masquer, racine } from "./base-de-production";
 import { langueTraduite, LANGUES_TRADUITES, lireTraduction, type LangueTraduite } from "./exemples/langues";
 import { PRESENTATIONS_DES_EXEMPLES } from "./exemples/presentations";
+import { ADRESSES_DE_LA_CLASSE, DOSSIERS_DE_LA_CLASSE, LIVRES_DE_LA_CLASSE, PRESENTATIONS_DE_LA_CLASSE, type LivreDeLaClasse } from "./livres-de-la-classe/presentations";
 
 const DOSSIERS: Record<LivreDExemple, string> = { passeurs: "passeurs-de-brume", dragon: "bouquin-mene-l-enquete", herisson: "le-herisson-qui-voulait-voir-la-mer" };
+type Livre = LivreDExemple | LivreDeLaClasse;
 /** Les deux livres de l'accueil de chaque langue : l'aventure à choix, et l'histoire classique */
 const A_L_ACCUEIL: LivreDExemple[] = ["passeurs", "herisson"];
 
 const options = process.argv.slice(2);
-const [charger, publier, accueil, refaire, production, oui] = ["--charger", "--publier", "--accueil", "--refaire", "--production", "--oui"].map((o) => options.includes(o));
+const [charger, publier, accueil, refaire, production, oui, classe] = ["--charger", "--publier", "--accueil", "--refaire", "--production", "--oui", "--classe"].map((o) => options.includes(o));
 const aBlanc = production && !oui;
 const langueDite = options.includes("--langue") ? (options[options.indexOf("--langue") + 1] ?? "") : null;
 const seule = langueDite === null ? null : langueTraduite(langueDite);
@@ -49,6 +53,13 @@ if (![charger, publier, accueil].some(Boolean)) {
   console.error("Que faire ? --charger, --publier ou --accueil (voir l'en-tête du script).");
   process.exit(1);
 }
+if (classe && accueil) {
+  console.error("Les livres de la classe ne se posent pas sur l'accueil par cette commande (administration, « Livres de l'accueil »).");
+  process.exit(1);
+}
+// Les livres de sa classe ont leur dossier, leurs adresses et leurs présentations à eux ; ils ne sont pas des livres d'exemple du site
+const LIVRES: readonly Livre[] = classe ? LIVRES_DE_LA_CLASSE : LIVRES_D_EXEMPLE;
+const dossierDe = (livre: Livre) => (classe ? `scripts/livres-de-la-classe/${DOSSIERS_DE_LA_CLASSE[livre as LivreDeLaClasse]}` : `scripts/exemples/${DOSSIERS[livre as LivreDExemple]}`);
 
 const locale = (adresse: string) => /^https?:\/\/(127\.0\.0\.1|localhost)[:/]/.test(adresse);
 if (production) {
@@ -69,13 +80,17 @@ if (production === locale(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "")) {
 const compteLocal = resolve(racine, ".compte-local");
 const courriel = options.find((o) => o.includes("@")) ?? (!production && existsSync(compteLocal) ? readFileSync(compteLocal, "utf8").split("\n")[0].trim() : "");
 
-const titreDe = (livre: LivreDExemple, langue: LangueTraduite) => lireTraduction(resolve(racine, "scripts/exemples", DOSSIERS[livre]), langue).textes.titre;
+const titreDe = (livre: Livre, langue: LangueTraduite) => lireTraduction(resolve(racine, dossierDe(livre)), langue).textes.titre;
 const deLOutil = (langue: LangueTraduite) => langueDeLOutil(langue) as Exclude<Langue, "fr">;
+const presentationDe = (livre: Livre, langue: LangueTraduite) =>
+  classe ? PRESENTATIONS_DE_LA_CLASSE[deLOutil(langue)][livre as LivreDeLaClasse] : PRESENTATIONS_DES_EXEMPLES[deLOutil(langue)][livre as LivreDExemple];
+const adresseAttendue = (livre: Livre, langue: LangueTraduite) =>
+  classe ? ADRESSES_DE_LA_CLASSE[deLOutil(langue)][livre as LivreDeLaClasse] : ADRESSES_DES_EXEMPLES[deLOutil(langue)][livre as LivreDExemple];
 
 /** Charger : la commande de chaque livre, la même que pour un seul. */
 function chargerLesLivres(): void {
   for (const langue of langues) {
-    for (const livre of LIVRES_D_EXEMPLE) {
+    for (const livre of LIVRES) {
       const suite = [livre, "--langue", langue, ...(refaire ? ["--refaire"] : []), ...(production ? ["--production", courriel, ...(oui ? ["--oui"] : [])] : [])];
       const r = spawnSync("npm", ["run", "-s", "livres:exemple", "--", ...suite], { cwd: racine, encoding: "utf8" });
       const dit = `${r.stdout ?? ""}${r.stderr ?? ""}`.trim();
@@ -118,7 +133,7 @@ async function principal(): Promise<void> {
     langue: "fr", papier: null, fuseau: "Europe/Paris", supabase: base,
   } as unknown as Enseignant;
 
-  const projetDuLivre = async (livre: LivreDExemple, langue: LangueTraduite): Promise<{ id: string; age: string } | null> => {
+  const projetDuLivre = async (livre: Livre, langue: LangueTraduite): Promise<{ id: string; age: string } | null> => {
     const { data, error } = await base.from("projets").select("id, age_des_lecteurs").eq("enseignant_id", compte!).eq("titre", titreDe(livre, langue)).eq("langue", langue).is("classe_id", null);
     if (error) throw new Error(`Projets illisibles : ${error.message}`);
     if ((data ?? []).length > 1) throw new Error(`Plusieurs « ${titreDe(livre, langue)} » sur ce compte : n'en gardez qu'un.`);
@@ -129,7 +144,7 @@ async function principal(): Promise<void> {
     const { data: prises } = await base.from("publications").select("adresse").not("adresse", "is", null);
     const adresses = new Set((prises ?? []).map((p) => p.adresse as string));
     for (const langue of langues) {
-      for (const livre of LIVRES_D_EXEMPLE) {
+      for (const livre of LIVRES) {
         const titre = titreDe(livre, langue);
         const projet = await projetDuLivre(livre, langue);
         if (!projet) {
@@ -148,13 +163,15 @@ async function principal(): Promise<void> {
         if (!instantane.couverture) console.log(`« ${titre} » n'a pas de couverture.`);
         const { version, empreinte } = versionsDe(instantane, NOMS_COMME_LE_LIVRE);
         const { data: deja } = await base.from("publications").select("adresse, empreinte, version, presentation").eq("projet_id", projet.id).maybeSingle();
-        const presentation = PRESENTATIONS_DES_EXEMPLES[deLOutil(langue)][livre];
+        const presentation = presentationDe(livre, langue);
         if (deja?.version && deja.empreinte === empreinte && deja.presentation === presentation) {
           console.log(`« ${titre} » est déjà publié tel quel, à /bibliotheque/${deja.adresse}.`);
           continue;
         }
-        const adresse = (deja?.adresse as string | null) ?? adresseLibre(titre, adresses);
-        if (adresse !== ADRESSES_DES_EXEMPLES[deLOutil(langue)][livre]) throw new Error(`« ${titre} » prendrait l'adresse « ${adresse} », et non celle que l'accueil et l'« Aide » connaissent : un autre livre la tient.`);
+        // Un livre de la classe prend l'adresse qu'on lui a choisie (« Electro Nick » est le même titre dans les quatre langues)
+        const adresse = (deja?.adresse as string | null) ?? (classe ? adresseAttendue(livre, langue) : adresseLibre(titre, adresses));
+        if (adresse !== adresseAttendue(livre, langue) || (!deja?.adresse && classe && adresses.has(adresse)))
+          throw new Error(`« ${titre} » prendrait l'adresse « ${adresse} », et non celle qui lui est réservée (« ${adresseAttendue(livre, langue)} ») : un autre livre la tient.`);
         if (aBlanc) {
           console.log(`Serait ${deja?.version ? "mis à jour" : "publié"} : « ${titre} », à /bibliotheque/${adresse}, pour les ${projet.age}.`);
           continue;
