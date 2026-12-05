@@ -686,7 +686,7 @@ npm run livres:exemple -- labyrinthe --exporter --production adresse   # l'insta
 
 **Faite le 5 décembre 2026, à sa demande :** vraie base sauvegardée (`sauvegardes/2026-12-05-10-44`), les huit livres chargés et publiés, vus en ligne dans les quatre
 bibliothèques (couvertures traduites, ligne de la classe, lecture). Le rayon « Autres langues » ne filtre pas en ligne, pour tous les livres : `?langue=autres`
-est ignoré (les autres filtres marchent), écrasé chez Vercel par le segment interne `[langue]` ; corrigé en local le même jour (`?rayon=autres`, `3f374a50`), en ligne au prochain envoi de `main`. Corrigé depuis dans les fichiers, pas encore en
+est ignoré (les autres filtres marchent), écrasé chez Vercel par le segment interne `[langue]` ; corrigé le même jour (`?rayon=autres`), en ligne jusqu'à `e2cf15ce`, vu en ligne sur les deux domaines. Corrigé depuis dans les fichiers, pas encore en
 ligne : un point en double dans une citation du labyrinthe espagnol et italien (« …ficha.». » devenu « …ficha». »), qui partira au prochain chargement.
 
 Une commande relancée ne refait pas ce qui est fait ; `--charger --refaire` supprime le projet, donc sa publication et ses cœurs.
