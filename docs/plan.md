@@ -7144,10 +7144,13 @@ court, ses trois réponses sur recommandation (« ok reco ») ; règle en
 Tests : `npm run verifier`, `npm run test:base` (F14-AC79 contre la base).
 Aucun parcours Playwright, faute de demande.
 
-**Mise en ligne, à sa demande :** sauvegarder la vraie base, appliquer la
-migration (elle allume l'interrupteur), puis pousser le code. Entre les deux,
-quelques minutes où un projet d'un compte d'une autre langue naît avec ses
-limites sans que l'écran les annonce encore : sans conséquence.
+**En ligne le 5 décembre 2026, à sa demande** (« Oui, en ligne ») : vraie
+base sauvegardée, migration `livre_payant_hors_du_francais` appliquée par
+Claude (ne plus la modifier ; elle allume l'interrupteur), code poussé
+jusqu'à `e990ba90` avec deux commits de documents d'une autre conversation,
+déploiement réussi. Constaté en ligne : l'accueil anglais et allemand
+annonce le pass et « gratuit pour commencer », les conditions anglaises la
+version payante, l'accueil français garde « Offert aux collègues… ».
 
 ## Hors de la première livraison
 
