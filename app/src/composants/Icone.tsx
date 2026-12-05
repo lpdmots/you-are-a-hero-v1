@@ -382,6 +382,14 @@ const TRACES = {
     </>
   ),
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  /** La langue du site (F16-AC06) : un globe, jamais un drapeau, qui dirait un pays */
+  langue: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M3.5 12h17" />
+      <path d="M12 3.5c2.3 2.4 3.5 5.2 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.2-3.5-8.5s1.2-6.1 3.5-8.5z" />
+    </>
+  ),
   /** La dictée (F07.4) : le micro pour commencer, le carré pour arrêter */
   micro: (
     <>

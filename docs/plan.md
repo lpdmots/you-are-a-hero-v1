@@ -7108,6 +7108,10 @@ de fin des deux livres d'exemple dans leurs instantanés), déploiement réussi.
       l'accueil anglais dit encore « Working copy » ; une adresse que rien ne porte (404) s'affiche d'abord vide, le navigateur écrivant la page, là où le code en ligne l'envoyait écrite ; la sauvegarde de la nuit télécharge désormais un dépôt de 1,3 Go ; `/essai-ia`, locale, pourrait
       être retirée.
 
+- **Langue dans l'en-tête, décidée et construite en local le 5 décembre 2026** (« Oui, en local » ; [F16](specifications.md), F16.2,
+  F16-AC06 révisé) : un menu « globe + FR » avant « Se connecter » sur les pages publiques, les cinq langues dans la leur, sans
+  drapeau ; le globe seul sur un téléphone, la rangée resserrée sous 400 points pour garder « Anmelden » entier à 375 ; le choix du
+  pied reste. Un commit, sans migration, rien poussé ; vérifié à l'écran (1280, 900, 375, 360 et 320 points, français et allemand).
 - **Coûts :** IA 10 € au plus pour les lots 5 et 11 ; couvertures, quelques
   dizaines de centimes ; voix dans son forfait ElevenLabs ; 3,5 % de plus par
   vente hors de l'Union si Managed Payments ; aucun domaine acheté.

@@ -164,6 +164,59 @@
   color: var(--graphite);
   font-weight: 600;
 }
+/* La langue du site dans l'en-tête (F16-AC06) : un globe et le code, du ton des liens de la barre, sans
+   cadre ; sa liste est celle des menus, la langue de la page cochée, sans lien */
+.nav .languesTete > summary {
+  width: auto;
+  min-height: 32px;
+  gap: 4px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--graphite-2);
+  font-weight: 700;
+  font-size: inherit;
+}
+.nav .languesTete > summary:hover,
+.nav .languesTete[open] > summary {
+  color: var(--canard);
+  background: none;
+}
+.nav .languesTete > summary .ic {
+  width: 18px;
+  height: 18px;
+}
+.nav .languesTete > summary .ic:last-child {
+  width: 14px;
+  height: 14px;
+}
+.languesTete :global(.menu__liste) {
+  min-width: 170px;
+}
+/* Sur un téléphone, le globe seul : la rangée garde « Se connecter » entier */
+@media (max-width: 560px) {
+  .nav .languesTete > summary {
+    padding: 0 2px;
+  }
+  .nav .languesTete > summary > :not(:first-child) {
+    display: none;
+  }
+}
+.languesTete :global(.menu__liste) > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: var(--t-s);
+  color: var(--graphite);
+}
+.languesTete :global(.menu__liste) > span .ic {
+  width: 16px;
+  height: 16px;
+  color: var(--canard);
+}
+
 /* Sous 760 points, l'en-tête tient sur une rangée : « Créer un compte » est sous la promesse,
    juste en dessous */
 @media (max-width: 760px) {
@@ -233,8 +286,11 @@
     height: 26px;
   }
   .nav {
-    gap: 12px;
+    gap: 9px;
     font-size: var(--t-xs);
+  }
+  .nav .languesTete > summary {
+    padding: 0;
   }
 }
 @media (max-width: 370px) {

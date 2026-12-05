@@ -14776,6 +14776,16 @@ navigateur (Google le déconseille et un enseignant d'anglais en France doit
 pouvoir lire le site anglais) ; un choix de langue au pied des pages
 publiques ; la langue d'un visiteur non connecté est celle de l'adresse.
 
+**Décidé par le porteur le 5 décembre 2026 :** le choix de la langue est
+aussi dans l'en-tête des pages publiques, avant « Se connecter », pour qui
+arrive sur la page d'une langue qui n'est pas la sienne. Un globe et le code
+de la langue de la page (« FR ») ouvrent les cinq langues, chacune écrite
+dans la sienne, celle de la page cochée ; sur un téléphone, le globe seul.
+Pas de drapeaux : un drapeau dit un pays, et chaque langue du site se parle
+dans plusieurs (le domaine français vise aussi la Belgique, la Suisse, le
+Québec). Le choix du pied reste. Les écrans de l'adulte connecté n'en ont
+pas : sa langue est celle de son compte (F16-AC02).
+
 ### F16.3 — Traduction
 
 **Décidé par le porteur le 28 novembre 2026 :**
@@ -15058,7 +15068,8 @@ la maestra Rossi à Bologne.
   chacune la désigne en retour ; `x-default` mène à la page anglaise.
 - **F16-AC06 — Aucun renvoi d'office :** étant donné un navigateur réglé en
   allemand, lorsqu'il ouvre `onceuponaclassroom.com`, alors il lit la page
-  anglaise, avec le choix de la langue au pied.
+  anglaise, avec le choix de la langue en tête et au pied, sans drapeau
+  (en tête depuis le 5 décembre 2026).
 - **F16-AC07 — Une adresse après connexion :** étant donné Frau Becker
   connectée, alors « Mes projets » a la même adresse que pour Mrs Hughes et
   s'affiche en allemand.

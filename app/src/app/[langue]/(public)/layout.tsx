@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
-import { ChoixDeLaLangue } from "@/composants/ChoixDeLaLangue";
+import { ChoixDeLaLangue, LangueEnTete } from "@/composants/ChoixDeLaLangue";
 import { Logo } from "@/composants/Logo";
 import { ADRESSE_DE_L_AUTEUR_SEUL } from "@/domaine/auteur-seul";
 import { ADRESSE_DU_GUIDE, contactPublic, imageDePartage, LANGUES_DES_RESSOURCES } from "@/domaine/pages-publiques";
@@ -68,6 +68,8 @@ export default async function PagesPubliques({ children, params }: Parametres & 
             <span className={styles.navLong}>{c.entreeDesEleves}</span>
             <span className={styles.navCourt}>{c.eleves}</span>
           </Link>
+          {/* La langue du site, en tête comme au pied (F16-AC06), une fois les langues ouvertes */}
+          {languesOuvertes() ? <LangueEnTete langue={langue} sites={lesDeuxSites()} libelle={t("choisir")} className={styles.languesTete} /> : null}
           <Link href={vers("/entree")} className={styles.navConnexion}>
             {c.seConnecter}
           </Link>

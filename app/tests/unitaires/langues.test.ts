@@ -16,6 +16,7 @@ import { motsFrancaisTrouves, texteDeLaPage } from "@/langues/reperes";
 import * as dates from "@/domaine/dates";
 import Introuvable from "@/app/[langue]/not-found";
 import Incident from "@/app/[langue]/error";
+import { LangueEnTete } from "@/composants/ChoixDeLaLangue";
 
 /** Socle des langues (F16, lot 1 du plan, 28 novembre 2026). */
 
@@ -289,6 +290,17 @@ describe("F16.2 — Adresses et domaines", () => {
   it("F16-AC06 — étant donné un navigateur réglé en allemand, il lit la page anglaise : l'adresse seule dit la langue", () => {
     expect(lireLAdresse("onceuponaclassroom.com", "/")).toMatchObject({ langue: "en", interne: "/", publique: true });
     expect(lireLAdresse("www.onceuponaclassroom.com", "/help")).toMatchObject({ langue: "en", interne: "/aide" });
+  });
+
+  it("F16-AC06 — la langue se choisit aussi en tête de page : un globe et le code de la langue, jamais un drapeau", () => {
+    const sites = { fr: "https://iletaituneclasse.com", langues: "https://onceuponaclassroom.com" };
+    const html = renderToStaticMarkup(createElement(LangueEnTete, { langue: "de", sites, libelle: "Sprache der Website" }));
+    expect(html).toContain('aria-label="Sprache der Website (Deutsch)"');
+    expect(html).toContain(">DE<");
+    expect(html).toContain("<svg");
+    // Aucun drapeau : ni émoji de pays (lettres régionales), ni image
+    expect(html).not.toMatch(/[\u{1F1E6}-\u{1F1FF}]/u);
+    expect(html).not.toContain("<img");
   });
 
   it("F16-AC07 — étant donné Frau Becker connectée, « Mes projets » a la même adresse que pour Mrs Hughes", () => {
